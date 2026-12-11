@@ -42,9 +42,15 @@ def wire_file():
 FEEDS = [
     ('https://feeds.bbci.co.uk/arabic/rss.xml', 'بي بي سي عربي'),
     ('https://www.aljazeera.net/rss', 'الجزيرة نت'),
-    ('https://www.aljazeera.net/rss/sport', 'الجزيرة نت'),
+    ('https://www.aljazeera.net/rss/sport', 'الجزيرة رياضة'),
     ('https://arabic.cnn.com/api/v1/rss/rss.xml', 'CNN بالعربية'),
-    ('https://www.youm7.com/rss/SectionRss?SectionID=65', 'اليوم السابع'),
+    ('https://www.skynewsarabia.com/web/rss/', 'سكاي نيوز عربية'),
+    ('https://www.france24.com/ar/rss', 'فرانس ٢٤ عربي'),
+    ('https://rss.dw.com/xml/rss-ar-all', 'DW عربية'),
+    ('https://www.alhurra.com/rss', 'الحرة'),
+    ('https://www.aa.com.tr/ar/rss/default?cat=guncel', 'الأناضول عربي'),
+    ('https://www.almasryalyoum.com/rss/rssfeed', 'المصري اليوم'),
+    ('https://aawsat.com/feed', 'الشرق الأوسط'),
 ]
 
 
@@ -66,6 +72,7 @@ def first_sentence(text, limit=210):
 def live_wire(now):
     """يسحب المصادر العامة بنفسه: لا يعتمد على أي ملف محلي."""
     items, seen = [], set()
+    contrib = {}
     for url, name in FEEDS:
         try:
             entries = D.rss(url)
@@ -75,6 +82,7 @@ def live_wire(now):
         for en in entries:
             if (now - en['dt']).total_seconds() > 48 * 3600:
                 continue
+            contrib[name] = contrib.get(name, 0) + 1
             key = re.sub(r'\W+', '', en['title'])[:60]
             if key in seen:
                 continue
@@ -86,6 +94,7 @@ def live_wire(now):
                           'source_name': name, 'source_url': en['link'], 'dt': en['dt'],
                           'body': [en['desc']] if en['desc'] else [], 'sources': [],
                           'video_id': None})
+    print('feed contribution:', ', '.join('%s=%d' % kv for kv in sorted(contrib.items(), key=lambda kv: -kv[1])), file=sys.stderr)
     return items
 
 
