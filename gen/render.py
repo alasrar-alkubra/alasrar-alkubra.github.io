@@ -111,7 +111,16 @@ def meta_line(it, now, fresh=False):
         bits.append(f'<span class="src">{e(it["source_name"])}</span>')
     bits.append(f'<span class="dot">·</span><span>{rel(it["dt"], now)}</span>')
     bits.append(f'<span class="dot">·</span><span>{e(SECNAME[it["section"]])}</span>')
-    return '<div class="meta">' + ''.join(bits) + '</div>'
+    bits = [b for b in bits if b and b.strip() and 'dot' not in b or b.strip() == '']
+    # لا فواصل معلّقة: نقطة لا يتبعها شيء تُحذف
+    while bits and 'dot' in bits[-1]:
+        bits.pop()
+    clean = []
+    for b in bits:
+        if 'dot' in b and (not clean or 'dot' in clean[-1]):
+            continue
+        clean.append(b)
+    return '<div class="meta">' + ''.join(clean) + '</div>'
 
 
 def item_li(it, now, fresh=False):
@@ -176,11 +185,14 @@ def grid(items, now):
     out = []
     for i in items:
         thumb = (f'<span class="cell-thumb tile tile-{i["section"]}"><span>{e(SECNAME[i["section"]])}</span></span>')
+        top = ''
         if i['kind'] == 'video' and i.get('video_id'):
             thumb = (f'<span class="cell-thumb"><img src="https://i.ytimg.com/vi/{i["video_id"]}/hqdefault.jpg" '
                      f'alt="" loading="lazy" width="480" height="270" referrerpolicy="no-referrer"></span>')
+            # الصورة لا تحمل اسم القسم، فنضيف وسمًا واحدًا فقط
+            top = f'<span class="chip sec">{e(SECNAME[i["section"]])}</span>'
         out.append(f'<li><a class="cell" href="/news/{i["slug"]}/">{thumb}'
-                   f'<span class="cell-body"><span class="cell-top"><span class="chip sec">{e(SECNAME[i["section"]])}</span>'
+                   f'<span class="cell-body"><span class="cell-top">{top}'
                    f'<time datetime="{iso(i["dt"])}">{clock(i["dt"])}</time></span>'
                    f'<span class="cell-h">{e(i["headline"])}</span>'
                    + (f'<span class="cell-s">{e(i["standfirst"])}</span>' if i.get('standfirst') else '')
