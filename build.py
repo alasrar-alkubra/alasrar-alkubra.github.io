@@ -114,11 +114,15 @@ def live_wire(now):
                 continue
             seen.add(key)
             sec = D.classify(en['title'], en['desc'], en['cat'])
+            full = en.get('body') or ''
+            if len(full) < 250:
+                full = en['desc'] if len(en['desc']) > len(full) else full
+            paras = [p.strip() for p in re.split(r'(?<=[.؟!])\s+', full) if len(p.strip()) > 40]
             items.append({'id': 'l' + hashlib.sha1(en['link'].encode()).hexdigest()[:8],
                           'kind': 'text', 'section': sec, 'headline': en['title'],
                           'standfirst': first_sentence(en['desc']),
                           'source_name': name, 'source_url': en['link'], 'dt': en['dt'],
-                          'body': [en['desc']] if en['desc'] else [], 'sources': [],
+                          'body': paras[:40], 'body_chars': len(full), 'sources': [],
                           'video_id': None})
     print('feed contribution:', ', '.join('%s=%d' % kv for kv in sorted(contrib.items(), key=lambda kv: -kv[1])), file=sys.stderr)
     return items
@@ -164,6 +168,7 @@ def build_items():
     out = []
     for it in sorted(items, key=lambda x: x['dt'], reverse=True):
         it['src_all'] = [{'name': it['source_name'], 'url': it['source_url']}]
+        it['src_blocks'] = [{'name': it['source_name'], 'url': it['source_url'], 'paras': it.get('body') or []}]
         words = event_words(it['headline'])
         twin = None
         for prev in out:
@@ -176,6 +181,8 @@ def build_items():
         if twin is not None:
             if all(x['url'] != it['source_url'] for x in twin['src_all']):
                 twin['src_all'].append({'name': it['source_name'], 'url': it['source_url']})
+                twin['src_blocks'].append({'name': it['source_name'], 'url': it['source_url'],
+                                           'paras': it.get('body') or []})
             if it['source_url'] not in twin['sources'] and it['source_url'] != twin['source_url']:
                 twin['sources'].append(it['source_url'])
             continue
@@ -377,6 +384,28 @@ def main():
                 b += f'<p class="note" style="border:0;padding:0;margin:0 0 14px">العنوان على يوتيوب: {e(it["yt_title"])}</p>'
             for p in it['body'][:14]:
                 b += f'<p>{e(p)}</p>'
+        elif len(it.get('src_blocks') or []) > 1:
+            b += ('<p class="note" style="border:0;padding:0;margin:0 0 14px">'
+                  'جمعنا في هذه المادة ما نشرته ' + e('، '.join(x['name'] for x in it['src_blocks']))
+                  + ' عن الحدث نفسه، وكل فقرة منسوبة إلى من نشرها.</p>')
+            for blk in it['src_blocks']:
+                if not blk['paras']:
+                    continue
+                b += f'<h3 class="src-h">بحسب {e(blk["name"])}</h3>'
+                for p_ in blk['paras'][:12]:
+                    b += f'<p>{e(p_)}</p>'
+            if not any(blk['paras'] for blk in it['src_blocks']):
+                b += f'<p>{e(it["standfirst"] or it["headline"])}</p>'
+        elif it.get('body'):
+            tier = 'full' if it.get('body_chars', 0) >= 1200 else 'part'
+            for p_ in it['body'][:40]:
+                b += f'<p>{e(p_)}</p>'
+            if tier == 'full':
+                b += (f'<p class="note">النص الكامل منشور عند {e(it["source_name"])}، وننقله كما ورد دون تعديل في كلماته. '
+                      f'<a href="{e(it["source_url"])}" rel="nofollow noopener" target="_blank">اقرأه في موقعه</a>.</p>')
+            else:
+                b += (f'<p class="note">هذا ما نشرته {e(it["source_name"])} من تفاصيل، والبقية في المادة الأصلية. '
+                      f'<a href="{e(it["source_url"])}" rel="nofollow noopener" target="_blank">المادة كاملة</a>.</p>')
         else:
             b += f'<p>هذا موجز منشور بإسناد إلى {e(it["source_name"])}، والنص الكامل والتفاصيل في المادة الأصلية. الوكالة تنقل ما نشرته الجهة، ولا تضيف إليه معلومة لم ترد فيه.</p>'
         b += '</div>'
