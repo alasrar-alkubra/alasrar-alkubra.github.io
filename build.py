@@ -284,7 +284,8 @@ def main():
         home_blocks.append((slug, picks))
     ticker = [i for i in fresh if i['id'] not in used][:5]
     body = R.urgent_strip(ticker, NOW)
-    body += '<p class="freshnote">تُفحص المصادر آليًا كل خمس دقائق، ولا تُنشر الصفحة من جديد إلا إذا تغيّر المحتوى.</p>'
+    body += ('<p class="freshnote">تُفحص المصادر آليًا، ولا تُنشر الصفحة من جديد إلا إذا تغيّر المحتوى. '
+             'آخر فحص للمصادر: ' + clock(NOW) + ' بتوقيت القاهرة.</p>')
     body += '<div class="cols"><div class="lede">' + R.lead_block(lead, NOW, lead['dt'] >= fresh_cut)
     body += R.grid(secondary, NOW)
     for slug, picks in home_blocks:
