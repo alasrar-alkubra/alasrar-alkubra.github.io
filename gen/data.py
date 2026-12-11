@@ -85,14 +85,22 @@ KEY = [
 ]
 CATMAP = {'سياسة': 'siyasa', 'رياضة': 'riyada', 'اقتصاد': 'iqtisad', 'علوم': 'teknologia', 'موسوعة': 'tarikh', 'أخبار': ''}
 
+KEY_RX = [(sec, re.compile(pat)) for sec, pat in KEY]
+
+
 def classify(title, desc, hint=''):
-    text = title + ' ' + desc
     if hint in CATMAP and CATMAP[hint]:
         return CATMAP[hint]
-    for sec, pat in KEY:
-        if re.search(pat, text):
-            return sec
-    return 'alami'
+    text = title + ' ' + desc
+    score = {}
+    for sec, rx in KEY_RX:
+        n = len(rx.findall(text))
+        if not n:
+            continue
+        score[sec] = n + 2 * len(rx.findall(title))
+    if not score:
+        return 'alami'
+    return max(score.items(), key=lambda kv: kv[1])[0]
 
 def clean_paras(desc):
     lines = [l.strip() for l in re.split(r'\n+', desc or '')]
