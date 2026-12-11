@@ -64,27 +64,61 @@ def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets
 </head>
 <body>
 <a class="sr" href="#main">تجاوز إلى المحتوى</a>
-<header class="mast mast-np">
-  <div class="wrap np-util"><span class="np-date">{day(now)}</span><span class="np-dot">•</span><span class="np-upd">آخر تحديث {clock(SITE.get('last_change', now))}</span></div>
-  <div class="np-rule np-top"></div>
-  <div class="wrap np-mark">
-    <img class="np-icon" src="/assets/avatar-mark.png" alt="" width="52" height="52" aria-hidden="true">
-    <img class="np-word" src="/assets/wordmark-gold.svg" alt="{e(SITE['agency'])}" height="84" width="252">
+<header class="mast mast-bar">
+  <div class="wrap bar">
+    <a class="bar-btn" href="/search/" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
+    <a class="bar-mark" href="/"><img class="bar-disc" src="/assets/avatar-mark.png" alt="" width="44" height="44" aria-hidden="true"><img class="bar-word" src="/assets/wordmark-gold.svg" alt="{e(SITE['agency'])}" height="72" width="216"></a>
+    <button class="bar-btn" type="button" data-menu aria-label="الأقسام" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
-  <div class="np-strap">كل خبر بمصدره ووقته</div>
-  <div class="np-rule np-bottom"></div>
+  <div class="wrap bar-date"><span>{day(now)}</span><span class="bd-dot">•</span><span>آخر تحديث {clock(SITE.get('last_change', now))}</span></div>
 </header>
 '''
 
 
+
+ICONS = {
+ 'urgent': 'M13 2 4 14h6l-1 8 9-12h-6z',
+ 'misr': 'M3 20h18L12 4z',
+ 'mohafazat': 'M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z|M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+ 'hawadeth': 'M12 3 22 20H2z|M12 9v5|M12 17h.01',
+ 'fan': 'M9 18V6l10-2v12|M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0|M19 16a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0',
+ 'arabi': 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z|M3 12h18|M12 3c3 3 3 15 0 18|M12 3c-3 3-3 15 0 18',
+ 'alami': 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z|M3 12h18|M12 3v18',
+ 'iqtisad': 'M4 20V10|M10 20V4|M16 20v-7|M2 20h20',
+ 'siyasa': 'M3 10 12 4l9 6|M5 10v10|M19 10v10|M3 20h18',
+ 'riyada': 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z|M12 7v10|M7 12h10',
+ 'teknologia': 'M8 8h8v8H8z|M4 10V8h2|M18 8h2v2|M4 16v-2h2|M18 16h2v-2|M12 4v2|M12 18v2',
+ 'sihha': 'M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 7a4 4 0 0 1 7 3.5C19 15.6 12 20 12 20z',
+ 'tarikh': 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z|M12 7v5l3 2',
+ 'akhbar': 'M4 5h13v14H4z|M17 9h3v10H7|M7 9h6|M7 13h6',
+}
+
+
+def _icon(key, cls='ic'):
+    d = ICONS.get(key, ICONS['akhbar'])
+    parts = ''.join(f'<path d="{p}"/>' for p in d.split('|'))
+    return (f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{parts}</svg>')
+
 def nav(active, sections):
-    out = ['<nav class="secs" aria-label="الأقسام"><div class="wrap secs-in">']
-    out.append('<a class="live" href="/urgent/"%s>عاجل</a>' % (' aria-current="page"' if active == 'urgent' else ''))
+    out = ['<nav class="tiles" aria-label="الأقسام"><div class="wrap tiles-in">']
+    out.append('<a class="tile%s" href="/urgent/">%s<span>عاجل</span></a>'
+               % (' on' if active == 'urgent' else '', _icon('urgent')))
     for slug, name in NAV:
-        cur = ' aria-current="page"' if active == slug else ''
-        out.append(f'<a href="/section/{slug}/"{cur}>{e(name)}</a>')
+        cur = ' on' if active == slug else ''
+        out.append(f'<a class="tile{cur}" href="/section/{slug}/">{_icon(slug)}<span>{e(name)}</span></a>')
     out.append('</div></nav>')
+    out.append(drawer())
     return ''.join(out)
+
+
+def drawer():
+    links = ''.join(f'<a href="/section/{slug}/">{_icon(slug)}<span>{e(name)}</span></a>' for slug, name in NAV)
+    return ('<div class="drawer" id="drawer" hidden><div class="drawer-bg" data-close></div>'
+            '<aside class="drawer-panel" role="dialog" aria-label="كل الأقسام">'
+            '<div class="drawer-top"><b>الأقسام</b><button type="button" class="bar-btn" data-close aria-label="إغلاق">×</button></div>'
+            f'<nav class="drawer-list"><a href="/urgent/">{_icon("urgent")}<span>عاجل</span></a>{links}'
+            '<a href="/search/">' + _icon('akhbar') + '<span>بحث</span></a></nav></div></div>')
 
 
 def foot(now):
