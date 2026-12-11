@@ -196,6 +196,33 @@ def urgent_strip(items, now):
             f'<div class="tk-track">{rows}<a class="tk-all" href="/urgent/">كل العاجل</a></div></div>')
 
 
+def hero(items, now):
+    """شريط الخبر الأول: خمس مواد بصورها، وسم القسم، ونقاط أسفل الشريط."""
+    if not items:
+        return ''
+    slides = []
+    for n, it in enumerate(items):
+        if it.get('image'):
+            media = (f'<img src="{e(it["image"])}" alt="" width="800" height="450" loading="{"eager" if n == 0 else "lazy"}" '
+                     f'referrerpolicy="no-referrer">')
+        elif it['kind'] == 'video' and it.get('video_id'):
+            media = (f'<img src="https://i.ytimg.com/vi/{it["video_id"]}/hqdefault.jpg" alt="" width="800" height="450" '
+                     f'loading="lazy" referrerpolicy="no-referrer">')
+        else:
+            media = f'<span class="hero-tile tile-{it["section"]}">{e(SECNAME[it["section"]])}</span>'
+        chip = '' if it['section'] == 'akhbar' else f'<span class="chip hero-chip">{e(SECNAME[it["section"]])}</span>'
+        slides.append(f'<article class="hero-slide"><a class="hero-media" href="/news/{it["slug"]}/">{media}{chip}</a>'
+                      f'<h2><a href="/news/{it["slug"]}/">{e(it["headline"])}</a></h2>'
+                      f'<div class="hero-meta"><time datetime="{iso(it["dt"])}">{clock(it["dt"])}</time>'
+                      f'<span>·</span><a href="{e(it["source_url"])}" rel="nofollow noopener" target="_blank">{e(it["source_name"])}</a></div></article>')
+    on = ' class="on"'
+    dots = ''.join(
+        '<button type="button" data-i="%d" aria-label="الشريحة %s"%s></button>' % (n, ar(n + 1), on if n == 0 else '')
+        for n in range(len(items)))
+    return (f'<section class="hero" aria-label="أهم الأخبار"><div class="hero-track" data-hero>{"".join(slides)}</div>'
+            f'<div class="hero-dots">{dots}</div></section>')
+
+
 def grid(items, now):
     if not items:
         return ''
