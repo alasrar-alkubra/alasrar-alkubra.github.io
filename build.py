@@ -62,7 +62,6 @@ FEEDS = [
     (GN % 'youm7.com', 'اليوم السابع'),
     (GN % 'cnbcarabia.com', 'CNBC عربية'),
     (GN % 'yallakora.com', 'يلا كورة'),
-    (GN % 'arabi21.com', 'عربي ٢١'),
     (GN % 'al-sharq.com', 'الشرق'),
     (GN % 'spa.gov.sa', 'واس'),
     (GN % 'aleqt.com', 'الاقتصادية'),
@@ -101,6 +100,9 @@ def live_wire(now):
             if contrib.get(name, 0) >= PER_FEED_CAP:
                 break
             if (now - en['dt']).total_seconds() > 48 * 3600:
+                continue
+            # صفحات الأقسام والأرشيف التي قد تصل من جوجل كلقطة خبر: ليست أخبارًا
+            if re.search(r'(?:^|\s)(الصفحة|الدفعة|أرشيف|ارشيف)\s*[٠-٩0-9]+', en['title']):
                 continue
             # عناوين جوجل تنتهي باسم الموقع بعد شرطة: نزيلها
             t = en['title']
