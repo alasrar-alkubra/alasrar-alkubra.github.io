@@ -90,6 +90,26 @@ SEC_FEEDS = [
     (_gnq('youm7.com', 'حوادث'), 'اليوم السابع', 'hawadeth'),
     (_gnq('almasryalyoum.com', 'حوادث'), 'المصري اليوم', 'hawadeth'),
 ]
+# القسم المفروض لا يقبل إلا عنوانًا يخصّه: مطابقة جوجل الفضفاضة تجلب مواد ليست من القسم
+SEC_TERM = {
+    'fan': re.compile('فن|فنان|فنية|معرض|متحف|مزاد|لوحة|سينما|فيلم|مسلسل|مسرح|موسيقى|دراما|ممثل|أوبرا|جوجنهايم|سوثبي'),
+    'mohafazat': re.compile('محافظ|محافظة'),
+    'hawadeth': re.compile('حادث|حوادث|مصرع|إصابة|أصيب|ضبط|حبس|جريمة|حريق|غرق|النيابة|محكمة|جنح|جنايات|سجن|مخدرات|قتل|قتيل|مشاجرة'),
+}
+# القاعدة نفسها على كل الأقسام: العنوان نفسه يجب أن يحمل كلمة القسم، لا النص وحده
+for _sec, _pat in D.KEY:
+    SEC_TERM.setdefault(_sec, D._rx(_pat))
+
+
+def section_ok(sec, title):
+    """هل يحمل العنوان كلمة القسم؟ القسم العام (عالمي) هو المصب، فلا يُشترط له."""
+    if sec == 'alami':
+        return True
+    rx = SEC_TERM.get(sec)
+    if rx is not None and rx.search(title or ''):
+        return True
+    return sec == 'misr' and bool(D.egypt_subject(title or ''))
+
 # عناوين صفحات الأقسام نفسها التي تصل من جوجل كلقطة خبر: ليست أخبارًا
 DROP_TITLES = {'حوادث', 'حوادثومخالفات', 'أخبارالحوادثوالقضاء', 'فن', 'فنون', 'محافظات',
                'أخبارالمحافظات', 'ثقافة', 'أخبارفنية'}
@@ -152,12 +172,16 @@ def live_wire(now):
             en['title'] = t
             if re.sub(r'\W+', '', t) in DROP_TITLES:
                 continue
+            if force and force in SEC_TERM and not SEC_TERM[force].search(t):
+                continue
             contrib[capk] = contrib.get(capk, 0) + 1
             key = re.sub(r'\W+', '', en['title'])[:60]
             if key in seen:
                 continue
             seen.add(key)
             sec = force or D.classify(en['title'], en['desc'], en['cat'])
+            if force is None and not section_ok(sec, en['title']):
+                sec = 'alami'
             full = en.get('body') or ''
             if len(full) < 250:
                 full = en['desc'] if len(en['desc']) > len(full) else full
