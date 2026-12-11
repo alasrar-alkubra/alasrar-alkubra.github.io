@@ -104,7 +104,11 @@ def meta_line(it, now, fresh=False):
         bits.append('<span class="chip video">فيديو</span>')
     if hot:
         bits.append('<span class="chip live">عاجل</span>')
-    bits.append(f'<span class="src">{e(it["source_name"])}</span>')
+    srcs = it.get('src_all') or [{'name': it['source_name'], 'url': it['source_url']}]
+    if len(srcs) > 1:
+        bits.append('<span class="src">المصادر: ' + '، '.join(e(x['name']) for x in srcs[:3]) + '</span>')
+    else:
+        bits.append(f'<span class="src">{e(it["source_name"])}</span>')
     bits.append(f'<span class="dot">·</span><span>{rel(it["dt"], now)}</span>')
     bits.append(f'<span class="dot">·</span><span>{e(SECNAME[it["section"]])}</span>')
     return '<div class="meta">' + ''.join(bits) + '</div>'
