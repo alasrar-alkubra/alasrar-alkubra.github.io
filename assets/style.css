@@ -271,3 +271,27 @@ footer.site .fine{margin-top:20px;line-height:1.95;border-top:1px solid var(--li
 .home-sec .sec-bar h2 a{color:var(--ink);text-decoration:none}
 .home-sec .sec-more{font-size:12px;color:var(--ink3);text-decoration:none;white-space:nowrap}
 .home-sec .wire>li:first-child{padding-top:18px}
+
+/* ===== صفوف البوابات: صورة مصغّرة + وسم قسم + عنوان سطرين + وقت ===== */
+.wire{list-style:none;margin:0;padding:0}
+.wire>li.row{border-bottom:1px solid var(--line);padding:11px 0;margin:0}
+.wire>li.row:last-child{border-bottom:0}
+.wire>li.row>a{display:flex;gap:11px;align-items:flex-start;text-decoration:none;color:inherit}
+.row-thumb{flex:none;width:104px;height:78px;border-radius:6px;overflow:hidden;display:block;background:var(--paper2,#f2efe9)}
+.row-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.row-thumb.tile{display:flex;align-items:center;justify-content:center}
+.row-thumb.tile>span{font-family:var(--kufi);font-size:12px;color:rgba(255,255,255,.92)}
+.row-txt{min-width:0;display:block;flex:1}
+.pill{display:inline-block;font-size:10.5px;line-height:1;padding:4px 7px;border-radius:4px;background:rgba(141,103,18,.10);color:var(--accent);font-weight:600;margin-bottom:6px}
+.new{display:inline-block;font-size:10px;line-height:1;padding:4px 6px;border-radius:4px;background:var(--accent);color:#fff;margin-inline-start:5px;margin-bottom:6px}
+.wire h2{font-size:17px;line-height:1.45;font-weight:700;margin:0 0 6px}
+.wire h2 a{color:var(--ink);text-decoration:none}
+.wire time{font-size:11.5px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.wire p.s{display:none}
+
+/* صورة الخبر الأول */
+.lead-fig{margin:0 0 10px}
+.lead-fig img{display:block;width:100%;height:auto;border-radius:6px;object-fit:cover;aspect-ratio:16/9}
+.lead-fig figcaption{font-size:10.5px;color:var(--ink3);margin-top:5px}
+.lead-fig figcaption a{color:var(--ink3);text-decoration:none;border-bottom:1px dotted var(--line2)}
+.cell-thumb img{width:100%;height:100%;object-fit:cover;display:block}
