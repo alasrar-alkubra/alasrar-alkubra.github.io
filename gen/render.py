@@ -127,11 +127,20 @@ def meta_line(it, now, fresh=False):
 
 
 def item_li(it, now, fresh=False):
-    cls = ' class="fresh"' if fresh else ''
-    s = f'<li{cls}>{meta_line(it, now, fresh)}<h2><a href="/news/{it["slug"]}/">{e(it["headline"])}</a></h2>'
-    if it.get('standfirst'):
-        s += f'<p class="s">{e(it["standfirst"])}</p>'
-    return s + '</li>'
+    """صف خبري على طريقة البوابات: صورة مصغّرة، وسم القسم، عنوان سطرين، والوقت."""
+    sec = SECNAME[it['section']]
+    thumb = (f'<span class="row-thumb tile tile-{it["section"]}"><span>{e(sec)}</span></span>')
+    if it.get('image'):
+        thumb = (f'<span class="row-thumb"><img src="{e(it["image"])}" alt="" loading="lazy" '
+                 f'width="208" height="156" referrerpolicy="no-referrer"></span>')
+    elif it['kind'] == 'video' and it.get('video_id'):
+        thumb = (f'<span class="row-thumb"><img src="https://i.ytimg.com/vi/{it["video_id"]}/hqdefault.jpg" '
+                 f'alt="" loading="lazy" width="200" height="112" referrerpolicy="no-referrer"></span>')
+    fresh_chip = ''
+    return (f'<li class="row"><a href="/news/{it["slug"]}/">{thumb}'
+            f'<span class="row-txt"><span class="pill">{e(sec)}</span>{fresh_chip}'
+            f'<h2>{e(it["headline"])}</h2>'
+            f'<time datetime="{iso(it["dt"])}">{clock(it["dt"])} · {e(it["source_name"])}</time></span></a></li>')
 
 
 def video_figure(it):
@@ -147,7 +156,11 @@ def video_figure(it):
 
 def lead_block(it, now, fresh=True):
     body = meta_line(it, now, fresh)
-    if it['kind'] == 'video':
+    if it.get('image'):
+        body += (f'<figure class="lead-fig"><img src="{e(it["image"])}" alt="" width="800" height="450" '
+                 f'loading="eager" referrerpolicy="no-referrer">'
+                 f'<figcaption>الصورة: <a href="{e(it["source_url"])}" rel="nofollow noopener" target="_blank">{e(it["source_name"])}</a></figcaption></figure>')
+    elif it['kind'] == 'video':
         body += video_figure(it)
     body += f'<h1><a href="/news/{it["slug"]}/">{e(it["headline"])}</a></h1>'
     if it.get('standfirst'):
@@ -189,7 +202,11 @@ def grid(items, now):
     for i in items:
         thumb = (f'<span class="cell-thumb tile tile-{i["section"]}"><span>{e(SECNAME[i["section"]])}</span></span>')
         top = ''
-        if i['kind'] == 'video' and i.get('video_id'):
+        if i.get('image'):
+            thumb = (f'<span class="cell-thumb"><img src="{e(i["image"])}" alt="" loading="lazy" '
+                     f'width="480" height="270" referrerpolicy="no-referrer"></span>')
+            top = f'<span class="chip sec">{e(SECNAME[i["section"]])}</span>'
+        elif i['kind'] == 'video' and i.get('video_id'):
             thumb = (f'<span class="cell-thumb"><img src="https://i.ytimg.com/vi/{i["video_id"]}/hqdefault.jpg" '
                      f'alt="" loading="lazy" width="480" height="270" referrerpolicy="no-referrer"></span>')
             # الصورة لا تحمل اسم القسم، فنضيف وسمًا واحدًا فقط
