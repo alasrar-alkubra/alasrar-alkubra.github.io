@@ -97,6 +97,32 @@ def _rx(pat):
 
 KEY_RX = [(sec, _rx(pat)) for sec, pat in KEY]
 EGYPT = _rx('مصر|القاهرة|الجيزة|الإسكندرية|السيسي|مدبولي|الأزهر|النيل|السد العالي|سيناء|الصعيد|الدلتا|المحافظات|التموين|المصريين|مصري')
+# مصر تكون موضوع الخبر لا مجرد كلمة عابرة: نبدأ بمصر، أو يقع الحدث فيها، أو تكون الجهة مصرية
+EGYPT_HEAD = re.compile(r'^\s*(مصر|المصريون|المصري|القاهرة|الإسكندرية|الجيزة|السيسي|مدبولي|الأزهر)')
+EGYPT_PLACE = re.compile(r'(?:^|[\s،:.])(في مصر|بمصر|داخل مصر|أنحاء مصر)(?:[\s،:.]|$)')
+EGYPT_INST = re.compile(r'المصرية|السيسي|مدبولي|الأزهر|السد العالي|النيابة العامة|وزارة الداخلية')
+FOREIGN_PLACE = re.compile(r'إيران|أوكرانيا|روسيا|الصين|أمريكا|الولايات المتحدة|فرنسا|تركيا|إسرائيل|السعودية|الإمارات|قطر|الكويت|اليمن|سوريا|لبنان|العراق|ليبيا|تونس|الجزائر|المغرب|السودان|بريطانيا|ألمانيا|الهند|باكستان|أفغانستان|فلسطين|غزة|اليابان|كوريا|إيطاليا|إسبانيا|نيجيريا|إثيوبيا|النيجر|مالي|الصومال')
+
+
+FOREIGN_HERE = re.compile(r'(?:في|ب|داخل|إلى)\s+(?:' + FOREIGN_PLACE.pattern + r')')
+EGYPT_WORD = re.compile(r'(?:^|[\s«"\'\-(])مصر(?:[\s»"\'\-):،.]|$)')
+EGYPT_ADJ = re.compile(r'مصري|مصرية|المصري|المصرية|المصريون|مصرياً|مصريا')
+
+
+def egypt_subject(title):
+    """مصر موضوع الخبر: تبدأ به، أو يقع الحدث فيها، أو تكون فاعلة/صاحبة الشأن، لا مجرد ذكر."""
+    t = (title or '').strip()
+    if not t:
+        return False
+    if EGYPT_HEAD.match(t) or EGYPT_PLACE.search(t):
+        return True
+    mentions = bool(EGYPT_WORD.search(t) or EGYPT_ADJ.search(t) or EGYPT_INST.search(t))
+    if not mentions:
+        return False
+    # ذكر مصر مع بلد أجنبي آخر في العنوان، ومصر ليست البداية ولا مكان الحدث: الخبر عن غيرها
+    if FOREIGN_PLACE.search(t) and not EGYPT_PLACE.search(t):
+        return False
+    return True
 HIST = _rx('تاريخ|نابليون|حضارة|القرن|آثار|متحف|مومياء|قديما|قديماً|الحملة الفرنسية')
 
 
@@ -113,8 +139,12 @@ def classify(title, desc, hint=''):
     if HIST.search(title):
         return 'tarikh'
     best = max(score.items(), key=lambda kv: kv[1])[0] if score else 'alami'
-    if EGYPT.search(title) and best not in ('riyada', 'tarikh'):
+    if egypt_subject(title) and best not in ('riyada', 'tarikh'):
         return 'misr'
+    if best == 'misr':
+        # مجرد ذكر مصر لا يكفي: نُعيد الخبر إلى قسمه الحقيقي
+        score.pop('misr', None)
+        best = max(score.items(), key=lambda kv: kv[1])[0] if score else ('alami' if FOREIGN_PLACE.search(title or '') else 'arabi')
     return best
 
 def clean_paras(desc):
