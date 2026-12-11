@@ -139,14 +139,14 @@ def build_items():
 
 def article_jsonld(it):
     url = BASE + '/news/' + it['slug'] + '/'
-    img = ('https://i.ytimg.com/vi/%s/maxresdefault.jpg' % it['video_id']) if it['kind'] == 'video' else BASE + '/assets/og.png'
+    img = ('https://i.ytimg.com/vi/%s/maxresdefault.jpg' % it['video_id']) if it['kind'] == 'video' else BASE + '/assets/og-final.png'
     d = {'@context': 'https://schema.org', '@type': 'NewsArticle', 'headline': it['headline'][:110],
          'description': it['standfirst'][:200], 'datePublished': iso(it['dt']), 'dateModified': iso(NOW),
          'inLanguage': 'ar', 'url': url, 'mainEntityOfPage': {'@type': 'WebPage', '@id': url},
          'isAccessibleForFree': True, 'articleSection': SEC_NAME[it['section']],
          'author': {'@type': 'Organization', 'name': R.SITE['agency'], 'url': BASE},
          'publisher': {'@type': 'NewsMediaOrganization', 'name': R.SITE['agency'], 'url': BASE,
-                       'logo': {'@type': 'ImageObject', 'url': BASE + '/assets/logo.png', 'width': 512, 'height': 512}},
+                       'logo': {'@type': 'ImageObject', 'url': BASE + '/assets/pwa-512.png', 'width': 512, 'height': 512}},
          'image': [img], 'isBasedOn': it['source_url'],
          'citation': {'@type': 'CreativeWork', 'name': it['source_name'], 'url': it['source_url']}}
     bc = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
@@ -160,7 +160,7 @@ def article_jsonld(it):
 def org_jsonld():
     d = {'@context': 'https://schema.org', '@type': 'NewsMediaOrganization', 'name': R.SITE['agency'],
          'alternateName': R.SITE['name'], 'url': BASE, 'description': R.SITE['desc'], 'inLanguage': 'ar',
-         'logo': {'@type': 'ImageObject', 'url': BASE + '/assets/logo.png', 'width': 512, 'height': 512},
+         'logo': {'@type': 'ImageObject', 'url': BASE + '/assets/pwa-512.png', 'width': 512, 'height': 512},
          'sameAs': [D.YT_URL], 'publishingPrinciples': BASE + '/standards/',
          'correctionsPolicy': BASE + '/corrections/', 'masthead': BASE + '/about/',
          'contactPoint': {'@type': 'ContactPoint', 'contactType': 'التصحيحات والتنبيهات',
@@ -222,6 +222,16 @@ def main():
         shutil.copy(f, os.path.join(DIST, 'assets', os.path.basename(f)))
     for f in glob.glob(os.path.join(ROOT, 'assets/fonts/*.woff2')):
         shutil.copy(f, os.path.join(DIST, 'assets/fonts', os.path.basename(f)))
+    # أسماء مستقرة للأصول: المستودع يخزّن الملفات بأرقام، والموقع يطلب أسماء نظيفة
+    aliases = {'21-manifest.webmanifest': 'manifest.webmanifest', '20-og-final.png': 'og-final.png',
+               '18-pwa-512.png': 'pwa-512.png', '19-icon-mark.svg': 'icon-mark.svg',
+               '11-wordmark.svg': 'wordmark.svg', '13-favicon.ico': 'favicon.ico',
+               '17-apple-touch-icon.png': 'apple-touch-icon.png'}
+    for src_name, dst_name in aliases.items():
+        src_path = os.path.join(ROOT, 'assets', src_name)
+        dst_path = os.path.join(DIST, 'assets', dst_name)
+        if os.path.exists(src_path) and not os.path.exists(dst_path):
+            shutil.copy(src_path, dst_path)
 
     # الرئيسية: أخبار اليوم أولًا. لا خبر قديم في القمة.
     today = NOW.date()
@@ -298,7 +308,7 @@ def main():
             b += '<section class="related"><h2>مواد أخرى في ' + e(SEC_NAME[it['section']]) + '</h2><ul class="wire">'
             b += ''.join(R.item_li(x, NOW) for x in rel_items) + '</ul></section>'
         b += '</article>'
-        img = ('https://i.ytimg.com/vi/%s/hqdefault.jpg' % it['video_id']) if it['kind'] == 'video' else '/assets/og.png'
+        img = ('https://i.ytimg.com/vi/%s/hqdefault.jpg' % it['video_id']) if it['kind'] == 'video' else '/assets/og-final.png'
         write('news/%s/index.html' % it['slug'],
               R.page(it['headline'] + ' | ' + R.SITE['agency'], (it['standfirst'] or it['headline'])[:155],
                      '/news/%s/' % it['slug'], b, NOW, sections, it['section'],
