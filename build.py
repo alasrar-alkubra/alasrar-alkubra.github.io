@@ -560,6 +560,19 @@ def main():
               R.page(f'{name} — أخبار {name} | ' + R.SITE['agency'], pages['sections'][slug]['desc'],
                      '/section/%s/' % slug, sbody, NOW, sections, slug))
 
+    # البحث: فهرس ثابت وصفحة بحث
+    idx = [{'t': it['headline'], 'u': '/news/%s/' % it['slug'], 'd': clock(it['dt']),
+            'n': SEC_NAME.get(it['section'], '')} for it in items]
+    os.makedirs(os.path.join(DIST, 'assets'), exist_ok=True)
+    json.dump(idx, open(os.path.join(DIST, 'assets/search-index.json'), 'w', encoding='utf-8'),
+              ensure_ascii=False)
+    sbody = ('<div class="section-head"><div class="kicker">بحث</div><h1>ابحث في الوكالة</h1>'
+             '<p>ابحث في كل مادة منشورة بالعنوان. النتائج تحمل وقت النشر وقسم المادة.</p></div>'
+             '<div class="search-in"><input id="q" type="search" placeholder="اكتب كلمة من العنوان" '
+             'aria-label="ابحث في العناوين" autocomplete="off"></div>'
+             '<div id="resbox" hidden><p class="note">النتائج</p><ul class="search-results" id="res"></ul></div>')
+    write('search/index.html', R.page('بحث — ' + R.SITE['agency'], 'ابحث في كل مواد وكالة الأسرار الكبرى بالعنوان.', '/search/', sbody, NOW, sections, ''))
+
     # صفحات المواد
     for it in items:
         rel_items = [x for x in sections[it['section']] if x['id'] != it['id']][:4]
