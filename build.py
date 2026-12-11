@@ -22,6 +22,14 @@ SEC_SLUG = {'مصر': 'misr', 'عربي': 'arabi', 'عالمي': 'alami', 'اق�
 SEC_NAME = {v: k for k, v in SEC_SLUG.items()}
 
 pages = json.load(open(os.path.join(ROOT, 'content/pages.json'), encoding='utf-8'))
+# أقسام أُضيفت في الكود: إن غاب وصفها من pages.json نضع وصفها هنا بدل أن يفشل البناء
+SEC_DEFAULTS = {
+    'mohafazat': {'name': 'محافظات', 'desc': 'ما يجري في محافظات مصر: قرارات المحافظين، الخدمات، الأسعار المحلية، والتعليم والصحة خارج القاهرة.'},
+    'hawadeth': {'name': 'حوادث', 'desc': 'الحوادث والجنايات كما تعلنها الجهات والمصادر: تفاصيل الواقعة، وما قررته النيابة أو المحكمة.'},
+    'fan': {'name': 'فن', 'desc': 'الفنون في مصر والعالم العربي: معارض ومتاحف ومزادات، سينما ودراما ومسرح وموسيقى.'},
+}
+for _k, _v in SEC_DEFAULTS.items():
+    pages['sections'].setdefault(_k, _v)
 curated = json.load(open(os.path.join(ROOT, 'content/curated.json'), encoding='utf-8'))
 
 
