@@ -163,6 +163,12 @@ def event_words(title):
     return {w for w in t.split() if len(w) > 2 and w not in STOP}
 
 
+def egypt_items(items):
+    """مصدر واحد للحقيقة: كل خبر مصري، أيًا كان قسمه التحريري، عدا الرياضة."""
+    return [i for i in items if i['section'] != 'riyada'
+            and (i['section'] == 'misr' or D.EGYPT.search(i['headline'] or ''))]
+
+
 def article_jsonld(it):
     url = BASE + '/news/' + it['slug'] + '/'
     img = ('https://i.ytimg.com/vi/%s/maxresdefault.jpg' % it['video_id']) if it['kind'] == 'video' else BASE + '/assets/og-final.png'
@@ -270,12 +276,7 @@ def main():
     used = {lead['id']} | {i['id'] for i in secondary}
     home_blocks = []
     for slug in ('misr', 'arabi', 'alami'):
-        if slug == 'misr':
-            # مصر أولًا: كل خبر مصري مهما كان قسمه التحريري، عدا الرياضة
-            lst = [i for i in items if i['section'] != 'riyada'
-                   and (i['section'] == 'misr' or D.EGYPT.search(i['headline'] or ''))]
-        else:
-            lst = sections.get(slug, [])
+        lst = egypt_items(items) if slug == 'misr' else sections.get(slug, [])
         picks = [i for i in sorted(lst, key=lambda x: x['dt'], reverse=True) if i['id'] not in used][:6]
         if not picks:
             continue
@@ -283,7 +284,7 @@ def main():
         home_blocks.append((slug, picks))
     ticker = [i for i in fresh if i['id'] not in used][:5]
     body = R.urgent_strip(ticker, NOW)
-    body += '<p class="freshnote">تُفحص المصادر آليًا كل خمس دقائق، ولا تُنشر الصفحة من جديد إلا إذا تغيّر المحتوى. آخر خبر منشور: ' + clock(items[0]['dt']) + '.</p>'
+    body += '<p class="freshnote">تُفحص المصادر آليًا كل خمس دقائق، ولا تُنشر الصفحة من جديد إلا إذا تغيّر المحتوى.</p>'
     body += '<div class="cols"><div class="lede">' + R.lead_block(lead, NOW, lead['dt'] >= fresh_cut)
     body += R.grid(secondary, NOW)
     for slug, picks in home_blocks:
@@ -302,7 +303,7 @@ def main():
 
     # الأقسام
     for slug, name in R.NAV:
-        lst = sections.get(slug, [])
+        lst = egypt_items(items) if slug == 'misr' else sections.get(slug, [])
         sbody = f'<div class="section-head"><div class="kicker">قسم</div><h1>{e(name)}</h1><p>{e(pages["sections"][slug]["desc"])}</p></div>'
         if lst:
             sbody += R.lead_block(lst[0], NOW, lst[0]['dt'] >= fresh_cut)
