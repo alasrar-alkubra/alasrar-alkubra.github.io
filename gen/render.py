@@ -98,18 +98,17 @@ def foot(now):
 
 
 def meta_line(it, now, fresh=False):
-    hot = (now - it['dt']) < datetime.timedelta(minutes=90)
+    age = now - it['dt']
     bits = [f'<time datetime="{iso(it["dt"])}">{clock(it["dt"])}</time>']
     if it['kind'] == 'video':
         bits.append('<span class="chip video">فيديو</span>')
-    if hot:
-        bits.append('<span class="chip live">عاجل</span>')
     srcs = it.get('src_all') or [{'name': it['source_name'], 'url': it['source_url']}]
     if len(srcs) > 1:
         bits.append('<span class="src">المصادر: ' + '، '.join(e(x['name']) for x in srcs[:3]) + '</span>')
     else:
         bits.append(f'<span class="src">{e(it["source_name"])}</span>')
-    bits.append(f'<span class="dot">·</span><span>{rel(it["dt"], now)}</span>')
+    if age < datetime.timedelta(hours=1):
+        bits.append(f'<span class="dot">·</span><span>{rel(it["dt"], now)}</span>')
     bits.append(f'<span class="dot">·</span><span>{e(SECNAME[it["section"]])}</span>')
     bits = [b for b in bits if b and b.strip() and 'dot' not in b or b.strip() == '']
     # لا فواصل معلّقة: نقطة لا يتبعها شيء تُحذف
