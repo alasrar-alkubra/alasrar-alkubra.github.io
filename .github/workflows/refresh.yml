@@ -1,26 +1,49 @@
 name: refresh
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "*/5 * * * *"
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 concurrency:
-  group: refresh
+  group: pages
   cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Build the wire
+      - name: Build the wire from live sources
         run: python3 build.py
-      - name: Commit if changed
+      - name: Deploy only when the wire changed
+        id: diff
         run: |
-          git config user.name "alasrar wire"
-          git config user.email "ft0t60@mail.instinct.com"
-          git add -A docs
-          if git diff --cached --quiet; then echo "no change"; else git commit -m "wire refresh $(date -u +%Y-%m-%dT%H:%MZ)"; git push; fi
+          new=$(python3 -c "import json;print(json.load(open('docs/wire-state.json'))['hash'])")
+          old=$(curl -fsS --max-time 20 https://ft0t60-agent.github.io/wire-state.json | python3 -c "import sys,json;print(json.load(sys.stdin).get('hash',''))" || true)
+          echo "built=$new live=$old"
+          if [ "$new" = "$old" ]; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/configure-pages@v5
+        if: steps.diff.outputs.changed == 'true'
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.diff.outputs.changed == 'true'
+        with:
+          path: docs
+  deploy:
+    needs: build
+    if: needs.build.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
