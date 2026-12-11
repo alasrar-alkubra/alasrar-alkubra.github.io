@@ -339,7 +339,7 @@ footer.site .fine{margin-top:20px;line-height:1.95;border-top:1px solid var(--li
 .bar-date{display:flex;justify-content:center;gap:7px;font-size:10.5px;color:var(--ink3);padding:0 0 7px;font-variant-numeric:tabular-nums}
 .bd-dot{color:var(--line2)}
 .tiles{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-.tiles-in{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 0}
+.tiles-in{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 18px;scroll-padding-inline:18px;margin-inline:auto}
 .tiles-in::-webkit-scrollbar{display:none}
 .tile{flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:66px;padding:8px 6px 7px;border-radius:10px;text-decoration:none;color:var(--ink2);background:var(--paper-2)}
 .tile svg{width:22px;height:22px}
