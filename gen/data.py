@@ -85,7 +85,15 @@ KEY = [
 ]
 CATMAP = {'سياسة': 'siyasa', 'رياضة': 'riyada', 'اقتصاد': 'iqtisad', 'علوم': 'teknologia', 'موسوعة': 'tarikh', 'أخبار': ''}
 
-KEY_RX = [(sec, re.compile(pat)) for sec, pat in KEY]
+def _rx(pat):
+    parts = [p for p in pat.split('|') if p]
+    pre = '(?:ال|وال|بال|لل|و|ب|ل|ف|ك)?'
+    return re.compile('|'.join('(?<![\\w])' + pre + p + '(?![\\w])' for p in parts))
+
+
+KEY_RX = [(sec, _rx(pat)) for sec, pat in KEY]
+EGYPT = _rx('مصر|القاهرة|الجيزة|الإسكندرية|السيسي|مدبولي|الأزهر|النيل|السد العالي|سيناء|الصعيد|الدلتا|المحافظات|التموين|المصريين|مصري')
+HIST = _rx('تاريخ|نابليون|حضارة|القرن|آثار|متحف|مومياء|قديما|قديماً|الحملة الفرنسية')
 
 
 def classify(title, desc, hint=''):
@@ -98,9 +106,12 @@ def classify(title, desc, hint=''):
         if not n:
             continue
         score[sec] = n + 2 * len(rx.findall(title))
-    if not score:
-        return 'alami'
-    return max(score.items(), key=lambda kv: kv[1])[0]
+    if HIST.search(title):
+        return 'tarikh'
+    best = max(score.items(), key=lambda kv: kv[1])[0] if score else 'alami'
+    if EGYPT.search(title) and best not in ('riyada', 'tarikh'):
+        return 'misr'
+    return best
 
 def clean_paras(desc):
     lines = [l.strip() for l in re.split(r'\n+', desc or '')]
