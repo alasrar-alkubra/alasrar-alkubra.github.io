@@ -9,6 +9,7 @@ SITE = {
     'agency': 'وكالة الأسرار الكبرى للأنباء',
     'base': 'https://alasrar-alkubra.surge.sh',
     'desc': 'وكالة أنباء عربية مستقلة: موجز أخبار على مدار اليوم، كل مادة بمصدرها ووقتها.',
+    'lockup': False,
 }
 
 NAV = [('misr', 'مصر'), ('arabi', 'عربي'), ('alami', 'عالمي'), ('iqtisad', 'اقتصاد'),
@@ -55,13 +56,13 @@ def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets
 </head>
 <body>
 <a class="sr" href="#main">تجاوز إلى المحتوى</a>
-<header class="mast">
+<header class="mast{" lockup" if SITE.get("lockup") else ""}">
   <div class="wrap mast-in">
     <a class="brand" href="/">
       <img src="/assets/logo.png" alt="{e(SITE['name'])}" width="38" height="38">
       <span class="brand-txt"><span class="brand-name">{e(SITE['name'])}</span><span class="brand-sub">وكالة أنباء</span></span>
     </a>
-    <div class="mast-meta"><span class="lbl">آخر تحديث</span> <span class="now">{clock(now)}</span><br><span class="lbl">{day(now)} بتوقيت القاهرة</span></div>
+    <div class="mast-meta"><span class="lbl">آخر خبر</span> <span class="now">{clock(SITE.get('newest', now))}</span><br><span class="lbl">تحديث الصفحة {clock(SITE.get('last_change', now))} · {day(now)}</span></div>
   </div>
 </header>
 '''
@@ -71,8 +72,6 @@ def nav(active, sections):
     out = ['<nav class="secs" aria-label="الأقسام"><div class="wrap secs-in">']
     out.append('<a class="live" href="/urgent/"%s>عاجل</a>' % (' aria-current="page"' if active == 'urgent' else ''))
     for slug, name in NAV:
-        if slug not in sections:
-            continue
         cur = ' aria-current="page"' if active == slug else ''
         out.append(f'<a href="/section/{slug}/"{cur}>{e(name)}</a>')
     out.append('</div></nav>')
@@ -124,8 +123,8 @@ def video_figure(it):
 </figure>'''
 
 
-def lead_block(it, now):
-    body = meta_line(it, now, fresh=True)
+def lead_block(it, now, fresh=True):
+    body = meta_line(it, now, fresh)
     if it['kind'] == 'video':
         body += video_figure(it)
     body += f'<h1><a href="/news/{it["slug"]}/">{e(it["headline"])}</a></h1>'
@@ -134,24 +133,92 @@ def lead_block(it, now):
     return f'<section class="lead" aria-label="الخبر الأول">{body}</section>'
 
 
+def tier2(items, now):
+    if not items:
+        return ''
+    lis = ''.join(f'<li>{meta_line(i, now)}<h2><a href="/news/{i["slug"]}/">{e(i["headline"])}</a></h2>'
+                  + (f'<p>{e(i["standfirst"])}</p>' if i.get('standfirst') else '') + '</li>' for i in items)
+    return f'<ul class="tier2">{lis}</ul>'
+
+
+def video_block(it, now):
+    if not it:
+        return ''
+    return (f'<section class="vblock" aria-label="فيديو">'
+            + video_figure(it)
+            + meta_line(it, now)
+            + f'<h2><a href="/news/{it["slug"]}/">{e(it["headline"])}</a></h2>'
+            + (f'<p>{e(it["standfirst"])}</p>' if it.get('standfirst') else '')
+            + '</section>')
+
+
 def urgent_strip(items, now):
     if not items:
         return ''
-    rows = ''.join(f'<li><time datetime="{iso(i["dt"])}">{clock(i["dt"])}</time><a href="/news/{i["slug"]}/">{e(i["headline"])}</a></li>' for i in items)
-    return f'''<section class="urgent" aria-label="عاجل"><div class="urgent-head"><span class="tag">عاجل</span><a class="more" href="/urgent/" style="margin:0;border:0;font-size:12px">كل العاجل</a></div>
-<ul class="urgent-list">{rows}</ul></section>'''
+    rows = ''.join(f'<a href="/news/{i["slug"]}/"><time>{clock(i["dt"])}</time>{e(i["headline"])}</a><span class="tk-sep">•</span>' for i in items)
+    return (f'<div class="ticker" aria-label="عاجل"><span class="tag">عاجل</span>'
+            f'<div class="tk-track">{rows}<a class="tk-all" href="/urgent/">كل العاجل</a></div></div>')
 
 
-def aside(sections, counts, now, extra=''):
+def grid(items, now):
+    if not items:
+        return ''
+    out = []
+    for i in items:
+        thumb = ''
+        if i['kind'] == 'video' and i.get('video_id'):
+            thumb = (f'<span class="cell-thumb"><img src="https://i.ytimg.com/vi/{i["video_id"]}/hqdefault.jpg" '
+                     f'alt="" loading="lazy" width="480" height="270" referrerpolicy="no-referrer"></span>')
+        out.append(f'<li><a class="cell" href="/news/{i["slug"]}/">{thumb}'
+                   f'<span class="cell-body"><span class="cell-top"><span class="chip sec">{e(SECNAME[i["section"]])}</span>'
+                   f'<time datetime="{iso(i["dt"])}">{clock(i["dt"])}</time></span>'
+                   f'<span class="cell-h">{e(i["headline"])}</span>'
+                   + (f'<span class="cell-s">{e(i["standfirst"])}</span>' if i.get('standfirst') else '')
+                   + '</span></a></li>')
+    return f'<ul class="grid">{"".join(out)}</ul>'
+
+
+def mobile_videos(items, limit=3):
+    vids = [i for i in items if i['kind'] == 'video'][:limit]
+    if not vids:
+        return ''
+    cards = ''.join(
+        f'<li><a href="/news/{i["slug"]}/"><img src="https://i.ytimg.com/vi/{i["video_id"]}/hqdefault.jpg" alt="" '
+        f'loading="lazy" width="480" height="270" referrerpolicy="no-referrer"><span class="vh">{e(i["headline"])}</span>'
+        f'<time datetime="{iso(i["dt"])}">{clock(i["dt"])} · {e(SECNAME[i["section"]])}</time></a></li>' for i in vids)
+    return f'<section class="mvids"><h2>أحدث الفيديوهات</h2><ul class="vids">{cards}</ul></section>'
+
+
+def mostwatched(items, limit=5):
+    vids = [i for i in items if i['kind'] == 'video' and i.get('views')]
+    vids.sort(key=lambda i: i['views'], reverse=True)
+    if not vids:
+        return ''
+    lis = ''.join(f'<li><a href="/news/{i["slug"]}/">{e(i["headline"][:70])}</a><span>{ar(i["views"])}</span></li>' for i in vids[:limit])
+    return f'<h2>الأكثر مشاهدة على القناة</h2><ul class="mostviewed">{lis}</ul>'
+
+
+def latest_videos(items, limit=3):
+    vids = [i for i in items if i['kind'] == 'video'][:limit]
+    if not vids:
+        return ''
+    cards = ''.join(
+        f'<li><a href="/news/{i["slug"]}/"><img src="https://i.ytimg.com/vi/{i["video_id"]}/hqdefault.jpg" alt="" '
+        f'loading="lazy" width="480" height="270" referrerpolicy="no-referrer"><span class="vh">{e(i["headline"])}</span>'
+        f'<time datetime="{iso(i["dt"])}">{clock(i["dt"])} · {e(SECNAME[i["section"]])}</time></a></li>' for i in vids)
+    return f'<h2>أحدث الفيديوهات</h2><ul class="vids">{cards}</ul>'
+
+
+def aside(sections, counts, now, most='', vids=''):
     lis = ''.join(f'<li><a href="/section/{s}/">{e(n)}</a><span>{ar(counts[s])}</span></li>' for s, n in NAV if s in sections)
     return f'''<aside class="aside" aria-label="أقسام وروابط">
 <h2>الأقسام</h2><ul>{lis}</ul>
 <div class="box"><p>وكالة أنباء عربية: كل مادة بمصدرها ووقتها، والأرقام بسنتها. الفيديو إضافة، والنص هو الأصل.</p><a href="/about/">عن الوكالة</a></div>
-<h2>الالتزام</h2><ul>
+{most}{vids}<h2>الالتزام</h2><ul>
 <li><a href="/standards/">المعايير التحريرية</a></li>
 <li><a href="/corrections/">سجل التصحيحات</a></li>
 <li><a href="/contact/">أرسل تصحيحًا</a></li>
-</ul>{extra}</aside>'''
+</ul></aside>'''
 
 
 def page(title, desc, path, body, now, sections, active, jsonld='', og_type='website', og_image='/assets/og.png', noindex=False):
