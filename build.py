@@ -188,7 +188,11 @@ def main():
     fresh_cut = NOW - datetime.timedelta(hours=8)
     fresh = [i for i in items if i['dt'] >= fresh_cut]
     # بصمة المحتوى: لا ننشر إلا إذا تغيّر الخبر فعلاً
-    digest = hashlib.sha1('|'.join(f"{i['id']}:{iso(i['dt'])}" for i in items).encode()).hexdigest()[:16]
+    srcs = ['build.py', 'gen/data.py', 'gen/render.py', 'assets/style.css', 'assets/app.js',
+            'content/pages.json', 'content/curated.json']
+    files_sig = ''.join(hashlib.sha1(open(os.path.join(ROOT, f), 'rb').read()).hexdigest() for f in srcs if os.path.exists(os.path.join(ROOT, f)))
+    wire_sig = '|'.join(f"{i['id']}:{iso(i['dt'])}" for i in items)
+    digest = hashlib.sha1((files_sig + wire_sig).encode()).hexdigest()[:16]
     prev = {}
     try:
         prev = json.loads(D.fetch(BASE + '/wire-state.json', timeout=12).decode('utf-8'))
