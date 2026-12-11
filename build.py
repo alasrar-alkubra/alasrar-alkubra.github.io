@@ -498,9 +498,9 @@ def main():
     if len(pool) < 12:
         pool = [i for i in items if (NOW - i['dt']).total_seconds() <= 24 * 3600] or items
     pool = sorted(pool, key=lambda x: x['dt'], reverse=True)
-    lead = pool[0]
-    secondary = pool[1:5]
-    used = {lead['id']} | {i['id'] for i in secondary}
+    hero_items = pool[0:5]
+    secondary = pool[5:9]
+    used = {i['id'] for i in hero_items} | {i['id'] for i in secondary}
     home_blocks = []
     for slug in ('misr', 'arabi', 'alami'):
         lst = egypt_items(items) if slug == 'misr' else sections.get(slug, [])
@@ -513,7 +513,7 @@ def main():
     body = R.urgent_strip(ticker, NOW)
     body += ('<p class="freshnote">تُفحص المصادر آليًا، ولا تُنشر الصفحة من جديد إلا إذا تغيّر المحتوى. '
              'آخر فحص للمصادر: ' + clock(NOW) + ' بتوقيت القاهرة.</p>')
-    body += '<div class="cols"><div class="lede">' + R.lead_block(lead, NOW, lead['dt'] >= fresh_cut)
+    body += '<div class="cols"><div class="lede">' + R.hero(hero_items, NOW)
     body += R.grid(secondary, NOW)
     for slug, picks in home_blocks:
         body += (f'<section class="home-sec"><div class="sec-bar"><h2><a href="/section/{slug}/">{e(SEC_NAME[slug])}</a></h2>'
