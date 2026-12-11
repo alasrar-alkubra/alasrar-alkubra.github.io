@@ -23,6 +23,9 @@ FOOT = [('/about/', 'عن الوكالة'), ('/standards/', 'المعايير ا
 
 
 def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets/og-final.png', noindex=False):
+    # بطاقة المشاركة: صورة الشعار الداكنة، وهي الصورة الوحيدة التي صُمم بها الشعار ليُرى
+    if og_image.endswith('/og-final.png'):
+        og_image = '/assets/asrar-share.jpg'
     url = SITE['base'] + path
     return f'''<!doctype html>
 <html lang="ar" dir="rtl">
