@@ -27,7 +27,7 @@ SEC_DEFAULTS = {
     'mohafazat': {'name': 'محافظات', 'desc': 'ما يجري في محافظات مصر: قرارات المحافظين، الخدمات، الأسعار المحلية، والتعليم والصحة خارج القاهرة.'},
     'hawadeth': {'name': 'حوادث', 'desc': 'الحوادث والجنايات كما تعلنها الجهات والمصادر: تفاصيل الواقعة، وما قررته النيابة أو المحكمة.'},
     'fan': {'name': 'فن', 'desc': 'الفنون في مصر والعالم العربي: معارض ومتاحف ومزادات، سينما ودراما ومسرح وموسيقى.'},
-    'akhbar': {'name': 'أحدث الأخبار', 'desc': 'مواد وصلت ولم تنتمِ إلى قسم بعينه: تُنشر بلا وسم قسم حتى لا تُنسب إلى قسم لا يخصّها.'},
+    'akhbar': {'name': 'أحدث الأخبار', 'desc': 'أحدث ما وصل من الأخبار، كل مادة بمصدرها ووقتها. وما لم ينتمِ إلى قسم بعينه يظهر هنا بلا وسم قسم.'},
 }
 for _k, _v in SEC_DEFAULTS.items():
     pages['sections'].setdefault(_k, _v)
@@ -562,9 +562,8 @@ def main():
         for pnum in range(1, n_pages + 1):
             chunk = lst[(pnum - 1) * PER:pnum * PER]
             path = '/section/%s/' % slug if pnum == 1 else '/section/%s/page/%d/' % (slug, pnum)
-            kicker = 'قسم' if pnum == 1 else 'قسم — صفحة %s' % ar(pnum)
-            sbody = (f'<div class="section-head"><div class="kicker">{kicker}</div><h1>{e(name)}</h1>'
-                     f'<p>{e(desc)}</p></div>')
+            sbody = (f'<div class="section-head"><h1>{e(name)}</h1>'
+                     f'<p class="sec-desc">{e(desc)}</p></div>')
             rest = chunk
             if pnum == 1 and chunk:
                 sbody += R.lead_block(chunk[0], NOW, chunk[0]['dt'] >= fresh_cut)
@@ -620,8 +619,8 @@ def main():
                 b += f'<p>{e(p)}</p>'
         elif len(it.get('src_blocks') or []) > 1:
             b += ('<p class="note" style="border:0;padding:0;margin:0 0 14px">'
-                  'جمعنا في هذه المادة ما نشرته ' + e('، '.join(x['name'] for x in it['src_blocks']))
-                  + ' عن الحدث نفسه، وكل فقرة منسوبة إلى من نشرها.</p>')
+                  'هذه المادة كما نشرتها ' + e(it['source_name'])
+                  + '. وكل فقرة أدناه منسوبة إلى من نشرها، والقائمة الكاملة في «من نشر الخبر» أسفل الصفحة.</p>')
             for blk in it['src_blocks']:
                 if not blk['paras']:
                     continue
@@ -656,8 +655,10 @@ def main():
             seen_u.add(src['url'])
             label = ('المادة الأصلية عند ' + src['name']) if n == 0 else src['name']
             host = re.sub(r'^www\.', '', urllib.parse.urlparse(src['url']).netloc)
-            b += ('<li><a href="%s" rel="nofollow noopener" target="_blank">%s</a>'
-                  '<span class="src-host">%s</span></li>' % (e(src['url']), e(label), e(host)))
+            if host.endswith('news.google.com'):
+                host = ''
+            b += ('<li><a href="%s" rel="nofollow noopener" target="_blank">%s</a>%s</li>'
+                  % (e(src['url']), e(label), ('<span class="src-host">%s</span>' % e(host)) if host else ''))
         b += '</ul>'
         if len(seen_u) > 1:
             b += f'<p class="src-note">وصلتنا المادة من {ar(len(seen_u))} مصادر، وكل ما في الصفحة منقول عنها بالكلمات نفسها.</p>'
