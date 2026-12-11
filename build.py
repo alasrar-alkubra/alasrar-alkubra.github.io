@@ -2,7 +2,7 @@
 """يبني موقع وكالة الأسرار الكبرى للأنباء: HTML ثابت، بلا أطر عمل.
 التشغيل:  python3 build.py [--check]
 """
-import json, os, sys, re, glob, shutil, datetime, urllib.parse, hashlib
+import json, os, sys, re, glob, shutil, datetime, urllib.parse, hashlib, time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gen'))
 import data as D
 import render as R
@@ -17,7 +17,8 @@ R.SITE['base'] = BASE
 R.SITE['lockup'] = True
 
 SEC_SLUG = {'مصر': 'misr', 'عربي': 'arabi', 'عالمي': 'alami', 'اقتصاد': 'iqtisad', 'سياسة': 'siyasa',
-            'رياضة': 'riyada', 'تكنولوجيا': 'teknologia', 'صحة': 'sihha', 'تاريخ وجغرافيا': 'tarikh'}
+            'رياضة': 'riyada', 'تكنولوجيا': 'teknologia', 'صحة': 'sihha', 'تاريخ وجغرافيا': 'tarikh',
+            'محافظات': 'mohafazat', 'حوادث': 'hawadeth', 'فن': 'fan'}
 SEC_NAME = {v: k for k, v in SEC_SLUG.items()}
 
 pages = json.load(open(os.path.join(ROOT, 'content/pages.json'), encoding='utf-8'))
@@ -67,6 +68,24 @@ FEEDS = [
     (GN % 'aleqt.com', 'الاقتصادية'),
 ]
 
+# أقسام جديدة: خلاصة مخصّصة لكل قسم من مصادره، والقسم مفروض لا مُخمَّن
+def _gnq(domain, term):
+    return ('https://news.google.com/rss/search?q='
+            + urllib.parse.quote('site:%s %s when:1d' % (domain, term))
+            + '&hl=ar&gl=EG&ceid=EG:ar')
+
+SEC_FEEDS = [
+    (_gnq('youm7.com', 'فن'), 'اليوم السابع', 'fan'),
+    (_gnq('almasryalyoum.com', 'فن'), 'المصري اليوم', 'fan'),
+    (_gnq('youm7.com', 'محافظات'), 'اليوم السابع', 'mohafazat'),
+    (_gnq('almasryalyoum.com', 'محافظات'), 'المصري اليوم', 'mohafazat'),
+    (_gnq('youm7.com', 'حوادث'), 'اليوم السابع', 'hawadeth'),
+    (_gnq('almasryalyoum.com', 'حوادث'), 'المصري اليوم', 'hawadeth'),
+]
+# عناوين صفحات الأقسام نفسها التي تصل من جوجل كلقطة خبر: ليست أخبارًا
+DROP_TITLES = {'حوادث', 'حوادثومخالفات', 'أخبارالحوادثوالقضاء', 'فن', 'فنون', 'محافظات',
+               'أخبارالمحافظات', 'ثقافة', 'أخبارفنية'}
+
 # سقف لكل مصدر حتى لا يبتلع مصدر واحد الصفحة، والوكالات تبقى متوازنة
 PER_FEED_CAP = 40
 
@@ -90,14 +109,25 @@ def live_wire(now):
     """يسحب المصادر العامة بنفسه: لا يعتمد على أي ملف محلي."""
     items, seen = [], set()
     contrib = {}
-    for url, name in FEEDS:
-        try:
-            entries = D.rss(url)
-        except Exception as exc:
-            print('feed failed', url, exc, file=sys.stderr)
+    for url, name, force in SEC_FEEDS + [(u, n, None) for u, n in FEEDS]:
+        entries = None
+        for attempt in (1, 2):
+            try:
+                entries = D.rss(url)
+                break
+            except Exception as exc:
+                print('feed failed', url, exc, file=sys.stderr)
+                if attempt == 1 and '429' in str(exc):
+                    time.sleep(3)
+                else:
+                    break
+        if 'news.google.com' in url:
+            time.sleep(0.8)
+        if entries is None:
             continue
+        capk = name if force is None else name + '/' + force
         for en in entries:
-            if contrib.get(name, 0) >= PER_FEED_CAP:
+            if contrib.get(capk, 0) >= PER_FEED_CAP:
                 break
             if (now - en['dt']).total_seconds() > 48 * 3600:
                 continue
@@ -109,13 +139,17 @@ def live_wire(now):
             for suf in (' - ' + name, ' | ' + name, ' – ' + name):
                 if t.endswith(suf):
                     t = t[:-len(suf)].strip()
+            # لاحقة بوابة/موقع قبل اسم المصدر: « - بوابة الشروق»
+            t = re.sub(r'\s*[-–|]\s*(?:بوابة|موقع|صحيفة|جريدة)\s+[^-–|]{2,25}$', '', t).strip()
             en['title'] = t
-            contrib[name] = contrib.get(name, 0) + 1
+            if re.sub(r'\W+', '', t) in DROP_TITLES:
+                continue
+            contrib[capk] = contrib.get(capk, 0) + 1
             key = re.sub(r'\W+', '', en['title'])[:60]
             if key in seen:
                 continue
             seen.add(key)
-            sec = D.classify(en['title'], en['desc'], en['cat'])
+            sec = force or D.classify(en['title'], en['desc'], en['cat'])
             full = en.get('body') or ''
             if len(full) < 250:
                 full = en['desc'] if len(en['desc']) > len(full) else full
