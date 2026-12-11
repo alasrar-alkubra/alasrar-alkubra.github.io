@@ -15,7 +15,7 @@ SITE = {
 NAV = [('misr', 'مصر'), ('mohafazat', 'محافظات'), ('hawadeth', 'حوادث'), ('fan', 'فن'),
        ('arabi', 'عربي'), ('alami', 'عالمي'), ('iqtisad', 'اقتصاد'),
        ('siyasa', 'سياسة'), ('riyada', 'رياضة'), ('teknologia', 'تكنولوجيا'),
-       ('sihha', 'صحة'), ('tarikh', 'تاريخ وجغرافيا')]
+       ('sihha', 'صحة'), ('tarikh', 'تاريخ وجغرافيا'), ('akhbar', 'أحدث الأخبار')]
 
 SECNAME = dict(NAV)
 FOOT = [('/about/', 'عن الوكالة'), ('/standards/', 'المعايير التحريرية'),
@@ -137,8 +137,9 @@ def item_li(it, now, fresh=False):
         thumb = (f'<span class="row-thumb"><img src="https://i.ytimg.com/vi/{it["video_id"]}/hqdefault.jpg" '
                  f'alt="" loading="lazy" width="200" height="112" referrerpolicy="no-referrer"></span>')
     fresh_chip = ''
+    pill = '' if it['section'] == 'akhbar' else f'<span class="pill">{e(sec)}</span>'
     return (f'<li class="row"><a href="/news/{it["slug"]}/">{thumb}'
-            f'<span class="row-txt"><span class="pill">{e(sec)}</span>{fresh_chip}'
+            f'<span class="row-txt">{pill}{fresh_chip}'
             f'<h2>{e(it["headline"])}</h2>'
             f'<time datetime="{iso(it["dt"])}">{clock(it["dt"])} · {e(it["source_name"])}</time></span></a></li>')
 
@@ -205,7 +206,7 @@ def grid(items, now):
         if i.get('image'):
             thumb = (f'<span class="cell-thumb"><img src="{e(i["image"])}" alt="" loading="lazy" '
                      f'width="480" height="270" referrerpolicy="no-referrer"></span>')
-            top = f'<span class="chip sec">{e(SECNAME[i["section"]])}</span>'
+            top = '' if i['section'] == 'akhbar' else f'<span class="chip sec">{e(SECNAME[i["section"]])}</span>'
         elif i['kind'] == 'video' and i.get('video_id'):
             thumb = (f'<span class="cell-thumb"><img src="https://i.ytimg.com/vi/{i["video_id"]}/hqdefault.jpg" '
                      f'alt="" loading="lazy" width="480" height="270" referrerpolicy="no-referrer"></span>')
