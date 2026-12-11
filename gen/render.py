@@ -21,7 +21,7 @@ FOOT = [('/about/', 'عن الوكالة'), ('/standards/', 'المعايير ا
         ('/corrections/', 'التصحيحات'), ('/contact/', 'تواصل'), ('/feed.xml', 'RSS')]
 
 
-def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets/og.png', noindex=False):
+def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets/10-og-card.png', noindex=False):
     url = SITE['base'] + path
     return f'''<!doctype html>
 <html lang="ar" dir="rtl">
@@ -47,8 +47,6 @@ def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets
 <meta name="twitter:description" content="{e(desc)}">
 <meta name="twitter:image" content="{SITE['base']}{og_image}">
 <link rel="alternate" type="application/rss+xml" title="{e(SITE['agency'])}" href="{SITE['base']}/feed.xml">
-<link rel="icon" href="/assets/icon.png" sizes="180x180">
-<link rel="apple-touch-icon" href="/assets/icon.png">
 <link rel="preload" href="/assets/fonts/plex400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/kufi700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
@@ -59,7 +57,7 @@ def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets
 <header class="mast{" lockup" if SITE.get("lockup") else ""}">
   <div class="wrap mast-in">
     <a class="brand" href="/">
-      <img src="/assets/logo.png" alt="{e(SITE['name'])}" width="38" height="38">
+      <img src="/assets/11-wordmark.svg" alt="{e(SITE['agency'])}" height="34" width="96">
       <span class="brand-txt"><span class="brand-name">{e(SITE['name'])}</span><span class="brand-sub">وكالة أنباء</span></span>
     </a>
     <div class="mast-meta"><span class="lbl">آخر خبر</span> <span class="now">{clock(SITE.get('newest', now))}</span><br><span class="lbl">تحديث الصفحة {clock(SITE.get('last_change', now))} · {day(now)}</span></div>
@@ -82,7 +80,7 @@ def foot(now):
     links = ''.join(f'<a href="{h}">{e(t)}</a>' for h, t in FOOT)
     return f'''<footer class="site"><div class="wrap">
 <div class="fgrid">
-  <div class="fbrand"><img src="/assets/logo.png" alt="" width="26" height="26"><b>{e(SITE['agency'])}</b></div>
+  <div class="fbrand"><img src="/assets/11-wordmark.svg" alt="" height="24" width="68"><b>{e(SITE['agency'])}</b></div>
   <nav aria-label="روابط">{links}</nav>
 </div>
 <div class="fine">{e(SITE['agency'])} — أخبار بمصدرها ووقتها. تُبنى هذه الصفحة آليًا من مصادرها، ووقت آخر تحديث مذكور أعلى الصفحة. كل مادة تحمل رابط مصدرها الأصلي، والحقوق لأصحابها. <span dir="ltr">© {ar(now.year)}</span></div>
@@ -221,6 +219,6 @@ def aside(sections, counts, now, most='', vids=''):
 </ul></aside>'''
 
 
-def page(title, desc, path, body, now, sections, active, jsonld='', og_type='website', og_image='/assets/og.png', noindex=False):
+def page(title, desc, path, body, now, sections, active, jsonld='', og_type='website', og_image='/assets/10-og-card.png', noindex=False):
     return (head(title, desc, path, now, jsonld, og_type, og_image, noindex)
             + nav(active, sections) + '<main id="main" class="wrap">' + body + '</main>' + foot(now))
