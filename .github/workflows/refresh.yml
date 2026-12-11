@@ -28,7 +28,7 @@ jobs:
         id: diff
         run: |
           new=$(python3 -c "import json;print(json.load(open('docs/wire-state.json'))['hash'])")
-          old=$(curl -fsS --max-time 20 https://ft0t60-agent.github.io/wire-state.json | python3 -c "import sys,json;print(json.load(sys.stdin).get('hash',''))" || true)
+          old=$(curl -fsS --max-time 20 https://alasrar-alkubra.github.io/wire-state.json | python3 -c "import sys,json;print(json.load(sys.stdin).get('hash',''))" || true)
           echo "built=$new live=$old"
           if [ "$new" = "$old" ]; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/configure-pages@v5
