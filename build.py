@@ -485,12 +485,21 @@ def main():
     aliases = {'21-manifest.webmanifest': 'manifest.webmanifest', '20-og-final.png': 'og-final.png',
                '18-pwa-512.png': 'pwa-512.png', '19-icon-mark.svg': 'icon-mark.svg',
                '11-wordmark.svg': 'wordmark.svg', '13-favicon.ico': 'favicon.ico',
-               '17-apple-touch-icon.png': 'apple-touch-icon.png'}
+               '17-apple-touch-icon.png': 'apple-touch-icon.png',
+               '1-avatar-B-800-135ce867.png': 'avatar-mark.png'}
     for src_name, dst_name in aliases.items():
         src_path = os.path.join(ROOT, 'assets', src_name)
         dst_path = os.path.join(DIST, 'assets', dst_name)
         if os.path.exists(src_path) and not os.path.exists(dst_path):
             shutil.copy(src_path, dst_path)
+
+    # نسخة ذهبية من الشعار نفسه: تُولد وقت البناء من الأصول الموجودة
+    try:
+        _w = open(os.path.join(ROOT, 'assets/wordmark.svg'), encoding='utf-8').read()
+        _w = _w.replace('fill="#101A24"', 'fill="#C9971A"')
+        open(os.path.join(DIST, 'assets/wordmark-gold.svg'), 'w', encoding='utf-8').write(_w)
+    except Exception as exc:
+        print('gold wordmark failed', exc, file=sys.stderr)
 
     # الرئيسية: خبر أول، أربعة ثانوية، ثم ثلاثة أقسام فقط بست مواد لكل قسم
     today = NOW.date()
@@ -498,8 +507,11 @@ def main():
     if len(pool) < 12:
         pool = [i for i in items if (NOW - i['dt']).total_seconds() <= 24 * 3600] or items
     pool = sorted(pool, key=lambda x: x['dt'], reverse=True)
-    hero_items = pool[0:5]
-    secondary = pool[5:9]
+    # الشريط الأول لا يقبل مادة بلا قسم: الخبر الأول في البوابة يحمل دائمًا وسم قسمه
+    labeled = [i for i in pool if i['section'] != 'akhbar']
+    hero_items = (labeled or pool)[0:5]
+    rest = [i for i in pool if i['id'] not in {x['id'] for x in hero_items}]
+    secondary = rest[0:4]
     used = {i['id'] for i in hero_items} | {i['id'] for i in secondary}
     home_blocks = []
     for slug in ('misr', 'arabi', 'alami'):
