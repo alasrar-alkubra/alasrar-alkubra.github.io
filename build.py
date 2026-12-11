@@ -18,7 +18,7 @@ R.SITE['lockup'] = True
 
 SEC_SLUG = {'مصر': 'misr', 'عربي': 'arabi', 'عالمي': 'alami', 'اقتصاد': 'iqtisad', 'سياسة': 'siyasa',
             'رياضة': 'riyada', 'تكنولوجيا': 'teknologia', 'صحة': 'sihha', 'تاريخ وجغرافيا': 'tarikh',
-            'محافظات': 'mohafazat', 'حوادث': 'hawadeth', 'فن': 'fan'}
+            'محافظات': 'mohafazat', 'حوادث': 'hawadeth', 'فن': 'fan', 'أحدث الأخبار': 'akhbar'}
 SEC_NAME = {v: k for k, v in SEC_SLUG.items()}
 
 pages = json.load(open(os.path.join(ROOT, 'content/pages.json'), encoding='utf-8'))
@@ -27,6 +27,7 @@ SEC_DEFAULTS = {
     'mohafazat': {'name': 'محافظات', 'desc': 'ما يجري في محافظات مصر: قرارات المحافظين، الخدمات، الأسعار المحلية، والتعليم والصحة خارج القاهرة.'},
     'hawadeth': {'name': 'حوادث', 'desc': 'الحوادث والجنايات كما تعلنها الجهات والمصادر: تفاصيل الواقعة، وما قررته النيابة أو المحكمة.'},
     'fan': {'name': 'فن', 'desc': 'الفنون في مصر والعالم العربي: معارض ومتاحف ومزادات، سينما ودراما ومسرح وموسيقى.'},
+    'akhbar': {'name': 'أحدث الأخبار', 'desc': 'مواد وصلت ولم تنتمِ إلى قسم بعينه: تُنشر بلا وسم قسم حتى لا تُنسب إلى قسم لا يخصّها.'},
 }
 for _k, _v in SEC_DEFAULTS.items():
     pages['sections'].setdefault(_k, _v)
@@ -104,9 +105,11 @@ for _sec, _pat in D.KEY:
 
 
 def section_ok(sec, title):
-    """هل يحمل العنوان كلمة القسم؟ القسم العام (عالمي) هو المصب، فلا يُشترط له."""
-    if sec == 'alami':
+    """هل يحمل العنوان كلمة القسم؟ وعالمي لا يقبل إلا فعلًا خارجيًا."""
+    if sec == 'akhbar':
         return True
+    if sec == 'alami':
+        return bool(D.FOREIGN.search(title or ''))
     rx = SEC_TERM.get(sec)
     if rx is not None and rx.search(title or ''):
         return True
@@ -183,6 +186,9 @@ def live_wire(now):
             seen.add(key)
             sec = force or D.classify(en['title'], en['desc'], en['cat'])
             if force is None and not section_ok(sec, en['title']):
+                sec = 'akhbar'
+            # الخارجي الذي لم ينتمِ لقسم آخر يذهب إلى عالمي، لا إلى الأخبار العامة
+            if sec == 'akhbar' and D.FOREIGN.search(en['title'] or ''):
                 sec = 'alami'
             full = en.get('body') or ''
             if len(full) < 250:
@@ -196,6 +202,87 @@ def live_wire(now):
                           'video_id': None, 'image': en.get('img') or ''})
     print('feed contribution:', ', '.join('%s=%d' % kv for kv in sorted(contrib.items(), key=lambda kv: -kv[1])), file=sys.stderr)
     return items
+
+
+IMG_CACHE = os.path.join(ROOT, 'content/images.json')
+BAD_HINTS = ('1x1', 'blank', 'placeholder', 'default', 'logo', 'spacer', 'grey', 'gray', 'transparent')
+
+
+def img_dims(b):
+    if b[:8] == b'\x89PNG\r\n\x1a\n':
+        return int.from_bytes(b[16:20], 'big'), int.from_bytes(b[20:24], 'big')
+    if b[:2] == b'\xff\xd8':
+        i = 2
+        while i < len(b) - 9:
+            if b[i] != 0xFF:
+                i += 1
+                continue
+            m = b[i + 1]
+            if m in (0xC0, 0xC1, 0xC2, 0xC3):
+                return int.from_bytes(b[i + 7:i + 9], 'big'), int.from_bytes(b[i + 5:i + 7], 'big')
+            if m in (0xD8, 0xD9):
+                i += 2
+                continue
+            i += 2 + int.from_bytes(b[i + 2:i + 4], 'big')
+    return 0, 0
+
+
+def good_image(url):
+    """صورة تصلح للنشر: ليست صغيرة ولا شبحًا رماديًا."""
+    if not url or any(h in url.lower() for h in BAD_HINTS):
+        return ''
+    try:
+        b = D.fetch(url, timeout=12)
+    except Exception:
+        return ''
+    if len(b) < 6000:
+        return ''
+    w, h = img_dims(b[:200000])
+    if w and h and (w < 200 or h < 130):
+        return ''
+    return url
+
+
+def load_cache():
+    try:
+        return json.load(open(IMG_CACHE, encoding='utf-8'))
+    except Exception:
+        return {}
+
+
+def enrich_images(items, cache, page_budget=6, img_budget=20):
+    """نقرأ og:image لما لا صورة له، ونتحقق من كل صورة مرة واحدة، والنتيجة تُحفظ."""
+    for it in items:
+        if it.get('image'):
+            k = 'i:' + it['image']
+            if k in cache:
+                it['image'] = cache[k]
+            elif img_budget > 0:
+                img_budget -= 1
+                cache[k] = good_image(it['image'])
+                it['image'] = cache[k]
+            continue
+        u = it.get('source_url') or ''
+        if not u:
+            continue
+        if 'p:' + u in cache:
+            it['image'] = cache['p:' + u] or ''
+            continue
+        if page_budget <= 0:
+            continue
+        page_budget -= 1
+        img = ''
+        try:
+            page = D.fetch(u, timeout=15).decode('utf-8', 'replace')
+            m = (re.search(r'property=["\']og:image["\'][^>]*content=["\']([^"\']+)', page)
+                 or re.search(r'content=["\']([^"\']+)["\'][^>]*property=["\']og:image', page))
+            if m:
+                img = urllib.parse.urljoin(u, html.unescape(m.group(1)).strip())
+        except Exception:
+            pass
+        cache['p:' + u] = good_image(img) if img else ''
+        it['image'] = cache['p:' + u]
+    return cache
 
 
 def build_items():
@@ -339,6 +426,13 @@ def write(path, text):
 def main():
     check = '--check' in sys.argv
     items = build_items()
+    # صور: نتحقق ونجلب og:image مرة واحدة لكل رابط، والنتيجة تُحفظ في content/images.json
+    _cache = load_cache()
+    enrich_images(items, _cache)
+    try:
+        json.dump(_cache, open(IMG_CACHE, 'w', encoding='utf-8'), ensure_ascii=False, sort_keys=True)
+    except Exception as exc:
+        print('image cache save failed', exc, file=sys.stderr)
     sections = {}
     for it in items:
         sections.setdefault(it['section'], []).append(it)
