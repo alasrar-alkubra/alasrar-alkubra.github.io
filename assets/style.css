@@ -322,7 +322,7 @@ footer.site .fine{margin-top:20px;line-height:1.95;border-top:1px solid var(--li
 .np-top{border-top:1px solid #C9971A;border-bottom:1px solid rgba(201,151,26,.45);height:3px}
 .np-bottom{border-top:2px solid #C9971A;border-bottom:1px solid rgba(201,151,26,.45);height:4px}
 .np-mark{display:flex;align-items:center;justify-content:center;gap:9px;padding:12px 0 6px}
-.np-icon{width:clamp(24px,7vw,34px);height:auto;opacity:.95;flex:none}
+.np-icon{width:clamp(36px,10vw,54px);height:auto;border-radius:50%;flex:none}
 .np-word{height:clamp(52px,14.5vw,86px);width:auto;max-width:min(84vw,400px);filter:drop-shadow(0 1px 0 rgba(0,0,0,.10))}
 .np-strap{text-align:center;font-size:clamp(10.5px,2.9vw,12px);color:var(--ink3);letter-spacing:.06em;padding:0 0 8px}
 @media (max-width:420px){.np-util{font-size:10px}.np-strap{font-size:10.5px}}
