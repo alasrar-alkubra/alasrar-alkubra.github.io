@@ -1,0 +1,107 @@
+"""طبقة البيانات: قراءة الموجز، وسحب مصادر حية، وتنسيق الوقت والأسماء."""
+import json, os, re, html, hashlib, datetime, urllib.request
+from email.utils import parsedate_to_datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TZ = datetime.timezone(datetime.timedelta(hours=2))
+UA = 'Mozilla/5.0 (Linux; Android 13; SM-A536B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122 Mobile Safari/537.36'
+YT_CHANNEL = 'UCKKI5UmiAbPG5kJNMLwYP9g'
+YT_URL = 'https://www.youtube.com/channel/' + YT_CHANNEL
+
+AR = '٠١٢٣٤٥٦٧٨٩'
+MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+DAYS = ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد']
+
+def ar(s):
+    return ''.join(AR[int(c)] if c.isdigit() else c for c in str(s))
+
+def clock(dt):
+    return ar('%02d:%02d' % (dt.hour, dt.minute))
+
+def day(dt):
+    return ar('%d %s %d' % (dt.day, MONTHS[dt.month - 1], dt.year))
+
+def rel(dt, now):
+    d = now - dt
+    m = int(d.total_seconds() // 60)
+    if m < 1: return 'الآن'
+    if m < 60: return 'قبل %s دقيقة' % ar(m)
+    h = m // 60
+    if h == 1: return 'قبل ساعة'
+    if h == 2: return 'قبل ساعتين'
+    if h < 24: return 'قبل %s ساعات' % ar(h)
+    if h < 48: return 'أمس'
+    return day(dt)
+
+def iso(dt):
+    return dt.isoformat(timespec='minutes')
+
+def strip_tags(s):
+    s = re.sub(r'<[^>]+>', ' ', s or '')
+    s = html.unescape(s)
+    return re.sub(r'\s+', ' ', s).strip()
+
+def fetch(url, timeout=25):
+    req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'ar,en;q=0.7'})
+    return urllib.request.urlopen(req, timeout=timeout).read()
+
+def rss(url):
+    raw = fetch(url).decode('utf-8', 'replace')
+    out = []
+    for it in re.findall(r'<item[ >](.*?)</item>', raw, re.S):
+        def g(t):
+            m = re.search(r'<%s[^>]*>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</%s>' % (t, t), it, re.S)
+            return html.unescape(m.group(1)).strip() if m else ''
+        link = g('link')
+        if not link: continue
+        try:
+            dt = parsedate_to_datetime(g('pubDate')).astimezone(TZ)
+        except Exception:
+            continue
+        out.append({'title': strip_tags(g('title')), 'link': link, 'desc': strip_tags(g('description')),
+                    'cat': g('category'), 'dt': dt})
+    return out
+
+TRANS = {'ا':'a','أ':'a','إ':'a','آ':'a','ب':'b','ت':'t','ث':'th','ج':'j','ح':'h','خ':'kh','د':'d','ذ':'dh',
+         'ر':'r','ز':'z','س':'s','ش':'sh','ص':'s','ض':'d','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'q',
+         'ك':'k','ل':'l','م':'m','ن':'n','ه':'h','و':'w','ي':'y','ى':'a','ة':'a','ء':'','ئ':'e','ؤ':'o','ﻻ':'la'}
+
+def slug(text, salt=''):
+    t = ''.join(TRANS.get(c, c if c.isascii() else '') for c in text)
+    t = re.sub(r'[^A-Za-z0-9]+', '-', t).strip('-').lower()
+    t = re.sub(r'-{2,}', '-', t)[:60].strip('-')
+    if not t: t = 'item'
+    return t + '-' + salt
+
+KEY = [
+ ('teknologia', 'ذكاء اصطناعي|هاتف|إنترنت|جوجل|أبل|مايكروسوفت|تطبيق|رقمي|اختراق|هجمات إلكترونية|روبوت|ناسا|تلسكوب|إنفيديا|ميتا|بيانات|شبكات|منصة'),
+ ('sihha', 'صحة|مرض|لقاح|فيروس|علاج|دواء|مستشفى|سرطان|وباء|طبي|أنيميا|سمنة|إشعاعي|دراسة'),
+ ('riyada', 'مباراة|الدوري|كأس|منتخب|فريق|لاعب|كرة|هدف|الأهلي|الزمالك|بيراميدز|هدفًا|ملعب|الجبلاية'),
+ ('iqtisad', 'اقتصاد|دولار|أسعار|بورصة|نفط|استثمار|تجارة|تضخم|بنك|عملة|تمويل|ميزانية|ذهب|جنيه|فائدة|التموين|الخبز'),
+ ('tarikh', 'تاريخ|جغرافيا|أثري|حضارة|خريطة|متحف|آثار|اليونسكو|معبد|هرم|مقبرة|نقوش|دير|قلعة'),
+ ('misr', 'مصر|القاهرة|السيسي|الجنيه|الأزهر|الإسكندرية|المحافظات|التعليم|التموين|وزارة الصحة'),
+ ('siyasa', 'برلمان|انتخابات|رئيس الوزراء|وزير|حكومة|مجلس النواب|الكنيست|ترامب|بوتين|خامنئي|الشرع|سياسة|دبلوماسي'),
+ ('arabi', 'السعودية|الإمارات|لبنان|سوريا|اليمن|العراق|الأردن|فلسطين|غزة|ليبيا|تونس|الجزائر|المغرب|السودان|قطر|الكويت|البحرين|عُمان|بيروت|دمشق|صنعاء|بغداد|دارفور|الرياض|جدة|إسرائيل'),
+]
+CATMAP = {'سياسة': 'siyasa', 'رياضة': 'riyada', 'اقتصاد': 'iqtisad', 'علوم': 'teknologia', 'موسوعة': 'tarikh', 'أخبار': ''}
+
+def classify(title, desc, hint=''):
+    text = title + ' ' + desc
+    if hint in CATMAP and CATMAP[hint]:
+        return CATMAP[hint]
+    for sec, pat in KEY:
+        if re.search(pat, text):
+            return sec
+    return 'alami'
+
+def clean_paras(desc):
+    lines = [l.strip() for l in re.split(r'\n+', desc or '')]
+    keep = []
+    for l in lines:
+        if not l: continue
+        if l.startswith('#') or l.startswith('تابع') or l.startswith('اشترك'): continue
+        keep.append(l)
+    return keep
+
+def urls_in(text):
+    return re.findall(r'https?://[^\s\)\]»،]+', text or '')
