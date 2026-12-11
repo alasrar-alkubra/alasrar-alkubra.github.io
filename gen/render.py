@@ -68,10 +68,10 @@ def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets
   <div class="wrap np-util"><span class="np-date">{day(now)}</span><span class="np-dot">•</span><span class="np-upd">آخر تحديث {clock(SITE.get('last_change', now))}</span></div>
   <div class="np-rule np-top"></div>
   <div class="wrap np-mark">
-    <img class="np-icon" src="/assets/icon-mark.svg" alt="" width="30" height="30" aria-hidden="true">
+    <img class="np-icon" src="/assets/avatar-mark.png" alt="" width="52" height="52" aria-hidden="true">
     <img class="np-word" src="/assets/wordmark-gold.svg" alt="{e(SITE['agency'])}" height="84" width="252">
   </div>
-  <div class="np-strap">وكالة أنباء — كل خبر بمصدره ووقته</div>
+  <div class="np-strap">كل خبر بمصدره ووقته</div>
   <div class="np-rule np-bottom"></div>
 </header>
 '''
