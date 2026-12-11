@@ -16,10 +16,14 @@ def ar(s):
     return ''.join(AR[int(c)] if c.isdigit() else c for c in str(s))
 
 def clock(dt):
-    return ar('%02d:%02d' % (dt.hour, dt.minute))
+    h = dt.hour % 12
+    if h == 0:
+        h = 12
+    return '%s:%s %s' % (ar(h), ar('%02d' % dt.minute), 'ص' if dt.hour < 12 else 'م')
 
 def day(dt):
-    return ar('%d %s %d' % (dt.day, MONTHS[dt.month - 1], dt.year))
+    # اليوم محسوب من التاريخ نفسه، لا من نص ثابت
+    return ar('%s %d %s %d' % (DAYS[dt.weekday()], dt.day, MONTHS[dt.month - 1], dt.year))
 
 def rel(dt, now):
     d = now - dt
