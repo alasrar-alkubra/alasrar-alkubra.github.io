@@ -2,7 +2,7 @@
 """يبني موقع وكالة الأسرار الكبرى للأنباء: HTML ثابت، بلا أطر عمل.
 التشغيل:  python3 build.py [--check]
 """
-import json, os, sys, re, glob, shutil, datetime, urllib.parse
+import json, os, sys, re, glob, shutil, datetime, urllib.parse, hashlib
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gen'))
 import data as D
 import render as R
@@ -37,14 +37,69 @@ def wire_file():
     return None, []
 
 
+
+FEEDS = [
+    ('https://feeds.bbci.co.uk/arabic/rss.xml', 'بي بي سي عربي'),
+    ('https://www.aljazeera.net/rss', 'الجزيرة نت'),
+    ('https://www.aljazeera.net/rss/sport', 'الجزيرة نت'),
+    ('https://arabic.cnn.com/api/v1/rss/rss.xml', 'CNN بالعربية'),
+    ('https://www.youm7.com/rss/SectionRss?SectionID=65', 'اليوم السابع'),
+]
+
+
+def first_sentence(text, limit=210):
+    text = (text or '').strip()
+    if not text:
+        return ''
+    cut = text
+    for sep in ('\n', '. ', '؟ ', '! '):
+        i = text.find(sep)
+        if 40 < i < limit:
+            cut = text[:i + (1 if sep == '. ' else 0)]
+            break
+    if len(cut) > limit:
+        cut = cut[:limit].rsplit(' ', 1)[0]
+    return cut.strip()
+
+
+def live_wire(now):
+    """يسحب المصادر العامة بنفسه: لا يعتمد على أي ملف محلي."""
+    items, seen = [], set()
+    for url, name in FEEDS:
+        try:
+            entries = D.rss(url)
+        except Exception as exc:
+            print('feed failed', url, exc, file=sys.stderr)
+            continue
+        for en in entries:
+            if (now - en['dt']).total_seconds() > 48 * 3600:
+                continue
+            key = re.sub(r'\W+', '', en['title'])[:60]
+            if key in seen:
+                continue
+            seen.add(key)
+            sec = D.classify(en['title'], en['desc'], en['cat'])
+            items.append({'id': 'l' + hashlib.sha1(en['link'].encode()).hexdigest()[:8],
+                          'kind': 'text', 'section': sec, 'headline': en['title'],
+                          'standfirst': first_sentence(en['desc']),
+                          'source_name': name, 'source_url': en['link'], 'dt': en['dt'],
+                          'body': [en['desc']] if en['desc'] else [], 'sources': [],
+                          'video_id': None})
+    return items
+
+
 def build_items():
     src, wire = wire_file()
+    if not wire:
+        print('no local wire: fetching live feeds', file=sys.stderr)
+        wire = live_wire(NOW)
+        src = 'live'
     items = []
     for w in wire:
-        sec = SEC_SLUG.get(w.get('section', ''), '')
+        sec = SEC_SLUG.get(w.get('section', ''), '') or (w.get('section') if w.get('section') in SEC_NAME else '')
         if not sec:
             continue
-        dt = datetime.datetime.fromisoformat(w['published_at'].replace('Z', '+00:00')).astimezone(D.TZ)
+        dt = w['dt'] if isinstance(w.get('dt'), datetime.datetime) else datetime.datetime.fromisoformat(w['published_at'].replace('Z', '+00:00')).astimezone(D.TZ)
         items.append({'id': w.get('id') or 'w' + str(len(items)), 'kind': 'text', 'section': sec,
                       'headline': w['headline'].strip(), 'standfirst': (w.get('standfirst') or '').strip(),
                       'source_name': w.get('source_name') or 'المصدر', 'source_url': w['source_url'],
@@ -58,6 +113,7 @@ def build_items():
         vid = re.search(r'<yt:videoId>(.*?)</yt:videoId>', ent).group(1)
         title = re.search(r'<title>(.*?)</title>', ent, re.S).group(1).strip()
         pub = re.search(r'<published>(.*?)</published>', ent).group(1)
+        vw = re.search(r'views="(\d+)"', ent)
         desc = re.search(r'<media:description>(.*?)</media:description>', ent, re.S)
         desc = desc.group(1) if desc else ''
         c = vids.get(vid, {})
@@ -66,6 +122,7 @@ def build_items():
                       'headline': c.get('headline') or title, 'standfirst': c.get('standfirst', ''),
                       'source_name': 'قناة الأسرار الكبرى', 'source_url': 'https://www.youtube.com/watch?v=' + vid,
                       'dt': dt, 'body': D.clean_paras(desc), 'sources': D.urls_in(desc), 'video_id': vid,
+                      'views': int(vw.group(1)) if vw else None,
                       'yt_title': title})
     # إزالة التكرار بالعنوان، ثم الترتيب بالوقت
     seen, out = set(), []
@@ -129,6 +186,23 @@ def main():
     counts = {s: len(v) for s, v in sections.items()}
     fresh_cut = NOW - datetime.timedelta(hours=8)
     fresh = [i for i in items if i['dt'] >= fresh_cut]
+    # بصمة المحتوى: لا ننشر إلا إذا تغيّر الخبر فعلاً
+    digest = hashlib.sha1('|'.join(f"{i['id']}:{iso(i['dt'])}" for i in items).encode()).hexdigest()[:16]
+    prev = {}
+    try:
+        prev = json.loads(D.fetch(BASE + '/wire-state.json', timeout=12).decode('utf-8'))
+    except Exception:
+        prev = {}
+    if prev.get('hash') == digest and prev.get('last_change'):
+        last_change = datetime.datetime.fromisoformat(prev['last_change']).astimezone(D.TZ)
+    else:
+        last_change = NOW
+    R.SITE['last_change'] = last_change
+    R.SITE['checked'] = NOW
+    R.SITE['newest'] = items[0]['dt'] if items else NOW
+    state = {'hash': digest, 'last_change': iso(last_change), 'checked': iso(NOW), 'items': len(items),
+             'newest': iso(items[0]['dt']) if items else ''}
+
     if check:
         print('source:', wire_file()[0], 'items:', len(items))
         for it in items:
@@ -144,13 +218,24 @@ def main():
     for f in glob.glob(os.path.join(ROOT, 'assets/fonts/*.woff2')):
         shutil.copy(f, os.path.join(DIST, 'assets/fonts', os.path.basename(f)))
 
-    # الرئيسية
-    lead = items[0]
-    rest = [i for i in items if i is not lead]
+    # الرئيسية: أخبار اليوم أولًا. لا خبر قديم في القمة.
+    today = NOW.date()
+    todays = [i for i in items if i['dt'].date() == today]
+    home_items = todays if len(todays) >= 8 else [i for i in items if (NOW - i['dt']).total_seconds() <= 24 * 3600]
+    if not home_items:
+        home_items = items[:12]
+    lead = home_items[0]
+    rest = [i for i in home_items if i is not lead]
     body = R.urgent_strip(fresh[:5], NOW)
-    body += '<div class="cols"><div class="lede">' + R.lead_block(lead, NOW) + '<ul class="wire">'
-    body += ''.join(R.item_li(i, NOW, i['dt'] >= fresh_cut) for i in rest[:34]) + '</ul></div>'
-    body += R.aside(sections, counts, NOW) + '</div>'
+    body += '<p class="freshnote">تُفحص المصادر آليًا كل خمس دقائق، ولا تُنشر الصفحة من جديد إلا إذا تغيّر المحتوى. آخر خبر منشور: ' + clock(items[0]['dt']) + '.</p>'
+    body += '<div class="cols"><div class="lede">' + R.lead_block(lead, NOW, lead['dt'] >= fresh_cut)
+    vids = [i for i in home_items if i['kind'] == 'video']
+    today_vid = [i for i in items if i['kind'] == 'video' and i['dt'].date() == today]
+    if today_vid and lead['kind'] != 'video':
+        body += R.video_block(today_vid[0], NOW)
+    body += R.grid(rest[:7], NOW)
+    body += '<ul class="wire">' + ''.join(R.item_li(i, NOW, i['dt'] >= fresh_cut) for i in rest[7:30]) + '</ul></div>'
+    body += R.mobile_videos(items) + R.aside(sections, counts, NOW, R.mostwatched(items), R.latest_videos(items)) + '</div>'
     write('index.html', R.page(R.SITE['agency'] + ' — أخبار بمصدرها ووقتها', R.SITE['desc'], '/', body, NOW, sections, '', org_jsonld()))
 
     # عاجل
@@ -162,11 +247,15 @@ def main():
 
     # الأقسام
     for slug, name in R.NAV:
-        if slug not in sections:
-            continue
-        lst = sections[slug]
-        sbody = f'<div class="section-head"><div class="kicker">قسم</div><h1>{e(name)}</h1><p>{e(pages["sections"][slug]["desc"])}</p></div><ul class="wire">'
-        sbody += ''.join(R.item_li(i, NOW, i['dt'] >= fresh_cut) for i in lst) + '</ul>'
+        lst = sections.get(slug, [])
+        sbody = f'<div class="section-head"><div class="kicker">قسم</div><h1>{e(name)}</h1><p>{e(pages["sections"][slug]["desc"])}</p></div>'
+        if lst:
+            sbody += R.lead_block(lst[0], NOW, lst[0]['dt'] >= fresh_cut)
+            sbody += '<ul class="wire">' + ''.join(R.item_li(i, NOW, i['dt'] >= fresh_cut) for i in lst[1:]) + '</ul>'
+        else:
+            sbody += '<ul class="wire"></ul>'
+        if not lst:
+            sbody += '<p class="note">لا توجد مواد منشورة في هذا القسم الآن. القسم يبقى مفتوحًا، ويُملأ أول ما يصل خبر يستحق النشر فيه.</p>'
         sbody += f'<p class="note">عدد المواد في القسم: {ar(len(lst))}. آخر تحديث {day(NOW)}، {clock(NOW)} بتوقيت القاهرة.</p>'
         write('section/%s/index.html' % slug,
               R.page(f'{name} — أخبار {name} | ' + R.SITE['agency'], pages['sections'][slug]['desc'],
@@ -256,8 +345,9 @@ def main():
                  for p, d, c, pr in urls)
     write('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
     write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
+    write('wire-state.json', json.dumps(state, ensure_ascii=False))
     print(json.dumps({'items': len(items), 'sections': counts, 'pages': len(items) + len(sections) + 6,
-                      'base': BASE, 'built': NOW.isoformat()}, ensure_ascii=False))
+                      'base': BASE, 'built': NOW.isoformat(), 'hash': digest, 'last_change': iso(last_change)}, ensure_ascii=False))
 
 
 if __name__ == '__main__':
