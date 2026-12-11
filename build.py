@@ -39,6 +39,7 @@ def wire_file():
 
 
 
+GN = 'https://news.google.com/rss/search?q=site:%s+when:1d&hl=ar&gl=EG&ceid=EG:ar'
 FEEDS = [
     ('https://feeds.bbci.co.uk/arabic/rss.xml', 'بي بي سي عربي'),
     ('https://www.aljazeera.net/rss', 'الجزيرة نت'),
@@ -51,7 +52,24 @@ FEEDS = [
     ('https://www.aa.com.tr/ar/rss/default?cat=guncel', 'الأناضول عربي'),
     ('https://www.almasryalyoum.com/rss/rssfeed', 'المصري اليوم'),
     ('https://aawsat.com/feed', 'الشرق الأوسط'),
+    ('https://www.alaraby.co.uk/rss', 'العربي الجديد'),
+    ('https://www.almodon.com/rss', 'المدن'),
+    ('https://www.noonpost.com/rss', 'نون بوست'),
+    (GN % 'alarabiya.net', 'العربية'),
+    (GN % 'independentarabia.com', 'اندبندنت عربية'),
+    (GN % 'shorouknews.com', 'الشروق'),
+    (GN % 'masrawy.com', 'مصراوي'),
+    (GN % 'youm7.com', 'اليوم السابع'),
+    (GN % 'cnbcarabia.com', 'CNBC عربية'),
+    (GN % 'yallakora.com', 'يلا كورة'),
+    (GN % 'arabi21.com', 'عربي ٢١'),
+    (GN % 'al-sharq.com', 'الشرق'),
+    (GN % 'spa.gov.sa', 'واس'),
+    (GN % 'aleqt.com', 'الاقتصادية'),
 ]
+
+# سقف لكل مصدر حتى لا يبتلع مصدر واحد الصفحة، والوكالات تبقى متوازنة
+PER_FEED_CAP = 40
 
 
 def first_sentence(text, limit=210):
@@ -80,8 +98,16 @@ def live_wire(now):
             print('feed failed', url, exc, file=sys.stderr)
             continue
         for en in entries:
+            if contrib.get(name, 0) >= PER_FEED_CAP:
+                break
             if (now - en['dt']).total_seconds() > 48 * 3600:
                 continue
+            # عناوين جوجل تنتهي باسم الموقع بعد شرطة: نزيلها
+            t = en['title']
+            for suf in (' - ' + name, ' | ' + name, ' – ' + name):
+                if t.endswith(suf):
+                    t = t[:-len(suf)].strip()
+            en['title'] = t
             contrib[name] = contrib.get(name, 0) + 1
             key = re.sub(r'\W+', '', en['title'])[:60]
             if key in seen:
@@ -173,9 +199,9 @@ def event_words(title):
 
 
 def egypt_items(items):
-    """مصدر واحد للحقيقة: كل خبر مصري، أيًا كان قسمه التحريري، عدا الرياضة."""
+    """مصدر واحد للحقيقة: الخبر الذي تكون مصر موضوعه، أيًا كان قسمه التحريري، عدا الرياضة."""
     return [i for i in items if i['section'] != 'riyada'
-            and (i['section'] == 'misr' or D.EGYPT.search(i['headline'] or ''))]
+            and (i['section'] == 'misr' or D.egypt_subject(i['headline']))]
 
 
 def article_jsonld(it):
@@ -246,8 +272,15 @@ def main():
     R.SITE['last_change'] = last_change
     R.SITE['checked'] = NOW
     R.SITE['newest'] = items[0]['dt'] if items else NOW
+    feed_health = {}
+    for name in {n for _, n in FEEDS}:
+        mine = [i for i in items if i['source_name'] == name]
+        feed_health[name] = {'items': len(mine), 'newest': iso(mine[0]['dt']) if mine else ''}
+    quiet = [n for n, v in feed_health.items()
+             if not v['newest'] or (NOW - datetime.datetime.fromisoformat(v['newest'])).total_seconds() > 24 * 3600]
     state = {'hash': digest, 'last_change': iso(last_change), 'checked': iso(NOW), 'items': len(items),
-             'newest': iso(items[0]['dt']) if items else ''}
+             'newest': iso(items[0]['dt']) if items else '',
+             'feeds': feed_health, 'quiet_feeds': sorted(quiet)}
 
     if check:
         print('source:', wire_file()[0], 'items:', len(items))
