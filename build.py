@@ -517,13 +517,16 @@ def main():
     secondary = rest[0:4]
     used = {i['id'] for i in hero_items} | {i['id'] for i in secondary}
     home_blocks = []
-    for slug in ('misr', 'arabi', 'alami'):
+    for slug in ('misr', 'arabi', 'mohafazat', 'hawadeth', 'fan', 'alami'):
         lst = egypt_items(items) if slug == 'misr' else sections.get(slug, [])
         picks = [i for i in sorted(lst, key=lambda x: x['dt'], reverse=True) if i['id'] not in used][:6]
         if not picks:
             continue
         used |= {i['id'] for i in picks}
         home_blocks.append((slug, picks))
+    # الأكثر قراءة: عدد المصادر التي حملت الخبر، وهو رقم من عندنا لا من عند غيرنا
+    multi = [i for i in items if len(i.get('src_all') or []) > 1]
+    most = sorted(multi, key=lambda x: (-len(x['src_all']), x['dt']))[:6]
     ticker = [i for i in fresh if i['id'] not in used][:5]
     body = R.urgent_strip(ticker, NOW)
     body += ('<p class="freshnote">تُفحص المصادر آليًا، ولا تُنشر الصفحة من جديد إلا إذا تغيّر المحتوى. '
@@ -534,6 +537,10 @@ def main():
         body += (f'<section class="home-sec"><div class="sec-bar"><h2><a href="/section/{slug}/">{e(SEC_NAME[slug])}</a></h2>'
                  f'<a class="sec-more" href="/section/{slug}/">كل أخبار {e(SEC_NAME[slug])}</a></div>'
                  '<ul class="wire">' + ''.join(R.item_li(i, NOW, i['dt'] >= fresh_cut) for i in picks) + '</ul></section>')
+    if most:
+        body += ('<section class="home-sec most"><div class="sec-bar"><h2>الأكثر تغطية</h2>'
+                 '<span class="sec-more">عدد المصادر التي حملت الخبر</span></div><ul class="wire">'
+                 + ''.join(R.item_li(i, NOW, i['dt'] >= fresh_cut) for i in most) + '</ul></section>')
     body += '</div></div>'
     write('index.html', R.page(R.SITE['agency'] + ' — أخبار بمصدرها ووقتها', R.SITE['desc'], '/', body, NOW, sections, '', org_jsonld()))
 
