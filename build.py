@@ -192,6 +192,19 @@ def build_items():
         out.append(it)
     for it in out:
         it.pop('_w', None)
+        # مصدر واحد قد ينشر الخبر نفسه مرتين: نجمع فقراته في كتلة واحدة باسمه
+        merged_blocks = []
+        index = {}
+        for blk in it.get('src_blocks') or []:
+            key = blk['name']
+            if key in index:
+                index[key]['paras'] = index[key]['paras'] + [x for x in blk['paras'] if x not in index[key]['paras']]
+            else:
+                copy = {'name': blk['name'], 'url': blk['url'], 'paras': list(blk['paras'])}
+                index[key] = copy
+                merged_blocks.append(copy)
+        if merged_blocks:
+            it['src_blocks'] = merged_blocks
     return out
 
 
@@ -423,10 +436,12 @@ def main():
             b += ''.join(R.item_li(x, NOW) for x in rel_items) + '</ul></section>'
         b += '</article>'
         img = ('https://i.ytimg.com/vi/%s/hqdefault.jpg' % it['video_id']) if it['kind'] == 'video' else '/assets/og-final.png'
+        body_len = sum(len(x) for x in (it.get('body') or []))
+        thin_single = len(it.get('src_blocks') or []) < 2 and body_len < 420
         write('news/%s/index.html' % it['slug'],
               R.page(it['headline'] + ' | ' + R.SITE['agency'], (it['standfirst'] or it['headline'])[:155],
                      '/news/%s/' % it['slug'], b, NOW, sections, it['section'],
-                     article_jsonld(it), 'article', img))
+                     article_jsonld(it), 'article', img, noindex=thin_single))
 
     # صفحات ثابتة
     for key, path in (('about', '/about/'), ('standards', '/standards/'), ('contact', '/contact/')):
