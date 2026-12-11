@@ -495,9 +495,12 @@ def main():
 
     # نسخة ذهبية من الشعار نفسه: تُولد وقت البناء من الأصول الموجودة
     try:
-        _w = open(os.path.join(ROOT, 'assets/wordmark.svg'), encoding='utf-8').read()
-        _w = _w.replace('fill="#101A24"', 'fill="#C9971A"')
-        open(os.path.join(DIST, 'assets/wordmark-gold.svg'), 'w', encoding='utf-8').write(_w)
+        for _rel in ('assets/wordmark.svg', 'assets/11-wordmark.svg'):
+            _fp = os.path.join(ROOT, _rel)
+            if os.path.exists(_fp):
+                _w = open(_fp, encoding='utf-8').read().replace('fill="#101A24"', 'fill="#C9971A"')
+                open(os.path.join(DIST, 'assets/wordmark-gold.svg'), 'w', encoding='utf-8').write(_w)
+                break
     except Exception as exc:
         print('gold wordmark failed', exc, file=sys.stderr)
 
