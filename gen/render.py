@@ -64,16 +64,15 @@ def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets
 </head>
 <body>
 <a class="sr" href="#main">تجاوز إلى المحتوى</a>
-<header class="mast{" lockup" if SITE.get("lockup") else ""}">
-  <div class="wrap mast-in">
-    <a class="brand" href="/">
-      <img src="/assets/11-wordmark.svg" alt="{e(SITE['agency'])}" height="80" width="240">
-      <span class="brand-txt"><span class="brand-name">{e(SITE['name'])}</span></span>
-    </a>
-    <div class="mast-tag">كل خبر بمصدره ووقته</div>
-    <div class="mast-meta"><span class="lbl">آخر خبر</span> <span class="now">{clock(SITE.get('newest', now))}</span><span class="dot">·</span><span class="lbl">تحديث الصفحة {clock(SITE.get('last_change', now))}</span><span class="dot">·</span>{day(now)}</div>
+<header class="mast mast-np">
+  <div class="wrap np-util"><span class="np-date">{day(now)}</span><span class="np-dot">•</span><span class="np-upd">آخر تحديث {clock(SITE.get('last_change', now))}</span></div>
+  <div class="np-rule np-top"></div>
+  <div class="wrap np-mark">
+    <img class="np-icon" src="/assets/icon-mark.svg" alt="" width="30" height="30" aria-hidden="true">
+    <img class="np-word" src="/assets/wordmark-gold.svg" alt="{e(SITE['agency'])}" height="84" width="252">
   </div>
-  <div class="wrap"><div class="mast-rule"></div></div>
+  <div class="np-strap">وكالة أنباء — كل خبر بمصدره ووقته</div>
+  <div class="np-rule np-bottom"></div>
 </header>
 '''
 
