@@ -14,6 +14,7 @@ DIST = os.environ.get('DIST_DIR') or os.path.join(ROOT, 'docs')
 NOW = datetime.datetime.now(D.TZ)
 BASE = os.environ.get('SITE_BASE', 'https://ft0t60-agent.github.io').rstrip('/')
 R.SITE['base'] = BASE
+R.SITE['lockup'] = True
 
 SEC_SLUG = {'مصر': 'misr', 'عربي': 'arabi', 'عالمي': 'alami', 'اقتصاد': 'iqtisad', 'سياسة': 'siyasa',
             'رياضة': 'riyada', 'تكنولوجيا': 'teknologia', 'صحة': 'sihha', 'تاريخ وجغرافيا': 'tarikh'}
