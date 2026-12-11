@@ -62,8 +62,9 @@ def rss(url):
             dt = parsedate_to_datetime(g('pubDate')).astimezone(TZ)
         except Exception:
             continue
+        body = strip_tags(g('content:encoded'))
         out.append({'title': strip_tags(g('title')), 'link': link, 'desc': strip_tags(g('description')),
-                    'cat': g('category'), 'dt': dt})
+                    'body': body, 'cat': g('category'), 'dt': dt})
     return out
 
 TRANS = {'ا':'a','أ':'a','إ':'a','آ':'a','ب':'b','ت':'t','ث':'th','ج':'j','ح':'h','خ':'kh','د':'d','ذ':'dh',
