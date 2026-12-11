@@ -143,7 +143,8 @@ def build_items():
         items.append({'id': w.get('id') or 'w' + str(len(items)), 'kind': 'text', 'section': sec,
                       'headline': w['headline'].strip(), 'standfirst': (w.get('standfirst') or '').strip(),
                       'source_name': w.get('source_name') or 'المصدر', 'source_url': w['source_url'],
-                      'dt': dt, 'body': [], 'sources': [], 'video_id': None})
+                      'dt': dt, 'body': w.get('body') or [], 'body_chars': w.get('body_chars', 0),
+                      'sources': [], 'video_id': None})
     vids = curated.get('videos', {})
     try:
         feed = D.fetch('https://www.youtube.com/feeds/videos.xml?channel_id=' + D.YT_CHANNEL).decode('utf-8', 'replace')
