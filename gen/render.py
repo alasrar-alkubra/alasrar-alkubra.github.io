@@ -12,7 +12,8 @@ SITE = {
     'lockup': False,
 }
 
-NAV = [('misr', 'مصر'), ('arabi', 'عربي'), ('alami', 'عالمي'), ('iqtisad', 'اقتصاد'),
+NAV = [('misr', 'مصر'), ('mohafazat', 'محافظات'), ('hawadeth', 'حوادث'), ('fan', 'فن'),
+       ('arabi', 'عربي'), ('alami', 'عالمي'), ('iqtisad', 'اقتصاد'),
        ('siyasa', 'سياسة'), ('riyada', 'رياضة'), ('teknologia', 'تكنولوجيا'),
        ('sihha', 'صحة'), ('tarikh', 'تاريخ وجغرافيا')]
 
@@ -66,11 +67,13 @@ def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets
 <header class="mast{" lockup" if SITE.get("lockup") else ""}">
   <div class="wrap mast-in">
     <a class="brand" href="/">
-      <img src="/assets/11-wordmark.svg" alt="{e(SITE['agency'])}" height="34" width="96">
-      <span class="brand-txt"><span class="brand-name">{e(SITE['name'])}</span><span class="brand-sub">وكالة أنباء</span></span>
+      <img src="/assets/11-wordmark.svg" alt="{e(SITE['agency'])}" height="80" width="240">
+      <span class="brand-txt"><span class="brand-name">{e(SITE['name'])}</span></span>
     </a>
-    <div class="mast-meta"><span class="lbl">آخر خبر</span> <span class="now">{clock(SITE.get('newest', now))}</span><br><span class="lbl">تحديث الصفحة {clock(SITE.get('last_change', now))} · {day(now)}</span></div>
+    <div class="mast-tag">كل خبر بمصدره ووقته</div>
+    <div class="mast-meta"><span class="lbl">آخر خبر</span> <span class="now">{clock(SITE.get('newest', now))}</span><span class="dot">·</span><span class="lbl">تحديث الصفحة {clock(SITE.get('last_change', now))}</span><span class="dot">·</span>{day(now)}</div>
   </div>
+  <div class="wrap"><div class="mast-rule"></div></div>
 </header>
 '''
 
