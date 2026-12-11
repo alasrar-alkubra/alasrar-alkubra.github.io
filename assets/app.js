@@ -11,3 +11,21 @@ document.addEventListener('click', function (ev) {
   f.setAttribute('allowfullscreen', '');
   a.replaceWith(f);
 });
+
+(function () {
+  var track = document.querySelector('[data-hero]');
+  if (!track) return;
+  var dots = Array.prototype.slice.call(document.querySelectorAll('.hero-dots button'));
+  function mark(i) { dots.forEach(function (d, n) { d.classList.toggle('on', n === i); }); }
+  dots.forEach(function (d) {
+    d.addEventListener('click', function () {
+      var i = parseInt(d.getAttribute('data-i'), 10) || 0;
+      track.scrollTo({ left: track.clientWidth * i * (document.dir === 'rtl' ? -1 : 1), behavior: 'smooth' });
+      mark(i);
+    });
+  });
+  track.addEventListener('scroll', function () {
+    var i = Math.round(Math.abs(track.scrollLeft) / track.clientWidth);
+    mark(i);
+  }, { passive: true });
+})();
