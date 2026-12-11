@@ -369,3 +369,5 @@ footer.site .fine{margin-top:20px;line-height:1.95;border-top:1px solid var(--li
 .pager .pg span{font-size:11px;color:var(--ink3);font-weight:400}
 .pager .pg:hover{border-color:var(--accent);color:var(--accent)}
 .pager .pg-now{font-size:11.5px;color:var(--ink3);margin-inline-start:auto}
+
+.section-head .sec-desc{margin:10px 0 0;color:var(--ink3);font-size:12px;line-height:1.8;max-width:56ch}
