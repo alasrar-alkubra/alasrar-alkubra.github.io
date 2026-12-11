@@ -295,3 +295,20 @@ footer.site .fine{margin-top:20px;line-height:1.95;border-top:1px solid var(--li
 .lead-fig figcaption{font-size:10.5px;color:var(--ink3);margin-top:5px}
 .lead-fig figcaption a{color:var(--ink3);text-decoration:none;border-bottom:1px dotted var(--line2)}
 .cell-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ===== شريط الخبر الأول ===== */
+.hero{position:relative;margin:0 0 14px}
+.hero-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;gap:0}
+.hero-track::-webkit-scrollbar{display:none}
+.hero-slide{flex:0 0 100%;scroll-snap-align:start;padding:0 0 2px}
+.hero-media{display:block;position:relative;border-radius:8px;overflow:hidden;background:var(--paper-2)}
+.hero-media img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.hero-tile{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;font-family:var(--kufi);font-size:15px;color:#fff}
+.hero-chip{position:absolute;inset-inline-start:10px;bottom:10px;background:rgba(255,255,255,.94);color:var(--accent);font-size:11px;padding:5px 9px;border-radius:4px;font-weight:700}
+.hero h2{font-size:21px;line-height:1.4;margin:10px 0 6px;font-weight:700}
+.hero h2 a{color:var(--ink);text-decoration:none}
+.hero-meta{font-size:11.5px;color:var(--ink3);display:flex;gap:6px;align-items:baseline}
+.hero-meta a{color:var(--ink3);text-decoration:none}
+.hero-dots{display:flex;gap:7px;justify-content:center;margin-top:9px}
+.hero-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:var(--line2);cursor:pointer}
+.hero-dots button.on{background:var(--accent);width:18px;border-radius:4px}
