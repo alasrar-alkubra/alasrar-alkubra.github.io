@@ -268,13 +268,16 @@ def main():
     lead = pool[0]
     secondary = pool[1:5]
     used = {lead['id']} | {i['id'] for i in secondary}
-    ranked = sorted(sections.items(), key=lambda kv: (len(kv[1]), kv[1][0]['dt'] if kv[1] else NOW), reverse=True)
     home_blocks = []
-    for slug, lst in ranked:
-        if len(home_blocks) == 3:
-            break
+    for slug in ('misr', 'arabi', 'alami'):
+        if slug == 'misr':
+            # مصر أولًا: كل خبر مصري مهما كان قسمه التحريري، عدا الرياضة
+            lst = [i for i in items if i['section'] != 'riyada'
+                   and (i['section'] == 'misr' or D.EGYPT.search(i['headline'] or ''))]
+        else:
+            lst = sections.get(slug, [])
         picks = [i for i in sorted(lst, key=lambda x: x['dt'], reverse=True) if i['id'] not in used][:6]
-        if len(picks) < 2:
+        if not picks:
             continue
         used |= {i['id'] for i in picks}
         home_blocks.append((slug, picks))
