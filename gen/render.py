@@ -21,7 +21,7 @@ FOOT = [('/about/', 'عن الوكالة'), ('/standards/', 'المعايير ا
         ('/corrections/', 'التصحيحات'), ('/contact/', 'تواصل'), ('/feed.xml', 'RSS')]
 
 
-def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets/10-og-card.png', noindex=False):
+def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets/og-final.png', noindex=False):
     url = SITE['base'] + path
     return f'''<!doctype html>
 <html lang="ar" dir="rtl">
@@ -32,7 +32,15 @@ def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
 <meta name="robots" content="{'noindex,follow' if noindex else 'index,follow,max-image-preview:large'}">
-<meta name="theme-color" content="#0b0b0c">
+<meta name="theme-color" content="#101a24">
+<link rel="icon" href="/assets/13-favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/14-favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/15-favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/17-apple-touch-icon.png">
+<link rel="manifest" href="/assets/manifest.webmanifest">
+<meta name="application-name" content="{e(SITE['agency'])}">
+<meta name="apple-mobile-web-app-title" content="{e(SITE['name'])}">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="{e(SITE['agency'])}">
 <meta property="og:locale" content="ar_EG">
@@ -163,7 +171,7 @@ def grid(items, now):
         return ''
     out = []
     for i in items:
-        thumb = ''
+        thumb = (f'<span class="cell-thumb tile tile-{i["section"]}"><span>{e(SECNAME[i["section"]])}</span></span>')
         if i['kind'] == 'video' and i.get('video_id'):
             thumb = (f'<span class="cell-thumb"><img src="https://i.ytimg.com/vi/{i["video_id"]}/hqdefault.jpg" '
                      f'alt="" loading="lazy" width="480" height="270" referrerpolicy="no-referrer"></span>')
@@ -219,6 +227,6 @@ def aside(sections, counts, now, most='', vids=''):
 </ul></aside>'''
 
 
-def page(title, desc, path, body, now, sections, active, jsonld='', og_type='website', og_image='/assets/10-og-card.png', noindex=False):
+def page(title, desc, path, body, now, sections, active, jsonld='', og_type='website', og_image='/assets/og-final.png', noindex=False):
     return (head(title, desc, path, now, jsonld, og_type, og_image, noindex)
             + nav(active, sections) + '<main id="main" class="wrap">' + body + '</main>' + foot(now))
