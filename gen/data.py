@@ -21,6 +21,31 @@ def clock(dt):
         h = 12
     return '%s:%s %s' % (ar(h), ar('%02d' % dt.minute), 'ص' if dt.hour < 12 else 'م')
 
+def pub_dt(s, now=None):
+    """وقت النشر: مصدر واحد لكل توقيت في الموقع.
+    بعض المصادر تكتب توقيت القاهرة وتسمّيه GMT، فيتقدم الخبر ساعتين ويظهر
+    بوقت لم يأت بعد. نقرأ الوقت كما ورد، وإن تجاوز لحظة البناء نعيد تفسيره
+    بتوقيت القاهرة. ولا يظهر خبر بوقت لاحق لوقت آخر تحديث للصفحة."""
+    s = (s or '').strip()
+    if not s:
+        return None
+    try:
+        dt = parsedate_to_datetime(s)
+    except Exception:
+        try:
+            dt = datetime.datetime.fromisoformat(s.replace('Z', '+00:00'))
+        except Exception:
+            return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=TZ)
+    wall = dt.replace(tzinfo=None)
+    dt = dt.astimezone(TZ)
+    now = now or datetime.datetime.now(TZ)
+    limit = now + datetime.timedelta(minutes=2)
+    if dt > limit:
+        dt = wall.replace(tzinfo=TZ) if wall <= limit.replace(tzinfo=None) else now
+    return dt
+
 def day(dt):
     # اليوم محسوب من التاريخ نفسه، لا من نص ثابت
     return ar('%s %d %s %d' % (DAYS[dt.weekday()], dt.day, MONTHS[dt.month - 1], dt.year))
@@ -58,9 +83,8 @@ def rss(url):
             return html.unescape(m.group(1)).strip() if m else ''
         link = g('link')
         if not link: continue
-        try:
-            dt = parsedate_to_datetime(g('pubDate')).astimezone(TZ)
-        except Exception:
+        dt = pub_dt(g('pubDate'))
+        if dt is None:
             continue
         body = strip_tags(g('content:encoded'))
         # صورة المصدر نفسه: نُشير إلى رابطها ولا نستضيفها
