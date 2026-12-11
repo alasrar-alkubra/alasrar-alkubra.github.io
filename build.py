@@ -125,16 +125,42 @@ def build_items():
                       'dt': dt, 'body': D.clean_paras(desc), 'sources': D.urls_in(desc), 'video_id': vid,
                       'views': int(vw.group(1)) if vw else None,
                       'yt_title': title})
-    # إزالة التكرار بالعنوان، ثم الترتيب بالوقت
-    seen, out = set(), []
+    # خبر واحد لكل حدث: ندمج تغطية مصدرين في مادة واحدة تحمل المصدرين، ثم نرتب بالوقت
+    out = []
     for it in sorted(items, key=lambda x: x['dt'], reverse=True):
-        k = re.sub(r'\W+', '', it['headline'])[:60]
-        if k in seen:
+        it['src_all'] = [{'name': it['source_name'], 'url': it['source_url']}]
+        words = event_words(it['headline'])
+        twin = None
+        for prev in out:
+            if not words or not prev.get('_w'):
+                continue
+            overlap = len(words & prev['_w']) / min(len(words), len(prev['_w']))
+            if overlap >= 0.5:
+                twin = prev
+                break
+        if twin is not None:
+            if all(x['url'] != it['source_url'] for x in twin['src_all']):
+                twin['src_all'].append({'name': it['source_name'], 'url': it['source_url']})
+            if it['source_url'] not in twin['sources'] and it['source_url'] != twin['source_url']:
+                twin['sources'].append(it['source_url'])
             continue
-        seen.add(k)
+        it['_w'] = words
         it['slug'] = D.slug(it['headline'], it['id'][-4:].lower())
         out.append(it)
+    for it in out:
+        it.pop('_w', None)
     return out
+
+
+STOP = set('في من على الى عن ان ان مع هذا هذه التي الذي بعد قبل بين خلال حول ضد عند قد لم لن ما لا هو هي كما او و ثم كل بعض ايها اي هؤلاء الذي التي هناك هنا الان اليوم امس غدا'.split())
+
+
+def event_words(title):
+    t = re.sub(r'[\u064B-\u0652\u0640]', '', title or '')
+    for a, b in (('أ', 'ا'), ('إ', 'ا'), ('آ', 'ا'), ('ى', 'ي'), ('ة', 'ه'), ('ؤ', 'و'), ('ئ', 'ي')):
+        t = t.replace(a, b)
+    t = re.sub(r'[^\w\s]', ' ', t)
+    return {w for w in t.split() if len(w) > 2 and w not in STOP}
 
 
 def article_jsonld(it):
@@ -233,24 +259,34 @@ def main():
         if os.path.exists(src_path) and not os.path.exists(dst_path):
             shutil.copy(src_path, dst_path)
 
-    # الرئيسية: أخبار اليوم أولًا. لا خبر قديم في القمة.
+    # الرئيسية: خبر أول، أربعة ثانوية، ثم ثلاثة أقسام فقط بست مواد لكل قسم
     today = NOW.date()
-    todays = [i for i in items if i['dt'].date() == today]
-    home_items = todays if len(todays) >= 8 else [i for i in items if (NOW - i['dt']).total_seconds() <= 24 * 3600]
-    if not home_items:
-        home_items = items[:12]
-    lead = home_items[0]
-    rest = [i for i in home_items if i is not lead]
+    pool = [i for i in items if i['dt'].date() == today]
+    if len(pool) < 12:
+        pool = [i for i in items if (NOW - i['dt']).total_seconds() <= 24 * 3600] or items
+    pool = sorted(pool, key=lambda x: x['dt'], reverse=True)
+    lead = pool[0]
+    secondary = pool[1:5]
+    used = {lead['id']} | {i['id'] for i in secondary}
+    ranked = sorted(sections.items(), key=lambda kv: (len(kv[1]), kv[1][0]['dt'] if kv[1] else NOW), reverse=True)
+    home_blocks = []
+    for slug, lst in ranked:
+        if len(home_blocks) == 3:
+            break
+        picks = [i for i in sorted(lst, key=lambda x: x['dt'], reverse=True) if i['id'] not in used][:6]
+        if len(picks) < 2:
+            continue
+        used |= {i['id'] for i in picks}
+        home_blocks.append((slug, picks))
     body = R.urgent_strip(fresh[:5], NOW)
     body += '<p class="freshnote">تُفحص المصادر آليًا كل خمس دقائق، ولا تُنشر الصفحة من جديد إلا إذا تغيّر المحتوى. آخر خبر منشور: ' + clock(items[0]['dt']) + '.</p>'
     body += '<div class="cols"><div class="lede">' + R.lead_block(lead, NOW, lead['dt'] >= fresh_cut)
-    vids = [i for i in home_items if i['kind'] == 'video']
-    today_vid = [i for i in items if i['kind'] == 'video' and i['dt'].date() == today]
-    if today_vid and lead['kind'] != 'video':
-        body += R.video_block(today_vid[0], NOW)
-    body += R.grid(rest[:7], NOW)
-    body += '<ul class="wire">' + ''.join(R.item_li(i, NOW, i['dt'] >= fresh_cut) for i in rest[7:30]) + '</ul></div>'
-    body += R.mobile_videos(items) + R.aside(sections, counts, NOW, R.mostwatched(items), R.latest_videos(items)) + '</div>'
+    body += R.grid(secondary, NOW)
+    for slug, picks in home_blocks:
+        body += (f'<section class="home-sec"><div class="sec-bar"><h2><a href="/section/{slug}/">{e(SEC_NAME[slug])}</a></h2>'
+                 f'<a class="sec-more" href="/section/{slug}/">كل أخبار {e(SEC_NAME[slug])}</a></div>'
+                 '<ul class="wire">' + ''.join(R.item_li(i, NOW, i['dt'] >= fresh_cut) for i in picks) + '</ul></section>')
+    body += '</div></div>'
     write('index.html', R.page(R.SITE['agency'] + ' — أخبار بمصدرها ووقتها', R.SITE['desc'], '/', body, NOW, sections, '', org_jsonld()))
 
     # عاجل
