@@ -334,7 +334,8 @@ footer.site .fine{margin-top:20px;line-height:1.95;border-top:1px solid var(--li
 .bar-btn svg{width:20px;height:20px}
 .bar-mark{display:flex;align-items:center;gap:8px;text-decoration:none;min-width:0}
 .bar-disc{width:clamp(30px,8.6vw,40px);height:auto;border-radius:50%}
-.bar-word{height:clamp(38px,11vw,54px);width:auto;max-width:min(56vw,240px)}
+.bar-word{width:250px;height:auto;max-width:min(64vw,250px);display:block}
+.bar-tag{text-align:center;font-family:'KufiAr','PlexAr',sans-serif;color:#C9971A;font-size:15px;letter-spacing:.14em;line-height:1.6;padding:2px 0 0}
 .bar-date{display:flex;justify-content:center;gap:7px;font-size:10.5px;color:var(--ink3);padding:0 0 7px;font-variant-numeric:tabular-nums}
 .bd-dot{color:var(--line2)}
 .tiles{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
