@@ -74,6 +74,8 @@ FEEDS = [
     (GN % 'al-sharq.com', 'الشرق'),
     (GN % 'spa.gov.sa', 'واس'),
     (GN % 'aleqt.com', 'الاقتصادية'),
+    ('https://www.elbalad.news/rss.aspx', 'صدى البلد'),
+    ('https://www.cairo24.com/rss.aspx', 'القاهرة ٢٤'),
 ]
 
 # أقسام جديدة: خلاصة مخصّصة لكل قسم من مصادره، والقسم مفروض لا مُخمَّن
@@ -191,7 +193,7 @@ def live_wire(now):
                           'standfirst': first_sentence(en['desc']),
                           'source_name': name, 'source_url': en['link'], 'dt': en['dt'],
                           'body': paras[:40], 'body_chars': len(full), 'sources': [],
-                          'video_id': None})
+                          'video_id': None, 'image': en.get('img') or ''})
     print('feed contribution:', ', '.join('%s=%d' % kv for kv in sorted(contrib.items(), key=lambda kv: -kv[1])), file=sys.stderr)
     return items
 
@@ -212,7 +214,7 @@ def build_items():
                       'headline': w['headline'].strip(), 'standfirst': (w.get('standfirst') or '').strip(),
                       'source_name': w.get('source_name') or 'المصدر', 'source_url': w['source_url'],
                       'dt': dt, 'body': w.get('body') or [], 'body_chars': w.get('body_chars', 0),
-                      'sources': [], 'video_id': None})
+                      'sources': [], 'video_id': None, 'image': w.get('image') or ''})
     vids = curated.get('videos', {})
     try:
         feed = D.fetch('https://www.youtube.com/feeds/videos.xml?channel_id=' + D.YT_CHANNEL).decode('utf-8', 'replace')
