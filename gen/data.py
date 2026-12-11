@@ -63,8 +63,19 @@ def rss(url):
         except Exception:
             continue
         body = strip_tags(g('content:encoded'))
+        # صورة المصدر نفسه: نُشير إلى رابطها ولا نستضيفها
+        img = ''
+        cands = (re.findall(r'<media:content[^>]*url="([^"]+)"', it)
+                 + re.findall(r'<media:thumbnail[^>]*url="([^"]+)"', it)
+                 + re.findall(r'<enclosure[^>]*url="([^"]+)"', it)
+                 + re.findall(r'<img[^>]+src="([^"]+)"', it))
+        for c in cands:
+            c = html.unescape(c).strip()
+            if re.search(r'\.(?:jpe?g|png|webp)(?:\?|$)', c, re.I) or 'image' in c.lower():
+                img = c
+                break
         out.append({'title': strip_tags(g('title')), 'link': link, 'desc': strip_tags(g('description')),
-                    'body': body, 'cat': g('category'), 'dt': dt})
+                    'body': body, 'cat': g('category'), 'dt': dt, 'img': img})
     return out
 
 TRANS = {'ا':'a','أ':'a','إ':'a','آ':'a','ب':'b','ت':'t','ث':'th','ج':'j','ح':'h','خ':'kh','د':'d','ذ':'dh',
