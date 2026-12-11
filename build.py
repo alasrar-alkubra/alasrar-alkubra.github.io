@@ -12,7 +12,7 @@ from html import escape as e
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.environ.get('DIST_DIR') or os.path.join(ROOT, 'docs')
 NOW = datetime.datetime.now(D.TZ)
-BASE = os.environ.get('SITE_BASE', 'https://ft0t60-agent.github.io').rstrip('/')
+BASE = os.environ.get('SITE_BASE', 'https://alasrar-alkubra.github.io').rstrip('/')
 R.SITE['base'] = BASE
 R.SITE['lockup'] = True
 
