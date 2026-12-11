@@ -296,7 +296,9 @@ def build_items():
         sec = SEC_SLUG.get(w.get('section', ''), '') or (w.get('section') if w.get('section') in SEC_NAME else '')
         if not sec:
             continue
-        dt = w['dt'] if isinstance(w.get('dt'), datetime.datetime) else datetime.datetime.fromisoformat(w['published_at'].replace('Z', '+00:00')).astimezone(D.TZ)
+        dt = w['dt'] if isinstance(w.get('dt'), datetime.datetime) else D.pub_dt(w.get('published_at'))
+        if dt is None:
+            continue
         items.append({'id': w.get('id') or 'w' + str(len(items)), 'kind': 'text', 'section': sec,
                       'headline': w['headline'].strip(), 'standfirst': (w.get('standfirst') or '').strip(),
                       'source_name': w.get('source_name') or 'المصدر', 'source_url': w['source_url'],
@@ -315,7 +317,7 @@ def build_items():
         desc = re.search(r'<media:description>(.*?)</media:description>', ent, re.S)
         desc = desc.group(1) if desc else ''
         c = vids.get(vid, {})
-        dt = datetime.datetime.fromisoformat(pub.replace('Z', '+00:00')).astimezone(D.TZ)
+        dt = D.pub_dt(pub) or NOW
         items.append({'id': vid, 'kind': 'video', 'section': c.get('section') or 'alami',
                       'headline': c.get('headline') or title, 'standfirst': c.get('standfirst', ''),
                       'source_name': 'قناة الأسرار الكبرى', 'source_url': 'https://www.youtube.com/watch?v=' + vid,
@@ -384,7 +386,7 @@ def egypt_items(items):
 
 def article_jsonld(it):
     url = BASE + '/news/' + it['slug'] + '/'
-    img = ('https://i.ytimg.com/vi/%s/maxresdefault.jpg' % it['video_id']) if it['kind'] == 'video' else BASE + '/assets/og-final.png'
+    img = ('https://i.ytimg.com/vi/%s/maxresdefault.jpg' % it['video_id']) if it['kind'] == 'video' else BASE + '/assets/asrar-share.jpg'
     d = {'@context': 'https://schema.org', '@type': 'NewsArticle', 'headline': it['headline'][:110],
          'description': it['standfirst'][:200], 'datePublished': iso(it['dt']), 'dateModified': iso(NOW),
          'inLanguage': 'ar', 'url': url, 'mainEntityOfPage': {'@type': 'WebPage', '@id': url},
@@ -552,20 +554,39 @@ def main():
     write('urgent/index.html', R.page('عاجل — ' + R.SITE['agency'], 'أحدث مواد وكالة الأسرار الكبرى خلال الساعات الماضية.', '/urgent/', fbody, NOW, sections, 'urgent'))
 
     # الأقسام
+    PER = 20
     for slug, name in R.NAV:
         lst = egypt_items(items) if slug == 'misr' else sections.get(slug, [])
-        sbody = f'<div class="section-head"><div class="kicker">قسم</div><h1>{e(name)}</h1><p>{e(pages["sections"][slug]["desc"])}</p></div>'
-        if lst:
-            sbody += R.lead_block(lst[0], NOW, lst[0]['dt'] >= fresh_cut)
-            sbody += '<ul class="wire">' + ''.join(R.item_li(i, NOW, i['dt'] >= fresh_cut) for i in lst[1:]) + '</ul>'
-        else:
-            sbody += '<ul class="wire"></ul>'
-        if not lst:
-            sbody += '<p class="note">لا توجد مواد منشورة في هذا القسم الآن. القسم يبقى مفتوحًا، ويُملأ أول ما يصل خبر يستحق النشر فيه.</p>'
-        sbody += f'<p class="note">عدد المواد في القسم: {ar(len(lst))}. آخر تحديث {day(NOW)}، {clock(NOW)} بتوقيت القاهرة.</p>'
-        write('section/%s/index.html' % slug,
-              R.page(f'{name} — أخبار {name} | ' + R.SITE['agency'], pages['sections'][slug]['desc'],
-                     '/section/%s/' % slug, sbody, NOW, sections, slug))
+        desc = pages['sections'][slug]['desc']
+        n_pages = max(1, (len(lst) + PER - 1) // PER)
+        for pnum in range(1, n_pages + 1):
+            chunk = lst[(pnum - 1) * PER:pnum * PER]
+            path = '/section/%s/' % slug if pnum == 1 else '/section/%s/page/%d/' % (slug, pnum)
+            kicker = 'قسم' if pnum == 1 else 'قسم — صفحة %s' % ar(pnum)
+            sbody = (f'<div class="section-head"><div class="kicker">{kicker}</div><h1>{e(name)}</h1>'
+                     f'<p>{e(desc)}</p></div>')
+            rest = chunk
+            if pnum == 1 and chunk:
+                sbody += R.lead_block(chunk[0], NOW, chunk[0]['dt'] >= fresh_cut)
+                rest = chunk[1:]
+            sbody += '<ul class="wire">' + ''.join(R.item_li(i, NOW, i['dt'] >= fresh_cut) for i in rest) + '</ul>'
+            if not lst:
+                sbody += ('<p class="note">لا توجد مواد منشورة في هذا القسم الآن. القسم يبقى مفتوحًا، '
+                          'ويُملأ أول ما يصل خبر يستحق النشر فيه.</p>')
+            if n_pages > 1:
+                sbody += '<nav class="pager" aria-label="تصفح القسم">'
+                if pnum < n_pages:
+                    sbody += ('<a class="pg pg-next" href="/section/%s/page/%d/">'
+                              '<span>الأقدم</span> الصفحة التالية</a>' % (slug, pnum + 1))
+                if pnum > 1:
+                    prev = '/section/%s/' % slug if pnum == 2 else '/section/%s/page/%d/' % (slug, pnum - 1)
+                    sbody += '<a class="pg pg-prev" href="%s">الصفحة السابقة <span>الأحدث</span></a>' % prev
+                sbody += '<span class="pg-now">صفحة %s من %s</span></nav>' % (ar(pnum), ar(n_pages))
+            sbody += (f'<p class="note">عدد المواد في القسم: {ar(len(lst))}. '
+                      f'آخر تحديث {day(NOW)}، {clock(NOW)} بتوقيت القاهرة.</p>')
+            title = f'{name} — أخبار {name}' + ('' if pnum == 1 else ' — صفحة %s' % ar(pnum))
+            write('section/%s/index.html' % slug if pnum == 1 else 'section/%s/page/%d/index.html' % (slug, pnum),
+                  R.page(title + ' | ' + R.SITE['agency'], desc, path, sbody, NOW, sections, slug))
 
     # البحث: فهرس ثابت وصفحة بحث
     idx = [{'t': it['headline'], 'u': '/news/%s/' % it['slug'], 'd': clock(it['dt']),
@@ -622,19 +643,31 @@ def main():
         else:
             b += f'<p>هذا موجز منشور بإسناد إلى {e(it["source_name"])}، والنص الكامل والتفاصيل في المادة الأصلية. الوكالة تنقل ما نشرته الجهة، ولا تضيف إليه معلومة لم ترد فيه.</p>'
         b += '</div>'
-        srcs = [it['source_url']] + [u for u in it['sources'] if u != it['source_url']]
-        b += '<section class="sources"><h2>المصادر</h2><ul>'
-        for n, u in enumerate(srcs[:8]):
-            host = re.sub(r'^www\.', '', urllib.parse.urlparse(u).netloc) or 'المصدر'
-            label = ('المادة الأصلية عند ' + it['source_name']) if n == 0 else host
-            b += f'<li><a href="{e(u)}" rel="nofollow noopener" target="_blank">{e(label)}</a></li>'
-        b += '</ul></section>'
+        carried = list(it.get('src_all') or [{'name': it['source_name'], 'url': it['source_url']}])
+        for u in it['sources']:
+            if all(x['url'] != u for x in carried):
+                host = re.sub(r'^www\.', '', urllib.parse.urlparse(u).netloc) or 'مصدر'
+                carried.append({'name': host, 'url': u})
+        seen_u = set()
+        b += '<section class="sources"><h2>من نشر الخبر</h2><ul class="src-list">'
+        for n, src in enumerate(carried[:10]):
+            if src['url'] in seen_u:
+                continue
+            seen_u.add(src['url'])
+            label = ('المادة الأصلية عند ' + src['name']) if n == 0 else src['name']
+            host = re.sub(r'^www\.', '', urllib.parse.urlparse(src['url']).netloc)
+            b += ('<li><a href="%s" rel="nofollow noopener" target="_blank">%s</a>'
+                  '<span class="src-host">%s</span></li>' % (e(src['url']), e(label), e(host)))
+        b += '</ul>'
+        if len(seen_u) > 1:
+            b += f'<p class="src-note">وصلتنا المادة من {ar(len(seen_u))} مصادر، وكل ما في الصفحة منقول عنها بالكلمات نفسها.</p>'
+        b += '</section>'
         b += f'<p class="note">نُشرت هذه المادة في {day(it["dt"])} الساعة {clock(it["dt"])} بتوقيت القاهرة. آخر تحديث للصفحة {day(NOW)}، {clock(NOW)}. تجد سياسة التصحيح في <a href="/corrections/">سجل التصحيحات</a>.</p>'
         if rel_items:
             b += '<section class="related"><h2>مواد أخرى في ' + e(SEC_NAME[it['section']]) + '</h2><ul class="wire">'
             b += ''.join(R.item_li(x, NOW) for x in rel_items) + '</ul></section>'
         b += '</article>'
-        img = ('https://i.ytimg.com/vi/%s/hqdefault.jpg' % it['video_id']) if it['kind'] == 'video' else '/assets/og-final.png'
+        img = ('https://i.ytimg.com/vi/%s/hqdefault.jpg' % it['video_id']) if it['kind'] == 'video' else '/assets/asrar-share.jpg'
         body_len = sum(len(x) for x in (it.get('body') or []))
         thin_single = len(it.get('src_blocks') or []) < 2 and body_len < 420
         write('news/%s/index.html' % it['slug'],
