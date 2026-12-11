@@ -260,3 +260,11 @@ footer.site .fine{margin-top:20px;line-height:1.95;border-top:1px solid var(--li
   .page h1{font-size:40px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* رؤوس أقسام الصفحة الرئيسية */
+.home-sec{margin-top:34px}
+.home-sec .sec-bar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 0 10px;border-bottom:2px solid var(--ink)}
+.home-sec .sec-bar h2{font-family:var(--kufi);font-size:19px;margin:0;line-height:1.4}
+.home-sec .sec-bar h2 a{color:var(--ink);text-decoration:none}
+.home-sec .sec-more{font-size:12px;color:var(--ink3);text-decoration:none;white-space:nowrap}
+.home-sec .wire>li:first-child{padding-top:18px}
