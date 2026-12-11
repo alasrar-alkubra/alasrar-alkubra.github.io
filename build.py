@@ -281,7 +281,8 @@ def main():
             continue
         used |= {i['id'] for i in picks}
         home_blocks.append((slug, picks))
-    body = R.urgent_strip(fresh[:5], NOW)
+    ticker = [i for i in fresh if i['id'] not in used][:5]
+    body = R.urgent_strip(ticker, NOW)
     body += '<p class="freshnote">تُفحص المصادر آليًا كل خمس دقائق، ولا تُنشر الصفحة من جديد إلا إذا تغيّر المحتوى. آخر خبر منشور: ' + clock(items[0]['dt']) + '.</p>'
     body += '<div class="cols"><div class="lede">' + R.lead_block(lead, NOW, lead['dt'] >= fresh_cut)
     body += R.grid(secondary, NOW)
