@@ -648,11 +648,15 @@ def main():
                 host = re.sub(r'^www\.', '', urllib.parse.urlparse(u).netloc) or 'مصدر'
                 carried.append({'name': host, 'url': u})
         seen_u = set()
+        shown = 0
         b += '<section class="sources"><h2>من نشر الخبر</h2><ul class="src-list">'
         for n, src in enumerate(carried[:10]):
-            if src['url'] in seen_u:
+            key = (src.get('name') or '').strip()
+            if src['url'] in seen_u or key in seen_u:
                 continue
             seen_u.add(src['url'])
+            seen_u.add(key)
+            shown += 1
             label = ('المادة الأصلية عند ' + src['name']) if n == 0 else src['name']
             host = re.sub(r'^www\.', '', urllib.parse.urlparse(src['url']).netloc)
             if host.endswith('news.google.com'):
@@ -660,8 +664,8 @@ def main():
             b += ('<li><a href="%s" rel="nofollow noopener" target="_blank">%s</a>%s</li>'
                   % (e(src['url']), e(label), ('<span class="src-host">%s</span>' % e(host)) if host else ''))
         b += '</ul>'
-        if len(seen_u) > 1:
-            b += f'<p class="src-note">وصلتنا المادة من {ar(len(seen_u))} مصادر، وكل ما في الصفحة منقول عنها بالكلمات نفسها.</p>'
+        if shown > 1:
+            b += f'<p class="src-note">وصلتنا المادة من {ar(shown)} مصادر، وكل ما في الصفحة منقول عنها بالكلمات نفسها.</p>'
         b += '</section>'
         b += f'<p class="note">نُشرت هذه المادة في {day(it["dt"])} الساعة {clock(it["dt"])} بتوقيت القاهرة. آخر تحديث للصفحة {day(NOW)}، {clock(NOW)}. تجد سياسة التصحيح في <a href="/corrections/">سجل التصحيحات</a>.</p>'
         if rel_items:
