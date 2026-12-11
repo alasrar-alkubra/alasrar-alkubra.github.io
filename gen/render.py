@@ -50,8 +50,8 @@ def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE['base']}{og_image}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(title)}">
 <meta name="twitter:description" content="{e(desc)}">
@@ -67,9 +67,10 @@ def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets
 <header class="mast mast-bar">
   <div class="wrap bar">
     <a class="bar-btn" href="/search/" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
-    <a class="bar-mark" href="/"><img class="bar-disc" src="/assets/avatar-mark.png" alt="" width="44" height="44" aria-hidden="true"><img class="bar-word" src="/assets/wordmark-gold.svg" alt="{e(SITE['agency'])}" height="72" width="216"></a>
+    <a class="bar-mark" href="/"><img class="bar-word" src="/assets/asrar-wordmark.png" alt="الأسرار الكبرى" width="250" height="67"></a>
     <button class="bar-btn" type="button" data-menu aria-label="الأقسام" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
+  <div class="wrap bar-tag">السر في الخبر</div>
   <div class="wrap bar-date"><span>{day(now)}</span><span class="bd-dot">•</span><span>آخر تحديث {clock(SITE.get('last_change', now))}</span></div>
 </header>
 '''
