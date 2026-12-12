@@ -8,7 +8,7 @@ SITE = {
     'name': 'الأسرار الكبرى',
     'agency': 'وكالة الأسرار الكبرى للأنباء',
     'base': 'https://alasrar-alkubra.surge.sh',
-    'desc': 'وكالة أنباء عربية مستقلة: موجز أخبار على مدار اليوم، كل مادة بمصدرها ووقتها.',
+    'desc': 'وكالة أنباء عربية مستقلة: موجز أخبار على مدار اليوم، كل مادة بوقتها.',
     'lockup': False,
 }
 
@@ -139,7 +139,7 @@ def foot(now):
   <div class="fbrand"><img src="/assets/11-wordmark.svg" alt="" height="24" width="68"><b>{e(SITE['agency'])}</b></div>
   <nav aria-label="روابط">{links}</nav>
 </div>
-<div class="fine">{e(SITE['agency'])} — أخبار بمصدرها ووقتها. تُبنى هذه الصفحة آليًا من مصادرها، ووقت آخر تحديث مذكور أعلى الصفحة. كل مادة تحمل رابط مصدرها الأصلي، والحقوق لأصحابها. <span dir="ltr">© {ar(now.year)}</span></div>
+<div class="fine">{e(SITE['agency'])} — تُبنى هذه الصفحة آليًا، ووقت آخر تحديث مذكور أعلى الصفحة. <span dir="ltr">© {ar(now.year)}</span></div>
 </div></footer>
 <script src="/assets/app.js" defer></script>
 </body></html>'''
@@ -150,11 +150,6 @@ def meta_line(it, now, fresh=False):
     bits = [f'<time datetime="{iso(it["dt"])}">{clock(it["dt"])}</time>']
     if it['kind'] == 'video':
         bits.append('<span class="chip video">فيديو</span>')
-    srcs = it.get('src_all') or [{'name': it['source_name'], 'url': it['source_url']}]
-    if len(srcs) > 1:
-        bits.append('<span class="src">المصادر: ' + '، '.join(e(x['name']) for x in srcs[:3]) + '</span>')
-    else:
-        bits.append(f'<span class="src">{e(it["source_name"])}</span>')
     if age < datetime.timedelta(hours=1):
         bits.append(f'<span class="dot">·</span><span>{rel(it["dt"], now)}</span>')
     bits.append(f'<span class="dot">·</span><span>{e(SECNAME[it["section"]])}</span>')
@@ -185,7 +180,7 @@ def item_li(it, now, fresh=False):
     return (f'<li class="row"><a href="/news/{it["slug"]}/">{thumb}'
             f'<span class="row-txt">{pill}{fresh_chip}'
             f'<h2>{e(it["headline"])}</h2>'
-            f'<time datetime="{iso(it["dt"])}">{clock(it["dt"])} · {e(it["source_name"])}</time></span></a></li>')
+            f'<time datetime="{iso(it["dt"])}">{clock(it["dt"])}</time></span></a></li>')
 
 
 def video_figure(it):
@@ -204,16 +199,14 @@ def article_figure(it):
     if not it.get('image'):
         return ''
     return ('<figure class="lead-fig art-fig" style="margin:0 0 16px"><img src="%s" alt="" width="800" height="450" loading="eager" '
-            'referrerpolicy="no-referrer"><figcaption>الصورة: <a href="%s" rel="nofollow noopener" target="_blank">%s</a></figcaption></figure>'
-            % (e(it['image']), e(it['source_url']), e(it['source_name'])))
+            'referrerpolicy="no-referrer"></figure>' % e(it['image']))
 
 
 def lead_block(it, now, fresh=True):
     body = meta_line(it, now, fresh)
     if it.get('image'):
         body += (f'<figure class="lead-fig"><img src="{e(it["image"])}" alt="" width="800" height="450" '
-                 f'loading="eager" referrerpolicy="no-referrer">'
-                 f'<figcaption>الصورة: <a href="{e(it["source_url"])}" rel="nofollow noopener" target="_blank">{e(it["source_name"])}</a></figcaption></figure>')
+                 f'loading="eager" referrerpolicy="no-referrer"></figure>')
     elif it['kind'] == 'video':
         body += video_figure(it)
     body += f'<h1><a href="/news/{it["slug"]}/">{e(it["headline"])}</a></h1>'
@@ -266,8 +259,7 @@ def hero(items, now):
         chip = '' if it['section'] == 'akhbar' else f'<span class="chip hero-chip">{e(SECNAME[it["section"]])}</span>'
         slides.append(f'<article class="hero-slide"><a class="hero-media" href="/news/{it["slug"]}/">{media}{chip}</a>'
                       f'<h2><a href="/news/{it["slug"]}/">{e(it["headline"])}</a></h2>'
-                      f'<div class="hero-meta"><time datetime="{iso(it["dt"])}">{clock(it["dt"])}</time>'
-                      f'<span>·</span><a href="{e(it["source_url"])}" rel="nofollow noopener" target="_blank">{e(it["source_name"])}</a></div></article>')
+                      f'<div class="hero-meta"><time datetime="{iso(it["dt"])}">{clock(it["dt"])}</time></div></article>')
     on = ' class="on"'
     dots = ''.join(
         '<button type="button" data-i="%d" aria-label="الشريحة %s"%s></button>' % (n, ar(n + 1), on if n == 0 else '')
@@ -336,7 +328,7 @@ def aside(sections, counts, now, most='', vids=''):
     lis = ''.join(f'<li><a href="/section/{s}/">{e(n)}</a><span>{ar(counts[s])}</span></li>' for s, n in NAV if s in sections)
     return f'''<aside class="aside" aria-label="أقسام وروابط">
 <h2>الأقسام</h2><ul>{lis}</ul>
-<div class="box"><p>وكالة أنباء عربية: كل مادة بمصدرها ووقتها، والأرقام بسنتها. الفيديو إضافة، والنص هو الأصل.</p><a href="/about/">عن الوكالة</a></div>
+<div class="box"><p>وكالة أنباء عربية: كل مادة بوقتها، والأرقام بسنتها. الفيديو إضافة، والنص هو الأصل.</p><a href="/about/">عن الوكالة</a></div>
 {most}{vids}<h2>الالتزام</h2><ul>
 <li><a href="/standards/">المعايير التحريرية</a></li>
 <li><a href="/corrections/">سجل التصحيحات</a></li>
