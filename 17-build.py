@@ -529,6 +529,10 @@ def merge_archive(items):
 # ---------------- طبقة تحرير اختيارية ----------------
 # content/editorial.json: عنوان وصفي لكل خانة. غيابه أو تلفه أو قدمه لا يوقف البناء.
 EDITORIAL = os.path.join(ROOT, 'content/editorial.json')
+# وضع الفحص: ملف تحريري من المحرر، وتقرير سطر لكل خانة، بلا كتابة موقع
+CHECK_ONLY = os.environ.get('ASRAR_CHECK') == '1'
+if os.environ.get('ASRAR_EDITORIAL'):
+    EDITORIAL = os.environ['ASRAR_EDITORIAL']
 # الحالة المدموجة: الخانات الحالية كما هي على الموقع. ملف جزئي (خبر عاجل) يعدّل
 # خاناته فقط ويترك الباقي كما هو، بدل أن يمسح بقية الطبعة.
 EDITORIAL_STATE = os.path.join(ROOT, 'content/editorial-state.json')
@@ -897,6 +901,70 @@ def apply_images(seq):
     print('own images: %d of %d' % (own_n, len(seq)), file=sys.stderr)
 
 
+WIRE_RECENT = os.path.join(ROOT, 'content/wire-recent.json')
+RECENT_MIN = 60
+
+
+def load_recent():
+    try:
+        d = json.load(open(WIRE_RECENT, encoding='utf-8'))
+        rows = d.get('items') if isinstance(d, dict) else d
+        return rows or []
+    except Exception:
+        return []
+
+
+def merge_recent(items):
+    """نافذة السحب ساعة كاملة: صف رآه المحرر لا يسقط لأنه خرج من جلب هذه الدقيقة."""
+    have = {i.get('slug') for i in items}
+    added = 0
+    for r in load_recent():
+        sl = (r.get('slug') or '').strip()
+        if not sl or sl in have:
+            continue
+        dt = D.pub_dt(r.get('dt'))
+        if dt is None or (NOW - dt).total_seconds() > RECENT_MIN * 60:
+            continue
+        items.append({'id': 'r' + hashlib.sha1(sl.encode()).hexdigest()[:8], 'slug': sl,
+                      'gn_unresolved': False, 'kind': 'text', 'section': r.get('section') or 'akhbar',
+                      'headline': r.get('headline') or '', 'standfirst': r.get('standfirst') or '',
+                      'source_name': r.get('source_name') or '', 'source_url': r.get('source_url') or '',
+                      'dt': dt, 'body': r.get('body') or [], 'body_chars': r.get('body_chars') or 0,
+                      'sources': [], 'src_all': [], 'src_blocks': [], 'video_id': None,
+                      'image': r.get('image') or ''})
+        have.add(sl)
+        added += 1
+    items.sort(key=lambda x: x['dt'], reverse=True)
+    if added:
+        print('recent window: kept %d row(s) that left the live fetch' % added, file=sys.stderr)
+    return items
+
+
+def save_recent(items):
+    keep = {}
+    for r in load_recent():
+        dt = D.pub_dt(r.get('dt'))
+        if dt and (NOW - dt).total_seconds() <= RECENT_MIN * 60 and r.get('slug'):
+            keep[r['slug']] = r
+    for it in items:
+        sl = it.get('slug')
+        if not sl or (NOW - it['dt']).total_seconds() > RECENT_MIN * 60:
+            continue
+        keep[sl] = {'slug': sl, 'section': it.get('section'), 'headline': it.get('headline'),
+                    'standfirst': it.get('standfirst') or '', 'dt': iso(it['dt']),
+                    'source_name': it.get('source_name') or '', 'source_url': it.get('source_url') or '',
+                    'body': (it.get('body') or [])[:8], 'body_chars': it.get('body_chars') or 0,
+                    'image': it.get('image') if str(it.get('image') or '').startswith('http') else ''}
+    rows = sorted(keep.values(), key=lambda r: r.get('dt') or '', reverse=True)[:1500]
+    try:
+        os.makedirs(os.path.dirname(WIRE_RECENT), exist_ok=True)
+        json.dump({'generated_at': iso(NOW), 'minutes': RECENT_MIN, 'items': rows},
+                  open(WIRE_RECENT, 'w', encoding='utf-8'), ensure_ascii=False)
+    except Exception as exc:
+        print('recent window save failed', exc, file=sys.stderr)
+    return len(rows)
+
+
 def apply_editorial(items, older):
     """يطبّق الخانات التي يقابلها خبر في هذا البناء فقط، ويترك الباقي كما هو."""
     try:
@@ -998,6 +1066,12 @@ def apply_editorial(items, older):
             report.append({'slot': slot, 'slug': slug, 'status': 'applied'})
         EDIT_STATE['slots'] = report
         EDIT_STATE['applied'] = [r['slot'] for r in report if r['status'] == 'applied']
+        if CHECK_ONLY:
+            ok = sum(1 for r in report if r['status'] == 'applied')
+            for r in report:
+                print('%-22s %-10s %s' % (r['slot'], r['status'], r.get('reason', '') or r['slug'][:60]))
+            print('---- %d of %d applied' % (ok, len(report)))
+            sys.exit(0)
     except Exception as exc:
         print('editorial skipped:', exc, file=sys.stderr)
         EDIT_STATE['state'] = 'error'
@@ -1066,6 +1140,8 @@ def main():
         json.dump(_cache, open(IMG_CACHE, 'w', encoding='utf-8'), ensure_ascii=False, sort_keys=True)
     except Exception as exc:
         print('image cache save failed', exc, file=sys.stderr)
+    items = merge_recent(items)
+    save_recent(items)
     older = merge_archive(items)
     load_rules()
     apply_editorial(items, older)
