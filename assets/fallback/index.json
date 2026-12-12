@@ -1,0 +1,646 @@
+{
+ "version": 3,
+ "generated": "2026-12-12",
+ "count": 35,
+ "purpose": "Fallback only. A story uses its own photograph first, with a credit line. These frames are for stories with no picture of their own, and only when the frame shows the story's actual place or object.",
+ "treatment": "16:9 centre crop, biased upward on verticals; saturation 0.88; contrast 1.08; brightness 0.97; 1200x675 JPEG q88",
+ "licence": "Public domain or CC0 from Wikimedia Commons only. No attribution required, so nothing on the page carries a credit for these.",
+ "matching": {
+  "primary": "the story's own photograph, credited",
+  "then": "exact place match (frame country and place equal the story's)",
+  "then2": "object match: the frame's subject is the story's subject and the frame makes no place claim",
+  "never": [
+   "a specific event (crime, accident, match, trial, attack, election night)",
+   "a country that is not the frame's country",
+   "the same frame twice on one page"
+  ],
+  "threshold": "score >= 5, else the plain seal card"
+ },
+ "fallback": "no confident match: plain seal card (paper #FAF8F4, seal centred, no photograph)",
+ "frames": [
+  {
+   "id": "giza",
+   "file": "frames/giza.jpg",
+   "country": "Egypt",
+   "place": "Giza",
+   "section": "heritage",
+   "subjects": [
+    "pyramids",
+    "giza",
+    "sphinx",
+    "heritage",
+    "tourism"
+   ],
+   "use": "Giza plateau",
+   "source": "https://commons.wikimedia.org/wiki/File:Giza_Great_Sphinx_(9793897126).jpg",
+   "licence": "CC0 (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "alexandria-2",
+   "file": "frames/alexandria-2.jpg",
+   "country": "Egypt",
+   "place": "Alexandria",
+   "section": "cities",
+   "subjects": [
+    "alexandria",
+    "qaitbay",
+    "citadel",
+    "sea",
+    "corniche"
+   ],
+   "use": "Alexandria waterfront",
+   "source": "https://commons.wikimedia.org/wiki/File:Qaitbay_citadel_in_Alexandria_02.jpg",
+   "licence": "CC0 (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "al-azhar",
+   "file": "frames/al-azhar.jpg",
+   "country": "Egypt",
+   "place": "Cairo",
+   "section": "religion",
+   "subjects": [
+    "mosque",
+    "azhar",
+    "cairo",
+    "religion"
+   ],
+   "use": "Cairo mosque",
+   "source": "https://commons.wikimedia.org/wiki/File:Al-Rifa%27i_%26_Sultan_Hassan_Mosques.jpg",
+   "licence": "CC0 (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "hurghada-2",
+   "file": "frames/hurghada-2.jpg",
+   "country": "Egypt",
+   "place": "Hurghada",
+   "section": "cities",
+   "subjects": [
+    "hurghada",
+    "red sea",
+    "beach",
+    "resort",
+    "tourism"
+   ],
+   "use": "Red Sea resort",
+   "source": "https://commons.wikimedia.org/wiki/File:Hurghada_airport_7.jpg",
+   "licence": "Public domain (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "egypt-farm",
+   "file": "frames/egypt-farm.jpg",
+   "country": "Egypt",
+   "place": "",
+   "section": "agriculture",
+   "subjects": [
+    "agriculture",
+    "farm",
+    "field",
+    "crops",
+    "wheat"
+   ],
+   "use": "Egypt agriculture",
+   "source": "https://commons.wikimedia.org/wiki/File:Egypt_Bottom_wheat_field.jpg",
+   "licence": "Public domain (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "belgrade-fortress",
+   "file": "frames/belgrade-fortress.jpg",
+   "country": "Serbia",
+   "place": "Belgrade",
+   "section": "cities",
+   "subjects": [
+    "belgrade",
+    "fortress",
+    "kalemegdan",
+    "heritage"
+   ],
+   "use": "Belgrade fortress",
+   "source": "https://commons.wikimedia.org/wiki/File:Beograd_-_Belgrade_Fortress_wall_-_2025-03_-_p2.jpg",
+   "licence": "CC0 (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "belgrade-city",
+   "file": "frames/belgrade-city.jpg",
+   "country": "Serbia",
+   "place": "Belgrade",
+   "section": "cities",
+   "subjects": [
+    "belgrade",
+    "city",
+    "capital",
+    "square"
+   ],
+   "use": "Belgrade centre",
+   "source": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Serbia_at_the_Republic_Square,_Belgrade_2022.jpg",
+   "licence": "CC0 (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "belgrade-city-2",
+   "file": "frames/belgrade-city-2.jpg",
+   "country": "Serbia",
+   "place": "Belgrade",
+   "section": "cities",
+   "subjects": [
+    "belgrade",
+    "street",
+    "city",
+    "downtown"
+   ],
+   "use": "Belgrade street",
+   "source": "https://commons.wikimedia.org/wiki/File:Republic_Square,_Belgrade_2022.jpg",
+   "licence": "CC0 (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "novi-sad",
+   "file": "frames/novi-sad.jpg",
+   "country": "Serbia",
+   "place": "Novi Sad",
+   "section": "cities",
+   "subjects": [
+    "novi sad",
+    "city",
+    "danube"
+   ],
+   "use": "Novi Sad",
+   "source": "https://commons.wikimedia.org/wiki/File:View_of_Vardar_bridge_and_Leopold_I_hotel_building_from_Petrovaradin_fortress.jpg",
+   "licence": "CC0 (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "novi-sad-2",
+   "file": "frames/novi-sad-2.jpg",
+   "country": "Serbia",
+   "place": "Novi Sad",
+   "section": "cities",
+   "subjects": [
+    "novi sad",
+    "petrovaradin",
+    "fortress"
+   ],
+   "use": "Novi Sad fortress",
+   "source": "https://commons.wikimedia.org/wiki/File:Petrovaradin_Fortress_2010.jpg",
+   "licence": "Public domain (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "serbia-parliament",
+   "file": "frames/serbia-parliament.jpg",
+   "country": "Serbia",
+   "place": "Belgrade",
+   "section": "politics",
+   "subjects": [
+    "parliament",
+    "assembly",
+    "serbia",
+    "politics"
+   ],
+   "use": "Serbian assembly",
+   "source": "https://commons.wikimedia.org/wiki/File:%27House_of_National_Assembly%27_of_Serbia..JPG",
+   "licence": "CC0 (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "serbia-parliament-2",
+   "file": "frames/serbia-parliament-2.jpg",
+   "country": "Serbia",
+   "place": "Belgrade",
+   "section": "politics",
+   "subjects": [
+    "parliament",
+    "assembly",
+    "serbia",
+    "politics"
+   ],
+   "use": "Serbian assembly",
+   "source": "https://commons.wikimedia.org/wiki/File:Ybtmtezwtzra.jpg",
+   "licence": "CC0 (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "serbia-church",
+   "file": "frames/serbia-church.jpg",
+   "country": "Serbia",
+   "place": "Belgrade",
+   "section": "religion",
+   "subjects": [
+    "church",
+    "saint sava",
+    "religion"
+   ],
+   "use": "St Sava",
+   "source": "https://commons.wikimedia.org/wiki/File:Church_of_Saint_Sava,_Belgrade_(3).jpg",
+   "licence": "CC0 (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "serbia-church-2",
+   "file": "frames/serbia-church-2.jpg",
+   "country": "Serbia",
+   "place": "Belgrade",
+   "section": "religion",
+   "subjects": [
+    "church",
+    "saint sava",
+    "interior",
+    "religion"
+   ],
+   "use": "St Sava interior",
+   "source": "https://commons.wikimedia.org/wiki/File:Church_of_Saint_Sava,_Belgrade_(4).jpg",
+   "licence": "CC0 (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "ship-cargo",
+   "file": "frames/ship-cargo.jpg",
+   "country": null,
+   "place": null,
+   "section": "ports",
+   "subjects": [
+    "ship",
+    "cargo",
+    "container",
+    "shipping"
+   ],
+   "use": "Container ship",
+   "source": "https://commons.wikimedia.org/wiki/File:Container_terminal._Port_of_Melbourne._(21891290959).jpg",
+   "licence": "CC0 (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "ship-tanker",
+   "file": "frames/ship-tanker.jpg",
+   "country": null,
+   "place": null,
+   "section": "ports",
+   "subjects": [
+    "tanker",
+    "ship",
+    "oil",
+    "shipping"
+   ],
+   "use": "Tanker",
+   "source": "https://commons.wikimedia.org/wiki/File:VF_Tanker-13_(ship,_2012)_IMO_9645023,_Port_of_Rotterdam_pic1.JPG",
+   "licence": "CC0 (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "ship-navy",
+   "file": "frames/ship-navy.jpg",
+   "country": null,
+   "place": null,
+   "section": "military",
+   "subjects": [
+    "navy",
+    "warship",
+    "ship",
+    "military"
+   ],
+   "use": "Naval ship",
+   "source": "https://commons.wikimedia.org/wiki/File:German_naval_ships_NOCO2014_01.JPG",
+   "licence": "Public domain (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "energy-wind",
+   "file": "frames/energy-wind.jpg",
+   "country": null,
+   "place": null,
+   "section": "energy",
+   "subjects": [
+    "wind",
+    "turbines",
+    "renewable",
+    "energy"
+   ],
+   "use": "Wind farm",
+   "source": "https://commons.wikimedia.org/wiki/File:Te_Apiti_wind_farm_in_early_evening_sunlight.jpg",
+   "licence": "Public domain (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "energy-wind-2",
+   "file": "frames/energy-wind-2.jpg",
+   "country": null,
+   "place": null,
+   "section": "energy",
+   "subjects": [
+    "wind",
+    "turbines",
+    "renewable",
+    "energy"
+   ],
+   "use": "Wind farm",
+   "source": "https://commons.wikimedia.org/wiki/File:Wind_turbines_of_Te_Apiti_wind_farm_peeking_over_the_hills.jpg",
+   "licence": "Public domain (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "infra-bridge-2",
+   "file": "frames/infra-bridge-2.jpg",
+   "country": null,
+   "place": null,
+   "section": "infrastructure",
+   "subjects": [
+    "bridge",
+    "road"
+   ],
+   "use": "Bridge",
+   "source": "https://commons.wikimedia.org/wiki/File:Barren_River_L%26N_Bridge_with_road_bridge.jpg",
+   "licence": "Public domain (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "infra-port",
+   "file": "frames/infra-port.jpg",
+   "country": null,
+   "place": null,
+   "section": "ports",
+   "subjects": [
+    "port",
+    "container terminal",
+    "cranes",
+    "shipping"
+   ],
+   "use": "Container terminal",
+   "source": "https://commons.wikimedia.org/wiki/File:Cranes_in_the_Port_of_Algeciras_and_Gibraltar.jpg",
+   "licence": "CC0 (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "infra-road",
+   "file": "frames/infra-road.jpg",
+   "country": null,
+   "place": null,
+   "section": "infrastructure",
+   "subjects": [
+    "road",
+    "highway",
+    "motorway",
+    "traffic"
+   ],
+   "use": "Motorway",
+   "source": "https://commons.wikimedia.org/wiki/File:National_Highways_traffic_officer_patrol_car.jpg",
+   "licence": "CC0 (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "infra-road-2",
+   "file": "frames/infra-road-2.jpg",
+   "country": null,
+   "place": null,
+   "section": "infrastructure",
+   "subjects": [
+    "road",
+    "highway",
+    "night"
+   ],
+   "use": "Motorway at night",
+   "source": "https://commons.wikimedia.org/wiki/File:Jette_highway_traffic_at_night_(Unsplash).jpg",
+   "licence": "CC0 (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "transport-train",
+   "file": "frames/transport-train.jpg",
+   "country": null,
+   "place": null,
+   "section": "transport",
+   "subjects": [
+    "train",
+    "railway",
+    "station"
+   ],
+   "use": "Train",
+   "source": "https://commons.wikimedia.org/wiki/File:Platform_1_York_railway_station_Oct24.jpg",
+   "licence": "CC0 (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "transport-train-2",
+   "file": "frames/transport-train-2.jpg",
+   "country": null,
+   "place": null,
+   "section": "transport",
+   "subjects": [
+    "train",
+    "railway",
+    "station",
+    "platform"
+   ],
+   "use": "Station platform",
+   "source": "https://commons.wikimedia.org/wiki/File:Dattapukur_railway_station_platform_2_looking_east.jpg",
+   "licence": "CC0 (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "city-traffic",
+   "file": "frames/city-traffic.jpg",
+   "country": null,
+   "place": null,
+   "section": "cities",
+   "subjects": [
+    "traffic",
+    "street",
+    "city",
+    "cars"
+   ],
+   "use": "City traffic",
+   "source": "https://commons.wikimedia.org/wiki/File:Imam_Khomeini_Ave_east_view_from_Omar_Khayyam_square-_Morning_rush_hour_traffic_-_Nishapur_1.JPG",
+   "licence": "CC0 (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "politics-chamber",
+   "file": "frames/politics-chamber.jpg",
+   "country": null,
+   "place": null,
+   "section": "politics",
+   "subjects": [
+    "parliament",
+    "chamber",
+    "session",
+    "politics"
+   ],
+   "use": "Parliament chamber",
+   "source": "https://commons.wikimedia.org/wiki/File:Translators_booth_located_over_session_hall_of_the_European_Parliament_building_in_Brussels.jpg",
+   "licence": "CC0 (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "justice-court-2",
+   "file": "frames/justice-court-2.jpg",
+   "country": null,
+   "place": null,
+   "section": "justice",
+   "subjects": [
+    "court",
+    "courthouse",
+    "justice"
+   ],
+   "use": "Courthouse",
+   "source": "https://commons.wikimedia.org/wiki/File:The_interior_of_the_High_Court_02.jpg",
+   "licence": "CC0 (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "sport-stadium",
+   "file": "frames/sport-stadium.jpg",
+   "country": null,
+   "place": null,
+   "section": "sport",
+   "subjects": [
+    "stadium",
+    "crowd",
+    "sport"
+   ],
+   "use": "Stadium",
+   "source": "https://commons.wikimedia.org/wiki/File:Football_stadium_early_1980s.jpg",
+   "licence": "CC0 (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "sport-stadium-2",
+   "file": "frames/sport-stadium-2.jpg",
+   "country": null,
+   "place": null,
+   "section": "sport",
+   "subjects": [
+    "stadium",
+    "football",
+    "pitch",
+    "sport"
+   ],
+   "use": "Stadium",
+   "source": "https://commons.wikimedia.org/wiki/File:Incheon_Soccer_Stadium_4.JPG",
+   "licence": "CC0 (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "sport-football",
+   "file": "frames/sport-football.jpg",
+   "country": null,
+   "place": null,
+   "section": "sport",
+   "subjects": [
+    "football",
+    "pitch",
+    "match",
+    "sport"
+   ],
+   "use": "Football pitch",
+   "source": "https://commons.wikimedia.org/wiki/File:The_overview_of_the_Gda%C5%84sk_Sports_Center_Stadium,_with_the_main_football_pitch.jpg",
+   "licence": "CC0 (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "sport-football-2",
+   "file": "frames/sport-football-2.jpg",
+   "country": null,
+   "place": null,
+   "section": "sport",
+   "subjects": [
+    "football",
+    "player",
+    "match",
+    "sport"
+   ],
+   "use": "Football",
+   "source": "https://commons.wikimedia.org/wiki/File:2021-08-21_-_FIFA_Beach_Soccer_World_Cup_-_Match_11_-_Tahiti_v_Spain_-_Photo_011.jpg",
+   "licence": "CC0 (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "water-dam",
+   "file": "frames/water-dam.jpg",
+   "country": null,
+   "place": null,
+   "section": "energy",
+   "subjects": [
+    "dam",
+    "reservoir",
+    "water"
+   ],
+   "use": "Dam reservoir",
+   "source": "https://commons.wikimedia.org/wiki/File:Anayirankal_Dam_Reservoir.jpg",
+   "licence": "CC0 (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "media-camera",
+   "file": "frames/media-camera.jpg",
+   "country": null,
+   "place": null,
+   "section": "media",
+   "subjects": [
+    "camera",
+    "television",
+    "broadcast",
+    "media"
+   ],
+   "use": "Broadcast camera",
+   "source": "https://commons.wikimedia.org/wiki/File:RCA_television_camera,_Apollo_7,_October_11-22,_1968_-_Kennedy_Space_Center_-_Cape_Canaveral,_Florida_-_DSC02914.jpg",
+   "licence": "CC0 (no attribution required)",
+   "width": 1200,
+   "height": 675
+  },
+  {
+   "id": "aircraft-airliner-2",
+   "file": "frames/aircraft-airliner-2.jpg",
+   "country": null,
+   "place": null,
+   "section": "transport",
+   "subjects": [
+    "aircraft",
+    "airliner",
+    "plane",
+    "aviation"
+   ],
+   "use": "Airliner",
+   "source": "https://commons.wikimedia.org/wiki/File:Mont-Blanc_and_airliner.jpg",
+   "licence": "Public domain (no attribution required)",
+   "width": 1200,
+   "height": 675
+  }
+ ]
+}
