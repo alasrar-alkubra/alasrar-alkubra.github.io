@@ -804,17 +804,13 @@ def pick_fallback(it, used):
     if res.get('action') == 'frame':
         _f = next((f for f in fb_matcher().frames if f['id'] == res['id']), None)
         _sf = story_fields(it)
-        # إطار يسمّي بلدًا أو مكانًا لا يجوز لقصة لا بلد لها: هذا ادّعاء مكان كاذب
-        if _f and (_f.get('country') or _f.get('place')) and not _sf.get('country'):
-            _f = None
-        if _f:
+        # الصورة لا بد أن تُظهر ما يسمّيه الخبر: مكان مطابق بالاسم.
+        # لا إطار عام ولا موضوعي ولا من بلد آخر. بلا مطابقة: لا صورة.
+        _ok = bool(_f and _sf.get('place') and (_f.get('place') or '').strip().lower()
+                   == (_sf.get('place') or '').strip().lower())
+        if _ok:
             used.add(res['id'])
             return {'id': res['id'], 'file': '/assets/fallback/' + os.path.basename(res['file'])}
-    # حدث بلا صورة: إطار من قسمه لا يدّعي مكانًا، بدل بطاقة الختم
-    f = section_frame(it, used)
-    if f:
-        used.add(f['id'])
-        return {'id': f['id'], 'file': '/assets/fallback/' + os.path.basename(f['file'])}
     return SEAL_FRAME
 
 
