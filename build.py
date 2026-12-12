@@ -27,7 +27,7 @@ SEC_DEFAULTS = {
     'mohafazat': {'name': 'محافظات', 'desc': 'ما يجري في محافظات مصر: قرارات المحافظين، الخدمات، الأسعار المحلية، والتعليم والصحة خارج القاهرة.'},
     'hawadeth': {'name': 'حوادث', 'desc': 'الحوادث والجنايات كما تعلنها الجهات والمصادر: تفاصيل الواقعة، وما قررته النيابة أو المحكمة.'},
     'fan': {'name': 'فن', 'desc': 'الفنون في مصر والعالم العربي: معارض ومتاحف ومزادات، سينما ودراما ومسرح وموسيقى.'},
-    'akhbar': {'name': 'أحدث الأخبار', 'desc': 'أحدث ما وصل من الأخبار، كل مادة بمصدرها ووقتها. وما لم ينتمِ إلى قسم بعينه يظهر هنا بلا وسم قسم.'},
+    'akhbar': {'name': 'أحدث الأخبار', 'desc': 'أحدث ما وصل من الأخبار، كل مادة بوقتها. وما لم ينتمِ إلى قسم بعينه يظهر هنا بلا وسم قسم.'},
 }
 for _k, _v in SEC_DEFAULTS.items():
     pages['sections'].setdefault(_k, _v)
@@ -206,7 +206,9 @@ def live_wire(now):
             if len(full) < 250:
                 full = en['desc'] if len(en['desc']) > len(full) else full
             paras = [p.strip() for p in re.split(r'(?<=[.؟!])\s+', full) if len(p.strip()) > 40]
+            gn = 'news.google.com/rss/articles' in (en['link'] or '')
             items.append({'id': 'l' + hashlib.sha1(en['link'].encode()).hexdigest()[:8],
+                          'gn_unresolved': gn,
                           'kind': 'text', 'section': sec, 'headline': en['title'],
                           'standfirst': first_sentence(en['desc']),
                           'source_name': name, 'source_url': en['link'], 'dt': en['dt'],
@@ -332,7 +334,7 @@ def build_items():
         desc = desc.group(1) if desc else ''
         c = vids.get(vid, {})
         dt = D.pub_dt(pub) or NOW
-        items.append({'id': vid, 'kind': 'video', 'section': c.get('section') or 'alami',
+        items.append({'id': vid, 'kind': 'video', 'section': c.get('section') or 'alami', 'own': True,
                       'headline': c.get('headline') or title, 'standfirst': c.get('standfirst', ''),
                       'source_name': 'قناة الأسرار الكبرى', 'source_url': 'https://www.youtube.com/watch?v=' + vid,
                       'dt': dt, 'body': D.clean_paras(desc), 'sources': D.urls_in(desc), 'video_id': vid,
@@ -593,7 +595,17 @@ def main():
     except Exception:
         prev = {}
     if prev.get('hash') == digest and prev.get('last_change'):
-        last_change = datetime.datetime.fromisoformat(prev['last_change']).astimezone(D.TZ)
+        try:
+            _lc = datetime.datetime.fromisoformat(prev['last_change'])
+        except Exception:
+            _lc = None
+        # وقت بلا منطقة زمنية يُقرأ بتوقيت القاهرة، لا بتوقيت الجهاز (UTC على الخادم)
+        if _lc is not None and _lc.tzinfo is None:
+            _lc = _lc.replace(tzinfo=D.TZ)
+        last_change = _lc.astimezone(D.TZ) if _lc else NOW
+        # لا يظهر وقت تحديث لاحق للحظة البناء
+        if last_change > NOW:
+            last_change = NOW
     else:
         last_change = NOW
     R.SITE['last_change'] = last_change
@@ -655,8 +667,10 @@ def main():
         pool = [i for i in items if (NOW - i['dt']).total_seconds() <= 24 * 3600] or items
     pool = sorted(pool, key=lambda x: x['dt'], reverse=True)
     # الشريط الأول لا يقبل مادة بلا قسم: الخبر الأول في البوابة يحمل دائمًا وسم قسمه
-    labeled = [i for i in pool if i['section'] != 'akhbar']
-    hero_items = (labeled or pool)[0:5]
+    # الخبر الأول لا يكون مادة بلا رابط مصدر حقيقي، ولا فيديو من إنتاجنا
+    lead_ok = [i for i in pool if not i.get('gn_unresolved') and not i.get('own')]
+    labeled = [i for i in lead_ok if i['section'] != 'akhbar']
+    hero_items = (labeled or lead_ok or pool)[0:5]
     rest = [i for i in pool if i['id'] not in {x['id'] for x in hero_items}]
     secondary = rest[0:4]
     used = {i['id'] for i in hero_items} | {i['id'] for i in secondary}
@@ -686,10 +700,10 @@ def main():
                  '<span class="sec-more">عدد المصادر التي حملت الخبر</span></div><ul class="wire">'
                  + ''.join(R.item_li(i, NOW, i['dt'] >= fresh_cut) for i in most) + '</ul></section>')
     body += '</div></div>'
-    write('index.html', R.page(R.SITE['agency'] + ' — أخبار بمصدرها ووقتها', R.SITE['desc'], '/', body, NOW, sections, '', org_jsonld()))
+    write('index.html', R.page(R.SITE['agency'] + ' — أخبار بوقتها', R.SITE['desc'], '/', body, NOW, sections, '', org_jsonld()))
 
     # عاجل
-    fbody = '<div class="section-head"><div class="kicker">آخر التحديثات</div><h1>عاجل</h1><p>كل مادة نُشرت خلال الساعات الثماني الماضية، الأحدث أولًا، بوقتها الأصلي ومصدرها.</p></div><ul class="wire">'
+    fbody = '<div class="section-head"><div class="kicker">آخر التحديثات</div><h1>عاجل</h1><p>كل مادة نُشرت خلال الساعات الثماني الماضية، الأحدث أولًا، بوقتها الأصلي.</p></div><ul class="wire">'
     fbody += ''.join(R.item_li(i, NOW, True) for i in fresh) + '</ul>'
     if not fresh:
         fbody = fbody.replace('</ul>', '</ul><p class="note">لا توجد مواد عاجلة الآن. آخر المواد المنشورة في الصفحة الرئيسية.</p>')
