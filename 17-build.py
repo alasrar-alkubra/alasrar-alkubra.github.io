@@ -800,7 +800,35 @@ def pick_fallback(it, used):
     if res.get('action') == 'frame':
         used.add(res['id'])
         return {'id': res['id'], 'file': '/assets/fallback/' + os.path.basename(res['file'])}
+    # حدث بلا صورة: إطار من قسمه لا يدّعي مكانًا، بدل بطاقة الختم
+    f = section_frame(it, used)
+    if f:
+        used.add(f['id'])
+        return {'id': f['id'], 'file': '/assets/fallback/' + os.path.basename(f['file'])}
     return SEAL_FRAME
+
+
+SEC_FRAME_SEC = {'riyada': ['sport'], 'siyasa': ['politics'], 'arabi': ['politics'],
+                 'alami': ['politics'], 'iqtisad': ['energy', 'infrastructure', 'ports'],
+                 'misr': ['infrastructure', 'cities', 'transport'], 'hawadeth': ['infrastructure', 'cities'],
+                 'mohafazat': ['infrastructure', 'cities'], 'teknologia': ['media'], 'fan': ['media'],
+                 'tarikh': ['heritage', 'religion'], 'sihha': ['cities'], 'akhbar': ['cities']}
+
+
+def section_frame(it, used):
+    """إطار قسم لا يدّعي مكانًا: لا بلد ولا مكان في الفهرس، ولا تكرار في الصفحة."""
+    try:
+        frames = fb_matcher().frames
+    except Exception:
+        return None
+    want = SEC_FRAME_SEC.get(it.get('section') or '', [])
+    for f in frames:
+        if f['id'] in used or f.get('country') or f.get('place'):
+            continue
+        if want and f.get('section') not in want:
+            continue
+        return f
+    return None
 
 
 def own_image(it):
