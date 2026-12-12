@@ -841,8 +841,15 @@ def section_frame(it, used):
     return None
 
 
+# صور المصادر: لا نُخزّن نسخة محلية إلا بحق إعادة استخدام موثّق (ملكية عامة أو CC0 أو ترخيص مفتوح).
+# سطر إسناد لا يمنح حقًا. بلا حق موثّق: لا صورة من المصدر.
+PHOTO_RIGHTS = {}  # slug -> {'licence': ..., 'source': ...} يُملأ فقط بعد التحقق
+
+
 def own_image(it):
-    """صورة الخبر من مصدره: تُنزّل مرة واحدة وتُخزّن مع الخبر في أصولنا."""
+    """صورة الخبر من مصدره: لا تُنزّل ولا تُخزّن إلا بحق موثّق مسجّل هنا."""
+    if (it.get('slug') or '') not in PHOTO_RIGHTS:
+        return None
     url = (it.get('image') or '').strip()
     if not url.startswith('http'):
         return None
@@ -892,17 +899,20 @@ def apply_images(seq):
     used = set()
     own_n = 0
     for it in seq:
+        if it.get('img_none'):
+            it['image'] = None
+            it['img_caption'] = ''
+            continue
         own = own_image(it)
         if own:
             own_n += 1
-            name = (it.get('source_name') or '').strip()
             it['image'] = own
-            it['img_caption'] = ('صورة: ' + name) if name else ''
+            it['img_caption'] = ''
             it['img_local'] = True
             continue
         frame = pick_fallback(it, used)
         it['image'] = frame['file']
-        it['img_caption'] = 'صورة توضيحية' if frame is not SEAL_FRAME else ''
+        it['img_caption'] = ''
         it['img_local'] = True
     print('own images: %d of %d' % (own_n, len(seq)), file=sys.stderr)
 
@@ -1062,6 +1072,22 @@ def apply_editorial(items, older):
                     report.append({'slot': slot, 'slug': slug, 'status': 'rejected',
                                    'reason': 'body invalid: ' + _bad})
                     continue
+            # صورة الخانة: إما none، وإما ملف بترخيص مسجّل (ملكية عامة أو CC0 فقط)
+            if str(e.get('image') or '').strip().lower() in ('none', 'no', 'بلا'):
+                it['image'] = None
+                it['img_none'] = True
+            _lic = e.get('image_license') or {}
+            if isinstance(_lic, dict) and _lic.get('file') and _lic.get('page'):
+                _type = str(_lic.get('type') or '').strip().lower()
+                if _type in ('public domain', 'cc0', 'pd'):
+                    PHOTO_RIGHTS[it.get('slug') or ''] = {
+                        'file': _lic['file'], 'page': _lic['page'], 'type': _type,
+                        'date': _lic.get('date') or iso(NOW)}
+                    it['img_none'] = False
+                    it['image'] = _lic['file']
+                else:
+                    report.append({'slot': slot, 'slug': slug, 'status': 'note',
+                                   'reason': 'image licence not accepted: %s' % (_type or 'missing')})
             if e['headline']:
                 it['headline'] = e['headline']
             if e['standfirst']:
@@ -1248,12 +1274,7 @@ def main():
         os.makedirs(os.path.join(DIST, 'assets/fallback'), exist_ok=True)
         for f in glob.glob(os.path.join(_fbsrc, '*.*')):
             shutil.copy(f, os.path.join(DIST, 'assets/fallback', os.path.basename(f)))
-    # صور الأخبار التي نزّلناها من المصدر: تُنسخ مع الموقع
-    _wiresrc = os.path.join(ROOT, 'assets/wire')
-    if os.path.isdir(_wiresrc):
-        os.makedirs(os.path.join(DIST, 'assets/wire'), exist_ok=True)
-        for f in glob.glob(os.path.join(_wiresrc, '*.*')):
-            shutil.copy(f, os.path.join(DIST, 'assets/wire', os.path.basename(f)))
+    # لا تُنسخ صور المصادر إلى الموقع: لا نسخة محلية بلا حق موثّق
     for f in glob.glob(os.path.join(ROOT, 'assets/fonts/*.woff2')):
         shutil.copy(f, os.path.join(DIST, 'assets/fonts', os.path.basename(f)))
     # أسماء مستقرة للأصول: المستودع يخزّن الملفات بأرقام، والموقع يطلب أسماء نظيفة
