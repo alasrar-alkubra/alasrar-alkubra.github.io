@@ -258,7 +258,9 @@ def hero(items, now):
             media = (f'<img src="https://i.ytimg.com/vi/{it["video_id"]}/hqdefault.jpg" alt="" width="800" height="450" '
                      f'loading="lazy" referrerpolicy="no-referrer">')
         else:
-            media = f'<span class="hero-tile tile-{it["section"]}">{e(SECNAME[it["section"]])}</span>'
+            media = ('<span class="hero-brand">'
+                     '<img src="/assets/10-al-asrar-logo-phone-3x.png" alt="" width="120" height="57">'
+                     f'<b>{e(it["headline"])}</b><i></i></span>')
         chip = '' if it['section'] == 'akhbar' else f'<span class="chip hero-chip">{e(SECNAME[it["section"]])}</span>'
         slides.append(f'<article class="hero-slide"><a class="hero-media" href="/news/{it["slug"]}/">{media}{chip}</a>'
                       f'<h2><a href="/news/{it["slug"]}/">{e(it["headline"])}</a></h2>'
