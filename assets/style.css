@@ -486,3 +486,83 @@ footer.site a{color:var(--ink2)}
 /* خانة بلا صورة: وسم القسم على ورق، لا صندوق فارغ */
 .cell-thumb.tile,.row-thumb.tile{background:var(--paper-2);color:var(--gold);border:1px solid var(--line2);
   font-family:var(--sans);font-weight:700;font-size:11px;line-height:1.4;letter-spacing:0}
+
+/* ===== الواجهة كما في التصميم: شريط أعلى، ترويسة، تنقّل في سطر، بطاقات، شريط سفلي ===== */
+.top{background:var(--paper);border-bottom:1px solid var(--line);font-size:12px;color:var(--ink3)}
+.top-in{display:flex;align-items:center;justify-content:space-between;min-height:40px;gap:14px}
+.top-live{display:inline-flex;align-items:center;gap:7px;color:var(--ink2)}
+.top-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);display:inline-block}
+.top-date{font-variant-numeric:tabular-nums}
+.bar-links{display:none;gap:16px;align-items:center;font-size:13px}
+.bar-links a{color:var(--ink2);text-decoration:none}
+.bar-links a:hover{color:var(--gold)}
+@media (min-width:1000px){
+  .bar-menu{display:none}
+  .bar-links{display:flex}
+  .bar-search{visibility:hidden}
+  /* التنقّل في سطر واحد تحت الترويسة */
+  .tiles{position:static;background:transparent;border-bottom:1px solid var(--line)}
+  .tiles-in{overflow:visible;flex-wrap:wrap;justify-content:center;gap:2px;padding:10px 0}
+  .tile{min-width:0;background:transparent;padding:6px 11px;border-radius:6px;font-size:13px}
+  .tile:hover{background:var(--paper-2)}
+  .tile.on{background:transparent;box-shadow:inset 0 -2px 0 var(--gold);border-radius:0}
+  .tile span{font-size:13px}
+  .tile svg{width:17px;height:17px}
+  .tiles-in{display:flex;align-items:center}
+  .tile{display:inline-flex;flex-direction:row;gap:7px;align-items:center}
+}
+/* أحدث الأخبار: أربع بطاقات */
+.latest{margin:34px 0 0}
+.cards4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+.card-media{display:block;overflow:hidden;background:var(--paper-2);aspect-ratio:16/10}
+.card-media img{display:block;width:100%;height:100%;object-fit:cover}
+.card-noimg{display:grid;place-items:center;color:var(--gold);font-weight:700;font-size:12px}
+.card-k{display:flex;align-items:center;gap:9px;margin:12px 0 7px}
+.card-k time{font-size:11.5px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.card h3{font-size:17.5px;line-height:1.45;font-weight:700;margin:0}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--accent)}
+/* الشريط السفلي */
+.bot{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:26px;margin:44px 0 10px}
+.excl{border:1px solid rgba(169,118,26,.45);background:#fff;padding:18px 20px}
+.excl h2{font-size:15px;font-weight:800;color:var(--gold-d);margin:0 0 4px}
+.excl .it{display:block;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.6;color:var(--ink);text-decoration:none}
+.excl .it:last-child{border:0}
+.vid{position:relative}
+.vid-media{display:block;position:relative;overflow:hidden;aspect-ratio:16/10;background:var(--paper-2)}
+.vid-media img{width:100%;height:100%;object-fit:cover;display:block}
+.vid .sc{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.72),rgba(10,10,10,.05))}
+.vid .play{position:absolute;top:50%;inset-inline-start:50%;transform:translate(50%,-50%);width:52px;height:52px;
+  border:1.5px solid rgba(255,255,255,.9);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px}
+.vid-cap{display:block;margin-top:12px;font-size:17px;line-height:1.45;font-weight:700;color:var(--ink);text-decoration:none}
+.most{border:1px solid var(--line);background:#fff;padding:18px 20px 6px}
+.most h2{font-size:15px;font-weight:800;margin:0 0 4px;color:var(--ink)}
+.most ol{list-style:none;margin:0;padding:0}
+.most li{display:flex;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.most li:last-child{border:0}
+.most .n{font-size:17px;font-weight:800;color:rgba(169,118,26,.7);min-width:18px}
+.most .t{font-size:14px;line-height:1.6;color:var(--ink);text-decoration:none}
+@media (max-width:999px){
+  .cards4{grid-template-columns:1fr 1fr;gap:16px}
+  .bot{grid-template-columns:1fr;gap:22px}
+  .card h3{font-size:15px}
+}
+@media (min-width:1000px){
+  .tiles-in{gap:0;padding:8px 0}
+  .tile{padding:5px 8px;font-size:12.5px;gap:5px}
+  .tile span{font-size:12.5px}
+  .tile svg{width:15px;height:15px}
+  .hero-stand{font-size:16.5px;line-height:1.75;color:var(--ink2);margin:12px 0 0;max-width:56ch}
+  .hero-meta-lead{gap:10px;margin-top:12px;align-items:center}
+  .hero-meta-lead .chip{font-size:11px}
+}
+/* شريط عنوان القسم في سطر واحد */
+.sec-bar{display:flex;flex-direction:row;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}
+.sec-bar h2{margin:0;font-size:19px;font-weight:800}
+.sec-bar h2 a{color:var(--ink);text-decoration:none}
+.sec-more{font-size:12.5px;color:var(--gold);text-decoration:none;white-space:nowrap}
+.latest{margin-top:38px}
+.secs2{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;margin-top:34px}
+.secs2 .home-sec{margin-top:0;margin-bottom:30px}
+@media (max-width:999px){.secs2{grid-template-columns:1fr;gap:0}}
+.bot{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
