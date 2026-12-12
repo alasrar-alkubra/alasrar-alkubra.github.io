@@ -617,7 +617,9 @@ def apply_editorial(items, older):
         for slot in sorted(slots):
             e = slots[slot]
             slug = e['slug']
-            it = by_slug.get(slug)
+            it = by_slug.get(slug) or known.get(slug)
+            if it is not None and not any(x is it for x in items):
+                items.append(it)
             if it is None:
                 reason = 'story archived, not in the current wire' if slug in known else 'slug not in this build'
                 report.append({'slot': slot, 'slug': slug, 'status': 'fell_back', 'reason': reason})
