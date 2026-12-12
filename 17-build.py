@@ -575,10 +575,16 @@ def load_editorial():
             if key in seen:
                 continue
             seen.add(key)
+            _body = e.get('body')
+            if isinstance(_body, str):
+                _body = [x for x in _body.split('\n')]
+            if not isinstance(_body, list):
+                _body = []
             rows.append({'slot': slot, 'slug': slug,
                          'id': str(e.get('id') or '').strip(),
                          'headline': str(e.get('headline') or '').strip(),
-                         'standfirst': str(e.get('standfirst') or '').strip()})
+                         'standfirst': str(e.get('standfirst') or '').strip(),
+                         'body': [str(x).strip() for x in _body if str(x).strip()][:6]})
         except Exception:
             continue
     # الدمج بالخانة: خانة يذكرها الملف الوارد تُستبدل بصفوفها كلها، وخانة لا يذكرها
@@ -605,10 +611,12 @@ def load_editorial():
             if slot not in order:
                 order.append(slot)
                 by_slot[slot] = []
+            _b = e.get('body') if isinstance(e.get('body'), list) else []
             by_slot[slot].append({'slot': slot, 'slug': str(e.get('slug') or '').strip(),
                                   'id': str(e.get('id') or '').strip(),
                                   'headline': str(e.get('headline') or '').strip(),
-                                  'standfirst': str(e.get('standfirst') or '').strip()})
+                                  'standfirst': str(e.get('standfirst') or '').strip(),
+                                  'body': [str(x).strip() for x in _b if str(x).strip()][:6]})
         except Exception:
             continue
     out = []
@@ -693,10 +701,32 @@ def apply_editorial(items, older):
                     report.append({'slot': slot, 'slug': slug, 'status': 'rejected',
                                    'reason': 'story section is %s, not %s' % (it.get('section'), want)})
                     continue
+            # الجسم: إن جاء مع الخانة فهو نصّنا الوحيد على الصفحة، وإن سقط التحقق
+            # تسقط الخانة كلها ولا يُعرض نص جهة أخرى بأي حال
+            _bp = []
+            if e.get('body'):
+                _bp = [str(x).strip() for x in e['body'] if str(x).strip()]
+                _bad = None
+                if not _bp:
+                    _bad = 'empty body'
+                elif len(_bp) > 6:
+                    _bad = 'more than six paragraphs'
+                else:
+                    for _x in _bp:
+                        if len(_x) > 1200:
+                            _bad = 'paragraph longer than 1200 characters'
+                        elif 'http://' in _x or 'https://' in _x or 'www.' in _x:
+                            _bad = 'body carries a link'
+                if _bad:
+                    report.append({'slot': slot, 'slug': slug, 'status': 'rejected',
+                                   'reason': 'body invalid: ' + _bad})
+                    continue
             if e['headline']:
                 it['headline'] = e['headline']
             if e['standfirst']:
                 it['standfirst'] = e['standfirst']
+            if _bp:
+                it['ed_body'] = _bp
             it['ed_slots'] = sorted(set(it.get('ed_slots') or []) | {slot})
             report.append({'slot': slot, 'slug': slug, 'status': 'applied'})
         EDIT_STATE['slots'] = report
@@ -980,66 +1010,14 @@ def main():
         if it['kind'] != 'video':
             b += R.article_figure(it)
         b += (f'<div class="byline"><time datetime="{iso(it["dt"])}">{day(it["dt"])} — {clock(it["dt"])}</time>'
-              f'<span>المصدر: <a href="{e(it["source_url"])}" rel="nofollow noopener">{e(it["source_name"])}</a></span>'
               f'<span>{("فيديو" if it["kind"] == "video" else "موجز")}</span></div>')
+        # نصّنا وحده على الصفحة: لا نص جهة أخرى، ولا إسناد لها، ولا قائمة مصادر
         b += '<div class="body">'
         if it['kind'] == 'video':
             b += R.video_figure(it)
-            if it.get('yt_title'):
-                b += f'<p class="note" style="border:0;padding:0;margin:0 0 14px">العنوان على يوتيوب: {e(it["yt_title"])}</p>'
-            for p in it['body'][:14]:
-                b += f'<p>{e(p)}</p>'
-        elif len(it.get('src_blocks') or []) > 1:
-            b += ('<p class="note" style="border:0;padding:0;margin:0 0 14px">'
-                  'هذه المادة كما نشرتها ' + e(it['source_name'])
-                  + '. وكل فقرة أدناه منسوبة إلى من نشرها، والقائمة الكاملة في «من نشر الخبر» أسفل الصفحة.</p>')
-            for blk in it['src_blocks']:
-                if not blk['paras']:
-                    continue
-                b += f'<h3 class="src-h">بحسب {e(blk["name"])}</h3>'
-                for p_ in blk['paras'][:12]:
-                    b += f'<p>{e(p_)}</p>'
-            if not any(blk['paras'] for blk in it['src_blocks']):
-                b += f'<p>{e(it["standfirst"] or it["headline"])}</p>'
-        elif it.get('body'):
-            tier = 'full' if it.get('body_chars', 0) >= 1200 else 'part'
-            for p_ in it['body'][:40]:
-                b += f'<p>{e(p_)}</p>'
-            if tier == 'full':
-                b += (f'<p class="note">النص الكامل منشور عند {e(it["source_name"])}، وننقله كما ورد دون تعديل في كلماته. '
-                      f'<a href="{e(it["source_url"])}" rel="nofollow noopener" target="_blank">اقرأه في موقعه</a>.</p>')
-            else:
-                b += (f'<p class="note">هذا ما نشرته {e(it["source_name"])} من تفاصيل، والبقية في المادة الأصلية. '
-                      f'<a href="{e(it["source_url"])}" rel="nofollow noopener" target="_blank">المادة كاملة</a>.</p>')
-        else:
-            if not EDITORIAL_ONLY:
-                b += f'<p>هذا موجز منشور بإسناد إلى {e(it["source_name"])}، والنص الكامل والتفاصيل في المادة الأصلية. الوكالة تنقل ما نشرته الجهة، ولا تضيف إليه معلومة لم ترد فيه.</p>'
+        for _p in (it.get('ed_body') or []):
+            b += f'<p>{e(_p)}</p>'
         b += '</div>'
-        carried = list(it.get('src_all') or [{'name': it['source_name'], 'url': it['source_url']}])
-        for u in it['sources']:
-            if all(x['url'] != u for x in carried):
-                host = re.sub(r'^www\.', '', urllib.parse.urlparse(u).netloc) or 'مصدر'
-                carried.append({'name': host, 'url': u})
-        seen_u = set()
-        shown = 0
-        b += '<section class="sources"><h2>من نشر الخبر</h2><ul class="src-list">'
-        for n, src in enumerate(carried[:10]):
-            key = (src.get('name') or '').strip()
-            if src['url'] in seen_u or key in seen_u:
-                continue
-            seen_u.add(src['url'])
-            seen_u.add(key)
-            shown += 1
-            label = ('المادة الأصلية عند ' + src['name']) if n == 0 else src['name']
-            host = re.sub(r'^www\.', '', urllib.parse.urlparse(src['url']).netloc)
-            if host.endswith('news.google.com'):
-                host = ''
-            b += ('<li><a href="%s" rel="nofollow noopener" target="_blank">%s</a>%s</li>'
-                  % (e(src['url']), e(label), ('<span class="src-host">%s</span>' % e(host)) if host else ''))
-        b += '</ul>'
-        if shown > 1:
-            b += f'<p class="src-note">وصلتنا المادة من {ar(shown)} مصادر، وكل ما في الصفحة منقول عنها بالكلمات نفسها.</p>'
-        b += '</section>'
         b += f'<p class="note">نُشرت هذه المادة في {day(it["dt"])} الساعة {clock(it["dt"])} بتوقيت القاهرة. آخر تحديث للصفحة {day(NOW)}، {clock(NOW)}. تجد سياسة التصحيح في <a href="/corrections/">سجل التصحيحات</a>.</p>'
         if rel_items:
             b += '<section class="related"><h2>مواد أخرى في ' + e(SEC_NAME[it['section']]) + '</h2><ul class="wire">'
@@ -1052,8 +1030,8 @@ def main():
             img, og_w, og_h = it['image'], None, None
         else:
             img, og_w, og_h = '/assets/asrar-share.jpg', 1024, 1024
-        body_len = sum(len(x) for x in (it.get('body') or []))
-        thin_single = len(it.get('src_blocks') or []) < 2 and body_len < 420
+        body_len = sum(len(x) for x in (it.get('ed_body') or []))
+        thin_single = False  # صفحاتنا مفهرسة: العنوان والمقدمة نصّنا، ونضيف الفقرات حين تُكتب
         # حارس النص: عنواننا ومقدّمتنا يُطبعان كما كتبناهما، بلا تحويل أرقام أو فواصل
         if it.get('edited'):
             for _fld in ('headline', 'standfirst'):
@@ -1061,6 +1039,23 @@ def main():
                 if _val and e(_val) not in b:
                     TEXT_MISMATCH.append(it['slug'] + ':' + _fld)
                     print('TEXT MISMATCH %s %s' % (it['slug'], _fld), file=sys.stderr)
+            for _p in (it.get('ed_body') or []):
+                if e(_p) not in b:
+                    TEXT_MISMATCH.append(it['slug'] + ':body')
+                    print('TEXT MISMATCH %s body' % it['slug'], file=sys.stderr)
+            # حارس التسريب: لا اسم جهة ولا أثر لنصّها في صفحة المادة
+            try:
+                _html = b  # نص الصفحة الذي كتبناه للتو
+                for _leak in ('كما نشرتها', 'المادة الأصلية عند', 'من نشر الخبر'):
+                    if _leak in _html:
+                        TEXT_MISMATCH.append(it['slug'] + ':leak')
+                        print('LEAK %s %s' % (it['slug'], _leak), file=sys.stderr)
+                _su = (it.get('source_url') or '').strip()
+                if _su and _su in _html:
+                    TEXT_MISMATCH.append(it['slug'] + ':source-url')
+                    print('LEAK %s source url' % it['slug'], file=sys.stderr)
+            except Exception as _exc:
+                print('leak check failed', _exc, file=sys.stderr)
         write('news/%s/index.html' % it['slug'],
               R.page(it['headline'] + ' | ' + R.SITE['agency'], (it['standfirst'] or it['headline'])[:155],
                      '/news/%s/' % it['slug'], b, NOW, sections, it['section'],
