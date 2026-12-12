@@ -372,7 +372,7 @@ footer.site .fine{margin-top:20px;line-height:1.95;border-top:1px solid var(--li
 
 .section-head .sec-desc{margin:10px 0 0;color:var(--ink3);font-size:12px;line-height:1.8;max-width:56ch}
 
-.hero-brand{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:26px 22px;background:linear-gradient(160deg,#161616,#0a0a0a 65%);aspect-ratio:16/9;box-sizing:border-box;border-radius:14px;overflow:hidden}
+.hero-brand{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:22px 20px;background:linear-gradient(160deg,#161616,#0a0a0a 65%);min-height:210px;box-sizing:border-box;border-radius:14px;overflow:hidden}
 .hero-brand img{width:120px;height:auto;align-self:flex-start;display:block}
-.hero-brand b{font-family:'KufiAr','PlexAr',sans-serif;color:#fff;font-size:clamp(20px,5.4vw,30px);line-height:1.5;font-weight:700;text-align:right;display:block}
+.hero-brand b{font-family:'KufiAr','PlexAr',sans-serif;color:#fff;font-size:clamp(17px,4.3vw,24px);line-height:1.45;font-weight:700;text-align:right;display:block}
 .hero-brand i{display:block;width:56px;height:3px;background:#C9971A;margin-top:2px}
