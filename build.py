@@ -1029,5 +1029,51 @@ def main():
                       'base': BASE, 'built': NOW.isoformat(), 'hash': digest, 'last_change': iso(last_change)}, ensure_ascii=False))
 
 
+def merge_content_from_main():
+    """دمج محتوى main في شجرة العمل بعد رفض الدفع: لا يُفقد رابط مثبّت ولا صورة."""
+    import subprocess
+
+    def _load(rel):
+        try:
+            return json.load(open(os.path.join(ROOT, rel), encoding='utf-8'))
+        except Exception:
+            return None
+
+    def _theirs(rel):
+        try:
+            raw = subprocess.check_output(['git', 'show', 'origin/main:' + rel], cwd=ROOT)
+            return json.loads(raw.decode('utf-8'))
+        except Exception:
+            return None
+
+    ours, base = _load('content/6-archive.json'), _theirs('content/6-archive.json')
+    if isinstance(ours, dict) and isinstance(base, dict):
+        merged = dict(base.get('stories') or {})
+        for sid, rec in (ours.get('stories') or {}).items():
+            if sid in merged:
+                keep = dict(rec)
+                keep['slug'] = merged[sid].get('slug') or rec.get('slug')
+                seen = list(dict.fromkeys((merged[sid].get('slugs_seen') or [])
+                                          + (rec.get('slugs_seen') or [])))
+                keep['slugs_seen'] = seen
+                merged[sid] = keep
+            else:
+                merged[sid] = rec
+        ours['stories'] = merged
+        json.dump(ours, open(os.path.join(ROOT, 'content/6-archive.json'), 'w', encoding='utf-8'),
+                  ensure_ascii=False, sort_keys=True)
+
+    ours, base = _load('content/images.json'), _theirs('content/images.json')
+    if isinstance(ours, dict) and isinstance(base, dict):
+        merged = dict(base)
+        merged.update(ours)
+        json.dump(merged, open(os.path.join(ROOT, 'content/images.json'), 'w', encoding='utf-8'),
+                  ensure_ascii=False, sort_keys=True)
+    print('content merged with main')
+
+
 if __name__ == '__main__':
-    main()
+    if '--merge-content' in sys.argv:
+        merge_content_from_main()
+    else:
+        main()
