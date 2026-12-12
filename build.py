@@ -518,7 +518,7 @@ def merge_archive(items):
 # content/editorial.json: عنوان وصفي لكل خانة. غيابه أو تلفه أو قدمه لا يوقف البناء.
 EDITORIAL = os.path.join(ROOT, 'content/editorial.json')
 EDITORIAL_MAX_AGE = 12 * 3600
-EDIT_STATE = {'state': 'absent', 'applied': [], 'slots': []}
+EDIT_STATE = {'state': 'absent', 'applied': []}
 
 
 def load_editorial():
@@ -605,35 +605,22 @@ def apply_editorial(items, older):
             sl = it.get('slug')
             if sl and sl not in by_slug:
                 by_slug[sl] = it
-        # خانة خانة: خانة لا يقابلها خبر في الموجة تبقى على اختيار الموقع الآلي
-        known = {}
-        for it in list(items) + list(older):
-            sl = it.get('slug')
-            if sl and sl not in known:
-                known[sl] = it
-        report = []
+        # لا نطبّق نصف طبعة: إن غاب خبر من الموجة الحالية أو لم يكن في قسمه نعود
+        # كاملين إلى الاختيار الآلي، بدل خانة تبقى فارغة على الصفحة
+        for slot, e in slots.items():
+            it = by_slug.get(e['slug'])
+            if it is None or (slot.startswith('section:') and it.get('section') != slot.split(':', 1)[1]):
+                EDIT_STATE['state'] = 'unknown slug'
+                return
         for slot in sorted(slots):
             e = slots[slot]
-            slug = e['slug']
-            it = by_slug.get(slug)
-            if it is None:
-                reason = 'story archived, not in the current wire' if slug in known else 'slug not in this build'
-                report.append({'slot': slot, 'slug': slug, 'status': 'fell_back', 'reason': reason})
-                continue
-            if slot.startswith('section:'):
-                want = slot.split(':', 1)[1]
-                if (it.get('section') or '') != want:
-                    report.append({'slot': slot, 'slug': slug, 'status': 'rejected',
-                                   'reason': 'story section is %s, not %s' % (it.get('section'), want)})
-                    continue
+            it = by_slug[e['slug']]
             if e['headline']:
                 it['headline'] = e['headline']
             if e['standfirst']:
                 it['standfirst'] = e['standfirst']
             it['ed_slots'] = sorted(set(it.get('ed_slots') or []) | {slot})
-            report.append({'slot': slot, 'slug': slug, 'status': 'applied'})
-        EDIT_STATE['slots'] = report
-        EDIT_STATE['applied'] = [r['slot'] for r in report if r['status'] == 'applied']
+            EDIT_STATE['applied'].append(slot)
     except Exception as exc:
         print('editorial skipped:', exc, file=sys.stderr)
         EDIT_STATE['state'] = 'error'
@@ -750,8 +737,7 @@ def main():
              'newest': iso(items[0]['dt']) if items else '',
              'feeds': feed_health, 'quiet_feeds': sorted(quiet),
              'skipped_feeds': list(SKIPPED_FEEDS),
-             'editorial': {'state': EDIT_STATE['state'], 'applied': list(EDIT_STATE['applied']),
-                           'slots': list(EDIT_STATE['slots'])},
+             'editorial': {'state': EDIT_STATE['state'], 'applied': list(EDIT_STATE['applied'])},
              'editorial_rules': {'state': RULES_STATE['state'], 'section_order': list(RULES_STATE['section_order']),
                                  'min_sources': RULES_STATE['min_sources']}}
 
@@ -851,7 +837,7 @@ def main():
     PER = 20
     for slug, name in R.NAV:
         lst = egypt_items(items) if slug == 'misr' else sections.get(slug, [])
-        _ed = next((i for i in items if ('section:' + slug) in (i.get('ed_slots') or [])), None)
+        _ed = next((i for i in lst if ('section:' + slug) in (i.get('ed_slots') or [])), None)
         if _ed is not None:
             lst = [_ed] + [x for x in lst if x['id'] != _ed['id']]
         desc = pages['sections'][slug]['desc']
