@@ -927,7 +927,7 @@ def main():
     fresh_cut = NOW - datetime.timedelta(hours=8)
     fresh = [i for i in shown if i['dt'] >= fresh_cut]
     # بصمة المحتوى: لا ننشر إلا إذا تغيّر الخبر فعلاً
-    srcs = ['build.py', 'gen/data.py', 'gen/render.py', 'assets/style.css', 'assets/app.js',
+    srcs = ['build.py', '17-build.py', 'gen/data.py', 'gen/render.py', 'assets/style.css', 'assets/app.js', 'content/img-library.json',
             'content/pages.json', 'content/curated.json']
     files_sig = ''.join(hashlib.sha1(open(os.path.join(ROOT, f), 'rb').read()).hexdigest() for f in srcs if os.path.exists(os.path.join(ROOT, f)))
     wire_sig = '|'.join(f"{i['id']}:{iso(i['dt'])}" for i in items) + '|n%d' % len(older)
