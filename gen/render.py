@@ -4,6 +4,7 @@ from data import ar, clock, day, rel, iso, YT_URL
 
 e = html.escape
 
+CSS_V = '1'
 SITE = {
     'name': 'الأسرار',
     'agency': 'الأسرار',
@@ -68,7 +69,7 @@ def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets
 <link rel="alternate" type="application/rss+xml" title="{e(SITE['agency'])}" href="{SITE['base']}/feed.xml">
 <link rel="preload" href="/assets/fonts/plex400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/kufi700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={CSS_V}">
 {jsonld}
 <script data-goatcounter="https://alasrar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -197,19 +198,27 @@ def video_figure(it):
 </figure>'''
 
 
+def caption(it):
+    """تعليق صادق أسفل الصورة: صور المكتبة توضيحية، ولا ننسبها لجهة."""
+    cap = (it.get('img_caption') or '').strip()
+    if not cap:
+        return ''
+    return '<figcaption class="fig-cap">%s</figcaption>' % e(cap)
+
+
 def article_figure(it):
     """صورة الخبر نفسها أعلى صفحة المادة، مع سطر الإسناد إلى الجهة التي نشرتها."""
     if not it.get('image'):
         return ''
     return ('<figure class="lead-fig art-fig" style="margin:0 0 16px"><img src="%s" alt="" width="800" height="450" loading="eager" '
-            'referrerpolicy="no-referrer"></figure>' % e(it['image']))
+            'referrerpolicy="no-referrer">%s</figure>' % (e(it['image']), caption(it)))
 
 
 def lead_block(it, now, fresh=True):
     body = meta_line(it, now, fresh)
     if it.get('image'):
         body += (f'<figure class="lead-fig"><img src="{e(it["image"])}" alt="" width="800" height="450" '
-                 f'loading="eager" referrerpolicy="no-referrer"></figure>')
+                 f'loading="eager" referrerpolicy="no-referrer">{caption(it)}</figure>')
     elif it['kind'] == 'video':
         body += video_figure(it)
     body += f'<h1><a href="/news/{it["slug"]}/">{e(it["headline"])}</a></h1>'
