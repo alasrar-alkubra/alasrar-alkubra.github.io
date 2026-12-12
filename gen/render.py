@@ -75,14 +75,15 @@ def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets
 </head>
 <body>
 <a class="sr" href="#main">تجاوز إلى المحتوى</a>
+<div class="top"><div class="wrap top-in"><span class="top-live"><i class="top-dot"></i>تغطية مستمرة</span><span class="top-date">{day(now)} · القاهرة {clock(now)}</span></div></div>
 <header class="mast mast-bar">
   <div class="wrap bar">
-    <a class="bar-btn" href="/search/" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
+    <a class="bar-btn bar-search" href="/search/" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
     <a class="bar-mark" href="/"><img class="bar-word" src="/assets/10-al-asrar-logo-phone-3x.png" alt="الأسرار" width="250" height="67"></a>
-    <button class="bar-btn" type="button" data-menu aria-label="الأقسام" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="bar-btn bar-menu" type="button" data-menu aria-label="الأقسام" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div class="bar-links"><a href="/search/">بحث</a><a href="/en/">EN</a><a href="/subscribe/">اشترك</a></div>
   </div>
   <div class="wrap bar-tag">السر في الخبر</div>
-  <div class="wrap bar-date"><span>{day(now)}</span><span class="bd-dot">•</span><span>آخر تحديث {clock(SITE.get('last_change', now))}</span></div>
 </header>
 '''
 
@@ -271,15 +272,41 @@ def hero(items, now):
                      '<img src="/assets/10-al-asrar-logo-phone-3x.png" alt="" width="120" height="57">'
                      f'<b>{e(it["headline"])}</b><i></i></span>')
         chip = '' if (it['section'] == 'akhbar' or 'hero-brand' in media) else f'<span class="chip hero-chip">{e(SECNAME[it["section"]])}</span>'
+        stand = ''
+        meta = ''
+        if n == 0:
+            sf = (it.get('standfirst') or '').strip()
+            if sf:
+                stand = f'<p class="hero-stand">{e(sf)}</p>'
+            meta = (f'<div class="hero-meta hero-meta-lead"><span class="chip sec">{e(SECNAME[it["section"]])}</span>'
+                    f'<time datetime="{iso(it["dt"])}">{clock(it["dt"])}</time>'
+                    f'<span class="dot">·</span><span>{reading(it)}</span></div>')
+        tail = meta if n == 0 else (f'<div class="hero-meta"><time datetime="{iso(it["dt"])}">{clock(it["dt"])}</time></div>')
         slides.append(f'<article class="hero-slide"><a class="hero-media" href="/news/{it["slug"]}/">{media}{chip}</a>'
-                      f'<h2><a href="/news/{it["slug"]}/">{e(it["headline"])}</a></h2>'
-                      f'<div class="hero-meta"><time datetime="{iso(it["dt"])}">{clock(it["dt"])}</time></div></article>')
+                      f'<h2><a href="/news/{it["slug"]}/">{e(it["headline"])}</a></h2>{stand}{tail}</article>')
     on = ' class="on"'
     dots = ''.join(
         '<button type="button" data-i="%d" aria-label="الشريحة %s"%s></button>' % (n, ar(n + 1), on if n == 0 else '')
         for n in range(len(items)))
     return (f'<section class="hero" aria-label="أهم الأخبار"><div class="hero-track" data-hero>{"".join(slides)}</div>'
             f'<div class="hero-dots">{dots}</div></section>')
+
+
+def reading(it):
+    n = max(1, round((it.get('body_chars') or 900) / 900))
+    return 'قراءة %s دقائق' % ar(n)
+
+
+def card(it, now):
+    """بطاقة خبر: صورة، وسم القسم، عنوان، ووقت."""
+    img = (f'<a class="card-media" href="/news/{it["slug"]}/"><img src="{e(it["image"])}" alt="" '
+           f'width="800" height="450" loading="lazy" referrerpolicy="no-referrer"></a>'
+           if it.get('image') else
+           f'<a class="card-media card-noimg" href="/news/{it["slug"]}/"><span>{e(SECNAME[it["section"]])}</span></a>')
+    chip = '' if it['section'] == 'akhbar' else f'<span class="chip sec">{e(SECNAME[it["section"]])}</span>'
+    return (f'<article class="card">{img}<div class="card-k">{chip}'
+            f'<time datetime="{iso(it["dt"])}">{clock(it["dt"])}</time></div>'
+            f'<h3><a href="/news/{it["slug"]}/">{e(it["headline"])}</a></h3></article>')
 
 
 def grid(items, now):
