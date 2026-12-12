@@ -720,21 +720,16 @@ def main():
     load_rules()
     apply_editorial(items, older)
     if EDITORIAL_ONLY:
-        # كل ما لا نصّ لنا فيه يخرج من الصفحة، ولا يُعرض نص من الخلاصة
-        keep = {it['id'] for it in items if it.get('ed_slots')}
-        items = [it for it in items if it['id'] in keep]
-        older = [it for it in older if it['id'] in keep]
+        # السحب والبناء كما هما: كل خبر في الموجة له صفحته. العرض وحده يقتصر على ما كتبناه
         for it in items + older:
-            it['body'] = []
-            it['src_blocks'] = []
-            it['sources'] = []
-            it['body_chars'] = 0
+            it['edited'] = bool(it.get('ed_slots'))
+    shown = [it for it in items if it.get('edited')] or list(items)
     sections = {}
-    for it in items:
+    for it in shown:
         sections.setdefault(it['section'], []).append(it)
     counts = {s: len(v) for s, v in sections.items()}
     fresh_cut = NOW - datetime.timedelta(hours=8)
-    fresh = [i for i in items if i['dt'] >= fresh_cut]
+    fresh = [i for i in shown if i['dt'] >= fresh_cut]
     # بصمة المحتوى: لا ننشر إلا إذا تغيّر الخبر فعلاً
     srcs = ['build.py', 'gen/data.py', 'gen/render.py', 'assets/style.css', 'assets/app.js',
             'content/pages.json', 'content/curated.json']
@@ -774,6 +769,9 @@ def main():
              'newest': iso(items[0]['dt']) if items else '',
              'feeds': feed_health, 'quiet_feeds': sorted(quiet),
              'skipped_feeds': list(SKIPPED_FEEDS),
+             'wire': [{'slug': i.get('slug'), 'section': i.get('section'), 'dt': iso(i['dt']),
+                       'title': i.get('headline'), 'source': i.get('source_name'),
+                       'edited': bool(i.get('ed_slots'))} for i in items],
              'editorial': {'state': EDIT_STATE['state'], 'applied': list(EDIT_STATE['applied']),
                            'slots': list(EDIT_STATE['slots'])},
              'editorial_rules': {'state': RULES_STATE['state'], 'section_order': list(RULES_STATE['section_order']),
@@ -818,9 +816,9 @@ def main():
 
     # الرئيسية: خبر أول، أربعة ثانوية، ثم ثلاثة أقسام فقط بست مواد لكل قسم
     today = NOW.date()
-    pool = [i for i in items if i['dt'].date() == today]
+    pool = [i for i in items if i.get('edited')] or [i for i in items if i['dt'].date() == today]
     if len(pool) < 12:
-        pool = [i for i in items if (NOW - i['dt']).total_seconds() <= 24 * 3600] or items
+        pool = pool or [i for i in items if (NOW - i['dt']).total_seconds() <= 24 * 3600] or items
     pool = sorted(pool, key=lambda x: x['dt'], reverse=True)
     # الشريط الأول لا يقبل مادة بلا قسم: الخبر الأول في البوابة يحمل دائمًا وسم قسمه
     # الخبر الأول لا يكون مادة بلا رابط مصدر حقيقي، ولا فيديو من إنتاجنا
@@ -838,14 +836,14 @@ def main():
     used = {i['id'] for i in hero_items} | {i['id'] for i in secondary}
     home_blocks = []
     for slug in (RULES_STATE['section_order'] or ['misr', 'arabi', 'mohafazat', 'hawadeth', 'fan', 'alami']):
-        lst = egypt_items(items) if slug == 'misr' else sections.get(slug, [])
+        lst = egypt_items(shown) if slug == 'misr' else sections.get(slug, [])
         picks = [i for i in sorted(lst, key=lambda x: x['dt'], reverse=True) if i['id'] not in used][:6]
         if not picks:
             continue
         used |= {i['id'] for i in picks}
         home_blocks.append((slug, picks))
     # الأكثر قراءة: عدد المصادر التي حملت الخبر، وهو رقم من عندنا لا من عند غيرنا
-    multi = [i for i in items if len(i.get('src_all') or []) > 1]
+    multi = [i for i in shown if len(i.get('src_all') or []) > 1]
     most = sorted(multi, key=lambda x: (-len(x['src_all']), x['dt']))[:6]
     ticker = [i for i in fresh if i['id'] not in used][:5]
     body = R.urgent_strip(ticker, NOW)
@@ -872,7 +870,7 @@ def main():
     # الأقسام
     PER = 20
     for slug, name in R.NAV:
-        lst = egypt_items(items) if slug == 'misr' else sections.get(slug, [])
+        lst = egypt_items(shown) if slug == 'misr' else sections.get(slug, [])
         _ed = next((i for i in items if ('section:' + slug) in (i.get('ed_slots') or [])), None)
         if _ed is not None:
             lst = [_ed] + [x for x in lst if x['id'] != _ed['id']]
