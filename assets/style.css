@@ -376,3 +376,91 @@ footer.site .fine{margin-top:20px;line-height:1.95;border-top:1px solid var(--li
 .hero-brand img{width:120px;height:auto;align-self:flex-start;display:block}
 .hero-brand b{font-family:'KufiAr','PlexAr',sans-serif;color:#fff;font-size:clamp(20px,5.4vw,30px);line-height:1.5;font-weight:700;text-align:right;display:block}
 .hero-brand i{display:block;width:56px;height:3px;background:#C9971A;margin-top:2px}
+
+/* ================= الهوية الفاتحة (ديسمبر ٢٠٢٦) ================= */
+/* ورق، حبر داكن، ذهب للفاصل والوسم، وأحمر للعاجل وحده. */
+:root{
+  --paper:#FAF8F4; --paper-2:#F3EFE7; --ink:#14140F; --ink2:#57534C; --ink3:#6B6660;
+  --line:#E3DDD2; --line2:#D6CFC2; --accent:#A9761A; --accent-wash:#F7EFDD; --dark:#14140F;
+  --gold:#A9761A; --gold-l:#EEBE4E; --gold-d:#BD8B19; --red:#C0392B;
+}
+html{background:var(--paper)}
+body{background:var(--paper);color:var(--ink);font-size:16px;line-height:1.85}
+
+/* الترويسة */
+.mast{background:var(--paper);border-bottom:1px solid var(--line)}
+.bar{min-height:96px}
+.bar-word{width:196px;height:auto}
+.bar-tag{color:var(--gold);font-size:15px;letter-spacing:.2px;padding:2px 0 10px}
+.bar-date{color:var(--ink3);font-size:11.5px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.bar-btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px}
+
+/* شريط الأقسام */
+.tiles{background:var(--paper);border-bottom:1px solid var(--line)}
+.tiles a,.tiles button{color:var(--ink2);font-size:13.5px}
+.tiles a[aria-current="page"],.tiles .on{color:var(--gold);box-shadow:inset 0 -2px 0 var(--gold)}
+
+/* شريط العاجل */
+.ticker{background:#0F0F0F;border-top:1px solid #262626;border-bottom:1px solid rgba(216,169,60,.28);color:#F2EFE9}
+.ticker .tag{background:var(--red);color:#fff;border:0;clip-path:polygon(0 0,100% 0,100% 100%,9px 100%,0 calc(100% - 9px));font-weight:800;padding:0 14px}
+.ticker a{color:#F2EFE9}
+.ticker .tk-sep{color:#4a4a4a}
+
+/* الوسوم */
+.chip{background:transparent;border:1px solid rgba(169,118,26,.55);color:#8A6216;font-weight:700;
+  font-size:11px;padding:3px 10px;line-height:1.5;
+  clip-path:polygon(0 0,100% 0,100% 100%,9px 100%,0 calc(100% - 9px))}
+.chip.solid,.chip.gold{background:linear-gradient(135deg,#EEBE4E,#BD8B19);border-color:transparent;color:#14140F;font-weight:800}
+.chip.live,.chip.red{background:var(--red);border-color:transparent;color:#fff;font-weight:800}
+.meta .chip{font-size:10.5px;border-color:var(--line2);color:var(--ink3);background:#fff}
+.meta,.hero-meta{color:var(--ink3);font-size:11.5px}
+
+/* الصور: زاوية مشطوفة كما في ورقة الهوية */
+.thumb,.figure img,.hero-media,.lead-fig,.vblock .thumb{
+  clip-path:polygon(0 0,100% 0,100% 100%,26px 100%,0 calc(100% - 26px));border:0;background:var(--paper-2)}
+.thumb,.hero-media{border-radius:0}
+.hero-media img{border-radius:0}
+.figure figcaption,.fig-cap{color:var(--ink3);font-size:11px;margin-top:8px;line-height:1.7}
+
+/* الخبر الأول: صورة، ثم عنوان كبير، ثم مقدمة */
+.hero-slide h2,.hero h2{font-size:clamp(26px,3.4vw,40px);line-height:1.24;font-weight:800;margin:16px 0 0}
+.hero-slide h2 a{color:var(--ink)}
+.hero-brand{background:var(--paper-2);border:1px solid var(--line);border-radius:0;
+  clip-path:polygon(0 0,100% 0,100% 100%,26px 100%,0 calc(100% - 26px))}
+.hero-brand b{color:var(--ink);font-family:var(--sans);font-weight:800;font-size:clamp(20px,4vw,28px);line-height:1.3}
+.hero-brand i{background:var(--gold)}
+
+/* العناوين والقوائم */
+.lead h1 a,.vblock h2 a,.vblock h3 a{color:var(--ink)}
+.lead h1{font-size:clamp(24px,2.6vw,32px);line-height:1.3;font-weight:800}
+.vblock h2,.vblock h3{font-size:17.5px;line-height:1.45;font-weight:700}
+.lead p,.vblock p{color:var(--ink2);font-size:14.5px;line-height:1.8}
+h2.sec,.sec-name,.section-head h1{font-size:17px;font-weight:800;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:10px}
+h2.sec span,.sec-name span{color:var(--gold);font-size:12px}
+.hair{background:var(--line)}
+.freshnote{background:transparent;border:0;color:var(--ink3)}
+
+/* صفحة المادة */
+.article{background:var(--paper)}
+.article h1{font-size:clamp(28px,3.2vw,42px);line-height:1.22;font-weight:800;color:var(--ink)}
+.article .standfirst{font-size:17px;line-height:1.8;color:var(--ink2)}
+.article .byline{color:var(--ink3);font-size:12px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.article .body p{font-size:17px;line-height:1.95;color:var(--ink)}
+.article .body h3,.src-h{font-size:15px;color:var(--gold)}
+.article .crumbs a{color:var(--gold)}
+
+/* الفوتر */
+footer.site{background:var(--paper);border-top:1px solid rgba(169,118,26,.5);color:var(--ink3)}
+footer.site .fbrand b{color:var(--ink)}
+footer.site a{color:var(--ink2)}
+
+/* الهاتف */
+@media (max-width:640px){
+  .bar{min-height:74px}
+  .bar-word{width:150px}
+  .bar-tag{font-size:13px}
+  .hero-slide h2,.hero h2{font-size:25px;line-height:1.28}
+  .article h1{font-size:27px}
+  .article .body p{font-size:16.5px;line-height:1.9}
+  .thumb,.figure img,.hero-media,.lead-fig{clip-path:polygon(0 0,100% 0,100% 100%,18px 100%,0 calc(100% - 18px))}
+}
