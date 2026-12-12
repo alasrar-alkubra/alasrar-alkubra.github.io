@@ -25,9 +25,9 @@ FOOT = [('/about/', 'عن الوكالة'), ('/standards/', 'المعايير ا
 def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets/og-final.png', noindex=False, og_w=None, og_h=None):
     # بطاقة المشاركة: صورة الشعار الداكنة، وهي الصورة الوحيدة التي صُمم بها الشعار ليُرى
     if og_image.endswith('/og-final.png'):
-        og_image = '/assets/18-og-seal-1200x630.png'
+        og_image = '/assets/asrar-share.jpg'
     og_abs = og_image if og_image.startswith('http') else SITE['base'] + og_image
-    if og_w is None and og_image.endswith('/assets/18-og-seal-1200x630.png'):
+    if og_w is None and og_image.endswith('/assets/asrar-share.jpg'):
         og_w, og_h = 1024, 1024
     og_dims = ''
     if og_w and og_h:
@@ -136,7 +136,7 @@ def foot(now):
     links = ''.join(f'<a href="{h}">{e(t)}</a>' for h, t in FOOT)
     return f'''<footer class="site"><div class="wrap">
 <div class="fgrid">
-  <div class="fbrand"><img src="/assets/11-wordmark.svg" alt="" height="24" width="68"><b>{e(SITE['agency'])}</b></div>
+  <div class="fbrand"><b>{e(SITE['agency'])}</b></div>
   <nav aria-label="روابط">{links}</nav>
 </div>
 <div class="fine">{e(SITE['agency'])} — تُبنى هذه الصفحة آليًا، ووقت آخر تحديث مذكور أعلى الصفحة. <span dir="ltr">© {ar(now.year)}</span></div>
