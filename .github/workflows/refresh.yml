@@ -24,15 +24,6 @@ jobs:
           python-version: "3.12"
       - name: Build the wire from live sources
         run: python3 build.py
-      - name: Remove copied publisher photos
-        run: |
-          if [ -d assets/wire ]; then
-            git rm -r -q assets/wire
-            git config user.name "alasrar-wire-bot"
-            git config user.email "actions@users.noreply.github.com"
-            git commit -m "photo rights: remove copied publisher photos [skip ci]" || true
-            git push || true
-          fi
       - name: Keep the story archive in the repo
         run: |
           if [ -n "$(git status --porcelain content/)" ]; then
