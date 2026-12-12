@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""يبني موقع وكالة الأسرار الكبرى للأنباء: HTML ثابت، بلا أطر عمل.
+"""يبني موقع الأسرار: HTML ثابت، بلا أطر عمل.
 التشغيل:  python3 build.py [--check]
 """
 import json, os, sys, re, glob, shutil, datetime, urllib.parse, hashlib, time
@@ -336,7 +336,7 @@ def build_items():
         dt = D.pub_dt(pub) or NOW
         items.append({'id': vid, 'kind': 'video', 'section': c.get('section') or 'alami', 'own': True,
                       'headline': c.get('headline') or title, 'standfirst': c.get('standfirst', ''),
-                      'source_name': 'قناة الأسرار الكبرى', 'source_url': 'https://www.youtube.com/watch?v=' + vid,
+                      'source_name': 'قناة الأسرار', 'source_url': 'https://www.youtube.com/watch?v=' + vid,
                       'dt': dt, 'body': D.clean_paras(desc), 'sources': D.urls_in(desc), 'video_id': vid,
                       'views': int(vw.group(1)) if vw else None,
                       'yt_title': title})
@@ -845,7 +845,7 @@ def main():
     fbody += ''.join(R.item_li(i, NOW, True) for i in fresh) + '</ul>'
     if not fresh:
         fbody = fbody.replace('</ul>', '</ul><p class="note">لا توجد مواد عاجلة الآن. آخر المواد المنشورة في الصفحة الرئيسية.</p>')
-    write('urgent/index.html', R.page('عاجل — ' + R.SITE['agency'], 'أحدث مواد وكالة الأسرار الكبرى خلال الساعات الماضية.', '/urgent/', fbody, NOW, sections, 'urgent'))
+    write('urgent/index.html', R.page('عاجل — ' + R.SITE['agency'], 'أحدث مواد الأسرار خلال الساعات الماضية.', '/urgent/', fbody, NOW, sections, 'urgent'))
 
     # الأقسام
     PER = 20
@@ -895,7 +895,7 @@ def main():
              '<div class="search-in"><input id="q" type="search" placeholder="اكتب كلمة من العنوان" '
              'aria-label="ابحث في العناوين" autocomplete="off"></div>'
              '<div id="resbox" hidden><p class="note">النتائج</p><ul class="search-results" id="res"></ul></div>')
-    write('search/index.html', R.page('بحث — ' + R.SITE['agency'], 'ابحث في كل مواد وكالة الأسرار الكبرى بالعنوان.', '/search/', sbody, NOW, sections, ''))
+    write('search/index.html', R.page('بحث — ' + R.SITE['agency'], 'ابحث في كل مواد الأسرار بالعنوان.', '/search/', sbody, NOW, sections, ''))
 
     # صفحات المواد
     for it in items + older:
