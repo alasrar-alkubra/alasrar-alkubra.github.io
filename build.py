@@ -831,7 +831,7 @@ def main():
     fbody += ''.join(R.item_li(i, NOW, True) for i in fresh) + '</ul>'
     if not fresh:
         fbody = fbody.replace('</ul>', '</ul><p class="note">لا توجد مواد عاجلة الآن. آخر المواد المنشورة في الصفحة الرئيسية.</p>')
-    write('urgent/index.html', R.page('عاجل — ' + R.SITE['agency'], 'أحدث مواد وكالة الأسرار خلال الساعات الماضية.', '/urgent/', fbody, NOW, sections, 'urgent'))
+    write('urgent/index.html', R.page('عاجل — ' + R.SITE['agency'], 'أحدث مواد وكالة الأسرار الكبرى خلال الساعات الماضية.', '/urgent/', fbody, NOW, sections, 'urgent'))
 
     # الأقسام
     PER = 20
@@ -881,7 +881,7 @@ def main():
              '<div class="search-in"><input id="q" type="search" placeholder="اكتب كلمة من العنوان" '
              'aria-label="ابحث في العناوين" autocomplete="off"></div>'
              '<div id="resbox" hidden><p class="note">النتائج</p><ul class="search-results" id="res"></ul></div>')
-    write('search/index.html', R.page('بحث — ' + R.SITE['agency'], 'ابحث في كل مواد وكالة الأسرار بالعنوان.', '/search/', sbody, NOW, sections, ''))
+    write('search/index.html', R.page('بحث — ' + R.SITE['agency'], 'ابحث في كل مواد وكالة الأسرار الكبرى بالعنوان.', '/search/', sbody, NOW, sections, ''))
 
     # صفحات المواد
     for it in items + older:
