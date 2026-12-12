@@ -150,6 +150,8 @@ def meta_line(it, now, fresh=False):
     bits = [f'<time datetime="{iso(it["dt"])}">{clock(it["dt"])}</time>']
     if it['kind'] == 'video':
         bits.append('<span class="chip video">فيديو</span>')
+    if it.get('own'):
+        bits.append('<span class="chip own">من إنتاج الوكالة</span>')
     if age < datetime.timedelta(hours=1):
         bits.append(f'<span class="dot">·</span><span>{rel(it["dt"], now)}</span>')
     bits.append(f'<span class="dot">·</span><span>{e(SECNAME[it["section"]])}</span>')
@@ -176,11 +178,12 @@ def item_li(it, now, fresh=False):
         thumb = (f'<span class="row-thumb"><img src="https://i.ytimg.com/vi/{it["video_id"]}/hqdefault.jpg" '
                  f'alt="" loading="lazy" width="200" height="112" referrerpolicy="no-referrer"></span>')
     fresh_chip = ''
+    own = ' · من إنتاج الوكالة' if it.get('own') else ''
     pill = '' if it['section'] == 'akhbar' else f'<span class="pill">{e(sec)}</span>'
     return (f'<li class="row"><a href="/news/{it["slug"]}/">{thumb}'
             f'<span class="row-txt">{pill}{fresh_chip}'
             f'<h2>{e(it["headline"])}</h2>'
-            f'<time datetime="{iso(it["dt"])}">{clock(it["dt"])}</time></span></a></li>')
+            f'<time datetime="{iso(it["dt"])}">{clock(it["dt"])}{own}</time></span></a></li>')
 
 
 def video_figure(it):
