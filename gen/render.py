@@ -5,8 +5,8 @@ from data import ar, clock, day, rel, iso, YT_URL
 e = html.escape
 
 SITE = {
-    'name': 'الأسرار',
-    'agency': 'الأسرار',
+    'name': 'الأسرار الكبرى',
+    'agency': 'وكالة الأسرار الكبرى للأنباء',
     'base': 'https://alasrar-alkubra.surge.sh',
     'desc': 'وكالة أنباء عربية مستقلة: موجز أخبار على مدار اليوم، كل مادة بوقتها.',
     'lockup': False,
@@ -77,7 +77,7 @@ def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets
 <header class="mast mast-bar">
   <div class="wrap bar">
     <a class="bar-btn" href="/search/" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
-    <a class="bar-mark" href="/"><img class="bar-word" src="/assets/al-asrar-logo-phone-3x.png" alt="الأسرار" width="131" height="62"></a>
+    <a class="bar-mark" href="/"><img class="bar-word" src="/assets/asrar-wordmark.png" alt="الأسرار الكبرى" width="250" height="67"></a>
     <button class="bar-btn" type="button" data-menu aria-label="الأقسام" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
   <div class="wrap bar-tag">السر في الخبر</div>
