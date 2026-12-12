@@ -919,6 +919,18 @@ def main():
 
     # صفحات المواد
     for it in items + older:
+        if EDITORIAL_ONLY and not it.get('edited'):
+            # الرابط يبقى صالحًا، لكن لا يُعرض نص غيرنا: صفحة قصيرة بلا فهرسة
+            mb = ('<div class="page"><div class="kicker">' + e(SEC_NAME[it['section']]) + '</div>'
+                  '<img src="/assets/10-al-asrar-logo-phone-3x.png" alt="الأسرار" width="131" height="62">'
+                  '<h1>خبر قيد الكتابة</h1>'
+                  '<p class="lede-p">وصل هذا الخبر إلى غرفة الأخبار ولم نكتبه بصياغتنا بعد. '
+                  'لا نعرض على هذا الموقع نصًّا من غيرنا، وسيظهر هنا حين يُكتب.</p>'
+                  '<p><a href="/">العودة إلى الصفحة الرئيسية</a></p></div>')
+            write('news/%s/index.html' % it['slug'],
+                  R.page('خبر قيد الكتابة | ' + R.SITE['agency'], 'خبر لم يُكتب بعد.',
+                         '/news/%s/' % it['slug'], mb, NOW, sections, it['section'], '', noindex=True))
+            continue
         rel_items = [x for x in sections.get(it['section'], []) if x['id'] != it['id']][:4]
         b = f'<article class="article"><div class="crumbs"><a href="/">الرئيسية</a><span>/</span><a href="/section/{it["section"]}/">{e(SEC_NAME[it["section"]])}</a></div>'
         b += f'<h1>{e(it["headline"])}</h1>'
@@ -1042,7 +1054,7 @@ def main():
         f'<item><title>{e(i["headline"])}</title><link>{BASE}/news/{i["slug"]}/</link>'
         f'<guid isPermaLink="true">{BASE}/news/{i["slug"]}/</guid><pubDate>{rfc(i["dt"])}</pubDate>'
         f'<category>{e(SEC_NAME[i["section"]])}</category><description>{e(i["standfirst"])}</description></item>'
-        for i in items[:40])
+        for i in [x for x in items if x.get('edited')][:40])
     write('feed.xml', f'''<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>{e(R.SITE["agency"])}</title><link>{BASE}/</link><description>{e(R.SITE["desc"])}</description>
@@ -1052,7 +1064,7 @@ def main():
     # sitemap + robots
     urls = [('/', NOW, 'hourly', '1.0'), ('/urgent/', NOW, 'hourly', '0.9')]
     urls += [('/section/%s/' % s, NOW, 'hourly', '0.8') for s in sections]
-    urls += [('/news/%s/' % i['slug'], i['dt'], 'daily', '0.7') for i in items + older]
+    urls += [('/news/%s/' % i['slug'], i['dt'], 'daily', '0.7') for i in items + older if i.get('edited')]
     urls += [('/about/', NOW, 'monthly', '0.5'), ('/standards/', NOW, 'monthly', '0.5'),
              ('/corrections/', NOW, 'weekly', '0.5'), ('/contact/', NOW, 'monthly', '0.4')]
     sm = ''.join(f'<url><loc>{BASE}{p}</loc><lastmod>{d.strftime("%Y-%m-%d")}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>'
