@@ -22,10 +22,17 @@ FOOT = [('/about/', 'عن الوكالة'), ('/standards/', 'المعايير ا
         ('/corrections/', 'التصحيحات'), ('/contact/', 'تواصل'), ('/feed.xml', 'RSS')]
 
 
-def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets/og-final.png', noindex=False):
+def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets/og-final.png', noindex=False, og_w=None, og_h=None):
     # بطاقة المشاركة: صورة الشعار الداكنة، وهي الصورة الوحيدة التي صُمم بها الشعار ليُرى
     if og_image.endswith('/og-final.png'):
         og_image = '/assets/asrar-share.jpg'
+    og_abs = og_image if og_image.startswith('http') else SITE['base'] + og_image
+    if og_w is None and og_image.endswith('/assets/asrar-share.jpg'):
+        og_w, og_h = 1024, 1024
+    og_dims = ''
+    if og_w and og_h:
+        og_dims = ('<meta property="og:image:width" content="%d">\n<meta property="og:image:height" content="%d">'
+                   % (int(og_w), int(og_h)))
     url = SITE['base'] + path
     return f'''<!doctype html>
 <html lang="ar" dir="rtl">
@@ -52,13 +59,12 @@ def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE['base']}{og_image}">
-<meta property="og:image:width" content="1024">
-<meta property="og:image:height" content="1024">
+<meta property="og:image" content="{og_abs}">
+{og_dims}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(title)}">
 <meta name="twitter:description" content="{e(desc)}">
-<meta name="twitter:image" content="{SITE['base']}{og_image}">
+<meta name="twitter:image" content="{og_abs}">
 <link rel="alternate" type="application/rss+xml" title="{e(SITE['agency'])}" href="{SITE['base']}/feed.xml">
 <link rel="preload" href="/assets/fonts/plex400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/kufi700.woff2" as="font" type="font/woff2" crossorigin>
@@ -191,6 +197,15 @@ def video_figure(it):
 </a>
 <figcaption>فيديو من قناة {e(SITE['name'])} على يوتيوب. المدة قصيرة، والمشاهد التوضيحية مذكورة في الوصف.</figcaption>
 </figure>'''
+
+
+def article_figure(it):
+    """صورة الخبر نفسها أعلى صفحة المادة، مع سطر الإسناد إلى الجهة التي نشرتها."""
+    if not it.get('image'):
+        return ''
+    return ('<figure class="lead-fig art-fig" style="margin:0 0 16px"><img src="%s" alt="" width="800" height="450" loading="eager" '
+            'referrerpolicy="no-referrer"><figcaption>الصورة: <a href="%s" rel="nofollow noopener" target="_blank">%s</a></figcaption></figure>'
+            % (e(it['image']), e(it['source_url']), e(it['source_name'])))
 
 
 def lead_block(it, now, fresh=True):
@@ -329,6 +344,6 @@ def aside(sections, counts, now, most='', vids=''):
 </ul></aside>'''
 
 
-def page(title, desc, path, body, now, sections, active, jsonld='', og_type='website', og_image='/assets/og-final.png', noindex=False):
-    return (head(title, desc, path, now, jsonld, og_type, og_image, noindex)
+def page(title, desc, path, body, now, sections, active, jsonld='', og_type='website', og_image='/assets/og-final.png', noindex=False, og_w=None, og_h=None):
+    return (head(title, desc, path, now, jsonld, og_type, og_image, noindex, og_w, og_h)
             + nav(active, sections) + '<main id="main" class="wrap">' + body + '</main>' + foot(now))
