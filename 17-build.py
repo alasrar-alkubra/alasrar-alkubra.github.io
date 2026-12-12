@@ -700,6 +700,15 @@ SUBJECT_WORDS = {
 
 def pick_frame(it, used):
     """إطار من المكتبة: القسم، ثم الموضوع، ولا تكرار في الصفحة."""
+    if not IMG_LIB['frames']:
+        # احتياطي: الملفات الموجودة في assets/lib نفسها، بلا فهرس
+        _dir = os.path.join(ROOT, 'assets/lib')
+        if os.path.isdir(_dir):
+            for _f in sorted(glob.glob(os.path.join(_dir, 'P*.jpg'))):
+                _id = os.path.splitext(os.path.basename(_f))[0]
+                IMG_LIB['frames'].append({'id': _id, 'file': '/assets/lib/%s.jpg' % _id,
+                                          'section': 'any', 'subjects': []})
+        IMG_LIB['exclude'] = set(IMG_LIB['exclude']) | {'P13', 'P19'}
     frames = [f for f in IMG_LIB['frames'] if f['id'] not in IMG_LIB['exclude']]
     if not frames:
         return None
