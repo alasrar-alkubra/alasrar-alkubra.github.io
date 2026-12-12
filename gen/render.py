@@ -172,7 +172,7 @@ def meta_line(it, now, fresh=False):
 def item_li(it, now, fresh=False):
     """صف خبري على طريقة البوابات: صورة مصغّرة، وسم القسم، عنوان سطرين، والوقت."""
     sec = SECNAME[it['section']]
-    thumb = (f'<span class="row-thumb tile tile-{it["section"]}"><span>{e(sec)}</span></span>')
+    thumb = f'<span class="row-thumb row-thumb--tc">{tile(it, "rail", now)}</span>'
     if it.get('image'):
         thumb = (f'<span class="row-thumb"><img src="{e(it["image"])}" alt="" loading="lazy" '
                  f'width="208" height="156" referrerpolicy="no-referrer"></span>')
@@ -207,10 +207,10 @@ def caption(it):
     return '<figcaption class="fig-cap">%s</figcaption>' % e(cap)
 
 
-def article_figure(it):
+def article_figure(it, now=None):
     """صورة الخبر نفسها أعلى صفحة المادة، مع سطر الإسناد إلى الجهة التي نشرتها."""
     if not it.get('image'):
-        return ''
+        return f'<div class="art-tile">{tile(it, "rail", now)}</div>'
     return ('<figure class="lead-fig art-fig" style="margin:0 0 16px"><img src="%s" alt="" width="800" height="450" loading="eager" '
             'referrerpolicy="no-referrer">%s</figure>' % (e(it['image']), caption(it)))
 
@@ -267,6 +267,10 @@ def hero(items, now):
         elif it['kind'] == 'video' and it.get('video_id'):
             media = (f'<img src="https://i.ytimg.com/vi/{it["video_id"]}/hqdefault.jpg" alt="" width="800" height="450" '
                      f'loading="lazy" referrerpolicy="no-referrer">')
+        elif True:
+            slides.append(f'<article class="hero-slide hero-slide--tile"><a class="hero-media hero-media--tile" '
+                          f'href="/news/{it["slug"]}/">{tile(it, "lead", now)}</a></article>')
+            continue
         else:
             media = ('<span class="hero-brand">'
                      '<img src="/assets/10-al-asrar-logo-phone-3x.png" alt="" width="120" height="57">'
@@ -297,12 +301,41 @@ def reading(it):
     return 'قراءة %s دقائق' % ar(n)
 
 
+TC_SECTION = {'akhbar': 'news', 'misr': 'news', 'alami': 'world', 'arabi': 'world', 'siyasa': 'world',
+              'iqtisad': 'economy', 'mohafazat': 'governorates', 'hawadeth': 'crime', 'riyada': 'sport',
+              'fan': 'culture', 'teknologia': 'culture', 'sihha': 'culture', 'tarikh': 'culture'}
+TC_MARK = '/assets/10-al-asrar-logo-phone-3x.png'
+
+
+def tile(it, kind, now):
+    """بديل الصورة: بطاقة قسم ملوّنة تحمل القسم والعنوان. لا صفيحة شعار وحدها أبدًا."""
+    sec = SECNAME[it['section']]
+    key = TC_SECTION.get(it['section'], 'news')
+    mark = f'<img class="tc__mark" src="{TC_MARK}" alt="" width="56" height="27">'
+    if kind == 'lead':
+        dek = (it.get('standfirst') or '').strip()
+        dek_html = f'<p class="tc__dek">{e(dek)}</p>' if dek else ''
+        return (f'<div class="tc tc--lead" data-section="{key}">{mark}'
+                f'<span class="tc__sec">{e(sec)}</span>'
+                f'<div class="tc__body"><h1 class="tc__h">{e(it["headline"])}</h1>{dek_html}'
+                f'<div class="tc__foot"><span class="tc__rule"></span>'
+                f'<span class="tc__time">{clock(it["dt"])}</span></div></div></div>')
+    if kind == 'card':
+        return (f'<div class="tc tc--card" data-section="{key}">{mark}'
+                f'<div class="tc__top"><span class="tc__sec">{e(sec)}</span>'
+                f'<span class="tc__time">{clock(it["dt"])}</span></div>'
+                f'<div class="tc__body"><span class="tc__rule"></span>'
+                f'<h3 class="tc__h">{e(it["headline"])}</h3></div></div>')
+    return (f'<div class="tc tc--rail" data-section="{key}"><span class="tc__sec">{e(sec)}</span>'
+            f'<div class="tc__foot"><span class="tc__rule"></span></div></div>')
+
+
 def card(it, now):
     """بطاقة خبر: صورة، وسم القسم، عنوان، ووقت."""
+    if not it.get('image'):
+        return f'<article class="card card--tile"><a class="card-tile" href="/news/{it["slug"]}/">{tile(it, "card", now)}</a></article>'
     img = (f'<a class="card-media" href="/news/{it["slug"]}/"><img src="{e(it["image"])}" alt="" '
-           f'width="800" height="450" loading="lazy" referrerpolicy="no-referrer"></a>'
-           if it.get('image') else
-           f'<a class="card-media card-noimg" href="/news/{it["slug"]}/"><span>{e(SECNAME[it["section"]])}</span></a>')
+           f'width="800" height="450" loading="lazy" referrerpolicy="no-referrer"></a>')
     chip = '' if it['section'] == 'akhbar' else f'<span class="chip sec">{e(SECNAME[it["section"]])}</span>'
     return (f'<article class="card">{img}<div class="card-k">{chip}'
             f'<time datetime="{iso(it["dt"])}">{clock(it["dt"])}</time></div>'
@@ -314,7 +347,7 @@ def grid(items, now):
         return ''
     out = []
     for i in items:
-        thumb = (f'<span class="cell-thumb tile tile-{i["section"]}"><span>{e(SECNAME[i["section"]])}</span></span>')
+        thumb = f'<span class="cell-thumb cell-thumb--tc">{tile(i, "rail", now)}</span>'
         top = ''
         if i.get('image'):
             thumb = (f'<span class="cell-thumb"><img src="{e(i["image"])}" alt="" loading="lazy" '
