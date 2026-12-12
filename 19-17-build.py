@@ -1,0 +1,1114 @@
+#!/usr/bin/env python3
+"""يبني موقع وكالة الأسرار الكبرى للأنباء: HTML ثابت، بلا أطر عمل.
+التشغيل:  python3 build.py [--check]
+"""
+import json, os, sys, re, glob, shutil, datetime, urllib.parse, hashlib, time
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gen'))
+import data as D
+import render as R
+from data import ar, clock, day, rel, iso
+from html import escape as e
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+DIST = os.environ.get('DIST_DIR') or os.path.join(ROOT, 'docs')
+NOW = datetime.datetime.now(D.TZ)
+BASE = os.environ.get('SITE_BASE', 'https://alasrar-alkubra.github.io').rstrip('/')
+R.SITE['base'] = BASE
+R.SITE['lockup'] = True
+
+SEC_SLUG = {'مصر': 'misr', 'عربي': 'arabi', 'عالمي': 'alami', 'اقتصاد': 'iqtisad', 'سياسة': 'siyasa',
+            'رياضة': 'riyada', 'تكنولوجيا': 'teknologia', 'صحة': 'sihha', 'تاريخ وجغرافيا': 'tarikh',
+            'محافظات': 'mohafazat', 'حوادث': 'hawadeth', 'فن': 'fan', 'أحدث الأخبار': 'akhbar'}
+SEC_NAME = {v: k for k, v in SEC_SLUG.items()}
+
+pages = json.load(open(os.path.join(ROOT, 'content/pages.json'), encoding='utf-8'))
+# أقسام أُضيفت في الكود: إن غاب وصفها من pages.json نضع وصفها هنا بدل أن يفشل البناء
+SEC_DEFAULTS = {
+    'mohafazat': {'name': 'محافظات', 'desc': 'ما يجري في محافظات مصر: قرارات المحافظين، الخدمات، الأسعار المحلية، والتعليم والصحة خارج القاهرة.'},
+    'hawadeth': {'name': 'حوادث', 'desc': 'الحوادث والجنايات كما تعلنها الجهات والمصادر: تفاصيل الواقعة، وما قررته النيابة أو المحكمة.'},
+    'fan': {'name': 'فن', 'desc': 'الفنون في مصر والعالم العربي: معارض ومتاحف ومزادات، سينما ودراما ومسرح وموسيقى.'},
+    'akhbar': {'name': 'أحدث الأخبار', 'desc': 'أحدث ما وصل من الأخبار، كل مادة بوقتها. وما لم ينتمِ إلى قسم بعينه يظهر هنا بلا وسم قسم.'},
+}
+for _k, _v in SEC_DEFAULTS.items():
+    pages['sections'].setdefault(_k, _v)
+curated = json.load(open(os.path.join(ROOT, 'content/curated.json'), encoding='utf-8'))
+
+
+def wire_file():
+    files = sorted(glob.glob('/downloads/wire*.json'), key=os.path.getmtime, reverse=True)
+    for f in files:
+        try:
+            d = json.load(open(f, encoding='utf-8'))
+        except Exception:
+            continue
+        if isinstance(d, list) and d and {'headline', 'section', 'source_url'} <= set(d[0]):
+            return f, d
+        if isinstance(d, dict) and isinstance(d.get('items'), list):
+            return f, d['items']
+    return None, []
+
+
+
+GN = 'https://news.google.com/rss/search?q=site:%s+when:1d&hl=ar&gl=EG&ceid=EG:ar'
+FEEDS = [
+    ('https://feeds.bbci.co.uk/arabic/rss.xml', 'بي بي سي عربي'),
+    ('https://www.aljazeera.net/rss', 'الجزيرة نت'),
+    ('https://arabic.cnn.com/api/v1/rss/rss.xml', 'CNN بالعربية'),
+    ('https://www.skynewsarabia.com/web/rss/', 'سكاي نيوز عربية'),
+    ('https://www.france24.com/ar/rss', 'فرانس ٢٤ عربي'),
+    ('https://rss.dw.com/xml/rss-ar-all', 'DW عربية'),
+    ('https://www.alhurra.com/rss', 'الحرة'),
+    ('https://www.aa.com.tr/ar/rss/default?cat=guncel', 'الأناضول عربي'),
+    ('https://www.almasryalyoum.com/rss/rssfeed', 'المصري اليوم'),
+    ('https://aawsat.com/feed', 'الشرق الأوسط'),
+    (GN % 'alaraby.co.uk', 'العربي الجديد'),
+    ('https://www.almodon.com/rss', 'المدن'),
+    ('https://www.noonpost.com/rss', 'نون بوست'),
+    (GN % 'alarabiya.net', 'العربية'),
+    (GN % 'independentarabia.com', 'اندبندنت عربية'),
+    (GN % 'shorouknews.com', 'الشروق'),
+    (GN % 'masrawy.com', 'مصراوي'),
+    (GN % 'youm7.com', 'اليوم السابع'),
+    (GN % 'cnbcarabia.com', 'CNBC عربية'),
+    (GN % 'yallakora.com', 'يلا كورة'),
+    (GN % 'al-sharq.com', 'الشرق'),
+    (GN % 'spa.gov.sa', 'واس'),
+    (GN % 'aleqt.com', 'الاقتصادية'),
+    ('https://www.elbalad.news/rss.aspx', 'صدى البلد'),
+    ('https://www.cairo24.com/rss.aspx', 'القاهرة ٢٤'),
+]
+
+# أقسام جديدة: خلاصة مخصّصة لكل قسم من مصادره، والقسم مفروض لا مُخمَّن
+def _gnq(domain, term):
+    return ('https://news.google.com/rss/search?q='
+            + urllib.parse.quote('site:%s %s when:1d' % (domain, term))
+            + '&hl=ar&gl=EG&ceid=EG:ar')
+
+SEC_FEEDS = [
+    (_gnq('aljazeera.net', 'رياضة'), 'الجزيرة نت', 'riyada'),
+    (_gnq('youm7.com', 'فن'), 'اليوم السابع', 'fan'),
+    (_gnq('almasryalyoum.com', 'فن'), 'المصري اليوم', 'fan'),
+    (_gnq('youm7.com', 'محافظات'), 'اليوم السابع', 'mohafazat'),
+    (_gnq('almasryalyoum.com', 'محافظات'), 'المصري اليوم', 'mohafazat'),
+    (_gnq('youm7.com', 'حوادث'), 'اليوم السابع', 'hawadeth'),
+    (_gnq('almasryalyoum.com', 'حوادث'), 'المصري اليوم', 'hawadeth'),
+]
+# القسم المفروض لا يقبل إلا عنوانًا يخصّه: مطابقة جوجل الفضفاضة تجلب مواد ليست من القسم
+SEC_TERM = {
+    'fan': re.compile('فن|فنان|فنية|معرض|متحف|مزاد|لوحة|سينما|فيلم|مسلسل|مسرح|موسيقى|دراما|ممثل|أوبرا|جوجنهايم|سوثبي'),
+    'mohafazat': re.compile('محافظ|محافظة'),
+    'hawadeth': re.compile('حادث|حوادث|مصرع|إصابة|أصيب|ضبط|حبس|جريمة|حريق|غرق|النيابة|محكمة|جنح|جنايات|سجن|مخدرات|قتل|قتيل|مشاجرة'),
+}
+# القاعدة نفسها على كل الأقسام: العنوان نفسه يجب أن يحمل كلمة القسم، لا النص وحده
+for _sec, _pat in D.KEY:
+    SEC_TERM.setdefault(_sec, D._rx(_pat))
+
+
+def section_ok(sec, title):
+    """هل يحمل العنوان كلمة القسم؟ وعالمي لا يقبل إلا فعلًا خارجيًا."""
+    if sec == 'akhbar':
+        return True
+    if sec == 'alami':
+        return bool(D.FOREIGN.search(title or ''))
+    rx = SEC_TERM.get(sec)
+    if rx is not None and rx.search(title or ''):
+        return True
+    return sec == 'misr' and bool(D.egypt_subject(title or ''))
+
+# عناوين صفحات الأقسام نفسها التي تصل من جوجل كلقطة خبر: ليست أخبارًا
+DROP_TITLES = {'حوادث', 'حوادثومخالفات', 'أخبارالحوادثوالقضاء', 'فن', 'فنون', 'محافظات',
+               'أخبارالمحافظات', 'ثقافة', 'أخبارفنية'}
+
+# سقف لكل مصدر حتى لا يبتلع مصدر واحد الصفحة، والوكالات تبقى متوازنة
+PER_FEED_CAP = 40
+
+# ميزانية سحب المصادر: بعدها لا نبدأ مصدرًا جديدًا، ونبني بما وصل،
+# حتى لا يتجاوز البناء وقته بسبب مصدر بطيء. المصدر نفسه يبقى بمهلة 25 ثانية.
+WIRE_BUDGET = 90
+SKIPPED_FEEDS = []
+
+
+def first_sentence(text, limit=210):
+    text = (text or '').strip()
+    if not text:
+        return ''
+    cut = text
+    for sep in ('\n', '. ', '؟ ', '! '):
+        i = text.find(sep)
+        if 40 < i < limit:
+            cut = text[:i + (1 if sep == '. ' else 0)]
+            break
+    if len(cut) > limit:
+        cut = cut[:limit].rsplit(' ', 1)[0]
+    return cut.strip()
+
+
+def live_wire(now):
+    """يسحب المصادر العامة بنفسه: لا يعتمد على أي ملف محلي."""
+    items, seen = [], set()
+    contrib = {}
+    SKIPPED_FEEDS.clear()
+    started = time.time()
+    for url, name, force in SEC_FEEDS + [(u, n, None) for u, n in FEEDS]:
+        if time.time() - started > WIRE_BUDGET:
+            if name not in SKIPPED_FEEDS:
+                SKIPPED_FEEDS.append(name)
+            continue
+        entries = None
+        for attempt in (1, 2):
+            try:
+                entries = D.rss(url)
+                break
+            except Exception as exc:
+                print('feed failed', url, exc, file=sys.stderr)
+                if attempt == 1 and '429' in str(exc):
+                    time.sleep(3)
+                else:
+                    break
+        if 'news.google.com' in url:
+            time.sleep(0.8)
+        if entries is None:
+            continue
+        capk = name if force is None else name + '/' + force
+        for en in entries:
+            if contrib.get(capk, 0) >= PER_FEED_CAP:
+                break
+            if (now - en['dt']).total_seconds() > 48 * 3600:
+                continue
+            # صفحات الأقسام والأرشيف التي قد تصل من جوجل كلقطة خبر: ليست أخبارًا
+            if re.search(r'(?:^|\s)(الصفحة|الدفعة|أرشيف|ارشيف)\s*[٠-٩0-9]+', en['title']):
+                continue
+            # عناوين جوجل تنتهي باسم الموقع بعد شرطة: نزيلها
+            t = en['title']
+            for suf in (' - ' + name, ' | ' + name, ' – ' + name):
+                if t.endswith(suf):
+                    t = t[:-len(suf)].strip()
+            # لاحقة بوابة/موقع قبل اسم المصدر: « - بوابة الشروق»
+            t = re.sub(r'\s*[-–|]\s*(?:بوابة|موقع|صحيفة|جريدة)\s+[^-–|]{2,25}$', '', t).strip()
+            t = clean_headline(t, name)
+            en['title'] = t
+            if re.sub(r'\W+', '', t) in DROP_TITLES:
+                continue
+            if force and force in SEC_TERM and not SEC_TERM[force].search(t):
+                continue
+            contrib[capk] = contrib.get(capk, 0) + 1
+            key = re.sub(r'\W+', '', en['title'])[:60]
+            if key in seen:
+                continue
+            seen.add(key)
+            sec = force or D.classify(en['title'], en['desc'], en['cat'])
+            if force is None and not section_ok(sec, en['title']):
+                sec = 'akhbar'
+            # الخارجي الذي لم ينتمِ لقسم آخر يذهب إلى عالمي، لا إلى الأخبار العامة
+            if sec == 'akhbar' and D.FOREIGN.search(en['title'] or ''):
+                sec = 'alami'
+            full = en.get('body') or ''
+            if len(full) < 250:
+                full = en['desc'] if len(en['desc']) > len(full) else full
+            paras = [p.strip() for p in re.split(r'(?<=[.؟!])\s+', full) if len(p.strip()) > 40]
+            gn = 'news.google.com/rss/articles' in (en['link'] or '')
+            items.append({'id': 'l' + hashlib.sha1(en['link'].encode()).hexdigest()[:8],
+                          'gn_unresolved': gn,
+                          'kind': 'text', 'section': sec, 'headline': en['title'],
+                          'standfirst': first_sentence(en['desc']),
+                          'source_name': name, 'source_url': en['link'], 'dt': en['dt'],
+                          'body': paras[:40], 'body_chars': len(full), 'sources': [],
+                          'video_id': None, 'image': en.get('img') or ''})
+    print('feed contribution:', ', '.join('%s=%d' % kv for kv in sorted(contrib.items(), key=lambda kv: -kv[1])), file=sys.stderr)
+    if SKIPPED_FEEDS:
+        print('feeds skipped by budget (%ds):' % WIRE_BUDGET, ', '.join(SKIPPED_FEEDS), file=sys.stderr)
+    return items
+
+
+IMG_CACHE = os.path.join(ROOT, 'content/images.json')
+BAD_HINTS = ('1x1', 'blank', 'placeholder', 'default', 'logo', 'spacer', 'grey', 'gray', 'transparent')
+
+
+def img_dims(b):
+    if b[:8] == b'\x89PNG\r\n\x1a\n':
+        return int.from_bytes(b[16:20], 'big'), int.from_bytes(b[20:24], 'big')
+    if b[:2] == b'\xff\xd8':
+        i = 2
+        while i < len(b) - 9:
+            if b[i] != 0xFF:
+                i += 1
+                continue
+            m = b[i + 1]
+            if m in (0xC0, 0xC1, 0xC2, 0xC3):
+                return int.from_bytes(b[i + 7:i + 9], 'big'), int.from_bytes(b[i + 5:i + 7], 'big')
+            if m in (0xD8, 0xD9):
+                i += 2
+                continue
+            i += 2 + int.from_bytes(b[i + 2:i + 4], 'big')
+    return 0, 0
+
+
+def good_image(url):
+    """صورة تصلح للنشر: ليست صغيرة ولا شبحًا رماديًا."""
+    if not url or any(h in url.lower() for h in BAD_HINTS):
+        return ''
+    try:
+        b = D.fetch(url, timeout=12)
+    except Exception:
+        return ''
+    if len(b) < 6000:
+        return ''
+    w, h = img_dims(b[:200000])
+    if w and h and (w < 200 or h < 130):
+        return ''
+    return url
+
+
+def load_cache():
+    try:
+        return json.load(open(IMG_CACHE, encoding='utf-8'))
+    except Exception:
+        return {}
+
+
+def enrich_images(items, cache, page_budget=6, img_budget=20):
+    """نقرأ og:image لما لا صورة له، ونتحقق من كل صورة مرة واحدة، والنتيجة تُحفظ."""
+    for it in items:
+        if it.get('image'):
+            k = 'i:' + it['image']
+            if k in cache:
+                it['image'] = cache[k]
+            elif img_budget > 0:
+                img_budget -= 1
+                cache[k] = good_image(it['image'])
+                it['image'] = cache[k]
+            continue
+        u = it.get('source_url') or ''
+        if not u:
+            continue
+        if 'p:' + u in cache:
+            it['image'] = cache['p:' + u] or ''
+            continue
+        if page_budget <= 0:
+            continue
+        page_budget -= 1
+        img = ''
+        try:
+            page = D.fetch(u, timeout=15).decode('utf-8', 'replace')
+            m = (re.search(r'property=["\']og:image["\'][^>]*content=["\']([^"\']+)', page)
+                 or re.search(r'content=["\']([^"\']+)["\'][^>]*property=["\']og:image', page))
+            if m:
+                img = urllib.parse.urljoin(u, html.unescape(m.group(1)).strip())
+        except Exception:
+            pass
+        cache['p:' + u] = good_image(img) if img else ''
+        it['image'] = cache['p:' + u]
+    return cache
+
+
+def build_items():
+    src, wire = wire_file()
+    if not wire:
+        print('no local wire: fetching live feeds', file=sys.stderr)
+        wire = live_wire(NOW)
+        src = 'live'
+    items = []
+    for w in wire:
+        sec = SEC_SLUG.get(w.get('section', ''), '') or (w.get('section') if w.get('section') in SEC_NAME else '')
+        if not sec:
+            continue
+        dt = w['dt'] if isinstance(w.get('dt'), datetime.datetime) else D.pub_dt(w.get('published_at'))
+        if dt is None:
+            continue
+        items.append({'id': w.get('id') or 'w' + str(len(items)), 'kind': 'text', 'section': sec,
+                      'headline': w['headline'].strip(), 'standfirst': (w.get('standfirst') or '').strip(),
+                      'source_name': w.get('source_name') or 'المصدر', 'source_url': w['source_url'],
+                      'dt': dt, 'body': w.get('body') or [], 'body_chars': w.get('body_chars', 0),
+                      'sources': [], 'video_id': None, 'image': w.get('image') or ''})
+    vids = curated.get('videos', {})
+    try:
+        feed = D.fetch('https://www.youtube.com/feeds/videos.xml?channel_id=' + D.YT_CHANNEL).decode('utf-8', 'replace')
+    except Exception:
+        feed = ''
+    for ent in re.findall(r'<entry>(.*?)</entry>', feed, re.S):
+        vid = re.search(r'<yt:videoId>(.*?)</yt:videoId>', ent).group(1)
+        title = re.search(r'<title>(.*?)</title>', ent, re.S).group(1).strip()
+        pub = re.search(r'<published>(.*?)</published>', ent).group(1)
+        vw = re.search(r'views="(\d+)"', ent)
+        desc = re.search(r'<media:description>(.*?)</media:description>', ent, re.S)
+        desc = desc.group(1) if desc else ''
+        c = vids.get(vid, {})
+        dt = D.pub_dt(pub) or NOW
+        items.append({'id': vid, 'kind': 'video', 'section': c.get('section') or 'alami', 'own': True,
+                      'headline': c.get('headline') or title, 'standfirst': c.get('standfirst', ''),
+                      'source_name': 'قناة الأسرار الكبرى', 'source_url': 'https://www.youtube.com/watch?v=' + vid,
+                      'dt': dt, 'body': D.clean_paras(desc), 'sources': D.urls_in(desc), 'video_id': vid,
+                      'views': int(vw.group(1)) if vw else None,
+                      'yt_title': title})
+    # خبر واحد لكل حدث: ندمج تغطية مصدرين في مادة واحدة تحمل المصدرين، ثم نرتب بالوقت
+    out = []
+    for it in sorted(items, key=lambda x: x['dt'], reverse=True):
+        it['src_all'] = [{'name': it['source_name'], 'url': it['source_url']}]
+        it['src_blocks'] = [{'name': it['source_name'], 'url': it['source_url'], 'paras': it.get('body') or []}]
+        words = event_words(it['headline'])
+        twin = None
+        for prev in out:
+            if not words or not prev.get('_w'):
+                continue
+            overlap = len(words & prev['_w']) / min(len(words), len(prev['_w']))
+            if overlap >= 0.5:
+                twin = prev
+                break
+        if twin is not None:
+            if all(x['url'] != it['source_url'] for x in twin['src_all']):
+                twin['src_all'].append({'name': it['source_name'], 'url': it['source_url']})
+                twin['src_blocks'].append({'name': it['source_name'], 'url': it['source_url'],
+                                           'paras': it.get('body') or []})
+            if it['source_url'] not in twin['sources'] and it['source_url'] != twin['source_url']:
+                twin['sources'].append(it['source_url'])
+            continue
+        it['_w'] = words
+        it['slug'] = D.slug(it['headline'], it['id'][-4:].lower())
+        out.append(it)
+    for it in out:
+        it.pop('_w', None)
+        # مصدر واحد قد ينشر الخبر نفسه مرتين: نجمع فقراته في كتلة واحدة باسمه
+        merged_blocks = []
+        index = {}
+        for blk in it.get('src_blocks') or []:
+            key = blk['name']
+            if key in index:
+                index[key]['paras'] = index[key]['paras'] + [x for x in blk['paras'] if x not in index[key]['paras']]
+            else:
+                copy = {'name': blk['name'], 'url': blk['url'], 'paras': list(blk['paras'])}
+                index[key] = copy
+                merged_blocks.append(copy)
+        if merged_blocks:
+            it['src_blocks'] = merged_blocks
+    return out
+
+
+STOP = set('في من على الى عن ان ان مع هذا هذه التي الذي بعد قبل بين خلال حول ضد عند قد لم لن ما لا هو هي كما او و ثم كل بعض ايها اي هؤلاء الذي التي هناك هنا الان اليوم امس غدا'.split())
+
+
+def event_words(title):
+    t = re.sub(r'[\u064B-\u0652\u0640]', '', title or '')
+    for a, b in (('أ', 'ا'), ('إ', 'ا'), ('آ', 'ا'), ('ى', 'ي'), ('ة', 'ه'), ('ؤ', 'و'), ('ئ', 'ي')):
+        t = t.replace(a, b)
+    t = re.sub(r'[^\w\s]', ' ', t)
+    return {w for w in t.split() if len(w) > 2 and w not in STOP}
+
+
+def egypt_items(items):
+    """مصدر واحد للحقيقة: الخبر الذي تكون مصر موضوعه، أيًا كان قسمه التحريري، عدا الرياضة."""
+    return [i for i in items if i['section'] != 'riyada'
+            and (i['section'] == 'misr' or D.egypt_subject(i['headline']))]
+
+
+# عناوين تحتاج توضيحًا لأنّ الاسم وحده يلتبس: محمد صلاح لاعب طرابزون ليس محمد صلاح لاعب ليفربول
+HEADLINE_FIX = [
+    ('https://www.cairo24.com/2545219',
+     'إصابة محمد صلاح لاعب طرابزون.. الفريق يفقد نصف قوته الهجومية قبل مواجهة فنربخشة'),
+    ('https://www.skynewsarabia.com/sport/1910658',
+     'طرابزون سبور يكشف تفاصيل إصابة لاعبه المصري محمد صلاح'),
+]
+
+
+def fix_headlines(items):
+    for it in items:
+        for prefix, headline in HEADLINE_FIX:
+            if (it.get('source_url') or '').startswith(prefix):
+                it['headline'] = headline
+
+
+def archive_path():
+    """ملف أرشيف الأخبار: يُقرأ أي ملف content/*archive*.json موجود، ويُكتب في نفس الملف."""
+    found = sorted(glob.glob(os.path.join(ROOT, 'content', '*archive*.json')))
+    return found[0] if found else os.path.join(ROOT, 'content', 'archive.json')
+
+
+ARCHIVE = archive_path()
+EXCLUDE_HEADLINES = (
+    # موجز بلا نص ومصدره غير مقروء، والعنوان يلتبس فيه اسم صلاح: لا ننشره
+    'وتطورات إصابة صلاح',
+)
+
+# لاحقات أسماء المواقع والأقسام التي تصل ملتصقة بآخر العنوان من خلاصات جوجل.
+# لا نقصّ أي شرطة عشوائية: العنوان قد يحمل شرطة أصلية («الأميركي - الصيني»).
+OUTLET_TAIL = {
+    'يلاكورة', 'Masrawy', 'وكالة الأنباء السعودية', 'ضفة ثالثة', 'بريد اندبندنت',
+    'فيديو', 'صور', 'مقال في الغارديان',
+}
+
+
+def clean_headline(h, source_name=''):
+    """نزيل اسم الموقع الملتصق بآخر العنوان فقط، ولا نمسّ بقية النص."""
+    h = (h or '').strip()
+    for _ in range(2):
+        m = re.search(r'\s+[-–|]\s+(.{2,45})$', h)
+        if not m:
+            break
+        tail = m.group(1).strip()
+        if tail in OUTLET_TAIL or (source_name and tail == source_name.strip()):
+            h = h[:m.start()].strip()
+        else:
+            break
+    return h
+
+
+def load_archive():
+    try:
+        d = json.load(open(ARCHIVE, encoding='utf-8'))
+        return d.get('stories') or {}
+    except Exception:
+        return {}
+
+
+def save_archive(stories):
+    os.makedirs(os.path.dirname(ARCHIVE), exist_ok=True)
+    tmp = ARCHIVE + '.tmp'
+    json.dump({'stories': stories}, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, sort_keys=True)
+    os.replace(tmp, ARCHIVE)
+
+
+def merge_archive(items):
+    """رابط ثابت لكل خبر، وصفحات الأخبار التي خرجت من الموجة تبقى قائمة."""
+    stories = load_archive()
+    for _sid in [k for k, v in stories.items()
+                 if any(x in (v.get('headline') or '') for x in EXCLUDE_HEADLINES)]:
+        stories.pop(_sid, None)
+    live = {}
+    for it in items:
+        sid = it['id']
+        rec = stories.get(sid) or {}
+        slug = rec.get('slug') or D.slug(it['headline'], it['id'][-4:].lower())
+        it['slug'] = slug
+        seen = list(rec.get('slugs_seen') or [])
+        if slug not in seen:
+            seen.append(slug)
+        live[sid] = {
+            'id': sid, 'slug': slug, 'slugs_seen': seen,
+            'section': it['section'], 'headline': clean_headline(it['headline'], it['source_name']),
+            'standfirst': it.get('standfirst') or '',
+            'dt': iso(it['dt']), 'source_name': it['source_name'], 'source_url': it['source_url'],
+            'body': (it.get('body') or [])[:40], 'body_chars': it.get('body_chars', 0),
+            'sources': it.get('sources') or [], 'image': it.get('image') or '',
+            'kind': it['kind'], 'video_id': it.get('video_id'),
+            'src_blocks': it.get('src_blocks') or [], 'src_all': it.get('src_all') or [],
+        }
+    older = []
+    for sid, rec in stories.items():
+        if sid in live or not rec.get('slug'):
+            continue
+        try:
+            dt = datetime.datetime.fromisoformat(rec['dt'])
+        except Exception:
+            continue
+        item = dict(rec)
+        item.update({'id': sid, 'dt': dt, 'video_id': rec.get('video_id'),
+                     'src_blocks': rec.get('src_blocks') or [], 'src_all': rec.get('src_all') or [],
+                     'sources': rec.get('sources') or [], 'body': rec.get('body') or [],
+                     'standfirst': rec.get('standfirst') or '', 'body_chars': rec.get('body_chars') or 0,
+                     'image': rec.get('image') or '', 'kind': rec.get('kind') or 'text',
+                     'section': rec.get('section') or 'akhbar',
+                     'headline': clean_headline(rec.get('headline') or '', rec.get('source_name') or ''),
+                     'source_name': rec.get('source_name') or '', 'source_url': rec.get('source_url') or ''})
+        older.append(item)
+    stories.update(live)
+    save_archive(stories)
+    return older
+
+
+# ---------------- طبقة تحرير اختيارية ----------------
+# content/editorial.json: عنوان وصفي لكل خانة. غيابه أو تلفه أو قدمه لا يوقف البناء.
+EDITORIAL = os.path.join(ROOT, 'content/editorial.json')
+EDITORIAL_MAX_AGE = 12 * 3600
+EDIT_STATE = {'state': 'absent', 'applied': [], 'slots': []}
+
+
+def load_editorial():
+    try:
+        raw = json.load(open(EDITORIAL, encoding='utf-8'))
+    except FileNotFoundError:
+        EDIT_STATE['state'] = 'absent'
+        return {}
+    except Exception:
+        EDIT_STATE['state'] = 'unreadable'
+        return {}
+    try:
+        gen = raw.get('generated_at')
+        if gen:
+            g = datetime.datetime.fromisoformat(str(gen).replace('Z', '+00:00'))
+            if g.tzinfo is None:
+                g = g.replace(tzinfo=D.TZ)
+            age = (NOW - g.astimezone(D.TZ)).total_seconds()
+            if age > EDITORIAL_MAX_AGE:
+                EDIT_STATE['state'] = 'stale'
+                return {}
+            if age < -600:
+                EDIT_STATE['state'] = 'future'
+                return {}
+        entries = raw.get('entries')
+        if not isinstance(entries, list):
+            EDIT_STATE['state'] = 'no entries'
+            return {}
+    except Exception:
+        EDIT_STATE['state'] = 'unreadable'
+        return {}
+    rows = []
+    seen = set()
+    for e in entries:
+        try:
+            slot = str(e.get('slot') or '').strip()
+            slug = str(e.get('slug') or '').strip()
+            if not slot or not slug:
+                continue
+            key = (slot, slug)
+            if key in seen:
+                continue
+            seen.add(key)
+            rows.append({'slot': slot, 'slug': slug,
+                         'id': str(e.get('id') or '').strip(),
+                         'headline': str(e.get('headline') or '').strip(),
+                         'standfirst': str(e.get('standfirst') or '').strip()})
+        except Exception:
+            continue
+    EDIT_STATE['state'] = 'ok'
+    return rows
+
+
+RULES = os.path.join(ROOT, 'content/editorial-rules.json')
+# لا يُنشر على الموقع نص من الخلاصات: كل ما يظهر مكتوب عندنا (قرار المحرر 12 ديسمبر)
+EDITORIAL_ONLY = True
+RULES_STATE = {'state': 'absent', 'section_order': [], 'min_sources': 1}
+
+
+def load_rules():
+    """قواعد المحرر الدائمة: تُطبَّق الأجزاء القابلة للتنفيذ، والباقي إرشادي."""
+    try:
+        raw = json.load(open(RULES, encoding='utf-8'))
+    except FileNotFoundError:
+        RULES_STATE['state'] = 'absent'
+        return
+    except Exception:
+        RULES_STATE['state'] = 'unreadable'
+        return
+    try:
+        order = raw.get('section_order') or []
+        if isinstance(order, list):
+            RULES_STATE['section_order'] = [str(x).strip() for x in order
+                                            if str(x).strip() in SEC_NAME]
+        gate = raw.get('gate') or {}
+        ms = gate.get('min_sources') if isinstance(gate, dict) else None
+        if isinstance(ms, int) and 1 <= ms <= 4:
+            RULES_STATE['min_sources'] = ms
+        RULES_STATE['state'] = 'ok'
+    except Exception:
+        RULES_STATE['state'] = 'unreadable'
+
+
+def apply_editorial(items, older):
+    """يطبّق الخانات التي يقابلها خبر في هذا البناء فقط، ويترك الباقي كما هو."""
+    try:
+        slots = load_editorial()
+        if not slots:
+            return
+        by_slug = {}
+        for it in items:
+            sl = it.get('slug')
+            if sl and sl not in by_slug:
+                by_slug[sl] = it
+        # خانة خانة: خانة لا يقابلها خبر في الموجة تبقى على اختيار الموقع الآلي
+        known = {}
+        for it in list(items) + list(older):
+            sl = it.get('slug')
+            if sl and sl not in known:
+                known[sl] = it
+        report = []
+        for e in slots:
+            slot = e['slot']
+            slug = e['slug']
+            it = by_slug.get(slug) or known.get(slug)
+            if it is not None and (NOW - it['dt']).total_seconds() > EDITORIAL_MAX_AGE:
+                report.append({'slot': slot, 'slug': slug, 'status': 'fell_back',
+                               'reason': 'story older than the freshness window'})
+                continue
+            if it is not None and not any(x is it for x in items):
+                items.append(it)
+            if it is None:
+                reason = 'story archived, not in the current wire' if slug in known else 'slug not in this build'
+                report.append({'slot': slot, 'slug': slug, 'status': 'fell_back', 'reason': reason})
+                continue
+            if slot.startswith('section:'):
+                want = slot.split(':', 1)[1]
+                if (it.get('section') or '') != want:
+                    report.append({'slot': slot, 'slug': slug, 'status': 'rejected',
+                                   'reason': 'story section is %s, not %s' % (it.get('section'), want)})
+                    continue
+            if e['headline']:
+                it['headline'] = e['headline']
+            if e['standfirst']:
+                it['standfirst'] = e['standfirst']
+            it['ed_slots'] = sorted(set(it.get('ed_slots') or []) | {slot})
+            report.append({'slot': slot, 'slug': slug, 'status': 'applied'})
+        EDIT_STATE['slots'] = report
+        EDIT_STATE['applied'] = [r['slot'] for r in report if r['status'] == 'applied']
+    except Exception as exc:
+        print('editorial skipped:', exc, file=sys.stderr)
+        EDIT_STATE['state'] = 'error'
+        EDIT_STATE['applied'] = []
+
+
+def article_jsonld(it):
+    url = BASE + '/news/' + it['slug'] + '/'
+    img = ('https://i.ytimg.com/vi/%s/maxresdefault.jpg' % it['video_id']) if it['kind'] == 'video' else BASE + '/assets/asrar-share.jpg'
+    d = {'@context': 'https://schema.org', '@type': 'NewsArticle', 'headline': it['headline'][:110],
+         'description': it['standfirst'][:200], 'datePublished': iso(it['dt']), 'dateModified': iso(NOW),
+         'inLanguage': 'ar', 'url': url, 'mainEntityOfPage': {'@type': 'WebPage', '@id': url},
+         'isAccessibleForFree': True, 'articleSection': SEC_NAME[it['section']],
+         'author': {'@type': 'Organization', 'name': R.SITE['agency'], 'url': BASE},
+         'publisher': {'@type': 'NewsMediaOrganization', 'name': R.SITE['agency'], 'url': BASE,
+                       'logo': {'@type': 'ImageObject', 'url': BASE + '/assets/pwa-512.png', 'width': 512, 'height': 512}},
+         'image': [img], 'isBasedOn': it['source_url'],
+         'citation': {'@type': 'CreativeWork', 'name': it['source_name'], 'url': it['source_url']}}
+    bc = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': 'الرئيسية', 'item': BASE + '/'},
+        {'@type': 'ListItem', 'position': 2, 'name': SEC_NAME[it['section']], 'item': BASE + '/section/' + it['section'] + '/'},
+        {'@type': 'ListItem', 'position': 3, 'name': it['headline'][:70], 'item': url}]}
+    return '<script type="application/ld+json">%s</script>\n<script type="application/ld+json">%s</script>' % (
+        json.dumps(d, ensure_ascii=False), json.dumps(bc, ensure_ascii=False))
+
+
+def org_jsonld():
+    d = {'@context': 'https://schema.org', '@type': 'NewsMediaOrganization', 'name': R.SITE['agency'],
+         'alternateName': R.SITE['name'], 'url': BASE, 'description': R.SITE['desc'], 'inLanguage': 'ar',
+         'logo': {'@type': 'ImageObject', 'url': BASE + '/assets/pwa-512.png', 'width': 512, 'height': 512},
+         'sameAs': [D.YT_URL], 'publishingPrinciples': BASE + '/standards/',
+         'correctionsPolicy': BASE + '/corrections/', 'masthead': BASE + '/about/',
+         'contactPoint': {'@type': 'ContactPoint', 'contactType': 'التصحيحات والتنبيهات',
+                          'url': BASE + '/contact/', 'availableLanguage': ['ar']},
+         'foundingDate': '2026-11-22', 'founder': {'@type': 'Person', 'name': 'أشرف سليمان'}}
+    site = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': R.SITE['agency'], 'url': BASE,
+            'inLanguage': 'ar', 'publisher': {'@type': 'Organization', 'name': R.SITE['agency']}}
+    return '<script type="application/ld+json">%s</script>\n<script type="application/ld+json">%s</script>' % (
+        json.dumps(d, ensure_ascii=False), json.dumps(site, ensure_ascii=False))
+
+
+def redirect_page(target):
+    return ('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+            '<title>نُقل الخبر</title><link rel="canonical" href="%s">'
+            '<meta name="robots" content="noindex,follow">'
+            '<meta http-equiv="refresh" content="0;url=%s"></head>'
+            '<body><p>هذا الرابط قديم. الخبر موجود هنا: <a href="%s">%s</a></p></body></html>'
+            % (target, target, target, target))
+
+
+def write(path, text):
+    full = os.path.join(DIST, path.lstrip('/'))
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    open(full, 'w', encoding='utf-8').write(text)
+
+
+def main():
+    check = '--check' in sys.argv
+    items = build_items()
+    fix_headlines(items)
+    items = [i for i in items if not any(x in i['headline'] for x in EXCLUDE_HEADLINES)]
+    # صور: نتحقق ونجلب og:image مرة واحدة لكل رابط، والنتيجة تُحفظ في content/images.json
+    _cache = load_cache()
+    enrich_images(items, _cache)
+    try:
+        json.dump(_cache, open(IMG_CACHE, 'w', encoding='utf-8'), ensure_ascii=False, sort_keys=True)
+    except Exception as exc:
+        print('image cache save failed', exc, file=sys.stderr)
+    older = merge_archive(items)
+    load_rules()
+    apply_editorial(items, older)
+    if EDITORIAL_ONLY:
+        # السحب والبناء كما هما: كل خبر في الموجة له صفحته. العرض وحده يقتصر على ما كتبناه
+        for it in items + older:
+            it['edited'] = bool(it.get('ed_slots'))
+    shown = [it for it in items if it.get('edited')] or list(items)
+    sections = {}
+    for it in shown:
+        sections.setdefault(it['section'], []).append(it)
+    counts = {s: len(v) for s, v in sections.items()}
+    fresh_cut = NOW - datetime.timedelta(hours=8)
+    fresh = [i for i in shown if i['dt'] >= fresh_cut]
+    # بصمة المحتوى: لا ننشر إلا إذا تغيّر الخبر فعلاً
+    srcs = ['build.py', 'gen/data.py', 'gen/render.py', 'assets/style.css', 'assets/app.js',
+            'content/pages.json', 'content/curated.json']
+    files_sig = ''.join(hashlib.sha1(open(os.path.join(ROOT, f), 'rb').read()).hexdigest() for f in srcs if os.path.exists(os.path.join(ROOT, f)))
+    wire_sig = '|'.join(f"{i['id']}:{iso(i['dt'])}" for i in items) + '|n%d' % len(older)
+    digest = hashlib.sha1((files_sig + wire_sig).encode()).hexdigest()[:16]
+    prev = {}
+    try:
+        prev = json.loads(D.fetch(BASE + '/wire-state.json', timeout=12).decode('utf-8'))
+    except Exception:
+        prev = {}
+    if prev.get('hash') == digest and prev.get('last_change'):
+        try:
+            _lc = datetime.datetime.fromisoformat(prev['last_change'])
+        except Exception:
+            _lc = None
+        # وقت بلا منطقة زمنية يُقرأ بتوقيت القاهرة، لا بتوقيت الجهاز (UTC على الخادم)
+        if _lc is not None and _lc.tzinfo is None:
+            _lc = _lc.replace(tzinfo=D.TZ)
+        last_change = _lc.astimezone(D.TZ) if _lc else NOW
+        # لا يظهر وقت تحديث لاحق للحظة البناء
+        if last_change > NOW:
+            last_change = NOW
+    else:
+        last_change = NOW
+    R.SITE['last_change'] = last_change
+    R.SITE['checked'] = NOW
+    R.SITE['newest'] = items[0]['dt'] if items else NOW
+    feed_health = {}
+    for name in {n for _, n in FEEDS}:
+        mine = [i for i in items if i['source_name'] == name]
+        feed_health[name] = {'items': len(mine), 'newest': iso(mine[0]['dt']) if mine else ''}
+    quiet = [n for n, v in feed_health.items()
+             if n not in SKIPPED_FEEDS
+             and (not v['newest'] or (NOW - datetime.datetime.fromisoformat(v['newest'])).total_seconds() > 24 * 3600)]
+    state = {'hash': digest, 'last_change': iso(last_change), 'checked': iso(NOW), 'items': len(items),
+             'newest': iso(items[0]['dt']) if items else '',
+             'feeds': feed_health, 'quiet_feeds': sorted(quiet),
+             'skipped_feeds': list(SKIPPED_FEEDS),
+             'wire': [{'slug': i.get('slug'), 'section': i.get('section'), 'dt': iso(i['dt']),
+                       'title': i.get('headline'), 'source': i.get('source_name'),
+                       'edited': bool(i.get('ed_slots'))} for i in items],
+             'editorial': {'state': EDIT_STATE['state'], 'applied': list(EDIT_STATE['applied']),
+                           'slots': list(EDIT_STATE['slots'])},
+             'editorial_rules': {'state': RULES_STATE['state'], 'section_order': list(RULES_STATE['section_order']),
+                                 'min_sources': RULES_STATE['min_sources']}}
+
+    if check:
+        print('source:', wire_file()[0], 'items:', len(items))
+        for it in items:
+            print(it['dt'].strftime('%m-%d %H:%M'), it['section'], '|', it['headline'][:60], '|', it['source_name'])
+        print('counts', counts, 'fresh', len(fresh))
+        return
+    if os.path.isdir(DIST):
+        shutil.rmtree(DIST)
+    for d in ('assets', 'assets/fonts'):
+        os.makedirs(os.path.join(DIST, d), exist_ok=True)
+    for f in glob.glob(os.path.join(ROOT, 'assets/*.*')):
+        shutil.copy(f, os.path.join(DIST, 'assets', os.path.basename(f)))
+    for f in glob.glob(os.path.join(ROOT, 'assets/fonts/*.woff2')):
+        shutil.copy(f, os.path.join(DIST, 'assets/fonts', os.path.basename(f)))
+    # أسماء مستقرة للأصول: المستودع يخزّن الملفات بأرقام، والموقع يطلب أسماء نظيفة
+    aliases = {'21-manifest.webmanifest': 'manifest.webmanifest', '20-og-final.png': 'og-final.png',
+               '18-pwa-512.png': 'pwa-512.png', '19-icon-mark.svg': 'icon-mark.svg',
+               '11-wordmark.svg': 'wordmark.svg', '13-favicon.ico': 'favicon.ico',
+               '17-apple-touch-icon.png': 'apple-touch-icon.png',
+               '1-avatar-B-800-135ce867.png': 'avatar-mark.png'}
+    for src_name, dst_name in aliases.items():
+        src_path = os.path.join(ROOT, 'assets', src_name)
+        dst_path = os.path.join(DIST, 'assets', dst_name)
+        if os.path.exists(src_path) and not os.path.exists(dst_path):
+            shutil.copy(src_path, dst_path)
+
+    # نسخة ذهبية من الشعار نفسه: تُولد وقت البناء من الأصول الموجودة
+    try:
+        for _rel in ('assets/wordmark.svg', 'assets/11-wordmark.svg'):
+            _fp = os.path.join(ROOT, _rel)
+            if os.path.exists(_fp):
+                _w = open(_fp, encoding='utf-8').read().replace('fill="#101A24"', 'fill="#C9971A"')
+                open(os.path.join(DIST, 'assets/wordmark-gold.svg'), 'w', encoding='utf-8').write(_w)
+                break
+    except Exception as exc:
+        print('gold wordmark failed', exc, file=sys.stderr)
+
+    # الرئيسية: خبر أول، أربعة ثانوية، ثم ثلاثة أقسام فقط بست مواد لكل قسم
+    today = NOW.date()
+    pool = [i for i in items if i.get('edited')] or [i for i in items if i['dt'].date() == today]
+    if len(pool) < 12:
+        pool = pool or [i for i in items if (NOW - i['dt']).total_seconds() <= 24 * 3600] or items
+    pool = sorted(pool, key=lambda x: x['dt'], reverse=True)
+    # الشريط الأول لا يقبل مادة بلا قسم: الخبر الأول في البوابة يحمل دائمًا وسم قسمه
+    # الخبر الأول لا يكون مادة بلا رابط مصدر حقيقي، ولا فيديو من إنتاجنا
+    _min = RULES_STATE['min_sources']
+    lead_ok = [i for i in pool if not i.get('gn_unresolved') and not i.get('own')
+               and len(i.get('src_all') or []) >= _min]
+    labeled = [i for i in lead_ok if i['section'] != 'akhbar']
+    hero_items = (labeled or lead_ok or pool)[0:5]
+    # الخانة التحريرية: الخبر الذي اختاره المحرر أولًا، وباقي الشرائح كما هي
+    _front = next((i for i in list(items) + list(older) if 'front' in (i.get('ed_slots') or [])), None)
+    if _front is not None:
+        hero_items = ([_front] + [x for x in hero_items if x['id'] != _front['id']])[0:5]
+    rest = [i for i in pool if i['id'] not in {x['id'] for x in hero_items}]
+    secondary = rest[0:4]
+    used = {i['id'] for i in hero_items} | {i['id'] for i in secondary}
+    home_blocks = []
+    for slug in (RULES_STATE['section_order'] or ['misr', 'arabi', 'mohafazat', 'hawadeth', 'fan', 'alami']):
+        lst = egypt_items(shown) if slug == 'misr' else sections.get(slug, [])
+        picks = [i for i in sorted(lst, key=lambda x: x['dt'], reverse=True) if i['id'] not in used][:6]
+        if not picks:
+            continue
+        used |= {i['id'] for i in picks}
+        home_blocks.append((slug, picks))
+    # الأكثر قراءة: عدد المصادر التي حملت الخبر، وهو رقم من عندنا لا من عند غيرنا
+    multi = [i for i in shown if len(i.get('src_all') or []) > 1]
+    most = sorted(multi, key=lambda x: (-len(x['src_all']), x['dt']))[:6]
+    ticker = [i for i in fresh if i['id'] not in used][:5]
+    body = R.urgent_strip(ticker, NOW)
+    body += '<div class="cols"><div class="lede">' + R.hero(hero_items, NOW)
+    body += R.grid(secondary, NOW)
+    for slug, picks in home_blocks:
+        body += (f'<section class="home-sec"><div class="sec-bar"><h2><a href="/section/{slug}/">{e(SEC_NAME[slug])}</a></h2>'
+                 f'<a class="sec-more" href="/section/{slug}/">كل أخبار {e(SEC_NAME[slug])}</a></div>'
+                 '<ul class="wire">' + ''.join(R.item_li(i, NOW, i['dt'] >= fresh_cut) for i in picks) + '</ul></section>')
+    if most:
+        body += ('<section class="home-sec most"><div class="sec-bar"><h2>الأكثر تغطية</h2>'
+                 '<span class="sec-more">عدد المصادر التي حملت الخبر</span></div><ul class="wire">'
+                 + ''.join(R.item_li(i, NOW, i['dt'] >= fresh_cut) for i in most) + '</ul></section>')
+    body += '</div></div>'
+    write('index.html', R.page(R.SITE['agency'] + ' — أخبار بوقتها', R.SITE['desc'], '/', body, NOW, sections, '', org_jsonld()))
+
+    # عاجل
+    fbody = '<div class="section-head"><div class="kicker">آخر التحديثات</div><h1>عاجل</h1><p>كل مادة نُشرت خلال الساعات الثماني الماضية، الأحدث أولًا، بوقتها الأصلي.</p></div><ul class="wire">'
+    fbody += ''.join(R.item_li(i, NOW, True) for i in fresh) + '</ul>'
+    if not fresh:
+        fbody = fbody.replace('</ul>', '</ul><p class="note">لا توجد مواد عاجلة الآن. آخر المواد المنشورة في الصفحة الرئيسية.</p>')
+    write('urgent/index.html', R.page('عاجل — ' + R.SITE['agency'], 'أحدث مواد وكالة الأسرار الكبرى خلال الساعات الماضية.', '/urgent/', fbody, NOW, sections, 'urgent'))
+
+    # الأقسام
+    PER = 20
+    for slug, name in R.NAV:
+        lst = egypt_items(shown) if slug == 'misr' else sections.get(slug, [])
+        _ed = next((i for i in items if ('section:' + slug) in (i.get('ed_slots') or [])), None)
+        if _ed is not None:
+            lst = [_ed] + [x for x in lst if x['id'] != _ed['id']]
+        desc = pages['sections'][slug]['desc']
+        n_pages = max(1, (len(lst) + PER - 1) // PER)
+        for pnum in range(1, n_pages + 1):
+            chunk = lst[(pnum - 1) * PER:pnum * PER]
+            path = '/section/%s/' % slug if pnum == 1 else '/section/%s/page/%d/' % (slug, pnum)
+            sbody = (f'<div class="section-head"><h1>{e(name)}</h1>'
+                     f'<p class="sec-desc">{e(desc)}</p></div>')
+            rest = chunk
+            if pnum == 1 and chunk:
+                sbody += R.lead_block(chunk[0], NOW, chunk[0]['dt'] >= fresh_cut)
+                rest = chunk[1:]
+            sbody += '<ul class="wire">' + ''.join(R.item_li(i, NOW, i['dt'] >= fresh_cut) for i in rest) + '</ul>'
+            if not lst:
+                sbody += ('<p class="note">لا توجد مواد منشورة في هذا القسم الآن. القسم يبقى مفتوحًا، '
+                          'ويُملأ أول ما يصل خبر يستحق النشر فيه.</p>')
+            if n_pages > 1:
+                sbody += '<nav class="pager" aria-label="تصفح القسم">'
+                if pnum < n_pages:
+                    sbody += ('<a class="pg pg-next" href="/section/%s/page/%d/">'
+                              '<span>الأقدم</span> الصفحة التالية</a>' % (slug, pnum + 1))
+                if pnum > 1:
+                    prev = '/section/%s/' % slug if pnum == 2 else '/section/%s/page/%d/' % (slug, pnum - 1)
+                    sbody += '<a class="pg pg-prev" href="%s">الصفحة السابقة <span>الأحدث</span></a>' % prev
+                sbody += '<span class="pg-now">صفحة %s من %s</span></nav>' % (ar(pnum), ar(n_pages))
+            sbody += (f'<p class="note">عدد المواد في القسم: {ar(len(lst))}. '
+                      f'آخر تحديث {day(NOW)}، {clock(NOW)} بتوقيت القاهرة.</p>')
+            title = f'{name} — أخبار {name}' + ('' if pnum == 1 else ' — صفحة %s' % ar(pnum))
+            write('section/%s/index.html' % slug if pnum == 1 else 'section/%s/page/%d/index.html' % (slug, pnum),
+                  R.page(title + ' | ' + R.SITE['agency'], desc, path, sbody, NOW, sections, slug))
+
+    # البحث: فهرس ثابت وصفحة بحث
+    idx = [{'t': it['headline'], 'u': '/news/%s/' % it['slug'], 'd': clock(it['dt']),
+            'n': SEC_NAME.get(it['section'], '')} for it in items]
+    os.makedirs(os.path.join(DIST, 'assets'), exist_ok=True)
+    json.dump(idx, open(os.path.join(DIST, 'assets/search-index.json'), 'w', encoding='utf-8'),
+              ensure_ascii=False)
+    sbody = ('<div class="section-head"><div class="kicker">بحث</div><h1>ابحث في الوكالة</h1>'
+             '<p>ابحث في كل مادة منشورة بالعنوان. النتائج تحمل وقت النشر وقسم المادة.</p></div>'
+             '<div class="search-in"><input id="q" type="search" placeholder="اكتب كلمة من العنوان" '
+             'aria-label="ابحث في العناوين" autocomplete="off"></div>'
+             '<div id="resbox" hidden><p class="note">النتائج</p><ul class="search-results" id="res"></ul></div>')
+    write('search/index.html', R.page('بحث — ' + R.SITE['agency'], 'ابحث في كل مواد وكالة الأسرار الكبرى بالعنوان.', '/search/', sbody, NOW, sections, ''))
+
+    # صفحات المواد
+    for it in items + older:
+        rel_items = [x for x in sections.get(it['section'], []) if x['id'] != it['id']][:4]
+        b = f'<article class="article"><div class="crumbs"><a href="/">الرئيسية</a><span>/</span><a href="/section/{it["section"]}/">{e(SEC_NAME[it["section"]])}</a></div>'
+        b += f'<h1>{e(it["headline"])}</h1>'
+        if it['standfirst']:
+            b += f'<p class="standfirst">{e(it["standfirst"])}</p>'
+        if it['kind'] != 'video':
+            b += R.article_figure(it)
+        b += (f'<div class="byline"><time datetime="{iso(it["dt"])}">{day(it["dt"])} — {clock(it["dt"])}</time>'
+              f'<span>المصدر: <a href="{e(it["source_url"])}" rel="nofollow noopener">{e(it["source_name"])}</a></span>'
+              f'<span>{("فيديو" if it["kind"] == "video" else "موجز")}</span></div>')
+        b += '<div class="body">'
+        if it['kind'] == 'video':
+            b += R.video_figure(it)
+            if it.get('yt_title'):
+                b += f'<p class="note" style="border:0;padding:0;margin:0 0 14px">العنوان على يوتيوب: {e(it["yt_title"])}</p>'
+            for p in it['body'][:14]:
+                b += f'<p>{e(p)}</p>'
+        elif len(it.get('src_blocks') or []) > 1:
+            b += ('<p class="note" style="border:0;padding:0;margin:0 0 14px">'
+                  'هذه المادة كما نشرتها ' + e(it['source_name'])
+                  + '. وكل فقرة أدناه منسوبة إلى من نشرها، والقائمة الكاملة في «من نشر الخبر» أسفل الصفحة.</p>')
+            for blk in it['src_blocks']:
+                if not blk['paras']:
+                    continue
+                b += f'<h3 class="src-h">بحسب {e(blk["name"])}</h3>'
+                for p_ in blk['paras'][:12]:
+                    b += f'<p>{e(p_)}</p>'
+            if not any(blk['paras'] for blk in it['src_blocks']):
+                b += f'<p>{e(it["standfirst"] or it["headline"])}</p>'
+        elif it.get('body'):
+            tier = 'full' if it.get('body_chars', 0) >= 1200 else 'part'
+            for p_ in it['body'][:40]:
+                b += f'<p>{e(p_)}</p>'
+            if tier == 'full':
+                b += (f'<p class="note">النص الكامل منشور عند {e(it["source_name"])}، وننقله كما ورد دون تعديل في كلماته. '
+                      f'<a href="{e(it["source_url"])}" rel="nofollow noopener" target="_blank">اقرأه في موقعه</a>.</p>')
+            else:
+                b += (f'<p class="note">هذا ما نشرته {e(it["source_name"])} من تفاصيل، والبقية في المادة الأصلية. '
+                      f'<a href="{e(it["source_url"])}" rel="nofollow noopener" target="_blank">المادة كاملة</a>.</p>')
+        else:
+            if not EDITORIAL_ONLY:
+                b += f'<p>هذا موجز منشور بإسناد إلى {e(it["source_name"])}، والنص الكامل والتفاصيل في المادة الأصلية. الوكالة تنقل ما نشرته الجهة، ولا تضيف إليه معلومة لم ترد فيه.</p>'
+        b += '</div>'
+        carried = list(it.get('src_all') or [{'name': it['source_name'], 'url': it['source_url']}])
+        for u in it['sources']:
+            if all(x['url'] != u for x in carried):
+                host = re.sub(r'^www\.', '', urllib.parse.urlparse(u).netloc) or 'مصدر'
+                carried.append({'name': host, 'url': u})
+        seen_u = set()
+        shown = 0
+        b += '<section class="sources"><h2>من نشر الخبر</h2><ul class="src-list">'
+        for n, src in enumerate(carried[:10]):
+            key = (src.get('name') or '').strip()
+            if src['url'] in seen_u or key in seen_u:
+                continue
+            seen_u.add(src['url'])
+            seen_u.add(key)
+            shown += 1
+            label = ('المادة الأصلية عند ' + src['name']) if n == 0 else src['name']
+            host = re.sub(r'^www\.', '', urllib.parse.urlparse(src['url']).netloc)
+            if host.endswith('news.google.com'):
+                host = ''
+            b += ('<li><a href="%s" rel="nofollow noopener" target="_blank">%s</a>%s</li>'
+                  % (e(src['url']), e(label), ('<span class="src-host">%s</span>' % e(host)) if host else ''))
+        b += '</ul>'
+        if shown > 1:
+            b += f'<p class="src-note">وصلتنا المادة من {ar(shown)} مصادر، وكل ما في الصفحة منقول عنها بالكلمات نفسها.</p>'
+        b += '</section>'
+        b += f'<p class="note">نُشرت هذه المادة في {day(it["dt"])} الساعة {clock(it["dt"])} بتوقيت القاهرة. آخر تحديث للصفحة {day(NOW)}، {clock(NOW)}. تجد سياسة التصحيح في <a href="/corrections/">سجل التصحيحات</a>.</p>'
+        if rel_items:
+            b += '<section class="related"><h2>مواد أخرى في ' + e(SEC_NAME[it['section']]) + '</h2><ul class="wire">'
+            b += ''.join(R.item_li(x, NOW) for x in rel_items) + '</ul></section>'
+        b += '</article>'
+        if it['kind'] == 'video':
+            img, og_w, og_h = ('https://i.ytimg.com/vi/%s/hqdefault.jpg' % it['video_id']), 480, 360
+        elif it.get('image'):
+            # صورة الخبر نفسها؛ لا نخترع أبعادها لأنّها من موقع الجهة
+            img, og_w, og_h = it['image'], None, None
+        else:
+            img, og_w, og_h = '/assets/asrar-share.jpg', 1024, 1024
+        body_len = sum(len(x) for x in (it.get('body') or []))
+        thin_single = len(it.get('src_blocks') or []) < 2 and body_len < 420
+        write('news/%s/index.html' % it['slug'],
+              R.page(it['headline'] + ' | ' + R.SITE['agency'], (it['standfirst'] or it['headline'])[:155],
+                     '/news/%s/' % it['slug'], b, NOW, sections, it['section'],
+                     article_jsonld(it), 'article', img, noindex=thin_single, og_w=og_w, og_h=og_h))
+
+    # روابط قديمة: تحويل دائم إلى الرابط الثابت للخبر
+    for _sid, _rec in load_archive().items():
+        _slug = _rec.get('slug')
+        for _old in _rec.get('slugs_seen') or []:
+            if _old and _slug and _old != _slug:
+                write('news/%s/index.html' % _old, redirect_page(BASE + '/news/%s/' % _slug))
+
+    # صفحات ثابتة
+    for key, path in (('about', '/about/'), ('standards', '/standards/'), ('contact', '/contact/')):
+        p = pages[key]
+        html_body = ''.join(p['html']).replace('{{BUILT}}', day(NOW) + '، ' + clock(NOW) + ' بتوقيت القاهرة')
+        pb = (f'<div class="page"><div class="kicker">{e(p["kicker"])}</div><h1>{e(p["title"])}</h1>'
+              f'<p class="lede-p">{e(p["lede"])}</p>{html_body}</div>')
+        write(path.strip('/') + '/index.html',
+              R.page(p['title'] + ' | ' + R.SITE['agency'], p['lede'][:155], path, pb, NOW, sections, '', org_jsonld() if key == 'about' else ''))
+    c = pages['corrections']
+    logs = ''.join(
+        f'<article><div class="when">{e(i["when"])}</div><h3>{e(i["title"])}</h3><p>{e(i["body"])}</p>'
+        f'<a href="{e(i["link"])}" rel="noopener" target="_blank">{e(i["linkLabel"])}</a></article>'
+        for i in c['items'])
+    cb = (f'<div class="page"><div class="kicker">{e(c["kicker"])}</div><h1>{e(c["title"])}</h1>'
+          f'<p class="lede-p">{e(c["lede"])}</p><div class="callout">{c["policy"]}</div>'
+          f'<div class="log">{logs}</div></div>')
+    write('corrections/index.html', R.page(c['title'] + ' | ' + R.SITE['agency'], c['lede'][:155], '/corrections/', cb, NOW, sections, ''))
+
+    # 404
+    nf = '<div class="page"><div class="kicker">خطأ ٤٠٤</div><h1>الصفحة غير موجودة</h1><p class="lede-p">الرابط الذي فتحته لا يطابق أي مادة منشورة. ربما تغيّر عنوان المادة أو حُذفت.</p><p><a href="/">العودة إلى الصفحة الرئيسية</a></p></div>'
+    write('404.html', R.page('الصفحة غير موجودة | ' + R.SITE['agency'], 'الرابط غير موجود.', '/404.html', nf, NOW, sections, '', noindex=True))
+
+    # feed.xml
+    def rfc(dt):
+        return dt.astimezone(datetime.timezone.utc).strftime('%a, %d %b %Y %H:%M:%S +0000')
+    ents = ''.join(
+        f'<item><title>{e(i["headline"])}</title><link>{BASE}/news/{i["slug"]}/</link>'
+        f'<guid isPermaLink="true">{BASE}/news/{i["slug"]}/</guid><pubDate>{rfc(i["dt"])}</pubDate>'
+        f'<category>{e(SEC_NAME[i["section"]])}</category><description>{e(i["standfirst"])}</description></item>'
+        for i in items[:40])
+    write('feed.xml', f'''<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>{e(R.SITE["agency"])}</title><link>{BASE}/</link><description>{e(R.SITE["desc"])}</description>
+<language>ar</language><lastBuildDate>{rfc(NOW)}</lastBuildDate>
+<atom:link href="{BASE}/feed.xml" rel="self" type="application/rss+xml"/>{ents}</channel></rss>''')
+
+    # sitemap + robots
+    urls = [('/', NOW, 'hourly', '1.0'), ('/urgent/', NOW, 'hourly', '0.9')]
+    urls += [('/section/%s/' % s, NOW, 'hourly', '0.8') for s in sections]
+    urls += [('/news/%s/' % i['slug'], i['dt'], 'daily', '0.7') for i in items + older]
+    urls += [('/about/', NOW, 'monthly', '0.5'), ('/standards/', NOW, 'monthly', '0.5'),
+             ('/corrections/', NOW, 'weekly', '0.5'), ('/contact/', NOW, 'monthly', '0.4')]
+    sm = ''.join(f'<url><loc>{BASE}{p}</loc><lastmod>{d.strftime("%Y-%m-%d")}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>'
+                 for p, d, c, pr in urls)
+    write('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
+    write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
+    write('wire-state.json', json.dumps(state, ensure_ascii=False))
+    print(json.dumps({'items': len(items), 'sections': counts, 'pages': len(items) + len(sections) + 6,
+                      'base': BASE, 'built': NOW.isoformat(), 'hash': digest, 'last_change': iso(last_change)}, ensure_ascii=False))
+
+
+def merge_content_from_main():
+    """دمج محتوى main في شجرة العمل بعد رفض الدفع: لا يُفقد رابط مثبّت ولا صورة."""
+    import subprocess
+
+    def _load(rel):
+        try:
+            return json.load(open(os.path.join(ROOT, rel), encoding='utf-8'))
+        except Exception:
+            return None
+
+    def _theirs(rel):
+        try:
+            raw = subprocess.check_output(['git', 'show', 'origin/main:' + rel], cwd=ROOT)
+            return json.loads(raw.decode('utf-8'))
+        except Exception:
+            return None
+
+    ours, base = _load('content/6-archive.json'), _theirs('content/6-archive.json')
+    if isinstance(ours, dict) and isinstance(base, dict):
+        merged = dict(base.get('stories') or {})
+        for sid, rec in (ours.get('stories') or {}).items():
+            if sid in merged:
+                keep = dict(rec)
+                keep['slug'] = merged[sid].get('slug') or rec.get('slug')
+                seen = list(dict.fromkeys((merged[sid].get('slugs_seen') or [])
+                                          + (rec.get('slugs_seen') or [])))
+                keep['slugs_seen'] = seen
+                merged[sid] = keep
+            else:
+                merged[sid] = rec
+        ours['stories'] = merged
+        json.dump(ours, open(os.path.join(ROOT, 'content/6-archive.json'), 'w', encoding='utf-8'),
+                  ensure_ascii=False, sort_keys=True)
+
+    ours, base = _load('content/images.json'), _theirs('content/images.json')
+    if isinstance(ours, dict) and isinstance(base, dict):
+        merged = dict(base)
+        merged.update(ours)
+        json.dump(merged, open(os.path.join(ROOT, 'content/images.json'), 'w', encoding='utf-8'),
+                  ensure_ascii=False, sort_keys=True)
+    print('content merged with main')
+
+
+if __name__ == '__main__':
+    if '--merge-content' in sys.argv:
+        merge_content_from_main()
+    else:
+        main()
