@@ -122,6 +122,11 @@ DROP_TITLES = {'حوادث', 'حوادثومخالفات', 'أخبارالحوا
 # سقف لكل مصدر حتى لا يبتلع مصدر واحد الصفحة، والوكالات تبقى متوازنة
 PER_FEED_CAP = 40
 
+# ميزانية سحب المصادر: بعدها لا نبدأ مصدرًا جديدًا، ونبني بما وصل،
+# حتى لا يتجاوز البناء وقته بسبب مصدر بطيء. المصدر نفسه يبقى بمهلة 25 ثانية.
+WIRE_BUDGET = 90
+SKIPPED_FEEDS = []
+
 
 def first_sentence(text, limit=210):
     text = (text or '').strip()
@@ -142,7 +147,13 @@ def live_wire(now):
     """يسحب المصادر العامة بنفسه: لا يعتمد على أي ملف محلي."""
     items, seen = [], set()
     contrib = {}
+    SKIPPED_FEEDS.clear()
+    started = time.time()
     for url, name, force in SEC_FEEDS + [(u, n, None) for u, n in FEEDS]:
+        if time.time() - started > WIRE_BUDGET:
+            if name not in SKIPPED_FEEDS:
+                SKIPPED_FEEDS.append(name)
+            continue
         entries = None
         for attempt in (1, 2):
             try:
@@ -202,6 +213,8 @@ def live_wire(now):
                           'body': paras[:40], 'body_chars': len(full), 'sources': [],
                           'video_id': None, 'image': en.get('img') or ''})
     print('feed contribution:', ', '.join('%s=%d' % kv for kv in sorted(contrib.items(), key=lambda kv: -kv[1])), file=sys.stderr)
+    if SKIPPED_FEEDS:
+        print('feeds skipped by budget (%ds):' % WIRE_BUDGET, ', '.join(SKIPPED_FEEDS), file=sys.stderr)
     return items
 
 
@@ -591,10 +604,12 @@ def main():
         mine = [i for i in items if i['source_name'] == name]
         feed_health[name] = {'items': len(mine), 'newest': iso(mine[0]['dt']) if mine else ''}
     quiet = [n for n, v in feed_health.items()
-             if not v['newest'] or (NOW - datetime.datetime.fromisoformat(v['newest'])).total_seconds() > 24 * 3600]
+             if n not in SKIPPED_FEEDS
+             and (not v['newest'] or (NOW - datetime.datetime.fromisoformat(v['newest'])).total_seconds() > 24 * 3600)]
     state = {'hash': digest, 'last_change': iso(last_change), 'checked': iso(NOW), 'items': len(items),
              'newest': iso(items[0]['dt']) if items else '',
-             'feeds': feed_health, 'quiet_feeds': sorted(quiet)}
+             'feeds': feed_health, 'quiet_feeds': sorted(quiet),
+             'skipped_feeds': list(SKIPPED_FEEDS)}
 
     if check:
         print('source:', wire_file()[0], 'items:', len(items))
