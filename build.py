@@ -174,6 +174,7 @@ def live_wire(now):
                     t = t[:-len(suf)].strip()
             # لاحقة بوابة/موقع قبل اسم المصدر: « - بوابة الشروق»
             t = re.sub(r'\s*[-–|]\s*(?:بوابة|موقع|صحيفة|جريدة)\s+[^-–|]{2,25}$', '', t).strip()
+            t = clean_headline(t, name)
             en['title'] = t
             if re.sub(r'\W+', '', t) in DROP_TITLES:
                 continue
@@ -412,6 +413,28 @@ EXCLUDE_HEADLINES = (
     'وتطورات إصابة صلاح',
 )
 
+# لاحقات أسماء المواقع والأقسام التي تصل ملتصقة بآخر العنوان من خلاصات جوجل.
+# لا نقصّ أي شرطة عشوائية: العنوان قد يحمل شرطة أصلية («الأميركي - الصيني»).
+OUTLET_TAIL = {
+    'يلاكورة', 'Masrawy', 'وكالة الأنباء السعودية', 'ضفة ثالثة', 'بريد اندبندنت',
+    'فيديو', 'صور', 'مقال في الغارديان',
+}
+
+
+def clean_headline(h, source_name=''):
+    """نزيل اسم الموقع الملتصق بآخر العنوان فقط، ولا نمسّ بقية النص."""
+    h = (h or '').strip()
+    for _ in range(2):
+        m = re.search(r'\s+[-–|]\s+(.{2,45})$', h)
+        if not m:
+            break
+        tail = m.group(1).strip()
+        if tail in OUTLET_TAIL or (source_name and tail == source_name.strip()):
+            h = h[:m.start()].strip()
+        else:
+            break
+    return h
+
 
 def load_archive():
     try:
@@ -445,7 +468,8 @@ def merge_archive(items):
             seen.append(slug)
         live[sid] = {
             'id': sid, 'slug': slug, 'slugs_seen': seen,
-            'section': it['section'], 'headline': it['headline'], 'standfirst': it.get('standfirst') or '',
+            'section': it['section'], 'headline': clean_headline(it['headline'], it['source_name']),
+            'standfirst': it.get('standfirst') or '',
             'dt': iso(it['dt']), 'source_name': it['source_name'], 'source_url': it['source_url'],
             'body': (it.get('body') or [])[:40], 'body_chars': it.get('body_chars', 0),
             'sources': it.get('sources') or [], 'image': it.get('image') or '',
@@ -466,7 +490,8 @@ def merge_archive(items):
                      'sources': rec.get('sources') or [], 'body': rec.get('body') or [],
                      'standfirst': rec.get('standfirst') or '', 'body_chars': rec.get('body_chars') or 0,
                      'image': rec.get('image') or '', 'kind': rec.get('kind') or 'text',
-                     'section': rec.get('section') or 'akhbar', 'headline': rec.get('headline') or '',
+                     'section': rec.get('section') or 'akhbar',
+                     'headline': clean_headline(rec.get('headline') or '', rec.get('source_name') or ''),
                      'source_name': rec.get('source_name') or '', 'source_url': rec.get('source_url') or ''})
         older.append(item)
     stories.update(live)
