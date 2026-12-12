@@ -400,6 +400,80 @@ def fix_headlines(items):
                 it['headline'] = headline
 
 
+def archive_path():
+    """ملف أرشيف الأخبار: يُقرأ أي ملف content/*archive*.json موجود، ويُكتب في نفس الملف."""
+    found = sorted(glob.glob(os.path.join(ROOT, 'content', '*archive*.json')))
+    return found[0] if found else os.path.join(ROOT, 'content', 'archive.json')
+
+
+ARCHIVE = archive_path()
+EXCLUDE_HEADLINES = (
+    # موجز بلا نص ومصدره غير مقروء، والعنوان يلتبس فيه اسم صلاح: لا ننشره
+    'وتطورات إصابة صلاح',
+)
+
+
+def load_archive():
+    try:
+        d = json.load(open(ARCHIVE, encoding='utf-8'))
+        return d.get('stories') or {}
+    except Exception:
+        return {}
+
+
+def save_archive(stories):
+    os.makedirs(os.path.dirname(ARCHIVE), exist_ok=True)
+    tmp = ARCHIVE + '.tmp'
+    json.dump({'stories': stories}, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, sort_keys=True)
+    os.replace(tmp, ARCHIVE)
+
+
+def merge_archive(items):
+    """رابط ثابت لكل خبر، وصفحات الأخبار التي خرجت من الموجة تبقى قائمة."""
+    stories = load_archive()
+    for _sid in [k for k, v in stories.items()
+                 if any(x in (v.get('headline') or '') for x in EXCLUDE_HEADLINES)]:
+        stories.pop(_sid, None)
+    live = {}
+    for it in items:
+        sid = it['id']
+        rec = stories.get(sid) or {}
+        slug = rec.get('slug') or D.slug(it['headline'], it['id'][-4:].lower())
+        it['slug'] = slug
+        seen = list(rec.get('slugs_seen') or [])
+        if slug not in seen:
+            seen.append(slug)
+        live[sid] = {
+            'id': sid, 'slug': slug, 'slugs_seen': seen,
+            'section': it['section'], 'headline': it['headline'], 'standfirst': it.get('standfirst') or '',
+            'dt': iso(it['dt']), 'source_name': it['source_name'], 'source_url': it['source_url'],
+            'body': (it.get('body') or [])[:40], 'body_chars': it.get('body_chars', 0),
+            'sources': it.get('sources') or [], 'image': it.get('image') or '',
+            'kind': it['kind'], 'video_id': it.get('video_id'),
+            'src_blocks': it.get('src_blocks') or [], 'src_all': it.get('src_all') or [],
+        }
+    older = []
+    for sid, rec in stories.items():
+        if sid in live or not rec.get('slug'):
+            continue
+        try:
+            dt = datetime.datetime.fromisoformat(rec['dt'])
+        except Exception:
+            continue
+        item = dict(rec)
+        item.update({'id': sid, 'dt': dt, 'video_id': rec.get('video_id'),
+                     'src_blocks': rec.get('src_blocks') or [], 'src_all': rec.get('src_all') or [],
+                     'sources': rec.get('sources') or [], 'body': rec.get('body') or [],
+                     'standfirst': rec.get('standfirst') or '', 'body_chars': rec.get('body_chars') or 0,
+                     'image': rec.get('image') or '', 'kind': rec.get('kind') or 'text',
+                     'section': rec.get('section') or 'akhbar', 'headline': rec.get('headline') or '',
+                     'source_name': rec.get('source_name') or '', 'source_url': rec.get('source_url') or ''})
+        older.append(item)
+    stories.update(live)
+    save_archive(stories)
+    return older
+
+
 def article_jsonld(it):
     url = BASE + '/news/' + it['slug'] + '/'
     img = ('https://i.ytimg.com/vi/%s/maxresdefault.jpg' % it['video_id']) if it['kind'] == 'video' else BASE + '/assets/asrar-share.jpg'
@@ -435,6 +509,15 @@ def org_jsonld():
         json.dumps(d, ensure_ascii=False), json.dumps(site, ensure_ascii=False))
 
 
+def redirect_page(target):
+    return ('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+            '<title>نُقل الخبر</title><link rel="canonical" href="%s">'
+            '<meta name="robots" content="noindex,follow">'
+            '<meta http-equiv="refresh" content="0;url=%s"></head>'
+            '<body><p>هذا الرابط قديم. الخبر موجود هنا: <a href="%s">%s</a></p></body></html>'
+            % (target, target, target, target))
+
+
 def write(path, text):
     full = os.path.join(DIST, path.lstrip('/'))
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -445,6 +528,7 @@ def main():
     check = '--check' in sys.argv
     items = build_items()
     fix_headlines(items)
+    items = [i for i in items if not any(x in i['headline'] for x in EXCLUDE_HEADLINES)]
     # صور: نتحقق ونجلب og:image مرة واحدة لكل رابط، والنتيجة تُحفظ في content/images.json
     _cache = load_cache()
     enrich_images(items, _cache)
@@ -452,6 +536,7 @@ def main():
         json.dump(_cache, open(IMG_CACHE, 'w', encoding='utf-8'), ensure_ascii=False, sort_keys=True)
     except Exception as exc:
         print('image cache save failed', exc, file=sys.stderr)
+    older = merge_archive(items)
     sections = {}
     for it in items:
         sections.setdefault(it['section'], []).append(it)
@@ -462,7 +547,7 @@ def main():
     srcs = ['build.py', 'gen/data.py', 'gen/render.py', 'assets/style.css', 'assets/app.js',
             'content/pages.json', 'content/curated.json']
     files_sig = ''.join(hashlib.sha1(open(os.path.join(ROOT, f), 'rb').read()).hexdigest() for f in srcs if os.path.exists(os.path.join(ROOT, f)))
-    wire_sig = '|'.join(f"{i['id']}:{iso(i['dt'])}" for i in items)
+    wire_sig = '|'.join(f"{i['id']}:{iso(i['dt'])}" for i in items) + '|n%d' % len(older)
     digest = hashlib.sha1((files_sig + wire_sig).encode()).hexdigest()[:16]
     prev = {}
     try:
@@ -618,8 +703,8 @@ def main():
     write('search/index.html', R.page('بحث — ' + R.SITE['agency'], 'ابحث في كل مواد وكالة الأسرار الكبرى بالعنوان.', '/search/', sbody, NOW, sections, ''))
 
     # صفحات المواد
-    for it in items:
-        rel_items = [x for x in sections[it['section']] if x['id'] != it['id']][:4]
+    for it in items + older:
+        rel_items = [x for x in sections.get(it['section'], []) if x['id'] != it['id']][:4]
         b = f'<article class="article"><div class="crumbs"><a href="/">الرئيسية</a><span>/</span><a href="/section/{it["section"]}/">{e(SEC_NAME[it["section"]])}</a></div>'
         b += f'<h1>{e(it["headline"])}</h1>'
         if it['standfirst']:
@@ -705,6 +790,13 @@ def main():
                      '/news/%s/' % it['slug'], b, NOW, sections, it['section'],
                      article_jsonld(it), 'article', img, noindex=thin_single, og_w=og_w, og_h=og_h))
 
+    # روابط قديمة: تحويل دائم إلى الرابط الثابت للخبر
+    for _sid, _rec in load_archive().items():
+        _slug = _rec.get('slug')
+        for _old in _rec.get('slugs_seen') or []:
+            if _old and _slug and _old != _slug:
+                write('news/%s/index.html' % _old, redirect_page(BASE + '/news/%s/' % _slug))
+
     # صفحات ثابتة
     for key, path in (('about', '/about/'), ('standards', '/standards/'), ('contact', '/contact/')):
         p = pages[key]
@@ -744,7 +836,7 @@ def main():
     # sitemap + robots
     urls = [('/', NOW, 'hourly', '1.0'), ('/urgent/', NOW, 'hourly', '0.9')]
     urls += [('/section/%s/' % s, NOW, 'hourly', '0.8') for s in sections]
-    urls += [('/news/%s/' % i['slug'], i['dt'], 'daily', '0.7') for i in items]
+    urls += [('/news/%s/' % i['slug'], i['dt'], 'daily', '0.7') for i in items + older]
     urls += [('/about/', NOW, 'monthly', '0.5'), ('/standards/', NOW, 'monthly', '0.5'),
              ('/corrections/', NOW, 'weekly', '0.5'), ('/contact/', NOW, 'monthly', '0.4')]
     sm = ''.join(f'<url><loc>{BASE}{p}</loc><lastmod>{d.strftime("%Y-%m-%d")}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>'
