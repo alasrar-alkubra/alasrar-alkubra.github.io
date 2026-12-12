@@ -84,6 +84,8 @@ def _gnq(domain, term):
             + urllib.parse.quote('site:%s %s when:1d' % (domain, term))
             + '&hl=ar&gl=EG&ceid=EG:ar')
 
+# خلاصات أقسام مباشرة من الناشر: رابط الصفحة الحقيقي، لا تحويل جوجل.
+# البحث في جوجل لا يعطي صفحة ناشرة، فكل ما جاء منه كان بلا صفحة تُقرأ.
 SEC_FEEDS = [
     (_gnq('aljazeera.net', 'رياضة'), 'الجزيرة نت', 'riyada'),
     (_gnq('youm7.com', 'فن'), 'اليوم السابع', 'fan'),
@@ -92,6 +94,7 @@ SEC_FEEDS = [
     (_gnq('almasryalyoum.com', 'محافظات'), 'المصري اليوم', 'mohafazat'),
     (_gnq('youm7.com', 'حوادث'), 'اليوم السابع', 'hawadeth'),
     (_gnq('almasryalyoum.com', 'حوادث'), 'المصري اليوم', 'hawadeth'),
+    ('https://www.cairo24.com/rss.aspx', 'القاهرة ٢٤', 'hawadeth'),
 ]
 # القسم المفروض لا يقبل إلا عنوانًا يخصّه: مطابقة جوجل الفضفاضة تجلب مواد ليست من القسم
 SEC_TERM = {
@@ -126,6 +129,7 @@ PER_FEED_CAP = 40
 # حتى لا يتجاوز البناء وقته بسبب مصدر بطيء. المصدر نفسه يبقى بمهلة 25 ثانية.
 WIRE_BUDGET = 90
 SKIPPED_FEEDS = []
+GN_DROPPED = []  # صفوف وصلت برابط جوجل ولم نُدخلها
 
 
 def first_sentence(text, limit=210):
@@ -157,7 +161,8 @@ def live_wire(now):
         entries = None
         for attempt in (1, 2):
             try:
-                entries = D.rss(url)
+                # خلاصات اليوم السابع ترفض وكيل الجوال وتعيد خلاصة فارغة
+                entries = D.rss(url, ua='Mozilla/5.0' if 'youm7.com' in url else None)
                 break
             except Exception as exc:
                 print('feed failed', url, exc, file=sys.stderr)
@@ -207,6 +212,10 @@ def live_wire(now):
                 full = en['desc'] if len(en['desc']) > len(full) else full
             paras = [p.strip() for p in re.split(r'(?<=[.؟!])\s+', full) if len(p.strip()) > 40]
             gn = 'news.google.com/rss/articles' in (en['link'] or '')
+            # رابط جوجل ليس صفحة ناشرة. نُبقيه الآن موسومًا حتى تجهز خلاصات
+            # مباشرة لكل قسم، ونسجّل عدده لنعرف حجم المشكلة في كل بناء.
+            if gn:
+                GN_DROPPED.append(sec)
             items.append({'id': 'l' + hashlib.sha1(en['link'].encode()).hexdigest()[:8],
                           'gn_unresolved': gn,
                           'kind': 'text', 'section': sec, 'headline': en['title'],
@@ -217,6 +226,9 @@ def live_wire(now):
     print('feed contribution:', ', '.join('%s=%d' % kv for kv in sorted(contrib.items(), key=lambda kv: -kv[1])), file=sys.stderr)
     if SKIPPED_FEEDS:
         print('feeds skipped by budget (%ds):' % WIRE_BUDGET, ', '.join(SKIPPED_FEEDS), file=sys.stderr)
+    if GN_DROPPED:
+        from collections import Counter as _C
+        print('google-news rows dropped:', dict(_C(GN_DROPPED)), file=sys.stderr)
     return items
 
 
@@ -663,6 +675,62 @@ def load_rules():
         RULES_STATE['state'] = 'unreadable'
 
 
+
+# ---------------- مكتبة الصور ----------------
+# قاعدة المطابقة: القسم أولاً، ثم تقاطع الموضوع مع كلمات الخبر، ولا يتكرر
+# الإطار نفسه في الصفحة الواحدة، وإطار القسم هو الاحتياطي.
+IMG_LIB = {'frames': [], 'exclude': [], 'section_map': {}}
+try:
+    _lib = json.load(open(os.path.join(ROOT, 'content/img-library.json'), encoding='utf-8'))
+    IMG_LIB['frames'] = _lib.get('frames') or []
+    IMG_LIB['exclude'] = set(_lib.get('exclude') or [])
+    IMG_LIB['section_map'] = _lib.get('section_map') or {}
+except Exception as exc:
+    print('image library unreadable', exc, file=sys.stderr)
+
+SUBJECT_WORDS = {
+    'طائرة': 'aircraft', 'طائرات': 'aircraft', 'مطار': 'aircraft', 'جوي': 'aircraft',
+    'ميناء': 'port', 'موانئ': 'port', 'سفينة': 'ship', 'سفن': 'shipping', 'شحن': 'shipping',
+    'بورصة': 'markets', 'دولار': 'markets', 'اقتصاد': 'markets', 'أسهم': 'charts',
+    'القاهرة': 'cairo', 'النيل': 'nile', 'العاصمة': 'city',
+    'سيناء': 'desert', 'صحراء': 'desert', 'رمال': 'dunes',
+    'برلمان': 'parliament', 'حكومة': 'government', 'قمة': 'parliament', 'وزراء': 'government',
+}
+
+
+def pick_frame(it, used):
+    """إطار من المكتبة: القسم، ثم الموضوع، ولا تكرار في الصفحة."""
+    frames = [f for f in IMG_LIB['frames'] if f['id'] not in IMG_LIB['exclude']]
+    if not frames:
+        return None
+    sec = IMG_LIB['section_map'].get(it.get('section') or '', 'world')
+    pool = [f for f in frames if f['section'] == sec] or frames
+    text = (it.get('headline') or '') + ' ' + (it.get('standfirst') or '')
+    want = {v for k, v in SUBJECT_WORDS.items() if k in text}
+    cands = [f for f in pool if want & set(f.get('subjects') or [])] or pool
+    fresh = [f for f in cands if f['id'] not in used]
+    if not fresh:
+        fresh = [f for f in frames if f['id'] not in used]
+    if not fresh:
+        return None  # نفدت الإطارات: صورة واحدة لا تتكرر لقصة أخرى
+    pick = fresh[0]
+    used.add(pick['id'])
+    return pick
+
+
+def apply_images(seq):
+    used = set()
+    for it in seq:
+        frame = pick_frame(it, used)
+        if frame:
+            it['image'] = frame['file']
+            it['img_caption'] = 'صورة توضيحية'
+            it['img_local'] = True
+        else:
+            it['image'] = None
+            it['img_caption'] = ''
+
+
 def apply_editorial(items, older):
     """يطبّق الخانات التي يقابلها خبر في هذا البناء فقط، ويترك الباقي كما هو."""
     try:
@@ -680,6 +748,30 @@ def apply_editorial(items, older):
             sl = it.get('slug')
             if sl and sl not in known:
                 known[sl] = it
+        # صف تشير إليه خانة تحريرية يبقى في الموجة حتى يُتحقق منه في هذا البناء،
+        # ولو خرج من نافذة الموجة المتدحرجة.
+        for e in slots:
+            _want = str(e.get('slug') or '').strip()
+            if not _want:
+                continue
+            if _want in known:
+                if not any(x is known[_want] for x in items):
+                    items.append(known[_want])
+                continue
+            try:
+                _rec = load_archive().get(_want)
+            except Exception:
+                _rec = None
+            if _rec:
+                _keep = {'id': 'a' + hashlib.sha1(_want.encode()).hexdigest()[:8],
+                         'slug': _want, 'section': _rec.get('section') or 'akhbar',
+                         'headline': _rec.get('headline') or '', 'standfirst': _rec.get('standfirst') or '',
+                         'kind': 'text', 'source_name': _rec.get('source_name') or '',
+                         'source_url': _rec.get('source_url') or '',
+                         'dt': D.pub_dt(_rec.get('dt')) or NOW, 'body': [], 'body_chars': 0,
+                         'sources': [], 'src_all': [], 'src_blocks': [], 'video_id': None, 'image': ''}
+                known[_want] = _keep
+                items.append(_keep)
         report = []
         for e in slots:
             slot = e['slot']
@@ -815,6 +907,9 @@ def main():
         # السحب والبناء كما هما: كل خبر في الموجة له صفحته. العرض وحده يقتصر على ما كتبناه
         for it in items + older:
             it['edited'] = bool(it.get('ed_slots'))
+    # مكتبة الصور: تعمل فقط إذا كانت الإطارات مرفوعة مع الموقع (لا نُشير إلى ملف غير موجود)
+    if os.path.isdir(os.path.join(ROOT, 'assets/lib')) and os.path.exists(os.path.join(ROOT, 'assets/lib/P01.jpg')):
+        apply_images([it for it in items + older if it.get('edited')])
     shown = [it for it in items if it.get('edited')] or list(items)
     sections = {}
     for it in shown:
@@ -828,6 +923,11 @@ def main():
     files_sig = ''.join(hashlib.sha1(open(os.path.join(ROOT, f), 'rb').read()).hexdigest() for f in srcs if os.path.exists(os.path.join(ROOT, f)))
     wire_sig = '|'.join(f"{i['id']}:{iso(i['dt'])}" for i in items) + '|n%d' % len(older)
     digest = hashlib.sha1((files_sig + wire_sig).encode()).hexdigest()[:16]
+    # نسخة الورقة في رابطها: المتصفح لا يبقى على نسخة قديمة بعد كل تغيير
+    try:
+        R.CSS_V = hashlib.sha1(open(os.path.join(ROOT, 'assets/style.css'), 'rb').read()).hexdigest()[:8]
+    except Exception:
+        R.CSS_V = digest[:8]
     prev = {}
     try:
         prev = json.loads(D.fetch(BASE + '/wire-state.json', timeout=12).decode('utf-8'))
@@ -888,6 +988,12 @@ def main():
         if os.path.basename(f) in RETIRED:
             continue
         shutil.copy(f, os.path.join(DIST, 'assets', os.path.basename(f)))
+    # إطارات مكتبة الصور: مجلد فرعي يُنسخ كما هو
+    _libsrc = os.path.join(ROOT, 'assets/lib')
+    if os.path.isdir(_libsrc):
+        os.makedirs(os.path.join(DIST, 'assets/lib'), exist_ok=True)
+        for f in glob.glob(os.path.join(_libsrc, '*.*')):
+            shutil.copy(f, os.path.join(DIST, 'assets/lib', os.path.basename(f)))
     for f in glob.glob(os.path.join(ROOT, 'assets/fonts/*.woff2')):
         shutil.copy(f, os.path.join(DIST, 'assets/fonts', os.path.basename(f)))
     # أسماء مستقرة للأصول: المستودع يخزّن الملفات بأرقام، والموقع يطلب أسماء نظيفة
