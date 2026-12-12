@@ -685,7 +685,16 @@ def apply_editorial(items, older):
             slot = e['slot']
             slug = e['slug']
             it = by_slug.get(slug) or known.get(slug)
-            if it is not None and (NOW - it['dt']).total_seconds() > EDITORIAL_MAX_AGE:
+            # خانة تشير إلى صف في الموجة برابطه: الخبر الجديد يُنشئ صفحته، لا يُرفض
+            # لأنّ صفحته لم تُبنَ بعد. المطابقة على فهرس الموجة نفسه.
+            if it is None:
+                _eu = str(e.get('url') or '').strip()
+                if _eu:
+                    for _cand in list(items) + list(older):
+                        if (_cand.get('source_url') or '').strip() == _eu:
+                            it = _cand
+                            break
+            if it is not None and not any(x is it for x in items) and (NOW - it['dt']).total_seconds() > EDITORIAL_MAX_AGE:
                 report.append({'slot': slot, 'slug': slug, 'status': 'fell_back',
                                'reason': 'story older than the freshness window'})
                 continue
