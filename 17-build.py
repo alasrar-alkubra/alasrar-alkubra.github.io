@@ -811,7 +811,7 @@ def pick_fallback(it, used):
         if _ok:
             used.add(res['id'])
             return {'id': res['id'], 'file': '/assets/fallback/' + os.path.basename(res['file'])}
-    return SEAL_FRAME
+    return None
 
 
 SEC_FRAME_SEC = {'riyada': ['sport'], 'siyasa': ['politics'], 'arabi': ['politics'],
@@ -886,9 +886,12 @@ def set_lead_image(it):
     if (it.get('image') or '').startswith('/assets/wire/'):
         return
     frame = pick_fallback(it, set())
-    it['image'] = frame['file']
-    it['img_caption'] = 'صورة توضيحية' if frame is not SEAL_FRAME else ''
-    it['img_local'] = True
+    if frame:
+        it['image'] = frame['file']
+        it['img_local'] = True
+    else:
+        it['image'] = None
+    it['img_caption'] = ''
 
 
 def apply_images(seq):
@@ -907,9 +910,12 @@ def apply_images(seq):
             it['img_local'] = True
             continue
         frame = pick_fallback(it, used)
-        it['image'] = frame['file']
+        if frame:
+            it['image'] = frame['file']
+            it['img_local'] = True
+        else:
+            it['image'] = None
         it['img_caption'] = ''
-        it['img_local'] = True
     print('own images: %d of %d' % (own_n, len(seq)), file=sys.stderr)
 
 
