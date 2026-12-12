@@ -261,7 +261,7 @@ def hero(items, now):
             media = ('<span class="hero-brand">'
                      '<img src="/assets/10-al-asrar-logo-phone-3x.png" alt="" width="120" height="57">'
                      f'<b>{e(it["headline"])}</b><i></i></span>')
-        chip = '' if it['section'] == 'akhbar' else f'<span class="chip hero-chip">{e(SECNAME[it["section"]])}</span>'
+        chip = '' if (it['section'] == 'akhbar' or media.indexOf('hero-brand') > 0) else f'<span class="chip hero-chip">{e(SECNAME[it["section"]])}</span>'
         slides.append(f'<article class="hero-slide"><a class="hero-media" href="/news/{it["slug"]}/">{media}{chip}</a>'
                       f'<h2><a href="/news/{it["slug"]}/">{e(it["headline"])}</a></h2>'
                       f'<div class="hero-meta"><time datetime="{iso(it["dt"])}">{clock(it["dt"])}</time></div></article>')
