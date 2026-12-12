@@ -703,60 +703,162 @@ SPECIFIC_SUBJECTS = {v for v in SUBJECT_WORDS.values() if v not in GENERIC_SUBJE
 NEUTRAL_FRAME = {'id': 'neutral', 'file': '/assets/lib/neutral.jpg', 'section': 'any', 'subjects': []}
 
 
-def pick_frame(it, used, lead=False):
-    """إطار من المكتبة: القسم، ثم الموضوع، ولا تكرار في الصفحة."""
-    if not IMG_LIB['frames']:
-        # احتياطي: الملفات الموجودة في assets/lib نفسها، بلا فهرس
-        _dir = os.path.join(ROOT, 'assets/lib')
-        if os.path.isdir(_dir):
-            for _f in sorted(glob.glob(os.path.join(_dir, 'P*.jpg'))):
-                _id = os.path.splitext(os.path.basename(_f))[0]
-                IMG_LIB['frames'].append({'id': _id, 'file': '/assets/lib/%s.jpg' % _id,
-                                          'section': 'any', 'subjects': []})
-        IMG_LIB['exclude'] = set(IMG_LIB['exclude']) | {'P13', 'P19'}
-    frames = [f for f in IMG_LIB['frames'] if f['id'] not in IMG_LIB['exclude']]
-    if not frames:
-        return NEUTRAL_FRAME
-    sec = IMG_LIB['section_map'].get(it.get('section') or '', 'world')
-    pool = [f for f in frames if f['section'] == sec] or frames
+FB_DIR = os.path.join(ROOT, 'assets/fallback')
+_FB = {'m': None}
+SEAL_FRAME = {'id': 'seal', 'file': '/assets/lib/neutral.jpg'}
+
+WIRE_IMG_DIR = os.path.join(ROOT, 'assets', 'wire')
+WIRE_IMG_BUDGET = [0]
+_MAGIC = ((b'\xff\xd8\xff', '.jpg'), (b'\x89PNG\r\n\x1a', '.png'), (b'RIFF', '.webp'), (b'GIF8', '.gif'))
+
+COUNTRY_AR = {'مصر': 'Egypt', 'صربيا': 'Serbia', 'بلغراد': 'Serbia', 'إسرائيل': 'Israel',
+              'فرنسا': 'France', 'بلجيكا': 'Belgium', 'ألمانيا': 'Germany', 'بريطانيا': 'Britain',
+              'لندن': 'Britain', 'أمريكا': 'United States', 'الولايات المتحدة': 'United States',
+              'روسيا': 'Russia', 'تركيا': 'Turkey', 'السعودية': 'Saudi Arabia', 'الإمارات': 'UAE',
+              'قطر': 'Qatar', 'العراق': 'Iraq', 'سوريا': 'Syria', 'لبنان': 'Lebanon',
+              'الأردن': 'Jordan', 'فلسطين': 'Palestine', 'غزة': 'Palestine', 'ليبيا': 'Libya',
+              'السودان': 'Sudan', 'اليمن': 'Yemen', 'المغرب': 'Morocco', 'تونس': 'Tunisia',
+              'الجزائر': 'Algeria', 'إيران': 'Iran', 'الصين': 'China', 'اليابان': 'Japan',
+              'الهند': 'India', 'أوكرانيا': 'Ukraine', 'إسبانيا': 'Spain', 'إيطاليا': 'Italy'}
+PLACE_AR = {'القاهرة': 'Cairo', 'الجيزة': 'Giza', 'الإسكندرية': 'Alexandria', 'الغردقة': 'Hurghada',
+            'بلغراد': 'Belgrade', 'نوفي ساد': 'Novi Sad', 'باريس': 'Paris', 'لندن': 'London',
+            'برلين': 'Berlin', 'تل أبيب': 'Tel Aviv', 'القدس': 'Jerusalem', 'غزة': 'Gaza',
+            'دمشق': 'Damascus', 'بغداد': 'Baghdad', 'بيروت': 'Beirut', 'عمّان': 'Amman',
+            'الرياض': 'Riyadh', 'دبي': 'Dubai', 'الدوحة': 'Doha', 'طرابلس': 'Tripoli',
+            'الخرطوم': 'Khartoum', 'صنعاء': 'Sanaa', 'موسكو': 'Moscow', 'أنقرة': 'Ankara',
+            'إستانبول': 'Istanbul', 'بورسعيد': 'Port Said', 'السويس': 'Suez', 'أسوان': 'Aswan',
+            'الأقصر': 'Luxor', 'طنطا': 'Tanta', 'المنصورة': 'Mansoura', 'أسيوط': 'Asyut'}
+SUBJ_AR = {'رياح': 'wind', 'توربين': 'turbines', 'حاويات': 'container', 'ميناء': 'port',
+           'موانئ': 'port', 'قطار': 'train', 'سكة حديد': 'railway', 'محطة': 'station',
+           'جسر': 'bridge', 'كوبري': 'bridge', 'طريق': 'road', 'طرق': 'road', 'سيارات': 'cars',
+           'ملعب': 'stadium', 'استاد': 'stadium', 'كرة': 'football', 'مباراة': 'football',
+           'محكمة': 'court', 'قضاء': 'court', 'برلمان': 'parliament', 'نواب': 'parliament',
+           'مجلس النواب': 'parliament', 'مسجد': 'mosque', 'كنيسة': 'church', 'طائرة': 'aircraft',
+           'طائرات': 'aircraft', 'مطار': 'aircraft', 'سفينة': 'ship', 'سفن': 'ship',
+           'ناقلة': 'tanker', 'باخرة': 'ship', 'سد': 'dam', 'خزان': 'reservoir',
+           'كاميرا': 'camera', 'تلفزيون': 'television', 'بث': 'broadcast', 'مزرعة': 'farm',
+           'زراعة': 'agriculture', 'قمح': 'wheat', 'أهرامات': 'pyramids', 'الهرم': 'pyramids',
+           'قلعة': 'fortress', 'كورنيش': 'corniche', 'شاطئ': 'beach', 'سياحة': 'tourism',
+           'بورصة': 'market', 'أسهم': 'market', 'نفط': 'oil', 'بترول': 'oil'}
+EVENT_AR = ('قتيل', 'قتلى', 'مقتل', 'انفجار', 'حادث', 'مباراة', 'يفوز', 'فوز', 'محاكمة',
+            'انتخابات', 'جنازة', 'هجوم', 'إطلاق نار', 'حريق', 'غرق', 'زلزال',
+            'اعتداء', 'اشتباك', 'إعدام')
+SEC_EN = {'misr': 'cities', 'hawadeth': 'cities', 'mohafazat': 'cities', 'siyasa': 'politics',
+          'iqtisad': 'economy', 'riyada': 'sport', 'arabi': 'politics', 'alami': 'world',
+          'teknologia': 'media', 'sihha': 'health', 'fan': 'culture', 'tarikh': 'heritage',
+          'akhbar': 'news'}
+
+
+def fb_matcher():
+    if _FB['m'] is None:
+        sys.path.insert(0, FB_DIR)
+        import match as _M
+        _FB['m'] = _M.Matcher(os.path.join(FB_DIR, 'index.json'))
+    return _FB['m']
+
+
+def story_fields(it):
+    """يحوّل عنوانًا عربيًا إلى حقول يقرأها مُطابق مجموعة البدائل."""
     text = (it.get('headline') or '') + ' ' + (it.get('standfirst') or '')
-    # الموضوع الخاص (بلد، حدث، شيء) يتقدّم على القسم؛ الكلمات العامة لا تُحسب مطابقة
-    want = {v for k, v in SUBJECT_WORDS.items() if k in text} & SPECIFIC_SUBJECTS
-    cands = [f for f in frames if want & set(f.get('subjects') or [])]
-    if lead and not cands:
-        # لا مطابقة للموضوع: البلد نفسه يجوز، وإلا إطار محايد بدل صورة لا تخصّ الخبر
-        same_country = [f for f in frames if f['section'] == sec and sec != 'world'] if sec != 'world' else []
-        return (same_country or [NEUTRAL_FRAME])[0]
-    fresh = [f for f in (cands or pool) if f['id'] not in used]
-    if not fresh:
-        fresh = [f for f in pool if f['id'] not in used]
-    if not fresh:
-        fresh = cands or pool  # إعادة إطار القسم أفضل من خانة فارغة
-    if not fresh:
-        return NEUTRAL_FRAME  # لا خانة فارغة أبدًا
-    pick = fresh[0]
-    used.add(pick['id'])
-    return pick
+    country = ''
+    for k, v in COUNTRY_AR.items():
+        if k in text:
+            country = v
+            break
+    place = ''
+    for k, v in PLACE_AR.items():
+        if k in text:
+            place = v
+            if not country:
+                country = COUNTRY_AR.get(k, '')
+            break
+    tags = []
+    for k, v in SUBJ_AR.items():
+        if k in text and v not in tags:
+            tags.append(v)
+    kind = 'event' if any(w in text for w in EVENT_AR) else 'object'
+    return {'title': it.get('headline') or '', 'country': country, 'place': place,
+            'tags': tags, 'section': SEC_EN.get(it.get('section') or '', ''),
+            'kind': kind}
+
+
+def pick_fallback(it, used):
+    """إطار بديل: مطابقة مكان صريحة، ثم شيء لا يدّعي مكانًا، وإلا بطاقة الختم."""
+    try:
+        res = fb_matcher().pick(story_fields(it), used=used)
+    except Exception as exc:
+        print('match failed', repr(exc)[:80], file=sys.stderr)
+        return SEAL_FRAME
+    if res.get('action') == 'frame':
+        used.add(res['id'])
+        return {'id': res['id'], 'file': '/assets/fallback/' + res['file']}
+    return SEAL_FRAME
+
+
+def own_image(it):
+    """صورة الخبر من مصدره: تُنزّل مرة واحدة وتُخزّن مع الخبر في أصولنا."""
+    url = (it.get('image') or '').strip()
+    if not url.startswith('http'):
+        return None
+    slug = (it.get('slug') or '').strip()
+    if not slug:
+        return None
+    for _m, _ext in _MAGIC:
+        _p = os.path.join(WIRE_IMG_DIR, slug + _ext)
+        if os.path.exists(_p) and os.path.getsize(_p) > 2000:
+            return '/assets/wire/%s%s' % (slug, _ext)
+    if WIRE_IMG_BUDGET[0] >= 60:
+        return None
+    WIRE_IMG_BUDGET[0] += 1
+    try:
+        data = D.fetch(url, timeout=12)
+    except Exception as exc:
+        print('image failed', slug, repr(exc)[:60], file=sys.stderr)
+        return None
+    if not data or len(data) < 2000:
+        return None
+    ext = next((e for m, e in _MAGIC if data.startswith(m)), None)
+    if ext is None:
+        return None
+    try:
+        os.makedirs(WIRE_IMG_DIR, exist_ok=True)
+        with open(os.path.join(WIRE_IMG_DIR, slug + ext), 'wb') as fh:
+            fh.write(data)
+    except Exception as exc:
+        print('image save failed', slug, repr(exc)[:60], file=sys.stderr)
+        return None
+    return '/assets/wire/%s%s' % (slug, ext)
 
 
 def set_lead_image(it):
-    """الخبر الأول: صورة بموضوعه نفسه، وإلا إطار محايد. لا صورة من قسم آخر بلا سبب."""
-    if not IMG_LIB['frames'] or it is None:
+    """الخبر الأول: صورته هو أولًا، ثم إطار بديل بالمطابقة نفسها. لا إطار يعارض الخبر."""
+    if it is None:
         return
-    frame = pick_frame(it, set(), lead=True)
+    if (it.get('image') or '').startswith('/assets/wire/'):
+        return
+    frame = pick_fallback(it, set())
     it['image'] = frame['file']
-    it['img_caption'] = 'صورة توضيحية'
+    it['img_caption'] = 'صورة توضيحية' if frame is not SEAL_FRAME else ''
     it['img_local'] = True
 
 
 def apply_images(seq):
     used = set()
+    own_n = 0
     for it in seq:
-        frame = pick_frame(it, used)
-        frame = frame or NEUTRAL_FRAME
+        own = own_image(it)
+        if own:
+            own_n += 1
+            name = (it.get('source_name') or '').strip()
+            it['image'] = own
+            it['img_caption'] = ('صورة: ' + name) if name else ''
+            it['img_local'] = True
+            continue
+        frame = pick_fallback(it, used)
         it['image'] = frame['file']
-        it['img_caption'] = 'صورة توضيحية'
+        it['img_caption'] = 'صورة توضيحية' if frame is not SEAL_FRAME else ''
         it['img_local'] = True
+    print('own images: %d of %d' % (own_n, len(seq)), file=sys.stderr)
 
 
 def apply_editorial(items, older):
@@ -1022,6 +1124,18 @@ def main():
         os.makedirs(os.path.join(DIST, 'assets/lib'), exist_ok=True)
         for f in glob.glob(os.path.join(_libsrc, '*.*')):
             shutil.copy(f, os.path.join(DIST, 'assets/lib', os.path.basename(f)))
+    # مجموعة البدائل: إطارات وفهرسها
+    _fbsrc = os.path.join(ROOT, 'assets/fallback')
+    if os.path.isdir(_fbsrc):
+        os.makedirs(os.path.join(DIST, 'assets/fallback'), exist_ok=True)
+        for f in glob.glob(os.path.join(_fbsrc, '*.*')):
+            shutil.copy(f, os.path.join(DIST, 'assets/fallback', os.path.basename(f)))
+    # صور الأخبار التي نزّلناها من المصدر: تُنسخ مع الموقع
+    _wiresrc = os.path.join(ROOT, 'assets/wire')
+    if os.path.isdir(_wiresrc):
+        os.makedirs(os.path.join(DIST, 'assets/wire'), exist_ok=True)
+        for f in glob.glob(os.path.join(_wiresrc, '*.*')):
+            shutil.copy(f, os.path.join(DIST, 'assets/wire', os.path.basename(f)))
     for f in glob.glob(os.path.join(ROOT, 'assets/fonts/*.woff2')):
         shutil.copy(f, os.path.join(DIST, 'assets/fonts', os.path.basename(f)))
     # أسماء مستقرة للأصول: المستودع يخزّن الملفات بأرقام، والموقع يطلب أسماء نظيفة
