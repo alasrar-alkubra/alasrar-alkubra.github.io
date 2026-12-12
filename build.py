@@ -607,6 +607,8 @@ def main():
         b += f'<h1>{e(it["headline"])}</h1>'
         if it['standfirst']:
             b += f'<p class="standfirst">{e(it["standfirst"])}</p>'
+        if it['kind'] != 'video':
+            b += R.article_figure(it)
         b += (f'<div class="byline"><time datetime="{iso(it["dt"])}">{day(it["dt"])} — {clock(it["dt"])}</time>'
               f'<span>المصدر: <a href="{e(it["source_url"])}" rel="nofollow noopener">{e(it["source_name"])}</a></span>'
               f'<span>{("فيديو" if it["kind"] == "video" else "موجز")}</span></div>')
@@ -672,13 +674,19 @@ def main():
             b += '<section class="related"><h2>مواد أخرى في ' + e(SEC_NAME[it['section']]) + '</h2><ul class="wire">'
             b += ''.join(R.item_li(x, NOW) for x in rel_items) + '</ul></section>'
         b += '</article>'
-        img = ('https://i.ytimg.com/vi/%s/hqdefault.jpg' % it['video_id']) if it['kind'] == 'video' else '/assets/asrar-share.jpg'
+        if it['kind'] == 'video':
+            img, og_w, og_h = ('https://i.ytimg.com/vi/%s/hqdefault.jpg' % it['video_id']), 480, 360
+        elif it.get('image'):
+            # صورة الخبر نفسها؛ لا نخترع أبعادها لأنّها من موقع الجهة
+            img, og_w, og_h = it['image'], None, None
+        else:
+            img, og_w, og_h = '/assets/asrar-share.jpg', 1024, 1024
         body_len = sum(len(x) for x in (it.get('body') or []))
         thin_single = len(it.get('src_blocks') or []) < 2 and body_len < 420
         write('news/%s/index.html' % it['slug'],
               R.page(it['headline'] + ' | ' + R.SITE['agency'], (it['standfirst'] or it['headline'])[:155],
                      '/news/%s/' % it['slug'], b, NOW, sections, it['section'],
-                     article_jsonld(it), 'article', img, noindex=thin_single))
+                     article_jsonld(it), 'article', img, noindex=thin_single, og_w=og_w, og_h=og_h))
 
     # صفحات ثابتة
     for key, path in (('about', '/about/'), ('standards', '/standards/'), ('contact', '/contact/')):
