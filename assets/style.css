@@ -566,3 +566,120 @@ footer.site a{color:var(--ink2)}
 .secs2 .home-sec{margin-top:0;margin-bottom:30px}
 @media (max-width:999px){.secs2{grid-template-columns:1fr;gap:0}}
 .bot{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+/* ==========================================================================
+   الأسرار — no-photo treatment (nophoto.css)
+   Replaces a missing photograph with a section-coloured type card.
+   Never an empty box, never an <img>, never a grey placeholder.
+   ========================================================================== */
+
+.tc{
+  --tc:#1F3B57;                       /* section colour, overridden by data-section */
+  position:relative; overflow:hidden; isolation:isolate;
+  display:flex; flex-direction:column;
+  background:var(--tc); color:#F7F3EA;
+  padding:16px 18px;
+  clip-path:polygon(0 0,100% 0,100% 100%,26px 100%,0 calc(100% - 26px));
+}
+.tc::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(152deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 42%,rgba(0,0,0,.26) 100%)}
+.tc::after{content:"";position:absolute;inset:9px;pointer-events:none;
+  border:1px solid rgba(255,255,255,.16);
+  clip-path:polygon(0 0,100% 0,100% 100%,14px 100%,0 calc(100% - 14px))}
+
+.tc__mark{position:absolute;top:24px;left:26px;width:56px;height:auto;z-index:1;opacity:.95}
+.tc__top{position:relative;z-index:1;display:flex;align-items:baseline;gap:9px}
+.tc__sec{position:relative;z-index:1;font-size:12px;font-weight:700;line-height:1;
+  color:rgba(247,243,234,.82)}
+.tc__top .tc__time:before{content:"·";margin-left:6px;color:rgba(247,243,234,.45)}
+.tc__body{position:relative;z-index:1;display:flex;flex-direction:column;flex:1;min-height:0}
+.tc__h{margin:0;font-weight:800;color:#FCF9F3;font-size:34px;line-height:1.22;
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.tc__dek{margin:16px 0 0;font-size:15px;line-height:1.65;color:rgba(247,243,234,.74);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tc__foot{display:flex;align-items:center;justify-content:flex-start;gap:12px;margin-top:auto;padding-top:16px}
+.tc__rule{display:block;width:36px;height:2px;background:#C9971A;flex:none}
+.tc__time{font-size:11.5px;font-weight:400;color:rgba(247,243,234,.72)}
+
+/* ---- section palette: deep and muted, cream type stays above 7:1 ---- */
+.tc[data-section="news"]{--tc:#1F3B57}
+.tc[data-section="world"]{--tc:#3E2C4E}
+.tc[data-section="economy"]{--tc:#17503B}
+.tc[data-section="governorates"]{--tc:#6B3A1E}
+.tc[data-section="crime"]{--tc:#571E22}
+.tc[data-section="sport"]{--tc:#12424F}
+.tc[data-section="culture"]{--tc:#4B3A24}
+.tc[data-section="file"]{--tc:#4E3D1C}
+.tc[data-section="video"]{--tc:#24242F}
+.tc:not([data-section]),.tc[data-section="default"]{--tc:#1F3B57}
+
+/* ---- lead: replaces the big photo AND the headline ---- */
+.tc--lead{min-height:420px;padding:28px 32px}
+.tc--lead .tc__body{margin-top:24px}
+.tc--lead .tc__foot{border-top:1px solid rgba(255,255,255,.14);padding-top:16px}
+.tc--lead .tc__h{font-size:50px;line-height:1.16;max-width:96%;-webkit-line-clamp:4}
+.tc--lead .tc__sec{font-size:13px}
+.tc--lead .tc__rule{width:44px}
+
+/* ---- four-card row: the card carries its own headline and time ---- */
+.tc--card{min-height:252px;padding:15px 17px 20px}
+.tc--card .tc__mark{top:14px;left:15px;width:34px}
+.tc--card .tc__body{margin-top:auto;flex:0 0 auto;justify-content:flex-end}
+.tc--card .tc__h{font-size:17px;line-height:1.45;-webkit-line-clamp:4}
+.tc--card .tc__sec{font-size:11.5px}
+.tc--card .tc__rule{width:26px}
+.tc--card .tc__time{font-size:10.5px;color:rgba(247,243,234,.62)}
+.tc--card .tc__rule{margin-bottom:13px}
+.tc--card .tc__foot{padding-top:0;border:0}
+
+/* ---- rail thumbnail: headline sits beside it, so label and rule only ---- */
+.tc--rail{min-height:88px;padding:10px 11px}
+.tc--rail::after{display:none}
+.tc--rail .tc__mark{display:none}
+.tc--rail .tc__sec{font-size:10px}
+.tc--rail .tc__rule{width:16px}
+.tc--rail .tc__foot{margin-top:auto;padding-top:8px}
+
+/* ---- three-across row ---- */
+.tc--row3{min-height:196px;padding:18px 20px}
+.tc--row3 .tc__sec{font-size:12.5px}
+.tc--row3 .tc__h{font-size:22px;line-height:1.35}
+
+/* ---- phone: 390px ---- */
+@media (max-width:480px){
+  .tc--lead{min-height:212px;padding:18px 20px}
+  .tc--lead .tc__body{margin-top:14px}
+  .tc--lead .tc__h{font-size:24px;line-height:1.3;max-width:100%;-webkit-line-clamp:4}
+  .tc--lead .tc__sec{font-size:11.5px}
+  .tc--lead .tc__rule{width:30px}
+  .tc--lead .tc__mark{top:16px;left:18px;width:38px}
+  .tc--card{min-height:150px;padding:12px 14px}
+  .tc--card .tc__h{font-size:14.5px;line-height:1.42}
+  .tc--rail{min-height:68px;padding:7px 9px}
+  .tc--rail .tc__sec{font-size:9px}
+  .tc--rail .tc__rule{width:12px}
+}
+/* موصلات: البطاقة داخل خانات الصور القديمة */
+.cell-thumb--tc,.row-thumb--tc{padding:0;border:0;background:none;overflow:visible}
+.cell-thumb--tc .tc,.row-thumb--tc .tc{width:100%;height:100%;min-height:0;padding:9px 10px;clip-path:none}
+.cell-thumb--tc .tc__sec,.row-thumb--tc .tc__sec{font-size:10.5px}
+.cell-thumb--tc .tc__foot,.row-thumb--tc .tc__foot{padding-top:6px}
+.hero-media--tile{background:none}
+.hero-slide--tile .tc{min-height:420px}
+.card--tile .card-tile{display:block;text-decoration:none}
+.card--tile .tc{min-height:252px}
+.art-tile{margin:0 0 18px}
+.art-tile .tc{min-height:84px;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.art-tile .tc__foot{margin:0;padding:0}
+@media (max-width:480px){
+  .hero-slide--tile .tc{min-height:212px}
+  .card--tile .tc{min-height:150px}
+}
+/* الختم داخل البطاقة: لا يرث قواعد صور الشريط */
+.tc .tc__mark,.hero-media .tc__mark,.card-media .tc__mark{
+  position:absolute;top:24px;left:26px;width:56px;height:auto;max-width:none;aspect-ratio:auto;
+  object-fit:contain;border:0;opacity:.95;z-index:1}
+.tc--card .tc__mark{top:14px;left:15px;width:34px}
+.tc--rail .tc__mark{display:none}
+@media (max-width:480px){.tc--lead .tc__mark{top:16px;left:18px;width:38px}}
+.hero-media--tile{display:block}
+.hero-media--tile .tc{width:100%}
