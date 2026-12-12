@@ -10,7 +10,7 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: pages
+  group: refresh-pages
   cancel-in-progress: false
 jobs:
   build:
@@ -30,13 +30,18 @@ jobs:
             git config user.name "alasrar-wire-bot"
             git config user.email "actions@users.noreply.github.com"
             git add content/
-            git commit -m "archive: keep story pages [skip ci]"
+            git commit -m "archive: keep story pages [skip ci]" || true
             ok=0
             for i in 1 2 3; do
-              if git pull --rebase --autostash origin main && git push; then ok=1; break; fi
-              echo "archive push attempt $i failed"
-              git rebase --abort 2>/dev/null || true
-              sleep 5
+              if git push; then ok=1; break; fi
+              echo "push rejected (attempt $i): merging main instead of rebasing"
+              git fetch -q origin main
+              python3 build.py --merge-content
+              git reset -q --soft origin/main
+              git add content/
+              if git diff --cached --quiet; then ok=1; break; fi
+              git commit -m "archive: keep story pages [skip ci]"
+              sleep 3
             done
             test "$ok" = 1
           fi
