@@ -743,6 +743,10 @@ SUBJ_AR = {'رياح': 'wind', 'توربين': 'turbines', 'حاويات': 'cont
 EVENT_AR = ('قتيل', 'قتلى', 'مقتل', 'انفجار', 'حادث', 'مباراة', 'يفوز', 'فوز', 'محاكمة',
             'انتخابات', 'جنازة', 'هجوم', 'إطلاق نار', 'حريق', 'غرق', 'زلزال',
             'اعتداء', 'اشتباك', 'إعدام')
+SEC_TAG = {'siyasa': ['politics'], 'iqtisad': ['politics', 'energy'], 'riyada': ['sport'],
+           'teknologia': ['media'], 'fan': ['media'], 'misr': ['city'], 'hawadeth': ['city'],
+           'mohafazat': ['city'], 'tarikh': ['heritage'], 'alami': ['politics'],
+           'arabi': ['politics'], 'sihha': ['city'], 'akhbar': ['city']}
 SEC_EN = {'misr': 'cities', 'hawadeth': 'cities', 'mohafazat': 'cities', 'siyasa': 'politics',
           'iqtisad': 'economy', 'riyada': 'sport', 'arabi': 'politics', 'alami': 'world',
           'teknologia': 'media', 'sihha': 'health', 'fan': 'culture', 'tarikh': 'heritage',
@@ -753,6 +757,7 @@ def fb_matcher():
     if _FB['m'] is None:
         sys.path.insert(0, FB_DIR)
         import match as _M
+        _M.THRESHOLD = 3  # مطابقة شيء واحد واضح تكفي؛ الإطار لا يعارض الخبر
         _FB['m'] = _M.Matcher(os.path.join(FB_DIR, 'index.json'))
     return _FB['m']
 
@@ -776,6 +781,9 @@ def story_fields(it):
     for k, v in SUBJ_AR.items():
         if k in text and v not in tags:
             tags.append(v)
+    # لا وسم موضوعي؟ نستعمل موضوع القسم حين يكون الإطار لا يدّعي مكانًا
+    if not tags:
+        tags = SEC_TAG.get(it.get('section') or '', [])
     kind = 'event' if any(w in text for w in EVENT_AR) else 'object'
     return {'title': it.get('headline') or '', 'country': country, 'place': place,
             'tags': tags, 'section': SEC_EN.get(it.get('section') or '', ''),
@@ -791,7 +799,7 @@ def pick_fallback(it, used):
         return SEAL_FRAME
     if res.get('action') == 'frame':
         used.add(res['id'])
-        return {'id': res['id'], 'file': '/assets/fallback/' + res['file']}
+        return {'id': res['id'], 'file': '/assets/fallback/' + os.path.basename(res['file'])}
     return SEAL_FRAME
 
 
