@@ -697,8 +697,13 @@ SUBJECT_WORDS = {
     'برلمان': 'parliament', 'حكومة': 'government', 'قمة': 'parliament', 'وزراء': 'government',
 }
 
+# موضوعات عامة لا تصلح أساسًا لاختيار صورة: مبنى حكومي لا يصلح لخبر عن مصنع
+GENERIC_SUBJECTS = {'government', 'parliament', 'city'}
+SPECIFIC_SUBJECTS = {v for v in SUBJECT_WORDS.values() if v not in GENERIC_SUBJECTS}
+NEUTRAL_FRAME = {'id': 'neutral', 'file': '/assets/lib/neutral.jpg', 'section': 'any', 'subjects': []}
 
-def pick_frame(it, used):
+
+def pick_frame(it, used, lead=False):
     """إطار من المكتبة: القسم، ثم الموضوع، ولا تكرار في الصفحة."""
     if not IMG_LIB['frames']:
         # احتياطي: الملفات الموجودة في assets/lib نفسها، بلا فهرس
@@ -711,33 +716,47 @@ def pick_frame(it, used):
         IMG_LIB['exclude'] = set(IMG_LIB['exclude']) | {'P13', 'P19'}
     frames = [f for f in IMG_LIB['frames'] if f['id'] not in IMG_LIB['exclude']]
     if not frames:
-        return None
+        return NEUTRAL_FRAME
     sec = IMG_LIB['section_map'].get(it.get('section') or '', 'world')
     pool = [f for f in frames if f['section'] == sec] or frames
     text = (it.get('headline') or '') + ' ' + (it.get('standfirst') or '')
-    want = {v for k, v in SUBJECT_WORDS.items() if k in text}
-    cands = [f for f in pool if want & set(f.get('subjects') or [])] or pool
-    fresh = [f for f in cands if f['id'] not in used]
+    # الموضوع الخاص (بلد، حدث، شيء) يتقدّم على القسم؛ الكلمات العامة لا تُحسب مطابقة
+    want = {v for k, v in SUBJECT_WORDS.items() if k in text} & SPECIFIC_SUBJECTS
+    cands = [f for f in frames if want & set(f.get('subjects') or [])]
+    if lead and not cands:
+        # لا مطابقة للموضوع: البلد نفسه يجوز، وإلا إطار محايد بدل صورة لا تخصّ الخبر
+        same_country = [f for f in frames if f['section'] == sec and sec != 'world'] if sec != 'world' else []
+        return (same_country or [NEUTRAL_FRAME])[0]
+    fresh = [f for f in (cands or pool) if f['id'] not in used]
     if not fresh:
-        fresh = [f for f in frames if f['id'] not in used]
+        fresh = [f for f in pool if f['id'] not in used]
     if not fresh:
-        return None  # نفدت الإطارات: صورة واحدة لا تتكرر لقصة أخرى
+        fresh = cands or pool  # إعادة إطار القسم أفضل من خانة فارغة
+    if not fresh:
+        return NEUTRAL_FRAME  # لا خانة فارغة أبدًا
     pick = fresh[0]
     used.add(pick['id'])
     return pick
+
+
+def set_lead_image(it):
+    """الخبر الأول: صورة بموضوعه نفسه، وإلا إطار محايد. لا صورة من قسم آخر بلا سبب."""
+    if not IMG_LIB['frames'] or it is None:
+        return
+    frame = pick_frame(it, set(), lead=True)
+    it['image'] = frame['file']
+    it['img_caption'] = 'صورة توضيحية'
+    it['img_local'] = True
 
 
 def apply_images(seq):
     used = set()
     for it in seq:
         frame = pick_frame(it, used)
-        if frame:
-            it['image'] = frame['file']
-            it['img_caption'] = 'صورة توضيحية'
-            it['img_local'] = True
-        else:
-            it['image'] = None
-            it['img_caption'] = ''
+        frame = frame or NEUTRAL_FRAME
+        it['image'] = frame['file']
+        it['img_caption'] = 'صورة توضيحية'
+        it['img_local'] = True
 
 
 def apply_editorial(items, older):
@@ -1034,6 +1053,9 @@ def main():
     _front = next((i for i in list(items) + list(older) if 'front' in (i.get('ed_slots') or [])), None)
     if _front is not None:
         hero_items = ([_front] + [x for x in hero_items if x['id'] != _front['id']])[0:5]
+    # صورة الخبر الأول تُختار بموضوعه: بلد أو حدث أو شيء، وإلا إطار محايد
+    if hero_items:
+        set_lead_image(hero_items[0])
     rest = [i for i in pool if i['id'] not in {x['id'] for x in hero_items}]
     secondary = rest[0:4]
     used = {i['id'] for i in hero_items} | {i['id'] for i in secondary}
