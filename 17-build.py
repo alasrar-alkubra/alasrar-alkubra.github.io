@@ -550,20 +550,26 @@ def load_editorial():
     except Exception:
         EDIT_STATE['state'] = 'unreadable'
         return {}
-    slots = {}
+    rows = []
+    seen = set()
     for e in entries:
         try:
             slot = str(e.get('slot') or '').strip()
             slug = str(e.get('slug') or '').strip()
-            if not slot or not slug or slot in slots:
+            if not slot or not slug:
                 continue
-            slots[slot] = {'slug': slug,
-                           'headline': str(e.get('headline') or '').strip(),
-                           'standfirst': str(e.get('standfirst') or '').strip()}
+            key = (slot, slug)
+            if key in seen:
+                continue
+            seen.add(key)
+            rows.append({'slot': slot, 'slug': slug,
+                         'id': str(e.get('id') or '').strip(),
+                         'headline': str(e.get('headline') or '').strip(),
+                         'standfirst': str(e.get('standfirst') or '').strip()})
         except Exception:
             continue
     EDIT_STATE['state'] = 'ok'
-    return slots
+    return rows
 
 
 RULES = os.path.join(ROOT, 'content/editorial-rules.json')
@@ -614,10 +620,16 @@ def apply_editorial(items, older):
             if sl and sl not in known:
                 known[sl] = it
         report = []
-        for slot in sorted(slots):
-            e = slots[slot]
+        for e in slots:
+            slot = e['slot']
             slug = e['slug']
-            it = by_slug.get(slug)
+            it = by_slug.get(slug) or known.get(slug)
+            if it is not None and (NOW - it['dt']).total_seconds() > EDITORIAL_MAX_AGE:
+                report.append({'slot': slot, 'slug': slug, 'status': 'fell_back',
+                               'reason': 'story older than the freshness window'})
+                continue
+            if it is not None and not any(x is it for x in items):
+                items.append(it)
             if it is None:
                 reason = 'story archived, not in the current wire' if slug in known else 'slug not in this build'
                 report.append({'slot': slot, 'slug': slug, 'status': 'fell_back', 'reason': reason})
@@ -708,21 +720,16 @@ def main():
     load_rules()
     apply_editorial(items, older)
     if EDITORIAL_ONLY:
-        # كل ما لا نصّ لنا فيه يخرج من الصفحة، ولا يُعرض نص من الخلاصة
-        keep = {it['id'] for it in items if it.get('ed_slots')}
-        items = [it for it in items if it['id'] in keep]
-        older = [it for it in older if it['id'] in keep]
+        # السحب والبناء كما هما: كل خبر في الموجة له صفحته. العرض وحده يقتصر على ما كتبناه
         for it in items + older:
-            it['body'] = []
-            it['src_blocks'] = []
-            it['sources'] = []
-            it['body_chars'] = 0
+            it['edited'] = bool(it.get('ed_slots'))
+    shown = [it for it in items if it.get('edited')] or list(items)
     sections = {}
-    for it in items:
+    for it in shown:
         sections.setdefault(it['section'], []).append(it)
     counts = {s: len(v) for s, v in sections.items()}
     fresh_cut = NOW - datetime.timedelta(hours=8)
-    fresh = [i for i in items if i['dt'] >= fresh_cut]
+    fresh = [i for i in shown if i['dt'] >= fresh_cut]
     # بصمة المحتوى: لا ننشر إلا إذا تغيّر الخبر فعلاً
     srcs = ['build.py', 'gen/data.py', 'gen/render.py', 'assets/style.css', 'assets/app.js',
             'content/pages.json', 'content/curated.json']
@@ -762,6 +769,9 @@ def main():
              'newest': iso(items[0]['dt']) if items else '',
              'feeds': feed_health, 'quiet_feeds': sorted(quiet),
              'skipped_feeds': list(SKIPPED_FEEDS),
+             'wire': [{'slug': i.get('slug'), 'section': i.get('section'), 'dt': iso(i['dt']),
+                       'title': i.get('headline'), 'source': i.get('source_name'),
+                       'edited': bool(i.get('ed_slots'))} for i in items],
              'editorial': {'state': EDIT_STATE['state'], 'applied': list(EDIT_STATE['applied']),
                            'slots': list(EDIT_STATE['slots'])},
              'editorial_rules': {'state': RULES_STATE['state'], 'section_order': list(RULES_STATE['section_order']),
@@ -800,9 +810,9 @@ def main():
 
     # الرئيسية: خبر أول، أربعة ثانوية، ثم ثلاثة أقسام فقط بست مواد لكل قسم
     today = NOW.date()
-    pool = [i for i in items if i['dt'].date() == today]
+    pool = [i for i in items if i.get('edited')] or [i for i in items if i['dt'].date() == today]
     if len(pool) < 12:
-        pool = [i for i in items if (NOW - i['dt']).total_seconds() <= 24 * 3600] or items
+        pool = pool or [i for i in items if (NOW - i['dt']).total_seconds() <= 24 * 3600] or items
     pool = sorted(pool, key=lambda x: x['dt'], reverse=True)
     # الشريط الأول لا يقبل مادة بلا قسم: الخبر الأول في البوابة يحمل دائمًا وسم قسمه
     # الخبر الأول لا يكون مادة بلا رابط مصدر حقيقي، ولا فيديو من إنتاجنا
@@ -820,14 +830,14 @@ def main():
     used = {i['id'] for i in hero_items} | {i['id'] for i in secondary}
     home_blocks = []
     for slug in (RULES_STATE['section_order'] or ['misr', 'arabi', 'mohafazat', 'hawadeth', 'fan', 'alami']):
-        lst = egypt_items(items) if slug == 'misr' else sections.get(slug, [])
+        lst = egypt_items(shown) if slug == 'misr' else sections.get(slug, [])
         picks = [i for i in sorted(lst, key=lambda x: x['dt'], reverse=True) if i['id'] not in used][:6]
         if not picks:
             continue
         used |= {i['id'] for i in picks}
         home_blocks.append((slug, picks))
     # الأكثر قراءة: عدد المصادر التي حملت الخبر، وهو رقم من عندنا لا من عند غيرنا
-    multi = [i for i in items if len(i.get('src_all') or []) > 1]
+    multi = [i for i in shown if len(i.get('src_all') or []) > 1]
     most = sorted(multi, key=lambda x: (-len(x['src_all']), x['dt']))[:6]
     ticker = [i for i in fresh if i['id'] not in used][:5]
     body = R.urgent_strip(ticker, NOW)
@@ -854,7 +864,7 @@ def main():
     # الأقسام
     PER = 20
     for slug, name in R.NAV:
-        lst = egypt_items(items) if slug == 'misr' else sections.get(slug, [])
+        lst = egypt_items(shown) if slug == 'misr' else sections.get(slug, [])
         _ed = next((i for i in items if ('section:' + slug) in (i.get('ed_slots') or [])), None)
         if _ed is not None:
             lst = [_ed] + [x for x in lst if x['id'] != _ed['id']]
@@ -903,6 +913,18 @@ def main():
 
     # صفحات المواد
     for it in items + older:
+        if EDITORIAL_ONLY and not it.get('edited'):
+            # الرابط يبقى صالحًا، لكن لا يُعرض نص غيرنا: صفحة قصيرة بلا فهرسة
+            mb = ('<div class="page"><div class="kicker">' + e(SEC_NAME[it['section']]) + '</div>'
+                  '<img src="/assets/10-al-asrar-logo-phone-3x.png" alt="الأسرار" width="131" height="62">'
+                  '<h1>خبر قيد الكتابة</h1>'
+                  '<p class="lede-p">وصل هذا الخبر إلى غرفة الأخبار ولم نكتبه بصياغتنا بعد. '
+                  'لا نعرض على هذا الموقع نصًّا من غيرنا، وسيظهر هنا حين يُكتب.</p>'
+                  '<p><a href="/">العودة إلى الصفحة الرئيسية</a></p></div>')
+            write('news/%s/index.html' % it['slug'],
+                  R.page('خبر قيد الكتابة | ' + R.SITE['agency'], 'خبر لم يُكتب بعد.',
+                         '/news/%s/' % it['slug'], mb, NOW, sections, it['section'], '', noindex=True))
+            continue
         rel_items = [x for x in sections.get(it['section'], []) if x['id'] != it['id']][:4]
         b = f'<article class="article"><div class="crumbs"><a href="/">الرئيسية</a><span>/</span><a href="/section/{it["section"]}/">{e(SEC_NAME[it["section"]])}</a></div>'
         b += f'<h1>{e(it["headline"])}</h1>'
@@ -1026,7 +1048,7 @@ def main():
         f'<item><title>{e(i["headline"])}</title><link>{BASE}/news/{i["slug"]}/</link>'
         f'<guid isPermaLink="true">{BASE}/news/{i["slug"]}/</guid><pubDate>{rfc(i["dt"])}</pubDate>'
         f'<category>{e(SEC_NAME[i["section"]])}</category><description>{e(i["standfirst"])}</description></item>'
-        for i in items[:40])
+        for i in [x for x in items if x.get('edited')][:40])
     write('feed.xml', f'''<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>{e(R.SITE["agency"])}</title><link>{BASE}/</link><description>{e(R.SITE["desc"])}</description>
@@ -1036,7 +1058,7 @@ def main():
     # sitemap + robots
     urls = [('/', NOW, 'hourly', '1.0'), ('/urgent/', NOW, 'hourly', '0.9')]
     urls += [('/section/%s/' % s, NOW, 'hourly', '0.8') for s in sections]
-    urls += [('/news/%s/' % i['slug'], i['dt'], 'daily', '0.7') for i in items + older]
+    urls += [('/news/%s/' % i['slug'], i['dt'], 'daily', '0.7') for i in items + older if i.get('edited')]
     urls += [('/about/', NOW, 'monthly', '0.5'), ('/standards/', NOW, 'monthly', '0.5'),
              ('/corrections/', NOW, 'weekly', '0.5'), ('/contact/', NOW, 'monthly', '0.4')]
     sm = ''.join(f'<url><loc>{BASE}{p}</loc><lastmod>{d.strftime("%Y-%m-%d")}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>'
