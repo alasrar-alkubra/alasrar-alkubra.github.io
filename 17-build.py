@@ -1220,19 +1220,47 @@ def main():
     # الأكثر قراءة: عدد المصادر التي حملت الخبر، وهو رقم من عندنا لا من عند غيرنا
     multi = [i for i in shown if len(i.get('src_all') or []) > 1]
     most = sorted(multi, key=lambda x: (-len(x['src_all']), x['dt']))[:6]
-    ticker = [i for i in fresh if i['id'] not in used][:5]
+    ticker = [i for i in fresh if i['id'] not in used][:5] or [i for i in items if i['id'] not in used][:3] or items[:3]
     body = R.urgent_strip(ticker, NOW)
     body += '<div class="cols"><div class="lede">' + R.hero(hero_items, NOW)
-    body += R.grid(secondary, NOW)
+    body += R.grid(secondary, NOW) + '</div></div>'
+    # أحدث الأخبار: أربع بطاقات في صف واحد
+    cards = rest[4:8]
+    if cards:
+        body += ('<section class="latest"><div class="sec-bar"><h2><a href="/urgent/">أحدث الأخبار</a></h2>'
+                 '<a class="sec-more" href="/urgent/">كل الأخبار</a></div><div class="cards4">'
+                 + ''.join(R.card(i, NOW) for i in cards) + '</div></section>')
+    body += '<div class="secs2">'
     for slug, picks in home_blocks:
         body += (f'<section class="home-sec"><div class="sec-bar"><h2><a href="/section/{slug}/">{e(SEC_NAME[slug])}</a></h2>'
                  f'<a class="sec-more" href="/section/{slug}/">كل أخبار {e(SEC_NAME[slug])}</a></div>'
                  '<ul class="wire">' + ''.join(R.item_li(i, NOW, i['dt'] >= fresh_cut) for i in picks) + '</ul></section>')
-    if most:
-        body += ('<section class="home-sec most"><div class="sec-bar"><h2>الأكثر تغطية</h2>'
-                 '<span class="sec-more">عدد المصادر التي حملت الخبر</span></div><ul class="wire">'
-                 + ''.join(R.item_li(i, NOW, i['dt'] >= fresh_cut) for i in most) + '</ul></section>')
-    body += '</div></div>'
+    body += '</div>'
+    # الشريط السفلي: خاص بالأسرار، وبطاقة فيديو، والأكثر قراءة
+    excl = [i for i in shown if i.get('own')][:4]
+    excl_title = 'خاص بالأسرار'
+    if len(excl) < 3:
+        excl = shown[:4]
+        excl_title = 'ملف الأسرار'
+    vid = next((i for i in shown if i['kind'] == 'video' and i.get('image')), None)
+    if excl or vid or most:
+        bot = '<section class="bot">'
+        if excl:
+            bot += ('<div class="excl"><h2>' + excl_title + '</h2>'
+                    + ''.join(f'<a class="it" href="/news/{i["slug"]}/">{e(i["headline"])}</a>' for i in excl)
+                    + '</div>')
+        if vid:
+            bot += (f'<div class="vid"><a class="vid-media" href="/news/{vid["slug"]}/">'
+                    f'<img src="{e(vid["image"])}" alt="" width="800" height="450" loading="lazy" referrerpolicy="no-referrer">'
+                    f'<span class="sc"></span><span class="play">▶</span></a>'
+                    f'<a class="vid-cap" href="/news/{vid["slug"]}/">{e(vid["headline"])}</a></div>')
+        if most:
+            bot += ('<div class="most"><h2>الأكثر قراءة</h2><ol>'
+                    + ''.join(f'<li><span class="n">{R.ar(n + 1)}</span><a class="t" href="/news/{i["slug"]}/">'
+                              f'{e(i["headline"])}</a></li>' for n, i in enumerate(most[:4]))
+                    + '</ol></div>')
+        bot += '</section>'
+        body += bot
     write('index.html', R.page(R.SITE['agency'] + ' — أخبار بوقتها', R.SITE['desc'], '/', body, NOW, sections, '', org_jsonld()))
 
     # عاجل
