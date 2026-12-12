@@ -514,6 +514,119 @@ def merge_archive(items):
     return older
 
 
+# ---------------- طبقة تحرير اختيارية ----------------
+# content/editorial.json: عنوان وصفي لكل خانة. غيابه أو تلفه أو قدمه لا يوقف البناء.
+EDITORIAL = os.path.join(ROOT, 'content/editorial.json')
+EDITORIAL_MAX_AGE = 12 * 3600
+EDIT_STATE = {'state': 'absent', 'applied': []}
+
+
+def load_editorial():
+    try:
+        raw = json.load(open(EDITORIAL, encoding='utf-8'))
+    except FileNotFoundError:
+        EDIT_STATE['state'] = 'absent'
+        return {}
+    except Exception:
+        EDIT_STATE['state'] = 'unreadable'
+        return {}
+    try:
+        gen = raw.get('generated_at')
+        if gen:
+            g = datetime.datetime.fromisoformat(str(gen).replace('Z', '+00:00'))
+            if g.tzinfo is None:
+                g = g.replace(tzinfo=D.TZ)
+            age = (NOW - g.astimezone(D.TZ)).total_seconds()
+            if age > EDITORIAL_MAX_AGE:
+                EDIT_STATE['state'] = 'stale'
+                return {}
+            if age < -600:
+                EDIT_STATE['state'] = 'future'
+                return {}
+        entries = raw.get('entries')
+        if not isinstance(entries, list):
+            EDIT_STATE['state'] = 'no entries'
+            return {}
+    except Exception:
+        EDIT_STATE['state'] = 'unreadable'
+        return {}
+    slots = {}
+    for e in entries:
+        try:
+            slot = str(e.get('slot') or '').strip()
+            slug = str(e.get('slug') or '').strip()
+            if not slot or not slug or slot in slots:
+                continue
+            slots[slot] = {'slug': slug,
+                           'headline': str(e.get('headline') or '').strip(),
+                           'standfirst': str(e.get('standfirst') or '').strip()}
+        except Exception:
+            continue
+    EDIT_STATE['state'] = 'ok'
+    return slots
+
+
+RULES = os.path.join(ROOT, 'content/editorial-rules.json')
+RULES_STATE = {'state': 'absent', 'section_order': [], 'min_sources': 1}
+
+
+def load_rules():
+    """قواعد المحرر الدائمة: تُطبَّق الأجزاء القابلة للتنفيذ، والباقي إرشادي."""
+    try:
+        raw = json.load(open(RULES, encoding='utf-8'))
+    except FileNotFoundError:
+        RULES_STATE['state'] = 'absent'
+        return
+    except Exception:
+        RULES_STATE['state'] = 'unreadable'
+        return
+    try:
+        order = raw.get('section_order') or []
+        if isinstance(order, list):
+            RULES_STATE['section_order'] = [str(x).strip() for x in order
+                                            if str(x).strip() in SEC_NAME]
+        gate = raw.get('gate') or {}
+        ms = gate.get('min_sources') if isinstance(gate, dict) else None
+        if isinstance(ms, int) and 1 <= ms <= 4:
+            RULES_STATE['min_sources'] = ms
+        RULES_STATE['state'] = 'ok'
+    except Exception:
+        RULES_STATE['state'] = 'unreadable'
+
+
+def apply_editorial(items, older):
+    """يطبّق الخانات التي يقابلها خبر في هذا البناء فقط، ويترك الباقي كما هو."""
+    try:
+        slots = load_editorial()
+        if not slots:
+            return
+        by_slug = {}
+        for it in items:
+            sl = it.get('slug')
+            if sl and sl not in by_slug:
+                by_slug[sl] = it
+        # لا نطبّق نصف طبعة: إن غاب خبر من الموجة الحالية أو لم يكن في قسمه نعود
+        # كاملين إلى الاختيار الآلي، بدل خانة تبقى فارغة على الصفحة
+        for slot, e in slots.items():
+            it = by_slug.get(e['slug'])
+            if it is None or (slot.startswith('section:') and it.get('section') != slot.split(':', 1)[1]):
+                EDIT_STATE['state'] = 'unknown slug'
+                return
+        for slot in sorted(slots):
+            e = slots[slot]
+            it = by_slug[e['slug']]
+            if e['headline']:
+                it['headline'] = e['headline']
+            if e['standfirst']:
+                it['standfirst'] = e['standfirst']
+            it['ed_slots'] = sorted(set(it.get('ed_slots') or []) | {slot})
+            EDIT_STATE['applied'].append(slot)
+    except Exception as exc:
+        print('editorial skipped:', exc, file=sys.stderr)
+        EDIT_STATE['state'] = 'error'
+        EDIT_STATE['applied'] = []
+
+
 def article_jsonld(it):
     url = BASE + '/news/' + it['slug'] + '/'
     img = ('https://i.ytimg.com/vi/%s/maxresdefault.jpg' % it['video_id']) if it['kind'] == 'video' else BASE + '/assets/asrar-share.jpg'
@@ -577,6 +690,8 @@ def main():
     except Exception as exc:
         print('image cache save failed', exc, file=sys.stderr)
     older = merge_archive(items)
+    load_rules()
+    apply_editorial(items, older)
     sections = {}
     for it in items:
         sections.setdefault(it['section'], []).append(it)
@@ -621,7 +736,10 @@ def main():
     state = {'hash': digest, 'last_change': iso(last_change), 'checked': iso(NOW), 'items': len(items),
              'newest': iso(items[0]['dt']) if items else '',
              'feeds': feed_health, 'quiet_feeds': sorted(quiet),
-             'skipped_feeds': list(SKIPPED_FEEDS)}
+             'skipped_feeds': list(SKIPPED_FEEDS),
+             'editorial': {'state': EDIT_STATE['state'], 'applied': list(EDIT_STATE['applied'])},
+             'editorial_rules': {'state': RULES_STATE['state'], 'section_order': list(RULES_STATE['section_order']),
+                                 'min_sources': RULES_STATE['min_sources']}}
 
     if check:
         print('source:', wire_file()[0], 'items:', len(items))
@@ -668,14 +786,20 @@ def main():
     pool = sorted(pool, key=lambda x: x['dt'], reverse=True)
     # الشريط الأول لا يقبل مادة بلا قسم: الخبر الأول في البوابة يحمل دائمًا وسم قسمه
     # الخبر الأول لا يكون مادة بلا رابط مصدر حقيقي، ولا فيديو من إنتاجنا
-    lead_ok = [i for i in pool if not i.get('gn_unresolved') and not i.get('own')]
+    _min = RULES_STATE['min_sources']
+    lead_ok = [i for i in pool if not i.get('gn_unresolved') and not i.get('own')
+               and len(i.get('src_all') or []) >= _min]
     labeled = [i for i in lead_ok if i['section'] != 'akhbar']
     hero_items = (labeled or lead_ok or pool)[0:5]
+    # الخانة التحريرية: الخبر الذي اختاره المحرر أولًا، وباقي الشرائح كما هي
+    _front = next((i for i in list(items) + list(older) if 'front' in (i.get('ed_slots') or [])), None)
+    if _front is not None:
+        hero_items = ([_front] + [x for x in hero_items if x['id'] != _front['id']])[0:5]
     rest = [i for i in pool if i['id'] not in {x['id'] for x in hero_items}]
     secondary = rest[0:4]
     used = {i['id'] for i in hero_items} | {i['id'] for i in secondary}
     home_blocks = []
-    for slug in ('misr', 'arabi', 'mohafazat', 'hawadeth', 'fan', 'alami'):
+    for slug in (RULES_STATE['section_order'] or ['misr', 'arabi', 'mohafazat', 'hawadeth', 'fan', 'alami']):
         lst = egypt_items(items) if slug == 'misr' else sections.get(slug, [])
         picks = [i for i in sorted(lst, key=lambda x: x['dt'], reverse=True) if i['id'] not in used][:6]
         if not picks:
@@ -713,6 +837,9 @@ def main():
     PER = 20
     for slug, name in R.NAV:
         lst = egypt_items(items) if slug == 'misr' else sections.get(slug, [])
+        _ed = next((i for i in lst if ('section:' + slug) in (i.get('ed_slots') or [])), None)
+        if _ed is not None:
+            lst = [_ed] + [x for x in lst if x['id'] != _ed['id']]
         desc = pages['sections'][slug]['desc']
         n_pages = max(1, (len(lst) + PER - 1) // PER)
         for pnum in range(1, n_pages + 1):
