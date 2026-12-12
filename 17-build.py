@@ -550,20 +550,26 @@ def load_editorial():
     except Exception:
         EDIT_STATE['state'] = 'unreadable'
         return {}
-    slots = {}
+    rows = []
+    seen = set()
     for e in entries:
         try:
             slot = str(e.get('slot') or '').strip()
             slug = str(e.get('slug') or '').strip()
-            if not slot or not slug or slot in slots:
+            if not slot or not slug:
                 continue
-            slots[slot] = {'slug': slug,
-                           'headline': str(e.get('headline') or '').strip(),
-                           'standfirst': str(e.get('standfirst') or '').strip()}
+            key = (slot, slug)
+            if key in seen:
+                continue
+            seen.add(key)
+            rows.append({'slot': slot, 'slug': slug,
+                         'id': str(e.get('id') or '').strip(),
+                         'headline': str(e.get('headline') or '').strip(),
+                         'standfirst': str(e.get('standfirst') or '').strip()})
         except Exception:
             continue
     EDIT_STATE['state'] = 'ok'
-    return slots
+    return rows
 
 
 RULES = os.path.join(ROOT, 'content/editorial-rules.json')
@@ -614,10 +620,14 @@ def apply_editorial(items, older):
             if sl and sl not in known:
                 known[sl] = it
         report = []
-        for slot in sorted(slots):
-            e = slots[slot]
+        for e in slots:
+            slot = e['slot']
             slug = e['slug']
             it = by_slug.get(slug) or known.get(slug)
+            if it is not None and (NOW - it['dt']).total_seconds() > EDITORIAL_MAX_AGE:
+                report.append({'slot': slot, 'slug': slug, 'status': 'fell_back',
+                               'reason': 'story older than the freshness window'})
+                continue
             if it is not None and not any(x is it for x in items):
                 items.append(it)
             if it is None:
