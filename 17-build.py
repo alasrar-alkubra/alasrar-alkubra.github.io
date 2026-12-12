@@ -1120,8 +1120,8 @@ def article_jsonld(it):
          'author': {'@type': 'Organization', 'name': R.SITE['agency'], 'url': BASE},
          'publisher': {'@type': 'NewsMediaOrganization', 'name': R.SITE['agency'], 'url': BASE,
                        'logo': {'@type': 'ImageObject', 'url': BASE + '/assets/pwa-512.png', 'width': 512, 'height': 512}},
-         'image': [img], 'isBasedOn': it['source_url'],
-         'citation': {'@type': 'CreativeWork', 'name': it['source_name'], 'url': it['source_url']}}
+         'image': [img]}
+    # لا إسناد لجهة في البيانات المنظمة: لا اسم مصدر ولا رابطه على نطاقنا
     bc = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'الرئيسية', 'item': BASE + '/'},
         {'@type': 'ListItem', 'position': 2, 'name': SEC_NAME[it['section']], 'item': BASE + '/section/' + it['section'] + '/'},
