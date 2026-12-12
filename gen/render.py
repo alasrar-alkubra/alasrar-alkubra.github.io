@@ -64,6 +64,7 @@ def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets
 <link rel="preload" href="/assets/fonts/kufi700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 {jsonld}
+<script data-goatcounter="https://alasrar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <a class="sr" href="#main">تجاوز إلى المحتوى</a>
