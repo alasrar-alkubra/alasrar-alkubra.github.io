@@ -70,12 +70,12 @@ def strip_tags(s):
     s = html.unescape(s)
     return re.sub(r'\s+', ' ', s).strip()
 
-def fetch(url, timeout=25):
-    req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'ar,en;q=0.7'})
+def fetch(url, timeout=25, ua=None):
+    req = urllib.request.Request(url, headers={'User-Agent': ua or UA, 'Accept-Language': 'ar,en;q=0.7'})
     return urllib.request.urlopen(req, timeout=timeout).read()
 
-def rss(url):
-    raw = fetch(url).decode('utf-8', 'replace')
+def rss(url, ua=None):
+    raw = fetch(url, ua=ua).decode('utf-8', 'replace')
     out = []
     for it in re.findall(r'<item[ >](.*?)</item>', raw, re.S):
         def g(t):
