@@ -384,6 +384,22 @@ def egypt_items(items):
             and (i['section'] == 'misr' or D.egypt_subject(i['headline']))]
 
 
+# عناوين تحتاج توضيحًا لأنّ الاسم وحده يلتبس: محمد صلاح لاعب طرابزون ليس محمد صلاح لاعب ليفربول
+HEADLINE_FIX = [
+    ('https://www.cairo24.com/2545219',
+     'إصابة محمد صلاح لاعب طرابزون.. الفريق يفقد نصف قوته الهجومية قبل مواجهة فنربخشة'),
+    ('https://www.skynewsarabia.com/sport/1910658',
+     'طرابزون سبور يكشف تفاصيل إصابة لاعبه المصري محمد صلاح'),
+]
+
+
+def fix_headlines(items):
+    for it in items:
+        for prefix, headline in HEADLINE_FIX:
+            if (it.get('source_url') or '').startswith(prefix):
+                it['headline'] = headline
+
+
 def article_jsonld(it):
     url = BASE + '/news/' + it['slug'] + '/'
     img = ('https://i.ytimg.com/vi/%s/maxresdefault.jpg' % it['video_id']) if it['kind'] == 'video' else BASE + '/assets/asrar-share.jpg'
@@ -428,6 +444,7 @@ def write(path, text):
 def main():
     check = '--check' in sys.argv
     items = build_items()
+    fix_headlines(items)
     # صور: نتحقق ونجلب og:image مرة واحدة لكل رابط، والنتيجة تُحفظ في content/images.json
     _cache = load_cache()
     enrich_images(items, _cache)
