@@ -517,8 +517,21 @@ def merge_archive(items):
 # ---------------- طبقة تحرير اختيارية ----------------
 # content/editorial.json: عنوان وصفي لكل خانة. غيابه أو تلفه أو قدمه لا يوقف البناء.
 EDITORIAL = os.path.join(ROOT, 'content/editorial.json')
+# الحالة المدموجة: الخانات الحالية كما هي على الموقع. ملف جزئي (خبر عاجل) يعدّل
+# خاناته فقط ويترك الباقي كما هو، بدل أن يمسح بقية الطبعة.
+EDITORIAL_STATE = os.path.join(ROOT, 'content/editorial-state.json')
 EDITORIAL_MAX_AGE = 12 * 3600
-EDIT_STATE = {'state': 'absent', 'applied': [], 'slots': []}
+EDIT_STATE = {'state': 'absent', 'applied': [], 'slots': [], 'merged_from': 'incoming'}
+
+
+def _saved_editorial():
+    """لا ملف وارد صالح: تبقى الطبعة التي على الموقع كما هي."""
+    try:
+        sd = json.load(open(EDITORIAL_STATE, encoding='utf-8'))
+        saved = sd.get('entries') if isinstance(sd, dict) else sd
+        return [e for e in (saved or []) if e.get('slot') and e.get('slug')]
+    except Exception:
+        return {}
 
 
 def load_editorial():
@@ -526,10 +539,10 @@ def load_editorial():
         raw = json.load(open(EDITORIAL, encoding='utf-8'))
     except FileNotFoundError:
         EDIT_STATE['state'] = 'absent'
-        return {}
+        return _saved_editorial()
     except Exception:
         EDIT_STATE['state'] = 'unreadable'
-        return {}
+        return _saved_editorial()
     try:
         gen = raw.get('generated_at')
         if gen:
@@ -539,14 +552,14 @@ def load_editorial():
             age = (NOW - g.astimezone(D.TZ)).total_seconds()
             if age > EDITORIAL_MAX_AGE:
                 EDIT_STATE['state'] = 'stale'
-                return {}
+                return _saved_editorial()
             if age < -600:
                 EDIT_STATE['state'] = 'future'
-                return {}
+                return _saved_editorial()
         entries = raw.get('entries')
         if not isinstance(entries, list):
             EDIT_STATE['state'] = 'no entries'
-            return {}
+            return _saved_editorial()
     except Exception:
         EDIT_STATE['state'] = 'unreadable'
         return {}
@@ -568,13 +581,53 @@ def load_editorial():
                          'standfirst': str(e.get('standfirst') or '').strip()})
         except Exception:
             continue
+    # الدمج بالخانة: خانة يذكرها الملف الوارد تُستبدل بصفوفها كلها، وخانة لا يذكرها
+    # تبقى كما هي على الموقع. الخانة قد تحمل أكثر من صف (طريقة صفوف الطبعة).
+    by_slot = {}
+    order = []
+    for e in rows:
+        if e['slot'] not in by_slot:
+            by_slot[e['slot']] = []
+            order.append(e['slot'])
+        by_slot[e['slot']].append(e)
+    saved = []
+    try:
+        sd = json.load(open(EDITORIAL_STATE, encoding='utf-8'))
+        saved = sd.get('entries') if isinstance(sd, dict) else sd
+    except Exception:
+        saved = []
+    incoming_slots = set(by_slot.keys())
+    for e in saved or []:
+        try:
+            slot = str(e.get('slot') or '').strip()
+            if not slot or slot in incoming_slots:
+                continue
+            if slot not in order:
+                order.append(slot)
+                by_slot[slot] = []
+            by_slot[slot].append({'slot': slot, 'slug': str(e.get('slug') or '').strip(),
+                                  'id': str(e.get('id') or '').strip(),
+                                  'headline': str(e.get('headline') or '').strip(),
+                                  'standfirst': str(e.get('standfirst') or '').strip()})
+        except Exception:
+            continue
+    out = []
+    for slot in order:
+        out.extend([r for r in by_slot.get(slot, []) if r.get('slug')])
+    EDIT_STATE['merged_from'] = 'incoming+state' if saved else 'incoming'
+    try:
+        json.dump({'generated_at': iso(NOW), 'entries': out},
+                  open(EDITORIAL_STATE, 'w', encoding='utf-8'), ensure_ascii=False)
+    except Exception as exc:
+        print('editorial state save failed', exc, file=sys.stderr)
     EDIT_STATE['state'] = 'ok'
-    return rows
+    return out
 
 
 RULES = os.path.join(ROOT, 'content/editorial-rules.json')
 # لا يُنشر على الموقع نص من الخلاصات: كل ما يظهر مكتوب عندنا (قرار المحرر 12 ديسمبر)
 EDITORIAL_ONLY = True
+TEXT_MISMATCH = []  # نصوصنا التي خرجت في الصفحة مخالفة لما كُتب
 RULES_STATE = {'state': 'absent', 'section_order': [], 'min_sources': 1}
 
 
@@ -769,11 +822,13 @@ def main():
              'newest': iso(items[0]['dt']) if items else '',
              'feeds': feed_health, 'quiet_feeds': sorted(quiet),
              'skipped_feeds': list(SKIPPED_FEEDS),
+             # صف الخبر: رابط الخبر الأصلي للتحرير، وبلا عنوان أو اسم جهة من غيرنا
              'wire': [{'slug': i.get('slug'), 'section': i.get('section'), 'dt': iso(i['dt']),
-                       'title': i.get('headline'), 'source': i.get('source_name'),
-                       'edited': bool(i.get('ed_slots'))} for i in items],
+                       'url': i.get('source_url') or ''} for i in items],
              'editorial': {'state': EDIT_STATE['state'], 'applied': list(EDIT_STATE['applied']),
-                           'slots': list(EDIT_STATE['slots'])},
+                           'slots': list(EDIT_STATE['slots']),
+                           'text_verbatim': not TEXT_MISMATCH,
+                           'text_mismatch': list(TEXT_MISMATCH)},
              'editorial_rules': {'state': RULES_STATE['state'], 'section_order': list(RULES_STATE['section_order']),
                                  'min_sources': RULES_STATE['min_sources']}}
 
@@ -899,8 +954,9 @@ def main():
                   R.page(title + ' | ' + R.SITE['agency'], desc, path, sbody, NOW, sections, slug))
 
     # البحث: فهرس ثابت وصفحة بحث
+    # فهرس البحث يقتصر على ما كتبناه: لا عناوين من غيرنا حتى في ملف البحث
     idx = [{'t': it['headline'], 'u': '/news/%s/' % it['slug'], 'd': clock(it['dt']),
-            'n': SEC_NAME.get(it['section'], '')} for it in items]
+            'n': SEC_NAME.get(it['section'], '')} for it in shown]
     os.makedirs(os.path.join(DIST, 'assets'), exist_ok=True)
     json.dump(idx, open(os.path.join(DIST, 'assets/search-index.json'), 'w', encoding='utf-8'),
               ensure_ascii=False)
@@ -914,16 +970,7 @@ def main():
     # صفحات المواد
     for it in items + older:
         if EDITORIAL_ONLY and not it.get('edited'):
-            # الرابط يبقى صالحًا، لكن لا يُعرض نص غيرنا: صفحة قصيرة بلا فهرسة
-            mb = ('<div class="page"><div class="kicker">' + e(SEC_NAME[it['section']]) + '</div>'
-                  '<img src="/assets/10-al-asrar-logo-phone-3x.png" alt="الأسرار" width="131" height="62">'
-                  '<h1>خبر قيد الكتابة</h1>'
-                  '<p class="lede-p">وصل هذا الخبر إلى غرفة الأخبار ولم نكتبه بصياغتنا بعد. '
-                  'لا نعرض على هذا الموقع نصًّا من غيرنا، وسيظهر هنا حين يُكتب.</p>'
-                  '<p><a href="/">العودة إلى الصفحة الرئيسية</a></p></div>')
-            write('news/%s/index.html' % it['slug'],
-                  R.page('خبر قيد الكتابة | ' + R.SITE['agency'], 'خبر لم يُكتب بعد.',
-                         '/news/%s/' % it['slug'], mb, NOW, sections, it['section'], '', noindex=True))
+            # خبر لم نكتبه: لا صفحة له على الموقع إطلاقًا، فلا رابط يفتحه قارئ
             continue
         rel_items = [x for x in sections.get(it['section'], []) if x['id'] != it['id']][:4]
         b = f'<article class="article"><div class="crumbs"><a href="/">الرئيسية</a><span>/</span><a href="/section/{it["section"]}/">{e(SEC_NAME[it["section"]])}</a></div>'
@@ -1007,14 +1054,25 @@ def main():
             img, og_w, og_h = '/assets/asrar-share.jpg', 1024, 1024
         body_len = sum(len(x) for x in (it.get('body') or []))
         thin_single = len(it.get('src_blocks') or []) < 2 and body_len < 420
+        # حارس النص: عنواننا ومقدّمتنا يُطبعان كما كتبناهما، بلا تحويل أرقام أو فواصل
+        if it.get('edited'):
+            for _fld in ('headline', 'standfirst'):
+                _val = it.get(_fld) or ''
+                if _val and e(_val) not in b:
+                    TEXT_MISMATCH.append(it['slug'] + ':' + _fld)
+                    print('TEXT MISMATCH %s %s' % (it['slug'], _fld), file=sys.stderr)
         write('news/%s/index.html' % it['slug'],
               R.page(it['headline'] + ' | ' + R.SITE['agency'], (it['standfirst'] or it['headline'])[:155],
                      '/news/%s/' % it['slug'], b, NOW, sections, it['section'],
                      article_jsonld(it), 'article', img, noindex=thin_single, og_w=og_w, og_h=og_h))
 
     # روابط قديمة: تحويل دائم إلى الرابط الثابت للخبر
+    written = {it['slug'] for it in items + older
+               if (not EDITORIAL_ONLY) or it.get('edited')}
     for _sid, _rec in load_archive().items():
         _slug = _rec.get('slug')
+        if _slug not in written:
+            continue
         for _old in _rec.get('slugs_seen') or []:
             if _old and _slug and _old != _slug:
                 write('news/%s/index.html' % _old, redirect_page(BASE + '/news/%s/' % _slug))
@@ -1064,7 +1122,7 @@ def main():
     sm = ''.join(f'<url><loc>{BASE}{p}</loc><lastmod>{d.strftime("%Y-%m-%d")}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>'
                  for p, d, c, pr in urls)
     write('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
-    write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
+    write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /wire-state.json\nDisallow: /assets/search-index.json\n\nSitemap: {BASE}/sitemap.xml\n')
     write('wire-state.json', json.dumps(state, ensure_ascii=False))
     print(json.dumps({'items': len(items), 'sections': counts, 'pages': len(items) + len(sections) + 6,
                       'base': BASE, 'built': NOW.isoformat(), 'hash': digest, 'last_change': iso(last_change)}, ensure_ascii=False))
