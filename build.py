@@ -53,7 +53,6 @@ GN = 'https://news.google.com/rss/search?q=site:%s+when:1d&hl=ar&gl=EG&ceid=EG:a
 FEEDS = [
     ('https://feeds.bbci.co.uk/arabic/rss.xml', 'بي بي سي عربي'),
     ('https://www.aljazeera.net/rss', 'الجزيرة نت'),
-    ('https://www.aljazeera.net/rss/sport', 'الجزيرة رياضة'),
     ('https://arabic.cnn.com/api/v1/rss/rss.xml', 'CNN بالعربية'),
     ('https://www.skynewsarabia.com/web/rss/', 'سكاي نيوز عربية'),
     ('https://www.france24.com/ar/rss', 'فرانس ٢٤ عربي'),
@@ -62,7 +61,7 @@ FEEDS = [
     ('https://www.aa.com.tr/ar/rss/default?cat=guncel', 'الأناضول عربي'),
     ('https://www.almasryalyoum.com/rss/rssfeed', 'المصري اليوم'),
     ('https://aawsat.com/feed', 'الشرق الأوسط'),
-    ('https://www.alaraby.co.uk/rss', 'العربي الجديد'),
+    (GN % 'alaraby.co.uk', 'العربي الجديد'),
     ('https://www.almodon.com/rss', 'المدن'),
     ('https://www.noonpost.com/rss', 'نون بوست'),
     (GN % 'alarabiya.net', 'العربية'),
@@ -86,6 +85,7 @@ def _gnq(domain, term):
             + '&hl=ar&gl=EG&ceid=EG:ar')
 
 SEC_FEEDS = [
+    (_gnq('aljazeera.net', 'رياضة'), 'الجزيرة نت', 'riyada'),
     (_gnq('youm7.com', 'فن'), 'اليوم السابع', 'fan'),
     (_gnq('almasryalyoum.com', 'فن'), 'المصري اليوم', 'fan'),
     (_gnq('youm7.com', 'محافظات'), 'اليوم السابع', 'mohafazat'),
