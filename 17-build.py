@@ -794,6 +794,30 @@ def story_fields(it):
             'kind': kind}
 
 
+def frame_caption(f):
+    """سطر صادق أسفل الصورة: ما تُظهره فعلًا، ولا اسم جهة ولا مصدر."""
+    if not f:
+        return ''
+    cap = (f.get('caption_ar') or '').strip()
+    if cap:
+        if f.get('general_view') and 'صورة عامة' not in cap:
+            cap = cap + '، صورة عامة'
+        return cap
+    d = (f.get('depicts') or '').strip()
+    ar = any('\u0600' <= c <= '\u06ff' for c in d)
+    kind = f.get('kind') or ''
+    if kind == 'place':
+        base = d if ar else (f.get('place_ar') or '')
+        if not base:
+            base = next((a for a in (f.get('aliases') or [])
+                         if any('\u0600' <= c <= '\u06ff' for c in a)), '')
+        return (base + '، صورة عامة') if base else ''
+    if ar:
+        return d
+    par = f.get('people_ar') or []
+    return (par[0] + '، صورة رسمية') if par else ''
+
+
 def pick_fallback(it, used):
     """إطار بديل: مطابقة مكان صريحة، ثم شيء لا يدّعي مكانًا، وإلا بطاقة الختم."""
     try:
@@ -889,9 +913,10 @@ def set_lead_image(it):
     if frame:
         it['image'] = frame['file']
         it['img_local'] = True
+        it['img_caption'] = frame.get('cap') or ''
     else:
         it['image'] = None
-    it['img_caption'] = ''
+        it['img_caption'] = ''
 
 
 def apply_images(seq):
@@ -913,9 +938,10 @@ def apply_images(seq):
         if frame:
             it['image'] = frame['file']
             it['img_local'] = True
+            it['img_caption'] = frame.get('cap') or ''
         else:
             it['image'] = None
-        it['img_caption'] = ''
+            it['img_caption'] = ''
     print('own images: %d of %d' % (own_n, len(seq)), file=sys.stderr)
 
 

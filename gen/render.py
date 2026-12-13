@@ -285,7 +285,7 @@ def hero(items, now):
                     f'<time datetime="{iso(it["dt"])}">{clock(it["dt"])}</time>'
                     f'<span class="dot">·</span><span>{reading(it)}</span></div>')
         tail = meta if n == 0 else (f'<div class="hero-meta"><time datetime="{iso(it["dt"])}">{clock(it["dt"])}</time></div>')
-        slides.append(f'<article class="hero-slide"><a class="hero-media" href="/news/{it["slug"]}/">{media}{chip}</a>'
+        slides.append(f'<article class="hero-slide"><a class="hero-media" href="/news/{it["slug"]}/">{media}{chip}</a>{caption(it)}'
                       f'<h2><a href="/news/{it["slug"]}/">{e(it["headline"])}</a></h2>{stand}{tail}</article>')
     on = ' class="on"'
     dots = ''.join(
@@ -334,7 +334,7 @@ def card(it, now):
     if not it.get('image'):
         return f'<article class="card card--tile"><a class="card-tile" href="/news/{it["slug"]}/">{tile(it, "card", now)}</a></article>'
     img = (f'<a class="card-media" href="/news/{it["slug"]}/"><img src="{e(it["image"])}" alt="" '
-           f'width="800" height="450" loading="lazy" referrerpolicy="no-referrer"></a>')
+           f'width="800" height="450" loading="lazy" referrerpolicy="no-referrer"></a>{caption(it)}')
     chip = '' if it['section'] == 'akhbar' else f'<span class="chip sec">{e(SECNAME[it["section"]])}</span>'
     return (f'<article class="card">{img}<div class="card-k">{chip}'
             f'<time datetime="{iso(it["dt"])}">{clock(it["dt"])}</time></div>'
