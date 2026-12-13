@@ -1,0 +1,32 @@
+name: cleanstate
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cleanstate
+  cancel-in-progress: true
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: drop the two dead slots from the saved editorial state
+        run: |
+          git config user.name alasrar-wire-bot
+          git config user.email actions@users.noreply.github.com
+          python3 -c "import json;p='content/editorial-state.json';d=json.load(open(p,encoding='utf-8'));rows=d.get('entries') or [];dead=('alarsad-aljwya-amtar-mtfawta-alshda-wradya','antlaq-aldwra-althanya-mn-mhrjan-msr-aldwla-l');keep=[e for e in rows if not str(e.get('slug','')).startswith(dead)];print('rows',len(rows),'->',len(keep));d['entries']=keep;json.dump(d,open(p,'w',encoding='utf-8'),ensure_ascii=False)"
+          git add -A content/editorial-state.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -q -m "edition state: drop two dead slots that never resolve"
+          for i in $(seq 1 15); do
+            git fetch -q origin main
+            if git push origin HEAD:main; then echo PUSHED; exit 0; fi
+            git rebase origin/main >/dev/null 2>&1 || { git rebase --abort >/dev/null 2>&1 || true; }
+            sleep 5
+          done
+          echo "push failed"; exit 1
