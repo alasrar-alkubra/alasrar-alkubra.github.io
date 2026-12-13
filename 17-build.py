@@ -841,6 +841,23 @@ def story_fields(it):
             'kind': kind}
 
 
+def ar_tags(it, limit=4):
+    """كلمات مفتاحية من عندنا: موضوع الخبر إن طابق قائمتنا، ويُكمَّل بكلمات من عنوانه."""
+    text = (it.get('headline') or '') + ' ' + (it.get('standfirst') or '')
+    out = []
+    for k in SUBJ_AR:
+        if k in text and k not in out:
+            out.append(k)
+    if len(out) < 2:
+        for w in (it.get('headline') or '').replace('|', ' ').split():
+            w = w.strip('«»،.:!?؛()[]')
+            if len(w) >= 4 and w not in out:
+                out.append(w)
+            if len(out) >= 3:
+                break
+    return out[:limit]
+
+
 def frame_caption(f):
     """سطر صادق أسفل الصورة: ما تُظهره فعلًا، ولا اسم جهة ولا مصدر."""
     if not f:
@@ -1701,7 +1718,7 @@ def main():
     home_blocks = []
     for slug in (RULES_STATE['section_order'] or ['misr', 'arabi', 'mohafazat', 'hawadeth', 'fan', 'alami']):
         lst = egypt_items(shown) if slug == 'misr' else sections.get(slug, [])
-        picks = [i for i in sorted(lst, key=lambda x: x['dt'], reverse=True) if i['id'] not in used][:6]
+        picks = [i for i in sorted(lst, key=lambda x: x['dt'], reverse=True) if i['id'] not in used][:7]
         if not picks:
             continue
         used |= {i['id'] for i in picks}
@@ -1717,47 +1734,42 @@ def main():
         front_seq = front_seq + [_vid_item]
     front_images(front_seq)
     front_swap(front_seq, True)
-    body = R.urgent_strip(ticker, NOW)
-    body += '<div class="cols"><div class="lede">' + R.hero(hero_items, NOW)
-    body += R.grid(secondary, NOW) + '</div></div>'
-    # أحدث الأخبار: أربع بطاقات في صف واحد
-    cards = rest[4:8]
-    # بطاقة بلا صورة تبقى بطاقة مصممة: لا صورة تُخترع للصف
-    if cards:
-        body += ('<section class="latest"><div class="sec-bar"><h2><a href="/urgent/">أحدث الأخبار</a></h2>'
-                 '<a class="sec-more" href="/urgent/">كل الأخبار</a></div><div class="cards4">'
-                 + ''.join(R.card(i, NOW) for i in cards) + '</div></section>')
-    body += '<div class="secs2">'
-    for slug, picks in home_blocks:
-        body += (f'<section class="home-sec"><div class="sec-bar"><h2><a href="/section/{slug}/">{e(SEC_NAME[slug])}</a></h2>'
-                 f'<a class="sec-more" href="/section/{slug}/">كل أخبار {e(SEC_NAME[slug])}</a></div>'
-                 '<ul class="wire">' + ''.join(R.item_li(i, NOW, i['dt'] >= fresh_cut) for i in picks) + '</ul></section>')
-    body += '</div>'
-    # الشريط السفلي: خاص بالأسرار، وبطاقة فيديو، والأكثر قراءة
-    excl = [i for i in shown if i.get('own')][:4]
+    # ===== الصفحة الأولى بترتيب القاهرة 24: أشرطة أقسام وكروت بيضاء وأنماط بلوك =====
+    excl = [i for i in shown if i.get('own')][:5]
     excl_title = 'خاص بالأسرار'
     if len(excl) < 3:
-        excl = shown[:4]
+        excl = shown[:5]
         excl_title = 'ملف الأسرار'
-    vid = next((i for i in shown if i['kind'] == 'video' and i.get('image')), None)
-    if excl or vid or most:
-        bot = '<section class="bot">'
-        if excl:
-            bot += ('<div class="excl"><h2>' + excl_title + '</h2>'
-                    + ''.join(f'<a class="it" href="/news/{i["slug"]}/">{e(i["headline"])}</a>' for i in excl)
-                    + '</div>')
-        if vid:
-            bot += (f'<div class="vid"><a class="vid-media" href="/news/{vid["slug"]}/">'
-                    f'<img src="{e(vid["image"])}" alt="" width="800" height="450" loading="lazy" referrerpolicy="no-referrer">'
-                    f'<span class="sc"></span><span class="play">▶</span></a>'
-                    f'<a class="vid-cap" href="/news/{vid["slug"]}/">{e(vid["headline"])}</a></div>')
-        if most:
-            bot += ('<div class="most"><h2>الأكثر قراءة</h2><ol>'
-                    + ''.join(f'<li><span class="n">{R.ar(n + 1)}</span><a class="t" href="/news/{i["slug"]}/">'
-                              f'{e(i["headline"])}</a></li>' for n, i in enumerate(most[:4]))
-                    + '</ol></div>')
-        bot += '</section>'
-        body += bot
+    # خانة الترويسة البيتية: أحدث مادة خاصة، وإلا تعريف بالوكالة
+    R.HOUSE['lead'] = excl[0] if excl else None
+    R.HOUSE['kicker'] = excl_title
+    body = R.urgent_strip(ticker, NOW)
+    body += R.p_hero(hero_items, secondary, vid=_vid_item, most=most)
+    _kinds = ['a', 'b', 'c', 'd']
+    _band = 0
+    _pending_c = None
+    for _n, (slug, picks) in enumerate(home_blocks):
+        kind = _kinds[_n % 4]
+        title = SEC_NAME[slug]
+        if kind == 'c':
+            if _pending_c is None:
+                _pending_c = R.p_block(slug, title, 'c', picks)
+                continue
+            body += R.p_band('c', '<div class="prow2">' + _pending_c + R.p_block(slug, title, 'c', picks) + '</div>', gray=(_band % 2 == 0))
+            _pending_c = None
+        elif kind == 'b':
+            side = ''
+            if excl:
+                side = ('<div class="pfile"><h2>' + e(excl_title) + '</h2>'
+                        + ''.join('<a href="/news/%s/">%s</a>' % (i['slug'], e(i['headline'])) for i in excl)
+                        + '</div>')
+            body += R.p_band('b', '<div class="prow">' + R.p_block(slug, title, 'b', picks) + side + '</div>', gray=(_band % 2 == 0))
+        else:
+            body += R.p_band(kind, R.p_block(slug, title, kind, picks), gray=(kind == 'a'))
+        _band += 1
+    if _pending_c is not None:
+        body += R.p_band('c', _pending_c, gray=(_band % 2 == 0))
+    _vid = next((i for i in shown if i['kind'] == 'video' and i.get('image')), None)
     write('index.html', R.page(R.SITE['agency'] + ' — أخبار بوقتها', R.SITE['desc'], '/', body, NOW, sections, '', org_jsonld()))
     front_swap(front_seq, False)
 
@@ -1824,34 +1836,22 @@ def main():
         if EDITORIAL_ONLY and not it.get('edited'):
             # خبر لم نكتبه: لا صفحة له على الموقع إطلاقًا، فلا رابط يفتحه قارئ
             continue
-        rel_items = [x for x in sections.get(it['section'], []) if x['id'] != it['id']][:4]
-        b = f'<article class="article"><div class="crumbs"><a href="/">الرئيسية</a><span>/</span><a href="/section/{it["section"]}/">{e(SEC_NAME[it["section"]])}</a></div>'
-        if it['kind'] != 'video' and not it.get('image'):
-            # بلا صورة: بطاقة القسم هي العنوان والمقدمة، فلا عنوان مكرر فوقها
-            b += R.article_banner(it)
-        else:
-            b += f'<h1>{e(it["headline"])}</h1>'
-            if it['standfirst']:
-                b += f'<p class="standfirst">{e(it["standfirst"])}</p>'
-            if it['kind'] != 'video':
-                b += R.article_figure(it)
-        b += (f'<div class="byline">'
-              f'<span class="art-sec">{e(it.get("ed_label") or SEC_NAME[it["section"]])}</span>'
-              '<span class="art-rule" aria-hidden="true"></span>'
-              f'<time datetime="{iso(it["dt"])}">{day(it["dt"])} — {clock(it["dt"])}</time>'
-              f'<span>{("فيديو" if it["kind"] == "video" else "موجز")}</span></div>')
+        rel_items = [x for x in sections.get(it['section'], []) if x['id'] != it['id']][:3]
+        # الأكثر مشاهدة: أكثر المواد تداولًا، ويُكمَّل بأحدث مواد القسم حتى ثماني مواد
+        _most = [m for m in most if m['id'] != it['id']][:8]
+        if len(_most) < 6:
+            _have = {m['id'] for m in _most}
+            for _x in sections.get(it['section'], []):
+                if _x['id'] != it['id'] and _x['id'] not in _have:
+                    _most.append(_x)
+                    _have.add(_x['id'])
+                if len(_most) >= 8:
+                    break
+        _note = (f'<p class="pnote">نُشرت هذه المادة في {day(it["dt"])} الساعة {clock(it["dt"])} بتوقيت القاهرة. '
+                 f'آخر تحديث للصفحة {day(NOW)}، {clock(NOW)}. تجد سياسة التصحيح في '
+                 '<a href="/corrections/">سجل التصحيحات</a>.</p>')
         # نصّنا وحده على الصفحة: لا نص جهة أخرى، ولا إسناد لها، ولا قائمة مصادر
-        b += '<div class="body">'
-        if it['kind'] == 'video':
-            b += R.video_figure(it)
-        for _p in (it.get('ed_body') or []):
-            b += f'<p>{e(_p)}</p>'
-        b += '</div>'
-        b += f'<p class="note">نُشرت هذه المادة في {day(it["dt"])} الساعة {clock(it["dt"])} بتوقيت القاهرة. آخر تحديث للصفحة {day(NOW)}، {clock(NOW)}. تجد سياسة التصحيح في <a href="/corrections/">سجل التصحيحات</a>.</p>'
-        if rel_items:
-            b += '<section class="related"><h2>مواد أخرى في ' + e(SEC_NAME[it['section']]) + '</h2><ul class="wire">'
-            b += ''.join(R.item_li(x, NOW) for x in rel_items) + '</ul></section>'
-        b += '</article>'
+        b = R.p_story(it, NOW, rel_items, _most, ar_tags(it), _note)
         if it['kind'] == 'video':
             img, og_w, og_h = ('https://i.ytimg.com/vi/%s/hqdefault.jpg' % it['video_id']), 480, 360
         elif (it.get('slug') or '') in PHOTO_RIGHTS and it.get('image'):
