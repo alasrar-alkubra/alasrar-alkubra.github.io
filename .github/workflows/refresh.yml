@@ -34,7 +34,13 @@ jobs:
             git config user.name "alasrar-wire-bot"
             git config user.email "actions@users.noreply.github.com"
             git commit -m "images: remove nine frames that did not match their description [skip ci]" || true
-            git push || true
+            for i in 1 2 3; do
+              if git push; then break; fi
+              echo "push rejected (attempt $i), rebasing on origin/main"
+              git fetch -q origin main
+              git rebase -q origin/main || { git rebase --abort || true; git reset -q --hard origin/main; break; }
+              sleep 3
+            done
           fi
       - name: Remove the retired share card
         run: |
