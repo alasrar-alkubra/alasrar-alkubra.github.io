@@ -1,0 +1,917 @@
+{
+ "edition": "2026-12-13",
+ "entries": 101,
+ "photos": 84,
+ "cards": 17,
+ "rows": [
+  {
+   "headline": "الحوثيون يعلنون استهداف مركز مالي بالرياض وميناء جدة ومحطة نفط",
+   "slot": "section:arabi",
+   "action": "photo",
+   "id": "riyadh-kafd-day",
+   "why": "matched place «Riyadh»",
+   "credit_ar": null,
+   "caption_ar": "الرياض، صورة عامة"
+  },
+  {
+   "headline": "اليمن: أربعة قتلى في هجوم مسيّرات على مقر خفر السواحل في عدن",
+   "slot": "section:arabi",
+   "action": "photo",
+   "id": "aden-port-yemen",
+   "why": "matched place «Aden»",
+   "credit_ar": null,
+   "caption_ar": "عدن، صورة عامة"
+  },
+  {
+   "headline": "غزة: إنقاذ جنين من بطن والدته بعد مقتلها وزوجها في غارة",
+   "slot": "section:arabi",
+   "action": "photo",
+   "id": "gaza-city",
+   "why": "matched place «Gaza»",
+   "credit_ar": null,
+   "caption_ar": "غزة، صورة عامة"
+  },
+  {
+   "headline": "مجلس الأمن يمدد عقوبات دارفور شهرين والسودان يرحب بالقرار",
+   "slot": "section:arabi",
+   "action": "card",
+   "id": null,
+   "why": "the true frame for this subject is already used on this page",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "الجيش الإسرائيلي يعلن قتل مسلحين اثنين قرب الحصار البحري جنوب غزة",
+   "slot": "section:arabi",
+   "action": "photo",
+   "id": "gaza-city",
+   "why": "matched place «Gaza»",
+   "credit_ar": null,
+   "caption_ar": "غزة، صورة عامة"
+  },
+  {
+   "headline": "إسرائيل تبدأ مناورة واسعة من الجليل إلى جنوب لبنان",
+   "slot": "section:arabi",
+   "action": "photo",
+   "id": "tel-aviv-coast",
+   "why": "matched place «Tel Aviv»",
+   "credit_ar": null,
+   "caption_ar": "تل أبيب، صورة عامة"
+  },
+  {
+   "headline": "بغداد ولندن تبحثان تنفيذ تفاهمات مكافحة الإرهاب والجريمة المنظمة",
+   "slot": "section:arabi",
+   "action": "photo",
+   "id": "baghdad-city",
+   "why": "matched place «Baghdad»",
+   "credit_ar": null,
+   "caption_ar": "بغداد، صورة عامة"
+  },
+  {
+   "headline": "أمطار رعدية على مناطق سعودية واسعة بينها مكة والمدينة",
+   "slot": "section:arabi",
+   "action": "photo",
+   "id": "weather-rain",
+   "why": "matched phenomenon «rain»",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "ساعات الجامع الأموي الشمسية: ثلاث «مزاول» تحكي تاريخ علوم دمشق",
+   "slot": "section:arabi",
+   "action": "photo",
+   "id": "damascus-ablaq",
+   "why": "matched place «Damascus»",
+   "credit_ar": null,
+   "caption_ar": "دمشق، صورة عامة"
+  },
+  {
+   "headline": "الأمن السوري يوقف آخر قائد لشرطة دمشق في عهد الأسد",
+   "slot": "section:arabi",
+   "action": "card",
+   "id": null,
+   "why": "the true frame for this subject is already used on this page",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "عراقجي يصل طرابلس في مستهل جولة أفريقية تشمل النيجر",
+   "slot": "section:arabi",
+   "action": "photo",
+   "id": "tripoli-libya",
+   "why": "matched place «Tripoli Libya»",
+   "credit_ar": "الصورة: Nohana 81 / ويكيميديا كومنز، CC BY-SA 4.0",
+   "caption_ar": "طرابلس، صورة عامة"
+  },
+  {
+   "headline": "الشاباك يفكك شبكة لتهريب أسلحة من سوريا ويوقف جنوداً إسرائيليين",
+   "slot": "section:arabi",
+   "action": "photo",
+   "id": "tel-aviv-coast",
+   "why": "matched place «Tel Aviv»",
+   "credit_ar": null,
+   "caption_ar": "تل أبيب، صورة عامة"
+  },
+  {
+   "headline": "الجالية اليهودية في قطر تحيي الحانوكا علناً للمرة الأولى",
+   "slot": "section:arabi",
+   "action": "photo",
+   "id": "doha-katara",
+   "why": "matched place «Doha»",
+   "credit_ar": null,
+   "caption_ar": "الدوحة، صورة عامة"
+  },
+  {
+   "headline": "السيسي يضع تنفيذ خطة غزة أساساً للتعاون مع حكومة آيزنكوت",
+   "slot": "section:misr",
+   "action": "photo",
+   "id": "gaza-city",
+   "why": "matched place «Gaza»",
+   "credit_ar": null,
+   "caption_ar": "غزة، صورة عامة"
+  },
+  {
+   "headline": "صندوق النقد يتيح لمصر ملياري دولار و300 مليون بعد إتمام المراجعتين",
+   "slot": "section:misr",
+   "action": "photo",
+   "id": "cairo-sultan-hassan",
+   "why": "matched place «Cairo»",
+   "credit_ar": null,
+   "caption_ar": "القاهرة، صورة عامة"
+  },
+  {
+   "headline": "السيسي يؤكد الالتزام بقانون الأنهار العابرة للحدود ورفض الإجراءات الأحادية",
+   "slot": "section:misr",
+   "action": "photo",
+   "id": "cairo-sultan-hassan",
+   "why": "matched place «Cairo»",
+   "credit_ar": null,
+   "caption_ar": "القاهرة، صورة عامة"
+  },
+  {
+   "headline": "مصرف أبوظبي الإسلامي يرفع رأسمال أرزاق وتكة بـ400 مليون جنيه",
+   "slot": "section:misr",
+   "action": "photo",
+   "id": "cairo-sultan-hassan",
+   "why": "matched place «Cairo»",
+   "credit_ar": null,
+   "caption_ar": "القاهرة، صورة عامة"
+  },
+  {
+   "headline": "أبو قير للأسمدة أول شركة في القطاع تحصل على شهادة البصمة الكربونية",
+   "slot": "section:misr",
+   "action": "card",
+   "id": null,
+   "why": "no named subject in the library",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "بني سويف: 600 مليون دولار من صادرات النباتات الطبية والعطرية",
+   "slot": "section:misr",
+   "action": "photo",
+   "id": "beni-suef",
+   "why": "matched place «Beni Suef»",
+   "credit_ar": "الصورة: Ahmed Sayed Abdel-Moneim / ويكيميديا كومنز، CC BY-SA 3.0",
+   "caption_ar": "بني سويف، صورة عامة"
+  },
+  {
+   "headline": "الإسكندرية ترفع الاستعداد القصوى لـ«الفيضة الصغرى» السبت",
+   "slot": "section:misr",
+   "action": "photo",
+   "id": "alexandria-corniche",
+   "why": "matched place «Alexandria»",
+   "credit_ar": null,
+   "caption_ar": "الإسكندرية، صورة عامة"
+  },
+  {
+   "headline": "التأمين الصحي يبدأ مسارات رعاية متكاملة لسرطان الثدي والقلب",
+   "slot": "section:misr",
+   "action": "photo",
+   "id": "hospital-emergency",
+   "why": "matched object «hospital»",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "قانون جديد للكهرباء: غرامة تصل إلى مليوني جنيه على مخالفي الترخيص",
+   "slot": "section:misr",
+   "action": "photo",
+   "id": "parliament-of-egypt",
+   "why": "matched org «Egyptian parliament»",
+   "credit_ar": "الصورة: Abdelrhman 1990 / ويكيميديا كومنز، CC BY 4.0",
+   "caption_ar": null
+  },
+  {
+   "headline": "مطالبة بتشكيل لجنة وزارية لتذليل عقبات مصفاة دانجوتي في مصر",
+   "slot": "section:misr",
+   "action": "photo",
+   "id": "ship-tanker",
+   "why": "matched object «oil»",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "كوريا الشمالية تصنّف مواقع أسلحة يابانية بعيدة المدى «أهدافاً رئيسية»",
+   "slot": "section:alami",
+   "action": "photo",
+   "id": "pyongyang",
+   "why": "matched place «Pyongyang»",
+   "credit_ar": "الصورة: Kok Leng Yeo / ويكيميديا كومنز، CC BY 2.0",
+   "caption_ar": "بيونغ يانغ، صورة عامة"
+  },
+  {
+   "headline": "إيران تغلق المصارف والمدارس لليوم الرابع على التوالي بأزمة طاقة",
+   "slot": "section:alami",
+   "action": "photo",
+   "id": "tehran-milad-night",
+   "why": "matched place «Tehran»",
+   "credit_ar": null,
+   "caption_ar": "طهران، صورة عامة"
+  },
+  {
+   "headline": "موسكو تعلن ضرب ثلاث سفن شحن قرب أوديسا ومحطات كهرباء",
+   "slot": "section:alami",
+   "action": "photo",
+   "id": "ship-cargo",
+   "why": "matched object «ships»",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "بريطانيا تضع تخفيف ديون الدول الفقيرة أولوية لرئاستها مجموعة العشرين",
+   "slot": "section:alami",
+   "action": "photo",
+   "id": "london",
+   "why": "matched place «London»",
+   "credit_ar": "الصورة: Dronepicr / ويكيميديا كومنز، CC BY 3.0",
+   "caption_ar": "لندن، صورة عامة"
+  },
+  {
+   "headline": "قوافل مساعدات مصرية بالآلاف من الأطنان تتجه إلى كرم أبو سالم",
+   "slot": "section:alami",
+   "action": "photo",
+   "id": "freight-trucks",
+   "why": "matched object «aid trucks»",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "عبد العاطي وباكستان يبحثان كسر جمود المسار الأميركي الإيراني",
+   "slot": "section:alami",
+   "action": "photo",
+   "id": "tehran-milad-night",
+   "why": "matched place «Tehran»",
+   "credit_ar": null,
+   "caption_ar": "طهران، صورة عامة"
+  },
+  {
+   "headline": "بلجيكا: استقالة رئيس الوزراء بعد فشل مفاوضات موازنة العام المقبل",
+   "slot": "section:iqtisad",
+   "action": "photo",
+   "id": "brussels-grand-place",
+   "why": "matched place «Brussels»",
+   "credit_ar": null,
+   "caption_ar": "بروكسل، صورة عامة"
+  },
+  {
+   "headline": "مصروفات الدعم في مصر ترتفع إلى 196 مليار جنيه في الربع الأول",
+   "slot": "section:iqtisad",
+   "action": "photo",
+   "id": "cairo-sultan-hassan",
+   "why": "matched place «Cairo»",
+   "credit_ar": null,
+   "caption_ar": "القاهرة، صورة عامة"
+  },
+  {
+   "headline": "الزمالك: عجز فعلي في الميزانية 672 مليون جنيه وخطة استثمارية",
+   "slot": "section:iqtisad",
+   "action": "photo",
+   "id": "zamalek-sc",
+   "why": "matched org «Zamalek»",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "التموين: الخبز المدعم ثابت والسلع التموينية دون تغيير",
+   "slot": "section:iqtisad",
+   "action": "photo",
+   "id": "baladi-bread",
+   "why": "matched object «subsidised bread»",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "البورصة تفتتح الأسبوع بتراجع جماعي وتخسر 10 مليارات من قيمتها",
+   "slot": "section:iqtisad",
+   "action": "photo",
+   "id": "trading-screen",
+   "why": "matched object «stock market»",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "البورصة توقف التداول على كرستمارك لحين الإفصاح عن تمويل مشروع بالساحل",
+   "slot": "section:iqtisad",
+   "action": "photo",
+   "id": "trading-screen",
+   "why": "matched object «stock market»",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "الصين تتجاوز 7 ملايين طن من النفط الصخري في منطقة نموذجية بشينجيانغ",
+   "slot": "section:iqtisad",
+   "action": "photo",
+   "id": "beijing",
+   "why": "matched place «Beijing»",
+   "credit_ar": null,
+   "caption_ar": "بكين، صورة عامة"
+  },
+  {
+   "headline": "الحرس الثوري يعلن انفجار ثلاث ناقلات نفط بألغام في مضيق هرمز",
+   "slot": "section:iqtisad",
+   "action": "photo",
+   "id": "ship-tanker",
+   "why": "matched object «oil»",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "توقعات بتعافي اقتصاد الشرق الأوسط ونموه ستة في المئة في 2027",
+   "slot": "section:iqtisad",
+   "action": "card",
+   "id": null,
+   "why": "no named subject in the library",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "التموين: رغيف الخبز المدعم بعشرين قرشاً دون زيادة بعد تحريك الوقود",
+   "slot": "section:iqtisad",
+   "action": "photo",
+   "id": "baladi-bread",
+   "why": "matched object «subsidised bread»",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "التموين يرفع منافذ مبادرة تخفيض الأسعار إلى 600 وتثبيت الأسعار حتى رمضان",
+   "slot": "section:iqtisad",
+   "action": "card",
+   "id": null,
+   "why": "no named subject in the library",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "تحقيق يتهم مانشستر سيتي بعدم سداد 58 مليون جنيه إسترليني",
+   "slot": "section:iqtisad",
+   "action": "card",
+   "id": null,
+   "why": "no named subject in the library",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "البيت الأبيض: ترامب وأردوغان يلتقيان ثنائياً على هامش قمة العشرين",
+   "slot": "section:siyasa",
+   "action": "photo",
+   "id": "portrait-trump",
+   "why": "matched person «Donald Trump»",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "تل أبيب: مظاهرتان متزامنتان تؤيد حكومة آيزنكوت وأخرى ترفضها",
+   "slot": "section:siyasa",
+   "action": "photo",
+   "id": "tel-aviv-coast",
+   "why": "matched place «Tel Aviv»",
+   "credit_ar": null,
+   "caption_ar": "تل أبيب، صورة عامة"
+  },
+  {
+   "headline": "نتنياهو يدعو الإسرائيليين للاحتجاج على «حكومة الخداع» بقيادة آيزنكوت",
+   "slot": "section:siyasa",
+   "action": "photo",
+   "id": "portrait-netanyahu",
+   "why": "matched person «Benjamin Netanyahu»",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "البيت الأبيض: ترامب يستضيف شي على عشاء ثنائي بعد قمة العشرين",
+   "slot": "section:siyasa",
+   "action": "photo",
+   "id": "portrait-trump",
+   "why": "matched person «Donald Trump»",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "ترامب يدين هجوم ميلووكي واحتجاز ناشط أشاد بالمنفذ",
+   "slot": "section:siyasa",
+   "action": "photo",
+   "id": "portrait-trump",
+   "why": "matched person «Donald Trump»",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "فانس يعلن «انتهاء عصر العولمة» ويحذر من ثورة عمالية",
+   "slot": "section:siyasa",
+   "action": "photo",
+   "id": "jd-vance",
+   "why": "matched person «JD Vance»",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "الجمهوريون يفوزون بآخر مقعدين والنصفية تنتهي بـ260 للديمقراطيين",
+   "slot": "section:siyasa",
+   "action": "photo",
+   "id": "parliament-of-egypt",
+   "why": "matched org «Egyptian parliament»",
+   "credit_ar": "الصورة: Abdelrhman 1990 / ويكيميديا كومنز، CC BY 4.0",
+   "caption_ar": null
+  },
+  {
+   "headline": "إسرائيل تفرج عن خمسة شبان سوريين اعتقلتهم في ريف القنيطرة",
+   "slot": "section:siyasa",
+   "action": "photo",
+   "id": "tel-aviv-coast",
+   "why": "matched place «Tel Aviv»",
+   "credit_ar": null,
+   "caption_ar": "تل أبيب، صورة عامة"
+  },
+  {
+   "headline": "وزير الري: مستقبل مياه إفريقيا تعاون لا انفراد دولة بإدارتها",
+   "slot": "section:siyasa",
+   "action": "card",
+   "id": null,
+   "why": "no named subject in the library",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "إضراب عام لموظفي الدولة في إسرائيل يغلق معابر طابا وألنبي",
+   "slot": "section:siyasa",
+   "action": "photo",
+   "id": "tel-aviv-coast",
+   "why": "matched place «Tel Aviv»",
+   "credit_ar": null,
+   "caption_ar": "تل أبيب، صورة عامة"
+  },
+  {
+   "headline": "ترامب: بوتين سيشارك في قمة العشرين عبر «زووم» ولافروف حضورياً",
+   "slot": "section:siyasa",
+   "action": "photo",
+   "id": "portrait-trump",
+   "why": "matched person «Donald Trump»",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "بوتين يعلن دخول «سارمات» الخدمة القتالية ويوجه رسالة للغرب",
+   "slot": "section:siyasa",
+   "action": "photo",
+   "id": "portrait-putin",
+   "why": "matched person «Vladimir Putin»",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "بزشكيان يحذر من الانقسامات الداخلية وبرلمان إيران يستجوب وزير العمل",
+   "slot": "section:siyasa",
+   "action": "photo",
+   "id": "tehran-milad-night",
+   "why": "matched place «Tehran»",
+   "credit_ar": null,
+   "caption_ar": "طهران، صورة عامة"
+  },
+  {
+   "headline": "آيزنكوت يشكل لجنة تحقيق رسمية في إخفاقات هجوم 7 أكتوبر",
+   "slot": "section:siyasa",
+   "action": "photo",
+   "id": "gadi-eisenkot",
+   "why": "matched person «Gadi Eisenkot»",
+   "credit_ar": "الصورة: יהב טרודלר (Yahav Trudler - Yahav Studio‬‏) / ويكيميديا كومنز، CC BY-SA 3.0",
+   "caption_ar": null
+  },
+  {
+   "headline": "وزير خارجية إسرائيل الجديد: لا تجويع للمدنيين ولا دولة فلسطينية",
+   "slot": "section:siyasa",
+   "action": "photo",
+   "id": "tel-aviv-coast",
+   "why": "matched place «Tel Aviv»",
+   "credit_ar": null,
+   "caption_ar": "تل أبيب، صورة عامة"
+  },
+  {
+   "headline": "غزة: تشييع لاعب المنتخب الفلسطيني لكرة السلة موسى موسى",
+   "slot": "section:riyada",
+   "action": "photo",
+   "id": "gaza-city",
+   "why": "matched place «Gaza»",
+   "credit_ar": null,
+   "caption_ar": "غزة، صورة عامة"
+  },
+  {
+   "headline": "سان جيرمان يحسم ديربي باريس بثنائية نظيفة أمام باريس إف سي",
+   "slot": "section:riyada",
+   "action": "photo",
+   "id": "parc-des-princes",
+   "why": "matched org «Paris Saint-Germain»",
+   "credit_ar": "الصورة: Zakarie Faibis / ويكيميديا كومنز، CC BY-SA 4.0",
+   "caption_ar": null
+  },
+  {
+   "headline": "النصر يقلب تأخره أمام الشباب ورونالدو يصل إلى هدفه 989",
+   "slot": "section:riyada",
+   "action": "card",
+   "id": null,
+   "why": "no named subject in the library",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "الاتحاد الأوروبي يبدأ تجربة اليورو الرقمي في 2027 بمشاركة 36 بنكاً",
+   "slot": "section:teknologia",
+   "action": "photo",
+   "id": "european-central-bank",
+   "why": "matched org «European Central Bank»",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "هيئة الطاقة الذرية البريطانية تعلن اختراقاً سيبرانياً وتعليق عمليات",
+   "slot": "section:teknologia",
+   "action": "photo",
+   "id": "london",
+   "why": "matched place «London»",
+   "credit_ar": "الصورة: Dronepicr / ويكيميديا كومنز، CC BY 3.0",
+   "caption_ar": "لندن، صورة عامة"
+  },
+  {
+   "headline": "اتهام مسؤول سابق في الخارجية الأميركية بسرقة بيانات حكومية",
+   "slot": "section:teknologia",
+   "action": "photo",
+   "id": "united-states-state-department",
+   "why": "matched place «State Department»",
+   "credit_ar": null,
+   "caption_ar": "الخارجية الأميركية، صورة عامة"
+  },
+  {
+   "headline": "دراسة: علامات في الضغط والدم تسبق النوبة القلبية بثلاثين عاماً",
+   "slot": "section:sihha",
+   "action": "photo",
+   "id": "electrocardiogram",
+   "why": "matched object «heart»",
+   "credit_ar": "الصورة: مصوّر غير معروف / ويكيميديا كومنز، CC BY 4.0",
+   "caption_ar": null
+  },
+  {
+   "headline": "هيئة الدواء تحذر من عبوات مجهولة لمطهر جراحي متداول في السوق",
+   "slot": "section:sihha",
+   "action": "photo",
+   "id": "medicine-pills",
+   "why": "matched object «medicine»",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "دراسة: لاعبو كرة القدم المحترفون يواجهون ضعف خطر مرض العصبون الحركي",
+   "slot": "section:sihha",
+   "action": "photo",
+   "id": "mri-brain-scan",
+   "why": "matched object «brain»",
+   "credit_ar": "الصورة: author of article (Mansoor, S., De Klerk, L., Lineen, J. et  / ويكيميديا كومنز، CC BY 4.0",
+   "caption_ar": null
+  },
+  {
+   "headline": "دراسة تحذر: الاعتماد على روبوتات الدردشة يرفع القلق والاكتئاب",
+   "slot": "section:sihha",
+   "action": "card",
+   "id": null,
+   "why": "no named subject in the library",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "الصحة الأميركية تحذر من ارتفاع إصابات كورونا قبل عيد الميلاد",
+   "slot": "section:sihha",
+   "action": "card",
+   "id": null,
+   "why": "no named subject in the library",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "الأقصر: اكتشاف مقبرة «تيتي نفر» من الأسرة السابعة عشرة كاملة المحتويات",
+   "slot": "section:tarikh",
+   "action": "photo",
+   "id": "luxor-temple-gate",
+   "why": "matched place «Luxor»",
+   "credit_ar": null,
+   "caption_ar": "الأقصر، صورة عامة"
+  },
+  {
+   "headline": "تسهيلات لذوي الإعاقة: تجديد بطاقات الخدمات المتكاملة تلقائياً",
+   "slot": "section:tarikh",
+   "action": "photo",
+   "id": "wheelchair-ramp",
+   "why": "matched object «disability»",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "القليوبية: ضبط 5500 لتر خل مغشوش داخل مصنع غير مرخص بالقناطر",
+   "slot": "section:hawadeth",
+   "action": "photo",
+   "id": "qalyubia",
+   "why": "matched place «Qalyubia»",
+   "credit_ar": "الصورة: Ahmdoor1 / ويكيميديا كومنز، CC BY-SA 4.0",
+   "caption_ar": "القليوبية، صورة عامة"
+  },
+  {
+   "headline": "الوادي الجديد: ضبط 200 كيلو دقيق مدعم و220 لتر بنزين قبل بيعها في السوق السوداء",
+   "slot": "section:hawadeth",
+   "action": "photo",
+   "id": "western-desert-egypt",
+   "why": "matched place «Siwa»",
+   "credit_ar": "الصورة: Vyacheslav Argenberg / ويكيميديا كومنز، CC BY 4.0",
+   "caption_ar": "سيوة، صورة عامة"
+  },
+  {
+   "headline": "الفيوم: ضبط 6 أشخاص في مشاجرة بسبب خلافات الجيرة",
+   "slot": "section:hawadeth",
+   "action": "photo",
+   "id": "fayoum-lake",
+   "why": "matched place «Fayoum»",
+   "credit_ar": null,
+   "caption_ar": "الفيوم، صورة عامة"
+  },
+  {
+   "headline": "انقلاب شاحنة بألف أسطوانة بوتاجاز على طريق قنا - نجع حمادي",
+   "slot": "section:hawadeth",
+   "action": "photo",
+   "id": "freight-trucks",
+   "why": "matched object «aid trucks»",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "ضبط 500 كيلو بن منتهي الصلاحية داخل مصنع مرخص في القليوبية",
+   "slot": "section:hawadeth",
+   "action": "photo",
+   "id": "qalyubia",
+   "why": "matched place «Qalyubia»",
+   "credit_ar": "الصورة: Ahmdoor1 / ويكيميديا كومنز، CC BY-SA 4.0",
+   "caption_ar": "القليوبية، صورة عامة"
+  },
+  {
+   "headline": "مصرع أب وزوجته وابنتهما ونجاة رضيعة على طريق الواحات",
+   "slot": "section:hawadeth",
+   "action": "photo",
+   "id": "western-desert-egypt",
+   "why": "matched place «Siwa»",
+   "credit_ar": "الصورة: Vyacheslav Argenberg / ويكيميديا كومنز، CC BY 4.0",
+   "caption_ar": "سيوة، صورة عامة"
+  },
+  {
+   "headline": "الغربية: زوج ابنة الضحية وراء مقتلها حرقاً لسرقة 6 آلاف يورو",
+   "slot": "section:hawadeth",
+   "action": "card",
+   "id": null,
+   "why": "no named subject in the library",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "غزة: الحصيلة ترتفع إلى 74 ألفاً و893 شهيداً وسط انهيارات وبرد",
+   "slot": "front",
+   "action": "photo",
+   "id": "gaza-city",
+   "why": "matched place «Gaza»",
+   "credit_ar": null,
+   "caption_ar": "غزة، صورة عامة"
+  },
+  {
+   "headline": "صربيا: ارتفاع ضحايا مصنع الذخيرة إلى 13 قتيلاً و1800 مصاب",
+   "slot": "section:akhbar",
+   "action": "photo",
+   "id": "belgrade-fortress",
+   "why": "matched place «Belgrade»",
+   "credit_ar": null,
+   "caption_ar": "بلغراد، صورة عامة"
+  },
+  {
+   "headline": "الكلاب الضالة تعود إلى البرلمان الثلاثاء: طلبات إحاطة ومطالبة بتفعيل القانون",
+   "slot": "section:akhbar",
+   "action": "photo",
+   "id": "parliament-of-egypt",
+   "why": "matched org «Egyptian parliament»",
+   "credit_ar": "الصورة: Abdelrhman 1990 / ويكيميديا كومنز، CC BY 4.0",
+   "caption_ar": null
+  },
+  {
+   "headline": "ميلووكي: مسلح يقتل مصلياً في مسجد قبل أن يقتله حارس متطوع",
+   "slot": "section:akhbar",
+   "action": "photo",
+   "id": "milwaukee",
+   "why": "matched place «Milwaukee»",
+   "credit_ar": null,
+   "caption_ar": "ميلووكي، صورة عامة"
+  },
+  {
+   "headline": "كوبا ترفع الاستعداد الدفاعي وتضعه أولوية أولى في مواجهة واشنطن",
+   "slot": "section:akhbar",
+   "action": "photo",
+   "id": "havana",
+   "why": "matched place «Havana»",
+   "credit_ar": "الصورة: PLBechly / ويكيميديا كومنز، CC BY-SA 4.0",
+   "caption_ar": "هافانا، صورة عامة"
+  },
+  {
+   "headline": "بيلجورود: 16 مصاباً بينهم خمسة أطفال بهجوم مسيّرات أوكراني",
+   "slot": "section:akhbar",
+   "action": "photo",
+   "id": "belgorod",
+   "why": "matched place «Belgorod»",
+   "credit_ar": "الصورة: Мирослав Княжинский (Miroslav Knyazhinsky) / ويكيميديا كومنز، CC BY-SA 3.0",
+   "caption_ar": "بيلجورود، صورة عامة"
+  },
+  {
+   "headline": "بيل غيتس يحذر: هجوم سيبراني كبير كل أسبوع خلال العام المقبل",
+   "slot": "section:akhbar",
+   "action": "photo",
+   "id": "data-center",
+   "why": "matched object «cyber»",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "رحيل عمرو بدوي الرئيس الأسبق لجهاز تنظيم الاتصالات",
+   "slot": "section:akhbar",
+   "action": "card",
+   "id": null,
+   "why": "no named subject in the library",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "يوم ثان من البحث عن جثامين ثلاثة شباب غرقوا في النيل بالمعادي",
+   "slot": "section:akhbar",
+   "action": "photo",
+   "id": "nile-cairo",
+   "why": "matched place «Nile»",
+   "credit_ar": null,
+   "caption_ar": "النيل، صورة عامة"
+  },
+  {
+   "headline": "رحيل أشرف الطحان العضو المنتدب لشركة الدلتا للأسمدة",
+   "slot": "section:akhbar",
+   "action": "card",
+   "id": null,
+   "why": "no named subject in the library",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "الضرائب: 31 ديسمبر آخر موعد للطلبات الجديدة لإنهاء المنازعات",
+   "slot": "section:akhbar",
+   "action": "card",
+   "id": null,
+   "why": "no named subject in the library",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "المالية: صرف مرتبات ديسمبر يبدأ 24 الجاري على خمسة أيام",
+   "slot": "section:akhbar",
+   "action": "card",
+   "id": null,
+   "why": "no named subject in the library",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "ضبط منتحل صفة موظف بنك جمع بيانات بطاقات العملاء بالمنيا",
+   "slot": "section:akhbar",
+   "action": "photo",
+   "id": "minya",
+   "why": "matched place «Minya»",
+   "credit_ar": null,
+   "caption_ar": "المنيا، صورة عامة"
+  },
+  {
+   "headline": "قمة العشرين تنطلق غداً في ميامي بواشنطن تريد إعادة تركيزها اقتصادياً",
+   "slot": "section:akhbar",
+   "action": "photo",
+   "id": "miami",
+   "why": "matched place «Miami»",
+   "credit_ar": "الصورة: Sharon Hahn Darlin / ويكيميديا كومنز، CC BY 2.0",
+   "caption_ar": "ميامي، صورة عامة"
+  },
+  {
+   "headline": "الضفة: 58 معتقلاً في يوم واحد بينهم تسعة أشقاء من عائلتين",
+   "slot": "section:akhbar",
+   "action": "photo",
+   "id": "ramallah",
+   "why": "matched place «Ramallah»",
+   "credit_ar": null,
+   "caption_ar": "رام الله، صورة عامة"
+  },
+  {
+   "headline": "حماية المستهلك تحيل 31 منشأة إلى النيابة بعد تحريك أسعار الوقود",
+   "slot": "section:akhbar",
+   "action": "card",
+   "id": null,
+   "why": "no named subject in the library",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "سلامة الغذاء تحرر 72 محضراً بحق منشآت مخللات في 14 محافظة",
+   "slot": "section:akhbar",
+   "action": "photo",
+   "id": "pickles",
+   "why": "matched object «pickles»",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "استنفار في المحافظات لمواجهة الأمطار ودفع فرق الطوارئ للشوارع",
+   "slot": "section:akhbar",
+   "action": "photo",
+   "id": "weather-rain",
+   "why": "matched phenomenon «rain»",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "لجنة اقتصادية النواب توافق على منحة صينية للتعاون الاقتصادي والفني",
+   "slot": "section:akhbar",
+   "action": "photo",
+   "id": "parliament-of-egypt",
+   "why": "matched org «Egyptian parliament»",
+   "credit_ar": "الصورة: Abdelrhman 1990 / ويكيميديا كومنز، CC BY 4.0",
+   "caption_ar": null
+  },
+  {
+   "headline": "توثيق حقوقي: 858 انتهاكاً حوثياً في تعز خلال أسبوع",
+   "slot": "section:akhbar",
+   "action": "photo",
+   "id": "taiz",
+   "why": "matched place «Taiz»",
+   "credit_ar": "الصورة: ai@ce / ويكيميديا كومنز، CC BY 2.0",
+   "caption_ar": "تعز، صورة عامة"
+  },
+  {
+   "headline": "رحيل الفنان الفلسطيني جمال النجار «أبو أحمد»",
+   "slot": "section:akhbar",
+   "action": "card",
+   "id": null,
+   "why": "no named subject in the library",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "بابا الفاتيكان يعين 7 كرادلة جدد في فبراير بينهم رئيس أساقفة نيويورك",
+   "slot": "section:akhbar",
+   "action": "photo",
+   "id": "st-peters-basilica",
+   "why": "matched place «Vatican»",
+   "credit_ar": "الصورة: Mike McBey / ويكيميديا كومنز، CC BY 2.0",
+   "caption_ar": "الفاتيكان، صورة عامة"
+  },
+  {
+   "headline": "انفجار إطار طائرة إيطالية في مرسى علم وتحويل الرحلات للغردقة",
+   "slot": "section:akhbar",
+   "action": "photo",
+   "id": "marsa-alam",
+   "why": "matched place «Marsa Alam»",
+   "credit_ar": null,
+   "caption_ar": "مرسى علم، صورة عامة"
+  },
+  {
+   "headline": "الأرصاد: أمطار غزيرة ورعدية ورياح مثيرة للأتربة غدًا الأحد",
+   "slot": "section:mohafazat",
+   "action": "photo",
+   "id": "weather-rain",
+   "why": "matched phenomenon «rain»",
+   "credit_ar": null,
+   "caption_ar": null
+  },
+  {
+   "headline": "الإسكندرية: انطلاق مهرجان مصر الدولي لمسرح الطفل بعروض من 10 دول",
+   "slot": "section:fan",
+   "action": "photo",
+   "id": "alexandria-corniche",
+   "why": "matched place «Alexandria»",
+   "credit_ar": null,
+   "caption_ar": "الإسكندرية، صورة عامة"
+  }
+ ]
+}

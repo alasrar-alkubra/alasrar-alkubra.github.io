@@ -1,0 +1,1268 @@
+{
+ "version": 1,
+ "generated": "2026-12-13",
+ "subjects": [
+  {
+   "kind": "place",
+   "label": "Riyadh",
+   "aliases": [
+    "الرياض"
+   ],
+   "frames": [
+    "riyadh-kafd-day",
+    "riyadh-skyline",
+    "riyadh-kafd-night",
+    "riyadh-kingdom-centre"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Jeddah",
+   "aliases": [
+    "جدة"
+   ],
+   "frames": [
+    "jeddah-balad",
+    "jeddah-old-gate"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Gaza",
+   "aliases": [
+    "غزة",
+    "قطاع غزة"
+   ],
+   "frames": [
+    "gaza-city"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Aden",
+   "aliases": [
+    "عدن"
+   ],
+   "frames": [
+    "aden-port-yemen"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Sanaa",
+   "aliases": [
+    "صنعاء"
+   ],
+   "frames": [
+    "sanaa-old-city"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Taiz",
+   "aliases": [
+    "تعز"
+   ],
+   "frames": [
+    "taiz"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Damascus",
+   "aliases": [
+    "دمشق"
+   ],
+   "frames": [
+    "damascus-ablaq"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Aleppo",
+   "aliases": [
+    "حلب"
+   ],
+   "frames": [
+    "aleppo-city"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Baghdad",
+   "aliases": [
+    "بغداد"
+   ],
+   "frames": [
+    "baghdad-city"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Mosul",
+   "aliases": [
+    "الموصل"
+   ],
+   "frames": [
+    "mosul-hadba"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Beirut",
+   "aliases": [
+    "بيروت"
+   ],
+   "frames": [
+    "beirut-downtown",
+    "beirut-clock-square"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Amman",
+   "aliases": [
+    "عمان"
+   ],
+   "frames": [
+    "amman-hills"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Doha",
+   "aliases": [
+    "الدوحة",
+    "قطر"
+   ],
+   "frames": [
+    "doha-katara"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Dubai",
+   "aliases": [
+    "دبي"
+   ],
+   "frames": [
+    "dubai-burj-khalifa"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Tehran",
+   "aliases": [
+    "طهران",
+    "إيران"
+   ],
+   "frames": [
+    "tehran-milad-night"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Istanbul",
+   "aliases": [
+    "إستانبول",
+    "اسطنبول"
+   ],
+   "frames": [
+    "istanbul-bosphorus",
+    "istanbul-galata"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Ankara",
+   "aliases": [
+    "أنقرة"
+   ],
+   "frames": [
+    "ankara-view"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Moscow",
+   "aliases": [
+    "موسكو"
+   ],
+   "frames": [
+    "moscow-st-basil"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Kyiv",
+   "aliases": [
+    "كييف"
+   ],
+   "frames": [
+    "kyiv-st-andrew"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Odesa",
+   "aliases": [
+    "أوديسا"
+   ],
+   "frames": [
+    "odesa-architecture"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Belgrade",
+   "aliases": [
+    "بلغراد",
+    "صربيا"
+   ],
+   "frames": [
+    "belgrade-city",
+    "belgrade-fortress",
+    "serbia-parliament"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Novi Sad",
+   "aliases": [
+    "نوفي ساد"
+   ],
+   "frames": [
+    "novi-sad"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Paris",
+   "aliases": [
+    "باريس"
+   ],
+   "frames": [
+    "paris-eiffel"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Brussels",
+   "aliases": [
+    "بروكسل",
+    "بلجيكا"
+   ],
+   "frames": [
+    "brussels-grand-place"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "London",
+   "aliases": [
+    "لندن",
+    "بريطانيا"
+   ],
+   "frames": [
+    "london"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Washington",
+   "aliases": [
+    "واشنطن"
+   ],
+   "frames": [
+    "washington-capitol"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Miami",
+   "aliases": [
+    "ميامي"
+   ],
+   "frames": [
+    "miami"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Milwaukee",
+   "aliases": [
+    "ميلووكي"
+   ],
+   "frames": [
+    "milwaukee"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Havana",
+   "aliases": [
+    "هافانا",
+    "كوبا"
+   ],
+   "frames": [
+    "havana"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Beijing",
+   "aliases": [
+    "بكين",
+    "الصين"
+   ],
+   "frames": [
+    "beijing"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Pyongyang",
+   "aliases": [
+    "بيونغ يانغ",
+    "كوريا الشمالية"
+   ],
+   "frames": [
+    "pyongyang"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Kabul",
+   "aliases": [
+    "كابل",
+    "أفغانستان"
+   ],
+   "frames": [
+    "kabul-city"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Mogadishu",
+   "aliases": [
+    "مقديشو",
+    "الصومال"
+   ],
+   "frames": [
+    "mogadishu-city"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Tel Aviv",
+   "aliases": [
+    "تل أبيب",
+    "إسرائيل"
+   ],
+   "frames": [
+    "tel-aviv-coast"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Quneitra",
+   "aliases": [
+    "القنيطرة"
+   ],
+   "frames": [
+    "quneitra"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Galilee",
+   "aliases": [
+    "الجليل"
+   ],
+   "frames": [
+    "galilee-israel"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Ramallah",
+   "aliases": [
+    "رام الله",
+    "الضفة"
+   ],
+   "frames": [
+    "ramallah"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Tripoli Libya",
+   "aliases": [
+    "طرابلس"
+   ],
+   "frames": [
+    "tripoli-libya"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Syria",
+   "aliases": [
+    "سوريا"
+   ],
+   "frames": [
+    "damascus-ablaq"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Moscow",
+   "aliases": [
+    "موسكو"
+   ],
+   "frames": [
+    "moscow-st-basil"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Cairo",
+   "aliases": [
+    "القاهرة",
+    "مصر"
+   ],
+   "frames": [
+    "cairo-sultan-hassan",
+    "cairo-khan-khalili",
+    "cairo-pyramids-haze",
+    "al-azhar"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Alexandria",
+   "aliases": [
+    "الإسكندرية"
+   ],
+   "frames": [
+    "alexandria-corniche",
+    "alexandria-2",
+    "alexandria-harbour"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Giza",
+   "aliases": [
+    "الجيزة"
+   ],
+   "frames": [
+    "giza-pyramids-air"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Luxor",
+   "aliases": [
+    "الأقصر"
+   ],
+   "frames": [
+    "luxor-temple-gate"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Aswan",
+   "aliases": [
+    "أسوان"
+   ],
+   "frames": [
+    "aswan-philae"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Fayoum",
+   "aliases": [
+    "الفيوم"
+   ],
+   "frames": [
+    "fayoum-lake"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Beni Suef",
+   "aliases": [
+    "بني سويف"
+   ],
+   "frames": [
+    "beni-suef"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Minya",
+   "aliases": [
+    "المنيا"
+   ],
+   "frames": [
+    "minya"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Qena",
+   "aliases": [
+    "قنا"
+   ],
+   "frames": [
+    "qena"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Qalyubia",
+   "aliases": [
+    "القليوبية",
+    "بنها"
+   ],
+   "frames": [
+    "qalyubia"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Hurghada",
+   "aliases": [
+    "الغردقة"
+   ],
+   "frames": [
+    "hurghada-marina"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Sharm el-Sheikh",
+   "aliases": [
+    "شرم الشيخ"
+   ],
+   "frames": [
+    "sharm-el-maya"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Marsa Alam",
+   "aliases": [
+    "مرسى علم"
+   ],
+   "frames": [
+    "marsa-alam"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Siwa",
+   "aliases": [
+    "سيوة",
+    "الوادي الجديد",
+    "الواحات"
+   ],
+   "frames": [
+    "western-desert-egypt",
+    "siwa-oasis"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Saqqara",
+   "aliases": [
+    "سقارة"
+   ],
+   "frames": [
+    "saqqara-step-pyramid"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Dahshur",
+   "aliases": [
+    "دهشور"
+   ],
+   "frames": [
+    "dahshur-bent-pyramid"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Dendera",
+   "aliases": [
+    "دندرة"
+   ],
+   "frames": [
+    "dendera-temple"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Edfu",
+   "aliases": [
+    "إدفو"
+   ],
+   "frames": [
+    "edfu-temple"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Abu Simbel",
+   "aliases": [
+    "أبو سمبل"
+   ],
+   "frames": [
+    "abu-simbel-temple"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Suez Canal",
+   "aliases": [
+    "قناة السويس",
+    "السويس"
+   ],
+   "frames": [
+    "suez-canal-ships",
+    "suez-canal-sat"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Strait of Hormuz",
+   "aliases": [
+    "هرمز"
+   ],
+   "frames": [
+    "strait-of-hormuz"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Nile",
+   "aliases": [
+    "النيل"
+   ],
+   "frames": [
+    "nile-cairo"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Kerem Shalom",
+   "aliases": [
+    "كرم أبو سالم"
+   ],
+   "frames": [
+    "kerem-shalom-crossing"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Sellafield",
+   "aliases": [
+    "سيلافيلد"
+   ],
+   "frames": [
+    "sellafield"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Xinjiang",
+   "aliases": [
+    "شينجيانغ"
+   ],
+   "frames": [
+    "xinjiang"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Vatican",
+   "aliases": [
+    "الفاتيكان"
+   ],
+   "frames": [
+    "st-peters-basilica"
+   ]
+  },
+  {
+   "kind": "org",
+   "label": "Egyptian parliament",
+   "aliases": [
+    "مجلس النواب",
+    "البرلمان"
+   ],
+   "frames": [
+    "parliament-of-egypt"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Darfur",
+   "aliases": [
+    "دارفور"
+   ],
+   "frames": [
+    "darfur-el-fasher"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Havana",
+   "aliases": [
+    "هافانا",
+    "كوبا"
+   ],
+   "frames": [
+    "havana"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Belgorod",
+   "aliases": [
+    "بيلجورود"
+   ],
+   "frames": [
+    "belgorod"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "State Department",
+   "aliases": [
+    "الخارجية الأميركية",
+    "وزارة الخارجية"
+   ],
+   "frames": [
+    "united-states-state-department"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "pickles",
+   "aliases": [
+    "مخللات",
+    "المخللات"
+   ],
+   "frames": [
+    "pickles"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "antiseptic",
+   "aliases": [
+    "مطهر",
+    "المطهرات"
+   ],
+   "frames": [
+    "antiseptic"
+   ]
+  },
+  {
+   "kind": "person",
+   "label": "Donald Trump",
+   "aliases": [
+    "ترامب"
+   ],
+   "frames": [
+    "portrait-trump"
+   ]
+  },
+  {
+   "kind": "person",
+   "label": "Benjamin Netanyahu",
+   "aliases": [
+    "نتنياهو"
+   ],
+   "frames": [
+    "portrait-netanyahu"
+   ]
+  },
+  {
+   "kind": "person",
+   "label": "Vladimir Putin",
+   "aliases": [
+    "بوتين"
+   ],
+   "frames": [
+    "portrait-putin"
+   ]
+  },
+  {
+   "kind": "person",
+   "label": "Recep Tayyip Erdogan",
+   "aliases": [
+    "أردوغان"
+   ],
+   "frames": [
+    "portrait-erdogan"
+   ]
+  },
+  {
+   "kind": "person",
+   "label": "Emmanuel Macron",
+   "aliases": [
+    "ماكرون"
+   ],
+   "frames": [
+    "portrait-macron"
+   ]
+  },
+  {
+   "kind": "person",
+   "label": "Elon Musk",
+   "aliases": [
+    "ماسك"
+   ],
+   "frames": [
+    "portrait-musk"
+   ]
+  },
+  {
+   "kind": "person",
+   "label": "Ali Khamenei",
+   "aliases": [
+    "خامنئي"
+   ],
+   "frames": [
+    "portrait-khamenei"
+   ]
+  },
+  {
+   "kind": "person",
+   "label": "JD Vance",
+   "aliases": [
+    "فانس"
+   ],
+   "frames": [
+    "jd-vance"
+   ]
+  },
+  {
+   "kind": "person",
+   "label": "Gadi Eisenkot",
+   "aliases": [
+    "آيزنكوت",
+    "ايزنكوت"
+   ],
+   "frames": [
+    "gadi-eisenkot"
+   ]
+  },
+  {
+   "kind": "org",
+   "label": "Zamalek",
+   "aliases": [
+    "الزمالك"
+   ],
+   "frames": [
+    "zamalek-sc"
+   ]
+  },
+  {
+   "kind": "org",
+   "label": "Paris Saint-Germain",
+   "aliases": [
+    "سان جيرمان",
+    "باريس إف سي"
+   ],
+   "frames": [
+    "parc-des-princes"
+   ]
+  },
+  {
+   "kind": "org",
+   "label": "European Central Bank",
+   "aliases": [
+    "البنك المركزي الأوروبي",
+    "اليورو الرقمي",
+    "اليورو"
+   ],
+   "frames": [
+    "european-central-bank"
+   ]
+  },
+  {
+   "kind": "phenomenon",
+   "label": "rain",
+   "aliases": [
+    "أمطار",
+    "مطر",
+    "هطول",
+    "أمطار رعدية",
+    "عاصفة رعدية"
+   ],
+   "frames": [
+    "weather-rain",
+    "weather-lightning"
+   ]
+  },
+  {
+   "kind": "phenomenon",
+   "label": "flood",
+   "aliases": [
+    "سيول",
+    "فيضان",
+    "فيضانات",
+    "الفيضة"
+   ],
+   "frames": [
+    "weather-flood"
+   ]
+  },
+  {
+   "kind": "phenomenon",
+   "label": "dust",
+   "aliases": [
+    "عاصفة ترابية",
+    "عواصف ترابية",
+    "غبار",
+    "رياح مثيرة للأتربة",
+    "الأتربة"
+   ],
+   "frames": [
+    "weather-dust"
+   ]
+  },
+  {
+   "kind": "phenomenon",
+   "label": "heat",
+   "aliases": [
+    "موجة حر",
+    "موجة حارة",
+    "حرارة قياسية",
+    "ارتفاع الحرارة"
+   ],
+   "frames": [
+    "weather-heat"
+   ]
+  },
+  {
+   "kind": "phenomenon",
+   "label": "drought",
+   "aliases": [
+    "جفاف"
+   ],
+   "frames": [
+    "weather-drought"
+   ]
+  },
+  {
+   "kind": "phenomenon",
+   "label": "snow",
+   "aliases": [
+    "ثلوج",
+    "صقيع",
+    "موجة برد",
+    "البرد"
+   ],
+   "frames": [
+    "weather-snow"
+   ]
+  },
+  {
+   "kind": "phenomenon",
+   "label": "sea storm",
+   "aliases": [
+    "أمواج عالية",
+    "بحر هائج",
+    "عاصفة بحرية"
+   ],
+   "frames": [
+    "weather-sea"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "subsidised bread",
+   "aliases": [
+    "الخبز المدعم",
+    "رغيف",
+    "الخبز"
+   ],
+   "frames": [
+    "baladi-bread"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "stock market",
+   "aliases": [
+    "البورصة",
+    "الأسهم",
+    "التداول"
+   ],
+   "frames": [
+    "trading-screen"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "hospital",
+   "aliases": [
+    "التأمين الصحي",
+    "مستشفى",
+    "المستشفيات"
+   ],
+   "frames": [
+    "hospital-emergency"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "electricity grid",
+   "aliases": [
+    "الكهرباء",
+    "شبكة الكهرباء",
+    "أزمة طاقة"
+   ],
+   "frames": [
+    "electricity-pylon",
+    "energy-wind"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "oil",
+   "aliases": [
+    "النفط",
+    "البترول",
+    "مصفاة",
+    "ناقلات نفط"
+   ],
+   "frames": [
+    "oil-refinery",
+    "ship-tanker"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "ships",
+   "aliases": [
+    "سفينة",
+    "سفن",
+    "سفن شحن",
+    "ناقلة"
+   ],
+   "frames": [
+    "ship-cargo",
+    "ship-tanker"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "medicine",
+   "aliases": [
+    "هيئة الدواء",
+    "مطهر",
+    "الدواء",
+    "عبوات"
+   ],
+   "frames": [
+    "medicine-pills"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "heart",
+   "aliases": [
+    "القلب",
+    "النوبة القلبية",
+    "الضغط والدم"
+   ],
+   "frames": [
+    "electrocardiogram"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "brain",
+   "aliases": [
+    "العصبون الحركي",
+    "الدماغ",
+    "فحص عصبي"
+   ],
+   "frames": [
+    "mri-brain-scan"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "disability",
+   "aliases": [
+    "ذوي الإعاقة",
+    "الإعاقة"
+   ],
+   "frames": [
+    "wheelchair-ramp"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "stadium",
+   "aliases": [
+    "ملعب",
+    "استاد",
+    "مباراة",
+    "ديربي"
+   ],
+   "frames": [
+    "sport-stadium",
+    "sport-stadium-2",
+    "sport-football",
+    "sport-football-2"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "aircraft",
+   "aliases": [
+    "طائرة",
+    "مطار",
+    "رحلات"
+   ],
+   "frames": [
+    "airport-apron"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "aid trucks",
+   "aliases": [
+    "شاحنة",
+    "شاحنات",
+    "قوافل مساعدات",
+    "مساعدات"
+   ],
+   "frames": [
+    "freight-trucks"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "rail",
+   "aliases": [
+    "قطار",
+    "سكة حديد"
+   ],
+   "frames": [
+    "transport-train",
+    "transport-train-2",
+    "metro-platform"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "port",
+   "aliases": [
+    "ميناء",
+    "موانئ"
+   ],
+   "frames": [
+    "infra-port"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "wheat",
+   "aliases": [
+    "القمح",
+    "الأسمدة",
+    "النباتات الطبية",
+    "الزراعة"
+   ],
+   "frames": [
+    "wheat-harvest"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "dam",
+   "aliases": [
+    "سد",
+    "خزان"
+   ],
+   "frames": [
+    "dam-reservoir"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "school",
+   "aliases": [
+    "المدارس",
+    "التعليم"
+   ],
+   "frames": [
+    "school-classroom"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "lab",
+   "aliases": [
+    "مختبر",
+    "تحاليل"
+   ],
+   "frames": [
+    "laboratory-work"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "cyber",
+   "aliases": [
+    "سيبراني",
+    "اختراق"
+   ],
+   "frames": [
+    "data-center"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "solar",
+   "aliases": [
+    "الطاقة الشمسية"
+   ],
+   "frames": [
+    "solar-farm"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "gold",
+   "aliases": [
+    "الذهب"
+   ],
+   "frames": [
+    "gold-bars"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "traffic",
+   "aliases": [
+    "المرور",
+    "حوادث الطرق"
+   ],
+   "frames": [
+    "infra-road-2",
+    "city-traffic"
+   ]
+  }
+ ]
+}

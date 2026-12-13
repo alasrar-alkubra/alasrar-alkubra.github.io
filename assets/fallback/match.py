@@ -88,6 +88,19 @@ EVENTS = ('استهداف', 'هجمات', 'هجوم', 'ضربات', 'غارة', 
 def _norm(s):
     return re.sub(r'\s+', ' ', (s or '')).strip()
 
+def has_term(text, term):
+    """Whole-word match that tolerates the Arabic article and one-letter prefixes
+    (ب، و، ل، ك، ف) so "بالرياض" matches "الرياض" but "متداول" does not match "تداول"."""
+    if not term:
+        return False
+    pre = r'[\u0621-\u064A]'
+    forms = [re.escape(term), r'\u0627\u0644' + re.escape(term)]
+    for f in forms:
+        pat = r'(?<!' + pre + r')[\u0648\u0628\u0644\u0643\u0641]?' + f + r'(?!' + pre + r')'
+        if re.search(pat, text):
+            return True
+    return False
+
 
 class Matcher:
     def __init__(self, path=None):
@@ -101,17 +114,17 @@ class Matcher:
         text = _norm(s.get('text'))
         places = []
         for k, v in PLACES.items():
-            if k in title:
+            if has_term(title, k):
                 if v not in places:
                     places.append(v)
         countries = []
         for k, v in COUNTRIES.items():
-            if k in title:
+            if has_term(title, k):
                 if v not in countries:
                     countries.append(v)
         people = []
         for k, v in PEOPLE.items():
-            if k in title:
+            if has_term(title, k):
                 if v not in people:
                     people.append(v)
         is_event = any(w in title for w in EVENTS)
@@ -167,7 +180,10 @@ class Matcher:
         for f in self.frames:
             if f['id'] in used or f['kind'] != 'object' or f.get('place') or f.get('country'):
                 continue
-            hit = [a for a in (f.get('aliases') or []) if a and a in st['title']]
+            terms = f.get('match_terms')
+            if terms is None:
+                terms = f.get('aliases') or []
+            hit = [a for a in terms if has_term(st['title'], a)]
             if hit:
                 return {'action': 'photo', 'id': f['id'], 'file': f['file'],
                         'why': 'subject ' + hit[0]}
