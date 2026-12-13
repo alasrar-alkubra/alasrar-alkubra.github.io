@@ -64,3 +64,11 @@ document.addEventListener('click', function (ev) {
   }
   input.addEventListener('input', render);
 })();
+
+/* تطبيق الويب: تسجيل عامل الخدمة. لا يمسّ شيئًا إن لم يدعمه المتصفح أو رفض التسجيل. */
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  window.addEventListener('load', function () {
+    try { navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {}); } catch (e) {}
+  });
+})();
