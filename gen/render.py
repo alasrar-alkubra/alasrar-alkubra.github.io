@@ -27,7 +27,8 @@ NAV = [('misr', 'مصر'), ('mohafazat', 'محافظات'), ('hawadeth', 'حوا
 
 SECNAME = dict(NAV)
 FOOT = [('/about/', 'عن الوكالة'), ('/standards/', 'المعايير التحريرية'),
-        ('/corrections/', 'التصحيحات'), ('/contact/', 'تواصل'), ('/feed.xml', 'RSS')]
+        ('/corrections/', 'التصحيحات'), ('/contact/', 'تواصل'), ('/privacy/', 'الخصوصية'),
+        ('/feed.xml', 'RSS')]
 
 
 def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets/og/default.png?v=2', noindex=False, og_w=None, og_h=None):
