@@ -1637,7 +1637,16 @@ def main():
             shutil.copy(f, os.path.join(DIST, 'assets/explain', os.path.basename(f)))
     # لا تُنسخ صور المصادر إلى الموقع: لا نسخة محلية بلا حق موثّق
     for f in glob.glob(os.path.join(ROOT, 'assets/fonts/*.woff2')):
-        shutil.copy(f, os.path.join(DIST, 'assets/fonts', os.path.basename(f)))
+        shutil.copy(f, os.path.join(DIST, 'assets/fonts', os.path.basename(f)))    # تطبيق الويب: عامل الخدمة والصفحة البديلة في جذر الموقع، لأن نطاق العامل هو مجلده
+    for _src, _dst in (('assets/pwa/sw.js', 'sw.js'), ('assets/pwa/offline.html', 'offline.html')):
+        if os.path.exists(os.path.join(ROOT, _src)):
+            shutil.copy(os.path.join(ROOT, _src), os.path.join(DIST, _dst))
+    # التحقق من ملكية النطاق لتطبيق جوجل بلاي: لا يُنشر الملف إلا بعد وضع البصمة الحقيقية
+    _al = os.path.join(ROOT, 'assets/well-known/assetlinks.json')
+    if os.path.exists(_al) and 'REPLACE_WITH_SHA256' not in open(_al, encoding='utf-8').read():
+        os.makedirs(os.path.join(DIST, '.well-known'), exist_ok=True)
+        shutil.copy(_al, os.path.join(DIST, '.well-known/assetlinks.json'))
+
     # أسماء مستقرة للأصول: المستودع يخزّن الملفات بأرقام، والموقع يطلب أسماء نظيفة
     aliases = {'21-manifest.webmanifest': 'manifest.webmanifest', '20-og-final.png': 'og-final.png',
                '18-pwa-512.png': 'pwa-512.png', '19-icon-mark.svg': 'icon-mark.svg',
@@ -1935,7 +1944,8 @@ def main():
         print('section redirects: %d' % _rn)
 
     # صفحات ثابتة
-    for key, path in (('about', '/about/'), ('standards', '/standards/'), ('contact', '/contact/')):
+    for key, path in (('about', '/about/'), ('standards', '/standards/'), ('contact', '/contact/'),
+                      ('privacy', '/privacy/')):
         p = pages[key]
         html_body = ''.join(p['html']).replace('{{BUILT}}', day(NOW) + '، ' + clock(NOW) + ' بتوقيت القاهرة')
         pb = (f'<div class="page"><div class="kicker">{e(p["kicker"])}</div><h1>{e(p["title"])}</h1>'
