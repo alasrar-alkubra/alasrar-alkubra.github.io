@@ -208,7 +208,8 @@ def caption(it):
 def article_figure(it, now=None):
     """صورة الخبر نفسها أعلى صفحة المادة، مع سطر الإسناد إلى الجهة التي نشرتها."""
     if not it.get('image'):
-        return f'<div class="art-tile">{tile(it, "rail", now)}</div>'
+        # لا شريط عريض فارغ: وسم القسم ومسطرة ذهبية يقفان في سطر التوقيع
+        return ''
     return ('<figure class="lead-fig art-fig" style="margin:0 0 16px"><img src="%s" alt="" width="800" height="450" loading="eager" '
             'referrerpolicy="no-referrer">%s</figure>' % (e(it['image']), caption(it)))
 

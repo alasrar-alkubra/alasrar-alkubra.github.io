@@ -667,9 +667,8 @@ footer.site a{color:var(--ink2)}
 .hero-slide--tile .tc{min-height:420px}
 .card--tile .card-tile{display:block;text-decoration:none}
 .card--tile .tc{min-height:252px}
-.art-tile{margin:0 0 18px}
-.art-tile .tc{min-height:84px;padding:12px 16px;display:flex;align-items:center;gap:12px}
-.art-tile .tc__foot{margin:0;padding:0}
+.art-sec{display:inline-block;font-size:10.5px;line-height:1.5;padding:3px 8px;border-radius:4px;background:rgba(141,103,18,.10);color:var(--accent);font-weight:700}
+.art-rule{display:inline-block;width:26px;height:2px;border-radius:2px;background:var(--gold)}
 @media (max-width:480px){
   .hero-slide--tile .tc{min-height:212px}
   .card--tile .tc{min-height:150px}

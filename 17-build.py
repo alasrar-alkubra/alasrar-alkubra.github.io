@@ -1450,7 +1450,10 @@ def main():
             b += f'<p class="standfirst">{e(it["standfirst"])}</p>'
         if it['kind'] != 'video':
             b += R.article_figure(it)
-        b += (f'<div class="byline"><time datetime="{iso(it["dt"])}">{day(it["dt"])} — {clock(it["dt"])}</time>'
+        b += (f'<div class="byline">'
+              f'<span class="art-sec">{e(SEC_NAME[it["section"]])}</span>'
+              '<span class="art-rule" aria-hidden="true"></span>'
+              f'<time datetime="{iso(it["dt"])}">{day(it["dt"])} — {clock(it["dt"])}</time>'
               f'<span>{("فيديو" if it["kind"] == "video" else "موجز")}</span></div>')
         # نصّنا وحده على الصفحة: لا نص جهة أخرى، ولا إسناد لها، ولا قائمة مصادر
         b += '<div class="body">'
