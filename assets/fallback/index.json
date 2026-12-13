@@ -1,47 +1,33 @@
 {
- "version": 3,
- "generated": "2026-12-12",
- "count": 35,
- "purpose": "Fallback only. A story uses its own photograph first, with a credit line. These frames are for stories with no picture of their own, and only when the frame shows the story's actual place or object.",
- "treatment": "16:9 centre crop, biased upward on verticals; saturation 0.88; contrast 1.08; brightness 0.97; 1200x675 JPEG q88",
- "licence": "Public domain or CC0 from Wikimedia Commons only. No attribution required, so nothing on the page carries a credit for these.",
+ "version": 4,
+ "generated": "2026-12-13",
+ "count": 26,
+ "rule": "Public domain or CC0 only. Nothing here needs attribution, so no source name is printed with a picture.",
  "matching": {
-  "primary": "the story's own photograph, credited",
-  "then": "exact place match (frame country and place equal the story's)",
-  "then2": "object match: the frame's subject is the story's subject and the frame makes no place claim",
+  "place": "the frame place must equal a place the story names",
+  "person": "the frame must show the person the story names",
+  "object": "the frame subject must be the story subject and the frame claims no place",
   "never": [
-   "a specific event (crime, accident, match, trial, attack, election night)",
-   "a country that is not the frame's country",
+   "a specific event",
+   "another country",
+   "another place in the same country",
+   "a same-section stand-in",
    "the same frame twice on one page"
-  ],
-  "threshold": "score >= 5, else the plain seal card"
+  ]
  },
- "fallback": "no confident match: plain seal card (paper #FAF8F4, seal centred, no photograph)",
  "frames": [
-  {
-   "id": "giza",
-   "file": "frames/giza.jpg",
-   "country": "Egypt",
-   "place": "Giza",
-   "section": "heritage",
-   "subjects": [
-    "pyramids",
-    "giza",
-    "sphinx",
-    "heritage",
-    "tourism"
-   ],
-   "use": "Giza plateau",
-   "source": "https://commons.wikimedia.org/wiki/File:Giza_Great_Sphinx_(9793897126).jpg",
-   "licence": "CC0 (no attribution required)",
-   "width": 1200,
-   "height": 675
-  },
   {
    "id": "alexandria-2",
    "file": "frames/alexandria-2.jpg",
-   "country": "Egypt",
+   "thumb": "thumbs/alexandria-2.jpg",
+   "kind": "place",
    "place": "Alexandria",
+   "place_ar": null,
+   "country": "Egypt",
+   "depicts": "Qaitbay Citadel lit at night on the Alexandria waterfront, harbour in front",
+   "people": [],
+   "event": null,
+   "subject_date": null,
    "section": "cities",
    "subjects": [
     "alexandria",
@@ -50,17 +36,30 @@
     "sea",
     "corniche"
    ],
-   "use": "Alexandria waterfront",
-   "source": "https://commons.wikimedia.org/wiki/File:Qaitbay_citadel_in_Alexandria_02.jpg",
-   "licence": "CC0 (no attribution required)",
-   "width": 1200,
-   "height": 675
+   "aliases": [
+    "الإسكندرية",
+    "الاسكندرية",
+    "Alexandria",
+    "قلعة قايتباي"
+   ],
+   "licence": "CC0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:Qaitbay_citadel_in_Alexandria_02.jpg",
+   "author": null,
+   "verified": "2026-12-13",
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
   },
   {
    "id": "al-azhar",
    "file": "frames/al-azhar.jpg",
-   "country": "Egypt",
+   "thumb": "thumbs/al-azhar.jpg",
+   "kind": "place",
    "place": "Cairo",
+   "place_ar": null,
+   "country": "Egypt",
+   "depicts": "Al-Azhar Mosque minarets and domes with the rooftops of historic Cairo behind",
+   "people": [],
+   "event": null,
+   "subject_date": null,
    "section": "religion",
    "subjects": [
     "mosque",
@@ -68,55 +67,31 @@
     "cairo",
     "religion"
    ],
-   "use": "Cairo mosque",
-   "source": "https://commons.wikimedia.org/wiki/File:Al-Rifa%27i_%26_Sultan_Hassan_Mosques.jpg",
-   "licence": "CC0 (no attribution required)",
-   "width": 1200,
-   "height": 675
-  },
-  {
-   "id": "hurghada-2",
-   "file": "frames/hurghada-2.jpg",
-   "country": "Egypt",
-   "place": "Hurghada",
-   "section": "cities",
-   "subjects": [
-    "hurghada",
-    "red sea",
-    "beach",
-    "resort",
-    "tourism"
+   "aliases": [
+    "القاهرة",
+    "Cairo",
+    "الأزهر",
+    "الازهر",
+    "Al-Azhar"
    ],
-   "use": "Red Sea resort",
-   "source": "https://commons.wikimedia.org/wiki/File:Hurghada_airport_7.jpg",
-   "licence": "Public domain (no attribution required)",
-   "width": 1200,
-   "height": 675
-  },
-  {
-   "id": "egypt-farm",
-   "file": "frames/egypt-farm.jpg",
-   "country": "Egypt",
-   "place": "",
-   "section": "agriculture",
-   "subjects": [
-    "agriculture",
-    "farm",
-    "field",
-    "crops",
-    "wheat"
-   ],
-   "use": "Egypt agriculture",
-   "source": "https://commons.wikimedia.org/wiki/File:Egypt_Bottom_wheat_field.jpg",
-   "licence": "Public domain (no attribution required)",
-   "width": 1200,
-   "height": 675
+   "licence": "CC0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:Al-Rifa%27i_%26_Sultan_Hassan_Mosques.jpg",
+   "author": null,
+   "verified": "2026-12-13",
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
   },
   {
    "id": "belgrade-fortress",
    "file": "frames/belgrade-fortress.jpg",
-   "country": "Serbia",
+   "thumb": "thumbs/belgrade-fortress.jpg",
+   "kind": "place",
    "place": "Belgrade",
+   "place_ar": null,
+   "country": "Serbia",
+   "depicts": "Kalemegdan fortress park above the Sava and Danube confluence",
+   "people": [],
+   "event": null,
+   "subject_date": null,
    "section": "cities",
    "subjects": [
     "belgrade",
@@ -124,17 +99,30 @@
     "kalemegdan",
     "heritage"
    ],
-   "use": "Belgrade fortress",
-   "source": "https://commons.wikimedia.org/wiki/File:Beograd_-_Belgrade_Fortress_wall_-_2025-03_-_p2.jpg",
-   "licence": "CC0 (no attribution required)",
-   "width": 1200,
-   "height": 675
+   "aliases": [
+    "بلغراد",
+    "Belgrade",
+    "صربيا",
+    "قلعة كاليمجدان"
+   ],
+   "licence": "CC0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:Beograd_-_Belgrade_Fortress_wall_-_2025-03_-_p2.jpg",
+   "author": null,
+   "verified": "2026-12-13",
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
   },
   {
    "id": "belgrade-city",
    "file": "frames/belgrade-city.jpg",
-   "country": "Serbia",
+   "thumb": "thumbs/belgrade-city.jpg",
+   "kind": "place",
    "place": "Belgrade",
+   "place_ar": null,
+   "country": "Serbia",
+   "depicts": "Republic Square in Belgrade: National Museum, theatre and the Prince Mihailo statue",
+   "people": [],
+   "event": null,
+   "subject_date": null,
    "section": "cities",
    "subjects": [
     "belgrade",
@@ -142,17 +130,29 @@
     "capital",
     "square"
    ],
-   "use": "Belgrade centre",
-   "source": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Serbia_at_the_Republic_Square,_Belgrade_2022.jpg",
-   "licence": "CC0 (no attribution required)",
-   "width": 1200,
-   "height": 675
+   "aliases": [
+    "بلغراد",
+    "Belgrade",
+    "ميدان الجمهورية"
+   ],
+   "licence": "CC0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Serbia_at_the_Republic_Square,_Belgrade_2022.jpg",
+   "author": null,
+   "verified": "2026-12-13",
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
   },
   {
    "id": "belgrade-city-2",
    "file": "frames/belgrade-city-2.jpg",
-   "country": "Serbia",
+   "thumb": "thumbs/belgrade-city-2.jpg",
+   "kind": "place",
    "place": "Belgrade",
+   "place_ar": null,
+   "country": "Serbia",
+   "depicts": "Knez Mihailova pedestrian street, nineteenth-century facades and shoppers",
+   "people": [],
+   "event": null,
+   "subject_date": null,
    "section": "cities",
    "subjects": [
     "belgrade",
@@ -160,51 +160,87 @@
     "city",
     "downtown"
    ],
-   "use": "Belgrade street",
-   "source": "https://commons.wikimedia.org/wiki/File:Republic_Square,_Belgrade_2022.jpg",
-   "licence": "CC0 (no attribution required)",
-   "width": 1200,
-   "height": 675
+   "aliases": [
+    "بلغراد",
+    "Belgrade",
+    "شارع الأمير ميهايلو"
+   ],
+   "licence": "CC0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:Republic_Square,_Belgrade_2022.jpg",
+   "author": null,
+   "verified": "2026-12-13",
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
   },
   {
    "id": "novi-sad",
    "file": "frames/novi-sad.jpg",
-   "country": "Serbia",
+   "thumb": "thumbs/novi-sad.jpg",
+   "kind": "place",
    "place": "Novi Sad",
+   "place_ar": null,
+   "country": "Serbia",
+   "depicts": "Danube bank in Novi Sad with the Petrovaradin fortress across the water",
+   "people": [],
+   "event": null,
+   "subject_date": null,
    "section": "cities",
    "subjects": [
     "novi sad",
     "city",
     "danube"
    ],
-   "use": "Novi Sad",
-   "source": "https://commons.wikimedia.org/wiki/File:View_of_Vardar_bridge_and_Leopold_I_hotel_building_from_Petrovaradin_fortress.jpg",
-   "licence": "CC0 (no attribution required)",
-   "width": 1200,
-   "height": 675
+   "aliases": [
+    "نوفي ساد",
+    "Novi Sad",
+    "صربيا"
+   ],
+   "licence": "CC0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:View_of_Vardar_bridge_and_Leopold_I_hotel_building_from_Petrovaradin_fortress.jpg",
+   "author": null,
+   "verified": "2026-12-13",
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
   },
   {
    "id": "novi-sad-2",
    "file": "frames/novi-sad-2.jpg",
-   "country": "Serbia",
+   "thumb": "thumbs/novi-sad-2.jpg",
+   "kind": "place",
    "place": "Novi Sad",
+   "place_ar": null,
+   "country": "Serbia",
+   "depicts": "Petrovaradin fortress on its rock above the Danube at Novi Sad",
+   "people": [],
+   "event": null,
+   "subject_date": null,
    "section": "cities",
    "subjects": [
     "novi sad",
     "petrovaradin",
     "fortress"
    ],
-   "use": "Novi Sad fortress",
-   "source": "https://commons.wikimedia.org/wiki/File:Petrovaradin_Fortress_2010.jpg",
-   "licence": "Public domain (no attribution required)",
-   "width": 1200,
-   "height": 675
+   "aliases": [
+    "نوفي ساد",
+    "Novi Sad",
+    "بيتروفارادين"
+   ],
+   "licence": "Public domain",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:Petrovaradin_Fortress_2010.jpg",
+   "author": null,
+   "verified": "2026-12-13",
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
   },
   {
    "id": "serbia-parliament",
    "file": "frames/serbia-parliament.jpg",
-   "country": "Serbia",
+   "thumb": "thumbs/serbia-parliament.jpg",
+   "kind": "place",
    "place": "Belgrade",
+   "place_ar": null,
+   "country": "Serbia",
+   "depicts": "The National Assembly of Serbia building in Belgrade",
+   "people": [],
+   "event": null,
+   "subject_date": null,
    "section": "politics",
    "subjects": [
     "parliament",
@@ -212,17 +248,30 @@
     "serbia",
     "politics"
    ],
-   "use": "Serbian assembly",
-   "source": "https://commons.wikimedia.org/wiki/File:%27House_of_National_Assembly%27_of_Serbia..JPG",
-   "licence": "CC0 (no attribution required)",
-   "width": 1200,
-   "height": 675
+   "aliases": [
+    "بلغراد",
+    "Belgrade",
+    "البرلمان الصربي",
+    "مجلس النواب الصربي"
+   ],
+   "licence": "CC0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:%27House_of_National_Assembly%27_of_Serbia..JPG",
+   "author": null,
+   "verified": "2026-12-13",
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
   },
   {
    "id": "serbia-parliament-2",
    "file": "frames/serbia-parliament-2.jpg",
-   "country": "Serbia",
+   "thumb": "thumbs/serbia-parliament-2.jpg",
+   "kind": "place",
    "place": "Belgrade",
+   "place_ar": null,
+   "country": "Serbia",
+   "depicts": "Crowd standing in front of the National Assembly of Serbia",
+   "people": [],
+   "event": null,
+   "subject_date": null,
    "section": "politics",
    "subjects": [
     "parliament",
@@ -230,34 +279,58 @@
     "serbia",
     "politics"
    ],
-   "use": "Serbian assembly",
-   "source": "https://commons.wikimedia.org/wiki/File:Ybtmtezwtzra.jpg",
-   "licence": "CC0 (no attribution required)",
-   "width": 1200,
-   "height": 675
+   "aliases": [
+    "بلغراد",
+    "Belgrade",
+    "البرلمان الصربي"
+   ],
+   "licence": "CC0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:Ybtmtezwtzra.jpg",
+   "author": null,
+   "verified": "2026-12-13",
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
   },
   {
    "id": "serbia-church",
    "file": "frames/serbia-church.jpg",
-   "country": "Serbia",
+   "thumb": "thumbs/serbia-church.jpg",
+   "kind": "place",
    "place": "Belgrade",
+   "place_ar": null,
+   "country": "Serbia",
+   "depicts": "Church of Saint Sava in Belgrade, seen from the park",
+   "people": [],
+   "event": null,
+   "subject_date": null,
    "section": "religion",
    "subjects": [
     "church",
     "saint sava",
     "religion"
    ],
-   "use": "St Sava",
-   "source": "https://commons.wikimedia.org/wiki/File:Church_of_Saint_Sava,_Belgrade_(3).jpg",
-   "licence": "CC0 (no attribution required)",
-   "width": 1200,
-   "height": 675
+   "aliases": [
+    "بلغراد",
+    "Belgrade",
+    "كنيسة القديس سافا"
+   ],
+   "licence": "CC0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:Church_of_Saint_Sava,_Belgrade_(3).jpg",
+   "author": null,
+   "verified": "2026-12-13",
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
   },
   {
    "id": "serbia-church-2",
    "file": "frames/serbia-church-2.jpg",
-   "country": "Serbia",
+   "thumb": "thumbs/serbia-church-2.jpg",
+   "kind": "place",
    "place": "Belgrade",
+   "place_ar": null,
+   "country": "Serbia",
+   "depicts": "Mosaic and gilded dome inside the Church of Saint Sava",
+   "people": [],
+   "event": null,
+   "subject_date": null,
    "section": "religion",
    "subjects": [
     "church",
@@ -265,17 +338,29 @@
     "interior",
     "religion"
    ],
-   "use": "St Sava interior",
-   "source": "https://commons.wikimedia.org/wiki/File:Church_of_Saint_Sava,_Belgrade_(4).jpg",
-   "licence": "CC0 (no attribution required)",
-   "width": 1200,
-   "height": 675
+   "aliases": [
+    "بلغراد",
+    "Belgrade",
+    "كنيسة القديس سافا"
+   ],
+   "licence": "CC0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:Church_of_Saint_Sava,_Belgrade_(4).jpg",
+   "author": null,
+   "verified": "2026-12-13",
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
   },
   {
    "id": "ship-cargo",
    "file": "frames/ship-cargo.jpg",
-   "country": null,
+   "thumb": "thumbs/ship-cargo.jpg",
+   "kind": "object",
    "place": null,
+   "place_ar": null,
+   "country": null,
+   "depicts": "Container ship alongside gantry cranes at a container berth",
+   "people": [],
+   "event": null,
+   "subject_date": null,
    "section": "ports",
    "subjects": [
     "ship",
@@ -283,17 +368,30 @@
     "container",
     "shipping"
    ],
-   "use": "Container ship",
-   "source": "https://commons.wikimedia.org/wiki/File:Container_terminal._Port_of_Melbourne._(21891290959).jpg",
-   "licence": "CC0 (no attribution required)",
-   "width": 1200,
-   "height": 675
+   "aliases": [
+    "سفينة حاويات",
+    "حاويات",
+    "ميناء",
+    "container ship"
+   ],
+   "licence": "CC0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:Container_terminal._Port_of_Melbourne._(21891290959).jpg",
+   "author": null,
+   "verified": "2026-12-13",
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
   },
   {
    "id": "ship-tanker",
    "file": "frames/ship-tanker.jpg",
-   "country": null,
+   "thumb": "thumbs/ship-tanker.jpg",
+   "kind": "object",
    "place": null,
+   "place_ar": null,
+   "country": null,
+   "depicts": "Product tanker under way on open water, seen from the beam",
+   "people": [],
+   "event": null,
+   "subject_date": null,
    "section": "ports",
    "subjects": [
     "tanker",
@@ -301,17 +399,30 @@
     "oil",
     "shipping"
    ],
-   "use": "Tanker",
-   "source": "https://commons.wikimedia.org/wiki/File:VF_Tanker-13_(ship,_2012)_IMO_9645023,_Port_of_Rotterdam_pic1.JPG",
-   "licence": "CC0 (no attribution required)",
-   "width": 1200,
-   "height": 675
+   "aliases": [
+    "ناقلة",
+    "ناقلة نفط",
+    "سفينة",
+    "tanker"
+   ],
+   "licence": "CC0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:VF_Tanker-13_(ship,_2012)_IMO_9645023,_Port_of_Rotterdam_pic1.JPG",
+   "author": null,
+   "verified": "2026-12-13",
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
   },
   {
    "id": "ship-navy",
    "file": "frames/ship-navy.jpg",
-   "country": null,
+   "thumb": "thumbs/ship-navy.jpg",
+   "kind": "object",
    "place": null,
+   "place_ar": null,
+   "country": null,
+   "depicts": "Naval vessels, including a fast attack craft, moored at a pier",
+   "people": [],
+   "event": null,
+   "subject_date": null,
    "section": "military",
    "subjects": [
     "navy",
@@ -319,17 +430,30 @@
     "ship",
     "military"
    ],
-   "use": "Naval ship",
-   "source": "https://commons.wikimedia.org/wiki/File:German_naval_ships_NOCO2014_01.JPG",
-   "licence": "Public domain (no attribution required)",
-   "width": 1200,
-   "height": 675
+   "aliases": [
+    "سفينة حربية",
+    "مدمرة",
+    "قوات بحرية",
+    "warship"
+   ],
+   "licence": "Public domain",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:German_naval_ships_NOCO2014_01.JPG",
+   "author": null,
+   "verified": "2026-12-13",
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
   },
   {
    "id": "energy-wind",
    "file": "frames/energy-wind.jpg",
-   "country": null,
+   "thumb": "thumbs/energy-wind.jpg",
+   "kind": "object",
    "place": null,
+   "place_ar": null,
+   "country": null,
+   "depicts": "Wind turbines on a forested ridge",
+   "people": [],
+   "event": null,
+   "subject_date": null,
    "section": "energy",
    "subjects": [
     "wind",
@@ -337,17 +461,30 @@
     "renewable",
     "energy"
    ],
-   "use": "Wind farm",
-   "source": "https://commons.wikimedia.org/wiki/File:Te_Apiti_wind_farm_in_early_evening_sunlight.jpg",
-   "licence": "Public domain (no attribution required)",
-   "width": 1200,
-   "height": 675
+   "aliases": [
+    "طاقة الرياح",
+    "توربينات",
+    "رياح",
+    "wind turbines"
+   ],
+   "licence": "Public domain",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:Te_Apiti_wind_farm_in_early_evening_sunlight.jpg",
+   "author": null,
+   "verified": "2026-12-13",
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
   },
   {
    "id": "energy-wind-2",
    "file": "frames/energy-wind-2.jpg",
-   "country": null,
+   "thumb": "thumbs/energy-wind-2.jpg",
+   "kind": "object",
    "place": null,
+   "place_ar": null,
+   "country": null,
+   "depicts": "Wind farm on green hills under a clear sky",
+   "people": [],
+   "event": null,
+   "subject_date": null,
    "section": "energy",
    "subjects": [
     "wind",
@@ -355,33 +492,59 @@
     "renewable",
     "energy"
    ],
-   "use": "Wind farm",
-   "source": "https://commons.wikimedia.org/wiki/File:Wind_turbines_of_Te_Apiti_wind_farm_peeking_over_the_hills.jpg",
-   "licence": "Public domain (no attribution required)",
-   "width": 1200,
-   "height": 675
+   "aliases": [
+    "طاقة الرياح",
+    "توربينات",
+    "رياح",
+    "wind farm"
+   ],
+   "licence": "Public domain",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:Wind_turbines_of_Te_Apiti_wind_farm_peeking_over_the_hills.jpg",
+   "author": null,
+   "verified": "2026-12-13",
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
   },
   {
    "id": "infra-bridge-2",
    "file": "frames/infra-bridge-2.jpg",
-   "country": null,
+   "thumb": "thumbs/infra-bridge-2.jpg",
+   "kind": "object",
    "place": null,
+   "place_ar": null,
+   "country": null,
+   "depicts": "Steel truss railway bridge over a river in winter",
+   "people": [],
+   "event": null,
+   "subject_date": null,
    "section": "infrastructure",
    "subjects": [
     "bridge",
     "road"
    ],
-   "use": "Bridge",
-   "source": "https://commons.wikimedia.org/wiki/File:Barren_River_L%26N_Bridge_with_road_bridge.jpg",
-   "licence": "Public domain (no attribution required)",
-   "width": 1200,
-   "height": 675
+   "aliases": [
+    "جسر",
+    "كوبري",
+    "سكة حديد",
+    "railway bridge"
+   ],
+   "licence": "Public domain",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:Barren_River_L%26N_Bridge_with_road_bridge.jpg",
+   "author": null,
+   "verified": "2026-12-13",
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
   },
   {
    "id": "infra-port",
    "file": "frames/infra-port.jpg",
-   "country": null,
+   "thumb": "thumbs/infra-port.jpg",
+   "kind": "object",
    "place": null,
+   "place_ar": null,
+   "country": null,
+   "depicts": "Container terminal gantry cranes seen across the water",
+   "people": [],
+   "event": null,
+   "subject_date": null,
    "section": "ports",
    "subjects": [
     "port",
@@ -389,69 +552,90 @@
     "cranes",
     "shipping"
    ],
-   "use": "Container terminal",
-   "source": "https://commons.wikimedia.org/wiki/File:Cranes_in_the_Port_of_Algeciras_and_Gibraltar.jpg",
-   "licence": "CC0 (no attribution required)",
-   "width": 1200,
-   "height": 675
-  },
-  {
-   "id": "infra-road",
-   "file": "frames/infra-road.jpg",
-   "country": null,
-   "place": null,
-   "section": "infrastructure",
-   "subjects": [
-    "road",
-    "highway",
-    "motorway",
-    "traffic"
+   "aliases": [
+    "ميناء",
+    "حاويات",
+    "أرصفة",
+    "container terminal"
    ],
-   "use": "Motorway",
-   "source": "https://commons.wikimedia.org/wiki/File:National_Highways_traffic_officer_patrol_car.jpg",
-   "licence": "CC0 (no attribution required)",
-   "width": 1200,
-   "height": 675
+   "licence": "CC0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:Cranes_in_the_Port_of_Algeciras_and_Gibraltar.jpg",
+   "author": null,
+   "verified": "2026-12-13",
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
   },
   {
    "id": "infra-road-2",
    "file": "frames/infra-road-2.jpg",
-   "country": null,
+   "thumb": "thumbs/infra-road-2.jpg",
+   "kind": "object",
    "place": null,
+   "place_ar": null,
+   "country": null,
+   "depicts": "Motorway at night with long-exposure light trails",
+   "people": [],
+   "event": null,
+   "subject_date": null,
    "section": "infrastructure",
    "subjects": [
     "road",
     "highway",
     "night"
    ],
-   "use": "Motorway at night",
-   "source": "https://commons.wikimedia.org/wiki/File:Jette_highway_traffic_at_night_(Unsplash).jpg",
-   "licence": "CC0 (no attribution required)",
-   "width": 1200,
-   "height": 675
+   "aliases": [
+    "طريق",
+    "طريق سريع",
+    "motorway",
+    "highway"
+   ],
+   "licence": "CC0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:Jette_highway_traffic_at_night_(Unsplash).jpg",
+   "author": null,
+   "verified": "2026-12-13",
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
   },
   {
    "id": "transport-train",
    "file": "frames/transport-train.jpg",
-   "country": null,
+   "thumb": "thumbs/transport-train.jpg",
+   "kind": "object",
    "place": null,
+   "place_ar": null,
+   "country": null,
+   "depicts": "Yellow electric passenger train at a station platform",
+   "people": [],
+   "event": null,
+   "subject_date": null,
    "section": "transport",
    "subjects": [
     "train",
     "railway",
     "station"
    ],
-   "use": "Train",
-   "source": "https://commons.wikimedia.org/wiki/File:Platform_1_York_railway_station_Oct24.jpg",
-   "licence": "CC0 (no attribution required)",
-   "width": 1200,
-   "height": 675
+   "aliases": [
+    "قطار",
+    "سكة حديد",
+    "محطة",
+    "train"
+   ],
+   "licence": "CC0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:Platform_1_York_railway_station_Oct24.jpg",
+   "author": null,
+   "verified": "2026-12-13",
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
   },
   {
    "id": "transport-train-2",
    "file": "frames/transport-train-2.jpg",
-   "country": null,
+   "thumb": "thumbs/transport-train-2.jpg",
+   "kind": "object",
    "place": null,
+   "place_ar": null,
+   "country": null,
+   "depicts": "Railway station platform with tracks and passengers",
+   "people": [],
+   "event": null,
+   "subject_date": null,
    "section": "transport",
    "subjects": [
     "train",
@@ -459,17 +643,30 @@
     "station",
     "platform"
    ],
-   "use": "Station platform",
-   "source": "https://commons.wikimedia.org/wiki/File:Dattapukur_railway_station_platform_2_looking_east.jpg",
-   "licence": "CC0 (no attribution required)",
-   "width": 1200,
-   "height": 675
+   "aliases": [
+    "قطار",
+    "محطة",
+    "سكة حديد",
+    "railway station"
+   ],
+   "licence": "CC0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:Dattapukur_railway_station_platform_2_looking_east.jpg",
+   "author": null,
+   "verified": "2026-12-13",
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
   },
   {
    "id": "city-traffic",
    "file": "frames/city-traffic.jpg",
-   "country": null,
+   "thumb": "thumbs/city-traffic.jpg",
+   "kind": "object",
    "place": null,
+   "place_ar": null,
+   "country": null,
+   "depicts": "Dense traffic on a tree-lined city street, tuk-tuk and minibus in the queue",
+   "people": [],
+   "event": null,
+   "subject_date": null,
    "section": "cities",
    "subjects": [
     "traffic",
@@ -477,69 +674,60 @@
     "city",
     "cars"
    ],
-   "use": "City traffic",
-   "source": "https://commons.wikimedia.org/wiki/File:Imam_Khomeini_Ave_east_view_from_Omar_Khayyam_square-_Morning_rush_hour_traffic_-_Nishapur_1.JPG",
-   "licence": "CC0 (no attribution required)",
-   "width": 1200,
-   "height": 675
-  },
-  {
-   "id": "politics-chamber",
-   "file": "frames/politics-chamber.jpg",
-   "country": null,
-   "place": null,
-   "section": "politics",
-   "subjects": [
-    "parliament",
-    "chamber",
-    "session",
-    "politics"
+   "aliases": [
+    "زحام",
+    "مرور",
+    "طريق",
+    "traffic"
    ],
-   "use": "Parliament chamber",
-   "source": "https://commons.wikimedia.org/wiki/File:Translators_booth_located_over_session_hall_of_the_European_Parliament_building_in_Brussels.jpg",
-   "licence": "CC0 (no attribution required)",
-   "width": 1200,
-   "height": 675
-  },
-  {
-   "id": "justice-court-2",
-   "file": "frames/justice-court-2.jpg",
-   "country": null,
-   "place": null,
-   "section": "justice",
-   "subjects": [
-    "court",
-    "courthouse",
-    "justice"
-   ],
-   "use": "Courthouse",
-   "source": "https://commons.wikimedia.org/wiki/File:The_interior_of_the_High_Court_02.jpg",
-   "licence": "CC0 (no attribution required)",
-   "width": 1200,
-   "height": 675
+   "licence": "CC0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:Imam_Khomeini_Ave_east_view_from_Omar_Khayyam_square-_Morning_rush_hour_traffic_-_Nishapur_1.JPG",
+   "author": null,
+   "verified": "2026-12-13",
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
   },
   {
    "id": "sport-stadium",
    "file": "frames/sport-stadium.jpg",
-   "country": null,
+   "thumb": "thumbs/sport-stadium.jpg",
+   "kind": "object",
    "place": null,
+   "place_ar": null,
+   "country": null,
+   "depicts": "Packed football stadium during a match, floodlights on",
+   "people": [],
+   "event": null,
+   "subject_date": null,
    "section": "sport",
    "subjects": [
     "stadium",
     "crowd",
     "sport"
    ],
-   "use": "Stadium",
-   "source": "https://commons.wikimedia.org/wiki/File:Football_stadium_early_1980s.jpg",
-   "licence": "CC0 (no attribution required)",
-   "width": 1200,
-   "height": 675
+   "aliases": [
+    "ملعب",
+    "استاد",
+    "جمهور",
+    "stadium"
+   ],
+   "licence": "CC0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:Football_stadium_early_1980s.jpg",
+   "author": null,
+   "verified": "2026-12-13",
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
   },
   {
    "id": "sport-stadium-2",
    "file": "frames/sport-stadium-2.jpg",
-   "country": null,
+   "thumb": "thumbs/sport-stadium-2.jpg",
+   "kind": "object",
    "place": null,
+   "place_ar": null,
+   "country": null,
+   "depicts": "Modern football stadium bowl with the pitch in view",
+   "people": [],
+   "event": null,
+   "subject_date": null,
    "section": "sport",
    "subjects": [
     "stadium",
@@ -547,17 +735,29 @@
     "pitch",
     "sport"
    ],
-   "use": "Stadium",
-   "source": "https://commons.wikimedia.org/wiki/File:Incheon_Soccer_Stadium_4.JPG",
-   "licence": "CC0 (no attribution required)",
-   "width": 1200,
-   "height": 675
+   "aliases": [
+    "ملعب",
+    "استاد",
+    "stadium"
+   ],
+   "licence": "CC0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:Incheon_Soccer_Stadium_4.JPG",
+   "author": null,
+   "verified": "2026-12-13",
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
   },
   {
    "id": "sport-football",
    "file": "frames/sport-football.jpg",
-   "country": null,
+   "thumb": "thumbs/sport-football.jpg",
+   "kind": "object",
    "place": null,
+   "place_ar": null,
+   "country": null,
+   "depicts": "Floodlit football pitch from the stand, empty before play",
+   "people": [],
+   "event": null,
+   "subject_date": null,
    "section": "sport",
    "subjects": [
     "football",
@@ -565,17 +765,29 @@
     "match",
     "sport"
    ],
-   "use": "Football pitch",
-   "source": "https://commons.wikimedia.org/wiki/File:The_overview_of_the_Gda%C5%84sk_Sports_Center_Stadium,_with_the_main_football_pitch.jpg",
-   "licence": "CC0 (no attribution required)",
-   "width": 1200,
-   "height": 675
+   "aliases": [
+    "ملعب",
+    "كرة القدم",
+    "football pitch"
+   ],
+   "licence": "CC0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:The_overview_of_the_Gda%C5%84sk_Sports_Center_Stadium,_with_the_main_football_pitch.jpg",
+   "author": null,
+   "verified": "2026-12-13",
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
   },
   {
    "id": "sport-football-2",
    "file": "frames/sport-football-2.jpg",
-   "country": null,
+   "thumb": "thumbs/sport-football-2.jpg",
+   "kind": "object",
    "place": null,
+   "place_ar": null,
+   "country": null,
+   "depicts": "Footballer celebrating in front of the goal net",
+   "people": [],
+   "event": null,
+   "subject_date": null,
    "section": "sport",
    "subjects": [
     "football",
@@ -583,64 +795,28 @@
     "match",
     "sport"
    ],
-   "use": "Football",
-   "source": "https://commons.wikimedia.org/wiki/File:2021-08-21_-_FIFA_Beach_Soccer_World_Cup_-_Match_11_-_Tahiti_v_Spain_-_Photo_011.jpg",
-   "licence": "CC0 (no attribution required)",
-   "width": 1200,
-   "height": 675
-  },
-  {
-   "id": "water-dam",
-   "file": "frames/water-dam.jpg",
-   "country": null,
-   "place": null,
-   "section": "energy",
-   "subjects": [
-    "dam",
-    "reservoir",
-    "water"
+   "aliases": [
+    "كرة القدم",
+    "لاعب",
+    "هدف",
+    "football"
    ],
-   "use": "Dam reservoir",
-   "source": "https://commons.wikimedia.org/wiki/File:Anayirankal_Dam_Reservoir.jpg",
-   "licence": "CC0 (no attribution required)",
-   "width": 1200,
-   "height": 675
-  },
-  {
-   "id": "media-camera",
-   "file": "frames/media-camera.jpg",
-   "country": null,
-   "place": null,
-   "section": "media",
-   "subjects": [
-    "camera",
-    "television",
-    "broadcast",
-    "media"
-   ],
-   "use": "Broadcast camera",
-   "source": "https://commons.wikimedia.org/wiki/File:RCA_television_camera,_Apollo_7,_October_11-22,_1968_-_Kennedy_Space_Center_-_Cape_Canaveral,_Florida_-_DSC02914.jpg",
-   "licence": "CC0 (no attribution required)",
-   "width": 1200,
-   "height": 675
-  },
-  {
-   "id": "aircraft-airliner-2",
-   "file": "frames/aircraft-airliner-2.jpg",
-   "country": null,
-   "place": null,
-   "section": "transport",
-   "subjects": [
-    "aircraft",
-    "airliner",
-    "plane",
-    "aviation"
-   ],
-   "use": "Airliner",
-   "source": "https://commons.wikimedia.org/wiki/File:Mont-Blanc_and_airliner.jpg",
-   "licence": "Public domain (no attribution required)",
-   "width": 1200,
-   "height": 675
+   "licence": "CC0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:2021-08-21_-_FIFA_Beach_Soccer_World_Cup_-_Match_11_-_Tahiti_v_Spain_-_Photo_011.jpg",
+   "author": null,
+   "verified": "2026-12-13",
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
   }
- ]
+ ],
+ "rejected_2026_12_13": {
+  "giza": "shows weathered stone masonry, not the Giza pyramids",
+  "hurghada-2": "empty asphalt apron with a sliver of sea, no place reads",
+  "egypt-farm": "an unidentified green field; nothing ties it to Egypt",
+  "politics-chamber": "an empty room with a desk, not a chamber in session",
+  "justice-court-2": "an unidentified building, no courthouse feature",
+  "water-dam": "a mountain lake; no dam is visible",
+  "media-camera": "close-up of a camera battery compartment",
+  "aircraft-airliner-2": "a snow-covered mountain peak, no aircraft",
+  "infra-road": "a police car on a dirt track, not a road scene"
+ }
 }

@@ -1,87 +1,160 @@
 # -*- coding: utf-8 -*-
-"""Pick a fallback picture for a story, or refuse and ask for the seal card.
+"""Pick a licence-cleared picture for a story, or refuse and leave the card.
 
-A story's own photograph always wins, with a credit line. This matcher only
-runs for stories that have no picture of their own.
+Rule: a picture is used only when it shows what the story names. A place photo
+needs the story to name that place; a portrait needs the story to name that
+person in its headline; an object photo needs the object to be the story's
+subject and the frame to claim no place. A specific event (crime, accident,
+attack, match, funeral) never takes a stand-in picture.
 
     from match import Matcher
     m = Matcher("index.json")
-    m.pick({"title": "...", "country": "Egypt", "place": "Alexandria",
-            "tags": ["alexandria"], "section": "cities", "kind": "place"})
-
-Returns {"action": "own-photo"} | {"action": "frame", "id": ...} | {"action": "seal-card", "why": ...}
+    m.pick({"title": "...", "text": "...", "section": "arabi"})
+    -> {"action": "photo", "id": ..., "file": ..., "why": ...}
+    -> {"action": "seal-card", "why": ...}
 """
-import json, os
+import json, os, re
 
-EVENTS = ("crime", "accident", "attack", "match", "trial", "verdict", "election-night",
-          "funeral", "protest", "clash", "explosion", "fire", "rescue")
-THRESHOLD = 5
+# Arabic and English names that fix a place. Value is (place, country) as it
+# appears in the index.
+PLACES = {
+    'القاهرة': ('Cairo', 'Egypt'), 'الجيزة': ('Giza', 'Egypt'), 'الإسكندرية': ('Alexandria', 'Egypt'),
+    'الاسكندرية': ('Alexandria', 'Egypt'), 'الأقصر': ('Luxor', 'Egypt'), 'الاقصر': ('Luxor', 'Egypt'),
+    'أسوان': ('Aswan', 'Egypt'), 'اسوان': ('Aswan', 'Egypt'), 'الفيوم': ('Fayoum', 'Egypt'),
+    'الوادي الجديد': ('New Valley', 'Egypt'), 'القليوبية': ('Qalyubia', 'Egypt'),
+    'بورسعيد': ('Port Said', 'Egypt'), 'السويس': ('Suez', 'Egypt'), 'الإسماعيلية': ('Ismailia', 'Egypt'),
+    'المنصورة': ('Mansoura', 'Egypt'), 'طنطا': ('Tanta', 'Egypt'), 'أسيوط': ('Asyut', 'Egypt'),
+    'سوهاج': ('Sohag', 'Egypt'), 'المنيا': ('Minya', 'Egypt'), 'شرم الشيخ': ('Sharm el-Sheikh', 'Egypt'),
+    'الغردقة': ('Hurghada', 'Egypt'), 'سيوة': ('Siwa', 'Egypt'), 'أبو سمبل': ('Abu Simbel', 'Egypt'),
+    'سقارة': ('Saqqara', 'Egypt'), 'أبو صير': ('Abusir', 'Egypt'),
+    'الرياض': ('Riyadh', 'Saudi Arabia'), 'جدة': ('Jeddah', 'Saudi Arabia'), 'مكة': ('Mecca', 'Saudi Arabia'),
+    'صنعاء': ('Sanaa', 'Yemen'), 'عدن': ('Aden', 'Yemen'), 'الحديدة': ('Hodeidah', 'Yemen'),
+    'القدس': ('Jerusalem', 'Israel'), 'تل أبيب': ('Tel Aviv', 'Israel'), 'تل ابيب': ('Tel Aviv', 'Israel'),
+    'غزة': ('Gaza', 'Palestine'), 'رام الله': ('Ramallah', 'Palestine'),
+    'دمشق': ('Damascus', 'Syria'), 'حلب': ('Aleppo', 'Syria'),
+    'بغداد': ('Baghdad', 'Iraq'), 'البصرة': ('Basra', 'Iraq'), 'أربيل': ('Erbil', 'Iraq'),
+    'كييف': ('Kyiv', 'Ukraine'), 'خاركيف': ('Kharkiv', 'Ukraine'), 'أوديسا': ('Odesa', 'Ukraine'),
+    'موسكو': ('Moscow', 'Russia'), 'واشنطن': ('Washington', 'United States'),
+    'إستانبول': ('Istanbul', 'Turkey'), 'اسطنبول': ('Istanbul', 'Turkey'), 'أنقرة': ('Ankara', 'Turkey'),
+    'الخرطوم': ('Khartoum', 'Sudan'), 'دارفور': ('Darfur', 'Sudan'), 'بورتسودان': ('Port Sudan', 'Sudan'),
+    'طرابلس': ('Tripoli', 'Libya'), 'بنغازي': ('Benghazi', 'Libya'), 'بيروت': ('Beirut', 'Lebanon'),
+    'طهران': ('Tehran', 'Iran'), 'تبريز': ('Tabriz', 'Iran'), 'هرمز': ('Strait of Hormuz', 'Iran'),
+    'عمّان': ('Amman', 'Jordan'), 'عمان': ('Amman', 'Jordan'), 'البتراء': ('Petra', 'Jordan'),
+    'الرباط': ('Rabat', 'Morocco'), 'الدار البيضاء': ('Casablanca', 'Morocco'),
+    'الجزائر العاصمة': ('Algiers', 'Algeria'), 'تونس العاصمة': ('Tunis', 'Tunisia'),
+    'الدوحة': ('Doha', 'Qatar'), 'أبوظبي': ('Abu Dhabi', 'UAE'), 'دبي': ('Dubai', 'UAE'),
+    'الكويت': ('Kuwait City', 'Kuwait'), 'مسقط': ('Muscat', 'Oman'), 'مقديشو': ('Mogadishu', 'Somalia'),
+    'جوبا': ('Juba', 'South Sudan'), 'بروكسل': ('Brussels', 'Belgium'), 'بلغراد': ('Belgrade', 'Serbia'),
+    'نوفي ساد': ('Novi Sad', 'Serbia'), 'باريس': ('Paris', 'France'), 'برلين': ('Berlin', 'Germany'),
+    'لندن': ('London', 'Britain'), 'بيونغ يانغ': ('Pyongyang', 'North Korea'), 'طوكيو': ('Tokyo', 'Japan'),
+    'سول': ('Seoul', 'South Korea'), 'بكين': ('Beijing', 'China'), 'دلهي': ('Delhi', 'India'),
+    'إسلام آباد': ('Islamabad', 'Pakistan'), 'كابول': ('Kabul', 'Afghanistan'),
+    'كوبنهاغن': ('Copenhagen', 'Denmark'), 'مدريد': ('Madrid', 'Spain'), 'روما': ('Rome', 'Italy'),
+    'أثينا': ('Athens', 'Greece'), 'جنيف': ('Geneva', 'Switzerland'),
+    'أديس أبابا': ('Addis Ababa', 'Ethiopia'), 'باكو': ('Baku', 'Azerbaijan'),
+    'بلغراد ': ('Belgrade', 'Serbia'),
+}
+COUNTRIES = {
+    'مصر': 'Egypt', 'السعودية': 'Saudi Arabia', 'اليمن': 'Yemen', 'إسرائيل': 'Israel',
+    'فلسطين': 'Palestine', 'سوريا': 'Syria', 'العراق': 'Iraq', 'أوكرانيا': 'Ukraine', 'روسيا': 'Russia',
+    'أمريكا': 'United States', 'الولايات المتحدة': 'United States', 'تركيا': 'Turkey', 'السودان': 'Sudan',
+    'ليبيا': 'Libya', 'لبنان': 'Lebanon', 'إيران': 'Iran', 'الأردن': 'Jordan', 'المغرب': 'Morocco',
+    'الجزائر': 'Algeria', 'تونس': 'Tunisia', 'قطر': 'Qatar', 'الإمارات': 'UAE', 'الكويت': 'Kuwait',
+    'عمان': 'Oman', 'الصومال': 'Somalia', 'جنوب السودان': 'South Sudan', 'بلجيكا': 'Belgium',
+    'صربيا': 'Serbia', 'فرنسا': 'France', 'ألمانيا': 'Germany', 'بريطانيا': 'Britain',
+    'كوريا الشمالية': 'North Korea', 'اليابان': 'Japan', 'كوريا الجنوبية': 'South Korea',
+    'الصين': 'China', 'الهند': 'India', 'باكستان': 'Pakistan', 'أفغانستان': 'Afghanistan',
+    'الدنمارك': 'Denmark', 'إسبانيا': 'Spain', 'إيطاليا': 'Italy', 'اليونان': 'Greece',
+    'سويسرا': 'Switzerland', 'إثيوبيا': 'Ethiopia', 'أذربيجان': 'Azerbaijan',
+}
+PEOPLE = {
+    'ترامب': 'Donald Trump', 'نتنياهو': 'Benjamin Netanyahu', 'آيزنكوت': 'Gadi Eisenkot',
+    'ايزنكوت': 'Gadi Eisenkot', 'أردوغان': 'Recep Tayyip Erdogan', 'اردوغان': 'Recep Tayyip Erdogan',
+    'السيسي': 'Abdel Fattah el-Sisi', 'رونالدو': 'Cristiano Ronaldo', 'محمد صلاح': 'Mohamed Salah',
+    'بوتين': 'Vladimir Putin', 'زيلينسكي': 'Volodymyr Zelensky', 'خامنئي': 'Ali Khamenei',
+    'محمد بن سلمان': 'Mohammed bin Salman', 'عباس': 'Mahmoud Abbas', 'ماسك': 'Elon Musk',
+    'ماكرون': 'Emmanuel Macron', 'شي جين': 'Xi Jinping',
+}
+# A stand-in picture next to one of these would be read as the scene itself.
+EVENTS = ('قتيل', 'قتلى', 'مقتل', 'جريح', 'انفجار', 'تفجير', 'حادث', 'سقوط', 'تحطم', 'غرق',
+          'مشاجرة', 'هجوم', 'إطلاق نار', 'اطلاق نار', 'اشتباك', 'اشتباكات', 'حريق', 'جنازة',
+          'تشييع', 'مظاهرة', 'مظاهرات', 'احتجاج', 'احتجاجات', 'محاكمة', 'اعتقال', 'ضبط',
+          'مباراة', 'يفوز', 'فوز', 'خسارة', 'إصابة', 'اصابة', 'عملية عسكرية', 'غارة', 'قصف')
+
+
+def _norm(s):
+    return re.sub(r'\s+', ' ', (s or '')).strip()
 
 
 class Matcher:
     def __init__(self, path=None):
-        path = path or os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.json")
-        self.frames = json.load(open(path, encoding="utf-8"))["frames"]
+        path = path or os.path.join(os.path.dirname(os.path.abspath(__file__)), 'index.json')
+        d = json.load(open(path, encoding='utf-8'))
+        self.frames = d['frames']
+        self.rule = d.get('rule', '')
 
-    def pick(self, story, used=None):
+    def story(self, s):
+        title = _norm(s.get('title'))
+        text = _norm(s.get('text'))
+        places = []
+        for k, v in PLACES.items():
+            if k in title:
+                if v not in places:
+                    places.append(v)
+        countries = []
+        for k, v in COUNTRIES.items():
+            if k in title:
+                if v not in countries:
+                    countries.append(v)
+        people = []
+        for k, v in PEOPLE.items():
+            if k in title:
+                if v not in people:
+                    people.append(v)
+        is_event = any(w in title or w in text[:400] for w in EVENTS)
+        return {'title': title, 'text': text, 'places': places,
+                'countries': countries, 'people': people, 'event': is_event}
+
+    def pick(self, s, used=None):
         used = set(used or ())
-        if story.get("own_photo"):
-            return {"action": "own-photo"}
-        kind = (story.get("kind") or "object").lower()
-        if kind == "event" or set(story.get("tags", [])) & set(EVENTS):
-            return {"action": "seal-card",
-                    "why": "a specific event needs its own photograph, not a stand-in"}
-        best, best_score, best_why = None, 0, ""
+        if s.get('own_photo'):
+            return {'action': 'own-photo'}
+        st = self.story(s)
+        if st['event']:
+            return {'action': 'seal-card',
+                    'why': 'a specific event needs its own photograph, not a stand-in'}
+        # 1. portrait: the person is named in the headline
         for f in self.frames:
-            if f["id"] in used:
+            if f['id'] in used or f['kind'] != 'portrait':
                 continue
-            country = (story.get("country") or "").strip().lower()
-            place = (story.get("place") or "").strip().lower()
-            if country and f["country"] and f["country"].lower() != country:
+            if set(f.get('people') or []) & set(st['people']):
+                return {'action': 'photo', 'id': f['id'], 'file': f['file'],
+                        'why': 'portrait of ' + ', '.join(f['people'])}
+        # 2. place: the frame's own place is named by the story
+        for f in self.frames:
+            if f['id'] in used or f['kind'] != 'place' or not f.get('place'):
                 continue
-            if place and not f["place"]:
+            if (f['place'], f['country']) in st['places']:
+                return {'action': 'photo', 'id': f['id'], 'file': f['file'],
+                        'why': 'place ' + f['place'] + ', ' + f['country']}
+        # 3. object: the frame names the subject, claims no place, and the story
+        #    is not about a particular place of its own
+        if st['places']:
+            return {'action': 'seal-card',
+                    'why': 'story names a place and no frame shows it'}
+        for f in self.frames:
+            if f['id'] in used or f['kind'] != 'object' or f.get('place') or f.get('country'):
                 continue
-            score, why = 0, []
-            if place and f["place"] and f["place"].lower() == place:
-                score += 5; why.append("place " + f["place"])
-            if country and f["country"] and f["country"].lower() == country:
-                score += 1
-            hits = [t for t in story.get("tags", [])
-                    if any(t.lower() == s.lower() or (" " + t.lower() + " ") in (" " + s.lower() + " ")
-                           or (" " + s.lower() + " ") in (" " + t.lower() + " ") for s in f["subjects"])]
-            score += min(len(hits) * 3, 6)
-            if hits:
-                why.append("subject " + "/".join(hits[:2]))
-            if story.get("section") and f["section"] == story["section"]:
-                score += 1
-            if score > best_score:
-                best, best_score, best_why = f, score, ", ".join(why)
-        if best and best_score >= THRESHOLD:
-            return {"action": "frame", "id": best["id"], "file": best["file"],
-                    "score": best_score, "why": best_why}
-        return {"action": "seal-card",
-                "why": "no frame shows this story's own place or object (best score %d)" % best_score}
+            hit = [a for a in (f.get('aliases') or []) if a and a in st['title']]
+            if hit:
+                return {'action': 'photo', 'id': f['id'], 'file': f['file'],
+                        'why': 'subject ' + hit[0]}
+        return {'action': 'seal-card', 'why': 'no frame shows what this story is about'}
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
+    import sys
     m = Matcher()
-    demo = [
-        {"title": "احتجاجات في بلغراد", "country": "Serbia", "place": "Belgrade",
-         "tags": ["belgrade", "politics"], "section": "politics", "kind": "place"},
-        {"title": "تطوير كورنيش الإسكندرية", "country": "Egypt", "place": "Alexandria",
-         "tags": ["alexandria", "corniche"], "section": "cities", "kind": "place"},
-        {"title": "محطة رياح جديدة في الزعفرانة", "country": "Egypt",
-         "tags": ["wind", "energy"], "section": "energy", "kind": "object"},
-        {"title": "افتتاح محطة حاويات في بورسعيد", "country": "Egypt",
-         "tags": ["port", "container"], "section": "ports", "kind": "object"},
-        {"title": "مقتل شخص في مشاجرة بالجيزة", "country": "Egypt", "place": "Giza",
-         "tags": ["crime"], "section": "crime", "kind": "event"},
-        {"title": "حادث قطار في أسوان", "country": "Egypt", "tags": ["train", "accident"],
-         "section": "transport", "kind": "event"},
-        {"title": "الأهلي يفوز على الزمالك", "tags": ["football"], "section": "sport", "kind": "event"},
-        {"title": "ارتفاع أسعار الذهب عالميا", "tags": ["gold", "prices"], "section": "economy", "kind": "object"},
-        {"title": "خبر عاجل بلا صورة عن نهر النيل", "country": "Egypt", "tags": ["nile"], "section": "environment", "kind": "object"},
-    ]
-    for s in demo:
-        r = m.pick(s)
-        print("%-42s -> %-10s %s" % (s["title"], r["action"], r.get("id") or r.get("why")))
+    for s in json.load(open(sys.argv[1], encoding='utf-8')):
+        r = m.pick({'title': s['title'], 'text': s.get('body', '')[:600]})
+        print('%-58s %-6s %s' % (s['title'][:58], r['action'], r.get('id') or r.get('why')))
