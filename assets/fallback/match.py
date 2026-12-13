@@ -76,10 +76,13 @@ PEOPLE = {
     'ماكرون': 'Emmanuel Macron', 'شي جين': 'Xi Jinping',
 }
 # A stand-in picture next to one of these would be read as the scene itself.
-EVENTS = ('قتيل', 'قتلى', 'مقتل', 'جريح', 'انفجار', 'تفجير', 'حادث', 'سقوط', 'تحطم', 'غرق',
+EVENTS = ('استهداف', 'هجمات', 'هجوم', 'ضربات', 'غارة', 'غارات', 'قصف', 'اشتعال',
+          'اكتشاف', 'مقبرة', 'آثار',
+          'قتيل', 'قتلى', 'مقتل', 'جريح', 'انفجار', 'تفجير', 'حادث', 'سقوط', 'تحطم', 'غرق',
           'مشاجرة', 'هجوم', 'إطلاق نار', 'اطلاق نار', 'اشتباك', 'اشتباكات', 'حريق', 'جنازة',
-          'تشييع', 'مظاهرة', 'مظاهرات', 'احتجاج', 'احتجاجات', 'محاكمة', 'اعتقال', 'ضبط',
-          'مباراة', 'يفوز', 'فوز', 'خسارة', 'إصابة', 'اصابة', 'عملية عسكرية', 'غارة', 'قصف')
+          'تشييع', 'مظاهر', 'مظاهرة', 'مظاهرات', 'احتجاج', 'احتجاجات', 'محاكمة', 'اعتقال', 'ضبط',
+          'مباراة', 'مباريات', 'يفوز', 'فوز', 'خسارة', 'إصابة', 'اصابة', 'عملية عسكرية', 'غارة', 'قصف',
+          'ديربي', 'هدف', 'أهداف', 'الدوري', 'بطولة')
 
 
 def _norm(s):
@@ -111,7 +114,7 @@ class Matcher:
             if k in title:
                 if v not in people:
                     people.append(v)
-        is_event = any(w in title or w in text[:400] for w in EVENTS)
+        is_event = any(w in title for w in EVENTS)
         return {'title': title, 'text': text, 'places': places,
                 'countries': countries, 'people': people, 'event': is_event}
 
@@ -120,7 +123,26 @@ class Matcher:
         if s.get('own_photo'):
             return {'action': 'own-photo'}
         st = self.story(s)
+        # A portrait is the person, not a scene: it stays usable on an incident
+        # story when the headline names that person.
+        for f in self.frames:
+            if f['id'] in used or f['kind'] != 'portrait':
+                continue
+            if set(f.get('people') or []) & set(st['people']):
+                return {'action': 'photo', 'id': f['id'], 'file': f['file'],
+                        'why': 'portrait of ' + ', '.join(f['people'])}
         if st['event']:
+            # An event story takes a picture of the place only when the frame is a
+            # wide skyline of the place the headline names: it cannot be read as
+            # the scene itself. A landmark frame would imply the site of the event.
+            for f in self.frames:
+                if f['id'] in used or not f.get('wide') or not f.get('place'):
+                    continue
+                if f.get('wide_type') != 'skyline':
+                    continue  # a coast or beach view is a mood shot, not the city as a setting
+                if (f['place'], f['country']) in st['places']:
+                    return {'action': 'photo', 'id': f['id'], 'file': f['file'],
+                            'why': 'wide view of ' + f['place'] + ', the place the story names'}
             return {'action': 'seal-card',
                     'why': 'a specific event needs its own photograph, not a stand-in'}
         # 1. portrait: the person is named in the headline
