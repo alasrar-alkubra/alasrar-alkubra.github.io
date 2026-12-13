@@ -120,6 +120,18 @@ INCIDENT = (
 def _incident(head):
     return any(norm(w) in head for w in INCIDENT)
 
+
+# خبر ضبط أو تهريب أو حجز: موضوعه البضاعة أو الحيوان، لا المدينة التي وقع فيها.
+# وصورة المدينة العامة عليه حشو لا خبر، ولو كان اسم المدينة في العنوان
+# («إعادة 10 صقور نادرة ضُبطت في مطار القاهرة»: القاهرة هنا ظرف لا موضوع).
+SEIZURE = ('ضبط', 'ضبطت', 'مصادره', 'مصادرة', 'تهريب', 'احباط', 'حجز')
+ANIMAL = ('صقر', 'صقور', 'طير', 'طيور', 'حيوان', 'حيوانات', 'كلب', 'كلاب', 'اسد', 'اسود',
+          'خيل', 'خيول', 'مواشي', 'اسماك', 'جمل', 'جمال', 'غزال', 'غزلان', 'تمساح', 'افعي')
+
+
+def _seizure_or_animal(head):
+    return any(norm(w) in head for w in SEIZURE + ANIMAL)
+
 PRIORITY = {'person': 0, 'place': 1, 'org': 2, 'phenomenon': 3, 'object': 4}
 
 
@@ -145,6 +157,8 @@ def pick(entry, used=None):
             if inc and s['kind'] in ('object', 'phenomenon'):
                 continue
             if inc and s['kind'] == 'place' and not f.get('general_view'):
+                continue
+            if s['kind'] == 'place' and f.get('general_view') and _seizure_or_animal(head):
                 continue
             if any(norm(w) in text for w in VETO.get(fid, ())):
                 continue
