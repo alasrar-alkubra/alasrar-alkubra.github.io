@@ -1,0 +1,53 @@
+name: photoinstall
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: photoinstall
+  cancel-in-progress: true
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: install the photo library and the code that uses it
+        run: |
+          git config user.name wire-bot
+          git config user.email actions@users.noreply.github.com
+          set -e
+          p1=$(ls *photos-2026-12-13.zip*.001 2>/dev/null | head -1 || true)
+          p2=$(ls *photos-2026-12-13.zip*.002 2>/dev/null | head -1 || true)
+          p3=$(ls *photos-2026-12-13.zip*.003 2>/dev/null | head -1 || true)
+          if [ -z "$p1" ] || [ -z "$p2" ] || [ -z "$p3" ]; then echo "no package parts"; exit 0; fi
+          cat "$p1" "$p2" "$p3" > /tmp/photos.zip
+          echo "size: $(stat -c%s /tmp/photos.zip)"
+          got=$(sha256sum /tmp/photos.zip | cut -d' ' -f1)
+          want=8f182c616e22fc86da5215d5988057e2ae80da38da6d8faea555688abade0c64
+          if [ "$got" != "$want" ]; then echo "sha256 mismatch: $got"; exit 1; fi
+          echo "sha256 ok"
+          rm -rf assets/fallback
+          mkdir -p assets/fallback
+          unzip -q /tmp/photos.zip -d assets/fallback
+          echo "files: $(ls assets/fallback | wc -l)"
+          python3 -c "import json;d=json.load(open('assets/fallback/index.json',encoding='utf-8'));print('frames',len(d['frames'] if isinstance(d,dict) else d))"
+          b=$(ls *build-next.py 2>/dev/null | head -1 || true)
+          r=$(ls *render-next.py 2>/dev/null | head -1 || true)
+          if [ -n "$b" ]; then cp "$b" 17-build.py; rm -f "$b"; fi
+          if [ -n "$r" ]; then cp "$r" gen/render.py; rm -f "$r"; fi
+          python3 -c "import ast;ast.parse(open('17-build.py',encoding='utf-8').read());ast.parse(open('gen/render.py',encoding='utf-8').read());print('syntax ok')"
+          rm -f "$p1" "$p2" "$p3"
+          git add -A .
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -q -m "photos: install the verified library and pick a real photo per story"
+          for i in $(seq 1 20); do
+            git fetch -q origin main
+            if git push origin HEAD:main; then echo PUSHED; exit 0; fi
+            git rebase origin/main >/dev/null 2>&1 || { git rebase --abort >/dev/null 2>&1 || true; }
+            sleep 5
+          done
+          echo "push failed"; exit 1
