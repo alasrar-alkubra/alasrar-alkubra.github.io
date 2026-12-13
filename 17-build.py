@@ -801,7 +801,7 @@ def pick_fallback(it, used):
     except Exception as exc:
         print('match failed', repr(exc)[:80], file=sys.stderr)
         return SEAL_FRAME
-    if res.get('action') == 'frame':
+    if res.get('action') in ('frame', 'photo'):
         _f = next((f for f in fb_matcher().frames if f['id'] == res['id']), None)
         _sf = story_fields(it)
         # الصورة لا بد أن تُظهر ما يسمّيه الخبر: مكان مطابق بالاسم.
