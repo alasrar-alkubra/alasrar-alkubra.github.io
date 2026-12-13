@@ -1594,6 +1594,17 @@ def main():
         _alias = json.load(open(os.path.join(ROOT, 'content/slug-aliases.json'), encoding='utf-8'))
     except Exception:
         _alias = {}
+    try:
+        _ed = json.load(open(EDITORIAL, encoding='utf-8'))
+        _ee = _ed.get('entries') if isinstance(_ed, dict) else _ed
+        for _e in _ee or []:
+            _o = _e.get('supersedes')
+            if isinstance(_o, list):
+                _o = _o[0] if _o else None
+            if _o and _e.get('slug') and _o != _e.get('slug'):
+                _alias[_o] = _e.get('slug')
+    except Exception:
+        pass
     _an = 0
     for _old, _new in (_alias or {}).items():
         if not _old or not _new or _old == _new:
