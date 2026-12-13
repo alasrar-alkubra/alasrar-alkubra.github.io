@@ -39,18 +39,23 @@ jobs:
               sleep 3
             done
           fi
-      - name: Install the verified photo library
+      - name: Wire the verified photo library
         run: |
+          sed -i "s/res.get('action') == 'frame'/res.get('action') in ('frame', 'photo')/" 17-build.py
+          python3 -m pip install --quiet --disable-pip-version-check pillow || echo "no pillow"
           if [ -f tools/install_lib.py ]; then
             python3 tools/install_lib.py || echo "photo install failed; the wire keeps building"
           fi
+          for n in egypt-desert-2 egypt-hospital energy-plant-2 health-hospital-2 money-market nile; do
+            if [ -f "assets/fallback/$n.jpg" ]; then git rm -q "assets/fallback/$n.jpg"; fi
+          done
           git config user.name "alasrar-wire-bot"
           git config user.email "actions@users.noreply.github.com"
           git add -- assets/fallback 17-build.py
           if git diff --cached --quiet; then
-            echo "photo library already installed"
+            echo "photo library already wired"
           else
-            git commit -m "photos: install the verified library v4 with the seven new frames [skip ci]"
+            git commit -m "photos: accept the matcher's photo answer and drop the six old frames [skip ci]"
             for i in 1 2 3; do
               if git push; then break; fi
               echo "push rejected (attempt $i)"
