@@ -89,7 +89,7 @@ def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets
     <a class="bar-btn bar-search" href="/search/" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
     <a class="bar-mark" href="/"><img class="bar-word" src="/assets/10-al-asrar-logo-phone-3x.png" alt="الأسرار" width="250" height="67"></a>
     <button class="bar-btn bar-menu" type="button" data-menu aria-label="الأقسام" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <div class="bar-links"><a href="/search/">بحث</a><a href="/en/">EN</a><a href="/subscribe/">اشترك</a></div>
+    <div class="bar-links"><a href="/search/">بحث</a></div>
   </div>
   <div class="wrap bar-tag">السر في الخبر</div>
 </header>
@@ -236,8 +236,9 @@ def article_figure(it, now=None):
     """صورة الخبر نفسها أعلى صفحة المادة، مع سطر الإسناد إلى الجهة التي نشرتها."""
     if not it.get('image'):
         return ''
-    return ('<figure class="lead-fig art-fig" style="margin:0 0 16px"><img src="%s" alt="" width="800" height="450" loading="eager" '
-            'referrerpolicy="no-referrer">%s</figure>' % (e(it['image']), caption(it)))
+    _alt = 'صورة توضيحية' if it.get('img_illustrative') else (it.get('img_caption') or '')
+    return ('<figure class="lead-fig art-fig" style="margin:0 0 16px"><img src="%s" alt="%s" width="800" height="450" loading="eager" '
+            'referrerpolicy="no-referrer">%s</figure>' % (e(it['image']), e(_alt), caption(it)))
 
 
 def lead_block(it, now, fresh=True):
