@@ -1183,10 +1183,17 @@ def org_jsonld():
 
 def redirect_page(target):
     return ('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
-            '<title>نُقل الخبر</title><link rel="canonical" href="%s">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<title>انتقلت المادة — الأسرار</title><link rel="canonical" href="%s">'
             '<meta name="robots" content="noindex,follow">'
-            '<meta http-equiv="refresh" content="0;url=%s"></head>'
-            '<body><p>هذا الرابط قديم. الخبر موجود هنا: <a href="%s">%s</a></p></body></html>'
+            '<meta http-equiv="refresh" content="0;url=%s">'
+            '<style>body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#faf8f3;'
+            'color:#1d2433;max-width:32rem;margin:16vh auto;padding:0 1.2rem;line-height:1.9}'
+            'h1{font-size:1.3rem;margin:0 0 .6rem}p{color:#5b6272;margin:0 0 1rem}'
+            'a{color:#0b6b3a;font-weight:600}</style></head>'
+            '<body><h1>انتقلت هذه المادة</h1>'
+            '<p>الرابط الذي فتحته لم يبق على حاله. تجد ما نشرناه في هذا الشأن هنا.</p>'
+            '<p><a href="%s">%s</a></p></body></html>'
             % (target, target, target, target))
 
 
@@ -1554,6 +1561,23 @@ def main():
         for _old in _rec.get('slugs_seen') or []:
             if _old and _slug and _old != _slug:
                 write('news/%s/index.html' % _old, redirect_page(BASE + '/news/%s/' % _slug))
+
+    # روابط شاركناها ولم يبق لها صفحة: تحويل إلى القسم، فلا يقع القارئ على لا شيء
+    try:
+        _rmap = json.load(open(os.path.join(ROOT, 'content/redirects.json'), encoding='utf-8'))
+    except Exception:
+        _rmap = {}
+    _rn = 0
+    for _old, _target in (_rmap.get('links') or {}).items():
+        if not _old or not _target:
+            continue
+        if os.path.exists(os.path.join(DIST, 'news', _old, 'index.html')):
+            continue
+        _u = _target if _target.startswith('http') else BASE + _target
+        write('news/%s/index.html' % _old, redirect_page(_u))
+        _rn += 1
+    if _rn:
+        print('section redirects: %d' % _rn)
 
     # صفحات ثابتة
     for key, path in (('about', '/about/'), ('standards', '/standards/'), ('contact', '/contact/')):
