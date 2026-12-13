@@ -9,9 +9,8 @@ permissions:
   contents: write
   pages: write
   id-token: write
-concurrency:
-  group: refresh-pages
-  cancel-in-progress: false
+# Concurrency lives on the deploy job, not the whole workflow: a slow or wedged
+# Pages deploy must not hold up builds or swallow scheduled fires.
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -140,9 +139,31 @@ jobs:
     needs: build
     if: needs.build.outputs.changed == 'true'
     runs-on: ubuntu-latest
+    # Only deploys serialize. A stuck deploy blocks the next deploy, never a build.
+    concurrency:
+      group: refresh-pages-deploy
+      cancel-in-progress: false
+    # Bound a wedged deploy so it cannot sit on the queue for ten minutes.
+    timeout-minutes: 14
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.retry.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+        # The Pages backend intermittently refuses a deployment it accepted
+        # ("Deployment failed, try again later." - actions/deploy-pages#406).
+        # Treat the first refusal as retryable and try once more after a pause.
+        continue-on-error: true
+        with:
+          timeout: 300000
+          error_count: 10
+      - name: Pause before retrying a refused Pages deploy
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 90
+      - id: retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        with:
+          timeout: 300000
+          error_count: 10
