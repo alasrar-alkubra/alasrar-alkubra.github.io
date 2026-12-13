@@ -7,7 +7,7 @@ var PAGES = 'asrar-pages-' + V;
 var MAX_PAGES = 120;
 var PRECACHE = ['/', '/offline.html', '/assets/style.css', '/assets/asrar-cards.css',
   '/assets/app.js', '/assets/manifest.webmanifest',
-  '/assets/avatar-mark.png',
+  '/assets/5-pwa-icon-512.png',
   '/assets/10-al-asrar-logo-phone-3x.png',
   '/assets/fonts/plex400.woff2', '/assets/fonts/kufi700.woff2'];
 
