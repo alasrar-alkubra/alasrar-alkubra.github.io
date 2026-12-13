@@ -841,6 +841,23 @@ def story_fields(it):
             'kind': kind}
 
 
+def ar_tags(it, limit=4):
+    """كلمات مفتاحية من عندنا: موضوع الخبر إن طابق قائمتنا، ويُكمَّل بكلمات من عنوانه."""
+    text = (it.get('headline') or '') + ' ' + (it.get('standfirst') or '')
+    out = []
+    for k in SUBJ_AR:
+        if k in text and k not in out:
+            out.append(k)
+    if len(out) < 2:
+        for w in (it.get('headline') or '').replace('|', ' ').split():
+            w = w.strip('«»،.:!?؛()[]')
+            if len(w) >= 4 and w not in out:
+                out.append(w)
+            if len(out) >= 3:
+                break
+    return out[:limit]
+
+
 def frame_caption(f):
     """سطر صادق أسفل الصورة: ما تُظهره فعلًا، ولا اسم جهة ولا مصدر."""
     if not f:
@@ -1723,6 +1740,9 @@ def main():
     if len(excl) < 3:
         excl = shown[:5]
         excl_title = 'ملف الأسرار'
+    # خانة الترويسة البيتية: أحدث مادة خاصة، وإلا تعريف بالوكالة
+    R.HOUSE['lead'] = excl[0] if excl else None
+    R.HOUSE['kicker'] = excl_title
     body = R.urgent_strip(ticker, NOW)
     body += R.p_hero(hero_items, secondary, vid=_vid_item, most=most)
     _kinds = ['a', 'b', 'c', 'd']
@@ -1816,34 +1836,22 @@ def main():
         if EDITORIAL_ONLY and not it.get('edited'):
             # خبر لم نكتبه: لا صفحة له على الموقع إطلاقًا، فلا رابط يفتحه قارئ
             continue
-        rel_items = [x for x in sections.get(it['section'], []) if x['id'] != it['id']][:4]
-        b = f'<article class="article"><div class="crumbs"><a href="/">الرئيسية</a><span>/</span><a href="/section/{it["section"]}/">{e(SEC_NAME[it["section"]])}</a></div>'
-        if it['kind'] != 'video' and not it.get('image'):
-            # بلا صورة: بطاقة القسم هي العنوان والمقدمة، فلا عنوان مكرر فوقها
-            b += R.article_banner(it)
-        else:
-            b += f'<h1>{e(it["headline"])}</h1>'
-            if it['standfirst']:
-                b += f'<p class="standfirst">{e(it["standfirst"])}</p>'
-            if it['kind'] != 'video':
-                b += R.article_figure(it)
-        b += (f'<div class="byline">'
-              f'<span class="art-sec">{e(it.get("ed_label") or SEC_NAME[it["section"]])}</span>'
-              '<span class="art-rule" aria-hidden="true"></span>'
-              f'<time datetime="{iso(it["dt"])}">{day(it["dt"])} — {clock(it["dt"])}</time>'
-              f'<span>{("فيديو" if it["kind"] == "video" else "موجز")}</span></div>')
+        rel_items = [x for x in sections.get(it['section'], []) if x['id'] != it['id']][:3]
+        # الأكثر مشاهدة: أكثر المواد تداولًا، ويُكمَّل بأحدث مواد القسم حتى ثماني مواد
+        _most = [m for m in most if m['id'] != it['id']][:8]
+        if len(_most) < 6:
+            _have = {m['id'] for m in _most}
+            for _x in sections.get(it['section'], []):
+                if _x['id'] != it['id'] and _x['id'] not in _have:
+                    _most.append(_x)
+                    _have.add(_x['id'])
+                if len(_most) >= 8:
+                    break
+        _note = (f'<p class="pnote">نُشرت هذه المادة في {day(it["dt"])} الساعة {clock(it["dt"])} بتوقيت القاهرة. '
+                 f'آخر تحديث للصفحة {day(NOW)}، {clock(NOW)}. تجد سياسة التصحيح في '
+                 '<a href="/corrections/">سجل التصحيحات</a>.</p>')
         # نصّنا وحده على الصفحة: لا نص جهة أخرى، ولا إسناد لها، ولا قائمة مصادر
-        b += '<div class="body">'
-        if it['kind'] == 'video':
-            b += R.video_figure(it)
-        for _p in (it.get('ed_body') or []):
-            b += f'<p>{e(_p)}</p>'
-        b += '</div>'
-        b += f'<p class="note">نُشرت هذه المادة في {day(it["dt"])} الساعة {clock(it["dt"])} بتوقيت القاهرة. آخر تحديث للصفحة {day(NOW)}، {clock(NOW)}. تجد سياسة التصحيح في <a href="/corrections/">سجل التصحيحات</a>.</p>'
-        if rel_items:
-            b += '<section class="related"><h2>مواد أخرى في ' + e(SEC_NAME[it['section']]) + '</h2><ul class="wire">'
-            b += ''.join(R.item_li(x, NOW) for x in rel_items) + '</ul></section>'
-        b += '</article>'
+        b = R.p_story(it, NOW, rel_items, _most, ar_tags(it), _note)
         if it['kind'] == 'video':
             img, og_w, og_h = ('https://i.ytimg.com/vi/%s/hqdefault.jpg' % it['video_id']), 480, 360
         elif (it.get('slug') or '') in PHOTO_RIGHTS and it.get('image'):

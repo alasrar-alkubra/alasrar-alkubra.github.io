@@ -1,5 +1,6 @@
 """طبقة العرض: توليد صفحات HTML ثابتة، بلا أي مكتبة واجهة."""
 import html, datetime
+from urllib.parse import quote as _q
 from data import ar, clock, day, rel, iso, YT_URL
 
 e = html.escape
@@ -11,7 +12,7 @@ def secname(it):
     return lab or SECNAME[it['section']]
 
 SEC_SHORT = {'akhbar': 'أخبار'}
-CSS_V = '3'
+CSS_V = '4'
 SITE = {
     'name': 'الأسرار',
     'agency': 'الأسرار',
@@ -85,8 +86,13 @@ def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets
 </head>
 <body>
 <a class="sr" href="#main">تجاوز إلى المحتوى</a>
-<div class="top"><div class="wrap top-in"><span class="top-live"><i class="top-dot"></i>تغطية مستمرة</span><span class="top-date"><time datetime="{iso(now)}">{day(now)} · القاهرة {clock(now)}</time></span></div></div>
+<div class="top"><div class="wrap top-in"><span class="top-live"><i class="top-dot"></i>تغطية مستمرة</span><span class="top-date"><time datetime="{iso(now)}">{day(now)} · القاهرة {clock(now)}</time></span><span class="top-links"><a href="/feed.xml">RSS</a><a href="{YT_URL}" rel="noopener">يوتيوب</a></span></div></div>
 <header class="mast mast-bar">
+  <div class="wrap pmast">
+    <a class="pmast-logo" href="/"><img src="/assets/10-al-asrar-logo-phone-3x.png" alt="الأسرار" width="250" height="67"></a>
+    <div class="pmast-side"><span class="pmast-k">وكالة أنباء عربية</span><span class="pmast-t">السر في الخبر</span></div>
+    {p_house()}
+  </div>
   <div class="wrap bar">
     <a class="bar-btn bar-search" href="/search/" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
     <a class="bar-mark" href="/"><img class="bar-word" src="/assets/10-al-asrar-logo-phone-3x.png" alt="الأسرار" width="250" height="67"></a>
@@ -130,6 +136,16 @@ def nav(active, sections):
     for slug, name in NAV:
         cur = ' on' if active == slug else ''
         out.append(f'<a class="tile{cur}" href="/section/{slug}/">{_icon(slug)}<span>{e(name)}</span></a>')
+    out.append('</div></nav>')
+    # شريط الأقسام على سطح المكتب: نص لا شرائح، ومعه «المزيد» في الطرف
+    out.append('<nav class="psecbar" aria-label="الأقسام"><div class="wrap psecbar-in">')
+    out.append('<a class="psec%s" href="/urgent/">عاجل</a>' % (' on' if active == 'urgent' else ''))
+    for slug, name in NAV:
+        out.append('<a class="psec%s" href="/section/%s/">%s</a>'
+                   % (' on' if active == slug else '', slug, e(name)))
+    out.append('<a class="psec" href="/search/">بحث</a>')
+    out.append('<button class="psec-more" type="button" data-menu aria-expanded="false">'
+               '<span class="psec-bars" aria-hidden="true"></span>المزيد</button>')
     out.append('</div></nav>')
     out.append(drawer())
     return ''.join(out)
@@ -541,3 +557,87 @@ def p_hero(hero_items, secondary, vid=None, most=None):
         grid = '<div class="phero-grid">' + ''.join(p_item(i) for i in secondary[:6]) + '</div>'
     return ('<section class="pband"><div class="pwrap"><div class="phero"><div class="phero-main">'
             + hero(hero_items, None) + grid + '</div>' + p_side(vid, most) + '</div></div></section>')
+
+# ===== الترويسة: خانة بيتية بعرض 728×90 =====
+HOUSE = {'lead': None, 'kicker': 'خاص بالأسرار'}
+
+
+def p_house():
+    """خانة الترويسة: مادة من عندنا، لا إعلان وهمي ولا صورة من غيرنا."""
+    it = HOUSE.get('lead')
+    if it:
+        return ('<a class="phouse" href="/news/%s/"><span class="phouse-k">%s</span>'
+                '<span class="phouse-t">%s</span></a>'
+                % (it['slug'], e(HOUSE.get('kicker') or 'خاص بالأسرار'), e(it['headline'])))
+    return ('<a class="phouse" href="/about/"><span class="phouse-k">الأسرار</span>'
+            '<span class="phouse-t">وكالة أنباء عربية: كل مادة بوقتها، والأرقام بسنتها.</span></a>')
+
+
+def _svg(key):
+    d = {'pen': 'M4 20h4L20 8l-4-4L4 16v4z',
+         'clock': 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z|M12 7v5l3 2',
+         'mark': 'M6 4h12v17l-6-4-6 4z',
+         'share': 'M4 12v7h16v-7|M12 16V3|M8 7l4-4 4 4'}.get(key, '')
+    parts = ''.join('<path d="%s"/>' % p for p in d.split('|'))
+    return ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
+            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>' % parts)
+
+
+def p_most_item(it):
+    """عنصر «الأكثر مشاهدة»: صورة مربعة وعنوان سطرين، بلا وقت ولا وسم."""
+    return ('<a class="pmr" href="/news/%s/">%s<h3>%s</h3></a>'
+            % (it['slug'], p_media(it, 'sq'), e(it['headline'])))
+
+
+def p_story(it, now, rel=(), most=(), tags=(), note=''):
+    """صفحة الخبر بترتيب القاهرة 24: عنوان، صورة وشريط تعليق، صف توقيع، متن،
+    ثم «تابعوا» والكلمات المفتاحية و«مواد متعلقة»، وبجانبها «الأكثر مشاهدة»."""
+    sec = it.get('ed_label') or SECNAME[it['section']]
+    out = ['<div class="pstory"><article class="part">']
+    out.append('<div class="pcrumbs"><a href="/">الرئيسية</a><span>›</span>'
+               '<a href="/section/%s/">%s</a></div>' % (it['section'], e(SECNAME[it['section']])))
+    out.append('<h1 class="ph1">%s</h1>' % e(it['headline']))
+    if it.get('standfirst'):
+        out.append('<p class="pdek">%s</p>' % e(it['standfirst']))
+    if it.get('image'):
+        cap = (it.get('img_caption') or '').strip()
+        cred = (it.get('img_credit') or '').strip()
+        capt = ' · '.join(x for x in (cap, cred) if x)
+        out.append('<figure class="pfig"><img src="%s" alt="%s" width="728" height="410" loading="eager" '
+                   'referrerpolicy="no-referrer"><figcaption class="pfig-cap"><span class="pfig-cat">%s</span>'
+                   '%s</figcaption></figure>' % (e(it['image']), e(cap or 'صورة توضيحية'), e(sec), e(capt)))
+    out.append('<div class="pbyline">'
+               '<span class="pby-a">%sهيئة تحرير الأسرار</span>'
+               '<span class="pby-d">%s<time datetime="%s">%s — %s</time></span>'
+               '<button class="pby-b" type="button" data-fav="%s">%sأضف للمفضلة</button>'
+               '<button class="pby-b" type="button" data-share>%sشارك</button>'
+               '</div>' % (_svg('pen'), _svg('clock'), iso(it['dt']), day(it['dt']), clock(it['dt']),
+                           it['slug'], _svg('mark'), _svg('share')))
+    out.append('<div class="pbody">')
+    if it['kind'] == 'video':
+        out.append(video_figure(it))
+    for _p in (it.get('ed_body') or []):
+        out.append('<p>%s</p>' % e(_p))
+    out.append('</div>')
+    if note:
+        out.append(note)
+    out.append('<div class="pfollow"><b>تابعوا الأسرار</b>'
+               '<span>كل مادة بوقتها، والتصحيح منشور في سجله.</span>'
+               '<a class="pbtn" href="%s" rel="noopener">يوتيوب</a>'
+               '<a class="pbtn pbtn--line" href="/feed.xml">RSS</a></div>' % YT_URL)
+    if tags:
+        out.append('<div class="ptags"><span>الكلمات المفتاحية</span>'
+                   + ''.join('<a href="/search/?q=%s">%s</a>' % (e(_q(t)), e(t)) for t in tags) + '</div>')
+    if rel:
+        out.append('<section class="prel"><h2>مواد متعلقة</h2><div class="prel-in">')
+        out.append(p_lead(rel[0]))
+        if len(rel) > 1:
+            out.append('<div class="prel-sm">' + ''.join(p_item(x) for x in rel[1:3]) + '</div>')
+        out.append('</div></section>')
+    out.append('</article><aside class="pside pside--story">')
+    if most:
+        out.append('<div class="pside-card"><h2>الأكثر مشاهدة</h2>'
+                   + ''.join(p_most_item(i) for i in most[:8]) + '</div>')
+    out.append('</aside></div>')
+    return ''.join(out)
+
