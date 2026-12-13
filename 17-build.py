@@ -832,9 +832,11 @@ def pick_fallback(it, used):
         # لا إطار عام ولا موضوعي ولا من بلد آخر. بلا مطابقة: لا صورة.
         _ok = bool(_f and _sf.get('place') and (_f.get('place') or '').strip().lower()
                    == (_sf.get('place') or '').strip().lower())
-        if _ok or (_f and _f.get('kind') in ('portrait', 'object')):
+        # إطارات الأشياء موقوفة: صورة الدواء ليست الدراسة، وشاشة التداول ليست تحذيرًا دوائيًا.
+        if _ok or (_f and _f.get('kind') == 'portrait'):
             used.add(res['id'])
-            return {'id': res['id'], 'file': '/assets/fallback/' + os.path.basename(res['file'])}
+            return {'id': res['id'], 'file': '/assets/fallback/' + os.path.basename(res['file']),
+                    'cap': frame_caption(_f)}
     return None
 
 
