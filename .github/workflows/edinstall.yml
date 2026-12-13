@@ -1,0 +1,31 @@
+name: edinstall
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: assemble the edition
+        run: |
+          for f in ed1.part ed2.part ed3.part; do
+            if [ ! -f "$f" ]; then echo "missing $f"; exit 0; fi
+          done
+          cat ed1.part ed2.part ed3.part | base64 -d > /tmp/ed.json
+          python3 -c "import json;d=json.load(open('/tmp/ed.json',encoding='utf-8'));print('entries',len(d['entries']),'gen',d.get('generated_at'))"
+          cp /tmp/ed.json content/editorial.json
+          git rm -q ed1.part ed2.part ed3.part
+          git add content/editorial.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git -c user.name=wire-bot -c user.email=actions@users.noreply.github.com commit -q -m "edition: 08:00 edition, 34 entries, Milwaukee mosque story"
+          git fetch -q origin main
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then echo PUSHED; exit 0; fi
+            git rebase -q origin/main || { git rebase --abort || true; }
+            sleep 4
+          done
+          echo "push failed"; exit 1
