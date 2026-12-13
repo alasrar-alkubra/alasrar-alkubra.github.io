@@ -24,6 +24,15 @@ jobs:
           python-version: "3.12"
       - name: Build the wire from live sources
         run: python3 build.py
+      - name: Remove the retired share card
+        run: |
+          if [ -f assets/asrar-share.jpg ]; then
+            git rm -q assets/asrar-share.jpg
+            git config user.name "alasrar-wire-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git commit -m "og: remove the retired share card [skip ci]" || true
+            git push || true
+          fi
       - name: Remove copied publisher photos
         run: |
           if [ -d assets/wire ]; then
