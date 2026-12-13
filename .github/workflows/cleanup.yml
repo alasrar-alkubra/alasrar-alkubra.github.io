@@ -1,0 +1,37 @@
+name: cleanup
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Drop the test file and the one-shot workflows
+        run: |
+          git rm -q -f assets/fallback/probe.txt || true
+          git rm -q -f .github/workflows/photo-gate.yml || true
+          python3 - <<'PY'
+          p = '.github/workflows/unpack.yml'
+          s = open(p, encoding='utf-8').read()
+          old = "on:\n  push:\n    branches: [main]\n  workflow_dispatch:\n"
+          if old in s:
+              s = s.replace(old, "on:\n  workflow_dispatch:\n", 1)
+              open(p, 'w', encoding='utf-8').write(s)
+              print('unpack is dispatch-only')
+          PY
+          git rm -q -f .github/workflows/cleanup.yml || true
+          git config user.name "alasrar-wire-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to clean"; exit 0; fi
+          git commit -m "cleanup: drop the test file and the one-shot workflows"
+          for i in 1 2 3; do
+            if git push; then break; fi
+            git fetch -q origin main
+            git rebase -q origin/main || { git rebase --abort || true; break; }
+            sleep 3
+          done
