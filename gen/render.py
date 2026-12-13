@@ -10,6 +10,7 @@ def secname(it):
     lab = str(it.get('ed_label') or '').strip()
     return lab or SECNAME[it['section']]
 
+SEC_SHORT = {'akhbar': 'أخبار'}
 CSS_V = '2'
 SITE = {
     'name': 'الأسرار',
@@ -177,7 +178,7 @@ def meta_line(it, now, fresh=False):
 def item_li(it, now, fresh=False):
     """صف خبري على طريقة البوابات: صورة مصغّرة، وسم القسم، عنوان سطرين، والوقت."""
     sec = secname(it)
-    thumb = f'<span class="row-thumb tile"><span>{e(sec)}</span></span>'
+    thumb = f'<span class="row-thumb tile tc" data-section="{e(it["section"])}"><span>{e(sec)}</span></span>'
     if it.get('image'):
         thumb = (f'<span class="row-thumb"><img src="{e(it["image"])}" alt="" loading="lazy" '
                  f'width="208" height="156" referrerpolicy="no-referrer"></span>')
@@ -226,7 +227,7 @@ def article_banner(it):
             '<div class="tc__top"><span class="tc__sec">%s</span></div>'
             '<div class="tc__body"><h1 class="tc__h">%s</h1>%s'
             '<div class="tc__foot"><span class="tc__rule"></span>%s</div></div></article>'
-            % (e(it['section']), mark, e(secname(it)), e(it['headline']), dek_html, card_time(it)))
+            % (e(it['section']), mark, e(tab(it)), e(it['headline']), dek_html, card_time(it)))
 
 
 def article_figure(it, now=None):
@@ -338,11 +339,17 @@ def card_time(it):
     return '<span class="tc__time">%d:%02d %s</span>' % (h, dt.minute, '\u0635' if dt.hour < 12 else '\u0645')
 
 
+def tab(it):
+    """وسم القسم داخل البطاقة: خانة التحرير، وإلا الاسم القصير للقسم، لا عنوان القسم الكامل."""
+    lab = str(it.get('ed_label') or '').strip()
+    return lab or SEC_SHORT.get(it['section'], SECNAME[it['section']])
+
+
 def tile(it, kind, now=None):
     """بطاقة القسم بلا صورة: ختم ذهبي، رسم القسم، وسم القسم، العنوان، ومسطرة ذهبية.
     الرسم والختم من asrar-cards.css، ولا صورة داخل البطاقة أبدًا."""
     mark = f'<img class="tc__mark" src="{TC_MARK}" alt="" width="56" height="27">'
-    top = f'<div class="tc__top"><span class="tc__sec">{e(secname(it))}</span></div>'
+    top = f'<div class="tc__top"><span class="tc__sec">{e(tab(it))}</span></div>'
     foot = f'<div class="tc__foot"><span class="tc__rule"></span>{card_time(it)}</div>'
     sec_attr = e(it['section'])
     if kind == 'card':
@@ -371,7 +378,7 @@ def grid(items, now):
         return ''
     out = []
     for i in items:
-        thumb = f'<span class="cell-thumb tile"><span>{e(secname(i))}</span></span>'
+        thumb = f'<span class="cell-thumb tile tc" data-section="{e(i["section"])}"><span>{e(secname(i))}</span></span>'
         top = ''
         if i.get('image'):
             thumb = (f'<span class="cell-thumb"><img src="{e(i["image"])}" alt="" loading="lazy" '

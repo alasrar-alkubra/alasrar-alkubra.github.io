@@ -570,3 +570,10 @@ footer.site a{color:var(--ink2)}
 .hero-media--tile .tc{width:100%}
 /* بطاقة القسم على صفحة المادة: مقاسها من asrar-cards.css، وهذا هامشها فقط */
 .art-card{margin:0 0 18px}
+
+/* خانة بلا صورة: رسم القسم نفسه في حجم صغير واسمه على ورقة فوقه، لا صندوق فارغ */
+.row-thumb.tc,.cell-thumb.tc{display:flex;align-items:center;justify-content:center;
+  box-shadow:none;border:1px solid var(--line2);background:var(--paper-2)}
+.row-thumb.tc::before,.cell-thumb.tc::before{background-size:190% auto;background-position:center top;opacity:.9}
+.row-thumb.tc>span,.cell-thumb.tc>span{position:relative;z-index:2;background:rgba(252,251,248,.92);
+  color:#8A6A1F;font-family:var(--kufi);font-weight:700;font-size:11px;line-height:1.4;padding:3px 7px}
