@@ -23,13 +23,11 @@ FOOT = [('/about/', 'عن الوكالة'), ('/standards/', 'المعايير ا
         ('/corrections/', 'التصحيحات'), ('/contact/', 'تواصل'), ('/feed.xml', 'RSS')]
 
 
-def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets/og-final.png', noindex=False, og_w=None, og_h=None):
+def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets/og/default.png', noindex=False, og_w=None, og_h=None):
     # بطاقة المشاركة: صورة الشعار الداكنة، وهي الصورة الوحيدة التي صُمم بها الشعار ليُرى
-    if og_image.endswith('/og-final.png'):
-        og_image = '/assets/18-og-seal-1200x630.png'
     og_abs = og_image if og_image.startswith('http') else SITE['base'] + og_image
-    if og_w is None and og_image.endswith('/assets/18-og-seal-1200x630.png'):
-        og_w, og_h = 1024, 1024
+    if og_w is None and og_image.endswith('.png') and '/assets/og/' in og_image:
+        og_w, og_h = 1200, 630
     og_dims = ''
     if og_w and og_h:
         og_dims = ('<meta property="og:image:width" content="%d">\n<meta property="og:image:height" content="%d">'
@@ -410,6 +408,6 @@ def aside(sections, counts, now, most='', vids=''):
 </ul></aside>'''
 
 
-def page(title, desc, path, body, now, sections, active, jsonld='', og_type='website', og_image='/assets/og-final.png', noindex=False, og_w=None, og_h=None):
+def page(title, desc, path, body, now, sections, active, jsonld='', og_type='website', og_image='/assets/og/default.png', noindex=False, og_w=None, og_h=None):
     return (head(title, desc, path, now, jsonld, og_type, og_image, noindex, og_w, og_h)
             + nav(active, sections) + '<main id="main" class="wrap">' + body + '</main>' + foot(now))
