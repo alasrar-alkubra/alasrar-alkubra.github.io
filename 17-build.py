@@ -1544,6 +1544,23 @@ def main():
         # السحب والبناء كما هما: كل خبر في الموجة له صفحته. العرض وحده يقتصر على ما كتبناه
         for it in items + older:
             it['edited'] = bool(it.get('ed_slots'))
+    # خبر واحد مرة واحدة في الموجة: هوية الخبر رابطه (slug) لا معرّفه الداخلي.
+    # نسخة الأرشيف ونسخة الخانة التحريرية تحملان الوصلة نفسها بمعرّفين مختلفين،
+    # فكان الخبر يظهر مرتين وأكثر على الصفحة الأولى.
+    _by_slug = {}
+    for _it in items:
+        _sl = _it.get('slug') or _it['id']
+        _cur = _by_slug.get(_sl)
+        if _cur is None:
+            _by_slug[_sl] = _it
+            continue
+        _keys = ('ed_slots', 'ed_label', 'edited', 'ed_body', 'ed_headline', 'ed_standfirst')
+        _rich, _poor = (_it, _cur) if (_it.get('body_chars') or 0) > (_cur.get('body_chars') or 0) else (_cur, _it)
+        for _k in _keys:
+            if _rich.get(_k) in (None, '', []) and _poor.get(_k):
+                _rich[_k] = _poor[_k]
+        _by_slug[_sl] = _rich
+    items = [i for i in items if _by_slug.get(i.get('slug') or i['id']) is i]
     # مكتبة الصور: تعمل فقط إذا كانت الإطارات مرفوعة مع الموقع (لا نُشير إلى ملف غير موجود)
     if os.path.isdir(os.path.join(ROOT, 'assets/lib')) and os.path.exists(os.path.join(ROOT, 'assets/lib/P01.jpg')):
         apply_images([it for it in items + older if it.get('edited')])
@@ -1553,7 +1570,8 @@ def main():
         sections.setdefault(it['section'], []).append(it)
     counts = {s: len(v) for s, v in sections.items()}
     fresh_cut = NOW - datetime.timedelta(hours=8)
-    fresh = [i for i in shown if i['dt'] >= fresh_cut]
+    # الأحدث أولًا دائمًا: الشريط وصفحة «عاجل» تقرآن هذه القائمة كما هي
+    fresh = sorted([i for i in shown if i['dt'] >= fresh_cut], key=lambda x: x['dt'], reverse=True)
     # بصمة المحتوى: لا ننشر إلا إذا تغيّر الخبر فعلاً
     srcs = ['build.py', '17-build.py', 'gen/data.py', 'gen/render.py', 'assets/style.css', 'assets/asrar-cards.css', 'assets/app.js', 'content/img-library.json',
             'content/pages.json', 'content/curated.json', 'content/redirects.json', 'content/slug-aliases.json']
@@ -1561,8 +1579,14 @@ def main():
     wire_sig = '|'.join(f"{i['id']}:{iso(i['dt'])}" for i in items) + '|n%d' % len(older)
     digest = hashlib.sha1((files_sig + wire_sig).encode()).hexdigest()[:16]
     # نسخة الورقة في رابطها: المتصفح لا يبقى على نسخة قديمة بعد كل تغيير
+    # بصمة الأصول: الأنماط والتطبيق معًا، فلا يبقى المتصفح على نسخة قديمة من app.js
     try:
-        R.CSS_V = hashlib.sha1(open(os.path.join(ROOT, 'assets/style.css'), 'rb').read()).hexdigest()[:8]
+        _av = b''
+        for _af in ('assets/style.css', 'assets/asrar-cards.css', 'assets/parity.css', 'assets/app.js'):
+            _ap = os.path.join(ROOT, _af)
+            if os.path.exists(_ap):
+                _av += open(_ap, 'rb').read()
+        R.CSS_V = hashlib.sha1(_av).hexdigest()[:8]
     except Exception:
         R.CSS_V = digest[:8]
     prev = {}
@@ -1684,62 +1708,89 @@ def main():
     pool = sorted(pool, key=lambda x: x['dt'], reverse=True)
     # الشريط الأول لا يقبل مادة بلا قسم: الخبر الأول في البوابة يحمل دائمًا وسم قسمه
     # الخبر الأول لا يكون مادة بلا رابط مصدر حقيقي، ولا فيديو من إنتاجنا
-    _min = RULES_STATE['min_sources']
+    # الخبر الأول: الأحدث الذي له مصدر حقيقي. تعدد المصادر ميزة لا شرط،
+    # فلا يُقدَّم خبر قديم على أحدث منه لأنه وحده يحمل مصدرين.
     lead_ok = [i for i in pool if not i.get('gn_unresolved') and not i.get('own')
-               and len(i.get('src_all') or []) >= _min]
-    labeled = [i for i in lead_ok if i['section'] != 'akhbar']
-    hero_items = (labeled or lead_ok or pool)[0:5]
-    # الخانة التحريرية: الخبر الذي اختاره المحرر أولًا، وباقي الشرائح كما هي
+               and (i.get('source_url') or '').strip()] or pool
+    _newest = lead_ok[0]
+    _labeled = [i for i in lead_ok if i['section'] != 'akhbar']
+    # وسم القسم مفضّل في الخبر الأول، لكنه لا يقدّم خبرًا أقدم بأكثر من ربع ساعة:
+    # الحداثة أولًا، والوسم لا يشتري أكثر من ذلك
+    _lead = _newest
+    if _labeled and (_newest['dt'] - _labeled[0]['dt']).total_seconds() <= 15 * 60:
+        _lead = _labeled[0]
+    hero_items = [_lead] + [i for i in lead_ok if i['slug'] != _lead['slug']][:4]
+    # الخانة التحريرية تبقى في الشريط، لكنها لا تتصدّر إلا إذا كانت هي الأحدث؛
+    # وإلا نزلت إلى الشريحة الثانية فورًا تحت الخبر الأول.
     _front = next((i for i in list(items) + list(older) if 'front' in (i.get('ed_slots') or [])), None)
     if _front is not None:
-        hero_items = ([_front] + [x for x in hero_items if x['id'] != _front['id']])[0:5]
+        if _front['dt'] >= _lead['dt']:
+            hero_items = ([_front] + [x for x in hero_items if x['slug'] != _front['slug']])[:5]
+        elif _front['slug'] not in {x['slug'] for x in hero_items}:
+            hero_items = (hero_items[:1] + [_front] + hero_items[1:])[:5]
     # الخبر الأحدث بعد الخبر الأول يأخذ الخانة الثانية الظاهرة على الصفحة،
     # لا شريحة ثانية في الشريط الدوّار: الأحدث يظل مرئيًا بلا تدوير.
-    _lead_id = hero_items[0]['id'] if hero_items else None
-    _asked = [i for i in pool if (i.get('slug') or '') in SECOND_SLOT and i['id'] != _lead_id]
-    _second = _asked[0] if _asked else next((i for i in pool if i['id'] != _lead_id and not i.get('own')), None)
-    if _second is not None and any(x['id'] == _second['id'] for x in hero_items[1:]):
-        hero_items = [x for x in hero_items if x['id'] != _second['id']]
+    _lead_slug = hero_items[0]['slug'] if hero_items else None
+    _asked = [i for i in pool if (i.get('slug') or '') in SECOND_SLOT and i['slug'] != _lead_slug]
+    _second = _asked[0] if _asked else next((i for i in pool if i['slug'] != _lead_slug and not i.get('own')), None)
+    if _second is not None and any(x['slug'] == _second['slug'] for x in hero_items[1:]):
+        hero_items = [x for x in hero_items if x['slug'] != _second['slug']]
         for _cand in pool:
             if len(hero_items) >= 5:
                 break
-            if _cand['id'] != _second['id'] and all(x['id'] != _cand['id'] for x in hero_items):
+            if _cand['slug'] != _second['slug'] and all(x['slug'] != _cand['slug'] for x in hero_items):
                 hero_items.append(_cand)
     # صورة الخبر الأول تُختار بموضوعه: بلد أو حدث أو شيء، وإلا إطار محايد
     if hero_items:
         set_lead_image(hero_items[0])
-    rest = [i for i in pool if i['id'] not in {x['id'] for x in hero_items}]
-    if _second is not None and any(x['id'] == _second['id'] for x in rest):
-        rest = [_second] + [x for x in rest if x['id'] != _second['id']]
+    rest = [i for i in pool if i['slug'] not in {x['slug'] for x in hero_items}]
+    if _second is not None and any(x['slug'] == _second['slug'] for x in rest):
+        rest = [_second] + [x for x in rest if x['slug'] != _second['slug']]
+    # الشريط يأخذ الأحدث قبل الكتل، فيحمل ما يستحق «عاجل» لا ما تبقّى بعدها
+    # مادة بلا وقت نشر حقيقي (خانة كتبها المحرر) لا تدخل شريط «عاجل»: لا نصنع وقتًا
+    _fresh_desc = sorted([i for i in fresh if not i.get('authored')], key=lambda x: x['dt'], reverse=True)
+    _tick_skip = {i['slug'] for i in hero_items} | ({_second['slug']} if _second is not None else set())
+    ticker = [i for i in _fresh_desc if i['slug'] not in _tick_skip][:5] \
+        or [i for i in sorted(items, key=lambda x: x['dt'], reverse=True) if i['slug'] not in _tick_skip][:3] \
+        or sorted(items, key=lambda x: x['dt'], reverse=True)[:3]
+    rest = [i for i in rest if i['slug'] not in {x['slug'] for x in ticker}]
     secondary = rest[0:4]
-    used = {i['id'] for i in hero_items} | {i['id'] for i in secondary}
+    # هوية الخبر على الصفحة رابطه: مرة واحدة، أيًا كان موضعه فيها
+    used = {i['slug'] for i in hero_items} | {i['slug'] for i in secondary} | {i['slug'] for i in ticker}
+
     # بطاقات «أحدث الأخبار» لا تعود في كتل الأقسام: الخبر مرة واحدة على الصفحة
-    used |= {i['id'] for i in rest[4:8]}
+    used |= {i['slug'] for i in rest[4:8]}
     home_blocks = []
     for slug in (RULES_STATE['section_order'] or ['misr', 'arabi', 'mohafazat', 'hawadeth', 'fan', 'alami']):
         lst = egypt_items(shown) if slug == 'misr' else sections.get(slug, [])
-        picks = [i for i in sorted(lst, key=lambda x: x['dt'], reverse=True) if i['id'] not in used][:7]
+        picks = [i for i in sorted(lst, key=lambda x: x['dt'], reverse=True) if i['slug'] not in used][:7]
         if not picks:
             continue
-        used |= {i['id'] for i in picks}
+        used |= {i['slug'] for i in picks}
         home_blocks.append((slug, picks))
-    # الأكثر قراءة: عدد المصادر التي حملت الخبر، وهو رقم من عندنا لا من عند غيرنا
-    multi = [i for i in shown if len(i.get('src_all') or []) > 1]
+    # الأكثر قراءة: عدد المصادر التي حملت الخبر، وهو رقم من عندنا لا من عند غيرنا،
+    # ومن غير أن يعود خبر ظاهر على الصفحة مرة ثانية
+    multi = [i for i in shown if len(i.get('src_all') or []) > 1 and i['slug'] not in used]
     most = sorted(multi, key=lambda x: (-len(x['src_all']), x['dt']))[:6]
-    ticker = [i for i in fresh if i['id'] not in used][:5] or [i for i in items if i['id'] not in used][:3] or items[:3]
+    if len(most) < 3:
+        most += [i for i in shown if i['slug'] not in used and i not in most][:3 - len(most)]
+    used |= {i['slug'] for i in most}
     # الصفحة الأولى: صورتها الخاصة، بلا إطار مرتين على الشاشة نفسها
     front_seq = hero_items + secondary + rest[4:8] + [p for _s, _pk in home_blocks for p in _pk]
-    _vid_item = next((i for i in shown if i['kind'] == 'video' and i.get('image')), None)
+    _vid_item = next((i for i in shown if i['kind'] == 'video' and i.get('image') and i['slug'] not in used), None)
     if _vid_item is not None:
         front_seq = front_seq + [_vid_item]
+        used.add(_vid_item['slug'])
     front_images(front_seq)
     front_swap(front_seq, True)
     # ===== الصفحة الأولى بترتيب القاهرة 24: أشرطة أقسام وكروت بيضاء وأنماط بلوك =====
-    excl = [i for i in shown if i.get('own')][:5]
+    excl = [i for i in shown if i.get('own') and i['slug'] not in used][:5]
     excl_title = 'خاص بالأسرار'
     if len(excl) < 3:
-        excl = shown[:5]
+        # ملف الأسرار من مواد لم تظهر على الصفحة، لا من صدرها: لا عنوان مرتين
+        excl = [i for i in shown if i['slug'] not in used][:5]
         excl_title = 'ملف الأسرار'
+    used |= {i['slug'] for i in excl}
     # خانة الترويسة البيتية: أحدث مادة خاصة، وإلا تعريف بالوكالة
     R.HOUSE['lead'] = excl[0] if excl else None
     R.HOUSE['kicker'] = excl_title
@@ -1748,6 +1799,7 @@ def main():
     _kinds = ['a', 'b', 'c', 'd']
     _band = 0
     _pending_c = None
+    _file_shown = False
     for _n, (slug, picks) in enumerate(home_blocks):
         kind = _kinds[_n % 4]
         title = SEC_NAME[slug]
@@ -1759,9 +1811,11 @@ def main():
             _pending_c = None
         elif kind == 'b':
             side = ''
-            if excl:
+            # صندوق الملف مرة واحدة على الصفحة: تكراره في كل شريط كان يعيد العناوين نفسها
+            if excl and not _file_shown:
+                _file_shown = True
                 side = ('<div class="pfile"><h2>' + e(excl_title) + '</h2>'
-                        + ''.join('<a href="/news/%s/">%s</a>' % (i['slug'], e(i['headline'])) for i in excl)
+                        + ''.join('<a href="/news/%s/">%s</a>' % (i['slug'], e(i['headline'])) for i in excl[1:])
                         + '</div>')
             body += R.p_band('b', '<div class="prow">' + R.p_block(slug, title, 'b', picks) + side + '</div>', gray=(_band % 2 == 0))
         else:
@@ -1993,8 +2047,13 @@ def main():
     sm = ''.join(f'<url><loc>{BASE}{p}</loc><lastmod>{d.strftime("%Y-%m-%d")}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>'
                  for p, d, c, pr in urls)
     write('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
-    write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /wire-state.json\nDisallow: /assets/search-index.json\n\nSitemap: {BASE}/sitemap.xml\n')
+    write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /wire-state.json\nDisallow: /wire-version.json\nDisallow: /assets/search-index.json\n\nSitemap: {BASE}/sitemap.xml\n')
     write('wire-state.json', json.dumps(state, ensure_ascii=False))
+    # بصمة صغيرة تقرأها الصفحة كل دقيقة: تغيّر البناء يعرف من هنا، لا من تحميل الحالة كلها
+    write('wire-version.json', json.dumps({'built_at': iso(NOW), 'hash': digest,
+                                           'items': len(items),
+                                           'newest': iso(items[0]['dt']) if items else ''},
+                                          ensure_ascii=False))
     print(json.dumps({'items': len(items), 'sections': counts, 'pages': len(items) + len(sections) + 6,
                       'base': BASE, 'built': NOW.isoformat(), 'hash': digest, 'last_change': iso(last_change)}, ensure_ascii=False))
 

@@ -12,23 +12,36 @@ document.addEventListener('click', function (ev) {
   a.replaceWith(f);
 });
 
-(function () {
+function initHero() {
   var track = document.querySelector('[data-hero]');
   if (!track) return;
   var dots = Array.prototype.slice.call(document.querySelectorAll('.hero-dots button'));
+  var slides = Array.prototype.slice.call(track.children);
   function mark(i) { dots.forEach(function (d, n) { d.classList.toggle('on', n === i); }); }
+  /* الشريحة الظاهرة تُقاس بموضعها لا بإشارة التمرير: في RTL يختلف اتجاه scrollLeft بين المتصفحات */
+  function current() {
+    var tr = track.getBoundingClientRect(), best = 0, bestd = Infinity;
+    var rtl = getComputedStyle(track).direction === 'rtl';
+    slides.forEach(function (sl, n) {
+      var r = sl.getBoundingClientRect();
+      var d = rtl ? Math.abs(tr.right - r.right) : Math.abs(r.left - tr.left);
+      if (d < bestd) { bestd = d; best = n; }
+    });
+    return best;
+  }
   dots.forEach(function (d) {
     d.addEventListener('click', function () {
       var i = parseInt(d.getAttribute('data-i'), 10) || 0;
-      track.scrollTo({ left: track.clientWidth * i * (document.dir === 'rtl' ? -1 : 1), behavior: 'smooth' });
+      if (slides[i] && slides[i].scrollIntoView) {
+        slides[i].scrollIntoView({ inline: 'start', block: 'nearest', behavior: 'smooth' });
+      }
       mark(i);
     });
   });
-  track.addEventListener('scroll', function () {
-    var i = Math.round(Math.abs(track.scrollLeft) / track.clientWidth);
-    mark(i);
-  }, { passive: true });
-})();
+  track.addEventListener('scroll', function () { mark(current()); }, { passive: true });
+  mark(current());
+}
+initHero();
 
 /* الدرج */
 (function () {
@@ -110,4 +123,84 @@ document.addEventListener('click', function (ev) {
     }
   });
   mark();
+})();
+
+
+/* الساعة: توقيت القاهرة من جهاز القارئ، لا وقت البناء المحفوظ في الصفحة.
+   بلا جافاسكربت يبقى النص «آخر تحديث» وهو صادق؛ ومعها تصير ساعة تتحرك. */
+(function () {
+  var els = Array.prototype.slice.call(document.querySelectorAll('.jsclock'));
+  if (!els.length || typeof Intl === 'undefined') return;
+  var DAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  var MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  var WD = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  function cairo() {
+    var p = {};
+    new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Africa/Cairo', hour12: false, weekday: 'short',
+      year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
+    }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    var h24 = parseInt(p.hour, 10) % 24, h = h24 % 12;
+    if (h === 0) h = 12;
+    var wd = WD[p.weekday];
+    return (DAYS[wd === undefined ? new Date().getDay() : wd] + ' ' + parseInt(p.day, 10) + ' ' +
+            MONTHS[parseInt(p.month, 10) - 1] + ' ' + p.year + ' · القاهرة ' +
+            h + ':' + p.minute + ' ' + (h24 < 12 ? 'ص' : 'م'));
+  }
+  function paint() {
+    var t = cairo();
+    els.forEach(function (el) {
+      el.textContent = t;
+      el.setAttribute('title', 'توقيت القاهرة الآن');
+    });
+  }
+  paint();
+  setInterval(paint, 15000);
+})();
+
+/* تحديث لحظي: الصفحة الأولى تسأل عن بصمة البناء كل دقيقة، فإذا نُشر بناء جديد
+   بدّلت محتواها في مكانه بلا إعادة تحميل وبلا فقد موضع القراءة.
+   الحد الصادق: الموجز نفسه يُبنى كل خمس دقائق تقريبًا، فالتحديث يصل مع البناء
+   الجديد لا مع ورود الخبر من المصدر. لا نعيد كتابة وقت ولا نرتّب لنبدو أحدث. */
+(function () {
+  if (location.pathname !== '/' && location.pathname !== '/index.html') return;
+  var meta = document.querySelector('meta[name="asrar-built"]');
+  var main = document.getElementById('main');
+  if (!meta || !main || typeof fetch !== 'function' || typeof DOMParser === 'undefined') return;
+  var built = meta.getAttribute('content') || '';
+  var busy = false;
+  var conn = navigator.connection || {};
+  var every = conn.saveData ? 180000 : 60000;
+  function check() {
+    if (busy || document.hidden || navigator.onLine === false) return;
+    var ae = document.activeElement;
+    if (ae && main.contains(ae) && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return;
+    busy = true;
+    fetch('/wire-version.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (v) {
+        if (!v || !v.built_at || v.built_at === built) return null;
+        return fetch('/?v=' + encodeURIComponent(v.built_at), { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.text() : ''; })
+          .then(function (html) {
+            if (!html) return;
+            var doc = new DOMParser().parseFromString(html, 'text/html');
+            var nm = doc.getElementById('main');
+            var nb = doc.querySelector('meta[name="asrar-built"]');
+            if (!nm || !nb) return;
+            var y = window.scrollY;
+            main.innerHTML = nm.innerHTML;
+            built = nb.getAttribute('content') || built;
+            meta.setAttribute('content', built);
+            window.scrollTo(0, y);
+            initHero();
+          });
+      })
+      .catch(function () { /* اتصال ضعيف: تبقى الصفحة كما هي، والمحاولة تتكرر */ })
+      .then(function () { busy = false; });
+  }
+  setInterval(check, every);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
+  window.addEventListener('online', check);
+  setTimeout(check, 20000);
 })();
