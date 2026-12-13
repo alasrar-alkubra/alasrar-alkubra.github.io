@@ -1,0 +1,43 @@
+name: cardswap3
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cardswap3
+  cancel-in-progress: true
+jobs:
+  swap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: put the card files in place
+        run: |
+          git config user.name alasrar-wire-bot
+          git config user.email actions@users.noreply.github.com
+          set -e
+          r=$(ls *next-render.py .github/workflows/*next-render.py 2>/dev/null | head -1)
+          d=$(ls *next-data.py .github/workflows/*next-data.py 2>/dev/null | head -1)
+          s=$(ls *next-style.css .github/workflows/*next-style.css 2>/dev/null | head -1)
+          echo "render=$r data=$d style=$s"
+          if [ -z "$r" ] && [ -z "$d" ] && [ -z "$s" ]; then echo "nothing staged"; exit 0; fi
+          if [ -n "$r" ]; then cp "$r" gen/render.py; rm -f "$r"; fi
+          if [ -n "$d" ]; then cp "$d" gen/data.py; rm -f "$d"; fi
+          if [ -n "$s" ]; then cp "$s" assets/style.css; rm -f "$s"; fi
+          python3 -c "import ast; ast.parse(open('gen/render.py',encoding='utf-8').read()); ast.parse(open('gen/data.py',encoding='utf-8').read()); print('syntax ok')"
+          grep -q "asrar-cards.css" gen/render.py && echo "cards linked"
+          grep -q "return str(s)" gen/data.py && echo "western digits"
+          git add -A .
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -q -m "type: western digits, short section tab, drawn chip for no-photo rows"
+          for i in $(seq 1 20); do
+            git fetch -q origin main
+            if git push origin HEAD:main; then echo PUSHED; exit 0; fi
+            git rebase origin/main >/dev/null 2>&1 || { git rebase --abort >/dev/null 2>&1 || true; }
+            sleep 5
+          done
+          echo "push failed"; exit 1
