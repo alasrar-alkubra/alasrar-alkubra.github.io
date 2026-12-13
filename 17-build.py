@@ -1150,6 +1150,9 @@ def apply_editorial(items, older):
                 it['headline'] = e['headline']
             if e['standfirst']:
                 it['standfirst'] = e['standfirst']
+            _lab = str(e.get('label') or '').strip()
+            if _lab:
+                it['ed_label'] = _lab[:24]
             if _bp:
                 it['ed_body'] = _bp
             it['ed_slots'] = sorted(set(it.get('ed_slots') or []) | {slot})
@@ -1525,7 +1528,7 @@ def main():
         if it['kind'] != 'video':
             b += R.article_figure(it)
         b += (f'<div class="byline">'
-              f'<span class="art-sec">{e(SEC_NAME[it["section"]])}</span>'
+              f'<span class="art-sec">{e(it.get("ed_label") or SEC_NAME[it["section"]])}</span>'
               '<span class="art-rule" aria-hidden="true"></span>'
               f'<time datetime="{iso(it["dt"])}">{day(it["dt"])} — {clock(it["dt"])}</time>'
               f'<span>{("فيديو" if it["kind"] == "video" else "موجز")}</span></div>')

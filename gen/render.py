@@ -4,6 +4,12 @@ from data import ar, clock, day, rel, iso, YT_URL
 
 e = html.escape
 
+
+def secname(it):
+    """وسم القسم كما يُعرض للقارئ: خانة التحرير إن وُجدت، وإلا قسم الخبر نفسه."""
+    lab = str(it.get('ed_label') or '').strip()
+    return lab or SECNAME[it['section']]
+
 CSS_V = '1'
 SITE = {
     'name': 'الأسرار',
@@ -154,7 +160,7 @@ def meta_line(it, now, fresh=False):
         bits.append('<span class="chip own">من إنتاج الوكالة</span>')
     if age < datetime.timedelta(hours=1):
         bits.append(f'<span class="dot">·</span><span>{rel(it["dt"], now)}</span>')
-    bits.append(f'<span class="dot">·</span><span>{e(SECNAME[it["section"]])}</span>')
+    bits.append(f'<span class="dot">·</span><span>{e(secname(it))}</span>')
     bits = [b for b in bits if b and b.strip() and 'dot' not in b or b.strip() == '']
     # لا فواصل معلّقة: نقطة لا يتبعها شيء تُحذف
     while bits and 'dot' in bits[-1]:
@@ -169,7 +175,7 @@ def meta_line(it, now, fresh=False):
 
 def item_li(it, now, fresh=False):
     """صف خبري على طريقة البوابات: صورة مصغّرة، وسم القسم، عنوان سطرين، والوقت."""
-    sec = SECNAME[it['section']]
+    sec = secname(it)
     thumb = f'<span class="row-thumb row-thumb--tc">{tile(it, "rail", now)}</span>'
     if it.get('image'):
         thumb = (f'<span class="row-thumb"><img src="{e(it["image"])}" alt="" loading="lazy" '
@@ -274,14 +280,14 @@ def hero(items, now):
             media = ('<span class="hero-brand">'
                      '<img src="/assets/10-al-asrar-logo-phone-3x.png" alt="" width="120" height="57">'
                      f'<b>{e(it["headline"])}</b><i></i></span>')
-        chip = '' if (it['section'] == 'akhbar' or 'hero-brand' in media) else f'<span class="chip hero-chip">{e(SECNAME[it["section"]])}</span>'
+        chip = '' if (it['section'] == 'akhbar' or 'hero-brand' in media) else f'<span class="chip hero-chip">{e(secname(it))}</span>'
         stand = ''
         meta = ''
         if n == 0:
             sf = (it.get('standfirst') or '').strip()
             if sf:
                 stand = f'<p class="hero-stand">{e(sf)}</p>'
-            meta = (f'<div class="hero-meta hero-meta-lead"><span class="chip sec">{e(SECNAME[it["section"]])}</span>'
+            meta = (f'<div class="hero-meta hero-meta-lead"><span class="chip sec">{e(secname(it))}</span>'
                     f'<time datetime="{iso(it["dt"])}">{clock(it["dt"])}</time>'
                     f'<span class="dot">·</span><span>{reading(it)}</span></div>')
         tail = meta if n == 0 else (f'<div class="hero-meta"><time datetime="{iso(it["dt"])}">{clock(it["dt"])}</time></div>')
@@ -308,7 +314,7 @@ TC_MARK = '/assets/10-al-asrar-logo-phone-3x.png'
 
 def tile(it, kind, now):
     """بديل الصورة: بطاقة قسم ملوّنة تحمل القسم والعنوان. لا صفيحة شعار وحدها أبدًا."""
-    sec = SECNAME[it['section']]
+    sec = secname(it)
     key = TC_SECTION.get(it['section'], 'news')
     mark = f'<img class="tc__mark" src="{TC_MARK}" alt="" width="56" height="27">'
     if kind == 'lead':
@@ -335,7 +341,7 @@ def card(it, now):
         return f'<article class="card card--tile"><a class="card-tile" href="/news/{it["slug"]}/">{tile(it, "card", now)}</a></article>'
     img = (f'<a class="card-media" href="/news/{it["slug"]}/"><img src="{e(it["image"])}" alt="" '
            f'width="800" height="450" loading="lazy" referrerpolicy="no-referrer"></a>{caption(it)}')
-    chip = '' if it['section'] == 'akhbar' else f'<span class="chip sec">{e(SECNAME[it["section"]])}</span>'
+    chip = '' if it['section'] == 'akhbar' else f'<span class="chip sec">{e(secname(it))}</span>'
     return (f'<article class="card">{img}<div class="card-k">{chip}'
             f'<time datetime="{iso(it["dt"])}">{clock(it["dt"])}</time></div>'
             f'<h3><a href="/news/{it["slug"]}/">{e(it["headline"])}</a></h3></article>')
@@ -351,12 +357,12 @@ def grid(items, now):
         if i.get('image'):
             thumb = (f'<span class="cell-thumb"><img src="{e(i["image"])}" alt="" loading="lazy" '
                      f'width="480" height="270" referrerpolicy="no-referrer"></span>')
-            top = '' if i['section'] == 'akhbar' else f'<span class="chip sec">{e(SECNAME[i["section"]])}</span>'
+            top = '' if i['section'] == 'akhbar' else f'<span class="chip sec">{e(secname(i))}</span>'
         elif i['kind'] == 'video' and i.get('video_id'):
             thumb = (f'<span class="cell-thumb"><img src="https://i.ytimg.com/vi/{i["video_id"]}/hqdefault.jpg" '
                      f'alt="" loading="lazy" width="480" height="270" referrerpolicy="no-referrer"></span>')
             # الصورة لا تحمل اسم القسم، فنضيف وسمًا واحدًا فقط
-            top = f'<span class="chip sec">{e(SECNAME[i["section"]])}</span>'
+            top = f'<span class="chip sec">{e(secname(i))}</span>'
         out.append(f'<li><a class="cell" href="/news/{i["slug"]}/">{thumb}'
                    f'<span class="cell-body"><span class="cell-top">{top}'
                    f'<time datetime="{iso(i["dt"])}">{clock(i["dt"])}</time></span>'
