@@ -1,0 +1,36 @@
+name: sitemapfix
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: dedupe sitemap entries and rebuild
+        run: |
+          python3 - <<'PYEOF'
+          p = '17-build.py'
+          s = open(p, encoding='utf-8').read()
+          old = "    urls += [('/news/%s/' % i['slug'], i['dt'], 'daily', '0.7') for i in items + older if i.get('edited')]"
+          new = ("    _su = {}\n"
+                 "    for _it in items + older:\n"
+                 "        if _it.get('edited') and _it['slug'] not in _su:\n"
+                 "            _su[_it['slug']] = _it\n"
+                 "    urls += [('/news/%s/' % _it['slug'], _it['dt'], 'daily', '0.7') for _it in _su.values()]")
+          assert old in s, 'anchor line missing'
+          open(p, 'w', encoding='utf-8').write(s.replace(old, new, 1))
+          print('patched')
+          PYEOF
+          python3 17-build.py
+          python3 -c "import re;x=open('docs/sitemap.xml',encoding='utf-8').read();l=re.findall(r'<loc>([^<]+)',x);print('SITEMAP urls',len(l),'unique',len(set(l)))"
+          git add -A
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git -c user.name=wire-bot -c user.email=actions@users.noreply.github.com commit -q -m "sitemap: one entry per story, no duplicates"
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main
