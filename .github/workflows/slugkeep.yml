@@ -1,0 +1,89 @@
+name: slugkeep
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: slugkeep
+  cancel-in-progress: true
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: keep old slugs alive and record aliases
+        run: |
+          git config user.name wire-bot
+          git config user.email actions@users.noreply.github.com
+          python3 - <<'PYEOF'
+          import json, os
+
+          p = '17-build.py'
+          s = open(p, encoding='utf-8').read()
+
+          anchor = """        for _old in _rec.get('slugs_seen') or []:
+                      if _old and _slug and _old != _slug:
+                          write('news/%s/index.html' % _old, redirect_page(BASE + '/news/%s/' % _slug))
+          """
+          add = anchor + """
+              try:
+                  _alias = json.load(open(os.path.join(ROOT, 'content/slug-aliases.json'), encoding='utf-8'))
+              except Exception:
+                  _alias = {}
+              _an = 0
+              for _old, _new in (_alias or {}).items():
+                  if not _old or not _new or _old == _new:
+                      continue
+                  if os.path.exists(os.path.join(DIST, 'news', _new, 'index.html')):
+                      write('news/%s/index.html' % _old, redirect_page(BASE + '/news/%s/' % _new))
+                      _an += 1
+              if _an:
+                  print('slug aliases: %d' % _an)
+          """
+          if 'slug-aliases' not in s:
+              assert anchor in s, 'redirect anchor missing'
+              s = s.replace(anchor, add, 1)
+
+          old_mint = """        slug = (rec.get('slug')
+                          or _hl.get(_norm_headline(it['headline']))
+                          or D.slug(it['headline'], _slug_suffix(it['headline'])))"""
+          new_mint = """        _sup = it.get('supersedes')
+                  if isinstance(_sup, list):
+                      _sup = _sup[0] if _sup else None
+                  slug = (rec.get('slug')
+                          or _sup
+                          or _hl.get(_norm_headline(it['headline']))
+                          or D.slug(it['headline'], _slug_suffix(it['headline'])))"""
+          if '_sup = it.get' not in s:
+              assert old_mint in s, 'mint block missing'
+              s = s.replace(old_mint, new_mint, 1)
+
+          old_srcs = "            'content/pages.json', 'content/curated.json']"
+          new_srcs = "            'content/pages.json', 'content/curated.json', 'content/redirects.json', 'content/slug-aliases.json']"
+          if "slug-aliases.json']" not in s:
+              assert old_srcs in s, 'srcs line missing'
+              s = s.replace(old_srcs, new_srcs, 1)
+
+          open(p, 'w', encoding='utf-8').write(s)
+          print('patched build')
+
+          ap = 'content/slug-aliases.json'
+          if not os.path.exists(ap):
+              json.dump({"alahtlal-alasraeyly-yatql-30-flstynya-baldfa-alghrbya-bynhm-c630": "qwat-alahtlal-alasraeyly-tatql-ma-la-yql-an-58-flstynya-mn-m-034a"}, open(ap, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+              print('aliases written')
+          PYEOF
+          python3 -m py_compile 17-build.py && echo "build compiles"
+          git add -- 17-build.py content/slug-aliases.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -q -m "slugs: a story that changed its headline keeps its old URL alive"
+          for i in $(seq 1 20); do
+            git fetch -q origin main
+            if git push origin HEAD:main; then echo PUSHED; exit 0; fi
+            git rebase origin/main >/dev/null 2>&1 || { git rebase --abort >/dev/null 2>&1 || true; }
+            sleep 5
+          done
+          echo "push failed"; exit 1
