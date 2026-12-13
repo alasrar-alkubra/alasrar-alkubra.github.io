@@ -77,10 +77,8 @@ def _hits(head, rest, subjects):
             if pos >= 0:
                 best = (0, pos) if best is None else min(best, (0, pos))
                 continue
-            if s['kind'] in ('person', 'place', 'org'):
-                pos = _find(rest, a)
-                if pos >= 0:
-                    best = (1, pos) if best is None else min(best, (1, pos))
+            # المكان والشخص والجهة من العنوان وحده (قاعدة المكتب: المكان يُقرأ من العنوان،
+            # لا من المتن؛ ومن هنا دخلت صورة الخليج على خبر استثمار في موزمبيق).
         if best is not None:
             out.append((best[0], best[1], len(max(s['_n'], key=len)), s))
     return out
@@ -99,7 +97,28 @@ VETO = {
     'oil-refinery': ['دانجوتي', 'هرمز', 'ناقلات نفط'],
     'darfur-el-fasher': ['عقوبات', 'مجلس الأمن'],
     'zamalek-sc': ['ديربي'],
+    # 14 Dec: صور عامة ظهرت على أخبار ليست عنها
+    'medicine-pills': ['هيئة الدواء', 'مطهر', 'محلول', 'لقاح', 'عبوات مجهولة'],
+    'tehran-milad-night': ['عبد العاطي', 'باكستان'],
+    'alexandria-corniche': ['للأسمنت', 'أسمنت', 'رأس المال'],
+    'alexandria-2': ['للأسمنت', 'أسمنت', 'رأس المال'],
+    'alexandria-harbour': ['للأسمنت', 'أسمنت', 'رأس المال'],
+    'luxor-temple-gate': ['مقبرة', 'اكتشاف', 'آثار', 'توابيت'],
 }
+
+# خبر حادث (قتل، قصف، انفجار، هجوم، مظاهرة، مباراة، جنازة، اكتشاف أثري، حريق، غرق، اعتقال،
+# محاكمة، ضبط، سرقة، حادث طريق...): لا صورة بديلة عليه. الشخص المُسمّى في العنوان يبقى،
+# وصورة المكان العامة تبقى فقط إذا كانت مصرّحاً بأنها «صورة عامة» (general_view).
+INCIDENT = (
+    'قتل', 'قتيل', 'قتلى', 'مقتل', 'مصرع', 'مصاب', 'مصابين', 'إصابة', 'أصيب', 'جرحى',
+    'انفجار', 'قصف', 'غارة', 'هجوم', 'إطلاق نار', 'اشتباك', 'مظاهرة', 'احتجاز', 'جنازة',
+    'تشييع', 'مباراة', 'يفوز', 'فوز', 'محاكمة', 'اعتقال', 'توقيف', 'ضبط', 'حريق', 'غرق',
+    'زلزال', 'اعتداء', 'إعدام', 'اكتشاف', 'اقتحام', 'سرقة', 'جريمة', 'حادث', 'تصادم',
+)
+
+
+def _incident(head):
+    return any(norm(w) in head for w in INCIDENT)
 
 PRIORITY = {'person': 0, 'place': 1, 'org': 2, 'phenomenon': 3, 'object': 4}
 
@@ -115,10 +134,17 @@ def pick(entry, used=None):
     # العنوان قبل المتن، ثم نوع الموضوع (شخص، مكان، جهة، ظاهرة، شيء)، ثم الاسم الأطول
     # العنوان أولاً، ثم أول ما ذُكر في العنوان، ثم نوع الموضوع، ثم الاسم الأطول
     hits.sort(key=lambda h: (h[0], h[1], PRIORITY.get(h[3]['kind'], 9), -h[2]))
+    inc = _incident(head)
     for _, _pos, _n, s in hits:
         for fid in s['frames']:
             f = idx['by_id'].get(fid)
             if not f or fid in used:
+                continue
+            # لا صورة بديلة على خبر حادث: لا شيء (object) ولا ظاهرة، ولا معلم ضيّق،
+            # إلا صورة مكان مصرّح بأنها عامة (general_view).
+            if inc and s['kind'] in ('object', 'phenomenon'):
+                continue
+            if inc and s['kind'] == 'place' and not f.get('general_view'):
                 continue
             if any(norm(w) in text for w in VETO.get(fid, ())):
                 continue

@@ -1,8 +1,8 @@
 {
  "version": 4,
- "generated": "2026-12-13",
+ "generated": "2026-12-14",
  "count": 144,
- "rule": "Public domain or CC0 only. Nothing here needs attribution, so no source name is printed with a picture.",
+ "rule": "Accepted: Public domain, CC0, CC BY, CC BY-SA, Unsplash License, Pexels License. Never a photo from a news outlet or a site that does not allow reuse. A rights credit in Arabic prints under any frame whose licence requires attribution.",
  "matching": {
   "place": "the frame place must equal a place the story names",
   "person": "the frame must show the person the story names",
@@ -1679,7 +1679,7 @@
    "author": null,
    "source_file": "https://unsplash.com/photos/palm-tree-stands-before-ancient-egyptian-temple-entrance-6mJk9uV_fHI",
    "verified": "2026-12-13",
-   "verified_how": "picture opened and recognised as the named place today; licence read on unsplash.com/license",
+   "verified_how": "picture opened and recognised as the named place today; licence read on unsplash.com/license | 14 Dec: depicts text carried a stray \"بأسوان\" from an earlier Aswan frame; the picture is a pharaonic gate, no city confirmed from the frame, so it is not used on discovery stories",
    "wide": false,
    "file_url": "https://images.unsplash.com/photo-1761560673311-609d646f18a3?w=1400&q=80&fm=jpg&fit=max",
    "source_sha256": "4c0f2963900db24c7f69097a6f6e97753a644a131fef4a374480c22d666c26a6",
@@ -4951,7 +4951,7 @@
    "w": 1200,
    "h": 675,
    "kind": "place",
-   "place": "طريق الواحات",
+   "place": "Siwa",
    "country": null,
    "depicts": "طريق الواحات",
    "people": [],
@@ -4972,7 +4972,7 @@
    "source_file": "https://commons.wikimedia.org/wiki/File:Siwa_Oasis,_Western_Desert,_Egypt.jpg",
    "credit_ar": "الصورة: Vyacheslav Argenberg / ويكيميديا كومنز، CC BY 4.0",
    "verified": "2026-12-13",
-   "verified_how": "Commons file page read; licence and author taken from the API metadata; picture checked against its title",
+   "verified_how": "Commons file page read; licence and author taken from the API metadata; picture checked against its title | 14 Dec: place corrected to Siwa (the frame shows the Siwa escarpment over the oasis, not the Wahat road); the old place \"طريق الواحات\" put a Siwa view on a Beheira road crash",
    "wide": false,
    "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Siwa_Oasis%2C_Western_Desert%2C_Egypt.jpg/1920px-Siwa_Oasis%2C_Western_Desert%2C_Egypt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "source_sha256": "e0be77fee62bd0595281fff8f8085b9510168ca904ecc6105f5921a42244bdf9",
@@ -4980,7 +4980,8 @@
    "frame_sha256": "ebca574c261cd04b3bbaa3a393be74aee74a7fcb2d4da762bc48eab74408d72e",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "سيوة، صورة عامة"
+   "caption_ar": "سيوة، صورة عامة",
+   "place_ar": "سيوة"
   },
   {
    "id": "milwaukee",
@@ -5682,5 +5683,10 @@
  "withdrawn": {
   "kom-ombo-temple": "the Unsplash result for Kom Ombo was the same file as edfu-temple; the pylon shown is Edfu, so a Kom Ombo story would have carried the wrong temple"
  },
- "subject_rule": "A subject frame is used only when its match_terms name the story subject itself in the headline, the headline names no place, and the story is not an incident. Section-level words do not count."
+ "subject_rule": "A subject frame is used only when its match_terms name the story subject itself in the headline, the headline names no place, and the story is not an incident. Section-level words do not count.",
+ "rebuilt": {
+  "at": "2026-12-14T01:30+02:00",
+  "how": "every file_url re-fetched by plain GET and sha256 compared to source_sha256 (118/118 matched); 26 repo frames re-fetched from assets/fallback/ on the live site; md5 duplicate sweep clean",
+  "frames": 144
+ }
 }
