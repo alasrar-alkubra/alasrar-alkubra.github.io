@@ -23,7 +23,7 @@ FOOT = [('/about/', 'عن الوكالة'), ('/standards/', 'المعايير ا
         ('/corrections/', 'التصحيحات'), ('/contact/', 'تواصل'), ('/feed.xml', 'RSS')]
 
 
-def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets/og/default.png', noindex=False, og_w=None, og_h=None):
+def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets/og/default.png?v=2', noindex=False, og_w=None, og_h=None):
     # بطاقة المشاركة: صورة الشعار الداكنة، وهي الصورة الوحيدة التي صُمم بها الشعار ليُرى
     og_abs = og_image if og_image.startswith('http') else SITE['base'] + og_image
     if og_w is None and og_image.split('?')[0].endswith('.png') and '/assets/og/' in og_image:
@@ -409,6 +409,6 @@ def aside(sections, counts, now, most='', vids=''):
 </ul></aside>'''
 
 
-def page(title, desc, path, body, now, sections, active, jsonld='', og_type='website', og_image='/assets/og/default.png', noindex=False, og_w=None, og_h=None):
+def page(title, desc, path, body, now, sections, active, jsonld='', og_type='website', og_image='/assets/og/default.png?v=2', noindex=False, og_w=None, og_h=None):
     return (head(title, desc, path, now, jsonld, og_type, og_image, noindex, og_w, og_h)
             + nav(active, sections) + '<main id="main" class="wrap">' + body + '</main>' + foot(now))
