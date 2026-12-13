@@ -1719,15 +1719,16 @@ def main():
     _lead = _newest
     if _labeled and (_newest['dt'] - _labeled[0]['dt']).total_seconds() <= 15 * 60:
         _lead = _labeled[0]
-    hero_items = [_lead] + [i for i in lead_ok if i['slug'] != _lead['slug']][:4]
-    # الخانة التحريرية تبقى في الشريط، لكنها لا تتصدّر إلا إذا كانت هي الأحدث؛
-    # وإلا نزلت إلى الشريحة الثانية فورًا تحت الخبر الأول.
+    # الخبر الأول حكم تحريري لا ترتيب زمني: خانة «front» التي اختارتها الطبعة
+    # تتصدّر الشريط دائمًا، والأحدث يملأ بقية الشرائح وشريط «عاجل»، فلا تبدو
+    # الطبعة قديمة. الطبعة تُعاد كل عشرين دقيقة، فالخانة تتجدّد معها؛ وإن سقطت
+    # الخانة (خبر أقدم من نافذة التحرير) عاد الخبر الأول إلى الأحدث كما كان.
     _front = next((i for i in list(items) + list(older) if 'front' in (i.get('ed_slots') or [])), None)
+    if _front is not None and _front.get('own'):
+        _front = None
     if _front is not None:
-        if _front['dt'] >= _lead['dt']:
-            hero_items = ([_front] + [x for x in hero_items if x['slug'] != _front['slug']])[:5]
-        elif _front['slug'] not in {x['slug'] for x in hero_items}:
-            hero_items = (hero_items[:1] + [_front] + hero_items[1:])[:5]
+        _lead = _front
+    hero_items = [_lead] + [i for i in lead_ok if i['slug'] != _lead['slug']][:4]
     # الخبر الأحدث بعد الخبر الأول يأخذ الخانة الثانية الظاهرة على الصفحة،
     # لا شريحة ثانية في الشريط الدوّار: الأحدث يظل مرئيًا بلا تدوير.
     _lead_slug = hero_items[0]['slug'] if hero_items else None
