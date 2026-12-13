@@ -1,0 +1,28 @@
+name: unpack
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild index.json from the parts
+        run: |
+          python3 -c "import base64,gzip,glob;raw=''.join(''.join(open(p).read().split()) for p in sorted(glob.glob('assets/fallback/index.g[1-4]')));d=gzip.decompress(base64.b64decode(raw));open('assets/fallback/index.json','wb').write(d);print('wrote',len(d))"
+      - name: Commit when it changed
+        run: |
+          git config user.name "alasrar-wire-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add assets/fallback/index.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "photos: v7 index rebuilt from parts [skip ci]"
+          for i in 1 2 3; do
+            if git push; then break; fi
+            git fetch -q origin main
+            git rebase -q origin/main || { git rebase --abort || true; break; }
+            sleep 3
+          done
