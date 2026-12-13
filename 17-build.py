@@ -1701,7 +1701,7 @@ def main():
     home_blocks = []
     for slug in (RULES_STATE['section_order'] or ['misr', 'arabi', 'mohafazat', 'hawadeth', 'fan', 'alami']):
         lst = egypt_items(shown) if slug == 'misr' else sections.get(slug, [])
-        picks = [i for i in sorted(lst, key=lambda x: x['dt'], reverse=True) if i['id'] not in used][:6]
+        picks = [i for i in sorted(lst, key=lambda x: x['dt'], reverse=True) if i['id'] not in used][:7]
         if not picks:
             continue
         used |= {i['id'] for i in picks}
@@ -1717,47 +1717,39 @@ def main():
         front_seq = front_seq + [_vid_item]
     front_images(front_seq)
     front_swap(front_seq, True)
-    body = R.urgent_strip(ticker, NOW)
-    body += '<div class="cols"><div class="lede">' + R.hero(hero_items, NOW)
-    body += R.grid(secondary, NOW) + '</div></div>'
-    # أحدث الأخبار: أربع بطاقات في صف واحد
-    cards = rest[4:8]
-    # بطاقة بلا صورة تبقى بطاقة مصممة: لا صورة تُخترع للصف
-    if cards:
-        body += ('<section class="latest"><div class="sec-bar"><h2><a href="/urgent/">أحدث الأخبار</a></h2>'
-                 '<a class="sec-more" href="/urgent/">كل الأخبار</a></div><div class="cards4">'
-                 + ''.join(R.card(i, NOW) for i in cards) + '</div></section>')
-    body += '<div class="secs2">'
-    for slug, picks in home_blocks:
-        body += (f'<section class="home-sec"><div class="sec-bar"><h2><a href="/section/{slug}/">{e(SEC_NAME[slug])}</a></h2>'
-                 f'<a class="sec-more" href="/section/{slug}/">كل أخبار {e(SEC_NAME[slug])}</a></div>'
-                 '<ul class="wire">' + ''.join(R.item_li(i, NOW, i['dt'] >= fresh_cut) for i in picks) + '</ul></section>')
-    body += '</div>'
-    # الشريط السفلي: خاص بالأسرار، وبطاقة فيديو، والأكثر قراءة
-    excl = [i for i in shown if i.get('own')][:4]
+    # ===== الصفحة الأولى بترتيب القاهرة 24: أشرطة أقسام وكروت بيضاء وأنماط بلوك =====
+    excl = [i for i in shown if i.get('own')][:5]
     excl_title = 'خاص بالأسرار'
     if len(excl) < 3:
-        excl = shown[:4]
+        excl = shown[:5]
         excl_title = 'ملف الأسرار'
-    vid = next((i for i in shown if i['kind'] == 'video' and i.get('image')), None)
-    if excl or vid or most:
-        bot = '<section class="bot">'
-        if excl:
-            bot += ('<div class="excl"><h2>' + excl_title + '</h2>'
-                    + ''.join(f'<a class="it" href="/news/{i["slug"]}/">{e(i["headline"])}</a>' for i in excl)
-                    + '</div>')
-        if vid:
-            bot += (f'<div class="vid"><a class="vid-media" href="/news/{vid["slug"]}/">'
-                    f'<img src="{e(vid["image"])}" alt="" width="800" height="450" loading="lazy" referrerpolicy="no-referrer">'
-                    f'<span class="sc"></span><span class="play">▶</span></a>'
-                    f'<a class="vid-cap" href="/news/{vid["slug"]}/">{e(vid["headline"])}</a></div>')
-        if most:
-            bot += ('<div class="most"><h2>الأكثر قراءة</h2><ol>'
-                    + ''.join(f'<li><span class="n">{R.ar(n + 1)}</span><a class="t" href="/news/{i["slug"]}/">'
-                              f'{e(i["headline"])}</a></li>' for n, i in enumerate(most[:4]))
-                    + '</ol></div>')
-        bot += '</section>'
-        body += bot
+    body = R.urgent_strip(ticker, NOW)
+    body += R.p_hero(hero_items, secondary, vid=_vid_item, most=most)
+    _kinds = ['a', 'b', 'c', 'd']
+    _band = 0
+    _pending_c = None
+    for _n, (slug, picks) in enumerate(home_blocks):
+        kind = _kinds[_n % 4]
+        title = SEC_NAME[slug]
+        if kind == 'c':
+            if _pending_c is None:
+                _pending_c = R.p_block(slug, title, 'c', picks)
+                continue
+            body += R.p_band('c', '<div class="prow2">' + _pending_c + R.p_block(slug, title, 'c', picks) + '</div>', gray=(_band % 2 == 0))
+            _pending_c = None
+        elif kind == 'b':
+            side = ''
+            if excl:
+                side = ('<div class="pfile"><h2>' + e(excl_title) + '</h2>'
+                        + ''.join('<a href="/news/%s/">%s</a>' % (i['slug'], e(i['headline'])) for i in excl)
+                        + '</div>')
+            body += R.p_band('b', '<div class="prow">' + R.p_block(slug, title, 'b', picks) + side + '</div>', gray=(_band % 2 == 0))
+        else:
+            body += R.p_band(kind, R.p_block(slug, title, kind, picks), gray=(kind == 'a'))
+        _band += 1
+    if _pending_c is not None:
+        body += R.p_band('c', _pending_c, gray=(_band % 2 == 0))
+    _vid = next((i for i in shown if i['kind'] == 'video' and i.get('image')), None)
     write('index.html', R.page(R.SITE['agency'] + ' — أخبار بوقتها', R.SITE['desc'], '/', body, NOW, sections, '', org_jsonld()))
     front_swap(front_seq, False)
 

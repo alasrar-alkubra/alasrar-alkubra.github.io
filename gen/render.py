@@ -11,7 +11,7 @@ def secname(it):
     return lab or SECNAME[it['section']]
 
 SEC_SHORT = {'akhbar': 'أخبار'}
-CSS_V = '2'
+CSS_V = '3'
 SITE = {
     'name': 'الأسرار',
     'agency': 'الأسرار',
@@ -79,6 +79,7 @@ def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets
 <link rel="preload" href="/assets/fonts/kufi700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css?v={CSS_V}">
 <link rel="stylesheet" href="/assets/asrar-cards.css?v={CSS_V}">
+<link rel="stylesheet" href="/assets/parity.css?v={CSS_V}">
 {jsonld}
 <script data-goatcounter="https://alasrar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -448,3 +449,95 @@ def aside(sections, counts, now, most='', vids=''):
 def page(title, desc, path, body, now, sections, active, jsonld='', og_type='website', og_image='/assets/og/default.png?v=2', noindex=False, og_w=None, og_h=None):
     return (head(title, desc, path, now, jsonld, og_type, og_image, noindex, og_w, og_h)
             + nav(active, sections) + '<main id="main" class="wrap">' + body + '</main>' + foot(now))
+
+
+# ===== طبقة تكافؤ القاهرة 24: أشرطة وكروت وأنماط بلوك =====
+# تُبنى من نفس بيانات الموقع؛ لا صور ولا نصوص من القاهرة 24.
+
+def p_media(it, kind='16x9'):
+    """صورة العنصر: صورة الخبر، أو إطار يوتيوب للفيديو، أو مربع هادئ بلا صورة."""
+    cls = {'16x9': 'pimg pimg--16x9', 'sq': 'pimg pimg--sq', '43': 'pimg pimg--43'}[kind]
+    src = it.get('image')
+    if not src and it.get('kind') == 'video' and it.get('video_id'):
+        src = 'https://i.ytimg.com/vi/%s/hqdefault.jpg' % it['video_id']
+    if src:
+        return ('<span class="%s"><img src="%s" alt="" loading="lazy" width="800" height="450" '
+                'referrerpolicy="no-referrer"></span>' % (cls, e(src)))
+    return '<span class="%s pimg--none"></span>' % cls
+
+
+def p_meta(it):
+    return ('<div class="pmeta"><span class="pchip">%s</span>'
+            '<time datetime="%s">%s</time></div>' % (e(secname(it)), iso(it['dt']), clock(it['dt'])))
+
+
+def p_card(it):
+    """بطاقة كبيرة: صورة 16:9 فوق العنوان، عنوان سطرين، وسم القسم والوقت تحته."""
+    return ('<article class="pcarditem"><a href="/news/%s/">%s<div class="ptxt"><h3>%s</h3>%s</div></a></article>'
+            % (it['slug'], p_media(it, '16x9'), e(it['headline']), p_meta(it)))
+
+
+def p_lead(it):
+    """العنصر الرئيسي: صورة 4:3 على اليمين والنص على اليسار."""
+    return ('<article class="plead"><a href="/news/%s/">%s<div class="ptxt"><h3>%s</h3>%s</div></a></article>'
+            % (it['slug'], p_media(it, '43'), e(it['headline']), p_meta(it)))
+
+
+def p_item(it):
+    """العنصر الصغير: صورة مربعة على اليمين وعنوان حتى أربعة أسطر."""
+    return ('<article class="pitem"><a href="/news/%s/">%s<div class="ptxt"><h3>%s</h3>%s</div></a></article>'
+            % (it['slug'], p_media(it, 'sq'), e(it['headline']), p_meta(it)))
+
+
+def p_more(slug, label='عرض المزيد'):
+    return '<a class="pmore" href="/section/%s/"><span>%s</span></a>' % (slug, e(label))
+
+
+def p_block(slug, title, kind, items):
+    """بلوك قسم بأحد الأنماط الأربعة: أ (2 كبار + 3 صغار)، ب (1 + 6)، ج (1 + 4)، د (2 + 4)."""
+    items = list(items)
+    if kind == 'a' and len(items) >= 5:
+        inner = ('<div class="pgrid pgrid--2">' + p_card(items[0]) + p_card(items[1]) + '</div>'
+                 '<div class="pgrid pgrid--3 pgrid--mt">' + ''.join(p_item(i) for i in items[2:5]) + '</div>')
+    elif kind == 'b' and len(items) >= 5:
+        inner = ('<div class="pgrid pgrid--1">' + p_lead(items[0]) + '</div>'
+                 '<div class="pgrid pgrid--2 pgrid--mt">' + ''.join(p_item(i) for i in items[1:7]) + '</div>')
+    elif kind == 'c' and len(items) >= 5:
+        inner = ('<div class="pgrid pgrid--1">' + p_lead(items[0]) + '</div>'
+                 '<div class="pgrid pgrid--2 pgrid--mt">' + ''.join(p_item(i) for i in items[1:5]) + '</div>')
+    elif kind == 'd' and len(items) >= 6:
+        inner = ('<div class="pgrid pgrid--2">' + p_lead(items[0]) + p_lead(items[1]) + '</div>'
+                 '<div class="pgrid pgrid--4 pgrid--mt">' + ''.join(p_item(i) for i in items[2:6]) + '</div>')
+    else:
+        inner = ('<div class="pgrid pgrid--1">' + p_lead(items[0]) + '</div>'
+                 '<div class="pgrid pgrid--2 pgrid--mt">' + ''.join(p_item(i) for i in items[1:5]) + '</div>')
+    return ('<div class="pblock"><div class="pblock-t"><h2><a href="/section/%s/">%s</a></h2></div>'
+            '<div class="pcard">%s%s</div></div>' % (slug, e(title), inner, p_more(slug)))
+
+
+def p_band(kind, inner, gray=False):
+    cls = 'pband pband--gray' if gray else 'pband pband--plain'
+    return '<section class="%s"><div class="pwrap">%s</div></section>' % (cls, inner)
+
+
+def p_side(vid, most):
+    """العمود الجانبي: بطاقة بث/فيديو، ثم الأكثر قراءة. لا صناديق إعلان فارغة."""
+    out = ['<aside class="pside">']
+    if vid:
+        out.append('<div class="pside-card"><h2>فيديو</h2><a class="pside-vid" href="/news/%s/">%s'
+                   '<span class="play"></span>%s</a></div>'
+                   % (vid['slug'], p_media(vid, '16x9'), '<h3>%s</h3>' % e(vid['headline'])))
+    if most:
+        out.append('<div class="pside-card"><h2>الأكثر قراءة</h2>'
+                   + ''.join(p_item(i) for i in most[:4]) + '</div>')
+    out.append('</aside>')
+    return ''.join(out)
+
+
+def p_hero(hero_items, secondary, vid=None, most=None):
+    """الشريط الأول: كاروسيل بعرض 730 وتحته ست مواد صغيرة، وبجانبه العمود الجانبي."""
+    grid = ''
+    if secondary:
+        grid = '<div class="phero-grid">' + ''.join(p_item(i) for i in secondary[:6]) + '</div>'
+    return ('<section class="pband"><div class="pwrap"><div class="phero"><div class="phero-main">'
+            + hero(hero_items, None) + grid + '</div>' + p_side(vid, most) + '</div></div></section>')
