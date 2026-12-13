@@ -24,6 +24,18 @@ jobs:
           python-version: "3.12"
       - name: Build the wire from live sources
         run: python3 build.py
+      - name: Remove the frames that did not show what they claimed
+        run: |
+          changed=0
+          for n in giza aircraft-airliner-2 water-dam politics-chamber justice-court-2 media-camera infra-road hurghada-2 egypt-farm; do
+            if [ -f "assets/fallback/$n.jpg" ]; then git rm -q "assets/fallback/$n.jpg"; changed=1; fi
+          done
+          if [ "$changed" = 1 ]; then
+            git config user.name "alasrar-wire-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git commit -m "images: remove nine frames that did not match their description [skip ci]" || true
+            git push || true
+          fi
       - name: Remove the retired share card
         run: |
           if [ -f assets/asrar-share.jpg ]; then
