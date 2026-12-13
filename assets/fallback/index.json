@@ -1,7 +1,7 @@
 {
  "version": 4,
  "generated": "2026-12-13",
- "count": 26,
+ "count": 33,
  "rule": "Public domain or CC0 only. Nothing here needs attribution, so no source name is printed with a picture.",
  "matching": {
   "place": "the frame place must equal a place the story names",
@@ -18,8 +18,8 @@
  "frames": [
   {
    "id": "alexandria-2",
-   "file": "frames/alexandria-2.jpg",
-   "thumb": "thumbs/alexandria-2.jpg",
+   "file": "alexandria-2.jpg",
+   "thumb": "alexandria-2-thumb.jpg",
    "kind": "place",
    "place": "Alexandria",
    "place_ar": null,
@@ -46,12 +46,15 @@
    "licence_url": "https://commons.wikimedia.org/wiki/File:Qaitbay_citadel_in_Alexandria_02.jpg",
    "author": null,
    "verified": "2026-12-13",
-   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending",
+   "wide": false,
+   "w": 800,
+   "h": 450
   },
   {
    "id": "al-azhar",
-   "file": "frames/al-azhar.jpg",
-   "thumb": "thumbs/al-azhar.jpg",
+   "file": "al-azhar.jpg",
+   "thumb": "al-azhar-thumb.jpg",
    "kind": "place",
    "place": "Cairo",
    "place_ar": null,
@@ -78,12 +81,15 @@
    "licence_url": "https://commons.wikimedia.org/wiki/File:Al-Rifa%27i_%26_Sultan_Hassan_Mosques.jpg",
    "author": null,
    "verified": "2026-12-13",
-   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending",
+   "wide": false,
+   "w": 800,
+   "h": 450
   },
   {
    "id": "belgrade-fortress",
-   "file": "frames/belgrade-fortress.jpg",
-   "thumb": "thumbs/belgrade-fortress.jpg",
+   "file": "belgrade-fortress.jpg",
+   "thumb": "belgrade-fortress-thumb.jpg",
    "kind": "place",
    "place": "Belgrade",
    "place_ar": null,
@@ -109,12 +115,15 @@
    "licence_url": "https://commons.wikimedia.org/wiki/File:Beograd_-_Belgrade_Fortress_wall_-_2025-03_-_p2.jpg",
    "author": null,
    "verified": "2026-12-13",
-   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending",
+   "wide": false,
+   "w": 800,
+   "h": 450
   },
   {
    "id": "belgrade-city",
-   "file": "frames/belgrade-city.jpg",
-   "thumb": "thumbs/belgrade-city.jpg",
+   "file": "belgrade-city.jpg",
+   "thumb": "belgrade-city-thumb.jpg",
    "kind": "place",
    "place": "Belgrade",
    "place_ar": null,
@@ -139,12 +148,15 @@
    "licence_url": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Serbia_at_the_Republic_Square,_Belgrade_2022.jpg",
    "author": null,
    "verified": "2026-12-13",
-   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending",
+   "wide": false,
+   "w": 800,
+   "h": 450
   },
   {
    "id": "belgrade-city-2",
-   "file": "frames/belgrade-city-2.jpg",
-   "thumb": "thumbs/belgrade-city-2.jpg",
+   "file": "belgrade-city-2.jpg",
+   "thumb": "belgrade-city-2-thumb.jpg",
    "kind": "place",
    "place": "Belgrade",
    "place_ar": null,
@@ -169,12 +181,15 @@
    "licence_url": "https://commons.wikimedia.org/wiki/File:Republic_Square,_Belgrade_2022.jpg",
    "author": null,
    "verified": "2026-12-13",
-   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending",
+   "wide": false,
+   "w": 800,
+   "h": 450
   },
   {
    "id": "novi-sad",
-   "file": "frames/novi-sad.jpg",
-   "thumb": "thumbs/novi-sad.jpg",
+   "file": "novi-sad.jpg",
+   "thumb": "novi-sad-thumb.jpg",
    "kind": "place",
    "place": "Novi Sad",
    "place_ar": null,
@@ -198,12 +213,15 @@
    "licence_url": "https://commons.wikimedia.org/wiki/File:View_of_Vardar_bridge_and_Leopold_I_hotel_building_from_Petrovaradin_fortress.jpg",
    "author": null,
    "verified": "2026-12-13",
-   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending",
+   "wide": false,
+   "w": 800,
+   "h": 450
   },
   {
    "id": "novi-sad-2",
-   "file": "frames/novi-sad-2.jpg",
-   "thumb": "thumbs/novi-sad-2.jpg",
+   "file": "novi-sad-2.jpg",
+   "thumb": "novi-sad-2-thumb.jpg",
    "kind": "place",
    "place": "Novi Sad",
    "place_ar": null,
@@ -227,12 +245,15 @@
    "licence_url": "https://commons.wikimedia.org/wiki/File:Petrovaradin_Fortress_2010.jpg",
    "author": null,
    "verified": "2026-12-13",
-   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending",
+   "wide": false,
+   "w": 800,
+   "h": 450
   },
   {
    "id": "serbia-parliament",
-   "file": "frames/serbia-parliament.jpg",
-   "thumb": "thumbs/serbia-parliament.jpg",
+   "file": "serbia-parliament.jpg",
+   "thumb": "serbia-parliament-thumb.jpg",
    "kind": "place",
    "place": "Belgrade",
    "place_ar": null,
@@ -258,12 +279,15 @@
    "licence_url": "https://commons.wikimedia.org/wiki/File:%27House_of_National_Assembly%27_of_Serbia..JPG",
    "author": null,
    "verified": "2026-12-13",
-   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending",
+   "wide": false,
+   "w": 800,
+   "h": 450
   },
   {
    "id": "serbia-parliament-2",
-   "file": "frames/serbia-parliament-2.jpg",
-   "thumb": "thumbs/serbia-parliament-2.jpg",
+   "file": "serbia-parliament-2.jpg",
+   "thumb": "serbia-parliament-2-thumb.jpg",
    "kind": "place",
    "place": "Belgrade",
    "place_ar": null,
@@ -288,12 +312,15 @@
    "licence_url": "https://commons.wikimedia.org/wiki/File:Ybtmtezwtzra.jpg",
    "author": null,
    "verified": "2026-12-13",
-   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending",
+   "wide": false,
+   "w": 800,
+   "h": 450
   },
   {
    "id": "serbia-church",
-   "file": "frames/serbia-church.jpg",
-   "thumb": "thumbs/serbia-church.jpg",
+   "file": "serbia-church.jpg",
+   "thumb": "serbia-church-thumb.jpg",
    "kind": "place",
    "place": "Belgrade",
    "place_ar": null,
@@ -317,12 +344,15 @@
    "licence_url": "https://commons.wikimedia.org/wiki/File:Church_of_Saint_Sava,_Belgrade_(3).jpg",
    "author": null,
    "verified": "2026-12-13",
-   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending",
+   "wide": false,
+   "w": 800,
+   "h": 450
   },
   {
    "id": "serbia-church-2",
-   "file": "frames/serbia-church-2.jpg",
-   "thumb": "thumbs/serbia-church-2.jpg",
+   "file": "serbia-church-2.jpg",
+   "thumb": "serbia-church-2-thumb.jpg",
    "kind": "place",
    "place": "Belgrade",
    "place_ar": null,
@@ -347,12 +377,15 @@
    "licence_url": "https://commons.wikimedia.org/wiki/File:Church_of_Saint_Sava,_Belgrade_(4).jpg",
    "author": null,
    "verified": "2026-12-13",
-   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending",
+   "wide": false,
+   "w": 800,
+   "h": 450
   },
   {
    "id": "ship-cargo",
-   "file": "frames/ship-cargo.jpg",
-   "thumb": "thumbs/ship-cargo.jpg",
+   "file": "ship-cargo.jpg",
+   "thumb": "ship-cargo-thumb.jpg",
    "kind": "object",
    "place": null,
    "place_ar": null,
@@ -378,12 +411,15 @@
    "licence_url": "https://commons.wikimedia.org/wiki/File:Container_terminal._Port_of_Melbourne._(21891290959).jpg",
    "author": null,
    "verified": "2026-12-13",
-   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending",
+   "wide": false,
+   "w": 800,
+   "h": 450
   },
   {
    "id": "ship-tanker",
-   "file": "frames/ship-tanker.jpg",
-   "thumb": "thumbs/ship-tanker.jpg",
+   "file": "ship-tanker.jpg",
+   "thumb": "ship-tanker-thumb.jpg",
    "kind": "object",
    "place": null,
    "place_ar": null,
@@ -409,12 +445,15 @@
    "licence_url": "https://commons.wikimedia.org/wiki/File:VF_Tanker-13_(ship,_2012)_IMO_9645023,_Port_of_Rotterdam_pic1.JPG",
    "author": null,
    "verified": "2026-12-13",
-   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending",
+   "wide": false,
+   "w": 800,
+   "h": 450
   },
   {
    "id": "ship-navy",
-   "file": "frames/ship-navy.jpg",
-   "thumb": "thumbs/ship-navy.jpg",
+   "file": "ship-navy.jpg",
+   "thumb": "ship-navy-thumb.jpg",
    "kind": "object",
    "place": null,
    "place_ar": null,
@@ -440,12 +479,15 @@
    "licence_url": "https://commons.wikimedia.org/wiki/File:German_naval_ships_NOCO2014_01.JPG",
    "author": null,
    "verified": "2026-12-13",
-   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending",
+   "wide": false,
+   "w": 800,
+   "h": 450
   },
   {
    "id": "energy-wind",
-   "file": "frames/energy-wind.jpg",
-   "thumb": "thumbs/energy-wind.jpg",
+   "file": "energy-wind.jpg",
+   "thumb": "energy-wind-thumb.jpg",
    "kind": "object",
    "place": null,
    "place_ar": null,
@@ -471,12 +513,15 @@
    "licence_url": "https://commons.wikimedia.org/wiki/File:Te_Apiti_wind_farm_in_early_evening_sunlight.jpg",
    "author": null,
    "verified": "2026-12-13",
-   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending",
+   "wide": false,
+   "w": 800,
+   "h": 450
   },
   {
    "id": "energy-wind-2",
-   "file": "frames/energy-wind-2.jpg",
-   "thumb": "thumbs/energy-wind-2.jpg",
+   "file": "energy-wind-2.jpg",
+   "thumb": "energy-wind-2-thumb.jpg",
    "kind": "object",
    "place": null,
    "place_ar": null,
@@ -502,12 +547,15 @@
    "licence_url": "https://commons.wikimedia.org/wiki/File:Wind_turbines_of_Te_Apiti_wind_farm_peeking_over_the_hills.jpg",
    "author": null,
    "verified": "2026-12-13",
-   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending",
+   "wide": false,
+   "w": 800,
+   "h": 450
   },
   {
    "id": "infra-bridge-2",
-   "file": "frames/infra-bridge-2.jpg",
-   "thumb": "thumbs/infra-bridge-2.jpg",
+   "file": "infra-bridge-2.jpg",
+   "thumb": "infra-bridge-2-thumb.jpg",
    "kind": "object",
    "place": null,
    "place_ar": null,
@@ -531,12 +579,15 @@
    "licence_url": "https://commons.wikimedia.org/wiki/File:Barren_River_L%26N_Bridge_with_road_bridge.jpg",
    "author": null,
    "verified": "2026-12-13",
-   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending",
+   "wide": false,
+   "w": 800,
+   "h": 450
   },
   {
    "id": "infra-port",
-   "file": "frames/infra-port.jpg",
-   "thumb": "thumbs/infra-port.jpg",
+   "file": "infra-port.jpg",
+   "thumb": "infra-port-thumb.jpg",
    "kind": "object",
    "place": null,
    "place_ar": null,
@@ -562,12 +613,15 @@
    "licence_url": "https://commons.wikimedia.org/wiki/File:Cranes_in_the_Port_of_Algeciras_and_Gibraltar.jpg",
    "author": null,
    "verified": "2026-12-13",
-   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending",
+   "wide": false,
+   "w": 800,
+   "h": 450
   },
   {
    "id": "infra-road-2",
-   "file": "frames/infra-road-2.jpg",
-   "thumb": "thumbs/infra-road-2.jpg",
+   "file": "infra-road-2.jpg",
+   "thumb": "infra-road-2-thumb.jpg",
    "kind": "object",
    "place": null,
    "place_ar": null,
@@ -592,12 +646,15 @@
    "licence_url": "https://commons.wikimedia.org/wiki/File:Jette_highway_traffic_at_night_(Unsplash).jpg",
    "author": null,
    "verified": "2026-12-13",
-   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending",
+   "wide": false,
+   "w": 800,
+   "h": 450
   },
   {
    "id": "transport-train",
-   "file": "frames/transport-train.jpg",
-   "thumb": "thumbs/transport-train.jpg",
+   "file": "transport-train.jpg",
+   "thumb": "transport-train-thumb.jpg",
    "kind": "object",
    "place": null,
    "place_ar": null,
@@ -622,12 +679,15 @@
    "licence_url": "https://commons.wikimedia.org/wiki/File:Platform_1_York_railway_station_Oct24.jpg",
    "author": null,
    "verified": "2026-12-13",
-   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending",
+   "wide": false,
+   "w": 800,
+   "h": 450
   },
   {
    "id": "transport-train-2",
-   "file": "frames/transport-train-2.jpg",
-   "thumb": "thumbs/transport-train-2.jpg",
+   "file": "transport-train-2.jpg",
+   "thumb": "transport-train-2-thumb.jpg",
    "kind": "object",
    "place": null,
    "place_ar": null,
@@ -653,12 +713,15 @@
    "licence_url": "https://commons.wikimedia.org/wiki/File:Dattapukur_railway_station_platform_2_looking_east.jpg",
    "author": null,
    "verified": "2026-12-13",
-   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending",
+   "wide": false,
+   "w": 800,
+   "h": 450
   },
   {
    "id": "city-traffic",
-   "file": "frames/city-traffic.jpg",
-   "thumb": "thumbs/city-traffic.jpg",
+   "file": "city-traffic.jpg",
+   "thumb": "city-traffic-thumb.jpg",
    "kind": "object",
    "place": null,
    "place_ar": null,
@@ -684,12 +747,15 @@
    "licence_url": "https://commons.wikimedia.org/wiki/File:Imam_Khomeini_Ave_east_view_from_Omar_Khayyam_square-_Morning_rush_hour_traffic_-_Nishapur_1.JPG",
    "author": null,
    "verified": "2026-12-13",
-   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending",
+   "wide": false,
+   "w": 800,
+   "h": 450
   },
   {
    "id": "sport-stadium",
-   "file": "frames/sport-stadium.jpg",
-   "thumb": "thumbs/sport-stadium.jpg",
+   "file": "sport-stadium.jpg",
+   "thumb": "sport-stadium-thumb.jpg",
    "kind": "object",
    "place": null,
    "place_ar": null,
@@ -714,12 +780,15 @@
    "licence_url": "https://commons.wikimedia.org/wiki/File:Football_stadium_early_1980s.jpg",
    "author": null,
    "verified": "2026-12-13",
-   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending",
+   "wide": false,
+   "w": 800,
+   "h": 450
   },
   {
    "id": "sport-stadium-2",
-   "file": "frames/sport-stadium-2.jpg",
-   "thumb": "thumbs/sport-stadium-2.jpg",
+   "file": "sport-stadium-2.jpg",
+   "thumb": "sport-stadium-2-thumb.jpg",
    "kind": "object",
    "place": null,
    "place_ar": null,
@@ -744,12 +813,15 @@
    "licence_url": "https://commons.wikimedia.org/wiki/File:Incheon_Soccer_Stadium_4.JPG",
    "author": null,
    "verified": "2026-12-13",
-   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending",
+   "wide": false,
+   "w": 800,
+   "h": 450
   },
   {
    "id": "sport-football",
-   "file": "frames/sport-football.jpg",
-   "thumb": "thumbs/sport-football.jpg",
+   "file": "sport-football.jpg",
+   "thumb": "sport-football-thumb.jpg",
    "kind": "object",
    "place": null,
    "place_ar": null,
@@ -774,12 +846,15 @@
    "licence_url": "https://commons.wikimedia.org/wiki/File:The_overview_of_the_Gda%C5%84sk_Sports_Center_Stadium,_with_the_main_football_pitch.jpg",
    "author": null,
    "verified": "2026-12-13",
-   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending",
+   "wide": false,
+   "w": 800,
+   "h": 450
   },
   {
    "id": "sport-football-2",
-   "file": "frames/sport-football-2.jpg",
-   "thumb": "thumbs/sport-football-2.jpg",
+   "file": "sport-football-2.jpg",
+   "thumb": "sport-football-2-thumb.jpg",
    "kind": "object",
    "place": null,
    "place_ar": null,
@@ -805,7 +880,247 @@
    "licence_url": "https://commons.wikimedia.org/wiki/File:2021-08-21_-_FIFA_Beach_Soccer_World_Cup_-_Match_11_-_Tahiti_v_Spain_-_Photo_011.jpg",
    "author": null,
    "verified": "2026-12-13",
-   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending"
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending",
+   "wide": false,
+   "w": 800,
+   "h": 450
+  },
+  {
+   "id": "riyadh-kafd-night",
+   "file": "riyadh-kafd-night.jpg",
+   "thumb": "riyadh-kafd-night-thumb.jpg",
+   "kind": "place",
+   "place": "Riyadh",
+   "place_ar": "الرياض",
+   "country": "Saudi Arabia",
+   "depicts": "King Abdullah Financial District towers lit at night, seen from street level",
+   "people": [],
+   "event": null,
+   "subject_date": "2020s",
+   "section": null,
+   "subjects": [
+    "كافد"
+   ],
+   "aliases": [
+    "الرياض",
+    "Riyadh",
+    "مركز الملك عبد الله المالي",
+    "كافد"
+   ],
+   "licence": "CC0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:KAFD_6.jpg",
+   "licence_name": "CC0",
+   "author": "Kolaiel",
+   "source_file": "File:KAFD 6.jpg",
+   "verified": "2026-12-13",
+   "verified_how": "picture opened and checked against its Commons description today; licence read from the same API response",
+   "wide": false,
+   "w": 1200,
+   "h": 675
+  },
+  {
+   "id": "riyadh-kafd-day",
+   "file": "riyadh-kafd-day.jpg",
+   "thumb": "riyadh-kafd-day-thumb.jpg",
+   "kind": "place",
+   "place": "Riyadh",
+   "place_ar": "الرياض",
+   "country": "Saudi Arabia",
+   "depicts": "King Abdullah Financial District skyline in daylight",
+   "people": [],
+   "event": null,
+   "subject_date": "2020s",
+   "section": null,
+   "subjects": [
+    "كافد"
+   ],
+   "aliases": [
+    "الرياض",
+    "Riyadh",
+    "مركز الملك عبد الله المالي",
+    "كافد"
+   ],
+   "licence": "CC0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:KAFD_12.jpg",
+   "licence_name": "CC0",
+   "author": "Kolaiel",
+   "source_file": "File:KAFD 12.jpg",
+   "verified": "2026-12-13",
+   "verified_how": "picture opened and checked against its Commons description today; licence read from the same API response",
+   "wide": false,
+   "w": 1200,
+   "h": 675
+  },
+  {
+   "id": "riyadh-skyline",
+   "file": "riyadh-skyline.jpg",
+   "thumb": "riyadh-skyline-thumb.jpg",
+   "kind": "place",
+   "place": "Riyadh",
+   "place_ar": "الرياض",
+   "country": "Saudi Arabia",
+   "depicts": "Riyadh skyline at dusk with the Kingdom Centre tower",
+   "people": [],
+   "event": null,
+   "subject_date": "2020s",
+   "section": null,
+   "subjects": [
+    "الرياض",
+    "Riyadh",
+    "برج المملكة"
+   ],
+   "aliases": [
+    "الرياض",
+    "Riyadh",
+    "برج المملكة"
+   ],
+   "licence": "Public domain",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:Riyadh_Skyline_New.jpg",
+   "licence_name": "Public domain",
+   "author": "mo-- (Talk",
+   "source_file": "File:Riyadh Skyline New.jpg",
+   "verified": "2026-12-13",
+   "verified_how": "picture opened and checked against its Commons description today; licence read from the same API response",
+   "wide": true,
+   "w": 1200,
+   "h": 675
+  },
+  {
+   "id": "jeddah-old-gate",
+   "file": "jeddah-old-gate.jpg",
+   "thumb": "jeddah-old-gate-thumb.jpg",
+   "kind": "place",
+   "place": "Jeddah",
+   "place_ar": "جدة",
+   "country": "Saudi Arabia",
+   "depicts": "Stone gate of old Jeddah (Bab Makkah) with people walking through",
+   "people": [],
+   "event": null,
+   "subject_date": "2022",
+   "section": null,
+   "subjects": [
+    "باب مكة"
+   ],
+   "aliases": [
+    "جدة",
+    "Jeddah",
+    "البلد",
+    "باب مكة"
+   ],
+   "licence": "Public domain",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:Old_Jeddah_Gate_November_2022.jpg",
+   "licence_name": "Public domain",
+   "author": "Anne and David",
+   "source_file": "File:Old Jeddah Gate November 2022.jpg",
+   "verified": "2026-12-13",
+   "verified_how": "picture opened and checked against its Commons description today; licence read from the same API response",
+   "wide": false,
+   "w": 1200,
+   "h": 675
+  },
+  {
+   "id": "giza-pyramids-air",
+   "file": "giza-pyramids-air.jpg",
+   "thumb": "giza-pyramids-air-thumb.jpg",
+   "kind": "place",
+   "place": "Giza",
+   "place_ar": "الجيزة",
+   "country": "Egypt",
+   "depicts": "The Giza pyramids seen from the air with the built-up edge of Giza behind them",
+   "people": [],
+   "event": null,
+   "subject_date": "2020s",
+   "section": null,
+   "subjects": [
+    "الهرم",
+    "pyramids"
+   ],
+   "aliases": [
+    "الجيزة",
+    "Giza",
+    "الأهرامات",
+    "الهرم",
+    "pyramids"
+   ],
+   "licence": "Public domain",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:The_Great_Pyramid_of_Giza_as_Seen_From_Secretary_Kerry%27s_Plane_as_He_Travels_From_Vienna_to_Cairo_(26824771360).jpg",
+   "licence_name": "Public domain",
+   "author": "U.S. Department of State from United States",
+   "source_file": "File:The Great Pyramid of Giza as Seen From Secretary Kerry's Plane as He Travels From Vienna to Cairo (26824771360).jpg",
+   "verified": "2026-12-13",
+   "verified_how": "picture opened and checked against its Commons description today; licence read from the same API response",
+   "wide": false,
+   "w": 1200,
+   "h": 675
+  },
+  {
+   "id": "aswan-philae",
+   "file": "aswan-philae.jpg",
+   "thumb": "aswan-philae-thumb.jpg",
+   "kind": "place",
+   "place": "Aswan",
+   "place_ar": "أسوان",
+   "country": "Egypt",
+   "depicts": "Philae temple complex on its island in the Nile at Aswan",
+   "people": [],
+   "event": null,
+   "subject_date": "2010s",
+   "section": null,
+   "subjects": [
+    "فيلة",
+    "معبد فيلة"
+   ],
+   "aliases": [
+    "أسوان",
+    "اسوان",
+    "Aswan",
+    "فيلة",
+    "معبد فيلة"
+   ],
+   "licence": "CC0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:Philae_Temple_Complex,_Agilkia_Island,_Aswan,_AG,_EGY_(48027052466).jpg",
+   "licence_name": "CC0",
+   "author": "Warren LeMay from Cullowhee, NC, United States",
+   "source_file": "File:Philae Temple Complex, Agilkia Island, Aswan, AG, EGY (48027052466).jpg",
+   "verified": "2026-12-13",
+   "verified_how": "picture opened and checked against its Commons description today; licence read from the same API response",
+   "wide": false,
+   "w": 1200,
+   "h": 675
+  },
+  {
+   "id": "suez-canal-sat",
+   "file": "suez-canal-sat.jpg",
+   "thumb": "suez-canal-sat-thumb.jpg",
+   "kind": "object",
+   "place": null,
+   "place_ar": null,
+   "country": null,
+   "depicts": "Satellite view of the Suez Canal with a ship in the channel between the banks",
+   "people": [],
+   "event": null,
+   "subject_date": "2020s",
+   "section": null,
+   "subjects": [
+    "قناة السويس",
+    "السويس",
+    "Suez Canal"
+   ],
+   "aliases": [
+    "قناة السويس",
+    "السويس",
+    "Suez Canal"
+   ],
+   "licence": "Public domain",
+   "licence_url": "https://commons.wikimedia.org/wiki/File:Ever_Given_in_Suez_Canal_viewed_from_ISS.jpg",
+   "licence_name": "Public domain",
+   "author": "NASA JSC ISS image library",
+   "source_file": "File:Ever Given in Suez Canal viewed from ISS.jpg",
+   "verified": "2026-12-13",
+   "verified_how": "picture opened and checked against its Commons description today; licence read from the same API response",
+   "wide": false,
+   "w": 1200,
+   "h": 675
   }
  ],
  "rejected_2026_12_13": {
@@ -818,5 +1133,6 @@
   "media-camera": "close-up of a camera battery compartment",
   "aircraft-airliner-2": "a snow-covered mountain peak, no aircraft",
   "infra-road": "a police car on a dirt track, not a road scene"
- }
+ },
+ "notes": "luxor-temple withdrawn: the only clean Luxor picture on Commons was a c.1920 black-and-white print, too old to sit on a current Luxor story. A place frame marked wide is a skyline view that cannot be read as the scene of an incident; narrow landmark frames are not used on event stories."
 }
