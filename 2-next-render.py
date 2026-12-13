@@ -1,0 +1,666 @@
+"""طبقة العرض: توليد صفحات HTML ثابتة، بلا أي مكتبة واجهة."""
+import html, datetime
+from urllib.parse import quote as _q
+from data import ar, clock, day, rel, iso, YT_URL
+
+e = html.escape
+
+
+def secname(it):
+    """وسم القسم كما يُعرض للقارئ: خانة التحرير إن وُجدت، وإلا قسم الخبر نفسه."""
+    lab = str(it.get('ed_label') or '').strip()
+    return lab or SECNAME[it['section']]
+
+SEC_SHORT = {'akhbar': 'أخبار'}
+CSS_V = '4'
+SITE = {
+    'name': 'الأسرار',
+    'agency': 'الأسرار',
+    'base': 'https://alasrar-alkubra.surge.sh',
+    'desc': 'وكالة أنباء عربية مستقلة: موجز أخبار على مدار اليوم، كل مادة بوقتها.',
+    'lockup': False,
+}
+
+NAV = [('misr', 'مصر'), ('mohafazat', 'محافظات'), ('hawadeth', 'حوادث'), ('fan', 'فن'),
+       ('arabi', 'عربي'), ('alami', 'عالمي'), ('iqtisad', 'اقتصاد'),
+       ('siyasa', 'سياسة'), ('riyada', 'رياضة'), ('teknologia', 'تكنولوجيا'),
+       ('sihha', 'صحة'), ('tarikh', 'تاريخ وجغرافيا'), ('akhbar', 'أحدث الأخبار')]
+
+SECNAME = dict(NAV)
+FOOT = [('/about/', 'عن الوكالة'), ('/standards/', 'المعايير التحريرية'),
+        ('/corrections/', 'التصحيحات'), ('/contact/', 'تواصل'), ('/privacy/', 'الخصوصية'),
+        ('/feed.xml', 'RSS')]
+
+
+def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets/og/default.png?v=2', noindex=False, og_w=None, og_h=None):
+    # بطاقة المشاركة: صورة الشعار الداكنة، وهي الصورة الوحيدة التي صُمم بها الشعار ليُرى
+    og_abs = og_image if og_image.startswith('http') else SITE['base'] + og_image
+    if og_w is None and og_image.split('?')[0].endswith('.png') and '/assets/og/' in og_image:
+        og_w, og_h = 1200, 630
+    og_dims = ''
+    if og_w and og_h:
+        og_dims = ('<meta property="og:image:width" content="%d">\n<meta property="og:image:height" content="%d">'
+                   % (int(og_w), int(og_h)))
+    url = SITE['base'] + path
+    return f'''<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+<meta name="robots" content="{'noindex,follow' if noindex else 'index,follow,max-image-preview:large'}">
+<meta name="theme-color" content="#101a24">
+<meta name="google-site-verification" content="0hkgHW2U-4UDAMydFBv7EQY33fE8A_V983Rgm9ou1M4">
+<link rel="icon" href="/assets/13-favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/14-favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/15-favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/17-apple-touch-icon.png">
+<link rel="manifest" href="/assets/manifest.webmanifest">
+<meta name="asrar-built" content="{iso(now)}">
+<link rel="alternate" type="application/json" href="/wire-state.json" title="حالة الموجز">
+<meta name="application-name" content="{e(SITE['agency'])}">
+<meta name="apple-mobile-web-app-title" content="{e(SITE['name'])}">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:type" content="{og_type}">
+<meta property="og:site_name" content="{e(SITE['agency'])}">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{og_abs}">
+{og_dims}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{og_abs}">
+<link rel="alternate" type="application/rss+xml" title="{e(SITE['agency'])}" href="{SITE['base']}/feed.xml">
+<link rel="preload" href="/assets/fonts/plex400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/kufi700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v={CSS_V}">
+<link rel="stylesheet" href="/assets/asrar-cards.css?v={CSS_V}">
+<link rel="stylesheet" href="/assets/parity.css?v={CSS_V}">
+{jsonld}
+<script data-goatcounter="https://alasrar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="sr" href="#main">تجاوز إلى المحتوى</a>
+<div class="top"><div class="wrap top-in"><span class="top-live"><i class="top-dot"></i>تغطية مستمرة</span><span class="top-date"><time class="jsclock" datetime="{iso(now)}">{day(now)} · آخر تحديث {clock(now)}</time></span><span class="top-links"><a href="/feed.xml">RSS</a><a href="{YT_URL}" rel="noopener">يوتيوب</a></span></div></div>
+<header class="mast mast-bar">
+  <div class="wrap pmast">
+    <a class="pmast-logo" href="/"><img src="/assets/10-al-asrar-logo-phone-3x.png" alt="الأسرار" width="250" height="67"></a>
+    <div class="pmast-side"><span class="pmast-k">وكالة أنباء عربية</span><span class="pmast-t">السر في الخبر</span></div>
+    {p_house()}
+  </div>
+  <div class="wrap bar">
+    <a class="bar-btn bar-search" href="/search/" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
+    <a class="bar-mark" href="/"><img class="bar-word" src="/assets/10-al-asrar-logo-phone-3x.png" alt="الأسرار" width="250" height="67"></a>
+    <button class="bar-btn bar-menu" type="button" data-menu aria-label="الأقسام" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div class="bar-links"><a href="/search/">بحث</a></div>
+  </div>
+  <div class="wrap bar-tag">السر في الخبر</div>
+</header>
+'''
+
+
+
+ICONS = {
+ 'urgent': 'M13 2 4 14h6l-1 8 9-12h-6z',
+ 'misr': 'M3 20h18L12 4z',
+ 'mohafazat': 'M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z|M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+ 'hawadeth': 'M12 3 22 20H2z|M12 9v5|M12 17h.01',
+ 'fan': 'M9 18V6l10-2v12|M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0|M19 16a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0',
+ 'arabi': 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z|M3 12h18|M12 3c3 3 3 15 0 18|M12 3c-3 3-3 15 0 18',
+ 'alami': 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z|M3 12h18|M12 3v18',
+ 'iqtisad': 'M4 20V10|M10 20V4|M16 20v-7|M2 20h20',
+ 'siyasa': 'M3 10 12 4l9 6|M5 10v10|M19 10v10|M3 20h18',
+ 'riyada': 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z|M12 7v10|M7 12h10',
+ 'teknologia': 'M8 8h8v8H8z|M4 10V8h2|M18 8h2v2|M4 16v-2h2|M18 16h2v-2|M12 4v2|M12 18v2',
+ 'sihha': 'M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 7a4 4 0 0 1 7 3.5C19 15.6 12 20 12 20z',
+ 'tarikh': 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z|M12 7v5l3 2',
+ 'akhbar': 'M4 5h13v14H4z|M17 9h3v10H7|M7 9h6|M7 13h6',
+}
+
+
+def _icon(key, cls='ic'):
+    d = ICONS.get(key, ICONS['akhbar'])
+    parts = ''.join(f'<path d="{p}"/>' for p in d.split('|'))
+    return (f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{parts}</svg>')
+
+def nav(active, sections):
+    out = ['<nav class="tiles" aria-label="الأقسام"><div class="wrap tiles-in">']
+    out.append('<a class="tile%s" href="/urgent/">%s<span>عاجل</span></a>'
+               % (' on' if active == 'urgent' else '', _icon('urgent')))
+    for slug, name in NAV:
+        cur = ' on' if active == slug else ''
+        out.append(f'<a class="tile{cur}" href="/section/{slug}/">{_icon(slug)}<span>{e(name)}</span></a>')
+    out.append('</div></nav>')
+    # شريط الأقسام على سطح المكتب: نص لا شرائح، ومعه «المزيد» في الطرف
+    out.append('<nav class="psecbar" aria-label="الأقسام"><div class="wrap psecbar-in">')
+    out.append('<a class="psec%s" href="/urgent/">عاجل</a>' % (' on' if active == 'urgent' else ''))
+    for slug, name in NAV:
+        out.append('<a class="psec%s" href="/section/%s/">%s</a>'
+                   % (' on' if active == slug else '', slug, e(name)))
+    out.append('<a class="psec" href="/search/">بحث</a>')
+    out.append('<button class="psec-more" type="button" data-menu aria-expanded="false">'
+               '<span class="psec-bars" aria-hidden="true"></span>المزيد</button>')
+    out.append('</div></nav>')
+    out.append(drawer())
+    return ''.join(out)
+
+
+def drawer():
+    links = ''.join(f'<a href="/section/{slug}/">{_icon(slug)}<span>{e(name)}</span></a>' for slug, name in NAV)
+    return ('<div class="drawer" id="drawer" hidden><div class="drawer-bg" data-close></div>'
+            '<aside class="drawer-panel" role="dialog" aria-label="كل الأقسام">'
+            '<div class="drawer-top"><b>الأقسام</b><button type="button" class="bar-btn" data-close aria-label="إغلاق">×</button></div>'
+            f'<nav class="drawer-list"><a href="/urgent/">{_icon("urgent")}<span>عاجل</span></a>{links}'
+            '<a href="/search/">' + _icon('akhbar') + '<span>بحث</span></a></nav></div></div>')
+
+
+def foot(now):
+    links = ''.join(f'<a href="{h}">{e(t)}</a>' for h, t in FOOT)
+    return f'''<footer class="site"><div class="wrap">
+<div class="fgrid">
+  <div class="fbrand"><b>{e(SITE['agency'])}</b></div>
+  <nav aria-label="روابط">{links}</nav>
+</div>
+<div class="fine">{e(SITE['agency'])} — تُبنى هذه الصفحة آليًا، ووقت آخر تحديث مذكور أعلى الصفحة. <span dir="ltr">© {ar(now.year)}</span></div>
+</div></footer>
+<script src="/assets/app.js?v={CSS_V}" defer></script>
+</body></html>'''
+
+
+def meta_line(it, now, fresh=False):
+    age = now - it['dt']
+    bits = [f'<time datetime="{iso(it["dt"])}">{clock(it["dt"])}</time>']
+    if it['kind'] == 'video':
+        bits.append('<span class="chip video">فيديو</span>')
+    if it.get('own'):
+        bits.append('<span class="chip own">من إنتاج الوكالة</span>')
+    if age < datetime.timedelta(hours=1):
+        bits.append(f'<span class="dot">·</span><span>{rel(it["dt"], now)}</span>')
+    bits.append(f'<span class="dot">·</span><span>{e(secname(it))}</span>')
+    bits = [b for b in bits if b and b.strip() and 'dot' not in b or b.strip() == '']
+    # لا فواصل معلّقة: نقطة لا يتبعها شيء تُحذف
+    while bits and 'dot' in bits[-1]:
+        bits.pop()
+    clean = []
+    for b in bits:
+        if 'dot' in b and (not clean or 'dot' in clean[-1]):
+            continue
+        clean.append(b)
+    return '<div class="meta">' + ''.join(clean) + '</div>'
+
+
+def item_li(it, now, fresh=False):
+    """صف خبري على طريقة البوابات: صورة مصغّرة، وسم القسم، عنوان سطرين، والوقت."""
+    sec = secname(it)
+    thumb = f'<span class="row-thumb tile tc" data-section="{e(it["section"])}"><span>{e(sec)}</span></span>'
+    if it.get('image'):
+        thumb = (f'<span class="row-thumb"><img src="{e(it["image"])}" alt="" loading="lazy" '
+                 f'width="208" height="156" referrerpolicy="no-referrer"></span>')
+    elif it['kind'] == 'video' and it.get('video_id'):
+        thumb = (f'<span class="row-thumb"><img src="https://i.ytimg.com/vi/{it["video_id"]}/hqdefault.jpg" '
+                 f'alt="" loading="lazy" width="200" height="112" referrerpolicy="no-referrer"></span>')
+    fresh_chip = ''
+    own = ' · من إنتاج الوكالة' if it.get('own') else ''
+    pill = '' if it['section'] == 'akhbar' else f'<span class="pill">{e(sec)}</span>'
+    return (f'<li class="row"><a href="/news/{it["slug"]}/">{thumb}'
+            f'<span class="row-txt">{pill}{fresh_chip}'
+            f'<h2>{e(it["headline"])}</h2>'
+            f'<time datetime="{iso(it["dt"])}">{clock(it["dt"])}{own}</time></span></a></li>')
+
+
+def video_figure(it):
+    vid = it['video_id']
+    return f'''<figure class="figure">
+<a class="thumb" href="https://www.youtube.com/watch?v={vid}" data-yt="{vid}" aria-label="تشغيل فيديو: {e(it['headline'])}">
+<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" width="480" height="270" loading="lazy" referrerpolicy="no-referrer">
+<span class="play"><span>▶</span></span>
+</a>
+<figcaption>فيديو من قناة {e(SITE['name'])} على يوتيوب. المدة قصيرة، والمشاهد التوضيحية مذكورة في الوصف.</figcaption>
+</figure>'''
+
+
+def caption(it):
+    """تعليق صادق أسفل الصورة، وسطر الحقوق تحته حين تشترطه الرخصة."""
+    cap = (it.get('img_caption') or '').strip()
+    cred = (it.get('img_credit') or '').strip()
+    if not cap and not cred:
+        return ''
+    bits = e(cap) if cap else ''
+    if cred:
+        bits = (bits + '<br>' if bits else '') + e(cred)
+    return '<figcaption class="fig-cap">%s</figcaption>' % bits
+
+
+def article_banner(it):
+    """بطاقة القسم أعلى صفحة المادة حين لا صورة تصوّر الخبر: تحمل العنوان والمقدمة والوقت،
+    وبلا سطر إسناد لأن الصورة غائبة. العنوان هنا هو h1 الصفحة، فلا يتكرر."""
+    mark = f'<img class="tc__mark" src="{TC_MARK}" alt="" width="56" height="27">'
+    dek = (it.get('standfirst') or '').strip()
+    dek_html = f'<p class="tc__dek">{e(dek)}</p>' if dek else ''
+    return ('<article class="tc tc--banner art-card" data-section="%s">%s'
+            '<div class="tc__top"><span class="tc__sec">%s</span></div>'
+            '<div class="tc__body"><h1 class="tc__h">%s</h1>%s'
+            '<div class="tc__foot"><span class="tc__rule"></span>%s</div></div></article>'
+            % (e(it['section']), mark, e(tab(it)), e(it['headline']), dek_html, card_time(it)))
+
+
+def article_figure(it, now=None):
+    """صورة الخبر نفسها أعلى صفحة المادة، مع سطر الإسناد إلى الجهة التي نشرتها."""
+    if not it.get('image'):
+        return ''
+    _alt = 'صورة توضيحية' if it.get('img_illustrative') else (it.get('img_caption') or '')
+    return ('<figure class="lead-fig art-fig" style="margin:0 0 16px"><img src="%s" alt="%s" width="800" height="450" loading="eager" '
+            'referrerpolicy="no-referrer">%s</figure>' % (e(it['image']), e(_alt), caption(it)))
+
+
+def lead_block(it, now, fresh=True):
+    body = meta_line(it, now, fresh)
+    if it.get('image'):
+        body += (f'<figure class="lead-fig"><img src="{e(it["image"])}" alt="" width="800" height="450" '
+                 f'loading="eager" referrerpolicy="no-referrer">{caption(it)}</figure>')
+    elif it['kind'] == 'video':
+        body += video_figure(it)
+    body += f'<h1><a href="/news/{it["slug"]}/">{e(it["headline"])}</a></h1>'
+    if it.get('standfirst'):
+        body += f'<p>{e(it["standfirst"])}</p>'
+    return f'<section class="lead" aria-label="الخبر الأول">{body}</section>'
+
+
+def tier2(items, now):
+    if not items:
+        return ''
+    lis = ''.join(f'<li>{meta_line(i, now)}<h2><a href="/news/{i["slug"]}/">{e(i["headline"])}</a></h2>'
+                  + (f'<p>{e(i["standfirst"])}</p>' if i.get('standfirst') else '') + '</li>' for i in items)
+    return f'<ul class="tier2">{lis}</ul>'
+
+
+def video_block(it, now):
+    if not it:
+        return ''
+    return (f'<section class="vblock" aria-label="فيديو">'
+            + video_figure(it)
+            + meta_line(it, now)
+            + f'<h2><a href="/news/{it["slug"]}/">{e(it["headline"])}</a></h2>'
+            + (f'<p>{e(it["standfirst"])}</p>' if it.get('standfirst') else '')
+            + '</section>')
+
+
+def urgent_strip(items, now):
+    if not items:
+        return ''
+    rows = ''.join(f'<a href="/news/{i["slug"]}/"><time>{clock(i["dt"])}</time>{e(i["headline"])}</a><span class="tk-sep">•</span>' for i in items)
+    return (f'<div class="ticker" aria-label="عاجل"><span class="tag">عاجل</span>'
+            f'<div class="tk-track">{rows}<a class="tk-all" href="/urgent/">كل العاجل</a></div></div>')
+
+
+def hero(items, now):
+    """شريط الخبر الأول: خمس مواد بصورها، وسم القسم، ونقاط أسفل الشريط."""
+    if not items:
+        return ''
+    slides = []
+    for n, it in enumerate(items):
+        if it.get('image'):
+            media = (f'<img src="{e(it["image"])}" alt="" width="800" height="450" loading="{"eager" if n == 0 else "lazy"}" '
+                     f'referrerpolicy="no-referrer">')
+        elif it['kind'] == 'video' and it.get('video_id'):
+            media = (f'<img src="https://i.ytimg.com/vi/{it["video_id"]}/hqdefault.jpg" alt="" width="800" height="450" '
+                     f'loading="lazy" referrerpolicy="no-referrer">')
+        elif True:
+            slides.append(f'<article class="hero-slide hero-slide--tile"><a class="hero-media hero-media--tile" '
+                          f'href="/news/{it["slug"]}/">{tile(it, "lead", now)}</a></article>')
+            continue
+        else:
+            media = ('<span class="hero-brand">'
+                     '<img src="/assets/10-al-asrar-logo-phone-3x.png" alt="" width="120" height="57">'
+                     f'<b>{e(it["headline"])}</b><i></i></span>')
+        chip = '' if (it['section'] == 'akhbar' or 'hero-brand' in media) else f'<span class="chip hero-chip">{e(secname(it))}</span>'
+        stand = ''
+        meta = ''
+        if n == 0:
+            sf = (it.get('standfirst') or '').strip()
+            if sf:
+                stand = f'<p class="hero-stand">{e(sf)}</p>'
+            meta = (f'<div class="hero-meta hero-meta-lead"><span class="chip sec">{e(secname(it))}</span>'
+                    f'<time datetime="{iso(it["dt"])}">{clock(it["dt"])}</time>'
+                    + (f'<span class="chip upd">آخر تحديث {clock(upd_time(it))}</span>' if upd_time(it) else '')
+                    + f'<span class="dot">·</span><span>{reading(it)}</span></div>')
+        tail = meta if n == 0 else (f'<div class="hero-meta"><time datetime="{iso(it["dt"])}">{clock(it["dt"])}</time></div>')
+        slides.append(f'<article class="hero-slide"><a class="hero-media" href="/news/{it["slug"]}/">{media}{chip}</a>{caption(it)}'
+                      f'<h2><a href="/news/{it["slug"]}/">{e(it["headline"])}</a></h2>{stand}{tail}</article>')
+    on = ' class="on"'
+    dots = ''.join(
+        '<button type="button" data-i="%d" aria-label="الشريحة %s"%s></button>' % (n, ar(n + 1), on if n == 0 else '')
+        for n in range(len(items)))
+    return (f'<section class="hero" aria-label="أهم الأخبار"><div class="hero-track" data-hero>{"".join(slides)}</div>'
+            f'<div class="hero-dots">{dots}</div></section>')
+
+
+def upd_time(it):
+    """وقت التحديث الموثّق من المحرر فقط. يعود None إن غاب أو كان أقدم من النشر."""
+    v = it.get('updated_at')
+    if not v:
+        return None
+    d = it.get('dt')
+    if not isinstance(d, datetime.datetime):
+        return None
+    try:
+        u = datetime.datetime.fromisoformat(str(v).replace('Z', '+00:00'))
+    except Exception:
+        return None
+    if u.tzinfo is None:
+        u = u.replace(tzinfo=d.tzinfo)
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=u.tzinfo)
+    return u if u > d else None
+
+
+def reading(it):
+    n = max(1, round((it.get('body_chars') or 900) / 900))
+    return 'قراءة %s دقائق' % ar(n)
+
+
+TC_SECTION = {'akhbar': 'news', 'misr': 'news', 'alami': 'world', 'arabi': 'world', 'siyasa': 'world',
+              'iqtisad': 'economy', 'mohafazat': 'governorates', 'hawadeth': 'crime', 'riyada': 'sport',
+              'fan': 'culture', 'teknologia': 'culture', 'sihha': 'culture', 'tarikh': 'culture'}
+TC_MARK = '/assets/10-al-asrar-logo-phone-3x.png'
+
+
+def card_time(it):
+    """وقت النشر الحقيقي وحده: أرقام غربية ومساء عربي، ولا وقت بديل حين لا وقت للخبر."""
+    dt = it.get('dt')
+    if not dt or not it.get('time_real', True):
+        return ''
+    h = dt.hour % 12 or 12
+    return '<span class="tc__time">%d:%02d %s</span>' % (h, dt.minute, '\u0635' if dt.hour < 12 else '\u0645')
+
+
+def tab(it):
+    """وسم القسم داخل البطاقة: خانة التحرير، وإلا الاسم القصير للقسم، لا عنوان القسم الكامل."""
+    lab = str(it.get('ed_label') or '').strip()
+    return lab or SEC_SHORT.get(it['section'], SECNAME[it['section']])
+
+
+def tile(it, kind, now=None):
+    """بطاقة القسم بلا صورة: ختم ذهبي، رسم القسم، وسم القسم، العنوان، ومسطرة ذهبية.
+    الرسم والختم من asrar-cards.css، ولا صورة داخل البطاقة أبدًا."""
+    mark = f'<img class="tc__mark" src="{TC_MARK}" alt="" width="56" height="27">'
+    top = f'<div class="tc__top"><span class="tc__sec">{e(tab(it))}</span></div>'
+    foot = f'<div class="tc__foot"><span class="tc__rule"></span>{card_time(it)}</div>'
+    sec_attr = e(it['section'])
+    if kind == 'card':
+        return (f'<article class="tc tc--card" data-section="{sec_attr}">{mark}{top}'
+                f'<div class="tc__body"><h3 class="tc__h">{e(it["headline"])}</h3>{foot}</div></article>')
+    dek = (it.get('standfirst') or '').strip()
+    dek_html = f'<p class="tc__dek">{e(dek)}</p>' if dek else ''
+    return (f'<article class="tc tc--lead" data-section="{sec_attr}">{mark}{top}'
+            f'<div class="tc__body"><h1 class="tc__h">{e(it["headline"])}</h1>{dek_html}{foot}</div></article>')
+
+
+def card(it, now):
+    """بطاقة خبر: صورة، وسم القسم، عنوان، ووقت."""
+    if not it.get('image'):
+        return f'<article class="card card--tile"><a class="card-tile" href="/news/{it["slug"]}/">{tile(it, "card", now)}</a></article>'
+    img = (f'<a class="card-media" href="/news/{it["slug"]}/"><img src="{e(it["image"])}" alt="" '
+           f'width="800" height="450" loading="lazy" referrerpolicy="no-referrer"></a>{caption(it)}')
+    chip = '' if it['section'] == 'akhbar' else f'<span class="chip sec">{e(secname(it))}</span>'
+    return (f'<article class="card">{img}<div class="card-k">{chip}'
+            f'<time datetime="{iso(it["dt"])}">{clock(it["dt"])}</time></div>'
+            f'<h3><a href="/news/{it["slug"]}/">{e(it["headline"])}</a></h3></article>')
+
+
+def grid(items, now):
+    if not items:
+        return ''
+    out = []
+    for i in items:
+        thumb = f'<span class="cell-thumb tile tc" data-section="{e(i["section"])}"><span>{e(secname(i))}</span></span>'
+        top = ''
+        if i.get('image'):
+            thumb = (f'<span class="cell-thumb"><img src="{e(i["image"])}" alt="" loading="lazy" '
+                     f'width="480" height="270" referrerpolicy="no-referrer"></span>')
+            top = '' if i['section'] == 'akhbar' else f'<span class="chip sec">{e(secname(i))}</span>'
+        elif i['kind'] == 'video' and i.get('video_id'):
+            thumb = (f'<span class="cell-thumb"><img src="https://i.ytimg.com/vi/{i["video_id"]}/hqdefault.jpg" '
+                     f'alt="" loading="lazy" width="480" height="270" referrerpolicy="no-referrer"></span>')
+            # الصورة لا تحمل اسم القسم، فنضيف وسمًا واحدًا فقط
+            top = f'<span class="chip sec">{e(secname(i))}</span>'
+        out.append(f'<li><a class="cell" href="/news/{i["slug"]}/">{thumb}'
+                   f'<span class="cell-body"><span class="cell-top">{top}'
+                   f'<time datetime="{iso(i["dt"])}">{clock(i["dt"])}</time></span>'
+                   f'<span class="cell-h">{e(i["headline"])}</span>'
+                   + (f'<span class="cell-s">{e(i["standfirst"])}</span>' if i.get('standfirst') else '')
+                   + '</span></a></li>')
+    return f'<ul class="grid">{"".join(out)}</ul>'
+
+
+def mobile_videos(items, limit=3):
+    vids = [i for i in items if i['kind'] == 'video'][:limit]
+    if not vids:
+        return ''
+    cards = ''.join(
+        f'<li><a href="/news/{i["slug"]}/"><img src="https://i.ytimg.com/vi/{i["video_id"]}/hqdefault.jpg" alt="" '
+        f'loading="lazy" width="480" height="270" referrerpolicy="no-referrer"><span class="vh">{e(i["headline"])}</span>'
+        f'<time datetime="{iso(i["dt"])}">{clock(i["dt"])} · {e(SECNAME[i["section"]])}</time></a></li>' for i in vids)
+    return f'<section class="mvids"><h2>أحدث الفيديوهات</h2><ul class="vids">{cards}</ul></section>'
+
+
+def mostwatched(items, limit=5):
+    vids = [i for i in items if i['kind'] == 'video' and i.get('views')]
+    vids.sort(key=lambda i: i['views'], reverse=True)
+    if not vids:
+        return ''
+    lis = ''.join(f'<li><a href="/news/{i["slug"]}/">{e(i["headline"][:70])}</a><span>{ar(i["views"])}</span></li>' for i in vids[:limit])
+    return f'<h2>الأكثر مشاهدة على القناة</h2><ul class="mostviewed">{lis}</ul>'
+
+
+def latest_videos(items, limit=3):
+    vids = [i for i in items if i['kind'] == 'video'][:limit]
+    if not vids:
+        return ''
+    cards = ''.join(
+        f'<li><a href="/news/{i["slug"]}/"><img src="https://i.ytimg.com/vi/{i["video_id"]}/hqdefault.jpg" alt="" '
+        f'loading="lazy" width="480" height="270" referrerpolicy="no-referrer"><span class="vh">{e(i["headline"])}</span>'
+        f'<time datetime="{iso(i["dt"])}">{clock(i["dt"])} · {e(SECNAME[i["section"]])}</time></a></li>' for i in vids)
+    return f'<h2>أحدث الفيديوهات</h2><ul class="vids">{cards}</ul>'
+
+
+def aside(sections, counts, now, most='', vids=''):
+    lis = ''.join(f'<li><a href="/section/{s}/">{e(n)}</a><span>{ar(counts[s])}</span></li>' for s, n in NAV if s in sections)
+    return f'''<aside class="aside" aria-label="أقسام وروابط">
+<h2>الأقسام</h2><ul>{lis}</ul>
+<div class="box"><p>وكالة أنباء عربية: كل مادة بوقتها، والأرقام بسنتها. الفيديو إضافة، والنص هو الأصل.</p><a href="/about/">عن الوكالة</a></div>
+{most}{vids}<h2>الالتزام</h2><ul>
+<li><a href="/standards/">المعايير التحريرية</a></li>
+<li><a href="/corrections/">سجل التصحيحات</a></li>
+<li><a href="/contact/">أرسل تصحيحًا</a></li>
+</ul></aside>'''
+
+
+def page(title, desc, path, body, now, sections, active, jsonld='', og_type='website', og_image='/assets/og/default.png?v=2', noindex=False, og_w=None, og_h=None):
+    return (head(title, desc, path, now, jsonld, og_type, og_image, noindex, og_w, og_h)
+            + nav(active, sections) + '<main id="main" class="wrap">' + body + '</main>' + foot(now))
+
+
+# ===== طبقة تكافؤ القاهرة 24: أشرطة وكروت وأنماط بلوك =====
+# تُبنى من نفس بيانات الموقع؛ لا صور ولا نصوص من القاهرة 24.
+
+def p_media(it, kind='16x9'):
+    """صورة العنصر: صورة الخبر، أو إطار يوتيوب للفيديو، أو مربع هادئ بلا صورة."""
+    cls = {'16x9': 'pimg pimg--16x9', 'sq': 'pimg pimg--sq', '43': 'pimg pimg--43'}[kind]
+    src = it.get('image')
+    if not src and it.get('kind') == 'video' and it.get('video_id'):
+        src = 'https://i.ytimg.com/vi/%s/hqdefault.jpg' % it['video_id']
+    if src:
+        return ('<span class="%s"><img src="%s" alt="" loading="lazy" width="800" height="450" '
+                'referrerpolicy="no-referrer"></span>' % (cls, e(src)))
+    return '<span class="%s pimg--none"></span>' % cls
+
+
+def p_meta(it):
+    return ('<div class="pmeta"><span class="pchip">%s</span>'
+            '<time datetime="%s">%s</time></div>' % (e(secname(it)), iso(it['dt']), clock(it['dt'])))
+
+
+def p_card(it):
+    """بطاقة كبيرة: صورة 16:9 فوق العنوان، عنوان سطرين، وسم القسم والوقت تحته."""
+    return ('<article class="pcarditem"><a href="/news/%s/">%s<div class="ptxt"><h3>%s</h3>%s</div></a></article>'
+            % (it['slug'], p_media(it, '16x9'), e(it['headline']), p_meta(it)))
+
+
+def p_lead(it):
+    """العنصر الرئيسي: صورة 4:3 على اليمين والنص على اليسار."""
+    return ('<article class="plead"><a href="/news/%s/">%s<div class="ptxt"><h3>%s</h3>%s</div></a></article>'
+            % (it['slug'], p_media(it, '43'), e(it['headline']), p_meta(it)))
+
+
+def p_item(it):
+    """العنصر الصغير: صورة مربعة على اليمين وعنوان حتى أربعة أسطر."""
+    return ('<article class="pitem"><a href="/news/%s/">%s<div class="ptxt"><h3>%s</h3>%s</div></a></article>'
+            % (it['slug'], p_media(it, 'sq'), e(it['headline']), p_meta(it)))
+
+
+def p_more(slug, label='عرض المزيد'):
+    return '<a class="pmore" href="/section/%s/"><span>%s</span></a>' % (slug, e(label))
+
+
+def p_block(slug, title, kind, items):
+    """بلوك قسم بأحد الأنماط الأربعة: أ (2 كبار + 3 صغار)، ب (1 + 6)، ج (1 + 4)، د (2 + 4)."""
+    items = list(items)
+    if kind == 'a' and len(items) >= 5:
+        inner = ('<div class="pgrid pgrid--2">' + p_card(items[0]) + p_card(items[1]) + '</div>'
+                 '<div class="pgrid pgrid--3 pgrid--mt">' + ''.join(p_item(i) for i in items[2:5]) + '</div>')
+    elif kind == 'b' and len(items) >= 5:
+        inner = ('<div class="pgrid pgrid--1">' + p_lead(items[0]) + '</div>'
+                 '<div class="pgrid pgrid--2 pgrid--mt">' + ''.join(p_item(i) for i in items[1:7]) + '</div>')
+    elif kind == 'c' and len(items) >= 5:
+        inner = ('<div class="pgrid pgrid--1">' + p_lead(items[0]) + '</div>'
+                 '<div class="pgrid pgrid--2 pgrid--mt">' + ''.join(p_item(i) for i in items[1:5]) + '</div>')
+    elif kind == 'd' and len(items) >= 6:
+        inner = ('<div class="pgrid pgrid--2">' + p_lead(items[0]) + p_lead(items[1]) + '</div>'
+                 '<div class="pgrid pgrid--4 pgrid--mt">' + ''.join(p_item(i) for i in items[2:6]) + '</div>')
+    else:
+        inner = ('<div class="pgrid pgrid--1">' + p_lead(items[0]) + '</div>'
+                 '<div class="pgrid pgrid--2 pgrid--mt">' + ''.join(p_item(i) for i in items[1:5]) + '</div>')
+    return ('<div class="pblock"><div class="pblock-t"><h2><a href="/section/%s/">%s</a></h2></div>'
+            '<div class="pcard">%s%s</div></div>' % (slug, e(title), inner, p_more(slug)))
+
+
+def p_band(kind, inner, gray=False):
+    cls = 'pband pband--gray' if gray else 'pband pband--plain'
+    return '<section class="%s"><div class="pwrap">%s</div></section>' % (cls, inner)
+
+
+def p_side(vid, most):
+    """العمود الجانبي: بطاقة بث/فيديو، ثم الأكثر قراءة. لا صناديق إعلان فارغة."""
+    out = ['<aside class="pside">']
+    if vid:
+        out.append('<div class="pside-card"><h2>فيديو</h2><a class="pside-vid" href="/news/%s/">%s'
+                   '<span class="play"></span>%s</a></div>'
+                   % (vid['slug'], p_media(vid, '16x9'), '<h3>%s</h3>' % e(vid['headline'])))
+    if most:
+        out.append('<div class="pside-card"><h2>الأكثر قراءة</h2>'
+                   + ''.join(p_item(i) for i in most[:4]) + '</div>')
+    out.append('</aside>')
+    return ''.join(out)
+
+
+def p_hero(hero_items, secondary, vid=None, most=None):
+    """الشريط الأول: كاروسيل بعرض 730 وتحته ست مواد صغيرة، وبجانبه العمود الجانبي."""
+    grid = ''
+    if secondary:
+        grid = '<div class="phero-grid">' + ''.join(p_item(i) for i in secondary[:6]) + '</div>'
+    return ('<section class="pband"><div class="pwrap"><div class="phero"><div class="phero-main">'
+            + hero(hero_items, None) + grid + '</div>' + p_side(vid, most) + '</div></div></section>')
+
+# ===== الترويسة: خانة بيتية بعرض 728×90 =====
+HOUSE = {'lead': None, 'kicker': 'خاص بالأسرار'}
+
+
+def p_house():
+    """خانة الترويسة: مادة من عندنا، لا إعلان وهمي ولا صورة من غيرنا."""
+    it = HOUSE.get('lead')
+    if it:
+        return ('<a class="phouse" href="/news/%s/"><span class="phouse-k">%s</span>'
+                '<span class="phouse-t">%s</span></a>'
+                % (it['slug'], e(HOUSE.get('kicker') or 'خاص بالأسرار'), e(it['headline'])))
+    return ('<a class="phouse" href="/about/"><span class="phouse-k">الأسرار</span>'
+            '<span class="phouse-t">وكالة أنباء عربية: كل مادة بوقتها، والأرقام بسنتها.</span></a>')
+
+
+def _svg(key):
+    d = {'pen': 'M4 20h4L20 8l-4-4L4 16v4z',
+         'clock': 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z|M12 7v5l3 2',
+         'mark': 'M6 4h12v17l-6-4-6 4z',
+         'share': 'M4 12v7h16v-7|M12 16V3|M8 7l4-4 4 4'}.get(key, '')
+    parts = ''.join('<path d="%s"/>' % p for p in d.split('|'))
+    return ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
+            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>' % parts)
+
+
+def p_most_item(it):
+    """عنصر «الأكثر مشاهدة»: صورة مربعة وعنوان سطرين، بلا وقت ولا وسم."""
+    return ('<a class="pmr" href="/news/%s/">%s<h3>%s</h3></a>'
+            % (it['slug'], p_media(it, 'sq'), e(it['headline'])))
+
+
+def p_story(it, now, rel=(), most=(), tags=(), note=''):
+    """صفحة الخبر بترتيب القاهرة 24: عنوان، صورة وشريط تعليق، صف توقيع، متن،
+    ثم «تابعوا» والكلمات المفتاحية و«مواد متعلقة»، وبجانبها «الأكثر مشاهدة»."""
+    sec = it.get('ed_label') or SECNAME[it['section']]
+    out = ['<div class="pstory"><article class="part">']
+    out.append('<div class="pcrumbs"><a href="/">الرئيسية</a><span>›</span>'
+               '<a href="/section/%s/">%s</a></div>' % (it['section'], e(SECNAME[it['section']])))
+    out.append('<h1 class="ph1">%s</h1>' % e(it['headline']))
+    if it.get('standfirst'):
+        out.append('<p class="pdek">%s</p>' % e(it['standfirst']))
+    if it.get('image'):
+        cap = (it.get('img_caption') or '').strip()
+        cred = (it.get('img_credit') or '').strip()
+        capt = ' · '.join(x for x in (cap, cred) if x)
+        out.append('<figure class="pfig"><img src="%s" alt="%s" width="728" height="410" loading="eager" '
+                   'referrerpolicy="no-referrer"><figcaption class="pfig-cap"><span class="pfig-cat">%s</span>'
+                   '%s</figcaption></figure>' % (e(it['image']), e(cap or 'صورة توضيحية'), e(sec), e(capt)))
+    out.append('<div class="pbyline">'
+               '<span class="pby-a">%sهيئة تحرير الأسرار</span>'
+               '<span class="pby-d">%s<time datetime="%s">%s — %s</time></span>'
+               '%s'
+               '<button class="pby-b" type="button" data-fav="%s">%sأضف للمفضلة</button>'
+               '<button class="pby-b" type="button" data-share>%sشارك</button>'
+               '</div>' % (_svg('pen'), _svg('clock'), iso(it['dt']), day(it['dt']), clock(it['dt']),
+                           ('<span class="pby-u">آخر تحديث <time datetime="%s">%s</time></span>'
+                            % (iso(upd_time(it)), clock(upd_time(it)))) if upd_time(it) else '',
+                           it['slug'], _svg('mark'), _svg('share')))
+    out.append('<div class="pbody">')
+    if it['kind'] == 'video':
+        out.append(video_figure(it))
+    for _p in (it.get('ed_body') or []):
+        out.append('<p>%s</p>' % e(_p))
+    out.append('</div>')
+    if note:
+        out.append(note)
+    out.append('<div class="pfollow"><b>تابعوا الأسرار</b>'
+               '<span>كل مادة بوقتها، والتصحيح منشور في سجله.</span>'
+               '<a class="pbtn" href="%s" rel="noopener">يوتيوب</a>'
+               '<a class="pbtn pbtn--line" href="/feed.xml">RSS</a></div>' % YT_URL)
+    if tags:
+        out.append('<div class="ptags"><span>الكلمات المفتاحية</span>'
+                   + ''.join('<a href="/search/?q=%s">%s</a>' % (e(_q(t)), e(t)) for t in tags) + '</div>')
+    if rel:
+        out.append('<section class="prel"><h2>مواد متعلقة</h2><div class="prel-in">')
+        out.append(p_lead(rel[0]))
+        if len(rel) > 1:
+            out.append('<div class="prel-sm">' + ''.join(p_item(x) for x in rel[1:3]) + '</div>')
+        out.append('</div></section>')
+    out.append('</article><aside class="pside pside--story">')
+    if most:
+        out.append('<div class="pside-card"><h2>الأكثر مشاهدة</h2>'
+                   + ''.join(p_most_item(i) for i in most[:8]) + '</div>')
+    out.append('</aside></div>')
+    return ''.join(out)
+
