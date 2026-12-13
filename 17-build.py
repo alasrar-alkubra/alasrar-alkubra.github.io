@@ -643,8 +643,7 @@ def load_editorial():
                          'position': str(e.get('position') or '').strip(),
                          'body': [str(x).strip() for x in _body if str(x).strip()][:6],
                          'authored': bool(e.get('authored')),
-                         'section': str(e.get('section') or '').strip(),
-                         'source_url': str(e.get('source_url') or '').strip()})
+                         'section': str(e.get('section') or '').strip()})
         except Exception:
             continue
     # الدمج بالخانة: خانة يذكرها الملف الوارد تُستبدل بصفوفها كلها، وخانة لا يذكرها
@@ -680,8 +679,7 @@ def load_editorial():
                                   'position': str(e.get('position') or '').strip(),
                                   'body': [str(x).strip() for x in _b if str(x).strip()][:6],
                                   'authored': bool(e.get('authored')),
-                                  'section': str(e.get('section') or '').strip(),
-                                  'source_url': str(e.get('source_url') or '').strip()})
+                                  'section': str(e.get('section') or '').strip()})
         except Exception:
             continue
     out = []
@@ -1078,6 +1076,23 @@ def _frame_caption_for(path):
         return ''
 
 
+EXPLAIN_DIR = os.path.join(ROOT, 'assets/explain')
+
+
+def explain_for(it):
+    """صورة توضيحية لهذا الخبر إن وُجدت. لا تُسأل إلا بعد أن يقول المطابق: بطاقة.
+    غياب الملف يعني بطاقة اليوم، لا خطأ في البناء."""
+    try:
+        slug = (it.get('slug') or '').strip()
+        if not slug:
+            return None
+        if not os.path.exists(os.path.join(EXPLAIN_DIR, slug + '.png')):
+            return None
+        return '/assets/explain/' + slug + '.png'
+    except Exception:
+        return None
+
+
 def set_lead_image(it):
     """الخبر الأول: صورته هو أولًا، ثم إطار بديل بالمطابقة نفسها. لا إطار يعارض الخبر."""
     if it is None:
@@ -1092,9 +1107,17 @@ def set_lead_image(it):
         it['img_credit'] = _pk['credit']
         return
     if PHOTO_PICK is not None:
-        it['image'] = None
-        it['img_caption'] = ''
-        it['img_credit'] = ''
+        _exp = explain_for(it)
+        if _exp:
+            it['image'] = _exp
+            it['img_local'] = True
+            it['img_illustrative'] = True
+            it['img_caption'] = 'صورة توضيحية'
+            it['img_credit'] = ''
+        else:
+            it['image'] = None
+            it['img_caption'] = ''
+            it['img_credit'] = ''
         return
     frame = pick_fallback(it, set())
     if frame:
@@ -1135,8 +1158,16 @@ def apply_images(seq):
             it['img_author'] = _pk['author']
             continue
         if PHOTO_PICK is not None:
-            # المكتبة موجودة وقالت «بطاقة»: لا صورة. لا نعود إلى مطابق قديم.
-            it['image'] = None
+            # المكتبة موجودة وقالت «بطاقة»: الصورة التوضيحية إن وُجدت، وإلا البطاقة.
+            _exp = explain_for(it)
+            if _exp:
+                it['image'] = _exp
+                it['img_local'] = True
+                it['img_illustrative'] = True
+                it['img_caption'] = 'صورة توضيحية'
+                it['img_credit'] = ''
+            else:
+                it['image'] = None
             continue
         frame = pick_fallback(it, used)
         if frame:
@@ -1160,6 +1191,10 @@ def front_images(seq):
             continue
         _pk = photo_pick_for(it, used)
         if not _pk:
+            _exp = explain_for(it)
+            if _exp:
+                it['front_image'] = _exp
+                it['front_caption'] = 'صورة توضيحية'
             continue
         used.add(_pk.get('id'))
         it['front_image'] = _pk['file']
@@ -1284,7 +1319,7 @@ def apply_editorial(items, older):
             _au = {'id': 'e' + hashlib.sha1(_want.encode('utf-8')).hexdigest()[:8],
                    'slug': _want, 'section': _sec, 'headline': _hl,
                    'standfirst': str(e.get('standfirst') or '').strip(),
-                   'kind': 'text', 'source_name': '', 'source_url': str(e.get('source_url') or '').strip(),
+                   'kind': 'text', 'source_name': '', 'source_url': '',
                    'dt': NOW, 'time_real': False, 'body': [], 'body_chars': 0,
                    'sources': [], 'src_all': [], 'src_blocks': [], 'video_id': None, 'image': '',
                    'authored': True}
@@ -1593,6 +1628,12 @@ def main():
         os.makedirs(os.path.join(DIST, 'assets/fallback'), exist_ok=True)
         for f in glob.glob(os.path.join(_fbsrc, '*.*')):
             shutil.copy(f, os.path.join(DIST, 'assets/fallback', os.path.basename(f)))
+    # الصور التوضيحية: تُنسخ كما هي، والبناء يلتقطها باختبار وجود الملف
+    _expsrc = os.path.join(ROOT, 'assets/explain')
+    if os.path.isdir(_expsrc):
+        os.makedirs(os.path.join(DIST, 'assets/explain'), exist_ok=True)
+        for f in glob.glob(os.path.join(_expsrc, '*.png')):
+            shutil.copy(f, os.path.join(DIST, 'assets/explain', os.path.basename(f)))
     # لا تُنسخ صور المصادر إلى الموقع: لا نسخة محلية بلا حق موثّق
     for f in glob.glob(os.path.join(ROOT, 'assets/fonts/*.woff2')):
         shutil.copy(f, os.path.join(DIST, 'assets/fonts', os.path.basename(f)))
