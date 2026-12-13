@@ -620,6 +620,7 @@ def load_editorial():
                          'id': str(e.get('id') or '').strip(),
                          'headline': str(e.get('headline') or '').strip(),
                          'standfirst': str(e.get('standfirst') or '').strip(),
+                         'label': str(e.get('label') or '').strip(),
                          'body': [str(x).strip() for x in _body if str(x).strip()][:6]})
         except Exception:
             continue
@@ -652,6 +653,7 @@ def load_editorial():
                                   'id': str(e.get('id') or '').strip(),
                                   'headline': str(e.get('headline') or '').strip(),
                                   'standfirst': str(e.get('standfirst') or '').strip(),
+                                  'label': str(e.get('label') or '').strip(),
                                   'body': [str(x).strip() for x in _b if str(x).strip()][:6]})
         except Exception:
             continue
