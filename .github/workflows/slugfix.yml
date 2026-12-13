@@ -1,0 +1,111 @@
+name: slugfix
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: stable slugs, sitemap dedupe, calmer rebuild
+        run: |
+          git config user.name wire-bot
+          git config user.email actions@users.noreply.github.com
+          python3 - <<'PYEOF'
+          import sys, os
+
+          def rd(p): return open(p, encoding='utf-8').read()
+          def wr(p, s): open(p, 'w', encoding='utf-8').write(s)
+          changed = []
+
+          p = '17-build.py'
+          s = rd(p)
+          if '_slug_suffix' not in s:
+              anchor = 'def merge_archive('
+              assert anchor in s, 'merge_archive not found'
+              i = s.index(anchor)
+              helpers = r"""def _norm_headline(s):
+              return re.sub(r'[^\w\u0600-\u06FF]+', ' ', s or '').strip().lower()
+
+
+          def _slug_suffix(s):
+              return hashlib.sha1(_norm_headline(s).encode('utf-8')).hexdigest()[:4]
+
+
+          """
+              s = s[:i] + helpers + s[i:]
+
+              old = """    live = {}
+              for it in items:
+                  sid = it['id']
+                  rec = stories.get(sid) or {}
+                  slug = rec.get('slug') or D.slug(it['headline'], it['id'][-4:].lower())"""
+              new = """    _hl = {}
+              for _r in stories.values():
+                  _s = _r.get('slug')
+                  _h = _norm_headline(_r.get('headline') or '')
+                  if _s and _h and _h not in _hl:
+                      _hl[_h] = _s
+              live = {}
+              for it in items:
+                  sid = it['id']
+                  rec = stories.get(sid) or {}
+                  slug = (rec.get('slug')
+                          or _hl.get(_norm_headline(it['headline']))
+                          or D.slug(it['headline'], _slug_suffix(it['headline'])))"""
+              assert old in s, 'slug block not found'
+              s = s.replace(old, new, 1)
+              wr(p, s); changed.append('17-build.py:slug')
+
+          p = '17-build.py'
+          s = rd(p)
+          if '_su = {}' not in s:
+              old = "    urls += [('/news/%s/' % i['slug'], i['dt'], 'daily', '0.7') for i in items + older if i.get('edited')]"
+              new = ("    _su = {}\n"
+                     "    for _it in items + older:\n"
+                     "        if _it.get('edited') and _it['slug'] not in _su:\n"
+                     "            _su[_it['slug']] = _it\n"
+                     "    urls += [('/news/%s/' % _it['slug'], _it['dt'], 'daily', '0.7') for _it in _su.values()]")
+              assert old in s, 'sitemap line not found'
+              wr(p, s.replace(old, new, 1)); changed.append('17-build.py:sitemap')
+
+          p = '.github/workflows/refresh.yml'
+          s = rd(p)
+          old = '''on:
+            schedule:
+              - cron: "*/5 * * * *"
+            push:
+              branches: [main]
+            workflow_dispatch:'''
+          new = '''on:
+            schedule:
+              - cron: "*/20 * * * *"
+            push:
+              branches: [main]
+              paths:
+                - 'content/**'
+                - 'gen/**'
+                - '17-build.py'
+                - 'build.py'
+            workflow_dispatch:'''
+          if old in s:
+              wr(p, s.replace(old, new, 1)); changed.append('refresh.yml:cadence')
+
+          print('changed:', changed)
+          PYEOF
+          python3 -m py_compile 17-build.py && echo "build compiles"
+          git add -- 17-build.py .github/workflows/refresh.yml
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -q -m "slugs: derive the suffix from the headline so a URL never moves; sitemap: one entry per story; refresh: every 20 minutes on content changes"
+          for i in $(seq 1 25); do
+            git fetch -q origin main
+            if git push origin HEAD:main; then echo PUSHED; exit 0; fi
+            git rebase origin/main >/dev/null 2>&1 || { git rebase --abort >/dev/null 2>&1 || true; }
+            sleep 8
+          done
+          echo "push failed"; exit 1
