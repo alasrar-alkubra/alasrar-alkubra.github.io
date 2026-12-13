@@ -478,17 +478,33 @@ def save_archive(stories):
     os.replace(tmp, ARCHIVE)
 
 
+def _norm_headline(s):
+    return re.sub(r'[^\w\u0600-\u06FF]+', ' ', s or '').strip().lower()
+
+
+def _slug_suffix(s):
+    return hashlib.sha1(_norm_headline(s).encode('utf-8')).hexdigest()[:4]
+
+
 def merge_archive(items):
     """رابط ثابت لكل خبر، وصفحات الأخبار التي خرجت من الموجة تبقى قائمة."""
     stories = load_archive()
     for _sid in [k for k, v in stories.items()
                  if any(x in (v.get('headline') or '') for x in EXCLUDE_HEADLINES)]:
         stories.pop(_sid, None)
+    _hl = {}
+    for _r in stories.values():
+        _s = _r.get('slug')
+        _h = _norm_headline(_r.get('headline') or '')
+        if _s and _h and _h not in _hl:
+            _hl[_h] = _s
     live = {}
     for it in items:
         sid = it['id']
         rec = stories.get(sid) or {}
-        slug = rec.get('slug') or D.slug(it['headline'], it['id'][-4:].lower())
+        slug = (rec.get('slug')
+                or _hl.get(_norm_headline(it['headline']))
+                or D.slug(it['headline'], _slug_suffix(it['headline'])))
         it['slug'] = slug
         seen = list(rec.get('slugs_seen') or [])
         if slug not in seen:
@@ -1626,7 +1642,11 @@ def main():
     # sitemap + robots
     urls = [('/', NOW, 'hourly', '1.0'), ('/urgent/', NOW, 'hourly', '0.9')]
     urls += [('/section/%s/' % s, NOW, 'hourly', '0.8') for s in sections]
-    urls += [('/news/%s/' % i['slug'], i['dt'], 'daily', '0.7') for i in items + older if i.get('edited')]
+    _su = {}
+    for _it in items + older:
+        if _it.get('edited') and _it['slug'] not in _su:
+            _su[_it['slug']] = _it
+    urls += [('/news/%s/' % _it['slug'], _it['dt'], 'daily', '0.7') for _it in _su.values()]
     urls += [('/about/', NOW, 'monthly', '0.5'), ('/standards/', NOW, 'monthly', '0.5'),
              ('/corrections/', NOW, 'weekly', '0.5'), ('/contact/', NOW, 'monthly', '0.4')]
     sm = ''.join(f'<url><loc>{BASE}{p}</loc><lastmod>{d.strftime("%Y-%m-%d")}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>'
