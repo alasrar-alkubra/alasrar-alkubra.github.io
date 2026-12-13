@@ -1162,7 +1162,8 @@ def front_swap(seq, on):
         if on:
             it['_saved_img'] = (it.get('image'), it.get('img_caption'), it.get('img_credit'))
             it['image'] = it.get('front_image')
-            it['img_caption'] = it.get('front_caption') or ''
+            # صورة الصفحة الأولى تُعلَّق أيضًا: ما تُظهره فعلًا، لا تُترك بلا سطر
+            it['img_caption'] = it.get('front_caption') or _frame_caption_for(it.get('front_image'))
             it['img_credit'] = it.get('front_credit') or ''
         else:
             _sv = it.pop('_saved_img', None)
