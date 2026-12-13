@@ -26,7 +26,7 @@ FOOT = [('/about/', 'عن الوكالة'), ('/standards/', 'المعايير ا
 def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets/og/default.png', noindex=False, og_w=None, og_h=None):
     # بطاقة المشاركة: صورة الشعار الداكنة، وهي الصورة الوحيدة التي صُمم بها الشعار ليُرى
     og_abs = og_image if og_image.startswith('http') else SITE['base'] + og_image
-    if og_w is None and og_image.endswith('.png') and '/assets/og/' in og_image:
+    if og_w is None and og_image.split('?')[0].endswith('.png') and '/assets/og/' in og_image:
         og_w, og_h = 1200, 630
     og_dims = ''
     if og_w and og_h:
