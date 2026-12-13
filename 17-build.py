@@ -10,6 +10,16 @@ from data import ar, clock, day, rel, iso
 from html import escape as e
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+
+# مكتبة الصور: photo_pick.py وindex.json وsubjects.json في assets/fallback نفسها
+PHOTO_LIB = os.path.join(ROOT, 'assets/fallback')
+try:
+    if PHOTO_LIB not in sys.path:
+        sys.path.insert(0, PHOTO_LIB)
+    import photo_pick as PHOTO_PICK
+except Exception as _exc:  # بلا مكتبة يبقى البناء كما هو بالبطاقة
+    PHOTO_PICK = None
+    print('photo library unavailable: %r' % (_exc,), file=sys.stderr)
 DIST = os.environ.get('DIST_DIR') or os.path.join(ROOT, 'docs')
 NOW = datetime.datetime.now(D.TZ)
 BASE = os.environ.get('SITE_BASE', 'https://alasrar-alkubra.github.io').rstrip('/')
@@ -844,6 +854,96 @@ INCIDENT_WORDS = ('هجوم', 'هجمات', 'قصف', 'غارة', 'غارات', 
                  'اشتباك', 'اشتباكات', 'إطلاق نار', 'تفجير', 'ضربة جوية', 'حرق')
 
 
+def _place_caption(fid):
+    """تعليق عام لصورة مكان لم يُسجَّل لها تعليق: اسم المكان من الفهرس نفسه، لا غيره."""
+    try:
+        _idx = json.load(open(os.path.join(PHOTO_LIB, 'index.json'), encoding='utf-8'))
+        _fr = _idx['frames'] if isinstance(_idx, dict) else _idx
+        _f = next((x for x in _fr if x.get('id') == fid), {})
+    except Exception:
+        return ''
+    _place = (_f.get('place_ar') or '').strip()
+    return ('%s، صورة عامة' % _place) if _place else ''
+
+
+AR_COUNTRY = {'Egypt': 'مصر', 'Russia': 'روسيا', 'Israel': 'إسرائيل', 'Iran': 'إيران',
+              'Qatar': 'قطر', 'Belgium': 'بلجيكا', 'Serbia': 'صربيا', 'Saudi Arabia': 'السعودية',
+              'Turkey': 'تركيا', 'Ukraine': 'أوكرانيا', 'Syria': 'سوريا', 'Iraq': 'العراق',
+              'Lebanon': 'لبنان', 'Jordan': 'الأردن', 'United States': 'امريكا', 'France': 'فرنسا',
+              'United Kingdom': 'بريطانيا', 'Germany': 'المانيا', 'China': 'الصين',
+              'Cuba': 'كوبا', 'Pakistan': 'باكستان', 'Palestine': 'فلسطين'}
+FRAMES_BY_ID = {}
+
+
+def _frame(fid):
+    if not FRAMES_BY_ID:
+        try:
+            _idx = json.load(open(os.path.join(PHOTO_LIB, 'index.json'), encoding='utf-8'))
+            _fr = _idx['frames'] if isinstance(_idx, dict) else _idx
+            FRAMES_BY_ID.update({x.get('id'): x for x in _fr})
+        except Exception:
+            pass
+    return FRAMES_BY_ID.get(fid) or {}
+
+
+def _place_label(f):
+    """اسم المكان كما يُكتب للقارئ: من تعليق الإطار، وإلا من place_ar."""
+    cap = (f.get('caption_ar') or '').strip()
+    if cap:
+        return cap.split('،')[0].strip()
+    return (f.get('place_ar') or '').strip()
+
+
+def _ar_find(text, word):
+    if not text or not word:
+        return False
+    _t = PHOTO_PICK.norm(text)
+    _w = PHOTO_PICK.norm(word)
+    return PHOTO_PICK._find(_t, _w) >= 0
+
+
+def _place_allowed(fid, it):
+    f = _frame(fid)
+    label = _place_label(f)
+    country = AR_COUNTRY.get(f.get('country') or '', '')
+    head = it.get('headline') or ''
+    stand = it.get('standfirst') or ''
+    for cand in (label, country):
+        if cand and (_ar_find(head, cand) or _ar_find(stand, cand)):
+            return True
+    return False
+
+
+def photo_pick_for(it):
+    """صورة حقيقية من المكتبة المحلية للخبر نفسه، أو لا صورة."""
+    if PHOTO_PICK is None:
+        return None
+    _body = it.get('ed_body') or it.get('body') or []
+    if isinstance(_body, str):
+        _body = [_body]
+    entry = {'headline': it.get('headline') or '',
+             'standfirst': it.get('standfirst') or '',
+             'body': list(_body)[:3]}
+    try:
+        res = PHOTO_PICK.pick(entry, used=set())
+    except Exception as exc:
+        print('photo pick failed: %r' % (exc,), file=sys.stderr)
+        return None
+    if res.get('action') != 'photo':
+        return None
+    # صورة المكان لا تُنشر إلا إذا كان المكان نفسه مذكورًا في العنوان أو المقدمة،
+    # أو كان الخبر عن البلد كله. مكان آخر يبقى بطاقة مصممة.
+    if res.get('kind') == 'place' and not _place_allowed(res.get('id'), it):
+        return None
+    _cap = (res.get('caption_ar') or '').strip()
+    if not _cap and res.get('kind') == 'place':
+        _cap = _place_caption(res.get('id'))
+    return {'file': res['file'], 'cap': _cap,
+            'credit': (res.get('credit_ar') or '').strip(),
+            'licence': res.get('licence') or '', 'licence_url': res.get('licence_url') or '',
+            'author': res.get('author') or '', 'id': res.get('id') or ''}
+
+
 def pick_fallback(it, used):
     """إطار بديل: مطابقة مكان صريحة، ثم شيء لا يدّعي مكانًا، وإلا بطاقة الختم."""
     try:
@@ -941,6 +1041,18 @@ def set_lead_image(it):
         return
     if (it.get('image') or '').startswith('/assets/wire/'):
         return
+    _pk = photo_pick_for(it)
+    if _pk:
+        it['image'] = _pk['file']
+        it['img_local'] = True
+        it['img_caption'] = _pk['cap']
+        it['img_credit'] = _pk['credit']
+        return
+    if PHOTO_PICK is not None:
+        it['image'] = None
+        it['img_caption'] = ''
+        it['img_credit'] = ''
+        return
     frame = pick_fallback(it, set())
     if frame:
         it['image'] = frame['file']
@@ -954,17 +1066,34 @@ def set_lead_image(it):
 def apply_images(seq):
     used = set()
     own_n = 0
+    lib_n = 0
     for it in seq:
+        it['img_caption'] = ''
+        it['img_credit'] = ''
         if it.get('img_none'):
             it['image'] = None
-            it['img_caption'] = ''
             continue
         own = own_image(it)
         if own:
             own_n += 1
             it['image'] = own
-            it['img_caption'] = ''
             it['img_local'] = True
+            continue
+        # مكتبة الصور أولًا: صورة حقيقية للخبر نفسه، وتعليقها وسطر حقوقها معها
+        _pk = photo_pick_for(it)
+        if _pk:
+            lib_n += 1
+            it['image'] = _pk['file']
+            it['img_local'] = True
+            it['img_caption'] = _pk['cap']
+            it['img_credit'] = _pk['credit']
+            it['img_licence'] = _pk['licence']
+            it['img_licence_url'] = _pk['licence_url']
+            it['img_author'] = _pk['author']
+            continue
+        if PHOTO_PICK is not None:
+            # المكتبة موجودة وقالت «بطاقة»: لا صورة. لا نعود إلى مطابق قديم.
+            it['image'] = None
             continue
         frame = pick_fallback(it, used)
         if frame:
@@ -973,8 +1102,7 @@ def apply_images(seq):
             it['img_caption'] = frame.get('cap') or ''
         else:
             it['image'] = None
-            it['img_caption'] = ''
-    print('own images: %d of %d' % (own_n, len(seq)), file=sys.stderr)
+    print('own images: %d, library photos: %d of %d' % (own_n, lib_n, len(seq)), file=sys.stderr)
 
 
 WIRE_RECENT = os.path.join(ROOT, 'content/wire-recent.json')

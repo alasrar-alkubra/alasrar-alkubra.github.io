@@ -204,11 +204,15 @@ def video_figure(it):
 
 
 def caption(it):
-    """تعليق صادق أسفل الصورة: صور المكتبة توضيحية، ولا ننسبها لجهة."""
+    """تعليق صادق أسفل الصورة، وسطر الحقوق تحته حين تشترطه الرخصة."""
     cap = (it.get('img_caption') or '').strip()
-    if not cap:
+    cred = (it.get('img_credit') or '').strip()
+    if not cap and not cred:
         return ''
-    return '<figcaption class="fig-cap">%s</figcaption>' % e(cap)
+    bits = e(cap) if cap else ''
+    if cred:
+        bits = (bits + '<br>' if bits else '') + e(cred)
+    return '<figcaption class="fig-cap">%s</figcaption>' % bits
 
 
 def article_figure(it, now=None):
