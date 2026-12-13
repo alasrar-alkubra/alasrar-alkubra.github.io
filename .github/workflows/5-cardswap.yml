@@ -1,0 +1,38 @@
+name: cardswap
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cardswap
+  cancel-in-progress: true
+jobs:
+  swap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: put the card system in place
+        run: |
+          git config user.name alasrar-wire-bot
+          git config user.email actions@users.noreply.github.com
+          set -e
+          for pair in "next-17-build.py:17-build.py" "next-render.py:gen/render.py" "next-style.css:assets/style.css" "next-asrar-cards.css:assets/asrar-cards.css"; do
+            src="${pair%%:*}"; dst="${pair#*:}"
+            if [ -f "$src" ]; then cp "$src" "$dst"; rm -f "$src"; echo "moved $src -> $dst"; fi
+          done
+          python3 -c "import ast; ast.parse(open('17-build.py',encoding='utf-8').read()); ast.parse(open('gen/render.py',encoding='utf-8').read()); print('syntax ok')"
+          grep -q "asrar-cards.css" gen/render.py && echo "cards linked"
+          git add -A .
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -q -m "cards: section cards replace the plain no-photo block"
+          for i in $(seq 1 20); do
+            git fetch -q origin main
+            if git push origin HEAD:main; then echo PUSHED; exit 0; fi
+            git rebase origin/main >/dev/null 2>&1 || { git rebase --abort >/dev/null 2>&1 || true; }
+            sleep 5
+          done
+          echo "push failed"; exit 1
