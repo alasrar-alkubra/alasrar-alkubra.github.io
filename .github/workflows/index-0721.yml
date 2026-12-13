@@ -1,0 +1,40 @@
+name: index-0721
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write index.json from the 0721 parts
+        run: |
+          python3 - <<'PY'
+          import base64, glob, gzip, json
+          parts = sorted(glob.glob('assets/fallback/index.m[1-6]'))
+          print('parts', len(parts))
+          raw = ''.join(''.join(open(p).read().split()) for p in parts)
+          data = json.loads(gzip.decompress(base64.b64decode(raw)))
+          frames = [f for f in data['frames'] if f.get('id') != 'kom-ombo-temple']
+          data['frames'] = frames
+          data['count'] = len(frames)
+          with open('assets/fallback/index.json', 'w', encoding='utf-8') as fh:
+              json.dump(data, fh, ensure_ascii=False, separators=(',', ':'))
+          print('frames', len(frames), 'withUrl', sum(1 for f in frames if f.get('file_url')))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "alasrar-wire-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add assets/fallback/index.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "photos: 0721 package index, 92 frames"
+          for i in 1 2 3 4 5; do
+            if git push; then echo PUSHED; break; fi
+            git fetch -q origin main
+            git rebase -q origin/main || { git rebase --abort || true; break; }
+            sleep 4
+          done
