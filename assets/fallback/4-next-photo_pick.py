@@ -1,0 +1,152 @@
+# -*- coding: utf-8 -*-
+"""photo_pick.py — يختار لكل خبر صورة حقيقية من المكتبة المحلية، أو لا صورة.
+
+يستدعيه البناء هكذا:
+
+    import photo_pick
+    res = photo_pick.pick(entry, used=set())
+    # res = {'action': 'photo', 'id', 'file', 'credit_ar', 'licence', 'licence_url', 'author',
+    #        'caption_ar', 'why'}            أو
+    #       {'action': 'card', 'why': '...'}
+
+لا يحتاج أي مكتبة خارجية، ولا شبكة: يقرأ index.json وsubjects.json من مجلد الملف نفسه.
+"""
+import json
+import os
+import re
+
+BASE = os.path.dirname(os.path.abspath(__file__))
+_INDEX = {'frames': None, 'by_id': None, 'subjects': None}
+
+AR_DIAC = re.compile(r'[\u064B-\u0652\u0670\u0640]')
+
+
+def norm(s):
+    """تطبيع عربي: بلا تشكيل ولا تطويل، وألف/ياء/هاء موحّدة."""
+    s = AR_DIAC.sub('', s or '')
+    s = s.replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا')
+    s = s.replace('ى', 'ي').replace('ة', 'ه')
+    return ' '.join(s.split())
+
+
+def _load():
+    if _INDEX['frames'] is None:
+        with open(os.path.join(BASE, 'index.json'), encoding='utf-8') as fh:
+            data = json.load(fh)
+        frames = data['frames'] if isinstance(data, dict) else data
+        _INDEX['frames'] = frames
+        _INDEX['by_id'] = {f['id']: f for f in frames}
+        with open(os.path.join(BASE, 'subjects.json'), encoding='utf-8') as fh:
+            _INDEX['subjects'] = json.load(fh)['subjects']
+        for s in _INDEX['subjects']:
+            s['_n'] = [norm(a) for a in s['aliases']]
+    return _INDEX
+
+
+def _text(entry):
+    """(العنوان، بقية الخبر): الاسم في العنوان أقوى من الاسم في المتن."""
+    head = norm(entry.get('headline') or entry.get('title') or '')
+    rest = [entry.get('standfirst') or entry.get('summary') or '']
+    body = entry.get('body') or []
+    if isinstance(body, list):
+        rest.extend(body[:1])
+    elif isinstance(body, str):
+        rest.append(body[:400])
+    return head, norm(' '.join(rest))
+
+
+PREFIX = '\u0644\u0628\u0648\u0643\u0641'   # ل ب و ك ف: حروف تُلصق بالاسم في العربية
+
+
+def _find(text, a):
+    """موضع الاسم في النص، مع السماح بحرف جر ملتصق (بالرياض، لمصر، وغزة)."""
+    pat = r'(?:^|[^\u0621-\u064A]|[' + PREFIX + r'])(' + re.escape(a) + r')(?![\u0621-\u064A])'
+    m = re.search(pat, text)
+    return m.start(1) if m else -1
+
+
+def _hits(head, rest, subjects):
+    """مطابقات العنوان أولاً؛ الموضوعات العامة (شيء/ظاهرة) لا تُطابق إلا في العنوان."""
+    out = []
+    for s in subjects:
+        best = None
+        for a in s['_n']:
+            if len(a) < 3:
+                continue
+            pos = _find(head, a)
+            if pos >= 0:
+                best = (0, pos) if best is None else min(best, (0, pos))
+                continue
+            if s['kind'] in ('person', 'place', 'org'):
+                pos = _find(rest, a)
+                if pos >= 0:
+                    best = (1, pos) if best is None else min(best, (1, pos))
+        if best is not None:
+            out.append((best[0], best[1], len(max(s['_n'], key=len)), s))
+    return out
+
+
+
+# لا تُستخدم هذه الصورة لهذه الكلمات: مدينة على خبر حادث توهّم أنها مسرحه،
+# ومصفاة عامة على خبر مصفاة باسمها، ومبنى مؤسسة على خبر لقاء دبلوماسي.
+VETO = {
+    'belgrade-city': ['ذخيرة', 'قتيل', 'قتلى', 'مصنع'],
+    'belgrade-city-2': ['ذخيرة', 'قتيل', 'قتلى', 'مصنع'],
+    'airport-apron': ['إطار', 'الإطارات'],
+    'damascus-ablaq': ['الأمن السوري', 'شرطة', 'اعتقال', 'توقيف', 'أوقف'],
+    'moscow-st-basil': ['أوديسا', 'سفن شحن'],
+    'washington-capitol': ['عبد العاطي', 'باكستان', 'بحثا'],
+    'oil-refinery': ['دانجوتي', 'هرمز', 'ناقلات نفط'],
+    'darfur-el-fasher': ['عقوبات', 'مجلس الأمن'],
+    'zamalek-sc': ['ديربي'],
+}
+
+PRIORITY = {'person': 0, 'place': 1, 'org': 2, 'phenomenon': 3, 'object': 4}
+
+
+def pick(entry, used=None):
+    used = used or set()
+    idx = _load()
+    head, rest = _text(entry)
+    text = head + ' ' + rest
+    hits = _hits(head, rest, idx['subjects'])
+    if not hits:
+        return {'action': 'card', 'why': 'no named subject in the library'}
+    # العنوان قبل المتن، ثم نوع الموضوع (شخص، مكان، جهة، ظاهرة، شيء)، ثم الاسم الأطول
+    # العنوان أولاً، ثم أول ما ذُكر في العنوان، ثم نوع الموضوع، ثم الاسم الأطول
+    hits.sort(key=lambda h: (h[0], h[1], PRIORITY.get(h[3]['kind'], 9), -h[2]))
+    for _, _pos, _n, s in hits:
+        for fid in s['frames']:
+            f = idx['by_id'].get(fid)
+            if not f or fid in used:
+                continue
+            if any(norm(w) in text for w in VETO.get(fid, ())):
+                continue
+            return {
+                'action': 'photo',
+                'id': fid,
+                'file': '/assets/fallback/' + os.path.basename(f['file']),
+                'credit_ar': f.get('credit_ar'),
+                'licence': f.get('licence'),
+                'licence_url': f.get('licence_url'),
+                'author': f.get('author'),
+                'caption_ar': f.get('caption_ar'),
+                'kind': s['kind'],
+                'why': 'matched %s «%s»' % (s['kind'], s['label']),
+            }
+    return {'action': 'card', 'why': 'the true frame for this subject is already used on this page'}
+
+
+if __name__ == '__main__':
+    import sys
+    entries = json.load(open(sys.argv[1], encoding='utf-8'))
+    if isinstance(entries, dict):
+        entries = entries['entries']
+    used, n = set(), 0
+    for e in entries:
+        r = pick(e, used)
+        if r['action'] == 'photo':
+            used.add(r['id'])
+            n += 1
+        print('%-7s %-26s %s' % (r['action'], r.get('id') or '', (e.get('headline') or '')[:60]))
+    print('---', n, 'photos of', len(entries))
