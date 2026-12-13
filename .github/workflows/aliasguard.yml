@@ -1,0 +1,63 @@
+name: aliasguard
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: aliasguard
+  cancel-in-progress: true
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: a real page always beats an alias, and clear the hand-made alias
+        run: |
+          git config user.name wire-bot
+          git config user.email actions@users.noreply.github.com
+          python3 - <<'PYEOF'
+          import json, os
+
+          p = '17-build.py'
+          s = open(p, encoding='utf-8').read()
+
+          old = """        if os.path.exists(os.path.join(DIST, 'news', _new, 'index.html')):
+                      write('news/%s/index.html' % _old, redirect_page(BASE + '/news/%s/' % _new))
+                      _an += 1"""
+          new = """        if os.path.exists(os.path.join(DIST, 'news', _old, 'index.html')):
+                      continue
+                  if os.path.exists(os.path.join(DIST, 'news', _new, 'index.html')):
+                      write('news/%s/index.html' % _old, redirect_page(BASE + '/news/%s/' % _new))
+                      _an += 1"""
+          if 'news', _old, 'index.html' not in s:
+              assert old in s, 'alias write block missing'
+              s = s.replace(old, new, 1)
+              open(p, 'w', encoding='utf-8').write(s)
+              print('patched alias guard')
+
+          ap = 'content/slug-aliases.json'
+          try:
+              cur = json.load(open(ap, encoding='utf-8'))
+          except Exception:
+              cur = {}
+          if cur:
+              json.dump({}, open(ap, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+              print('aliases reset, was', len(cur))
+          else:
+              print('aliases already empty')
+          PYEOF
+          python3 -m py_compile 17-build.py && echo "build compiles"
+          git add -- 17-build.py content/slug-aliases.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -q -m "slugs: a story page always wins over an alias; supersedes now carries the old slug"
+          for i in $(seq 1 20); do
+            git fetch -q origin main
+            if git push origin HEAD:main; then echo PUSHED; exit 0; fi
+            git rebase origin/main >/dev/null 2>&1 || { git rebase --abort >/dev/null 2>&1 || true; }
+            sleep 5
+          done
+          echo "push failed"; exit 1
