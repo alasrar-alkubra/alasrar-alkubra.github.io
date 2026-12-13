@@ -568,6 +568,7 @@ if os.environ.get('ASRAR_EDITORIAL'):
 EDITORIAL_STATE = os.path.join(ROOT, 'content/editorial-state.json')
 EDITORIAL_MAX_AGE = 12 * 3600
 EDIT_STATE = {'state': 'absent', 'applied': [], 'slots': [], 'merged_from': 'incoming'}
+SECOND_SLOT = set()
 
 
 def _saved_editorial():
@@ -631,6 +632,7 @@ def load_editorial():
                          'headline': str(e.get('headline') or '').strip(),
                          'standfirst': str(e.get('standfirst') or '').strip(),
                          'label': str(e.get('label') or '').strip(),
+                         'position': str(e.get('position') or '').strip(),
                          'body': [str(x).strip() for x in _body if str(x).strip()][:6]})
         except Exception:
             continue
@@ -664,6 +666,7 @@ def load_editorial():
                                   'headline': str(e.get('headline') or '').strip(),
                                   'standfirst': str(e.get('standfirst') or '').strip(),
                                   'label': str(e.get('label') or '').strip(),
+                                  'position': str(e.get('position') or '').strip(),
                                   'body': [str(x).strip() for x in _b if str(x).strip()][:6]})
         except Exception:
             continue
@@ -1322,6 +1325,8 @@ def apply_editorial(items, older):
                 it['headline'] = e['headline']
             if e['standfirst']:
                 it['standfirst'] = e['standfirst']
+            if str(e.get('position') or '').strip() == 'second':
+                SECOND_SLOT.add(slug)
             _lab = str(e.get('label') or '').strip()
             if _lab:
                 it['ed_label'] = _lab[:24]
@@ -1558,10 +1563,24 @@ def main():
     _front = next((i for i in list(items) + list(older) if 'front' in (i.get('ed_slots') or [])), None)
     if _front is not None:
         hero_items = ([_front] + [x for x in hero_items if x['id'] != _front['id']])[0:5]
+    # الخبر الأحدث بعد الخبر الأول يأخذ الخانة الثانية الظاهرة على الصفحة،
+    # لا شريحة ثانية في الشريط الدوّار: الأحدث يظل مرئيًا بلا تدوير.
+    _lead_id = hero_items[0]['id'] if hero_items else None
+    _asked = [i for i in pool if (i.get('slug') or '') in SECOND_SLOT and i['id'] != _lead_id]
+    _second = _asked[0] if _asked else next((i for i in pool if i['id'] != _lead_id and not i.get('own')), None)
+    if _second is not None and any(x['id'] == _second['id'] for x in hero_items[1:]):
+        hero_items = [x for x in hero_items if x['id'] != _second['id']]
+        for _cand in pool:
+            if len(hero_items) >= 5:
+                break
+            if _cand['id'] != _second['id'] and all(x['id'] != _cand['id'] for x in hero_items):
+                hero_items.append(_cand)
     # صورة الخبر الأول تُختار بموضوعه: بلد أو حدث أو شيء، وإلا إطار محايد
     if hero_items:
         set_lead_image(hero_items[0])
     rest = [i for i in pool if i['id'] not in {x['id'] for x in hero_items}]
+    if _second is not None and any(x['id'] == _second['id'] for x in rest):
+        rest = [_second] + [x for x in rest if x['id'] != _second['id']]
     secondary = rest[0:4]
     used = {i['id'] for i in hero_items} | {i['id'] for i in secondary}
     home_blocks = []
