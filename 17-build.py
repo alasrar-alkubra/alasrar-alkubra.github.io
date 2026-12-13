@@ -818,6 +818,10 @@ def frame_caption(f):
     return (par[0] + '، صورة رسمية') if par else ''
 
 
+INCIDENT_WORDS = ('هجوم', 'هجمات', 'قصف', 'غارة', 'غارات', 'انفجار', 'استهداف', 'مقتل', 'قتلى',
+                 'اشتباك', 'اشتباكات', 'إطلاق نار', 'تفجير', 'ضربة جوية', 'حرق')
+
+
 def pick_fallback(it, used):
     """إطار بديل: مطابقة مكان صريحة، ثم شيء لا يدّعي مكانًا، وإلا بطاقة الختم."""
     try:
@@ -833,6 +837,10 @@ def pick_fallback(it, used):
         _ok = bool(_f and _sf.get('place') and (_f.get('place') or '').strip().lower()
                    == (_sf.get('place') or '').strip().lower())
         # إطارات الأشياء موقوفة: صورة الدواء ليست الدراسة، وشاشة التداول ليست تحذيرًا دوائيًا.
+        # إطار المكان لا يصلح لخبر حادث: صورة سماء عريضة لا تُقرأ على أنها موقع الهجوم
+        _incident = any(w in (it.get('headline') or '') for w in INCIDENT_WORDS)
+        if _f and _f.get('kind') == 'place' and _incident:
+            return None
         if _ok or (_f and _f.get('kind') == 'portrait'):
             used.add(res['id'])
             return {'id': res['id'], 'file': '/assets/fallback/' + os.path.basename(res['file']),
