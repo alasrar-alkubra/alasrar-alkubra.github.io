@@ -1112,9 +1112,15 @@ def apply_editorial(items, older):
         EDIT_STATE['applied'] = []
 
 
+def og_card(it):
+    """بطاقة مشاركة القسم: لا صورة مصدر ولا إطار بديل في الميتاداتا."""
+    key = R.TC_SECTION.get(it.get('section') or '', 'news')
+    return '/assets/og/%s.png' % key
+
+
 def article_jsonld(it):
     url = BASE + '/news/' + it['slug'] + '/'
-    img = ('https://i.ytimg.com/vi/%s/maxresdefault.jpg' % it['video_id']) if it['kind'] == 'video' else BASE + '/assets/asrar-share.jpg'
+    img = ('https://i.ytimg.com/vi/%s/maxresdefault.jpg' % it['video_id']) if it['kind'] == 'video' else BASE + og_card(it)
     d = {'@context': 'https://schema.org', '@type': 'NewsArticle', 'headline': it['headline'][:110],
          'description': it['standfirst'][:200], 'datePublished': iso(it['dt']), 'dateModified': iso(NOW),
          'inLanguage': 'ar', 'url': url, 'mainEntityOfPage': {'@type': 'WebPage', '@id': url},
@@ -1258,7 +1264,7 @@ def main():
     for d in ('assets', 'assets/fonts'):
         os.makedirs(os.path.join(DIST, d), exist_ok=True)
     # أصول بالاسم القديم: تبقى في المستودع ولا تُنسخ إلى الموقع
-    RETIRED = {'11-wordmark.svg', '12-wordmark-reversed.svg', '8-wordmark.png',
+    RETIRED = {'11-wordmark.svg', '12-wordmark-reversed.svg', '8-wordmark.png', 'asrar-share.jpg',
                'asrar-wordmark.png', 'logo.png', 'og.png', '10-og-card.png'}
     for f in glob.glob(os.path.join(ROOT, 'assets/*.*')):
         if os.path.basename(f) in RETIRED:
@@ -1270,6 +1276,12 @@ def main():
         os.makedirs(os.path.join(DIST, 'assets/lib'), exist_ok=True)
         for f in glob.glob(os.path.join(_libsrc, '*.*')):
             shutil.copy(f, os.path.join(DIST, 'assets/lib', os.path.basename(f)))
+    # بطاقات المشاركة: واحدة لكل قسم، بلا صور
+    _ogsrc = os.path.join(ROOT, 'assets/og')
+    if os.path.isdir(_ogsrc):
+        os.makedirs(os.path.join(DIST, 'assets/og'), exist_ok=True)
+        for f in glob.glob(os.path.join(_ogsrc, '*.png')):
+            shutil.copy(f, os.path.join(DIST, 'assets/og', os.path.basename(f)))
     # مجموعة البدائل: إطارات وفهرسها
     _fbsrc = os.path.join(ROOT, 'assets/fallback')
     if os.path.isdir(_fbsrc):
@@ -1454,11 +1466,11 @@ def main():
         b += '</article>'
         if it['kind'] == 'video':
             img, og_w, og_h = ('https://i.ytimg.com/vi/%s/hqdefault.jpg' % it['video_id']), 480, 360
-        elif it.get('image'):
-            # صورة الخبر نفسها؛ لا نخترع أبعادها لأنّها من موقع الجهة
+        elif (it.get('slug') or '') in PHOTO_RIGHTS and it.get('image'):
+            # صورة بترخيص مسجّل فقط؛ وإلا بطاقة القسم
             img, og_w, og_h = it['image'], None, None
         else:
-            img, og_w, og_h = '/assets/asrar-share.jpg', 1024, 1024
+            img, og_w, og_h = og_card(it), 1200, 630
         body_len = sum(len(x) for x in (it.get('ed_body') or []))
         thin_single = False  # صفحاتنا مفهرسة: العنوان والمقدمة نصّنا، ونضيف الفقرات حين تُكتب
         # حارس النص: عنواننا ومقدّمتنا يُطبعان كما كتبناهما، بلا تحويل أرقام أو فواصل
