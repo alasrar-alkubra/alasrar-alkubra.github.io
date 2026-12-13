@@ -45,8 +45,8 @@ def _load():
 
 def _text(entry):
     """(العنوان، بقية الخبر): الاسم في العنوان أقوى من الاسم في المتن."""
-    head = norm(entry.get('headline') or '')
-    rest = [entry.get('standfirst') or '']
+    head = norm(entry.get('headline') or entry.get('title') or '')
+    rest = [entry.get('standfirst') or entry.get('summary') or '']
     body = entry.get('body') or []
     if isinstance(body, list):
         rest.extend(body[:1])
