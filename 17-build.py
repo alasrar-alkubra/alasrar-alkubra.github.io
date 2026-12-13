@@ -1371,6 +1371,17 @@ def main():
     body += R.grid(secondary, NOW) + '</div></div>'
     # أحدث الأخبار: أربع بطاقات في صف واحد
     cards = rest[4:8]
+    # ROW_IMAGE_PASS: نفس تمريرة الصور، وبلا إطار مرتين في الصفحة
+    _used_fr = {os.path.basename((i.get('image') or '')).rsplit('.', 1)[0]
+                for i in items + older
+                if (i.get('image') or '').startswith('/assets/fallback/')}
+    for _c in cards:
+        if not _c.get('image'):
+            _fr = pick_fallback(_c, _used_fr)
+            if _fr:
+                _c['image'] = _fr['file']
+                _c['img_local'] = True
+                _c['img_caption'] = _fr.get('cap') or ''
     if cards:
         body += ('<section class="latest"><div class="sec-bar"><h2><a href="/urgent/">أحدث الأخبار</a></h2>'
                  '<a class="sec-more" href="/urgent/">كل الأخبار</a></div><div class="cards4">'
