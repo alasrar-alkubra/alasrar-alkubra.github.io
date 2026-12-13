@@ -902,16 +902,23 @@ def _ar_find(text, word):
     return PHOTO_PICK._find(_t, _w) >= 0
 
 
+SERVICE_WORDS = ('حملة', 'حملات', 'منافذ', 'تخفيض', 'تسهيلات', 'بطاقات', 'تعليمات', 'محاضر', 'مواعيد')
+
+
 def _place_allowed(fid, it):
+    """صورة مكان تُنشر إن كان المكان أو بلده في العنوان، أو ذُكر المكان في المقدمة
+    في خبر ليس خبرًا خدميًا على مستوى البلد. الخبر الخدمي (حملة، مواعيد، تخفيض)
+    يأخذ بطاقة مصممة: صورة العاصمة فيه زينة لا خبر."""
     f = _frame(fid)
     label = _place_label(f)
     country = AR_COUNTRY.get(f.get('country') or '', '')
     head = it.get('headline') or ''
     stand = it.get('standfirst') or ''
-    for cand in (label, country):
-        if cand and (_ar_find(head, cand) or _ar_find(stand, cand)):
-            return True
-    return False
+    if _ar_find(head, label) or _ar_find(head, country):
+        return True
+    if any(_ar_find(head, w) for w in SERVICE_WORDS):
+        return False
+    return _ar_find(stand, label) or _ar_find(stand, country)
 
 
 def photo_pick_for(it):
