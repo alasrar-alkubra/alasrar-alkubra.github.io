@@ -921,7 +921,7 @@ def _place_allowed(fid, it):
     return _ar_find(stand, label) or _ar_find(stand, country)
 
 
-def photo_pick_for(it):
+def photo_pick_for(it, used=None):
     """صورة حقيقية من المكتبة المحلية للخبر نفسه، أو لا صورة."""
     if PHOTO_PICK is None:
         return None
@@ -932,7 +932,7 @@ def photo_pick_for(it):
              'standfirst': it.get('standfirst') or '',
              'body': list(_body)[:3]}
     try:
-        res = PHOTO_PICK.pick(entry, used=set())
+        res = PHOTO_PICK.pick(entry, used=set(used or ()))
     except Exception as exc:
         print('photo pick failed: %r' % (exc,), file=sys.stderr)
         return None
@@ -1110,6 +1110,41 @@ def apply_images(seq):
         else:
             it['image'] = None
     print('own images: %d, library photos: %d of %d' % (own_n, lib_n, len(seq)), file=sys.stderr)
+
+
+
+def front_images(seq):
+    """نسخة الصفحة الأولى: لا تتكرر الصورة نفسها مرتين على الشاشة نفسها."""
+    used = set()
+    for it in seq:
+        it['front_image'] = None
+        it['front_caption'] = ''
+        it['front_credit'] = ''
+        if it.get('img_none') or not it.get('image'):
+            continue
+        _pk = photo_pick_for(it, used)
+        if not _pk:
+            continue
+        used.add(_pk.get('id'))
+        it['front_image'] = _pk['file']
+        it['front_caption'] = _pk['cap']
+        it['front_credit'] = _pk['credit']
+
+
+def front_swap(seq, on):
+    """يبدّل حقول الصورة للصفحة الأولى ثم يعيدها كما كانت."""
+    for it in seq:
+        if 'front_image' not in it:
+            continue
+        if on:
+            it['_saved_img'] = (it.get('image'), it.get('img_caption'), it.get('img_credit'))
+            it['image'] = it.get('front_image')
+            it['img_caption'] = it.get('front_caption') or ''
+            it['img_credit'] = it.get('front_credit') or ''
+        else:
+            _sv = it.pop('_saved_img', None)
+            if _sv:
+                it['image'], it['img_caption'], it['img_credit'] = _sv
 
 
 WIRE_RECENT = os.path.join(ROOT, 'content/wire-recent.json')
@@ -1541,22 +1576,19 @@ def main():
     multi = [i for i in shown if len(i.get('src_all') or []) > 1]
     most = sorted(multi, key=lambda x: (-len(x['src_all']), x['dt']))[:6]
     ticker = [i for i in fresh if i['id'] not in used][:5] or [i for i in items if i['id'] not in used][:3] or items[:3]
+    # الصفحة الأولى: صورتها الخاصة، بلا إطار مرتين على الشاشة نفسها
+    front_seq = hero_items + secondary + rest[4:8] + [p for _s, _pk in home_blocks for p in _pk]
+    _vid_item = next((i for i in shown if i['kind'] == 'video' and i.get('image')), None)
+    if _vid_item is not None:
+        front_seq = front_seq + [_vid_item]
+    front_images(front_seq)
+    front_swap(front_seq, True)
     body = R.urgent_strip(ticker, NOW)
     body += '<div class="cols"><div class="lede">' + R.hero(hero_items, NOW)
     body += R.grid(secondary, NOW) + '</div></div>'
     # أحدث الأخبار: أربع بطاقات في صف واحد
     cards = rest[4:8]
-    # ROW_IMAGE_PASS: نفس تمريرة الصور، وبلا إطار مرتين في الصفحة
-    _used_fr = {os.path.basename((i.get('image') or '')).rsplit('.', 1)[0]
-                for i in items + older
-                if (i.get('image') or '').startswith('/assets/fallback/')}
-    for _c in cards:
-        if not _c.get('image'):
-            _fr = pick_fallback(_c, _used_fr)
-            if _fr:
-                _c['image'] = _fr['file']
-                _c['img_local'] = True
-                _c['img_caption'] = _fr.get('cap') or ''
+    # بطاقة بلا صورة تبقى بطاقة مصممة: لا صورة تُخترع للصف
     if cards:
         body += ('<section class="latest"><div class="sec-bar"><h2><a href="/urgent/">أحدث الأخبار</a></h2>'
                  '<a class="sec-more" href="/urgent/">كل الأخبار</a></div><div class="cards4">'
@@ -1593,6 +1625,7 @@ def main():
         bot += '</section>'
         body += bot
     write('index.html', R.page(R.SITE['agency'] + ' — أخبار بوقتها', R.SITE['desc'], '/', body, NOW, sections, '', org_jsonld()))
+    front_swap(front_seq, False)
 
     # عاجل
     fbody = '<div class="section-head"><div class="kicker">آخر التحديثات</div><h1>عاجل</h1><p>كل مادة نُشرت خلال الساعات الثماني الماضية، الأحدث أولًا، بوقتها الأصلي.</p></div><ul class="wire">'
