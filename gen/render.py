@@ -83,7 +83,7 @@ def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets
 </head>
 <body>
 <a class="sr" href="#main">تجاوز إلى المحتوى</a>
-<div class="top"><div class="wrap top-in"><span class="top-live"><i class="top-dot"></i>تغطية مستمرة</span><span class="top-date">{day(now)} · القاهرة {clock(now)}</span></div></div>
+<div class="top"><div class="wrap top-in"><span class="top-live"><i class="top-dot"></i>تغطية مستمرة</span><span class="top-date"><time datetime="{iso(now)}">{day(now)} · القاهرة {clock(now)}</time></span></div></div>
 <header class="mast mast-bar">
   <div class="wrap bar">
     <a class="bar-btn bar-search" href="/search/" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
