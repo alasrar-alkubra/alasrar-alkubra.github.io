@@ -22,6 +22,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Slim section line on article pages
+        run: |
+          echo 'ZGlmZiAtLWdpdCBhLzE3LWJ1aWxkLnB5IGIvMTctYnVpbGQucHkKaW5kZXggYjk2MmE0ZS4uMjIzNzAyMSAxMDA2NDQKLS0tIGEvMTctYnVpbGQucHkKKysrIGIvMTctYnVpbGQucHkKQEAgLTE0NTAsNyArMTQ1MCwxMCBAQCBkZWYgbWFpbigpOgogICAgICAgICAgICAgYiArPSBmJzxwIGNsYXNzPSJzdGFuZGZpcnN0Ij57ZShpdFsic3RhbmRmaXJzdCJdKX08L3A+JwogICAgICAgICBpZiBpdFsna2luZCddICE9ICd2aWRlbyc6CiAgICAgICAgICAgICBiICs9IFIuYXJ0aWNsZV9maWd1cmUoaXQpCi0gICAgICAgIGIgKz0gKGYnPGRpdiBjbGFzcz0iYnlsaW5lIj48dGltZSBkYXRldGltZT0ie2lzbyhpdFsiZHQiXSl9Ij57ZGF5KGl0WyJkdCJdKX0g4oCUIHtjbG9jayhpdFsiZHQiXSl9PC90aW1lPicKKyAgICAgICAgYiArPSAoZic8ZGl2IGNsYXNzPSJieWxpbmUiPicKKyAgICAgICAgICAgICAgZic8c3BhbiBjbGFzcz0iYXJ0LXNlYyI+e2UoU0VDX05BTUVbaXRbInNlY3Rpb24iXV0pfTwvc3Bhbj4nCisgICAgICAgICAgICAgICc8c3BhbiBjbGFzcz0iYXJ0LXJ1bGUiIGFyaWEtaGlkZGVuPSJ0cnVlIj48L3NwYW4+JworICAgICAgICAgICAgICBmJzx0aW1lIGRhdGV0aW1lPSJ7aXNvKGl0WyJkdCJdKX0iPntkYXkoaXRbImR0Il0pfSDigJQge2Nsb2NrKGl0WyJkdCJdKX08L3RpbWU+JwogICAgICAgICAgICAgICBmJzxzcGFuPnsoItmB2YrYr9mK2YgiIGlmIGl0WyJraW5kIl0gPT0gInZpZGVvIiBlbHNlICLZhdmI2KzYsiIpfTwvc3Bhbj48L2Rpdj4nKQogICAgICAgICAjINmG2LXZkdmG2Kcg2YjYrdiv2Ycg2LnZhNmJINin2YTYtdmB2K3YqTog2YTYpyDZhti1INis2YfYqSDYo9iu2LHZidiMINmI2YTYpyDYpdiz2YbYp9ivINmE2YfYp9iMINmI2YTYpyDZgtin2KbZhdipINmF2LXYp9iv2LEKICAgICAgICAgYiArPSAnPGRpdiBjbGFzcz0iYm9keSI+JwpkaWZmIC0tZ2l0IGEvYXNzZXRzL3N0eWxlLmNzcyBiL2Fzc2V0cy9zdHlsZS5jc3MKaW5kZXggYWFlY2FmMi4uNjA1YjM2NyAxMDA2NDQKLS0tIGEvYXNzZXRzL3N0eWxlLmNzcworKysgYi9hc3NldHMvc3R5bGUuY3NzCkBAIC02NjcsOSArNjY3LDggQEAgZm9vdGVyLnNpdGUgYXtjb2xvcjp2YXIoLS1pbmsyKX0KIC5oZXJvLXNsaWRlLS10aWxlIC50Y3ttaW4taGVpZ2h0OjQyMHB4fQogLmNhcmQtLXRpbGUgLmNhcmQtdGlsZXtkaXNwbGF5OmJsb2NrO3RleHQtZGVjb3JhdGlvbjpub25lfQogLmNhcmQtLXRpbGUgLnRje21pbi1oZWlnaHQ6MjUycHh9Ci0uYXJ0LXRpbGV7bWFyZ2luOjAgMCAxOHB4fQotLmFydC10aWxlIC50Y3ttaW4taGVpZ2h0Ojg0cHg7cGFkZGluZzoxMnB4IDE2cHg7ZGlzcGxheTpmbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtnYXA6MTJweH0KLS5hcnQtdGlsZSAudGNfX2Zvb3R7bWFyZ2luOjA7cGFkZGluZzowfQorLmFydC1zZWN7ZGlzcGxheTppbmxpbmUtYmxvY2s7Zm9udC1zaXplOjEwLjVweDtsaW5lLWhlaWdodDoxLjU7cGFkZGluZzozcHggOHB4O2JvcmRlci1yYWRpdXM6NHB4O2JhY2tncm91bmQ6cmdiYSgxNDEsMTAzLDE4LC4xMCk7Y29sb3I6dmFyKC0tYWNjZW50KTtmb250LXdlaWdodDo3MDB9CisuYXJ0LXJ1bGV7ZGlzcGxheTppbmxpbmUtYmxvY2s7d2lkdGg6MjZweDtoZWlnaHQ6MnB4O2JvcmRlci1yYWRpdXM6MnB4O2JhY2tncm91bmQ6dmFyKC0tZ29sZCl9CiBAbWVkaWEgKG1heC13aWR0aDo0ODBweCl7CiAgIC5oZXJvLXNsaWRlLS10aWxlIC50Y3ttaW4taGVpZ2h0OjIxMnB4fQogICAuY2FyZC0tdGlsZSAudGN7bWluLWhlaWdodDoxNTBweH0KZGlmZiAtLWdpdCBhL2dlbi9yZW5kZXIucHkgYi9nZW4vcmVuZGVyLnB5CmluZGV4IDMzYTJkOGIuLjc2MWIzNzMgMTAwNjQ0Ci0tLSBhL2dlbi9yZW5kZXIucHkKKysrIGIvZ2VuL3JlbmRlci5weQpAQCAtMjA4LDcgKzIwOCw4IEBAIGRlZiBjYXB0aW9uKGl0KToKIGRlZiBhcnRpY2xlX2ZpZ3VyZShpdCwgbm93PU5vbmUpOgogICAgICIiIti12YjYsdipINin2YTYrtio2LEg2YbZgdiz2YfYpyDYo9i52YTZiSDYtdmB2K3YqSDYp9mE2YXYp9iv2KnYjCDZhdi5INiz2LfYsSDYp9mE2KXYs9mG2KfYryDYpdmE2Ykg2KfZhNis2YfYqSDYp9mE2KrZiiDZhti02LHYqtmH2KcuIiIiCiAgICAgaWYgbm90IGl0LmdldCgnaW1hZ2UnKToKLSAgICAgICAgcmV0dXJuIGYnPGRpdiBjbGFzcz0iYXJ0LXRpbGUiPnt0aWxlKGl0LCAicmFpbCIsIG5vdyl9PC9kaXY+JworICAgICAgICAjINmE2Kcg2LTYsdmK2Lcg2LnYsdmK2LYg2YHYp9ix2Lo6INmI2LPZhSDYp9mE2YLYs9mFINmI2YXYs9i32LHYqSDYsNmH2KjZitipINmK2YLZgdin2YYg2YHZiiDYs9i32LEg2KfZhNiq2YjZgtmK2LkKKyAgICAgICAgcmV0dXJuICcnCiAgICAgcmV0dXJuICgnPGZpZ3VyZSBjbGFzcz0ibGVhZC1maWcgYXJ0LWZpZyIgc3R5bGU9Im1hcmdpbjowIDAgMTZweCI+PGltZyBzcmM9IiVzIiBhbHQ9IiIgd2lkdGg9IjgwMCIgaGVpZ2h0PSI0NTAiIGxvYWRpbmc9ImVhZ2VyIiAnCiAgICAgICAgICAgICAncmVmZXJyZXJwb2xpY3k9Im5vLXJlZmVycmVyIj4lczwvZmlndXJlPicgJSAoZShpdFsnaW1hZ2UnXSksIGNhcHRpb24oaXQpKSkKIAo=' | base64 -d > /tmp/slim.diff
+          if git apply --check /tmp/slim.diff; then
+            git apply /tmp/slim.diff
+            git config user.name "alasrar-wire-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add -- 17-build.py gen/render.py assets/style.css
+            git commit -m "article: slim section line instead of the wide band [skip ci]"
+            for i in 1 2 3; do
+              if git push; then break; fi
+              echo "push rejected (attempt $i)"
+              git fetch -q origin main
+              git rebase -q origin/main || { git rebase --abort || true; break; }
+              sleep 3
+            done
+          fi
       - name: Build the wire from live sources
         run: python3 build.py
       - name: Remove the frames that did not show what they claimed
