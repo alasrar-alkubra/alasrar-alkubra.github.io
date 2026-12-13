@@ -1,7 +1,7 @@
 /* الأسرار — عامل الخدمة.
    القاعدة الأولى على موقع إخباري: الخبر لا يُخدَم من الذاكرة أبدًا والمتصفح متصل.
    الصفحات: الشبكة أولًا، والذاكرة عند الانقطاع فقط. الأصول الثابتة: من الذاكرة فورًا مع تحديث في الخلفية. */
-var V = 'asrar-1';
+var V = 'asrar-2';
 var SHELL = 'asrar-shell-' + V;
 var PAGES = 'asrar-pages-' + V;
 var MAX_PAGES = 120;
@@ -11,13 +11,25 @@ var PRECACHE = ['/', '/offline.html', '/assets/style.css', '/assets/asrar-cards.
   '/assets/10-al-asrar-logo-phone-3x.png',
   '/assets/fonts/plex400.woff2', '/assets/fonts/kufi700.woff2'];
 
+/* كل ملف على حدة: ملف واحد ناقص لا يُفشل التثبيت كله */
+function precache(cache) {
+  return Promise.all(PRECACHE.map(function (u) {
+    return cache.add(new Request(u, { cache: 'reload' })).catch(function () { return null; });
+  }));
+}
+
+/* إن مُسحت ذاكرة الموقع من الجهاز وبقي العامل مسجّلًا، تُعاد القشرة عند أول زيارة */
+function heal() {
+  caches.open(SHELL).then(function (c) {
+    return c.keys().then(function (keys) {
+      if (keys.length >= PRECACHE.length) return null;
+      return precache(c);
+    });
+  }).catch(function () {});
+}
+
 self.addEventListener('install', function (ev) {
-  ev.waitUntil(caches.open(SHELL).then(function (cache) {
-    /* كل ملف على حدة: ملف واحد ناقص لا يُفشل التثبيت كله */
-    return Promise.all(PRECACHE.map(function (u) {
-      return cache.add(new Request(u, { cache: 'reload' })).catch(function () { return null; });
-    }));
-  }).then(function () { return self.skipWaiting(); }));
+  ev.waitUntil(caches.open(SHELL).then(precache).then(function () { return self.skipWaiting(); }));
 });
 
 self.addEventListener('activate', function (ev) {
@@ -26,7 +38,7 @@ self.addEventListener('activate', function (ev) {
       if (k !== SHELL && k !== PAGES) return caches.delete(k);
       return null;
     }));
-  }).then(function () { return self.clients.claim(); }));
+  }).then(function () { heal(); return self.clients.claim(); }));
 });
 
 /* سقف للذاكرة: الأقدم يخرج أولًا، فلا تكبر بلا حد على جهاز القارئ */
@@ -61,6 +73,7 @@ self.addEventListener('fetch', function (ev) {
 
   if (req.mode === 'navigate') {
     ev.respondWith(fetch(new Request(req, { cache: 'no-cache' })).then(function (res) {
+      heal();
       return save(PAGES, req, res);
     }).catch(function () {
       /* بلا شبكة: الصفحة نفسها إن كانت محفوظة، وإلا صفحة تقول الحقيقة */
