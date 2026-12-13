@@ -643,6 +643,7 @@ def load_editorial():
                          'position': str(e.get('position') or '').strip(),
                          'body': [str(x).strip() for x in _body if str(x).strip()][:6],
                          'authored': bool(e.get('authored')),
+                         'updated_at': str(e.get('updated_at') or '').strip(),
                          'section': str(e.get('section') or '').strip()})
         except Exception:
             continue
@@ -679,6 +680,7 @@ def load_editorial():
                                   'position': str(e.get('position') or '').strip(),
                                   'body': [str(x).strip() for x in _b if str(x).strip()][:6],
                                   'authored': bool(e.get('authored')),
+                                  'updated_at': str(e.get('updated_at') or '').strip(),
                                   'section': str(e.get('section') or '').strip()})
         except Exception:
             continue
@@ -1437,6 +1439,10 @@ def apply_editorial(items, older):
                 it['headline'] = e['headline']
             if e['standfirst']:
                 it['standfirst'] = e['standfirst']
+            # وقت تحديث موثّق من المحرر: يُنقل كما هو، ولا يُستنتج ولا يُصحّح هنا.
+            _upd = str(e.get('updated_at') or '').strip()
+            if _upd:
+                it['updated_at'] = _upd
             if str(e.get('position') or '').strip() == 'second':
                 SECOND_SLOT.add(slug)
             _lab = str(e.get('label') or '').strip()
