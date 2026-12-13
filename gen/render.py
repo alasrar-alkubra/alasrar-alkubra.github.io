@@ -56,6 +56,8 @@ def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/15-favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/17-apple-touch-icon.png">
 <link rel="manifest" href="/assets/manifest.webmanifest">
+<meta name="asrar-built" content="{iso(now)}">
+<link rel="alternate" type="application/json" href="/wire-state.json" title="حالة الموجز">
 <meta name="application-name" content="{e(SITE['agency'])}">
 <meta name="apple-mobile-web-app-title" content="{e(SITE['name'])}">
 <meta name="apple-mobile-web-app-capable" content="yes">

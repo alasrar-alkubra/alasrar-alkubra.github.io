@@ -568,7 +568,7 @@ if os.environ.get('ASRAR_EDITORIAL'):
 # خاناته فقط ويترك الباقي كما هو، بدل أن يمسح بقية الطبعة.
 EDITORIAL_STATE = os.path.join(ROOT, 'content/editorial-state.json')
 EDITORIAL_MAX_AGE = 12 * 3600
-EDIT_STATE = {'state': 'absent', 'applied': [], 'slots': [], 'merged_from': 'incoming'}
+EDIT_STATE = {'state': 'absent', 'applied': [], 'slots': [], 'merged_from': 'incoming', 'generated_at': ''}
 SECOND_SLOT = set()
 
 
@@ -593,6 +593,7 @@ def load_editorial():
         return _saved_editorial()
     try:
         gen = raw.get('generated_at')
+        EDIT_STATE['generated_at'] = str(gen or '')
         if gen:
             g = datetime.datetime.fromisoformat(str(gen).replace('Z', '+00:00'))
             if g.tzinfo is None:
@@ -1504,14 +1505,16 @@ def main():
     quiet = [n for n, v in feed_health.items()
              if n not in SKIPPED_FEEDS
              and (not v['newest'] or (NOW - datetime.datetime.fromisoformat(v['newest'])).total_seconds() > 24 * 3600)]
-    state = {'hash': digest, 'last_change': iso(last_change), 'checked': iso(NOW), 'items': len(items),
+    state = {'hash': digest, 'last_change': iso(last_change), 'checked': iso(NOW), 'built_at': iso(NOW),
+             'items': len(items),
              'newest': iso(items[0]['dt']) if items else '',
              'feeds': feed_health, 'quiet_feeds': sorted(quiet),
              'skipped_feeds': list(SKIPPED_FEEDS),
              # صف الخبر: رابط الخبر الأصلي للتحرير، وبلا عنوان أو اسم جهة من غيرنا
              'wire': [{'slug': i.get('slug'), 'section': i.get('section'), 'dt': iso(i['dt']),
                        'url': i.get('source_url') or ''} for i in items],
-             'editorial': {'state': EDIT_STATE['state'], 'applied': list(EDIT_STATE['applied']),
+             'editorial': {'state': EDIT_STATE['state'], 'generated_at': EDIT_STATE.get('generated_at') or '',
+                           'applied': list(EDIT_STATE['applied']),
                            'slots': list(EDIT_STATE['slots']),
                            'text_verbatim': not TEXT_MISMATCH,
                            'text_mismatch': list(TEXT_MISMATCH)},
