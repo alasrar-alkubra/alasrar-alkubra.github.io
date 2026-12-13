@@ -10,7 +10,7 @@ def secname(it):
     lab = str(it.get('ed_label') or '').strip()
     return lab or SECNAME[it['section']]
 
-CSS_V = '1'
+CSS_V = '2'
 SITE = {
     'name': 'الأسرار',
     'agency': 'الأسرار',
@@ -74,6 +74,7 @@ def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets
 <link rel="preload" href="/assets/fonts/plex400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/kufi700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css?v={CSS_V}">
+<link rel="stylesheet" href="/assets/asrar-cards.css?v={CSS_V}">
 {jsonld}
 <script data-goatcounter="https://alasrar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -176,7 +177,7 @@ def meta_line(it, now, fresh=False):
 def item_li(it, now, fresh=False):
     """صف خبري على طريقة البوابات: صورة مصغّرة، وسم القسم، عنوان سطرين، والوقت."""
     sec = secname(it)
-    thumb = f'<span class="row-thumb row-thumb--tc">{tile(it, "rail", now)}</span>'
+    thumb = f'<span class="row-thumb tile"><span>{e(sec)}</span></span>'
     if it.get('image'):
         thumb = (f'<span class="row-thumb"><img src="{e(it["image"])}" alt="" loading="lazy" '
                  f'width="208" height="156" referrerpolicy="no-referrer"></span>')
@@ -215,10 +216,22 @@ def caption(it):
     return '<figcaption class="fig-cap">%s</figcaption>' % bits
 
 
+def article_banner(it):
+    """بطاقة القسم أعلى صفحة المادة حين لا صورة تصوّر الخبر: تحمل العنوان والمقدمة والوقت،
+    وبلا سطر إسناد لأن الصورة غائبة. العنوان هنا هو h1 الصفحة، فلا يتكرر."""
+    mark = f'<img class="tc__mark" src="{TC_MARK}" alt="" width="56" height="27">'
+    dek = (it.get('standfirst') or '').strip()
+    dek_html = f'<p class="tc__dek">{e(dek)}</p>' if dek else ''
+    return ('<article class="tc tc--banner art-card" data-section="%s">%s'
+            '<div class="tc__top"><span class="tc__sec">%s</span></div>'
+            '<div class="tc__body"><h1 class="tc__h">%s</h1>%s'
+            '<div class="tc__foot"><span class="tc__rule"></span>%s</div></div></article>'
+            % (e(it['section']), mark, e(secname(it)), e(it['headline']), dek_html, card_time(it)))
+
+
 def article_figure(it, now=None):
     """صورة الخبر نفسها أعلى صفحة المادة، مع سطر الإسناد إلى الجهة التي نشرتها."""
     if not it.get('image'):
-        # لا شريط عريض فارغ: وسم القسم ومسطرة ذهبية يقفان في سطر التوقيع
         return ''
     return ('<figure class="lead-fig art-fig" style="margin:0 0 16px"><img src="%s" alt="" width="800" height="450" loading="eager" '
             'referrerpolicy="no-referrer">%s</figure>' % (e(it['image']), caption(it)))
@@ -316,27 +329,29 @@ TC_SECTION = {'akhbar': 'news', 'misr': 'news', 'alami': 'world', 'arabi': 'worl
 TC_MARK = '/assets/10-al-asrar-logo-phone-3x.png'
 
 
-def tile(it, kind, now):
-    """بديل الصورة: بطاقة قسم ملوّنة تحمل القسم والعنوان. لا صفيحة شعار وحدها أبدًا."""
-    sec = secname(it)
-    key = TC_SECTION.get(it['section'], 'news')
+def card_time(it):
+    """وقت النشر الحقيقي وحده: أرقام غربية ومساء عربي، ولا وقت بديل حين لا وقت للخبر."""
+    dt = it.get('dt')
+    if not dt or not it.get('time_real', True):
+        return ''
+    h = dt.hour % 12 or 12
+    return '<span class="tc__time">%d:%02d %s</span>' % (h, dt.minute, '\u0635' if dt.hour < 12 else '\u0645')
+
+
+def tile(it, kind, now=None):
+    """بطاقة القسم بلا صورة: ختم ذهبي، رسم القسم، وسم القسم، العنوان، ومسطرة ذهبية.
+    الرسم والختم من asrar-cards.css، ولا صورة داخل البطاقة أبدًا."""
     mark = f'<img class="tc__mark" src="{TC_MARK}" alt="" width="56" height="27">'
-    if kind == 'lead':
-        dek = (it.get('standfirst') or '').strip()
-        dek_html = f'<p class="tc__dek">{e(dek)}</p>' if dek else ''
-        return (f'<div class="tc tc--lead" data-section="{key}">{mark}'
-                f'<span class="tc__sec">{e(sec)}</span>'
-                f'<div class="tc__body"><h1 class="tc__h">{e(it["headline"])}</h1>{dek_html}'
-                f'<div class="tc__foot"><span class="tc__rule"></span>'
-                f'<span class="tc__time">{clock(it["dt"])}</span></div></div></div>')
+    top = f'<div class="tc__top"><span class="tc__sec">{e(secname(it))}</span></div>'
+    foot = f'<div class="tc__foot"><span class="tc__rule"></span>{card_time(it)}</div>'
+    sec_attr = e(it['section'])
     if kind == 'card':
-        return (f'<div class="tc tc--card" data-section="{key}">{mark}'
-                f'<div class="tc__top"><span class="tc__sec">{e(sec)}</span>'
-                f'<span class="tc__time">{clock(it["dt"])}</span></div>'
-                f'<div class="tc__body"><span class="tc__rule"></span>'
-                f'<h3 class="tc__h">{e(it["headline"])}</h3></div></div>')
-    return (f'<div class="tc tc--rail" data-section="{key}"><span class="tc__sec">{e(sec)}</span>'
-            f'<div class="tc__foot"><span class="tc__rule"></span></div></div>')
+        return (f'<article class="tc tc--card" data-section="{sec_attr}">{mark}{top}'
+                f'<div class="tc__body"><h3 class="tc__h">{e(it["headline"])}</h3>{foot}</div></article>')
+    dek = (it.get('standfirst') or '').strip()
+    dek_html = f'<p class="tc__dek">{e(dek)}</p>' if dek else ''
+    return (f'<article class="tc tc--lead" data-section="{sec_attr}">{mark}{top}'
+            f'<div class="tc__body"><h1 class="tc__h">{e(it["headline"])}</h1>{dek_html}{foot}</div></article>')
 
 
 def card(it, now):
@@ -356,7 +371,7 @@ def grid(items, now):
         return ''
     out = []
     for i in items:
-        thumb = f'<span class="cell-thumb cell-thumb--tc">{tile(i, "rail", now)}</span>'
+        thumb = f'<span class="cell-thumb tile"><span>{e(secname(i))}</span></span>'
         top = ''
         if i.get('image'):
             thumb = (f'<span class="cell-thumb"><img src="{e(i["image"])}" alt="" loading="lazy" '

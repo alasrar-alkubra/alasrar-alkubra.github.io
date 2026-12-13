@@ -340,7 +340,7 @@ def build_items():
         items.append({'id': w.get('id') or 'w' + str(len(items)), 'kind': 'text', 'section': sec,
                       'headline': w['headline'].strip(), 'standfirst': (w.get('standfirst') or '').strip(),
                       'source_name': w.get('source_name') or 'المصدر', 'source_url': w['source_url'],
-                      'dt': dt, 'body': w.get('body') or [], 'body_chars': w.get('body_chars', 0),
+                      'dt': dt, 'time_real': True, 'body': w.get('body') or [], 'body_chars': w.get('body_chars', 0),
                       'sources': [], 'video_id': None, 'image': w.get('image') or ''})
     vids = curated.get('videos', {})
     try:
@@ -355,8 +355,9 @@ def build_items():
         desc = re.search(r'<media:description>(.*?)</media:description>', ent, re.S)
         desc = desc.group(1) if desc else ''
         c = vids.get(vid, {})
-        dt = D.pub_dt(pub) or NOW
-        items.append({'id': vid, 'kind': 'video', 'section': c.get('section') or 'alami', 'own': True,
+        _pdt = D.pub_dt(pub)
+        dt = _pdt or NOW
+        items.append({'id': vid, 'kind': 'video', 'time_real': bool(_pdt), 'section': c.get('section') or 'alami', 'own': True,
                       'headline': c.get('headline') or title, 'standfirst': c.get('standfirst', ''),
                       'source_name': 'قناة الأسرار', 'source_url': 'https://www.youtube.com/watch?v=' + vid,
                       'dt': dt, 'body': D.clean_paras(desc), 'sources': D.urls_in(desc), 'video_id': vid,
@@ -1178,7 +1179,7 @@ def merge_recent(items):
                       'gn_unresolved': False, 'kind': 'text', 'section': r.get('section') or 'akhbar',
                       'headline': r.get('headline') or '', 'standfirst': r.get('standfirst') or '',
                       'source_name': r.get('source_name') or '', 'source_url': r.get('source_url') or '',
-                      'dt': dt, 'body': r.get('body') or [], 'body_chars': r.get('body_chars') or 0,
+                      'dt': dt, 'time_real': True, 'body': r.get('body') or [], 'body_chars': r.get('body_chars') or 0,
                       'sources': [], 'src_all': [], 'src_blocks': [], 'video_id': None,
                       'image': r.get('image') or ''})
         have.add(sl)
@@ -1251,7 +1252,8 @@ def apply_editorial(items, older):
                          'headline': _rec.get('headline') or '', 'standfirst': _rec.get('standfirst') or '',
                          'kind': 'text', 'source_name': _rec.get('source_name') or '',
                          'source_url': _rec.get('source_url') or '',
-                         'dt': D.pub_dt(_rec.get('dt')) or NOW, 'body': [], 'body_chars': 0,
+                         'dt': D.pub_dt(_rec.get('dt')) or NOW,
+                         'time_real': bool(D.pub_dt(_rec.get('dt'))), 'body': [], 'body_chars': 0,
                          'sources': [], 'src_all': [], 'src_blocks': [], 'video_id': None, 'image': ''}
                 known[_want] = _keep
                 items.append(_keep)
@@ -1443,7 +1445,7 @@ def main():
     fresh_cut = NOW - datetime.timedelta(hours=8)
     fresh = [i for i in shown if i['dt'] >= fresh_cut]
     # بصمة المحتوى: لا ننشر إلا إذا تغيّر الخبر فعلاً
-    srcs = ['build.py', '17-build.py', 'gen/data.py', 'gen/render.py', 'assets/style.css', 'assets/app.js', 'content/img-library.json',
+    srcs = ['build.py', '17-build.py', 'gen/data.py', 'gen/render.py', 'assets/style.css', 'assets/asrar-cards.css', 'assets/app.js', 'content/img-library.json',
             'content/pages.json', 'content/curated.json', 'content/redirects.json', 'content/slug-aliases.json']
     files_sig = ''.join(hashlib.sha1(open(os.path.join(ROOT, f), 'rb').read()).hexdigest() for f in srcs if os.path.exists(os.path.join(ROOT, f)))
     wire_sig = '|'.join(f"{i['id']}:{iso(i['dt'])}" for i in items) + '|n%d' % len(older)
@@ -1713,11 +1715,15 @@ def main():
             continue
         rel_items = [x for x in sections.get(it['section'], []) if x['id'] != it['id']][:4]
         b = f'<article class="article"><div class="crumbs"><a href="/">الرئيسية</a><span>/</span><a href="/section/{it["section"]}/">{e(SEC_NAME[it["section"]])}</a></div>'
-        b += f'<h1>{e(it["headline"])}</h1>'
-        if it['standfirst']:
-            b += f'<p class="standfirst">{e(it["standfirst"])}</p>'
-        if it['kind'] != 'video':
-            b += R.article_figure(it)
+        if it['kind'] != 'video' and not it.get('image'):
+            # بلا صورة: بطاقة القسم هي العنوان والمقدمة، فلا عنوان مكرر فوقها
+            b += R.article_banner(it)
+        else:
+            b += f'<h1>{e(it["headline"])}</h1>'
+            if it['standfirst']:
+                b += f'<p class="standfirst">{e(it["standfirst"])}</p>'
+            if it['kind'] != 'video':
+                b += R.article_figure(it)
         b += (f'<div class="byline">'
               f'<span class="art-sec">{e(it.get("ed_label") or SEC_NAME[it["section"]])}</span>'
               '<span class="art-rule" aria-hidden="true"></span>'
