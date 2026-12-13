@@ -328,7 +328,8 @@ def hero(items, now):
                 stand = f'<p class="hero-stand">{e(sf)}</p>'
             meta = (f'<div class="hero-meta hero-meta-lead"><span class="chip sec">{e(secname(it))}</span>'
                     f'<time datetime="{iso(it["dt"])}">{clock(it["dt"])}</time>'
-                    f'<span class="dot">·</span><span>{reading(it)}</span></div>')
+                    + (f'<span class="chip upd">آخر تحديث {clock(upd_time(it))}</span>' if upd_time(it) else '')
+                    + f'<span class="dot">·</span><span>{reading(it)}</span></div>')
         tail = meta if n == 0 else (f'<div class="hero-meta"><time datetime="{iso(it["dt"])}">{clock(it["dt"])}</time></div>')
         slides.append(f'<article class="hero-slide"><a class="hero-media" href="/news/{it["slug"]}/">{media}{chip}</a>{caption(it)}'
                       f'<h2><a href="/news/{it["slug"]}/">{e(it["headline"])}</a></h2>{stand}{tail}</article>')
@@ -338,6 +339,25 @@ def hero(items, now):
         for n in range(len(items)))
     return (f'<section class="hero" aria-label="أهم الأخبار"><div class="hero-track" data-hero>{"".join(slides)}</div>'
             f'<div class="hero-dots">{dots}</div></section>')
+
+
+def upd_time(it):
+    """وقت التحديث الموثّق من المحرر فقط. يعود None إن غاب أو كان أقدم من النشر."""
+    v = it.get('updated_at')
+    if not v:
+        return None
+    d = it.get('dt')
+    if not isinstance(d, datetime.datetime):
+        return None
+    try:
+        u = datetime.datetime.fromisoformat(str(v).replace('Z', '+00:00'))
+    except Exception:
+        return None
+    if u.tzinfo is None:
+        u = u.replace(tzinfo=d.tzinfo)
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=u.tzinfo)
+    return u if u > d else None
 
 
 def reading(it):
@@ -609,9 +629,12 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
     out.append('<div class="pbyline">'
                '<span class="pby-a">%sهيئة تحرير الأسرار</span>'
                '<span class="pby-d">%s<time datetime="%s">%s — %s</time></span>'
+               '%s'
                '<button class="pby-b" type="button" data-fav="%s">%sأضف للمفضلة</button>'
                '<button class="pby-b" type="button" data-share>%sشارك</button>'
                '</div>' % (_svg('pen'), _svg('clock'), iso(it['dt']), day(it['dt']), clock(it['dt']),
+                           ('<span class="pby-u">آخر تحديث <time datetime="%s">%s</time></span>'
+                            % (iso(upd_time(it)), clock(upd_time(it)))) if upd_time(it) else '',
                            it['slug'], _svg('mark'), _svg('share')))
     out.append('<div class="pbody">')
     if it['kind'] == 'video':
