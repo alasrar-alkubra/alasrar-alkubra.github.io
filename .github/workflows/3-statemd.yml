@@ -1,0 +1,38 @@
+name: statemd
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: statemd
+  cancel-in-progress: true
+jobs:
+  place:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: put the photo desk note at its exact path
+        run: |
+          git config user.name alasrar-wire-bot
+          git config user.email actions@users.noreply.github.com
+          set -e
+          src=$(ls assets/fallback/*STATE*.md 2>/dev/null | grep -v '/STATE.md$' | head -1)
+          echo "src=$src"
+          if [ -z "$src" ]; then echo "nothing staged"; exit 0; fi
+          cp "$src" assets/fallback/STATE.md
+          rm -f "$src"
+          head -1 assets/fallback/STATE.md
+          git add -A assets/fallback
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -q -m "photo desk: STATE.md at its path for the 06:45 pass"
+          for i in $(seq 1 15); do
+            git fetch -q origin main
+            if git push origin HEAD:main; then echo PUSHED; exit 0; fi
+            git rebase origin/main >/dev/null 2>&1 || { git rebase --abort >/dev/null 2>&1 || true; }
+            sleep 5
+          done
+          echo "push failed"; exit 1
