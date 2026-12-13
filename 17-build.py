@@ -502,7 +502,11 @@ def merge_archive(items):
     for it in items:
         sid = it['id']
         rec = stories.get(sid) or {}
+        _sup = it.get('supersedes')
+        if isinstance(_sup, list):
+            _sup = _sup[0] if _sup else None
         slug = (rec.get('slug')
+                or _sup
                 or _hl.get(_norm_headline(it['headline']))
                 or D.slug(it['headline'], _slug_suffix(it['headline'])))
         it['slug'] = slug
@@ -1260,7 +1264,7 @@ def main():
     fresh = [i for i in shown if i['dt'] >= fresh_cut]
     # بصمة المحتوى: لا ننشر إلا إذا تغيّر الخبر فعلاً
     srcs = ['build.py', '17-build.py', 'gen/data.py', 'gen/render.py', 'assets/style.css', 'assets/app.js', 'content/img-library.json',
-            'content/pages.json', 'content/curated.json']
+            'content/pages.json', 'content/curated.json', 'content/redirects.json', 'content/slug-aliases.json']
     files_sig = ''.join(hashlib.sha1(open(os.path.join(ROOT, f), 'rb').read()).hexdigest() for f in srcs if os.path.exists(os.path.join(ROOT, f)))
     wire_sig = '|'.join(f"{i['id']}:{iso(i['dt'])}" for i in items) + '|n%d' % len(older)
     digest = hashlib.sha1((files_sig + wire_sig).encode()).hexdigest()[:16]
@@ -1585,6 +1589,20 @@ def main():
         for _old in _rec.get('slugs_seen') or []:
             if _old and _slug and _old != _slug:
                 write('news/%s/index.html' % _old, redirect_page(BASE + '/news/%s/' % _slug))
+
+    try:
+        _alias = json.load(open(os.path.join(ROOT, 'content/slug-aliases.json'), encoding='utf-8'))
+    except Exception:
+        _alias = {}
+    _an = 0
+    for _old, _new in (_alias or {}).items():
+        if not _old or not _new or _old == _new:
+            continue
+        if os.path.exists(os.path.join(DIST, 'news', _new, 'index.html')):
+            write('news/%s/index.html' % _old, redirect_page(BASE + '/news/%s/' % _new))
+            _an += 1
+    if _an:
+        print('slug aliases: %d' % _an)
 
     # روابط شاركناها ولم يبق لها صفحة: تحويل إلى القسم، فلا يقع القارئ على لا شيء
     try:
