@@ -1584,6 +1584,7 @@ def main():
              'skipped_feeds': list(SKIPPED_FEEDS),
              # صف الخبر: رابط الخبر الأصلي للتحرير، وبلا عنوان أو اسم جهة من غيرنا
              'wire': [{'slug': i.get('slug'), 'section': i.get('section'), 'dt': iso(i['dt']),
+                       'title': i.get('headline') or '',
                        'url': i.get('source_url') or ''} for i in items],
              'editorial': {'state': EDIT_STATE['state'], 'generated_at': EDIT_STATE.get('generated_at') or '',
                            'applied': list(EDIT_STATE['applied']),
