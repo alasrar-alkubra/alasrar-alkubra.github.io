@@ -618,7 +618,13 @@ def load_editorial():
         try:
             slot = str(e.get('slot') or '').strip()
             slug = str(e.get('slug') or '').strip()
-            if not slot or not slug:
+            if not slot:
+                continue
+            if not slug and e.get('authored'):
+                _h = str(e.get('headline') or '').strip()
+                if _h:
+                    slug = D.slug(_h, hashlib.sha1(_h.encode('utf-8')).hexdigest()[:4])
+            if not slug:
                 continue
             key = (slot, slug)
             if key in seen:
@@ -635,7 +641,10 @@ def load_editorial():
                          'standfirst': str(e.get('standfirst') or '').strip(),
                          'label': str(e.get('label') or '').strip(),
                          'position': str(e.get('position') or '').strip(),
-                         'body': [str(x).strip() for x in _body if str(x).strip()][:6]})
+                         'body': [str(x).strip() for x in _body if str(x).strip()][:6],
+                         'authored': bool(e.get('authored')),
+                         'section': str(e.get('section') or '').strip(),
+                         'source_url': str(e.get('source_url') or '').strip()})
         except Exception:
             continue
     # الدمج بالخانة: خانة يذكرها الملف الوارد تُستبدل بصفوفها كلها، وخانة لا يذكرها
@@ -669,7 +678,10 @@ def load_editorial():
                                   'standfirst': str(e.get('standfirst') or '').strip(),
                                   'label': str(e.get('label') or '').strip(),
                                   'position': str(e.get('position') or '').strip(),
-                                  'body': [str(x).strip() for x in _b if str(x).strip()][:6]})
+                                  'body': [str(x).strip() for x in _b if str(x).strip()][:6],
+                                  'authored': bool(e.get('authored')),
+                                  'section': str(e.get('section') or '').strip(),
+                                  'source_url': str(e.get('source_url') or '').strip()})
         except Exception:
             continue
     out = []
@@ -1253,6 +1265,31 @@ def apply_editorial(items, older):
             sl = it.get('slug')
             if sl and sl not in known:
                 known[sl] = it
+        # مسار الخبر المؤلَّف: خانة كتبها المحرر من مصدر رسمي ولا صف لها في الموجة.
+        # المصدر يُحفظ في البيانات للتحقق والمراجعة، ولا يُعرض للقارئ.
+        for e in slots:
+            if not e.get('authored'):
+                continue
+            _want = str(e.get('slug') or '').strip()
+            if not _want or _want in known:
+                continue
+            _hl = str(e.get('headline') or '').strip()
+            if not _hl:
+                continue
+            _sec = str(e.get('section') or '').strip()
+            if not _sec and e['slot'].startswith('section:'):
+                _sec = e['slot'].split(':', 1)[1]
+            if not _sec:
+                continue
+            _au = {'id': 'e' + hashlib.sha1(_want.encode('utf-8')).hexdigest()[:8],
+                   'slug': _want, 'section': _sec, 'headline': _hl,
+                   'standfirst': str(e.get('standfirst') or '').strip(),
+                   'kind': 'text', 'source_name': '', 'source_url': str(e.get('source_url') or '').strip(),
+                   'dt': NOW, 'time_real': False, 'body': [], 'body_chars': 0,
+                   'sources': [], 'src_all': [], 'src_blocks': [], 'video_id': None, 'image': '',
+                   'authored': True}
+            known[_want] = _au
+            items.append(_au)
         # صف تشير إليه خانة تحريرية يبقى في الموجة حتى يُتحقق منه في هذا البناء،
         # ولو خرج من نافذة الموجة المتدحرجة.
         for e in slots:
