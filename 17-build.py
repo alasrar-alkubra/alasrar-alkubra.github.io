@@ -848,8 +848,14 @@ def frame_caption(f):
             base = next((a for a in (f.get('aliases') or [])
                          if any('\u0600' <= c <= '\u06ff' for c in a)), '')
         return (base + '، صورة عامة') if base else ''
+    # ليست صورة الحدث نفسه: تقول ما هي، دائمًا، لا تُترك بلا تعليق
     if ar:
-        return d
+        return d if 'صورة عامة' in d else (d + '، صورة عامة')
+    if kind in ('object', 'phenomenon', 'org'):
+        ars = [a for a in (f.get('aliases') or [])
+               if any('\u0600' <= c <= '\u06ff' for c in a)]
+        base = max(ars, key=len) if ars else ''
+        return (base + '، صورة عامة') if base else ''
     par = f.get('people_ar') or []
     return (par[0] + '، صورة رسمية') if par else ''
 
@@ -1046,6 +1052,19 @@ def own_image(it):
     return '/assets/wire/%s%s' % (slug, ext)
 
 
+
+def _frame_caption_for(path):
+    """تعليق من فهرس الصور لملف صورة: ما تُظهره فعلًا. يُستخدم حين لا يعطي المنتقي تعليقًا."""
+    try:
+        _idx = json.load(open(os.path.join(PHOTO_LIB, 'index.json'), encoding='utf-8'))
+        _fr = _idx['frames'] if isinstance(_idx, dict) else _idx
+        _name = os.path.basename(str(path or '')).rsplit('.', 1)[0]
+        _f = next((x for x in _fr if x.get('id') == _name or x.get('file') == os.path.basename(str(path or ''))), None)
+        return frame_caption(_f) if _f else ''
+    except Exception:
+        return ''
+
+
 def set_lead_image(it):
     """الخبر الأول: صورته هو أولًا، ثم إطار بديل بالمطابقة نفسها. لا إطار يعارض الخبر."""
     if it is None:
@@ -1056,7 +1075,7 @@ def set_lead_image(it):
     if _pk:
         it['image'] = _pk['file']
         it['img_local'] = True
-        it['img_caption'] = _pk['cap']
+        it['img_caption'] = _pk['cap'] or _frame_caption_for(_pk['file'])
         it['img_credit'] = _pk['credit']
         return
     if PHOTO_PICK is not None:
@@ -1096,7 +1115,7 @@ def apply_images(seq):
             lib_n += 1
             it['image'] = _pk['file']
             it['img_local'] = True
-            it['img_caption'] = _pk['cap']
+            it['img_caption'] = _pk['cap'] or _frame_caption_for(_pk['file'])
             it['img_credit'] = _pk['credit']
             it['img_licence'] = _pk['licence']
             it['img_licence_url'] = _pk['licence_url']
