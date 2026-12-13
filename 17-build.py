@@ -1583,6 +1583,8 @@ def main():
         rest = [_second] + [x for x in rest if x['id'] != _second['id']]
     secondary = rest[0:4]
     used = {i['id'] for i in hero_items} | {i['id'] for i in secondary}
+    # بطاقات «أحدث الأخبار» لا تعود في كتل الأقسام: الخبر مرة واحدة على الصفحة
+    used |= {i['id'] for i in rest[4:8]}
     home_blocks = []
     for slug in (RULES_STATE['section_order'] or ['misr', 'arabi', 'mohafazat', 'hawadeth', 'fan', 'alami']):
         lst = egypt_items(shown) if slug == 'misr' else sections.get(slug, [])
