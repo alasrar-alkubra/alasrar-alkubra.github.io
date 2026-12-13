@@ -1,0 +1,31 @@
+name: edparts6
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: assemble
+        run: |
+          PARTS=$(ls ed*.part 2>/dev/null | sort -V | tr '\n' ' ')
+          COUNT=$(ls ed*.part 2>/dev/null | wc -l)
+          echo "count=$COUNT"
+          if [ "$COUNT" -lt 2 ]; then echo "too few parts"; exit 0; fi
+          cat $PARTS | tr -d '\n\r' | base64 -d > /tmp/ed.json
+          N=$(python3 -c "import json;d=json.load(open('/tmp/ed.json',encoding='utf-8'));print(len(d['entries']))")
+          echo "entries=$N"
+          if [ "$N" -lt 20 ]; then echo "too few entries"; exit 1; fi
+          python3 -c "import json;d=json.load(open('/tmp/ed.json',encoding='utf-8'));open('content/editorial.json','w',encoding='utf-8').write(json.dumps(d,ensure_ascii=False,indent=1))"
+          python3 -c "import json;r=json.load(open('content/redirects.json',encoding='utf-8'));r.setdefault('links',{})['alhrs-althwry-yaln-anfjar-wahtraq-naqla-nft-amlaqa-mhmla-bml-7415']='/news/anfjarat-whraeq-fy-3-naqlat-nft-bmdyq-hrmz-bad-astdamha-balg-2314/';open('content/redirects.json','w',encoding='utf-8').write(json.dumps(r,ensure_ascii=False,indent=1))"
+          git rm -q --ignore-unmatch $(ls ed*.part)
+          git add content/editorial.json content/redirects.json
+          git -c user.name=wire-bot -c user.email=actions@users.noreply.github.com commit -q -m "edition: 11:18 edition, $N entries"
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main
