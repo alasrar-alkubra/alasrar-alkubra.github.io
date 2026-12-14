@@ -157,7 +157,33 @@ def first_sentence(text, limit=210):
     return cut.strip()
 
 
+def wait_for_older_harvest():
+    """Two harvests must never run at once: wait for any older refresh run to finish."""
+    import urllib.request as _u
+    rid = os.environ.get('GITHUB_RUN_ID'); repo = os.environ.get('GITHUB_REPOSITORY'); tok = os.environ.get('GITHUB_TOKEN')
+    if not (rid and repo and tok):
+        return
+    try:
+        mine = int(rid)
+    except Exception:
+        return
+    url = 'https://api.github.com/repos/%s/actions/runs?status=in_progress&per_page=50' % repo
+    for _ in range(32):
+        try:
+            req = _u.Request(url, headers={'Authorization': 'Bearer ' + tok,
+                                           'Accept': 'application/vnd.github+json', 'User-Agent': 'alasrar-wire'})
+            data = json.loads(_u.urlopen(req, timeout=15).read().decode('utf-8'))
+            older = [r.get('id') for r in data.get('workflow_runs', [])
+                     if r.get('name') == 'refresh' and int(r.get('id') or 0) < mine]
+        except Exception:
+            return
+        if not older:
+            return
+        print('waiting for older refresh run(s):', older, file=sys.stderr)
+        time.sleep(15)
+
 def live_wire(now):
+    wait_for_older_harvest()
     """يسحب المصادر العامة بنفسه: لا يعتمد على أي ملف محلي."""
     items, seen = [], set()
     contrib = {}
