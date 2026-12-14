@@ -1,0 +1,30 @@
+name: statemend
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: statemend
+  cancel-in-progress: false
+jobs:
+  mend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: drop the duplicate world row and remove this workflow
+        run: |
+          set -euo pipefail
+          python3 -c "import json;P='content/editorial-state.json';d=json.load(open(P,encoding='utf-8'));e=d.get('entries') if isinstance(d,dict) else d;t=('section:alami','anfjar-brfa-ayskra-bsrbya-hadth-tqny-am-rsael-tkhryb-fy-awrw-40d1');n=[x for x in e if (x.get('slot'),x.get('slug'))!=t];print('rows before',len(e),'after',len(n));d['entries']=n;json.dump(d,open(P,'w',encoding='utf-8'),ensure_ascii=False)"
+          git rm -q .github/workflows/*statemend*.yml
+          git config user.name "alasrar-site-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "state: retire the duplicate Serbia row from عالمي"
+          for i in 1 2 3 4 5; do
+            if git push; then echo PUSHED; exit 0; fi
+            git fetch -q origin main
+            git rebase -q origin/main || { git rebase --abort || true; }
+            sleep 3
+          done
+          echo "push failed"; exit 1
