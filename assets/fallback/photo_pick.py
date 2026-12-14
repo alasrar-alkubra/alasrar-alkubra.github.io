@@ -104,6 +104,10 @@ VETO = {
     'alexandria-2': ['للأسمنت', 'أسمنت', 'رأس المال'],
     'alexandria-harbour': ['للأسمنت', 'أسمنت', 'رأس المال'],
     'luxor-temple-gate': ['مقبرة', 'اكتشاف', 'آثار', 'توابيت'],
+    # 14 Dec: «النيل» في «النيل الأبيض» ولاية سودانية، لا نهر القاهرة
+    'weather-rain': ['شح الأمطار', 'شح المطر', 'قلة الأمطار', 'ندرة الأمطار', 'انحباس', 'جفاف'],
+    'weather-lightning': ['شح الأمطار', 'شح المطر', 'قلة الأمطار', 'ندرة الأمطار', 'انحباس', 'جفاف'],
+    'nile-cairo': ['النيل الأبيض', 'النيل الأزرق', 'السودان', 'الخرطوم', 'جوبا', 'إثيوبيا', 'أوغندا', 'كينيا'],
 }
 
 # خبر حادث (قتل، قصف، انفجار، هجوم، مظاهرة، مباراة، جنازة، اكتشاف أثري، حريق، غرق، اعتقال،
@@ -132,6 +136,25 @@ ANIMAL = ('صقر', 'صقور', 'طير', 'طيور', 'حيوان', 'حيوان�
 def _seizure_or_animal(head):
     return any(norm(w) in head for w in SEIZURE + ANIMAL)
 
+
+# المكان داخل اسم جهة أو شركة ليس ذكراً للمكان: «نادي قطر»، «شركة الإسكندرية للأسمنت»،
+# «مطار القاهرة». صورة المدينة على خبر النادي أو الشركة حشو، ولا تُقرأ على أنها الخبر.
+NAME_MARKERS = ('نادي', 'شركه', 'بنك', 'هيئه', 'مؤسسه', 'جامعه', 'مصنع', 'مستشفي', 'فريق', 'مطار')
+
+
+def _place_in_name(head, aliases):
+    """كل ظهور للمكان في العنوان ملتصق باسم جهة/شركة قبله."""
+    for a in aliases:
+        for m in re.finditer(re.escape(a), head):
+            before = head[:m.start()]
+            w = before.split()[-1] if before.split() else ''
+            w2 = w
+            while w2.startswith('ال'):
+                w2 = w2[2:]
+            if w in NAME_MARKERS or w2 in NAME_MARKERS:
+                return True
+    return False
+
 PRIORITY = {'person': 0, 'place': 1, 'org': 2, 'phenomenon': 3, 'object': 4}
 
 
@@ -159,6 +182,8 @@ def pick(entry, used=None):
             if inc and s['kind'] == 'place' and not f.get('general_view'):
                 continue
             if s['kind'] == 'place' and f.get('general_view') and _seizure_or_animal(head):
+                continue
+            if s['kind'] == 'place' and _place_in_name(head, s['_n']):
                 continue
             if any(norm(w) in text for w in VETO.get(fid, ())):
                 continue
