@@ -14,8 +14,8 @@ jobs:
           p=$(ls *photo_pick*.py 2>/dev/null | head -1)
           s=$(ls *subjects*.json 2>/dev/null | head -1)
           echo "p=$p s=$s"
-          if [ -n "$p" ] && [ "$p" != "photo_pick.py" ]; then git mv "$p" photo_pick.py; fi
-          if [ -n "$s" ] && [ "$s" != "subjects.json" ]; then git mv "$s" subjects.json; fi
+          if [ -n "$p" ] && [ "$p" != "photo_pick.py" ]; then cp "$p" photo_pick.py; git rm -q "$p"; fi
+          if [ -n "$s" ] && [ "$s" != "subjects.json" ]; then cp "$s" subjects.json; git rm -q "$s"; fi
           cd ../..
           python3 -c "import json;json.load(open('assets/fallback/subjects.json'));print('subjects ok')"
           python3 -m py_compile assets/fallback/photo_pick.py && echo compiled
