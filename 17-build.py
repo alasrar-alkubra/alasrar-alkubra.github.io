@@ -1262,9 +1262,10 @@ def apply_images(seq):
 
 
 
-def front_images(seq):
+def front_images(seq, used=None):
     """نسخة الصفحة الأولى: لا تتكرر الصورة نفسها مرتين على الشاشة نفسها."""
-    used = set()
+    if used is None:
+        used = set()
     for it in seq:
         it['front_image'] = None
         it['front_caption'] = ''
@@ -1884,7 +1885,10 @@ def main():
     if _vid_item is not None:
         front_seq = front_seq + [_vid_item]
         used.add(_vid_item['slug'])
-    front_images(front_seq)
+    # «الأكثر قراءة» تظهر على الصفحة نفسها: تدخل في العدّ ليُمنع تكرار الإطار
+    front_seq = front_seq + [m for m in most if m not in front_seq]
+    _front_used = set()
+    front_images(front_seq, _front_used)
     front_swap(front_seq, True)
     # ===== الصفحة الأولى بترتيب القاهرة 24: أشرطة أقسام وكروت بيضاء وأنماط بلوك =====
     excl = [i for i in shown if i.get('own') and i['slug'] not in used][:5]
@@ -1894,6 +1898,10 @@ def main():
         excl = [i for i in shown if i['slug'] not in used][:5]
         excl_title = 'ملف الأسرار'
     used |= {i['slug'] for i in excl}
+    _excl_seq = [i for i in excl if i not in front_seq]
+    front_images(_excl_seq, _front_used)
+    front_swap(_excl_seq, True)
+    front_seq = front_seq + _excl_seq
     # خانة الترويسة البيتية: أحدث مادة خاصة، وإلا تعريف بالوكالة
     R.HOUSE['lead'] = excl[0] if excl else None
     R.HOUSE['kicker'] = excl_title
