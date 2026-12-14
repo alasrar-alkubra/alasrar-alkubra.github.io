@@ -1734,6 +1734,23 @@ def main():
         _front = None
     if _front is not None:
         _lead = _front
+    # الخبر الأول بلا صورة صادقة: نبحث في الساعة نفسها عن خبر له صورة، فلا تبدأ
+    # الصفحة بغلاف بلا صورة. لا نمدّ النافذة ولا نرفع خبرًا أقدم منها،
+    # وخانة «front» التي اختارها المحرر لا تُزاح.
+    if _front is None:
+        set_lead_image(_lead)
+        if not _lead.get('image'):
+            for _c in lead_ok:
+                if _c['slug'] == _lead['slug'] or _c.get('own'):
+                    continue
+                if (_lead['dt'] - _c['dt']).total_seconds() > 3600:
+                    break
+                if photo_pick_for(_c):
+                    print('lead: %s has no picture, %s (%d min older) takes it'
+                          % (_lead['slug'], _c['slug'], (_lead['dt'] - _c['dt']).total_seconds() // 60),
+                          file=sys.stderr)
+                    _lead = _c
+                    break
     hero_items = [_lead] + [i for i in lead_ok if i['slug'] != _lead['slug']][:4]
     # الخبر الأحدث بعد الخبر الأول يأخذ الخانة الثانية الظاهرة على الصفحة،
     # لا شريحة ثانية في الشريط الدوّار: الأحدث يظل مرئيًا بلا تدوير.

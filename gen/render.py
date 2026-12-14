@@ -309,6 +309,7 @@ def hero(items, now):
         return ''
     slides = []
     for n, it in enumerate(items):
+        cover = False
         if it.get('image'):
             media = (f'<img src="{e(it["image"])}" alt="" width="800" height="450" loading="{"eager" if n == 0 else "lazy"}" '
                      f'referrerpolicy="no-referrer">')
@@ -316,14 +317,17 @@ def hero(items, now):
             media = (f'<img src="https://i.ytimg.com/vi/{it["video_id"]}/hqdefault.jpg" alt="" width="800" height="450" '
                      f'loading="lazy" referrerpolicy="no-referrer">')
         elif True:
-            slides.append(f'<article class="hero-slide hero-slide--tile"><a class="hero-media hero-media--tile" '
-                          f'href="/news/{it["slug"]}/">{tile(it, "lead", now)}</a></article>')
-            continue
+            # بلا صورة صادقة: غلاف مصمّم — حقل بلون القسم وختم الأسرار الذهبي واسم القسم.
+            # لا رسم شرائح ولا مربع فارغ: الصفحة تبدأ بغلاف مقصود لا بصورة ناقصة.
+            media = (f'<span class="hero-cover" data-section="{e(it["section"])}">'
+                     f'<img src="{TC_MARK}" alt="" width="120" height="57">'
+                     f'<span class="hero-cover-s">{e(secname(it))}</span></span>')
+            cover = True
         else:
             media = ('<span class="hero-brand">'
                      '<img src="/assets/10-al-asrar-logo-phone-3x.png" alt="" width="120" height="57">'
                      f'<b>{e(it["headline"])}</b><i></i></span>')
-        chip = '' if (it['section'] == 'akhbar' or 'hero-brand' in media) else f'<span class="chip hero-chip">{e(secname(it))}</span>'
+        chip = '' if (cover or it['section'] == 'akhbar' or 'hero-brand' in media) else f'<span class="chip hero-chip">{e(secname(it))}</span>'
         stand = ''
         meta = ''
         if n == 0:
