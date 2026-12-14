@@ -594,6 +594,7 @@ if os.environ.get('ASRAR_EDITORIAL'):
 # خاناته فقط ويترك الباقي كما هو، بدل أن يمسح بقية الطبعة.
 EDITORIAL_STATE = os.path.join(ROOT, 'content/editorial-state.json')
 EDITORIAL_MAX_AGE = 12 * 3600
+EDITORIAL_STALE_AFTER = 20 * 60  # بعدها تُبنى الصفحة من الموجة: لا واجهة على طبعة قديمة
 EDIT_STATE = {'state': 'absent', 'applied': [], 'slots': [], 'merged_from': 'incoming', 'generated_at': ''}
 SECOND_SLOT = set()
 
@@ -625,9 +626,9 @@ def load_editorial():
             if g.tzinfo is None:
                 g = g.replace(tzinfo=D.TZ)
             age = (NOW - g.astimezone(D.TZ)).total_seconds()
-            if age > EDITORIAL_MAX_AGE:
+            if age > EDITORIAL_STALE_AFTER:
                 EDIT_STATE['state'] = 'stale'
-                return _saved_editorial()
+                return [e for e in (_saved_editorial() or []) if str(e.get('slot') or '') != 'front']
             if age < -600:
                 EDIT_STATE['state'] = 'future'
                 return _saved_editorial()
