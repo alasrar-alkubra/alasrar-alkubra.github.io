@@ -246,3 +246,13 @@ initHero();
   }
   requestAnimationFrame(tick);
 })();
+
+/* الوارد الآن: طبقة تحديث لحظي من نقطة خارجية، تُحمّل وحدها ولا تعطّل الصفحة إن غابت */
+(function () {
+  if (document.getElementById('live-layer')) return;
+  var s = document.createElement('script');
+  s.id = 'live-layer';
+  s.src = '/assets/live.js?v=1';
+  s.defer = true;
+  (document.head || document.documentElement).appendChild(s);
+})();
