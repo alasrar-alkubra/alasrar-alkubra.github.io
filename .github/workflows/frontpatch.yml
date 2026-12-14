@@ -1,0 +1,33 @@
+name: frontpatch
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: front slot replace-all
+        run: |
+          python3 - <<'PY'
+          src = open('17-build.py', encoding='utf-8').read()
+          assert '_front_named' not in src
+          old = "    _retire -= set(r['slug'] for r in rows)\n    incoming_keys = set((r['slot'], r['slug']) for r in rows)\n    for e in saved or []:\n        try:\n            slot = str(e.get('slot') or '').strip()\n            _slug = str(e.get('slug') or '').strip()\n            if not slot or not _slug or (slot, _slug) in incoming_keys:\n                continue\n            if _slug in _retire:\n                continue\n"
+          new = "    _retire -= set(r['slug'] for r in rows)\n    incoming_keys = set((r['slot'], r['slug']) for r in rows)\n    # Front is a single-row slot: an edition that names it replaces the saved lead outright.\n    _front_named = any(r['slot'] == 'front' for r in rows)\n    for e in saved or []:\n        try:\n            slot = str(e.get('slot') or '').strip()\n            _slug = str(e.get('slug') or '').strip()\n            if not slot or not _slug or (slot, _slug) in incoming_keys:\n                continue\n            if _front_named and slot == 'front':\n                continue\n            if _slug in _retire:\n                continue\n"
+          assert src.count(old) == 1
+          open('17-build.py', 'w', encoding='utf-8').write(src.replace(old, new, 1))
+          print('front slot is replace-all now')
+          PY
+          python3 -m py_compile 17-build.py
+          git config user.name wire-bot
+          git config user.email actions@users.noreply.github.com
+          git add -A
+          git commit -q -m "merge: the front slot is single-row, the edition's lead replaces the saved one"
+          for i in $(seq 1 20); do
+            git fetch -q origin main
+            if git push origin HEAD:main; then echo PUSHED; exit 0; fi
+            git rebase origin/main >/dev/null 2>&1 || { git rebase --abort >/dev/null 2>&1 || true; }
+            sleep 5
+          done
+          echo "push failed"; exit 1
