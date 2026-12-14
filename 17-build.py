@@ -1469,8 +1469,8 @@ def apply_editorial(items, older):
                 _bad = None
                 if not _bp:
                     _bad = 'empty body'
-                elif len(_bp) > 6:
-                    _bad = 'more than six paragraphs'
+                elif len(_bp) > 12:
+                    _bad = 'more than twelve paragraphs'
                 else:
                     for _x in _bp:
                         if len(_x) > 1200:
