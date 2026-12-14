@@ -1,0 +1,33 @@
+name: expfall
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - run: |
+        python3 - <<'PY'
+        p='17-build.py'
+        s=open(p,encoding='utf-8').read()
+        old="EDITORIAL_MAX_AGE = 12 * 3600"
+        assert s.count(old)==1, ('const', s.count(old))
+        s=s.replace(old, old+"\nEDITORIAL_STALE_AFTER = 20 * 60  # بعدها تُبنى الصفحة من الموجة: لا واجهة على طبعة قديمة")
+        old2="""            if age > EDITORIAL_MAX_AGE:
+                EDIT_STATE['state'] = 'stale'
+                return _saved_editorial()"""
+        assert s.count(old2)==1, ('branch', s.count(old2))
+        new2="""            if age > EDITORIAL_STALE_AFTER:
+                EDIT_STATE['state'] = 'stale'
+                return [e for e in (_saved_editorial() or []) if str(e.get('slot') or '') != 'front']"""
+        s=s.replace(old2,new2)
+        open(p,'w',encoding='utf-8').write(s)
+        import py_compile; py_compile.compile(p,doraise=True)
+        print('PATCH OK')
+        PY
+        git config user.name bot
+        git config user.email bot@example.com
+        git add 17-build.py
+        git commit -m "front page: a stale edition loses the hero, the newest wire story takes it" || true
+        git push
