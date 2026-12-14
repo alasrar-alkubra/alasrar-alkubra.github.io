@@ -334,3 +334,5 @@
 .hero-cover[data-section="mohafazat"]{--hc:#5A4A3A}
 .hero-cover[data-section="akhbar"]{--hc:#1F3B57}
 @media (max-width:520px){.phero .hero-cover img{width:104px}.hero-cover{gap:10px}.hero-cover-s{font-size:12px}}
+@font-face{font-family:'NaskhAr';src:url('/assets/fonts/1-naskh400.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFC}
+.pbody p{font-family:'NaskhAr',var(--sans)}
