@@ -597,6 +597,7 @@ EDITORIAL_MAX_AGE = 12 * 3600
 EDITORIAL_STALE_AFTER = 20 * 60  # بعدها تُبنى الصفحة من الموجة: لا واجهة على طبعة قديمة
 EDIT_STATE = {'state': 'absent', 'applied': [], 'slots': [], 'merged_from': 'incoming', 'generated_at': ''}
 SECOND_SLOT = set()
+WIRE_FALLBACK = []
 
 
 def _saved_editorial():
@@ -1604,17 +1605,22 @@ def main():
     except Exception as exc:
         print('image cache save failed', exc, file=sys.stderr)
     items = merge_recent(items)
-    save_recent(items)
-    # Thin-sweep guard: a sweep that did not read all its feeds must not publish a thinner wire.
+    # Thin-sweep guard: a sweep that did not read all its feeds must not replace a fuller wire.
+    # It must not stop the build either: refusing to build freezes the public page, and a page
+    # ten minutes behind is survivable while a page that stops rebuilding is not. On a thin
+    # sweep the wire file is left untouched (so the fuller list survives for the next run) and
+    # the page is rebuilt from what merge_recent kept of it.
     try:
         _prev_state = json.loads(D.fetch(BASE + '/wire-state.json', timeout=12).decode('utf-8'))
         _prev_items = int(_prev_state.get('items') or 0)
     except Exception:
         _prev_items = 0
     if _prev_items and len(items) < 0.7 * _prev_items:
-        print('WIRE GUARD: sweep returned %d items against %d live (%s) - not publishing a thin wire'
+        print('WIRE GUARD: sweep returned %d items against %d live (%s) - keeping the saved wire and rebuilding from it'
               % (len(items), _prev_items, ', '.join(SKIPPED_FEEDS) or 'no skip list'), file=sys.stderr)
-        raise SystemExit(9)
+        WIRE_FALLBACK.append(True)
+    else:
+        save_recent(items)
     older = merge_archive(items)
     load_rules()
     apply_editorial(items, older)
@@ -1701,6 +1707,7 @@ def main():
              'newest': iso(items[0]['dt']) if items else '',
              'feeds': feed_health, 'quiet_feeds': sorted(quiet),
              'skipped_feeds': list(SKIPPED_FEEDS),
+             'wire_fallback': bool(WIRE_FALLBACK),
              # صف الخبر: رابط الخبر الأصلي للتحرير، وبلا عنوان أو اسم جهة من غيرنا
              'wire': [{'slug': i.get('slug'), 'section': i.get('section'), 'dt': iso(i['dt']),
                        'title': i.get('headline') or '',
