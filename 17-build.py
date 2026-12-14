@@ -1972,7 +1972,7 @@ def main():
                 else:
                     _inner = ('<div class="pgrid pgrid--3">'
                               + ''.join(R.p_item(x) for x in _seg) + '</div>')
-                sbody += R.p_band('a', _inner, gray=(_bn % 2 == 1))
+                sbody += R.p_band('a', '<div class="pblock"><div class="pcard">' + _inner + '</div></div>', gray=(_bn % 2 == 1))
                 _bi += 5
                 _bn += 1
             if not lst:
