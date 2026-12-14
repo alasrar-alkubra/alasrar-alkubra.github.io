@@ -1942,7 +1942,7 @@ def main():
     write('urgent/index.html', R.page('عاجل — ' + R.SITE['agency'], 'أحدث ما نشرته الأسرار خلال الساعات الماضية.', '/urgent/', fbody, NOW, sections, 'urgent'))
 
     # الأقسام
-    PER = 20
+    PER = 40
     for slug, name in R.NAV:
         lst = egypt_items(shown) if slug == 'misr' else sections.get(slug, [])
         _ed = next((i for i in items if ('section:' + slug) in (i.get('ed_slots') or [])), None)
