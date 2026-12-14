@@ -13,6 +13,9 @@ permissions:
 # Pages deploy must not hold up builds or swallow scheduled fires.
 jobs:
   build:
+    concurrency:
+      group: refresh-build
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     outputs:
       changed: ${{ steps.diff.outputs.changed }}
