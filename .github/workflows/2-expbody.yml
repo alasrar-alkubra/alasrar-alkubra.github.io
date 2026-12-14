@@ -1,0 +1,28 @@
+name: expbody
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - run: |
+        python3 - <<'PYX'
+        p='17-build.py'
+        s=open(p,encoding='utf-8').read()
+        a="'body': [str(x).strip() for x in _body if str(x).strip()][:6],"
+        b="'body': [str(x).strip() for x in _b if str(x).strip()][:6],"
+        assert s.count(a)==1, ('a', s.count(a))
+        assert s.count(b)==1, ('b', s.count(b))
+        s=s.replace(a,"'body': [str(x).strip() for x in _body if str(x).strip()][:40],")
+        s=s.replace(b,"'body': [str(x).strip() for x in _b if str(x).strip()][:40],")
+        open(p,'w',encoding='utf-8').write(s)
+        import py_compile; py_compile.compile(p,doraise=True)
+        print('BODY CAP PATCH OK')
+        PYX
+        git config user.name bot
+        git config user.email bot@example.com
+        git add 17-build.py
+        git commit -m "editions: keep the whole body, not the first six paragraphs" || true
+        git push
