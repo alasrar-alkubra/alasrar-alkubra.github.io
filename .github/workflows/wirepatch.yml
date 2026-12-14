@@ -31,14 +31,6 @@ jobs:
           )
           s=s.replace(anchor, anchor+guard,1)
           open(p,'w',encoding='utf-8').write(s)
-          q='.github/workflows/refresh.yml'; t=open(q,encoding='utf-8').read()
-          old="permissions:\n  contents: write"
-          new=("# Harvest concurrency: two sweeps must never run at once, they starve each other's budget.\n"
-               "concurrency:\n  group: refresh-wire-harvest\n  cancel-in-progress: false\n"
-               "permissions:\n  contents: write")
-          assert t.count(old)==1 and 'refresh-wire-harvest' not in t
-          t=t.replace(old,new,1)
-          open(q,'w',encoding='utf-8').write(t)
           print('patched')
           PY
           python3 -m py_compile 17-build.py
