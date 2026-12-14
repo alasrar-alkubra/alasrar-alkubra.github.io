@@ -668,7 +668,7 @@ def load_editorial():
                          'standfirst': str(e.get('standfirst') or '').strip(),
                          'label': str(e.get('label') or '').strip(),
                          'position': str(e.get('position') or '').strip(),
-                         'body': [str(x).strip() for x in _body if str(x).strip()][:6],
+                         'body': [str(x).strip() for x in _body if str(x).strip()][:40],
                          'authored': bool(e.get('authored')),
                          'updated_at': str(e.get('updated_at') or '').strip(),
                          'section': str(e.get('section') or '').strip()})
@@ -729,7 +729,7 @@ def load_editorial():
                                   'standfirst': str(e.get('standfirst') or '').strip(),
                                   'label': str(e.get('label') or '').strip(),
                                   'position': str(e.get('position') or '').strip(),
-                                  'body': [str(x).strip() for x in _b if str(x).strip()][:6],
+                                  'body': [str(x).strip() for x in _b if str(x).strip()][:40],
                                   'authored': bool(e.get('authored')),
                                   'updated_at': str(e.get('updated_at') or '').strip(),
                                   'section': str(e.get('section') or '').strip()})
