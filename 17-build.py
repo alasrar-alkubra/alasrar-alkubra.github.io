@@ -1163,6 +1163,15 @@ def explain_for(it):
         return None
 
 
+def explain_thumb_for(it):
+    """مصغّرة البطاقة: تُستخدم إن وُجدت، وإلا فالبطاقة المصمّمة - لا الصورة الكاملة."""
+    _full = explain_for(it)
+    if not _full:
+        return None
+    _t = _full[:-4] + '-thumb.png'
+    return _t if os.path.exists(os.path.join(ROOT, _t.lstrip('/'))) else None
+
+
 def set_lead_image(it):
     """الخبر الأول: صورته هو أولًا، ثم إطار بديل بالمطابقة نفسها. لا إطار يعارض الخبر."""
     if it is None:
@@ -1179,7 +1188,8 @@ def set_lead_image(it):
     if PHOTO_PICK is not None:
         _exp = explain_for(it)
         if _exp:
-            it['image'] = _exp
+            it['page_image'] = _exp
+            it['image'] = explain_thumb_for(it)
             it['img_local'] = True
             it['img_illustrative'] = True
             it['img_caption'] = 'صورة توضيحية'
@@ -1231,7 +1241,8 @@ def apply_images(seq):
             # المكتبة موجودة وقالت «بطاقة»: الصورة التوضيحية إن وُجدت، وإلا البطاقة.
             _exp = explain_for(it)
             if _exp:
-                it['image'] = _exp
+                it['page_image'] = _exp
+                it['image'] = explain_thumb_for(it)
                 it['img_local'] = True
                 it['img_illustrative'] = True
                 it['img_caption'] = 'صورة توضيحية'
@@ -1263,7 +1274,7 @@ def front_images(seq):
         if not _pk:
             _exp = explain_for(it)
             if _exp:
-                it['front_image'] = _exp
+                it['front_image'] = explain_thumb_for(it)
                 it['front_caption'] = 'صورة توضيحية'
             continue
         used.add(_pk.get('id'))

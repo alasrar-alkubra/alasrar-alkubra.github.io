@@ -252,11 +252,11 @@ def article_banner(it):
 
 def article_figure(it, now=None):
     """صورة الخبر نفسها أعلى صفحة المادة، مع سطر الإسناد إلى الجهة التي نشرتها."""
-    if not it.get('image'):
+    if not (it.get('page_image') or it.get('image')):
         return ''
     _alt = 'صورة توضيحية' if it.get('img_illustrative') else (it.get('img_caption') or '')
     return ('<figure class="lead-fig art-fig" style="margin:0 0 16px"><img src="%s" alt="%s" width="800" height="450" loading="eager" '
-            'referrerpolicy="no-referrer">%s</figure>' % (e(it['image']), e(_alt), caption(it)))
+            'referrerpolicy="no-referrer">%s</figure>' % (e(it.get('page_image') or it['image']), e(_alt), caption(it)))
 
 
 def lead_block(it, now, fresh=True):
@@ -310,8 +310,8 @@ def hero(items, now):
     slides = []
     for n, it in enumerate(items):
         cover = False
-        if it.get('image'):
-            media = (f'<img src="{e(it["image"])}" alt="" width="800" height="450" loading="{"eager" if n == 0 else "lazy"}" '
+        if it.get('page_image') or it.get('image'):
+            media = (f'<img src="{e(it.get("page_image") or it["image"])}" alt="" width="800" height="450" loading="{"eager" if n == 0 else "lazy"}" '
                      f'referrerpolicy="no-referrer">')
         elif it['kind'] == 'video' and it.get('video_id'):
             media = (f'<img src="https://i.ytimg.com/vi/{it["video_id"]}/hqdefault.jpg" alt="" width="800" height="450" '
@@ -651,13 +651,13 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
     out.append('<h1 class="ph1">%s</h1>' % e(it['headline']))
     if it.get('standfirst'):
         out.append('<p class="pdek">%s</p>' % e(it['standfirst']))
-    if it.get('image'):
+    if it.get('page_image') or it.get('image'):
         cap = (it.get('img_caption') or '').strip()
         cred = (it.get('img_credit') or '').strip()
         capt = ' · '.join(x for x in (cap, cred) if x)
         out.append('<figure class="pfig"><img src="%s" alt="%s" width="728" height="410" loading="eager" '
                    'referrerpolicy="no-referrer"><figcaption class="pfig-cap"><span class="pfig-cat">%s</span>'
-                   '%s</figcaption></figure>' % (e(it['image']), e(cap or 'صورة توضيحية'), e(sec), e(capt)))
+                   '%s</figcaption></figure>' % (e(it.get('page_image') or it['image']), e(cap or 'صورة توضيحية'), e(sec), e(capt)))
     out.append('<div class="pbyline">'
                '<span class="pby-a">%sهيئة تحرير الأسرار</span>'
                '<span class="pby-d">%s<time datetime="%s">%s — %s</time></span>'
