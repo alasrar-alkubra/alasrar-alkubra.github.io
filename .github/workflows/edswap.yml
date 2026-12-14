@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: edswap
   cancel-in-progress: true
@@ -27,11 +28,14 @@ jobs:
           rm -f "$src"
           git add -A content
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git commit -q -m "edition: 85 entries in place"
+          git commit -q -m "edition in place"
           for i in $(seq 1 20); do
             git fetch -q origin main
-            if git push origin HEAD:main; then echo PUSHED; exit 0; fi
+            if git push origin HEAD:main; then echo PUSHED; break; fi
             git rebase origin/main >/dev/null 2>&1 || { git rebase --abort >/dev/null 2>&1 || true; }
             sleep 5
           done
-          echo "push failed"; exit 1
+      - name: kick the build
+        run: gh workflow run refresh.yml --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
