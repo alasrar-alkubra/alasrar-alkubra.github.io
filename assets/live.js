@@ -82,93 +82,6 @@
     (document.head || document.documentElement).appendChild(st);
   }
 
-
-  /* بطاقات الوارد: تُدرج في أول شبكة في الصفحة وفي شبكة القسم المطابق،
-     بنفس ترميز بطاقات الموقع، بلا صورة (لا ننسخ صور غيرنا) وباسم المصدر ووقته. */
-  var SEC_AR = {misr:'مصر', arabi:'عربي', alami:'عالمي', iqtisad:'اقتصاد', siyasa:'سياسة',
-    riyada:'رياضة', teknologia:'تكنولوجيا', sihha:'صحة', tarikh:'تاريخ وجغرافيا',
-    mohafazat:'محافظات', hawadeth:'حوادث', fan:'فن', akhbar:'أحدث الأخبار'};
-
-  function cardEl(it, grid) {
-    var square = !/pgrid--2/.test(grid.className);
-    var a = document.createElement('a');
-    a.href = it.url;
-    a.target = '_blank';
-    a.rel = 'noopener nofollow';
-    var img = document.createElement('span');
-    img.className = 'pimg ' + (square ? 'pimg--sq' : 'pimg--16x9') + ' pimg--none';
-    var inner = document.createElement('span');
-    inner.className = 'pimg-c';
-    var lg = document.createElement('img');
-    lg.className = 'pimg-c-m';
-    lg.src = '/assets/10-al-asrar-logo-phone-3x.png';
-    lg.alt = '';
-    lg.width = 54; lg.height = 26;
-    var lab = document.createElement('span');
-    lab.className = 'pimg-c-s';
-    lab.textContent = 'وارد الآن';
-    inner.appendChild(lg);
-    inner.appendChild(lab);
-    img.appendChild(inner);
-    var txt = document.createElement('div');
-    txt.className = 'ptxt';
-    var h = document.createElement('h3');
-    h.textContent = it.title;
-    var meta = document.createElement('div');
-    meta.className = 'pmeta';
-    var chip = document.createElement('span');
-    chip.className = 'pchip';
-    chip.textContent = it.source;
-    var t = document.createElement('time');
-    t.setAttribute('datetime', it.dt);
-    t.textContent = clock(Date.parse(it.dt));
-    meta.appendChild(chip);
-    meta.appendChild(t);
-    txt.appendChild(h);
-    txt.appendChild(meta);
-    a.appendChild(img);
-    a.appendChild(txt);
-    var art = document.createElement('article');
-    art.className = (grid.querySelector('.pcarditem') ? 'pcarditem' : 'pitem') + ' live-card';
-    art.setAttribute('data-live', '1');
-    art.appendChild(a);
-    return art;
-  }
-
-  function clearCards() {
-    var old = main.querySelectorAll('[data-live="1"]');
-    for (var i = old.length - 1; i >= 0; i--) {
-      if (old[i].parentNode) old[i].parentNode.removeChild(old[i]);
-    }
-  }
-
-  function cards(items) {
-    clearCards();
-    if (!items.length) return;
-    var grids = main.querySelectorAll('.pgrid');
-    if (!grids.length) return;
-    var front = grids[0], inFront = 0;
-    for (var i = 0; i < items.length; i++) {
-      var it = items[i];
-      var name = SEC_AR[it.section];
-      var target = null;
-      if (name) {
-        for (var g = 0; g < grids.length; g++) {
-          var band = grids[g].closest ? grids[g].closest('section') : null;
-          if (!band) continue;
-          var chip = band.querySelector('.pchip');
-          if (!chip || chip.textContent.trim() !== name) continue;
-          if (band.querySelector('[data-live="1"]')) { target = null; break; }
-          target = grids[g];
-          break;
-        }
-      }
-      if (target) { target.insertBefore(cardEl(it, target), target.firstChild); continue; }
-      /* قسمه لا شبكة له في هذه الصفحة، أو بلا قسم: أول شبكة، وبطاقتان على الأكثر */
-      if (inFront < 2) { front.insertBefore(cardEl(it, front), front.firstChild); inFront++; }
-    }
-  }
-
   function paint(items) {
     if (!items.length) { if (band) { band.parentNode.removeChild(band); band = null; } return; }
     style();
@@ -230,7 +143,7 @@
     }).then(function (data) {
       clearTimeout(timer);
       fails = 0;
-      if (!data || !data.items || !data.items.length) { paint([]); clearCards(); return; }
+      if (!data || !data.items || !data.items.length) { paint([]); return; }
       var seen = onPage(), out = [], used = {};
       for (var i = 0; i < data.items.length; i++) {
         var it = data.items[i];
@@ -245,12 +158,11 @@
       shown = out;
       paint(out);
       pushTicker(out.slice(0, MAX_TICKER));
-      cards(out);
     }).catch(function () {
       clearTimeout(timer);
       fails += 1;
       /* النقطة سقطت: نُبقي ما ظهر، ونقلّل المحاولات بدل أن نضربها كل دقيقة */
-      if (fails >= 3) { if (band) { band.parentNode.removeChild(band); band = null; } clearCards(); }
+      if (fails >= 3) { if (band) { band.parentNode.removeChild(band); band = null; } }
     }).then(function () { busy = false; });
   }
 
