@@ -1,0 +1,35 @@
+name: livejs2
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: restore the correct live.js and drop the strays
+        run: |
+          cd assets
+          ls -la | grep -E 'live|app' || true
+          p=$(ls *live-c28cbf29.js 2>/dev/null | head -1)
+          echo "source=$p"
+          if [ -z "$p" ]; then echo "source missing"; exit 1; fi
+          cp "$p" live.js
+          git rm -q "$p"
+          for f in *live-70c5113a.js *live.js.1 4-live.js 1-live.js; do
+            [ -f "$f" ] && [ "$f" != "live.js" ] && git rm -q "$f" || true
+          done
+          wc -c live.js
+          cd ..
+          git config user.name wire-bot
+          git config user.email actions@users.noreply.github.com
+          git add -A
+          git commit -q -m "live: restore the phone band build, drop the upload strays"
+          for i in $(seq 1 20); do
+            git fetch -q origin main
+            if git push origin HEAD:main; then echo PUSHED; exit 0; fi
+            git rebase origin/main >/dev/null 2>&1 || { git rebase --abort >/dev/null 2>&1 || true; }
+            sleep 5
+          done
+          echo "push failed"; exit 1
