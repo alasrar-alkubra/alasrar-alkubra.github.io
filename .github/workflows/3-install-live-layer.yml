@@ -1,0 +1,62 @@
+name: install-live-layer
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: install-live-layer
+  cancel-in-progress: false
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: install live.js and patch app.js
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          changed=0
+          for f in *live-70c5113a* assets/*live-70c5113a*; do
+            if [ -f "$f" ]; then
+              cp "$f" assets/live.js
+              rm -f "$f"
+              changed=1
+            fi
+          done
+          for f in *app-cb0ce746* assets/*app-cb0ce746*; do
+            if [ -f "$f" ]; then
+              if [ "$(git hash-object assets/app.js)" = "58a8e06110ef3d2e2d2c08258eaba12297f4b22c" ]; then
+                cp "$f" assets/app.js
+                echo "app.js matched the expected blob: replaced with the delivered file"
+              else
+                cat >> assets/app.js <<'BLOCK'
+
+/* الوارد الآن: طبقة تحديث لحظي من نقطة خارجية، تُحمّل وحدها ولا تعطّل الصفحة إن غابت */
+(function () {
+  if (document.getElementById('live-layer')) return;
+  var s = document.createElement('script');
+  s.id = 'live-layer';
+  s.src = '/assets/live.js?v=1';
+  s.defer = true;
+  (document.head || document.documentElement).appendChild(s);
+})();
+BLOCK
+                echo "app.js had moved: appended the loader block instead"
+              fi
+              rm -f "$f"
+              changed=1
+            fi
+          done
+          if [ "$changed" = "0" ]; then
+            echo "nothing to install"
+            exit 0
+          fi
+          node --check assets/live.js
+          node --check assets/app.js
+          wc -c assets/live.js assets/app.js
+          git config user.name "alasrar-site-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A assets
+          git commit -m "assets: add the live news layer (live.js) and load it from app.js"
+          git push
