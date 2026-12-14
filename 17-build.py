@@ -137,7 +137,7 @@ PER_FEED_CAP = 40
 
 # ميزانية سحب المصادر: بعدها لا نبدأ مصدرًا جديدًا، ونبني بما وصل،
 # حتى لا يتجاوز البناء وقته بسبب مصدر بطيء. المصدر نفسه يبقى بمهلة 25 ثانية.
-WIRE_BUDGET = 240
+WIRE_BUDGET = 300
 SKIPPED_FEEDS = []
 GN_DROPPED = []  # صفوف وصلت برابط جوجل ولم نُدخلها
 
@@ -1615,7 +1615,7 @@ def main():
         _prev_items = int(_prev_state.get('items') or 0)
     except Exception:
         _prev_items = 0
-    if _prev_items and len(items) < 0.7 * _prev_items:
+    if _prev_items and SKIPPED_FEEDS and len(items) < 0.7 * _prev_items:
         print('WIRE GUARD: sweep returned %d items against %d live (%s) - keeping the saved wire and rebuilding from it'
               % (len(items), _prev_items, ', '.join(SKIPPED_FEEDS) or 'no skip list'), file=sys.stderr)
         WIRE_FALLBACK.append(True)
