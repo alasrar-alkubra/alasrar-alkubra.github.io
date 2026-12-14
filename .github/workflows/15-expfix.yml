@@ -1,0 +1,21 @@
+name: expfix
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - run: |
+        cd assets/explain
+        for f in [0-9]*-*.png; do
+          [ -e "$f" ] || continue
+          t=$(printf '%s' "$f" | sed -E 's/^[0-9]+-//; s/-[0-9a-f]{8}\.png$/.png/')
+          echo "$f -> $t"
+          git mv "$f" "$t"
+        done
+        git config user.name bot
+        git config user.email bot@example.com
+        git commit -m "explain: exact filenames" || true
+        git push
