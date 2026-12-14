@@ -662,12 +662,30 @@ def load_editorial():
         saved = sd.get('entries') if isinstance(sd, dict) else sd
     except Exception:
         saved = []
+    _retire = set()
+    for _e in entries:
+        try:
+            _r = _e.get('retire')
+            if isinstance(_r, list):
+                for _x in _r:
+                    _x = str(_x or '').strip()
+                    if _x:
+                        _retire.add(_x)
+            else:
+                _x = str(_r or '').strip()
+                if _x:
+                    _retire.add(_x)
+        except Exception:
+            continue
+    _retire -= set(r['slug'] for r in rows)
     incoming_keys = set((r['slot'], r['slug']) for r in rows)
     for e in saved or []:
         try:
             slot = str(e.get('slot') or '').strip()
             _slug = str(e.get('slug') or '').strip()
             if not slot or not _slug or (slot, _slug) in incoming_keys:
+                continue
+            if _slug in _retire:
                 continue
             incoming_keys.add((slot, _slug))
             if slot not in order:
