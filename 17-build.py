@@ -1961,10 +1961,13 @@ def main():
             while _bi < len(_ch):
                 _seg = _ch[_bi:_bi + 5]
                 if _bn == 0:
-                    _inner = '<div class="pgrid pgrid--1">' + R.p_lead(_seg[0]) + '</div>'
                     if len(_seg) > 1:
-                        _inner += ('<div class="pgrid pgrid--2 pgrid--mt">'
-                                   + ''.join(R.p_item(x) for x in _seg[1:]) + '</div>')
+                        _inner = ('<div class="pgrid pgrid--2">' + R.p_card(_seg[0]) + R.p_card(_seg[1]) + '</div>')
+                    else:
+                        _inner = '<div class="pgrid pgrid--1">' + R.p_card(_seg[0]) + '</div>'
+                    if len(_seg) > 2:
+                        _inner += ('<div class="pgrid pgrid--3 pgrid--mt">'
+                                   + ''.join(R.p_item(x) for x in _seg[2:]) + '</div>')
                 elif len(_seg) >= 5:
                     _inner = ('<div class="pgrid pgrid--2">' + R.p_card(_seg[0]) + R.p_card(_seg[1]) + '</div>'
                               + '<div class="pgrid pgrid--3 pgrid--mt">'
