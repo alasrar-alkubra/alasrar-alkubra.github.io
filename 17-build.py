@@ -1955,11 +1955,26 @@ def main():
             path = '/section/%s/' % slug if pnum == 1 else '/section/%s/page/%d/' % (slug, pnum)
             sbody = (f'<div class="section-head"><h1>{e(name)}</h1>'
                      f'<p class="sec-desc">{e(desc)}</p></div>')
-            rest = chunk
-            if pnum == 1 and chunk:
-                sbody += R.lead_block(chunk[0], NOW, chunk[0]['dt'] >= fresh_cut)
-                rest = chunk[1:]
-            sbody += '<ul class="wire">' + ''.join(R.item_li(i, NOW, i['dt'] >= fresh_cut) for i in rest) + '</ul>'
+            _bi = 0
+            _bn = 0
+            _ch = list(chunk)
+            while _bi < len(_ch):
+                _seg = _ch[_bi:_bi + 5]
+                if _bn == 0:
+                    _inner = '<div class="pgrid pgrid--1">' + R.p_lead(_seg[0]) + '</div>'
+                    if len(_seg) > 1:
+                        _inner += ('<div class="pgrid pgrid--2 pgrid--mt">'
+                                   + ''.join(R.p_item(x) for x in _seg[1:]) + '</div>')
+                elif len(_seg) >= 5:
+                    _inner = ('<div class="pgrid pgrid--2">' + R.p_card(_seg[0]) + R.p_card(_seg[1]) + '</div>'
+                              + '<div class="pgrid pgrid--3 pgrid--mt">'
+                              + ''.join(R.p_item(x) for x in _seg[2:]) + '</div>')
+                else:
+                    _inner = ('<div class="pgrid pgrid--3">'
+                              + ''.join(R.p_item(x) for x in _seg) + '</div>')
+                sbody += R.p_band('a', _inner, gray=(_bn % 2 == 1))
+                _bi += 5
+                _bn += 1
             if not lst:
                 sbody += ('<p class="note">لا توجد مواد منشورة في هذا القسم الآن. القسم يبقى مفتوحًا، '
                           'ويُملأ أول ما يصل خبر يستحق النشر فيه.</p>')
