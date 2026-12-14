@@ -1579,7 +1579,7 @@ def main():
     # الأحدث أولًا دائمًا: الشريط وصفحة «عاجل» تقرآن هذه القائمة كما هي
     fresh = sorted([i for i in shown if i['dt'] >= fresh_cut], key=lambda x: x['dt'], reverse=True)
     # بصمة المحتوى: لا ننشر إلا إذا تغيّر الخبر فعلاً
-    srcs = ['build.py', '17-build.py', 'gen/data.py', 'gen/render.py', 'assets/style.css', 'assets/asrar-cards.css', 'assets/app.js', 'content/img-library.json',
+    srcs = ['build.py', '17-build.py', 'gen/data.py', 'gen/render.py', 'assets/style.css', 'assets/asrar-cards.css', 'assets/parity.css', 'assets/app.js', 'content/img-library.json',
             'content/pages.json', 'content/curated.json', 'content/redirects.json', 'content/slug-aliases.json']
     files_sig = ''.join(hashlib.sha1(open(os.path.join(ROOT, f), 'rb').read()).hexdigest() for f in srcs if os.path.exists(os.path.join(ROOT, f)))
     wire_sig = '|'.join(f"{i['id']}:{iso(i['dt'])}" for i in items) + '|n%d' % len(older)
@@ -1801,6 +1801,7 @@ def main():
     # خانة الترويسة البيتية: أحدث مادة خاصة، وإلا تعريف بالوكالة
     R.HOUSE['lead'] = excl[0] if excl else None
     R.HOUSE['kicker'] = excl_title
+    _vids = [i for i in items if i['kind'] == 'video' and i.get('video_id')][:6]
     body = R.urgent_strip(ticker, NOW)
     body += R.p_hero(hero_items, secondary, vid=_vid_item, most=most)
     _kinds = ['a', 'b', 'c', 'd']
@@ -1828,6 +1829,9 @@ def main():
         else:
             body += R.p_band(kind, R.p_block(slug, title, kind, picks), gray=(kind == 'a'))
         _band += 1
+        # شريط الفيديو بعد أول شريط قسم: قناة الأسرار حاضرة في الصفحة الأولى
+        if _band == 1 and _vids:
+            body += R.p_video_band(_vids)
     if _pending_c is not None:
         body += R.p_band('c', _pending_c, gray=(_band % 2 == 0))
     _vid = next((i for i in shown if i['kind'] == 'video' and i.get('image')), None)
@@ -1894,8 +1898,9 @@ def main():
 
     # صفحات المواد
     for it in items + older:
-        if EDITORIAL_ONLY and not it.get('edited'):
-            # خبر لم نكتبه: لا صفحة له على الموقع إطلاقًا، فلا رابط يفتحه قارئ
+        if EDITORIAL_ONLY and not it.get('edited') and it.get('kind') != 'video':
+            # خبر لم نكتبه: لا صفحة له على الموقع إطلاقًا، فلا رابط يفتحه قارئ.
+            # الفيديو استثناء: مادة من إنتاج الوكالة، وصفحتها مشغّل ومصدرها قناتنا.
             continue
         rel_items = [x for x in sections.get(it['section'], []) if x['id'] != it['id']][:3]
         # الأكثر مشاهدة: أكثر المواد تداولًا، ويُكمَّل بأحدث مواد القسم حتى ثماني مواد
@@ -1953,7 +1958,7 @@ def main():
 
     # روابط قديمة: تحويل دائم إلى الرابط الثابت للخبر
     written = {it['slug'] for it in items + older
-               if (not EDITORIAL_ONLY) or it.get('edited')}
+               if (not EDITORIAL_ONLY) or it.get('edited') or it.get('kind') == 'video'}
     for _sid, _rec in load_archive().items():
         _slug = _rec.get('slug')
         if _slug not in written:
@@ -2046,7 +2051,7 @@ def main():
     urls += [('/section/%s/' % s, NOW, 'hourly', '0.8') for s in sections]
     _su = {}
     for _it in items + older:
-        if _it.get('edited') and _it['slug'] not in _su:
+        if (_it.get('edited') or _it.get('kind') == 'video') and _it['slug'] not in _su:
             _su[_it['slug']] = _it
     urls += [('/news/%s/' % _it['slug'], _it['dt'], 'daily', '0.7') for _it in _su.values()]
     urls += [('/about/', NOW, 'monthly', '0.5'), ('/standards/', NOW, 'monthly', '0.5'),

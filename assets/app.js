@@ -204,3 +204,45 @@ initHero();
   window.addEventListener('online', check);
   setTimeout(check, 20000);
 })();
+
+/* شريط «عاجل»: يمشي وحده بدل أن يبقى سطرًا ساكنًا. اللمس يوقفه، ويُستأنف وحده.
+   يتحمّل استبدال محتوى #main عند التحديث الحيّ: يعيد الربط حين يتغيّر العنصر. */
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cur = null, w1 = 0, paused = false, idle = 0, rtl = true, last = 0;
+
+  function setup(t) {
+    if (t.dataset.mq) return;
+    var items = [].slice.call(t.querySelectorAll('a:not(.tk-all)'));
+    if (!items.length) return;
+    t.dataset.mq = '1';
+    var all = t.querySelector('.tk-all');
+    var html = items.map(function (a) { return a.outerHTML; }).join('');
+    if (all) all.insertAdjacentHTML('beforebegin', html);
+    else t.insertAdjacentHTML('beforeend', html);
+    w1 = items.reduce(function (s, a) { return s + a.getBoundingClientRect().width; }, 0);
+    t.addEventListener('pointerenter', function () { paused = true; });
+    t.addEventListener('pointerleave', function () { paused = false; idle = 0; });
+    t.addEventListener('pointerdown', function () { paused = true; idle = Date.now(); });
+    t.addEventListener('touchstart', function () { paused = true; idle = Date.now(); }, { passive: true });
+  }
+
+  function tick(ts) {
+    var t = document.querySelector('.tk-track');
+    if (t !== cur) {
+      cur = t;
+      if (t) { rtl = getComputedStyle(t).direction === 'rtl'; w1 = 0; setup(t); }
+    }
+    if (!last) last = ts;
+    var d = Math.min(48, ts - last); last = ts;
+    if (t && w1 > 0) {
+      if (paused && idle && Date.now() - idle > 5000) { paused = false; idle = 0; }
+      if (!paused) {
+        if (rtl) { t.scrollLeft -= d * 0.035; if (t.scrollLeft <= -w1) t.scrollLeft += w1; }
+        else { t.scrollLeft += d * 0.035; if (t.scrollLeft >= w1) t.scrollLeft -= w1; }
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();

@@ -295,7 +295,11 @@ def urgent_strip(items, now):
     if not items:
         return ''
     rows = ''.join(f'<a href="/news/{i["slug"]}/"><time>{clock(i["dt"])}</time>{e(i["headline"])}</a><span class="tk-sep">•</span>' for i in items)
-    return (f'<div class="ticker" aria-label="عاجل"><span class="tag">عاجل</span>'
+    # «عاجل» لا تُكتب إلا إذا كان في الشريط مادة عمرها ساعة ونصف أو أقل؛
+    # وإلا فالشريط آخر الأخبار، ويقول ذلك في تسميته.
+    _brk = any((now - i['dt']).total_seconds() <= 90 * 60 for i in items)
+    _lab = 'عاجل' if _brk else 'آخر الأخبار'
+    return (f'<div class="ticker" aria-label="{_lab}"><span class="tag">{_lab}</span>'
             f'<div class="tk-track">{rows}<a class="tk-all" href="/urgent/">كل العاجل</a></div></div>')
 
 
@@ -499,7 +503,12 @@ def p_media(it, kind='16x9'):
     if src:
         return ('<span class="%s"><img src="%s" alt="" loading="lazy" width="800" height="450" '
                 'referrerpolicy="no-referrer"></span>' % (cls, e(src)))
-    return '<span class="%s pimg--none"></span>' % cls
+    # بلا صورة: بطاقة مصمّمة تحمل ختم الأسرار واسم القسم.
+    # المربع الفارغ كان يُقرأ كصورة معطوبة، والبطاقة تُقرأ كتصميم.
+    return ('<span class="%s pimg--none" data-section="%s"><span class="pimg-c">'
+            '<img class="pimg-c-m" src="%s" alt="" width="56" height="27" loading="lazy">'
+            '<span class="pimg-c-s">%s</span></span></span>'
+            % (cls, e(it['section']), TC_MARK, e(secname(it))))
 
 
 def p_meta(it):
@@ -554,6 +563,25 @@ def p_block(slug, title, kind, items):
 def p_band(kind, inner, gray=False):
     cls = 'pband pband--gray' if gray else 'pband pband--plain'
     return '<section class="%s"><div class="pwrap">%s</div></section>' % (cls, inner)
+
+
+def p_video_band(vids, limit=6):
+    """شريط الفيديو: مواد قناة الأسرار نفسها، بمصغّرات يوتيوب الحقيقية ووقت النشر.
+    كل بطاقة تفتح صفحة الفيديو على الموقع، وفيها مشغّل ومصدره القناة."""
+    vids = [v for v in (vids or []) if v.get('video_id')][:limit]
+    if not vids:
+        return ''
+    cards = ''.join(
+        '<li><a href="/news/%s/">'
+        '<span class="pv-th"><img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" alt="" width="480" '
+        'height="360" loading="lazy" referrerpolicy="no-referrer"><span class="pv-play" aria-hidden="true"></span></span>'
+        '<span class="pv-h">%s</span><time datetime="%s">%s</time></a></li>'
+        % (v['slug'], v['video_id'], e(v['headline']), iso(v['dt']), clock(v['dt'])) for v in vids)
+    return ('<section class="pband pband--plain pvband"><div class="pwrap"><div class="pblock">'
+            '<div class="pblock-t"><h2><a href="%s" rel="noopener">فيديو · قناة الأسرار</a></h2></div>'
+            '<ul class="pvrow">%s</ul>'
+            '<a class="pmore" href="%s" rel="noopener"><span>القناة على يوتيوب</span></a>'
+            '</div></div></section>' % (YT_URL, cards, YT_URL))
 
 
 def p_side(vid, most):
@@ -657,6 +685,14 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
         if len(rel) > 1:
             out.append('<div class="prel-sm">' + ''.join(p_item(x) for x in rel[1:3]) + '</div>')
         out.append('</div></section>')
+    # على الهاتف يُخفى العمود الجانبي، فتصل المادة إلى نهايتها بلا شيء يقرأه القارئ بعده.
+    # هنا «الأكثر قراءة» ومدخل القسم، وهما مخفيان على الشاشة العريضة حيث العمود قائم.
+    if most:
+        out.append('<section class="pmob"><h2>الأكثر قراءة</h2><ol class="pmob-l">'
+                   + ''.join('<li><a href="/news/%s/">%s</a></li>' % (i['slug'], e(i['headline']))
+                             for i in most[:5]) + '</ol></section>')
+    out.append('<a class="pmore pmore--sec" href="/section/%s/"><span>المزيد من قسم %s</span></a>'
+               % (it['section'], e(SECNAME[it['section']])))
     out.append('</article><aside class="pside pside--story">')
     if most:
         out.append('<div class="pside-card"><h2>الأكثر مشاهدة</h2>'
