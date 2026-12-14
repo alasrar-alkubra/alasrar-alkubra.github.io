@@ -1,0 +1,36 @@
+name: retirepatch
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: retirepatch
+  cancel-in-progress: false
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: apply the retire-field patch and drop the stale breaking file
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          f=$(ls *patch_retire.py 2>/dev/null | head -1)
+          if [ -z "$f" ]; then echo "no patcher present, nothing to do"; exit 0; fi
+          python3 "$f"
+          python3 -m py_compile 17-build.py
+          rm -f "$f"
+          git rm -q -f content/breaking.new.json 2>/dev/null || echo "no breaking.new.json"
+          git rm -q .github/workflows/*retirepatch*.yml
+          git config user.name "alasrar-site-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "build: honour a retire field in the edition, and drop the stale breaking queue file"
+          for i in 1 2 3 4 5; do
+            if git push; then echo PUSHED; exit 0; fi
+            git fetch -q origin main
+            git rebase -q origin/main || { git rebase --abort || true; }
+            sleep 3
+          done
+          echo "push failed"; exit 1
