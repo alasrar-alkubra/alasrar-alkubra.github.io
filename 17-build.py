@@ -705,11 +705,15 @@ def load_editorial():
             continue
     _retire -= set(r['slug'] for r in rows)
     incoming_keys = set((r['slot'], r['slug']) for r in rows)
+    # Front is a single-row slot: an edition that names it replaces the saved lead outright.
+    _front_named = any(r['slot'] == 'front' for r in rows)
     for e in saved or []:
         try:
             slot = str(e.get('slot') or '').strip()
             _slug = str(e.get('slug') or '').strip()
             if not slot or not _slug or (slot, _slug) in incoming_keys:
+                continue
+            if _front_named and slot == 'front':
                 continue
             if _slug in _retire:
                 continue
