@@ -1625,6 +1625,15 @@ def main():
     else:
         save_recent(items)
     older = merge_archive(items)
+    # صفحة بُدّلت بصفحة أخرى للخبر نفسه (slug-aliases.json): لا تُبنى ولا تُعرض
+    try:
+        _gone = json.load(open(os.path.join(ROOT, 'content/slug-aliases.json'), encoding='utf-8'))
+        _gone = {k for k, v in _gone.items() if k and v and k != v}
+    except Exception:
+        _gone = set()
+    if _gone:
+        items = [i for i in items if (i.get('slug') or '') not in _gone]
+        older = [i for i in older if (i.get('slug') or '') not in _gone]
     load_rules()
     apply_editorial(items, older)
     if EDITORIAL_ONLY:
