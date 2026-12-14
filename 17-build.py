@@ -662,12 +662,14 @@ def load_editorial():
         saved = sd.get('entries') if isinstance(sd, dict) else sd
     except Exception:
         saved = []
-    incoming_slots = set(by_slot.keys())
+    incoming_keys = set((r['slot'], r['slug']) for r in rows)
     for e in saved or []:
         try:
             slot = str(e.get('slot') or '').strip()
-            if not slot or slot in incoming_slots:
+            _slug = str(e.get('slug') or '').strip()
+            if not slot or not _slug or (slot, _slug) in incoming_keys:
                 continue
+            incoming_keys.add((slot, _slug))
             if slot not in order:
                 order.append(slot)
                 by_slot[slot] = []
