@@ -137,7 +137,7 @@ PER_FEED_CAP = 40
 
 # ميزانية سحب المصادر: بعدها لا نبدأ مصدرًا جديدًا، ونبني بما وصل،
 # حتى لا يتجاوز البناء وقته بسبب مصدر بطيء. المصدر نفسه يبقى بمهلة 25 ثانية.
-WIRE_BUDGET = 90
+WIRE_BUDGET = 240
 SKIPPED_FEEDS = []
 GN_DROPPED = []  # صفوف وصلت برابط جوجل ولم نُدخلها
 
@@ -1563,6 +1563,16 @@ def main():
         print('image cache save failed', exc, file=sys.stderr)
     items = merge_recent(items)
     save_recent(items)
+    # Thin-sweep guard: a sweep that did not read all its feeds must not publish a thinner wire.
+    try:
+        _prev_state = json.loads(D.fetch(BASE + '/wire-state.json', timeout=12).decode('utf-8'))
+        _prev_items = int(_prev_state.get('items') or 0)
+    except Exception:
+        _prev_items = 0
+    if _prev_items and len(items) < 0.7 * _prev_items:
+        print('WIRE GUARD: sweep returned %d items against %d live (%s) - not publishing a thin wire'
+              % (len(items), _prev_items, ', '.join(SKIPPED_FEEDS) or 'no skip list'), file=sys.stderr)
+        raise SystemExit(9)
     older = merge_archive(items)
     load_rules()
     apply_editorial(items, older)
