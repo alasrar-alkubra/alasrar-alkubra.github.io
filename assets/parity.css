@@ -336,3 +336,7 @@
 @media (max-width:520px){.phero .hero-cover img{width:104px}.hero-cover{gap:10px}.hero-cover-s{font-size:12px}}
 @font-face{font-family:'NaskhAr';src:url('/assets/fonts/1-naskh400.woff2') format('woff2');font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFC}
 .pbody p{font-family:'NaskhAr',var(--sans)}
+.pimg--none.pimg--16x9{background:linear-gradient(135deg,#f8f2e2,#eee2c6);display:grid;place-items:center;border:1px solid #eadfc4}
+.pimg--none.pimg--16x9 .pimg-c{gap:10px}
+.pimg--none.pimg--16x9 .pimg-c-m{width:min(38%,190px);min-width:70px;opacity:1}
+.pimg--none.pimg--16x9 .pimg-c-s{font-size:clamp(13px,1.6vw,20px)}
