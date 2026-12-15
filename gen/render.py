@@ -513,7 +513,7 @@ def page(title, desc, path, body, now, sections, active, jsonld='', og_type='web
 def p_media(it, kind='16x9'):
     """صورة العنصر: صورة الخبر، أو إطار يوتيوب للفيديو، أو مربع هادئ بلا صورة."""
     cls = {'16x9': 'pimg pimg--16x9', 'sq': 'pimg pimg--sq', '43': 'pimg pimg--43'}[kind]
-    src = it.get('image')
+    src = None if _no_photo(it) else it.get('image')
     if not src and it.get('kind') == 'video' and it.get('video_id'):
         src = 'https://i.ytimg.com/vi/%s/hqdefault.jpg' % it['video_id']
     if src:
