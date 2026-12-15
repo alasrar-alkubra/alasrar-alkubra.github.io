@@ -2057,6 +2057,12 @@ def main():
                  '<a href="/corrections/">سجل التصحيحات</a>.</p>')
         # نصّنا وحده على الصفحة: لا نص جهة أخرى، ولا إسناد لها، ولا قائمة مصادر
         b = R.p_story(it, NOW, rel_items, _most, ar_tags(it), _note)
+        # صفحة بلا صورة حقيقية: البطاقة التوضيحية لهذا الخبر إن وُجدت، وإلا فلا صورة
+        if not it.get('page_image') and not it.get('image'):
+            _ex = explain_for(it)
+            if _ex:
+                it['page_image'] = _ex
+                it['img_caption'] = it.get('img_caption') or 'صورة توضيحية'
         if it['kind'] == 'video':
             img, og_w, og_h = ('https://i.ytimg.com/vi/%s/hqdefault.jpg' % it['video_id']), 480, 360
         elif (it.get('slug') or '') in PHOTO_RIGHTS and it.get('image'):
