@@ -631,7 +631,8 @@ def load_editorial():
             age = (NOW - g.astimezone(D.TZ)).total_seconds()
             if age > EDITORIAL_STALE_AFTER:
                 EDIT_STATE['state'] = 'stale'
-                return [e for e in (_saved_editorial() or []) if str(e.get('slot') or '') != 'front']
+                # الخبر الأول لا يسقط لأن الطبعة قديمة: صفحة بلا خبر أول أسوأ من خبر أول متأخر
+                return _saved_editorial()
             if age < -600:
                 EDIT_STATE['state'] = 'future'
                 return _saved_editorial()
