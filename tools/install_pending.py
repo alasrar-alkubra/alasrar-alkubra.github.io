@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""يطبّق كل حِمل معلّق في content/payloads/ في تشغيل واحد.
+
+- حِمل {"files": [...]}: يكتب الملفات (كاملة أو مقسّمة بـ part/of).
+- حِمل {"merge_frames": [...]}: يدمج إطارات في assets/fallback/index.json.
+- حِمل {"delete": [...]}: يحذف مسارات تحت content/payloads فقط (للتشذيب).
+- لا يُحذف حِمل إلا إذا كُتبت كل ملفاته أو كانت مطابقة أصلًا.
+- لا يُستبدل ملف بمحتوى حِمل أقدم منه في تاريخ الالتزامات.
+- الحِمل الفاشل يبقى مكانه، والتقرير في content/install-report.json.
+"""
+import base64, glob, json, os, subprocess, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PAYLOADS = os.path.join(ROOT, 'content', 'payloads')
+REPORT = os.path.join(ROOT, 'content', 'install-report.json')
+INDEX = os.path.join(ROOT, 'assets', 'fallback', 'index.json')
+
+
+def ctime(relpath):
+    try:
+        out = subprocess.run(['git', 'log', '-1', '--format=%ct', '--', relpath],
+                             cwd=ROOT, capture_output=True, text=True, timeout=30)
+        v = out.stdout.strip()
+        return int(v) if v else None
+    except Exception:
+        return None
+
+
+def merge_frames(entries):
+    if not os.path.exists(INDEX):
+        raise ValueError('index.json missing')
+    base = json.load(open(INDEX, encoding='utf-8'))
+    rows = base.get('frames') if isinstance(base, dict) else base
+    if not isinstance(rows, list):
+        raise ValueError('unexpected index shape')
+    key = lambda r: (r.get('id') or r.get('file'))
+    pos = {key(r): i for i, r in enumerate(rows)}
+    n = 0
+    for r in (entries or []):
+        k = key(r)
+        if not k:
+            continue
+        if k in pos:
+            if rows[pos[k]] != r:
+                rows[pos[k]] = r
+                n += 1
+        else:
+            rows.append(r)
+            pos[k] = len(rows) - 1
+            n += 1
+    if n:
+        json.dump(base, open(INDEX, 'w', encoding='utf-8'), ensure_ascii=False)
+    return n
+
+
+def decode_files(files):
+    groups = {}
+    for item in files:
+        target = str(item.get('path') or '').strip()
+        b64 = str(item.get('b64') or '').strip()
+        if not target or not b64:
+            raise ValueError('file entry missing path or data')
+        if target.startswith('/') or '..' in target.split('/'):
+            raise ValueError('refuse path %s' % target)
+        part = int(item.get('part') or 1)
+        of = int(item.get('of') or 1)
+        g = groups.setdefault(target, {'of': of, 'parts': {}})
+        g['parts'][part] = b64
+    blobs = {}
+    for target, g in groups.items():
+        have = sorted(g['parts'])
+        if have != list(range(1, g['of'] + 1)):
+            raise ValueError('waiting for parts of %s: %d of %d' % (target, len(have), g['of']))
+        blobs[target] = base64.b64decode(''.join(g['parts'][i] for i in have))
+    return blobs
+
+
+def apply_payload(path):
+    d = json.load(open(path, encoding='utf-8'))
+    if not isinstance(d, dict):
+        raise ValueError('payload is not an object')
+    files = d.get('files') or []
+    frames = d.get('merge_frames')
+    if not files and frames is None:
+        raise ValueError('payload has neither files nor merge_frames')
+    blobs = decode_files(files)
+    ptime = ctime(os.path.relpath(path, ROOT))
+    written, already, stale = [], [], []
+    for target, blob in blobs.items():
+        dest = os.path.join(ROOT, target)
+        if os.path.exists(dest) and open(dest, 'rb').read() == blob:
+            already.append(target)
+            continue
+        ttime = ctime(target)
+        if ttime is not None and ptime is not None and ttime >= ptime:
+            stale.append(target)
+            continue
+        os.makedirs(os.path.dirname(dest) or '.', exist_ok=True)
+        open(dest, 'wb').write(blob)
+        written.append(target)
+    if stale:
+        raise ValueError('older payload refused for: %s' % ', '.join(stale))
+    merged = 0
+    if frames is not None:
+        merged = merge_frames(frames)
+    return written, already, merged
+
+
+def prune(paths):
+    done = []
+    for p in paths or []:
+        rel = str(p or '').strip()
+        if not rel.startswith('content/payloads/') or not rel.endswith('.json') or '..' in rel:
+            raise ValueError('refuse delete %s' % rel)
+        full = os.path.join(ROOT, rel)
+        if os.path.exists(full):
+            os.remove(full)
+            done.append(rel)
+    return done
+
+
+def main():
+    paths = sorted(glob.glob(os.path.join(PAYLOADS, '*.json')))
+    applied, skipped, failed, pruned = [], [], [], []
+    for p in paths:
+        name = os.path.basename(p)
+        try:
+            d = json.load(open(p, encoding='utf-8'))
+            if isinstance(d, dict) and d.get('delete') and not d.get('files') and d.get('merge_frames') is None:
+                continue
+            written, already, merged = apply_payload(p)
+        except Exception as exc:
+            failed.append({'payload': name, 'error': str(exc)[:200]})
+            print('FAILED %s: %s' % (name, exc))
+            continue
+        os.remove(p)
+        applied.append({'payload': name, 'files': written, 'already': already, 'frames': merged})
+        print('applied %s (%d written, %d already, %d frames)' % (name, len(written), len(already), merged))
+    for p in paths:
+        name = os.path.basename(p)
+        if not os.path.exists(p):
+            continue
+        try:
+            d = json.load(open(p, encoding='utf-8'))
+            if not (isinstance(d, dict) and d.get('delete')):
+                continue
+            done = prune(d.get('delete'))
+        except Exception as exc:
+            failed.append({'payload': name, 'error': str(exc)[:200]})
+            print('FAILED %s: %s' % (name, exc))
+            continue
+        os.remove(p)
+        pruned.extend(done)
+        print('pruned %d via %s' % (len(done), name))
+    left = sorted(os.path.basename(x) for x in glob.glob(os.path.join(PAYLOADS, '*.json')))
+    json.dump({'applied': applied, 'failed': failed, 'pruned': pruned, 'pending_after': left},
+              open(REPORT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('applied %d, failed %d, pruned %d, pending after %d' % (len(applied), len(failed), len(pruned), len(left)))
+    for n in left:
+        print(' pending:', n)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
