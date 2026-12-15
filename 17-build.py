@@ -601,6 +601,23 @@ def refresh_archive_bodies(items):
             continue
         _hit = by_slug.get(it.get('slug') or '')
         if not _hit:
+            # خانة كتبها المحرر لخبر لم يدخل الموجة ولا الأرشيف: تُثبَّت في الأرشيف
+            # وإلا اختفت صفحتها مع أول طبعة تالية تستبدل content/editorial.json
+            if not it.get('authored'):
+                continue
+            _sid = 'a' + hashlib.sha1((it.get('slug') or '').encode('utf-8')).hexdigest()[:8]
+            _rec = {'id': _sid, 'slug': it.get('slug'), 'slugs_seen': [it.get('slug')],
+                    'section': it.get('section') or 'akhbar',
+                    'headline': it.get('headline') or '',
+                    'standfirst': it.get('standfirst') or '',
+                    'dt': iso(it.get('dt') or NOW), 'source_name': '', 'source_url': '',
+                    'body': _b[:40], 'body_chars': sum(len(x) for x in _b),
+                    'sources': [], 'image': it.get('image') or '',
+                    'kind': it.get('kind') or 'text', 'video_id': it.get('video_id'),
+                    'src_blocks': [], 'src_all': []}
+            stories[_sid] = _rec
+            by_slug[it.get('slug')] = (_sid, _rec)
+            n += 1
             continue
         _sid, _rec = _hit
         _old = list(_rec.get('body') or [])
