@@ -217,6 +217,8 @@
 .pcrumbs span{margin:0 7px;color:var(--line2)}
 .ph1{font-family:var(--kufi);font-size:23px;line-height:40px;font-weight:600;color:#000;margin:0 0 12px}
 .pdek{font-size:15px;line-height:1.95;color:var(--ink2);margin:0 0 18px}
+/* خبر بلا صورة: المقدمة تعلو سطر التوقيع بلا فجوة محفوظة لصورة غير موجودة */
+.pdek:has(+ .pbyline){margin-bottom:8px}
 .pfig{margin:0}
 .pfig img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block}
 .pfig-cap{margin:0;background:var(--parity-accent);color:#fff;font-size:14px;line-height:24px;
