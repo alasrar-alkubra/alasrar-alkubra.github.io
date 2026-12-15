@@ -1,5 +1,12 @@
 {
- "applied": [],
+ "applied": [
+  {
+   "payload": "pc.json",
+   "files": [],
+   "already": [],
+   "frames": 3
+  }
+ ],
  "failed": [],
  "pruned": [],
  "pending_after": []
