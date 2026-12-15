@@ -606,6 +606,7 @@ EDIT_STATE = {'state': 'absent', 'applied': [], 'slots': [], 'merged_from': 'inc
 # خانات طُبّقت في بناء سابق وصفحاتها لم تُكتب: تُذكر في التقرير ولا توقف البناء
 ORPHAN_SLOTS = []
 WRITTEN = set()
+WRITTEN_ITEMS = []  # كل مادة كُتبت لها صفحة في هذا البناء: تُحفظ في الأرشيف فتبقى بعد خروجها من الطبعة
 SECOND_SLOT = set()
 WIRE_FALLBACK = []
 
@@ -2148,6 +2149,7 @@ def main():
                      '/news/%s/' % it['slug'], b, NOW, sections, it['section'],
                      article_jsonld(it), 'article', img, noindex=thin_single, og_w=og_w, og_h=og_h))
         WRITTEN.add(it['slug'])
+        WRITTEN_ITEMS.append(it)
 
     # روابط قديمة: تحويل دائم إلى الرابط الثابت للخبر
     written = {it['slug'] for it in items + older
@@ -2168,6 +2170,65 @@ def main():
     # الحالة تُكتب في آخر البناء: نحدّثها هنا بعد أن صارت الصفحات معروفة
     state['orphan_slots'] = list(ORPHAN_SLOTS)
     state['written_count'] = len(WRITTEN)
+    # قاعدة دائمة: صفحة نُشرت تبقى. الطبعة تحدّد الواجهة والأقسام، والأرشيف يحدّد ما يوجد.
+    try:
+        _st = load_archive()
+        _have = {(_r.get('slug') or '') for _r in _st.values()}
+        _added = 0
+        for _it in WRITTEN_ITEMS:
+            _sl = _it.get('slug') or ''
+            if not _sl or _sl in _have:
+                continue
+            _sid = _it.get('id') or ('k' + hashlib.sha1(_sl.encode()).hexdigest()[:8])
+            if _sid in _st:
+                continue
+            _paras = list(_it.get('ed_body') or _it.get('body') or [])
+            _st[_sid] = {
+                'id': _sid, 'slug': _sl, 'slugs_seen': [_sl],
+                'section': _it.get('section') or 'akhbar',
+                'headline': _it.get('headline') or '',
+                'standfirst': _it.get('standfirst') or '',
+                'dt': iso(_it['dt']),
+                'source_name': _it.get('source_name') or '',
+                'source_url': _it.get('source_url') or '',
+                'body': _paras[:40], 'body_chars': sum(len(x) for x in _paras),
+                'sources': _it.get('sources') or [],
+                'image': _it.get('image') or '',
+                'kind': _it.get('kind') or 'text',
+                'video_id': _it.get('video_id'),
+                'src_blocks': [], 'src_all': [],
+            }
+            _have.add(_sl)
+            _added += 1
+        if _added:
+            save_archive(_st)
+        state['archived_from_edition'] = _added
+    except Exception as _exc:
+        state['archived_from_edition'] = -1
+        print('archive of published pages failed: %s' % _exc, file=sys.stderr)
+    # فهرس البحث الحيّ يقول ما نُشر فعلًا. فشله أو قصّه لا يعني أن لا شيء نُشر.
+    try:
+        _raw = D.fetch(BASE + '/assets/search-index.json', timeout=20).decode('utf-8')
+        _rows = json.loads(_raw)
+        _pub = []
+        for _r in (_rows or []):
+            _u = str((_r or {}).get('u') or '')
+            if _u.startswith('/news/'):
+                _s = _u[6:].strip('/')
+                if _s:
+                    _pub.append(_s)
+        if len(_pub) < 50:
+            state['published_set'] = {'source': 'short', 'count': len(_pub)}
+        else:
+            _arc_slugs = {(_r.get('slug') or '') for _r in load_archive().values()}
+            _miss = [_s for _s in _pub if _s not in WRITTEN and _s not in _arc_slugs]
+            state['published_set'] = {'source': 'live-index', 'count': len(_pub),
+                                      'missing': len(_miss), 'missing_slugs': _miss[:20]}
+            if _miss:
+                print('PUBLISHED BUT GONE: %d: %s' % (len(_miss), ', '.join(_miss[:10])), file=sys.stderr)
+    except Exception as _exc:
+        state['published_set'] = {'source': 'unavailable', 'count': 0, 'error': str(_exc)[:120]}
+        print('published set unavailable: %s' % _exc, file=sys.stderr)
     for _sid, _rec in load_archive().items():
         _slug = _rec.get('slug')
         if _slug not in written:
