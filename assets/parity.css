@@ -226,6 +226,14 @@
 .pfig-cat{font-family:var(--kufi);font-weight:700}
 .pbyline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
   padding:10px 0;border-bottom:1px solid var(--parity-line)}
+
+/* سطر التوقيع صف واحد على الشاشة العريضة: الوقت وزرّا المشاركة في الطرف، والالتفاف للهاتف */
+@media (min-width:1000px){
+  .pbyline{flex-wrap:nowrap;gap:6px}
+  .pby-a,.pby-d,.pby-b{padding:0 9px;font-size:13px;min-width:0}
+  .pby-d{overflow:hidden;text-overflow:ellipsis}
+  .pby-b{flex:none}
+}
 .pby-a,.pby-d,.pby-b{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;
   border:1px solid #f0f0f0;border-radius:14px;background:var(--parity-band-2);font-family:var(--kufi);
   font-size:14px;color:#000;white-space:nowrap}
