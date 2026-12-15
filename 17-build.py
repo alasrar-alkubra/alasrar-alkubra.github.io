@@ -9,6 +9,21 @@ def _plain_credit(s):
     """سطر حقوق صافٍ: مكتبة الصور تعطيه بوسوم HTML، والصفحة تعرضه نصًّا."""
     import html as _h
     return re.sub(r'<[^>]+>', '', _h.unescape(str(s or ''))).strip()
+
+
+def _credit_ok(pk):
+    """إطار لا يُنشر إلا إذا كانت حقوقه مكتملة: رخصة ورابط، واسم مؤلف نصّي حين تشترط الرخصة الإسناد.
+    الإطار الذي لا يُتحقق من إسناده يُرفض ولا يُنشر، والقصة تأخذ البطاقة المصممة."""
+    lic = str(pk.get('licence') or '').strip()
+    url = str(pk.get('licence_url') or '').strip()
+    auth = str(pk.get('author') or '').strip()
+    if not lic or not url.startswith('http'):
+        return False
+    if '<' in auth or '>' in auth:
+        return False
+    if lic.upper().startswith('CC BY') and len(auth) < 2:
+        return False
+    return True
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gen'))
 import data as D
 import render as R
@@ -1106,10 +1121,14 @@ def photo_pick_for(it, used=None):
     _cap = (res.get('caption_ar') or '').strip()
     if not _cap and res.get('kind') == 'place':
         _cap = _place_caption(res.get('id'))
-    return {'file': res['file'], 'cap': _cap,
+    _out = {'file': res['file'], 'cap': _cap,
             'credit': (res.get('credit_ar') or '').strip(),
             'licence': res.get('licence') or '', 'licence_url': res.get('licence_url') or '',
             'author': res.get('author') or '', 'id': res.get('id') or ''}
+    if not _credit_ok(_out):
+        print('photo rejected (credit): %s' % (_out.get('id'),), file=sys.stderr)
+        return None
+    return _out
 
 
 def pick_fallback(it, used):
