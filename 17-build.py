@@ -1760,6 +1760,8 @@ def main():
     state = {'hash': digest, 'last_change': iso(last_change), 'checked': iso(NOW), 'built_at': iso(NOW),
              'items': len(items),
              'orphan_slots': list(ORPHAN_SLOTS),
+             'orphan_prev_rows': len(_prev_slots),
+             'written_count': len(WRITTEN),
              'newest': iso(items[0]['dt']) if items else '',
              'feeds': feed_health, 'quiet_feeds': sorted(quiet),
              'skipped_feeds': list(SKIPPED_FEEDS),
