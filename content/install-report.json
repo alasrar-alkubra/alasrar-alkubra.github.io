@@ -1,20 +1,5 @@
 {
- "applied": [
-  {
-   "payload": "r5.json",
-   "files": [],
-   "already": [],
-   "frames": 1
-  },
-  {
-   "payload": "r6.json",
-   "files": [
-    "assets/fallback/photo_pick.py"
-   ],
-   "already": [],
-   "frames": 0
-  }
- ],
+ "applied": [],
  "failed": [
   {
    "payload": "q5.json",
