@@ -12,12 +12,17 @@
   {
    "payload": "q7.json",
    "error": "waiting for parts of assets/fallback/tanta-city.jpg: 1 of 2"
+  },
+  {
+   "payload": "q8.json",
+   "error": "waiting for parts of assets/fallback/tanta-city.jpg: 1 of 2"
   }
  ],
  "pruned": [],
  "pending_after": [
   "q5.json",
   "q6.json",
-  "q7.json"
+  "q7.json",
+  "q8.json"
  ]
 }
