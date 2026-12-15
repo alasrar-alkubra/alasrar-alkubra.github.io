@@ -1573,6 +1573,14 @@ def apply_editorial(items, older):
         slots = load_editorial()
         if not slots:
             return
+        # صفحة بُدّلت بأخرى (slug-aliases.json) لا تُعاد بناؤها من الخانات المحفوظة
+        try:
+            _al = json.load(open(os.path.join(ROOT, 'content/slug-aliases.json'), encoding='utf-8'))
+            _gone = {k for k, v in _al.items() if k and v and k != v}
+        except Exception:
+            _gone = set()
+        if _gone:
+            slots = [e for e in slots if str(e.get('slug') or '').strip() not in _gone]
         by_slug = {}
         for it in items:
             sl = it.get('slug')
