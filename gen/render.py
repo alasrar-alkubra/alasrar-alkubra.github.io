@@ -1,9 +1,14 @@
 """طبقة العرض: توليد صفحات HTML ثابتة، بلا أي مكتبة واجهة."""
-import html, datetime
+import html, datetime, re
 from urllib.parse import quote as _q
 from data import ar, clock, day, rel, iso, YT_URL
 
 e = html.escape
+
+
+def plain(s):
+    """نصّ صافٍ من سلسلة قد تحمل وسوم HTML (سطر حقوق الإطار)."""
+    return re.sub(r'<[^>]+>', '', html.unescape(str(s or ''))).strip()
 
 
 def secname(it):
@@ -227,8 +232,8 @@ def video_figure(it):
 
 def caption(it):
     """تعليق صادق أسفل الصورة، وسطر الحقوق تحته حين تشترطه الرخصة."""
-    cap = (it.get('img_caption') or '').strip()
-    cred = (it.get('img_credit') or '').strip()
+    cap = plain(it.get('img_caption'))
+    cred = plain(it.get('img_credit'))
     if not cap and not cred:
         return ''
     bits = e(cap) if cap else ''
@@ -505,8 +510,9 @@ def p_media(it, kind='16x9'):
     if not src and it.get('kind') == 'video' and it.get('video_id'):
         src = 'https://i.ytimg.com/vi/%s/hqdefault.jpg' % it['video_id']
     if src:
+        _tag = '<span class="pimg-tag">صورة عامة</span>' if str(src).startswith('/assets/fallback/') else ''
         return ('<span class="%s"><img src="%s" alt="" loading="lazy" width="800" height="450" '
-                'referrerpolicy="no-referrer"></span>' % (cls, e(src)))
+                'referrerpolicy="no-referrer">%s</span>' % (cls, e(src), _tag))
     # بلا صورة: بطاقة تحمل الخبر نفسه — القسم بلونه وأول كلمات العنوان بخطّ كبير.
     _words = ' '.join((it.get('headline') or '').split()[:3])
     return ('<span class="%s pimg--none" data-section="%s"><span class="pimg-c">'
@@ -652,8 +658,8 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
     if it.get('standfirst'):
         out.append('<p class="pdek">%s</p>' % e(it['standfirst']))
     if it.get('page_image') or it.get('image'):
-        cap = (it.get('img_caption') or '').strip()
-        cred = (it.get('img_credit') or '').strip()
+        cap = plain(it.get('img_caption'))
+        cred = plain(it.get('img_credit'))
         capt = ' · '.join(x for x in (cap, cred) if x)
         out.append('<figure class="pfig"><img src="%s" alt="%s" width="728" height="410" loading="eager" '
                    'referrerpolicy="no-referrer"><figcaption class="pfig-cap"><span class="pfig-cat">%s</span>'
