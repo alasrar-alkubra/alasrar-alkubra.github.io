@@ -204,7 +204,7 @@ def item_li(it, now, fresh=False):
     """صف خبري على طريقة البوابات: صورة مصغّرة، وسم القسم، عنوان سطرين، والوقت."""
     sec = secname(it)
     thumb = f'<span class="row-thumb tile tc" data-section="{e(it["section"])}"><span>{e(sec)}</span></span>'
-    if it.get('image'):
+    if it.get('image') and not _no_photo(it):
         thumb = (f'<span class="row-thumb"><img src="{e(it["image"])}" alt="" loading="lazy" '
                  f'width="208" height="156" referrerpolicy="no-referrer"></span>')
     elif it['kind'] == 'video' and it.get('video_id'):
@@ -228,6 +228,13 @@ def video_figure(it):
 </a>
 <figcaption>فيديو من قناة {e(SITE['name'])} على يوتيوب. المدة قصيرة، والمشاهد التوضيحية مذكورة في الوصف.</figcaption>
 </figure>'''
+
+
+NO_PHOTO_SLUGS = {'wzyr-alzraaa-ykshf-khta-mwajha-alklab-aldala-twfry-200-alf-j-ecdc'}
+
+
+def _no_photo(it):
+    return (it.get('slug') or '') in NO_PHOTO_SLUGS
 
 
 def caption(it):
@@ -257,7 +264,7 @@ def article_banner(it):
 
 def article_figure(it, now=None):
     """صورة الخبر نفسها أعلى صفحة المادة، مع سطر الإسناد إلى الجهة التي نشرتها."""
-    if not (it.get('page_image') or it.get('image')):
+    if _no_photo(it) or not (it.get('page_image') or it.get('image')):
         return ''
     _alt = 'صورة توضيحية' if it.get('img_illustrative') else (it.get('img_caption') or '')
     return ('<figure class="lead-fig art-fig" style="margin:0 0 16px"><img src="%s" alt="%s" width="800" height="450" loading="eager" '
@@ -417,7 +424,7 @@ def tile(it, kind, now=None):
 
 def card(it, now):
     """بطاقة خبر: صورة، وسم القسم، عنوان، ووقت."""
-    if not it.get('image'):
+    if _no_photo(it) or not it.get('image'):
         return f'<article class="card card--tile"><a class="card-tile" href="/news/{it["slug"]}/">{tile(it, "card", now)}</a></article>'
     img = (f'<a class="card-media" href="/news/{it["slug"]}/"><img src="{e(it["image"])}" alt="" '
            f'width="800" height="450" loading="lazy" referrerpolicy="no-referrer"></a>{caption(it)}')
@@ -434,7 +441,7 @@ def grid(items, now):
     for i in items:
         thumb = f'<span class="cell-thumb tile tc" data-section="{e(i["section"])}"><span>{e(secname(i))}</span></span>'
         top = ''
-        if i.get('image'):
+        if i.get('image') and not _no_photo(i):
             thumb = (f'<span class="cell-thumb"><img src="{e(i["image"])}" alt="" loading="lazy" '
                      f'width="480" height="270" referrerpolicy="no-referrer"></span>')
             top = '' if i['section'] == 'akhbar' else f'<span class="chip sec">{e(secname(i))}</span>'
