@@ -1,16 +1,23 @@
 {
  "applied": [
   {
-   "payload": "creditfix2.json",
+   "payload": "p1.json",
    "files": [
-    "17-build.py",
-    "gen/render.py"
+    "tools/install_pending.py",
+    "assets/fallback/photo_pick.py"
    ],
    "already": [],
    "frames": 0
   }
  ],
- "failed": [],
+ "failed": [
+  {
+   "payload": "p2.json",
+   "error": "refuse delete assets/fallback/1-suez-city-af899e1c.jpg"
+  }
+ ],
  "pruned": [],
- "pending_after": []
+ "pending_after": [
+  "p2.json"
+ ]
 }

@@ -151,6 +151,18 @@ def _seizure_or_animal(head):
     return _has(head, SEIZURE + ANIMAL)
 
 
+def _street_same_place(f, s):
+    """إطار شارع من المكان نفسه يصلح لخبر ضبط أو حيازة: الشارع ليس معلماً ولا مسرحاً للحادث.
+    المعالم والسياحة تبقى ممنوعة، وكذلك أي إطار من محافظة أخرى."""
+    if 'street' not in str(f.get('id') or ''):
+        return False
+    if f.get('heritage') or f.get('tourism') or f.get('kind') != 'place':
+        return False
+    fp = norm(str(f.get('place') or ''))
+    sp = norm(str(s.get('place') or ''))
+    return bool(fp) and fp == sp
+
+
 # المكان داخل اسم جهة أو شركة ليس ذكراً للمكان: «نادي قطر»، «شركة الإسكندرية للأسمنت»،
 # «مطار القاهرة». صورة المدينة على خبر النادي أو الشركة حشو، ولا تُقرأ على أنها الخبر.
 # فعالية داخل مؤسسة (يوم علمي، مؤتمر، ندوة، محاضرة، ورشة، تكريم): صورة المبنى أو اللافتة
@@ -217,7 +229,8 @@ def pick(entry, used=None):
             # معلم بعينه — مسجد أو كنيسة أو برج — لا يصلح: يُقرأ على أنه مسرح الحادث.
             if inc and s['kind'] == 'place' and not f.get('wide_view'):
                 continue
-            if s['kind'] == 'place' and f.get('general_view') and _seizure_or_animal(head):
+            if (s['kind'] == 'place' and f.get('general_view') and _seizure_or_animal(head)
+                    and not _street_same_place(f, s)):
                 continue
             _req = FRAME_REQUIRES.get(fid)
             if _req and not _has(head, _req):

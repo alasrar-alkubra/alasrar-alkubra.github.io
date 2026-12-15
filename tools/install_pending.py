@@ -106,11 +106,31 @@ def apply_payload(path):
     return written, already, merged
 
 
+def move_files(entries):
+    """نقل ملفات أُploaded بأسماء مرقّمة إلى أسمائها: from -> to تحت assets/fallback فقط."""
+    done = []
+    for e in entries or []:
+        a = str((e or {}).get('from') or '').strip()
+        b = str((e or {}).get('to') or '').strip()
+        for p in (a, b):
+            if not p.startswith('assets/fallback/') or '..' in p.split('/'):
+                raise ValueError('refuse move path %s' % p)
+        fa, fb = os.path.join(ROOT, a), os.path.join(ROOT, b)
+        if not os.path.exists(fa):
+            raise ValueError('missing source %s' % a)
+        os.makedirs(os.path.dirname(fb) or '.', exist_ok=True)
+        os.replace(fa, fb)
+        done.append((a, b))
+    return done
+
+
 def prune(paths):
     done = []
     for p in paths or []:
         rel = str(p or '').strip()
-        if not rel.startswith('content/payloads/') or not rel.endswith('.json') or '..' in rel:
+        _ok = ((rel.startswith('content/payloads/') and rel.endswith('.json'))
+               or (rel.startswith('assets/fallback/') and rel.endswith('.jpg')))
+        if not _ok or '..' in rel.split('/'):
             raise ValueError('refuse delete %s' % rel)
         full = os.path.join(ROOT, rel)
         if os.path.exists(full):
@@ -152,6 +172,22 @@ def main():
         os.remove(p)
         pruned.extend(done)
         print('pruned %d via %s' % (len(done), name))
+    for p in paths:
+        name = os.path.basename(p)
+        if not os.path.exists(p):
+            continue
+        try:
+            d = json.load(open(p, encoding='utf-8'))
+            if not (isinstance(d, dict) and d.get('move')):
+                continue
+            moved = move_files(d.get('move'))
+        except Exception as exc:
+            failed.append({'payload': name, 'error': str(exc)[:200]})
+            print('FAILED %s: %s' % (name, exc))
+            continue
+        os.remove(p)
+        pruned.extend(['%s -> %s' % ab for ab in moved])
+        print('moved %d via %s' % (len(moved), name))
     left = sorted(os.path.basename(x) for x in glob.glob(os.path.join(PAYLOADS, '*.json')))
     json.dump({'applied': applied, 'failed': failed, 'pruned': pruned, 'pending_after': left},
               open(REPORT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
