@@ -1,12 +1,13 @@
 {
  "applied": [
   {
-   "payload": "picker-batch2-wide.json",
+   "payload": "creditfix2.json",
    "files": [
-    "assets/fallback/photo_pick.py"
+    "17-build.py",
+    "gen/render.py"
    ],
    "already": [],
-   "frames": 24
+   "frames": 0
   }
  ],
  "failed": [],

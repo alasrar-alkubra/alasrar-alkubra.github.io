@@ -1404,10 +1404,15 @@ def apply_images(seq):
             it['image'] = _pk['file']
             it['img_local'] = True
             it['img_caption'] = 'صورة أرشيفية'
-            it['img_credit'] = ''
-            it['img_licence'] = _pk['licence']
-            it['img_licence_url'] = _pk['licence_url']
-            it['img_author'] = _pk['author']
+            _pa = (_pk.get('author') or '').strip()
+            _pn = (_pk.get('licence') or '').strip()
+            _pu = str(_pk.get('licence_url') or '').strip()
+            it['img_credit'] = _pk.get('credit_ar') or ', '.join(x for x in (_pa, _pn) if x)
+            it['img_credit_url'] = _pu if _pu.startswith('https://') else ''
+            it['img_credit_short'] = ', '.join(x for x in (_pa, _pn) if x)
+            it['img_licence'] = _pk.get('licence') or ''
+            it['img_licence_url'] = _pk.get('licence_url') or ''
+            it['img_author'] = _pk.get('author') or ''
             continue
         if PHOTO_PICK is not None:
             # المكتبة موجودة وقالت «بطاقة»: الصورة التوضيحية إن وُجدت، وإلا البطاقة.

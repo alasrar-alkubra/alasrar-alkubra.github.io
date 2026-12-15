@@ -679,10 +679,15 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
     if (it.get('page_image') or it.get('image')) and not _no_photo(it):
         cap = plain(it.get('img_caption'))
         cred = plain(it.get('img_credit'))
-        capt = ' · '.join(x for x in (cap, cred) if x)
+        curl = str(it.get('img_credit_url') or '').strip()
+        if cred and curl.startswith('https://'):
+            cred = ('<a href="%s" rel="license noopener" target="_blank">%s</a>' % (e(curl), e(cred)))
+        else:
+            cred = e(cred) if cred else ''
+        capt = ' · '.join(x for x in ((e(cap) if cap else ''), cred) if x)
         out.append('<figure class="pfig"><img src="%s" alt="%s" width="728" height="410" loading="eager" '
                    'referrerpolicy="no-referrer"><figcaption class="pfig-cap"><span class="pfig-cat">%s</span>'
-                   '%s</figcaption></figure>' % (e(it.get('page_image') or it['image']), e(cap or 'صورة توضيحية'), e(sec), e(capt)))
+                   '%s</figcaption></figure>' % (e(it.get('page_image') or it['image']), e(cap or 'صورة توضيحية'), e(sec), capt))
     out.append('<div class="pbyline">'
                '<span class="pby-a">%sهيئة تحرير الأسرار</span>'
                '<span class="pby-d">%s<time datetime="%s">%s — %s</time></span>'
