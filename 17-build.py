@@ -1385,6 +1385,16 @@ def apply_images(seq):
             it['image'] = own
             it['img_local'] = True
             continue
+        # صورتنا التوضيحية للخبر تتقدم على أي صورة بديلة في البطاقة والمادة
+        _exp0 = explain_for(it)
+        if _exp0:
+            it['page_image'] = _exp0
+            it['image'] = explain_thumb_for(it) or _exp0
+            it['img_local'] = True
+            it['img_illustrative'] = True
+            it['img_caption'] = 'صورة توضيحية'
+            it['img_credit'] = ''
+            continue
         # مكتبة الصور أولًا: صورة حقيقية للخبر نفسه، وتعليقها وسطر حقوقها معها
         # الإطار المستخدم في هذه الصفحة لا يعود عليها: used يُمرَّر ويُسجّل كل اختيار
         _pk = photo_pick_for(it, used)
@@ -1393,8 +1403,8 @@ def apply_images(seq):
             used.add(_pk.get('id'))
             it['image'] = _pk['file']
             it['img_local'] = True
-            it['img_caption'] = _pk['cap'] or _frame_caption_for(_pk['file'])
-            it['img_credit'] = _plain_credit(_pk['credit'])
+            it['img_caption'] = 'صورة أرشيفية'
+            it['img_credit'] = ''
             it['img_licence'] = _pk['licence']
             it['img_licence_url'] = _pk['licence_url']
             it['img_author'] = _pk['author']
@@ -1416,7 +1426,8 @@ def apply_images(seq):
         if frame:
             it['image'] = frame['file']
             it['img_local'] = True
-            it['img_caption'] = frame.get('cap') or ''
+            it['img_caption'] = 'صورة أرشيفية'
+            it['img_credit'] = ''
         else:
             it['image'] = None
     print('own images: %d, library photos: %d of %d' % (own_n, lib_n, len(seq)), file=sys.stderr)
@@ -1442,7 +1453,8 @@ def front_images(seq, used=None):
             continue
         used.add(_pk.get('id'))
         it['front_image'] = _pk['file']
-        it['front_caption'] = _pk['cap']
+        it['front_caption'] = 'صورة أرشيفية'
+        it['front_credit'] = ''
         it['front_credit'] = _pk['credit']
 
 
