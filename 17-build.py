@@ -2173,16 +2173,33 @@ def main():
     # قاعدة دائمة: صفحة نُشرت تبقى. الطبعة تحدّد الواجهة والأقسام، والأرشيف يحدّد ما يوجد.
     try:
         _st = load_archive()
-        _have = {(_r.get('slug') or '') for _r in _st.values()}
+        _by_slug = {}
+        for _k, _r in _st.items():
+            _s0 = _r.get('slug') or ''
+            if _s0:
+                _by_slug.setdefault(_s0, _k)
         _added = 0
+        _updated = 0
         for _it in WRITTEN_ITEMS:
             _sl = _it.get('slug') or ''
-            if not _sl or _sl in _have:
+            if not _sl:
+                continue
+            _paras = list(_it.get('ed_body') or _it.get('body') or [])
+            _sid = _by_slug.get(_sl)
+            if _sid:
+                # سجل موجود بنصّ أقصر من الصفحة المنشورة: يُرفع إلى نصّ الصفحة
+                _rec = _st.get(_sid) or {}
+                if len(_rec.get('body') or []) < len(_paras):
+                    _rec['body'] = _paras[:40]
+                    _rec['body_chars'] = sum(len(x) for x in _paras)
+                    _rec['headline'] = _it.get('headline') or _rec.get('headline') or ''
+                    _rec['standfirst'] = _it.get('standfirst') or _rec.get('standfirst') or ''
+                    _st[_sid] = _rec
+                    _updated += 1
                 continue
             _sid = _it.get('id') or ('k' + hashlib.sha1(_sl.encode()).hexdigest()[:8])
             if _sid in _st:
                 continue
-            _paras = list(_it.get('ed_body') or _it.get('body') or [])
             _st[_sid] = {
                 'id': _sid, 'slug': _sl, 'slugs_seen': [_sl],
                 'section': _it.get('section') or 'akhbar',
@@ -2198,11 +2215,12 @@ def main():
                 'video_id': _it.get('video_id'),
                 'src_blocks': [], 'src_all': [],
             }
-            _have.add(_sl)
+            _by_slug[_sl] = _sid
             _added += 1
-        if _added:
+        if _added or _updated:
             save_archive(_st)
         state['archived_from_edition'] = _added
+        state['archive_text_upgraded'] = _updated
     except Exception as _exc:
         state['archived_from_edition'] = -1
         print('archive of published pages failed: %s' % _exc, file=sys.stderr)
