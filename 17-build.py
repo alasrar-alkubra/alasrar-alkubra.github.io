@@ -582,6 +582,44 @@ def _slug_suffix(s):
     return hashlib.sha1(_norm_headline(s).encode('utf-8')).hexdigest()[:4]
 
 
+def refresh_archive_bodies(items):
+    """الأرشيف يُكتب قبل تطبيق الطبعة فيحمل نصّ الموجة. بعد التطبيق نُثبّت نصّنا في السجل،
+    وإلا عادت الصفحة إلى نصّ الموجة (وباسم مصدره) حين يخرج الخبر من الطبعة."""
+    try:
+        stories = load_archive()
+    except Exception:
+        return 0
+    by_slug = {}
+    for _sid, _rec in stories.items():
+        _s = _rec.get('slug')
+        if _s and _s not in by_slug:
+            by_slug[_s] = (_sid, _rec)
+    n = 0
+    for it in items:
+        _b = list(it.get('ed_body') or [])
+        if not _b:
+            continue
+        _hit = by_slug.get(it.get('slug') or '')
+        if not _hit:
+            continue
+        _sid, _rec = _hit
+        _old = list(_rec.get('body') or [])
+        if _b == _old:
+            continue
+        if len(_b) >= len(_old):
+            _rec['body'] = _b[:40]
+            _rec['body_chars'] = sum(len(x) for x in _rec['body'])
+            if it.get('headline'):
+                _rec['headline'] = it['headline']
+            if it.get('standfirst'):
+                _rec['standfirst'] = it['standfirst']
+            stories[_sid] = _rec
+            n += 1
+    if n:
+        save_archive(stories)
+    return n
+
+
 def merge_archive(items):
     """رابط ثابت لكل خبر، وصفحات الأخبار التي خرجت من الموجة تبقى قائمة."""
     stories = load_archive()
@@ -1792,6 +1830,9 @@ def main():
             if _keep.get(_k) in (None, '', []) and _o.get(_k):
                 _keep[_k] = _o[_k]
     older = _older_keep
+    _arc_fixed = refresh_archive_bodies(items)
+    if _arc_fixed:
+        print('archive bodies refreshed: %d' % _arc_fixed, file=sys.stderr)
     # مكتبة الصور: تعمل فقط إذا كانت الإطارات مرفوعة مع الموقع (لا نُشير إلى ملف غير موجود)
     if os.path.isdir(os.path.join(ROOT, 'assets/lib')) and os.path.exists(os.path.join(ROOT, 'assets/lib/P01.jpg')):
         apply_images([it for it in items + older if it.get('edited')])
