@@ -517,7 +517,7 @@ def p_media(it, kind='16x9'):
     if not src and it.get('kind') == 'video' and it.get('video_id'):
         src = 'https://i.ytimg.com/vi/%s/hqdefault.jpg' % it['video_id']
     if src:
-        _tag = '<span class="pimg-tag">صورة عامة</span>' if str(src).startswith('/assets/fallback/') else ''
+        _tag = '<span class="pimg-tag">صورة أرشيفية</span>' if str(src).startswith('/assets/fallback/') else ''
         return ('<span class="%s"><img src="%s" alt="" loading="lazy" width="800" height="450" '
                 'referrerpolicy="no-referrer">%s</span>' % (cls, e(src), _tag))
     # بلا صورة: بطاقة تحمل الخبر نفسه — القسم بلونه وأول كلمات العنوان بخطّ كبير.

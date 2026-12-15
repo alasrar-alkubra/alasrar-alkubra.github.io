@@ -1414,7 +1414,7 @@ def apply_images(seq):
             _exp = explain_for(it)
             if _exp:
                 it['page_image'] = _exp
-                it['image'] = explain_thumb_for(it)
+                it['image'] = explain_thumb_for(it) or _exp
                 it['img_local'] = True
                 it['img_illustrative'] = True
                 it['img_caption'] = 'صورة توضيحية'
@@ -1442,14 +1442,15 @@ def front_images(seq, used=None):
         it['front_image'] = None
         it['front_caption'] = ''
         it['front_credit'] = ''
+        _own = explain_for(it)
+        if _own:
+            it['front_image'] = explain_thumb_for(it) or _own
+            it['front_caption'] = 'صورة توضيحية'
+            continue
         if it.get('img_none') or not it.get('image'):
             continue
         _pk = photo_pick_for(it, used)
         if not _pk:
-            _exp = explain_for(it)
-            if _exp:
-                it['front_image'] = explain_thumb_for(it)
-                it['front_caption'] = 'صورة توضيحية'
             continue
         used.add(_pk.get('id'))
         it['front_image'] = _pk['file']

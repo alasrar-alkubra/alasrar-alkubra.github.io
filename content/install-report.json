@@ -1,9 +1,10 @@
 {
  "applied": [
   {
-   "payload": "trigger-2020.json",
+   "payload": "cardfix2.json",
    "files": [
-    "content/.install-trigger"
+    "17-build.py",
+    "gen/render.py"
    ],
    "already": [],
    "frames": 0
