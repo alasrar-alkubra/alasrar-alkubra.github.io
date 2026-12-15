@@ -664,7 +664,7 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
     out.append('<h1 class="ph1">%s</h1>' % e(it['headline']))
     if it.get('standfirst'):
         out.append('<p class="pdek">%s</p>' % e(it['standfirst']))
-    if it.get('page_image') or it.get('image'):
+    if (it.get('page_image') or it.get('image')) and not _no_photo(it):
         cap = plain(it.get('img_caption'))
         cred = plain(it.get('img_credit'))
         capt = ' · '.join(x for x in (cap, cred) if x)
