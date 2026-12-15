@@ -21,14 +21,16 @@ jobs:
           set -e
           git config user.name "wire-bot"
           git config user.email "actions@users.noreply.github.com"
-          python3 tools/install_pending.py
-          git add -A
-          if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git commit -q -m "install: pending payloads applied"
+          git fetch -q origin main
           for i in 1 2 3 4 5; do
+            git reset -q --hard origin/main
+            python3 tools/install_pending.py
+            git add -A
+            if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+            git commit -q -m "install: pending payloads applied"
+            if git push -q origin HEAD:main; then echo PUSHED; exit 0; fi
+            echo "push rejected; recomputing on the fresh base"
             git fetch -q origin main
-            if git push origin HEAD:main; then echo PUSHED; exit 0; fi
-            git rebase origin/main >/dev/null 2>&1 || { git rebase --abort >/dev/null 2>&1 || true; }
             sleep 4
           done
           echo "push failed"; exit 1
