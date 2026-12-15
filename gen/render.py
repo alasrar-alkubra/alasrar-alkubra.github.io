@@ -682,6 +682,12 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
     out.append('</div>')
     if note:
         out.append(note)
+    _sl = it.get('src_line') or {}
+    _slu = str(_sl.get('url') or '').strip()
+    _slt = str(_sl.get('title') or '').strip()
+    if _slu.startswith('https://') and _slt:
+        out.append('<p class="pnote psrc">%s <a href="%s" rel="noopener nofollow" target="_blank">%s</a></p>'
+                   % (e(_sl.get('label') or 'الورقة الأصلية:'), e(_slu), e(_slt)))
     out.append('<div class="pfollow"><b>تابعوا الأسرار</b>'
                '<span>كل مادة بوقتها، والتصحيح منشور في سجله.</span>'
                '<a class="pbtn" href="%s" rel="noopener">يوتيوب</a>'

@@ -1275,6 +1275,20 @@ def _frame_caption_for(path):
 
 EXPLAIN_DIR = os.path.join(ROOT, 'assets/explain')
 
+SOURCE_LINES = {}
+try:
+    with open(os.path.join(ROOT, 'content/source-lines.json'), encoding='utf-8') as _f:
+        _sl_raw = json.load(_f)
+    for _k, _v in (_sl_raw.get('lines') or {}).items():
+        _u = str(_v.get('url') or '').strip()
+        _t = str(_v.get('title') or '').strip()
+        if _u.startswith('https://') and _t:
+            SOURCE_LINES[str(_k).strip()] = {'url': _u, 'title': _t,
+                                             'label': str(_v.get('label') or 'الورقة الأصلية:')}
+except Exception:
+    SOURCE_LINES = {}
+
+
 
 def explain_for(it):
     """صورة توضيحية لهذا الخبر إن وُجدت. لا تُسأل إلا بعد أن يقول المطابق: بطاقة.
@@ -2285,6 +2299,9 @@ def main():
                  f'آخر تحديث للصفحة {day(NOW)}، {clock(NOW)}. تجد سياسة التصحيح في '
                  '<a href="/corrections/">سجل التصحيحات</a>.</p>')
         # نصّنا وحده على الصفحة: لا نص جهة أخرى، ولا إسناد لها، ولا قائمة مصادر
+        _sl_hit = SOURCE_LINES.get(it.get('slug') or '')
+        if _sl_hit:
+            it['src_line'] = _sl_hit
         b = R.p_story(it, NOW, rel_items, _most, ar_tags(it), _note)
         # صفحة بلا صورة حقيقية: البطاقة التوضيحية لهذا الخبر إن وُجدت، وإلا فلا صورة
         if not it.get('page_image') and not it.get('image'):
