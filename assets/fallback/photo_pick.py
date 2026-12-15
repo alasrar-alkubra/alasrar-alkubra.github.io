@@ -90,7 +90,7 @@ def _hits(head, rest, subjects):
 VETO = {
     'belgrade-city': ['ذخيرة', 'قتيل', 'قتلى', 'مصنع'],
     'belgrade-city-2': ['ذخيرة', 'قتيل', 'قتلى', 'مصنع'],
-    'airport-apron': ['إطار', 'الإطارات'],
+    'airport-apron': ['إطار', 'الإطارات', 'الكرة الطائرة', 'كرة الطائرة', 'الطائرة الشراعية', 'طائرة ورقية'],
     'damascus-ablaq': ['الأمن السوري', 'شرطة', 'اعتقال', 'توقيف', 'أوقف'],
     'moscow-st-basil': ['أوديسا', 'سفن شحن'],
     'washington-capitol': ['عبد العاطي', 'باكستان', 'بحثا'],
@@ -202,9 +202,13 @@ def pick(entry, used=None):
                 continue
             # لا صورة بديلة على خبر حادث: لا شيء (object) ولا ظاهرة، ولا معلم ضيّق،
             # إلا صورة مكان مصرّح بأنها عامة (general_view).
-            if inc and s['kind'] in ('object', 'phenomenon'):
+            # إطار مصرّح بأنه «صورة عامة» (general_view) يمرّ على خبر الحادث:
+            # سماء مدينة عريضة، أو أرض ملعب فارغة. ما لا يمرّ هو المعلم الضيّق والحشد.
+            if inc and s['kind'] in ('object', 'phenomenon') and not f.get('general_view'):
                 continue
-            if inc and s['kind'] == 'place' and not f.get('general_view'):
+            # على خبر الحادث: صورة مدينة عريضة مصرّح بها (wide_view) فقط.
+            # معلم بعينه — مسجد أو كنيسة أو برج — لا يصلح: يُقرأ على أنه مسرح الحادث.
+            if inc and s['kind'] == 'place' and not f.get('wide_view'):
                 continue
             if s['kind'] == 'place' and f.get('general_view') and _seizure_or_animal(head):
                 continue
