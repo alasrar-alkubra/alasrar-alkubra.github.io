@@ -1,5 +1,28 @@
 {
- "applied": [],
+ "applied": [
+  {
+   "payload": "r2.json",
+   "files": [
+    "assets/fallback/tanta-city.jpg"
+   ],
+   "already": [],
+   "frames": 0
+  },
+  {
+   "payload": "r3.json",
+   "files": [],
+   "already": [],
+   "frames": 2
+  },
+  {
+   "payload": "r4.json",
+   "files": [
+    "assets/fallback/sohag-corniche.jpg"
+   ],
+   "already": [],
+   "frames": 0
+  }
+ ],
  "failed": [
   {
    "payload": "q5.json",
@@ -16,6 +39,10 @@
   {
    "payload": "q8.json",
    "error": "waiting for parts of assets/fallback/tanta-city.jpg: 1 of 2"
+  },
+  {
+   "payload": "r1.json",
+   "error": "older payload refused for: assets/fallback/suez-waterfront.jpg"
   }
  ],
  "pruned": [],
@@ -23,6 +50,7 @@
   "q5.json",
   "q6.json",
   "q7.json",
-  "q8.json"
+  "q8.json",
+  "r1.json"
  ]
 }
