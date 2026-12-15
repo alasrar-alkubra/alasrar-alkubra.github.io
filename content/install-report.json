@@ -1,21 +1,5 @@
 {
- "applied": [
-  {
-   "payload": "pa.json",
-   "files": [],
-   "already": [],
-   "frames": 10
-  },
-  {
-   "payload": "pb.json",
-   "files": [
-    "assets/fallback/fuel-station.jpg",
-    "assets/fallback/fuel-station-thumb.jpg"
-   ],
-   "already": [],
-   "frames": 1
-  }
- ],
+ "applied": [],
  "failed": [],
  "pruned": [],
  "pending_after": []
