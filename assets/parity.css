@@ -378,3 +378,9 @@
 .pimg--none.pimg--16x9 .pimg-c{gap:10px}
 .pimg--none.pimg--16x9 .pimg-c-m{width:min(38%,190px);min-width:70px;opacity:1}
 .pimg--none.pimg--16x9 .pimg-c-s{font-size:clamp(13px,1.6vw,20px)}
+
+/* وسم «صورة عامة» على صور مكتب الإطارات: يقول للقارئ إن الصورة ليست من الحدث */
+.pimg-tag{position:absolute;inset-inline-end:6px;bottom:6px;background:rgba(20,16,10,.62);
+  color:#fff;font-family:var(--kufi);font-size:10.5px;line-height:1;padding:4px 7px;
+  border-radius:4px;letter-spacing:.2px;pointer-events:none}
+.pimg--sq .pimg-tag,.pimg--43 .pimg-tag{font-size:9px;padding:3px 5px;bottom:3px;inset-inline-end:3px}
