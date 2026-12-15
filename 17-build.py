@@ -1767,6 +1767,9 @@ def main():
              'wire': [{'slug': i.get('slug'), 'section': i.get('section'), 'dt': iso(i['dt']),
                        'title': i.get('headline') or '',
                        'url': i.get('source_url') or ''} for i in items],
+             'editorial_not_applied': [{'slot': r.get('slot'), 'slug': r.get('slug'),
+                                       'status': r.get('status'), 'reason': r.get('reason') or ''}
+                                      for r in EDIT_STATE['slots'] if r.get('status') != 'applied'],
              'editorial': {'state': EDIT_STATE['state'], 'generated_at': EDIT_STATE.get('generated_at') or '',
                            'applied': list(EDIT_STATE['applied']),
                            'slots': list(EDIT_STATE['slots']),
