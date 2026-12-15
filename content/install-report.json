@@ -1,23 +1,13 @@
 {
  "applied": [
   {
-   "payload": "p1.json",
-   "files": [
-    "tools/install_pending.py",
-    "assets/fallback/photo_pick.py"
-   ],
+   "payload": "p3.json",
+   "files": [],
    "already": [],
-   "frames": 0
+   "frames": 11
   }
  ],
- "failed": [
-  {
-   "payload": "p2.json",
-   "error": "refuse delete assets/fallback/1-suez-city-af899e1c.jpg"
-  }
- ],
+ "failed": [],
  "pruned": [],
- "pending_after": [
-  "p2.json"
- ]
+ "pending_after": []
 }
