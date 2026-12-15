@@ -507,12 +507,12 @@ def p_media(it, kind='16x9'):
     if src:
         return ('<span class="%s"><img src="%s" alt="" loading="lazy" width="800" height="450" '
                 'referrerpolicy="no-referrer"></span>' % (cls, e(src)))
-    # بلا صورة: بطاقة مصمّمة تحمل ختم الأسرار واسم القسم.
-    # المربع الفارغ كان يُقرأ كصورة معطوبة، والبطاقة تُقرأ كتصميم.
+    # بلا صورة: بطاقة تحمل الخبر نفسه — القسم بلونه وأول كلمات العنوان بخطّ كبير.
+    _words = ' '.join((it.get('headline') or '').split()[:3])
     return ('<span class="%s pimg--none" data-section="%s"><span class="pimg-c">'
-            '<img class="pimg-c-m" src="%s" alt="" width="56" height="27" loading="lazy">'
-            '<span class="pimg-c-s">%s</span></span></span>'
-            % (cls, e(it['section']), TC_MARK, e(secname(it))))
+            '<span class="pimg-c-s">%s</span>'
+            '<span class="pimg-c-h">%s</span></span></span>'
+            % (cls, e(it['section']), e(secname(it)), e(_words)))
 
 
 def p_meta(it):
