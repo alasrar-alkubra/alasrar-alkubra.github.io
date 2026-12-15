@@ -1777,6 +1777,21 @@ def main():
                 _rich[_k] = _poor[_k]
         _by_slug[_sl] = _rich
     items = [i for i in items if _by_slug.get(i.get('slug') or i['id']) is i]
+    # نسخة الأرشيف لا تكتب فوق صفحة الخانة التحريرية: الصفحة تُكتب لخبر الموجة أولًا،
+    # ثم تأتي نسخة الأرشيف بلا ed_body فتمحو المتن. نُسقط نسخة الأرشيف إذا للخبر نسخة
+    # في الموجة، بعد نقل أي حقل تحريري ناقص إليها.
+    _item_by_slug = {(i.get('slug') or i['id']): i for i in items}
+    _older_keep = []
+    for _o in older:
+        _sl = _o.get('slug') or _o['id']
+        _keep = _item_by_slug.get(_sl)
+        if _keep is None:
+            _older_keep.append(_o)
+            continue
+        for _k in ('ed_slots', 'ed_label', 'edited', 'ed_body', 'ed_headline', 'ed_standfirst'):
+            if _keep.get(_k) in (None, '', []) and _o.get(_k):
+                _keep[_k] = _o[_k]
+    older = _older_keep
     # مكتبة الصور: تعمل فقط إذا كانت الإطارات مرفوعة مع الموقع (لا نُشير إلى ملف غير موجود)
     if os.path.isdir(os.path.join(ROOT, 'assets/lib')) and os.path.exists(os.path.join(ROOT, 'assets/lib/P01.jpg')):
         apply_images([it for it in items + older if it.get('edited')])
