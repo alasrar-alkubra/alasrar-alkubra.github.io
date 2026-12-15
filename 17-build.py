@@ -605,6 +605,7 @@ EDITORIAL_STALE_AFTER = 20 * 60  # بعدها تُبنى الصفحة من ال�
 EDIT_STATE = {'state': 'absent', 'applied': [], 'slots': [], 'merged_from': 'incoming', 'generated_at': ''}
 # خانات طُبّقت في بناء سابق وصفحاتها لم تُكتب: تُذكر في التقرير ولا توقف البناء
 ORPHAN_SLOTS = []
+WRITTEN = set()
 SECOND_SLOT = set()
 WIRE_FALLBACK = []
 
@@ -2140,6 +2141,7 @@ def main():
               R.page(it['headline'] + ' | ' + R.SITE['agency'], (it['standfirst'] or it['headline'])[:155],
                      '/news/%s/' % it['slug'], b, NOW, sections, it['section'],
                      article_jsonld(it), 'article', img, noindex=thin_single, og_w=og_w, og_h=og_h))
+        WRITTEN.add(it['slug'])
 
     # روابط قديمة: تحويل دائم إلى الرابط الثابت للخبر
     written = {it['slug'] for it in items + older
@@ -2147,7 +2149,7 @@ def main():
     # خانة طُبّقت في بناء سابق وما زالت بلا صفحة: عطل صامت يُقال في التقرير
     for _e in _prev_slots:
         _sl = str(_e.get('slug') or '')
-        if not _sl or _sl in written:
+        if not _sl or _sl in WRITTEN:
             continue
         _sec = str(_e.get('section') or '')
         if not _sec and str(_e.get('slot') or '').startswith('section:'):
