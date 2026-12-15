@@ -1237,9 +1237,11 @@ def apply_images(seq):
             it['img_local'] = True
             continue
         # مكتبة الصور أولًا: صورة حقيقية للخبر نفسه، وتعليقها وسطر حقوقها معها
-        _pk = photo_pick_for(it)
+        # الإطار المستخدم في هذه الصفحة لا يعود عليها: used يُمرَّر ويُسجّل كل اختيار
+        _pk = photo_pick_for(it, used)
         if _pk:
             lib_n += 1
+            used.add(_pk.get('id'))
             it['image'] = _pk['file']
             it['img_local'] = True
             it['img_caption'] = _pk['cap'] or _frame_caption_for(_pk['file'])
