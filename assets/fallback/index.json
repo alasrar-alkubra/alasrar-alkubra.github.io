@@ -1,7 +1,7 @@
 {
  "version": 4,
  "generated": "2026-12-14",
- "count": 144,
+ "count": 160,
  "rule": "Accepted: Public domain, CC0, CC BY, CC BY-SA, Unsplash License, Pexels License. Never a photo from a news outlet or a site that does not allow reuse. A rights credit in Arabic prints under any frame whose licence requires attribution.",
  "matching": {
   "place": "the frame place must equal a place the story names",
@@ -51,7 +51,9 @@
    "w": 800,
    "h": 450,
    "bytes_in_repo": true,
-   "caption_ar": "الإسكندرية، صورة عامة"
+   "caption_ar": "الإسكندرية، صورة عامة",
+   "general_view": true,
+   "wide_view": true
   },
   {
    "id": "al-azhar",
@@ -88,7 +90,9 @@
    "w": 800,
    "h": 450,
    "bytes_in_repo": true,
-   "caption_ar": "القاهرة، صورة عامة"
+   "caption_ar": "القاهرة، صورة عامة",
+   "general_view": true,
+   "wide_view": false
   },
   {
    "id": "belgrade-fortress",
@@ -124,7 +128,9 @@
    "w": 800,
    "h": 450,
    "bytes_in_repo": true,
-   "caption_ar": "بلغراد، صورة عامة"
+   "caption_ar": "بلغراد، صورة عامة",
+   "general_view": true,
+   "wide_view": false
   },
   {
    "id": "belgrade-city",
@@ -159,7 +165,9 @@
    "w": 800,
    "h": 450,
    "bytes_in_repo": true,
-   "caption_ar": "بلغراد، صورة عامة"
+   "caption_ar": "بلغراد، صورة عامة",
+   "general_view": true,
+   "wide_view": true
   },
   {
    "id": "belgrade-city-2",
@@ -194,7 +202,9 @@
    "w": 800,
    "h": 450,
    "bytes_in_repo": true,
-   "caption_ar": "بلغراد، صورة عامة"
+   "caption_ar": "بلغراد، صورة عامة",
+   "general_view": true,
+   "wide_view": true
   },
   {
    "id": "novi-sad",
@@ -228,7 +238,9 @@
    "w": 800,
    "h": 450,
    "bytes_in_repo": true,
-   "caption_ar": "نوفي ساد، صورة عامة"
+   "caption_ar": "نوفي ساد، صورة عامة",
+   "general_view": true,
+   "wide_view": true
   },
   {
    "id": "novi-sad-2",
@@ -262,7 +274,9 @@
    "w": 800,
    "h": 450,
    "bytes_in_repo": true,
-   "caption_ar": "نوفي ساد، صورة عامة"
+   "caption_ar": "نوفي ساد، صورة عامة",
+   "general_view": true,
+   "wide_view": false
   },
   {
    "id": "serbia-parliament",
@@ -298,7 +312,9 @@
    "w": 800,
    "h": 450,
    "bytes_in_repo": true,
-   "caption_ar": "بلغراد، صورة عامة"
+   "caption_ar": "بلغراد، صورة عامة",
+   "general_view": true,
+   "wide_view": false
   },
   {
    "id": "serbia-parliament-2",
@@ -367,7 +383,9 @@
    "w": 800,
    "h": 450,
    "bytes_in_repo": true,
-   "caption_ar": "بلغراد، صورة عامة"
+   "caption_ar": "بلغراد، صورة عامة",
+   "general_view": true,
+   "wide_view": false
   },
   {
    "id": "serbia-church-2",
@@ -402,7 +420,9 @@
    "w": 800,
    "h": 450,
    "bytes_in_repo": true,
-   "caption_ar": "بلغراد، صورة عامة"
+   "caption_ar": "بلغراد، صورة عامة",
+   "general_view": true,
+   "wide_view": false
   },
   {
    "id": "ship-cargo",
@@ -892,7 +912,7 @@
    "licence_url": "https://commons.wikimedia.org/wiki/File:Incheon_Soccer_Stadium_4.JPG",
    "author": null,
    "verified": "2026-12-13",
-   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending",
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending | 15 Dec: marked general view, ground only (empty bowl with the pitch)",
    "wide": false,
    "w": 800,
    "h": 450,
@@ -900,7 +920,9 @@
    "match_terms": [
     "ملعب",
     "استاد"
-   ]
+   ],
+   "general_view": true,
+   "caption_ar": "ملعب، صورة عامة"
   },
   {
    "id": "sport-football",
@@ -930,7 +952,7 @@
    "licence_url": "https://commons.wikimedia.org/wiki/File:The_overview_of_the_Gda%C5%84sk_Sports_Center_Stadium,_with_the_main_football_pitch.jpg",
    "author": null,
    "verified": "2026-12-13",
-   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending",
+   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending | 15 Dec: marked general view, ground only (empty floodlit pitch)",
    "wide": false,
    "w": 800,
    "h": 450,
@@ -938,7 +960,9 @@
    "match_terms": [
     "ملعب",
     "كرة القدم"
-   ]
+   ],
+   "general_view": true,
+   "caption_ar": "ملعب، صورة عامة"
   },
   {
    "id": "sport-football-2",
@@ -1016,7 +1040,9 @@
    "source_bytes": 372977,
    "frame_sha256": "67d1134a3ac824750a7171522ef3575619f2382644a1221c64c865164e03b71b",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "caption_ar": "الرياض، صورة عامة"
+   "caption_ar": "الرياض، صورة عامة",
+   "general_view": true,
+   "wide_view": true
   },
   {
    "id": "riyadh-kafd-day",
@@ -1055,7 +1081,9 @@
    "source_bytes": 543959,
    "frame_sha256": "8f66d4ceede0de85b5e9cd3418f55f20bba9d21d7d3e2bb9179b22cb4c012e85",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "caption_ar": "الرياض، صورة عامة"
+   "caption_ar": "الرياض، صورة عامة",
+   "general_view": true,
+   "wide_view": true
   },
   {
    "id": "riyadh-skyline",
@@ -1097,7 +1125,8 @@
    "frame_sha256": "ff131efbe9ba7995c675ec407aaebb424623f3dc74cb64f2bd5d992190f371b0",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "الرياض، صورة عامة"
+   "caption_ar": "الرياض، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "jeddah-old-gate",
@@ -1136,7 +1165,9 @@
    "source_bytes": 781424,
    "frame_sha256": "f990917141228374f35dad067ee8187aeccc3cc523754335a1fc8450561208f2",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "caption_ar": "جدة، صورة عامة"
+   "caption_ar": "جدة، صورة عامة",
+   "general_view": true,
+   "wide_view": false
   },
   {
    "id": "giza-pyramids-air",
@@ -1177,7 +1208,9 @@
    "source_bytes": 520214,
    "frame_sha256": "795540c6647692ecaf5381fddc22a4247d575430d41f166a9a9f80c972dc1c78",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "caption_ar": "الجيزة، صورة عامة"
+   "caption_ar": "الجيزة، صورة عامة",
+   "general_view": true,
+   "wide_view": true
   },
   {
    "id": "aswan-philae",
@@ -1218,7 +1251,9 @@
    "source_bytes": 543551,
    "frame_sha256": "f54248922ddd137c492eaa91b7751babcbbe47ba00138df843170a79229f4a49",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "caption_ar": "أسوان، صورة عامة"
+   "caption_ar": "أسوان، صورة عامة",
+   "general_view": true,
+   "wide_view": false
   },
   {
    "id": "suez-canal-sat",
@@ -1300,7 +1335,8 @@
    "frame_sha256": "4d4d310619bf52c221637673f065d74180759ffbfd7a8e560c8607115881a2c3",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "عمان، صورة عامة"
+   "caption_ar": "عمان، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "brussels-grand-place",
@@ -1338,7 +1374,9 @@
    "source_bytes": 848000,
    "frame_sha256": "c2bc5bb534d692f457f9a1a101207e4568ad9498193eb3bb40a2b1e44b85f5bf",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "caption_ar": "بروكسل، صورة عامة"
+   "caption_ar": "بروكسل، صورة عامة",
+   "general_view": true,
+   "wide_view": true
   },
   {
    "id": "cairo-sultan-hassan",
@@ -1376,7 +1414,9 @@
    "source_bytes": 242829,
    "frame_sha256": "79ab68c29a38abbc27aec0871768595ecbc1114c24a5f6a96c98ef47533eab6d",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "caption_ar": "القاهرة، صورة عامة"
+   "caption_ar": "القاهرة، صورة عامة",
+   "general_view": true,
+   "wide_view": true
   },
   {
    "id": "cairo-pyramids-haze",
@@ -1416,7 +1456,8 @@
    "frame_sha256": "2912755602f259f983e6fb3f2797bb755e19ed5cf0e1deb251a08b9a5e28fb0f",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "القاهرة، صورة عامة"
+   "caption_ar": "القاهرة، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "doha-katara",
@@ -1454,7 +1495,9 @@
    "source_bytes": 239829,
    "frame_sha256": "5194537e208a4d757e04976aacd56e94af7c6694e6c4b1e4d3b9d48839c31182",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "caption_ar": "الدوحة، صورة عامة"
+   "caption_ar": "الدوحة، صورة عامة",
+   "general_view": true,
+   "wide_view": true
   },
   {
    "id": "dubai-burj-khalifa",
@@ -1494,7 +1537,8 @@
    "frame_sha256": "68a1217ec23821b53b3ba16ce37960ff43ea05b7f55cff552ca92aa98f6f7ed8",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "دبي، صورة عامة"
+   "caption_ar": "دبي، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "istanbul-galata",
@@ -1532,7 +1576,9 @@
    "source_bytes": 275523,
    "frame_sha256": "f804539cb5366170936dac82c8af1bf731554746d49cf56ae1a58519a4efcffc",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "caption_ar": "إستانبول، صورة عامة"
+   "caption_ar": "إستانبول، صورة عامة",
+   "general_view": true,
+   "wide_view": true
   },
   {
    "id": "istanbul-bosphorus",
@@ -1572,7 +1618,8 @@
    "frame_sha256": "44085f5a65e3d8203fbdbf247701e240a9259181136fe2799bf47299615bffe7",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "إستانبول، صورة عامة"
+   "caption_ar": "إستانبول، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "jeddah-balad",
@@ -1610,7 +1657,9 @@
    "source_bytes": 592363,
    "frame_sha256": "75c75e9298e95a4a373e9036ab7d6aba0b961866fb61057f9826761d83e4bd08",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "caption_ar": "جدة، صورة عامة"
+   "caption_ar": "جدة، صورة عامة",
+   "general_view": true,
+   "wide_view": true
   },
   {
    "id": "kyiv-st-andrew",
@@ -1648,7 +1697,9 @@
    "source_bytes": 319409,
    "frame_sha256": "a2881e34e6fb81e826b245d956099f5321e3e0795a7e709c77986f6fa54b047b",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "caption_ar": "كييف، صورة عامة"
+   "caption_ar": "كييف، صورة عامة",
+   "general_view": true,
+   "wide_view": false
   },
   {
    "id": "luxor-temple-gate",
@@ -1724,7 +1775,9 @@
    "source_bytes": 743209,
    "frame_sha256": "fffe99234d4dfa9936d0f18801ff30126fee666d263250daf05126a774ac2f9c",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "caption_ar": "موسكو، صورة عامة"
+   "caption_ar": "موسكو، صورة عامة",
+   "general_view": true,
+   "wide_view": true
   },
   {
    "id": "paris-eiffel",
@@ -1762,7 +1815,9 @@
    "source_bytes": 681730,
    "frame_sha256": "43d7462b9867cdd966a0035a396e1d488a25a8201be0c7433db8074111e98930",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "caption_ar": "باريس، صورة عامة"
+   "caption_ar": "باريس، صورة عامة",
+   "general_view": true,
+   "wide_view": true
   },
   {
    "id": "riyadh-kingdom-centre",
@@ -1802,7 +1857,8 @@
    "frame_sha256": "37ce41ad3fd7c266d65f776560fb1b951257896edae4a99d1053de7593228fa0",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "الرياض، صورة عامة"
+   "caption_ar": "الرياض، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "tehran-milad-night",
@@ -1842,7 +1898,8 @@
    "frame_sha256": "a92db190ec54edce45300e1d330191e5869dcbfd58426033255eb7cf7c94f9c3",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "طهران، صورة عامة"
+   "caption_ar": "طهران، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "washington-capitol",
@@ -1880,7 +1937,9 @@
    "source_bytes": 404560,
    "frame_sha256": "20fb9551bdf00855fb951b2f509433c2353766a3e1f3f9e36c161ad748803dd0",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "caption_ar": "واشنطن، صورة عامة"
+   "caption_ar": "واشنطن، صورة عامة",
+   "general_view": true,
+   "wide_view": false
   },
   {
    "id": "alexandria-harbour",
@@ -1920,7 +1979,8 @@
    "frame_sha256": "6044091eb364f6c91e557c8607c5a5c2898cd807209bc6df107ef8896f7afe39",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "الإسكندرية، صورة عامة"
+   "caption_ar": "الإسكندرية، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "tel-aviv-coast",
@@ -1960,7 +2020,8 @@
    "frame_sha256": "a89149b6db40cad4d8476b3146ad83f756b795ab5f37a0a04b6867ab3b28a7e8",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "تل أبيب، صورة عامة"
+   "caption_ar": "تل أبيب، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "sanaa-old-city",
@@ -1998,7 +2059,9 @@
    "source_bytes": 318656,
    "frame_sha256": "942de421dd690d2958235a7fbf03500c68485cce8adc0de075f77ba15efaec8a",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "caption_ar": "صنعاء، صورة عامة"
+   "caption_ar": "صنعاء، صورة عامة",
+   "general_view": true,
+   "wide_view": true
   },
   {
    "id": "kabul-city",
@@ -2039,7 +2102,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "wide_type": "skyline",
    "general_view": true,
-   "caption_ar": "كابل، صورة عامة"
+   "caption_ar": "كابل، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "mogadishu-city",
@@ -2080,7 +2144,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "wide_type": "skyline",
    "general_view": true,
-   "caption_ar": "مقديشو، صورة عامة"
+   "caption_ar": "مقديشو، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "aleppo-city",
@@ -2121,7 +2186,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "wide_type": "skyline",
    "general_view": true,
-   "caption_ar": "حلب، صورة عامة"
+   "caption_ar": "حلب، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "baghdad-city",
@@ -2162,7 +2228,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "wide_type": "skyline",
    "general_view": true,
-   "caption_ar": "بغداد، صورة عامة"
+   "caption_ar": "بغداد، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "beirut-downtown",
@@ -2201,7 +2268,9 @@
    "source_bytes": 179836,
    "frame_sha256": "3f7465845e76c25992983d42bdec91e6dbf0a1a79fcd05ce04cb3783e7455e92",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "caption_ar": "بيروت، صورة عامة"
+   "caption_ar": "بيروت، صورة عامة",
+   "general_view": true,
+   "wide_view": true
   },
   {
    "id": "beirut-clock-square",
@@ -2240,7 +2309,9 @@
    "source_bytes": 179290,
    "frame_sha256": "244a716122200cf7f53cc7b1351e4ce0ae7e6bb802e360a4ffe98394af045cdd",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "caption_ar": "بيروت، صورة عامة"
+   "caption_ar": "بيروت، صورة عامة",
+   "general_view": true,
+   "wide_view": true
   },
   {
    "id": "fayoum-lake",
@@ -2279,7 +2350,9 @@
    "source_bytes": 134153,
    "frame_sha256": "2719a0969cb0690b96eab77e051c343c17d95ee4ce3ff4b4ceecf70518ae641e",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "caption_ar": "الفيوم، صورة عامة"
+   "caption_ar": "الفيوم، صورة عامة",
+   "general_view": true,
+   "wide_view": false
   },
   {
    "id": "ankara-view",
@@ -2320,7 +2393,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "wide_type": "skyline",
    "general_view": true,
-   "caption_ar": "أنقرة، صورة عامة"
+   "caption_ar": "أنقرة، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "medicine-pills",
@@ -2816,7 +2890,9 @@
    "source_bytes": 308027,
    "frame_sha256": "36782155410e81a87f343d152720ef87474bd981023fcdd51c2f5e7dfcbe1a87",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "caption_ar": "أبو سمبل، صورة عامة"
+   "caption_ar": "أبو سمبل، صورة عامة",
+   "general_view": true,
+   "wide_view": false
   },
   {
    "id": "saqqara-step-pyramid",
@@ -2858,7 +2934,9 @@
    "source_bytes": 172790,
    "frame_sha256": "6382abccdd011d1d9ce9da9b1ddce222806cf3e5278a15e52d8c9636af1912af",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "caption_ar": "سقارة، صورة عامة"
+   "caption_ar": "سقارة، صورة عامة",
+   "general_view": true,
+   "wide_view": false
   },
   {
    "id": "siwa-oasis",
@@ -2901,7 +2979,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "wide_type": "skyline",
    "general_view": true,
-   "caption_ar": "سيوة، صورة عامة"
+   "caption_ar": "سيوة، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "cairo-khan-khalili",
@@ -2943,7 +3022,9 @@
    "source_bytes": 432462,
    "frame_sha256": "cc54e8324dde4aff71f265aadfd2bd4e0cd2774f7442653a913f1420ba52cd61",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "caption_ar": "القاهرة، صورة عامة"
+   "caption_ar": "القاهرة، صورة عامة",
+   "general_view": true,
+   "wide_view": false
   },
   {
    "id": "alexandria-corniche",
@@ -2987,7 +3068,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "wide_type": "skyline",
    "general_view": true,
-   "caption_ar": "الإسكندرية، صورة عامة"
+   "caption_ar": "الإسكندرية، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "sharm-el-maya",
@@ -3028,7 +3110,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "wide_type": "skyline",
    "general_view": true,
-   "caption_ar": "شرم الشيخ، صورة عامة"
+   "caption_ar": "شرم الشيخ، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "damascus-ablaq",
@@ -3067,7 +3150,9 @@
    "source_bytes": 306631,
    "frame_sha256": "37f6943ff3a0f20e4c42af29db3fe130f3db83892a3e27daf9c02ef2486ce6ac",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "caption_ar": "دمشق، صورة عامة"
+   "caption_ar": "دمشق، صورة عامة",
+   "general_view": true,
+   "wide_view": false
   },
   {
    "id": "mosul-hadba",
@@ -3106,7 +3191,9 @@
    "source_bytes": 443795,
    "frame_sha256": "c01ead20370771948521aabff26e88aa0dbc337cc378e8106f34c86b8a4ceb66",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "caption_ar": "الموصل، صورة عامة"
+   "caption_ar": "الموصل، صورة عامة",
+   "general_view": true,
+   "wide_view": false
   },
   {
    "id": "suez-canal-ships",
@@ -3147,7 +3234,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "wide_type": "skyline",
    "general_view": true,
-   "caption_ar": "قناة السويس، صورة عامة"
+   "caption_ar": "قناة السويس، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "dendera-temple",
@@ -3188,7 +3276,9 @@
    "source_bytes": 227892,
    "frame_sha256": "f49f98c05f90f939522cfc645fb4f4ba2f39353bb378cbf158b6af20cef3f76a",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "caption_ar": "دندرة، صورة عامة"
+   "caption_ar": "دندرة، صورة عامة",
+   "general_view": true,
+   "wide_view": false
   },
   {
    "id": "edfu-temple",
@@ -3229,7 +3319,9 @@
    "source_bytes": 250885,
    "frame_sha256": "fec6682c549fbe9f21ce08335d5a7b6a8cf2fd018fae685d6d1e52ae50db3a56",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "caption_ar": "إدفو، صورة عامة"
+   "caption_ar": "إدفو، صورة عامة",
+   "general_view": true,
+   "wide_view": false
   },
   {
    "id": "dahshur-bent-pyramid",
@@ -3269,7 +3361,9 @@
    "source_bytes": 202277,
    "frame_sha256": "4a5b1cda775553310068be7db78dbfb4a07c69111e237be79103beee064c4252",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "caption_ar": "دهشور، صورة عامة"
+   "caption_ar": "دهشور، صورة عامة",
+   "general_view": true,
+   "wide_view": false
   },
   {
    "id": "hurghada-marina",
@@ -3310,7 +3404,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "wide_type": "skyline",
    "general_view": true,
-   "caption_ar": "الغردقة، صورة عامة"
+   "caption_ar": "الغردقة، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "odesa-architecture",
@@ -3349,7 +3444,9 @@
    "source_bytes": 589435,
    "frame_sha256": "fb8d38a586f00211286a497414aa7ec0f5deacd05b94f2d9ed13f82bc99adfcc",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "caption_ar": "أوديسا، صورة عامة"
+   "caption_ar": "أوديسا، صورة عامة",
+   "general_view": true,
+   "wide_view": false
   },
   {
    "id": "data-center",
@@ -4144,7 +4241,8 @@
    "frame_sha256": "d6d113deaeb642d9e01fe142af2521a797f0ebddf9253315f76d97220464a744",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "عدن، صورة عامة"
+   "caption_ar": "عدن، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "london",
@@ -4182,7 +4280,8 @@
    "frame_sha256": "ea3f3c6f5bf2cf94d511c778de859c8e78ebd446a621f191b3624364c0ca2c51",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "لندن، صورة عامة"
+   "caption_ar": "لندن، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "xinjiang",
@@ -4220,7 +4319,8 @@
    "frame_sha256": "d3a4771f469335fbd249f774df19e3d6cde8d007c52a19b8a6e4ac4508debe8a",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "شينجيانغ، صورة عامة"
+   "caption_ar": "شينجيانغ، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "strait-of-hormuz",
@@ -4258,7 +4358,8 @@
    "frame_sha256": "d1a5d0e69ae25301b711e354f30ea73b24b4d7a4f6f207aa31b72c8d651e4177",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "هرمز، صورة عامة"
+   "caption_ar": "هرمز، صورة عامة",
+   "wide_view": false
   },
   {
    "id": "sellafield",
@@ -4296,7 +4397,8 @@
    "frame_sha256": "f195beee4d5858979afd03c5df1257a1653abce1441ace57e1e4e88900c3891d",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "سيلافيلد، صورة عامة"
+   "caption_ar": "سيلافيلد، صورة عامة",
+   "wide_view": false
   },
   {
    "id": "gaza-city",
@@ -4334,7 +4436,8 @@
    "frame_sha256": "777d363c44bfa029193327a62b4ed035716c672aaca1088368a221af2cb2e4a1",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "غزة، صورة عامة"
+   "caption_ar": "غزة، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "galilee-israel",
@@ -4372,7 +4475,8 @@
    "frame_sha256": "a8c52ac7e4822eb14466c4e862a391c7dd22ed4afebd4e9e4865707bfd539312",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "الجليل، صورة عامة"
+   "caption_ar": "الجليل، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "tripoli-libya",
@@ -4410,7 +4514,8 @@
    "frame_sha256": "ece7f1b077aa44fa74173d46acc78ea3756bdcfcea622d4f6ab3f248841ad100",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "طرابلس، صورة عامة"
+   "caption_ar": "طرابلس، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "beni-suef",
@@ -4448,7 +4553,8 @@
    "frame_sha256": "c589332cd2672578a5049321627dbab600f88b1e50c059631db49422008628f0",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "بني سويف، صورة عامة"
+   "caption_ar": "بني سويف، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "pyongyang",
@@ -4486,7 +4592,8 @@
    "frame_sha256": "220ba5fcee85358f2568483ad6d1d0a6872f5e3878e3c8835c7d5b684ef2ac8c",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "بيونغ يانغ، صورة عامة"
+   "caption_ar": "بيونغ يانغ، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "kerem-shalom-crossing",
@@ -4524,7 +4631,8 @@
    "frame_sha256": "9274ed9c80991b7b0c266a5be97f2b083559cd56e89d713c2ccc99a2a3a21092",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "كرم أبو سالم، صورة عامة"
+   "caption_ar": "كرم أبو سالم، صورة عامة",
+   "wide_view": false
   },
   {
    "id": "quneitra",
@@ -4562,7 +4670,8 @@
    "frame_sha256": "2a607a2218105b99517289d560c38dd5dd8fdc2f9c959ca9580f78e6e6869abf",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "القنيطرة، صورة عامة"
+   "caption_ar": "القنيطرة، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "electricity-pylon",
@@ -4630,15 +4739,15 @@
    "source_file": "https://commons.wikimedia.org/wiki/File:Zamalek_SC_fans_Tifo_against_CR_Belouizdad,_Cairo_Stadium,_Confederation_Cup_03.jpg",
    "credit_ar": null,
    "verified": "2026-12-13",
-   "verified_how": "Commons file page read; licence and author taken from the API metadata; picture checked against its title",
+   "verified_how": "Commons file page read; licence and author taken from the API metadata; picture checked against its title | 15 Dec: marked general view, ground only (Zamalek ground)",
    "wide": false,
    "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Zamalek_SC_fans_Tifo_against_CR_Belouizdad%2C_Cairo_Stadium%2C_Confederation_Cup_03.jpg/1920px-Zamalek_SC_fans_Tifo_against_CR_Belouizdad%2C_Cairo_Stadium%2C_Confederation_Cup_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "source_sha256": "b329503987bcec9a5b8f9b3d9fdeffb60f3b89034b3e2a5b11a39527fa1d19c3",
    "source_bytes": 1040398,
    "frame_sha256": "387aa08bc1a533e8f99a390bade7ba3c69b29a55674e0b8294d1d25ca3b0607e",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
-   "general_view": false,
-   "caption_ar": null
+   "general_view": true,
+   "caption_ar": "ملعب الزمالك، صورة عامة"
   },
   {
    "id": "baladi-bread",
@@ -4752,7 +4861,8 @@
    "frame_sha256": "a7edb92fa57bc736162d1743af470943c2aa19e60249913a7f0b13aa6e8d48c7",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "النيل، صورة عامة"
+   "caption_ar": "النيل، صورة عامة",
+   "wide_view": false
   },
   {
    "id": "gadi-eisenkot",
@@ -4820,15 +4930,15 @@
    "source_file": "https://commons.wikimedia.org/wiki/File:PSG-Celtic_Glasgow_Parc_des_Princes_39.jpg",
    "credit_ar": "الصورة: Zakarie Faibis / ويكيميديا كومنز، CC BY-SA 4.0",
    "verified": "2026-12-13",
-   "verified_how": "Commons file page read; licence and author taken from the API metadata; picture checked against its title",
+   "verified_how": "Commons file page read; licence and author taken from the API metadata; picture checked against its title | 15 Dec: marked general view, ground only (PSG ground)",
    "wide": false,
    "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/PSG-Celtic_Glasgow_Parc_des_Princes_39.jpg/1920px-PSG-Celtic_Glasgow_Parc_des_Princes_39.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "source_sha256": "4df3d8446a7e04cb706f2f4d12f4926ecd609b247d17d5bfc43b91da1f232cb5",
    "source_bytes": 1054838,
    "frame_sha256": "895109d98d87f3ddbaba5508dadaaeb0d43679f3f1bfbdb0a8c020f5645333b4",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
-   "general_view": false,
-   "caption_ar": null
+   "general_view": true,
+   "caption_ar": "ملعب بارك دي برانس، صورة عامة"
   },
   {
    "id": "european-central-bank",
@@ -4942,7 +5052,8 @@
    "frame_sha256": "819989a5971cf7e987d4ad966163ccd2ee69d428ec78d4058ba052dcfeffe432",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "القليوبية، صورة عامة"
+   "caption_ar": "القليوبية، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "western-desert-egypt",
@@ -4981,7 +5092,8 @@
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "سيوة، صورة عامة",
-   "place_ar": "سيوة"
+   "place_ar": "سيوة",
+   "wide_view": false
   },
   {
    "id": "milwaukee",
@@ -5019,7 +5131,8 @@
    "frame_sha256": "876a936d0d48d9a4fb83671ad8adb400c0f2c42bde13627f9acf8f28999d461a",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "ميلووكي، صورة عامة"
+   "caption_ar": "ميلووكي، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "minya",
@@ -5057,7 +5170,8 @@
    "frame_sha256": "6c10fd13b39e6244aff5a72392eaec286e19c151462c84b899cd7c8cc9484d8a",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "المنيا، صورة عامة"
+   "caption_ar": "المنيا، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "miami",
@@ -5095,7 +5209,8 @@
    "frame_sha256": "53faf38d59285c7454a8273af6f8c6d1c396d9e4f57bc788541d21c3989382b0",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "ميامي، صورة عامة"
+   "caption_ar": "ميامي، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "ramallah",
@@ -5133,7 +5248,8 @@
    "frame_sha256": "ccb64b97ec7ef48d3c618be43d21f71a87810ba0ac8535844141beedb3159cea",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "رام الله، صورة عامة"
+   "caption_ar": "رام الله، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "beijing",
@@ -5171,7 +5287,8 @@
    "frame_sha256": "c9b66bb9ca5714f39d65a5f3012d479f57fdc5cfe26a5f0473d8b5996038a61f",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "بكين، صورة عامة"
+   "caption_ar": "بكين، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "taiz",
@@ -5209,7 +5326,8 @@
    "frame_sha256": "590ce750c8299eeffcfce22cdcfa62ca7dec9dc15230f45a009b8125c78ecb64",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "تعز، صورة عامة"
+   "caption_ar": "تعز، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "st-peters-basilica",
@@ -5247,7 +5365,8 @@
    "frame_sha256": "f54813d3c14dcfaed5e9e324af158e2713f0dfe4c6af326a7c9f1d814fe084b1",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "الفاتيكان، صورة عامة"
+   "caption_ar": "الفاتيكان، صورة عامة",
+   "wide_view": false
   },
   {
    "id": "marsa-alam",
@@ -5285,7 +5404,8 @@
    "frame_sha256": "fa4f448ba3f5a0ae43f2cbc1feedb367bec36cd3e66e1c751fd17f04180b383a",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "مرسى علم، صورة عامة"
+   "caption_ar": "مرسى علم، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "electrocardiogram",
@@ -5399,7 +5519,8 @@
    "frame_sha256": "60209e8c4393b011236ab013dfadac803f5b05f67f540ea0011e80639b8bcc4f",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "قنا، صورة عامة"
+   "caption_ar": "قنا، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "parliament-of-egypt",
@@ -5475,7 +5596,8 @@
    "frame_sha256": "63123338444d2cf1402ea2a952ade138842d1d33ec36c6a4a3cdf48bb5a27860",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "الخارجية الأميركية، صورة عامة"
+   "caption_ar": "الخارجية الأميركية، صورة عامة",
+   "wide_view": false
   },
   {
    "id": "havana",
@@ -5513,7 +5635,8 @@
    "frame_sha256": "e14317b8b7bc0a76940b94da867e6701b9dcf578b8ca9228f9ff1ba8fa90ce38",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "هافانا، صورة عامة"
+   "caption_ar": "هافانا، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "belgorod",
@@ -5551,7 +5674,8 @@
    "frame_sha256": "f616645dffa116354c912d8728a90b2fe013e439deff8fef38b4af2181af415a",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "بيلجورود، صورة عامة"
+   "caption_ar": "بيلجورود، صورة عامة",
+   "wide_view": true
   },
   {
    "id": "pickles",
@@ -5665,7 +5789,682 @@
    "frame_sha256": "fc27d3cc786998226ed8fc81d1f472a19fe8448ac3b1fad3b28dda8c266d2e47",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "دارفور، صورة عامة"
+   "caption_ar": "دارفور، صورة عامة",
+   "wide_view": true
+  },
+  {
+   "id": "qalyubia-2",
+   "file": "qalyubia-2.jpg",
+   "thumb": "qalyubia-2-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "place",
+   "place": "Qalyubia",
+   "country": null,
+   "depicts": "بنها من الجو: النيل والكوبري الحديدي والمدينة",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "any",
+   "subjects": [
+    "qalyubia"
+   ],
+   "aliases": [
+    "qalyubia"
+   ],
+   "match_terms": [],
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "licence_note": "https://commons.wikimedia.org/wiki/File:Banha-Egypt.jpg",
+   "author": "Michael Botros",
+   "source_file": "https://commons.wikimedia.org/wiki/File:Banha-Egypt.jpg",
+   "credit_ar": "الصورة: Michael Botros / ويكيميديا كومنز، CC BY 4.0",
+   "verified": "2026-12-15",
+   "verified_how": "Commons API metadata read (CC BY 4.0, author Michael Botros); picture viewed before indexing: Banha from the air with the Nile and the steel bridge; source and frame sha256 recorded; md5 sweep clean",
+   "wide": false,
+   "general_view": true,
+   "caption_ar": "القليوبية، صورة عامة",
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Banha-Egypt.jpg",
+   "source_sha256": "b4e636f24e9b1a2449ddbfe2027dfdfa009d39ea3080d7b68e2b7eb6c9a2a988",
+   "source_bytes": 164799,
+   "frame_sha256": "ea905ecdc193880cf65a6a6e18b40870e468fe23dc8433341007cd7d9928d8c1",
+   "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
+   "wide_view": true
+  },
+  {
+   "id": "giza-street",
+   "file": "giza-street.jpg",
+   "thumb": "giza-street-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "place",
+   "place": "Giza",
+   "country": null,
+   "depicts": "طريق دائري في الجيزة بسيارات ولوحات إعلانية",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "any",
+   "subjects": [
+    "giza"
+   ],
+   "aliases": [
+    "giza"
+   ],
+   "match_terms": [
+    "الجيزة",
+    "الجيزه"
+   ],
+   "licence": "CC BY 4.0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File%3ACairo_Ring_Road_in_Giza%2C_Egypt.jpg",
+   "licence_note": "https://commons.wikimedia.org/wiki/File%3ACairo_Ring_Road_in_Giza%2C_Egypt.jpg",
+   "author": "<a href=\"//commons.wikimedia.org/wiki/User:Quintin_Soloviev\"",
+   "source_file": "https://commons.wikimedia.org/wiki/File%3ACairo_Ring_Road_in_Giza%2C_Egypt.jpg",
+   "credit_ar": "الصورة: <a href=\"//commons.wikimedia.org/wiki/User:Quintin_Soloviev\" / ويكيميديا كومنز، CC BY 4.0",
+   "verified": "2026-12-15",
+   "verified_how": "Commons API metadata read (CC BY 4.0); picture viewed before indexing; 16:9 crop, 1200x675, q86; source and frame sha256 recorded",
+   "wide": false,
+   "general_view": true,
+   "wide_view": true,
+   "caption_ar": "الجيزة، صورة عامة",
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Cairo_Ring_Road_in_Giza%2C_Egypt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "source_sha256": "2c0707f970d62089c87d654cf72bc51c35d61d71cf10948842fb6fec2d2f315b",
+   "source_bytes": 1641246,
+   "frame_sha256": "f3987561f548bbe80d4a330044c4226e1d1cde93fffd611c7d3124d80ed92b60",
+   "treatment": "16:9 crop, resized to 1200x675, JPEG q86"
+  },
+  {
+   "id": "port-said-street",
+   "file": "port-said-street.jpg",
+   "thumb": "port-said-street-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "place",
+   "place": "Port Said",
+   "country": null,
+   "depicts": "شارع في بورسعيد بسيارات ومحلات على الجانبين",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "any",
+   "subjects": [
+    "port said"
+   ],
+   "aliases": [
+    "port said"
+   ],
+   "match_terms": [
+    "بورسعيد"
+   ],
+   "licence": "CC BY 4.0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File%3APort_Said%2C_Egypt%2C_Street.jpg",
+   "licence_note": "https://commons.wikimedia.org/wiki/File%3APort_Said%2C_Egypt%2C_Street.jpg",
+   "author": "Vya",
+   "source_file": "https://commons.wikimedia.org/wiki/File%3APort_Said%2C_Egypt%2C_Street.jpg",
+   "credit_ar": "الصورة: Vya / ويكيميديا كومنز، CC BY 4.0",
+   "verified": "2026-12-15",
+   "verified_how": "Commons API metadata read (CC BY 4.0); picture viewed before indexing; 16:9 crop, 1200x675, q86; source and frame sha256 recorded",
+   "wide": false,
+   "general_view": true,
+   "wide_view": true,
+   "caption_ar": "بورسعيد، صورة عامة",
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Port_Said%2C_Egypt%2C_Street.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "source_sha256": "9d2d160d099a3624a9e24af8bf5d5b4b95efc2aa41a5329f99f6fb5ee6c22392",
+   "source_bytes": 4697565,
+   "frame_sha256": "aa0a92c895e8e320b7432a10f128ca0c8e67e90802f0ae778096dc7e0a495308",
+   "treatment": "16:9 crop, resized to 1200x675, JPEG q86"
+  },
+  {
+   "id": "port-said-sea",
+   "file": "port-said-sea.jpg",
+   "thumb": "port-said-sea-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "place",
+   "place": "Port Said",
+   "country": null,
+   "depicts": "مياه البحر عند بورسعيد والمدينة في الخلف",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "any",
+   "subjects": [
+    "port said"
+   ],
+   "aliases": [
+    "port said"
+   ],
+   "match_terms": [
+    "بورسعيد"
+   ],
+   "licence": "CC BY 4.0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File%3APort_Said%2C_Egypt%2C_Mediterranean_Sea.jpg",
+   "licence_note": "https://commons.wikimedia.org/wiki/File%3APort_Said%2C_Egypt%2C_Mediterranean_Sea.jpg",
+   "author": "Vya",
+   "source_file": "https://commons.wikimedia.org/wiki/File%3APort_Said%2C_Egypt%2C_Mediterranean_Sea.jpg",
+   "credit_ar": "الصورة: Vya / ويكيميديا كومنز، CC BY 4.0",
+   "verified": "2026-12-15",
+   "verified_how": "Commons API metadata read (CC BY 4.0); picture viewed before indexing; 16:9 crop, 1200x675, q86; source and frame sha256 recorded",
+   "wide": false,
+   "general_view": true,
+   "wide_view": true,
+   "caption_ar": "بورسعيد، صورة عامة",
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Port_Said%2C_Egypt%2C_Mediterranean_Sea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "source_sha256": "de95ddc49913a97ab18bb584b8c543b99456f2912d78f5f4daf7f64811ea7ce2",
+   "source_bytes": 5468388,
+   "frame_sha256": "3e67c63288c35d561b5fc75c30d4964eb5fab1073b4afd77a100f21b64ed82d7",
+   "treatment": "16:9 crop, resized to 1200x675, JPEG q86"
+  },
+  {
+   "id": "mansoura-city",
+   "file": "mansoura-city.jpg",
+   "thumb": "mansoura-city-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "place",
+   "place": "Mansoura",
+   "country": null,
+   "depicts": "ميدان في المنصورة بجدارية علم مصر",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "any",
+   "subjects": [
+    "mansoura"
+   ],
+   "aliases": [
+    "mansoura"
+   ],
+   "match_terms": [
+    "المنصورة",
+    "المنصوره"
+   ],
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File%3AMansoura-Egypt-2013-%283%29.JPG",
+   "licence_note": "https://commons.wikimedia.org/wiki/File%3AMansoura-Egypt-2013-%283%29.JPG",
+   "author": "<a href=\"https://www.wikidata.org/wiki/Q117800644\" class=\"ex",
+   "source_file": "https://commons.wikimedia.org/wiki/File%3AMansoura-Egypt-2013-%283%29.JPG",
+   "credit_ar": "الصورة: <a href=\"https://www.wikidata.org/wiki/Q117800644\" class=\"ex / ويكيميديا كومنز، CC BY-SA 4.0",
+   "verified": "2026-12-15",
+   "verified_how": "Commons API metadata read (CC BY-SA 4.0); picture viewed before indexing; 16:9 crop, 1200x675, q86; source and frame sha256 recorded",
+   "wide": false,
+   "general_view": true,
+   "wide_view": true,
+   "caption_ar": "المنصورة، صورة عامة",
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Mansoura-Egypt-2013-%283%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "source_sha256": "64da011590bd086fd2b70cc5fc516db24595cfb827c24ff717bcbde9600a73f9",
+   "source_bytes": 9844802,
+   "frame_sha256": "e0bba1619461276beb3f037bbbb21fe081f80573c4366e4bfe0275e75312be29",
+   "treatment": "16:9 crop, resized to 1200x675, JPEG q86"
+  },
+  {
+   "id": "zagazig-city",
+   "file": "zagazig-city.jpg",
+   "thumb": "zagazig-city-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "place",
+   "place": "Zagazig",
+   "country": null,
+   "depicts": "ترعة في الزقازيق ومآذن المدينة خلف الأشجار",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "any",
+   "subjects": [
+    "zagazig"
+   ],
+   "aliases": [
+    "zagazig"
+   ],
+   "match_terms": [
+    "الزقازيق"
+   ],
+   "licence": "Public domain",
+   "licence_url": "https://commons.wikimedia.org/wiki/File%3AEgypt_Zagazig_Aug-2007.jpg",
+   "licence_note": "https://commons.wikimedia.org/wiki/File%3AEgypt_Zagazig_Aug-2007.jpg",
+   "author": "The original uploader was <a href=\"https://en.wikipedia.org/",
+   "source_file": "https://commons.wikimedia.org/wiki/File%3AEgypt_Zagazig_Aug-2007.jpg",
+   "credit_ar": null,
+   "verified": "2026-12-15",
+   "verified_how": "Commons API metadata read (Public domain); picture viewed before indexing; 16:9 crop, 1200x675, q86; source and frame sha256 recorded",
+   "wide": false,
+   "general_view": true,
+   "wide_view": true,
+   "caption_ar": "الزقازيق، صورة عامة",
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Egypt_Zagazig_Aug-2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "source_sha256": "1653c317e803575c4d3a21376d04a92403a995edc7c0489b566bc39c0d629f87",
+   "source_bytes": 584559,
+   "frame_sha256": "919d5bffc406122dea2cea6f8ea4a85090566d82f72285f1d22eb90c3e2c47fd",
+   "treatment": "16:9 crop, resized to 1200x675, JPEG q86"
+  },
+  {
+   "id": "damanhour-city",
+   "file": "damanhour-city.jpg",
+   "thumb": "damanhour-city-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "place",
+   "place": "Damanhour",
+   "country": null,
+   "depicts": "ميدان في دمنهور ليلاً من أعلى",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "any",
+   "subjects": [
+    "damanhour"
+   ],
+   "aliases": [
+    "damanhour"
+   ],
+   "match_terms": [
+    "دمنهور"
+   ],
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File%3ADamanhour.jpg",
+   "licence_note": "https://commons.wikimedia.org/wiki/File%3ADamanhour.jpg",
+   "author": "M",
+   "source_file": "https://commons.wikimedia.org/wiki/File%3ADamanhour.jpg",
+   "credit_ar": "الصورة: M / ويكيميديا كومنز، CC BY-SA 3.0",
+   "verified": "2026-12-15",
+   "verified_how": "Commons API metadata read (CC BY-SA 3.0); picture viewed before indexing; 16:9 crop, 1200x675, q86; source and frame sha256 recorded",
+   "wide": false,
+   "general_view": true,
+   "wide_view": true,
+   "caption_ar": "دمنهور، صورة عامة",
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Damanhour.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "source_sha256": "7ad526fd22042eee6cf951b9c7b0f53ccc873c7545a302d6ddef485f87d18489",
+   "source_bytes": 8585706,
+   "frame_sha256": "270d3cc764157de9743f0201407970ff7492562f40a6bb289f8640672659ff27",
+   "treatment": "16:9 crop, resized to 1200x675, JPEG q86"
+  },
+  {
+   "id": "kuwait-city-day",
+   "file": "kuwait-city-day.jpg",
+   "thumb": "kuwait-city-day-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "place",
+   "place": "Kuwait City",
+   "country": "Kuwait",
+   "depicts": "أبراج مدينة الكويت في وضح النهار",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "any",
+   "subjects": [
+    "kuwait"
+   ],
+   "aliases": [
+    "kuwait"
+   ],
+   "match_terms": [
+    "الكويت"
+   ],
+   "licence": "CC BY 4.0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File%3AKuwait_City_Skyline_1.jpg",
+   "licence_note": "https://commons.wikimedia.org/wiki/File%3AKuwait_City_Skyline_1.jpg",
+   "author": "Zairon</a",
+   "source_file": "https://commons.wikimedia.org/wiki/File%3AKuwait_City_Skyline_1.jpg",
+   "credit_ar": "الصورة: Zairon</a / ويكيميديا كومنز، CC BY 4.0",
+   "verified": "2026-12-15",
+   "verified_how": "Commons API metadata read (CC BY 4.0); picture viewed before indexing; 16:9 crop, 1200x675, q86; source and frame sha256 recorded",
+   "wide": false,
+   "general_view": true,
+   "wide_view": true,
+   "caption_ar": "الكويت، صورة عامة",
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Kuwait_City_Skyline_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "source_sha256": "88be7066d485f66847902f80a002ad830da2854be6f50f63badb3195cdcf1735",
+   "source_bytes": 4626652,
+   "frame_sha256": "362ae5ee3dd64d80f083fd6e9e633d08446aedbc4461010d0f4682a1ad5d94e7",
+   "treatment": "16:9 crop, resized to 1200x675, JPEG q86"
+  },
+  {
+   "id": "kuwait-city-night",
+   "file": "kuwait-city-night.jpg",
+   "thumb": "kuwait-city-night-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "place",
+   "place": "Kuwait City",
+   "country": "Kuwait",
+   "depicts": "أبراج الكويت مضاءة ليلاً",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "any",
+   "subjects": [
+    "kuwait"
+   ],
+   "aliases": [
+    "kuwait"
+   ],
+   "match_terms": [
+    "الكويت"
+   ],
+   "licence": "CC BY 4.0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File%3AKuwait_City_Skyline_at_Night_3.jpg",
+   "licence_note": "https://commons.wikimedia.org/wiki/File%3AKuwait_City_Skyline_at_Night_3.jpg",
+   "author": "Zairon</a",
+   "source_file": "https://commons.wikimedia.org/wiki/File%3AKuwait_City_Skyline_at_Night_3.jpg",
+   "credit_ar": "الصورة: Zairon</a / ويكيميديا كومنز، CC BY 4.0",
+   "verified": "2026-12-15",
+   "verified_how": "Commons API metadata read (CC BY 4.0); picture viewed before indexing; 16:9 crop, 1200x675, q86; source and frame sha256 recorded",
+   "wide": false,
+   "general_view": true,
+   "wide_view": true,
+   "caption_ar": "الكويت، صورة عامة",
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Kuwait_City_Skyline_at_Night_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "source_sha256": "1b1953bbea43bed0a7fdcf79e1b8e9724d0386d5d11d311777a8df10b4fd677c",
+   "source_bytes": 1499799,
+   "frame_sha256": "ac4d79b432e4594a4e17b857da1e77dce022472fe5cc239796e825d732965e12",
+   "treatment": "16:9 crop, resized to 1200x675, JPEG q86"
+  },
+  {
+   "id": "jerusalem-walls",
+   "file": "jerusalem-walls.jpg",
+   "thumb": "jerusalem-walls-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "place",
+   "place": "Jerusalem",
+   "country": null,
+   "depicts": "سور القدس القديمة وبرج داود والطريق أمامه",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "any",
+   "subjects": [
+    "jerusalem"
+   ],
+   "aliases": [
+    "jerusalem"
+   ],
+   "match_terms": [
+    "القدس"
+   ],
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File%3AOld_City_Walls_and_Tower_of_David_in_Jerusalem_%282019%29_01.jpg",
+   "licence_note": "https://commons.wikimedia.org/wiki/File%3AOld_City_Walls_and_Tower_of_David_in_Jerusalem_%282019%29_01.jpg",
+   "author": "Pudelek",
+   "source_file": "https://commons.wikimedia.org/wiki/File%3AOld_City_Walls_and_Tower_of_David_in_Jerusalem_%282019%29_01.jpg",
+   "credit_ar": "الصورة: Pudelek / ويكيميديا كومنز، CC BY-SA 4.0",
+   "verified": "2026-12-15",
+   "verified_how": "Commons API metadata read (CC BY-SA 4.0); picture viewed before indexing; 16:9 crop, 1200x675, q86; source and frame sha256 recorded",
+   "wide": false,
+   "general_view": true,
+   "wide_view": true,
+   "caption_ar": "القدس، صورة عامة",
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Old_City_Walls_and_Tower_of_David_in_Jerusalem_%282019%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "source_sha256": "f56d9e2891d38013b8774658d7528749a609b16f72e599075ff309df517936ae",
+   "source_bytes": 14377797,
+   "frame_sha256": "4c0c39f878c7ac622192056116938b13fe925185cf8d3be284ab3346fdcff6f4",
+   "treatment": "16:9 crop, resized to 1200x675, JPEG q86"
+  },
+  {
+   "id": "coffee-cup",
+   "file": "coffee-cup.jpg",
+   "thumb": "coffee-cup-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "object",
+   "place": null,
+   "country": null,
+   "depicts": "فنجان قهوة سوداء على طاولة رخام",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "any",
+   "subjects": [
+    "coffee"
+   ],
+   "aliases": [
+    "coffee"
+   ],
+   "match_terms": [
+    "قهوة",
+    "القهوة",
+    "فنجان قهوة"
+   ],
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File%3ACup_of_coffee_on_caf%C3%A9_table.jpg",
+   "licence_note": "https://commons.wikimedia.org/wiki/File%3ACup_of_coffee_on_caf%C3%A9_table.jpg",
+   "author": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Ssu&",
+   "source_file": "https://commons.wikimedia.org/wiki/File%3ACup_of_coffee_on_caf%C3%A9_table.jpg",
+   "credit_ar": "الصورة: <a href=\"//commons.wikimedia.org/w/index.php?title=User:Ssu& / ويكيميديا كومنز، CC BY-SA 4.0",
+   "verified": "2026-12-15",
+   "verified_how": "Commons API metadata read (CC BY-SA 4.0); picture viewed before indexing; 16:9 crop, 1200x675, q86; source and frame sha256 recorded",
+   "wide": false,
+   "general_view": true,
+   "wide_view": false,
+   "caption_ar": null,
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Cup_of_coffee_on_caf%C3%A9_table.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "source_sha256": "6423afdab4961e078b88099a51a8d201308c57911cf75cd4eb967702229bbf32",
+   "source_bytes": 2738676,
+   "frame_sha256": "eef01939fb950a62082354c8fc51dfa9aac2febeb7dbac7048a2eaed3d628570",
+   "treatment": "16:9 crop, resized to 1200x675, JPEG q86"
+  },
+  {
+   "id": "smartphone-hand",
+   "file": "smartphone-hand.jpg",
+   "thumb": "smartphone-hand-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "object",
+   "place": null,
+   "country": null,
+   "depicts": "يد تمسك هاتفاً ذكياً بشاشة بيضاء",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "any",
+   "subjects": [
+    "smartphone"
+   ],
+   "aliases": [
+    "smartphone"
+   ],
+   "match_terms": [
+    "هاتف",
+    "الهاتف",
+    "الهواتف",
+    "موبايل",
+    "أندرويد",
+    "آيفون"
+   ],
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File%3AHand_holding_smartphone_with_blank_white_screen.jpg",
+   "licence_note": "https://commons.wikimedia.org/wiki/File%3AHand_holding_smartphone_with_blank_white_screen.jpg",
+   "author": "Santeri V",
+   "source_file": "https://commons.wikimedia.org/wiki/File%3AHand_holding_smartphone_with_blank_white_screen.jpg",
+   "credit_ar": "الصورة: Santeri V / ويكيميديا كومنز، CC BY-SA 4.0",
+   "verified": "2026-12-15",
+   "verified_how": "Commons API metadata read (CC BY-SA 4.0); picture viewed before indexing; 16:9 crop, 1200x675, q86; source and frame sha256 recorded",
+   "wide": false,
+   "general_view": true,
+   "wide_view": false,
+   "caption_ar": null,
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Hand_holding_smartphone_with_blank_white_screen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "source_sha256": "1629d2e5bfd0f41c588211cd34f94ac83c676f7456b8f020ea3fe9b5007903dd",
+   "source_bytes": 5274700,
+   "frame_sha256": "bb1208f08cbb0dd08fe5c0695dd87224e18f9baa9ce7bf67a6a07f2a30d86926",
+   "treatment": "16:9 crop, resized to 1200x675, JPEG q86"
+  },
+  {
+   "id": "food-market",
+   "file": "food-market.jpg",
+   "thumb": "food-market-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "object",
+   "place": null,
+   "country": null,
+   "depicts": "رف خضروات وفاكهة في سوق",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "any",
+   "subjects": [
+    "food prices"
+   ],
+   "aliases": [
+    "food prices"
+   ],
+   "match_terms": [
+    "خضروات",
+    "فاكهة",
+    "الخضروات",
+    "الفاكهة"
+   ],
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File%3AFruits_and_Vegetables_in_Boquete%2C_Panama.jpg",
+   "licence_note": "https://commons.wikimedia.org/wiki/File%3AFruits_and_Vegetables_in_Boquete%2C_Panama.jpg",
+   "author": "Fra",
+   "source_file": "https://commons.wikimedia.org/wiki/File%3AFruits_and_Vegetables_in_Boquete%2C_Panama.jpg",
+   "credit_ar": "الصورة: Fra / ويكيميديا كومنز، CC BY-SA 4.0",
+   "verified": "2026-12-15",
+   "verified_how": "Commons API metadata read (CC BY-SA 4.0); picture viewed before indexing; 16:9 crop, 1200x675, q86; source and frame sha256 recorded",
+   "wide": false,
+   "general_view": true,
+   "wide_view": false,
+   "caption_ar": null,
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Fruits_and_Vegetables_in_Boquete%2C_Panama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "source_sha256": "a3a8157b0770cb3201add881eb7ec525373a27133f428a59bc52adf602f74a49",
+   "source_bytes": 9624465,
+   "frame_sha256": "af34700ec6eece52e2981a7395dfc02941b5f0e5c576596392dd485fbd608072",
+   "treatment": "16:9 crop, resized to 1200x675, JPEG q86"
+  },
+  {
+   "id": "museum-room",
+   "file": "museum-room.jpg",
+   "thumb": "museum-room-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "object",
+   "place": null,
+   "country": null,
+   "depicts": "قاعة عرض في متحف بفتارين ولوحات",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "any",
+   "subjects": [
+    "museum"
+   ],
+   "aliases": [
+    "museum"
+   ],
+   "match_terms": [
+    "متحف",
+    "المتحف",
+    "المتاحف"
+   ],
+   "licence": "CC BY 4.0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File%3AExhibition_room_%22The_Temporary_Exhibitions_Gallery%22_in_March_2024_-_Luxor_Museum.jpg",
+   "licence_note": "https://commons.wikimedia.org/wiki/File%3AExhibition_room_%22The_Temporary_Exhibitions_Gallery%22_in_March_2024_-_Luxor_Museum.jpg",
+   "author": "Mar",
+   "source_file": "https://commons.wikimedia.org/wiki/File%3AExhibition_room_%22The_Temporary_Exhibitions_Gallery%22_in_March_2024_-_Luxor_Museum.jpg",
+   "credit_ar": "الصورة: Mar / ويكيميديا كومنز، CC BY 4.0",
+   "verified": "2026-12-15",
+   "verified_how": "Commons API metadata read (CC BY 4.0); picture viewed before indexing; 16:9 crop, 1200x675, q86; source and frame sha256 recorded",
+   "wide": false,
+   "general_view": true,
+   "wide_view": false,
+   "caption_ar": null,
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/Exhibition_room_%22The_Temporary_Exhibitions_Gallery%22_in_March_2024_-_Luxor_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "source_sha256": "503b888b8483c45271b0056ee5e6729c2adaaf9a5153f41ffe784167b5a008d5",
+   "source_bytes": 2842665,
+   "frame_sha256": "5e9a6800778ba5a1b9c354f61732094ec0cbbfbe93ae6a4ea3f067187b51d0db",
+   "treatment": "16:9 crop, resized to 1200x675, JPEG q86"
+  },
+  {
+   "id": "concert-stage",
+   "file": "concert-stage.jpg",
+   "thumb": "concert-stage-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "object",
+   "place": null,
+   "country": null,
+   "depicts": "مسرح قاعة حفلات بكراسي وأرضية خشبية",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "any",
+   "subjects": [
+    "concert hall"
+   ],
+   "aliases": [
+    "concert hall"
+   ],
+   "match_terms": [
+    "حفل",
+    "حفلات",
+    "مسرح",
+    "أوركسترا"
+   ],
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://commons.wikimedia.org/wiki/File%3AConcert_stage_of_Severance_Hall.jpg",
+   "licence_note": "https://commons.wikimedia.org/wiki/File%3AConcert_stage_of_Severance_Hall.jpg",
+   "author": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Cbus",
+   "source_file": "https://commons.wikimedia.org/wiki/File%3AConcert_stage_of_Severance_Hall.jpg",
+   "credit_ar": "الصورة: <a href=\"//commons.wikimedia.org/w/index.php?title=User:Cbus / ويكيميديا كومنز، CC BY-SA 4.0",
+   "verified": "2026-12-15",
+   "verified_how": "Commons API metadata read (CC BY-SA 4.0); picture viewed before indexing; 16:9 crop, 1200x675, q86; source and frame sha256 recorded",
+   "wide": false,
+   "general_view": true,
+   "wide_view": false,
+   "caption_ar": null,
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Concert_stage_of_Severance_Hall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "source_sha256": "e08f32765f37c65ee531d031aa4b8a5d10dc9a0e31dba0ebb2e215cabc9584ce",
+   "source_bytes": 3875087,
+   "frame_sha256": "11fadce0b7ec88347576f015dff565f3bb693b570c963b6f11b8a1c5e4b024cf",
+   "treatment": "16:9 crop, resized to 1200x675, JPEG q86"
+  },
+  {
+   "id": "dollar-note",
+   "file": "dollar-note.jpg",
+   "thumb": "dollar-note-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "object",
+   "place": null,
+   "country": null,
+   "depicts": "ورقة دولار أميركي من فئة مئة",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "any",
+   "subjects": [
+    "dollar"
+   ],
+   "aliases": [
+    "dollar"
+   ],
+   "match_terms": [
+    "دولار",
+    "الدولار",
+    "عملة",
+    "بنكنوت"
+   ],
+   "licence": "Public domain",
+   "licence_url": "https://commons.wikimedia.org/wiki/File%3AObverse_of_the_series_2009_%24100_Federal_Reserve_Note.jpg",
+   "licence_note": "https://commons.wikimedia.org/wiki/File%3AObverse_of_the_series_2009_%24100_Federal_Reserve_Note.jpg",
+   "author": "<a href=\"https://en.wikipedia.org/wiki/Bureau_of_Engraving_a",
+   "source_file": "https://commons.wikimedia.org/wiki/File%3AObverse_of_the_series_2009_%24100_Federal_Reserve_Note.jpg",
+   "credit_ar": null,
+   "verified": "2026-12-15",
+   "verified_how": "Commons API metadata read (Public domain); picture viewed before indexing; 16:9 crop, 1200x675, q86; source and frame sha256 recorded",
+   "wide": false,
+   "general_view": true,
+   "wide_view": false,
+   "caption_ar": null,
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Obverse_of_the_series_2009_%24100_Federal_Reserve_Note.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "source_sha256": "0e6d7d71dfe18bb477041e7b2ced36d57b97909f3d600f12a7ee1ca476fa4c8d",
+   "source_bytes": 124513,
+   "frame_sha256": "23d2ae1b2224655f6fde77da365841664ad4089c7ea44c0cd6a1300828d3900b",
+   "treatment": "16:9 crop, resized to 1200x675, JPEG q86"
   }
  ],
  "rejected_2026_12_13": {

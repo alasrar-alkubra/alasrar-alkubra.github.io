@@ -457,7 +457,8 @@
     "الجيزة"
    ],
    "frames": [
-    "giza-pyramids-air"
+    "giza-pyramids-air",
+    "giza-street"
    ]
   },
   {
@@ -528,7 +529,8 @@
     "بنها"
    ],
    "frames": [
-    "qalyubia"
+    "qalyubia",
+    "qalyubia-2"
    ]
   },
   {
@@ -1268,6 +1270,147 @@
    "frames": [
     "infra-road-2",
     "city-traffic"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Port Said",
+   "aliases": [
+    "بورسعيد"
+   ],
+   "frames": [
+    "port-said-street",
+    "port-said-sea"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Mansoura",
+   "aliases": [
+    "المنصورة",
+    "المنصوره"
+   ],
+   "frames": [
+    "mansoura-city"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Zagazig",
+   "aliases": [
+    "الزقازيق"
+   ],
+   "frames": [
+    "zagazig-city"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Damanhour",
+   "aliases": [
+    "دمنهور"
+   ],
+   "frames": [
+    "damanhour-city"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Kuwait",
+   "aliases": [
+    "الكويت"
+   ],
+   "frames": [
+    "kuwait-city-day",
+    "kuwait-city-night"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Jerusalem",
+   "aliases": [
+    "القدس"
+   ],
+   "frames": [
+    "jerusalem-walls"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "coffee",
+   "aliases": [
+    "قهوة",
+    "القهوة",
+    "فنجان قهوة"
+   ],
+   "frames": [
+    "coffee-cup"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "smartphone",
+   "aliases": [
+    "هاتف",
+    "الهاتف",
+    "الهواتف",
+    "موبايل",
+    "أندرويد",
+    "آيفون"
+   ],
+   "frames": [
+    "smartphone-hand"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "produce",
+   "aliases": [
+    "خضروات",
+    "فاكهة",
+    "الخضروات",
+    "الفاكهة"
+   ],
+   "frames": [
+    "food-market"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "museum",
+   "aliases": [
+    "متحف",
+    "المتحف",
+    "المتاحف"
+   ],
+   "frames": [
+    "museum-room"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "concert hall",
+   "aliases": [
+    "حفل",
+    "حفلات",
+    "مسرح",
+    "أوركسترا"
+   ],
+   "frames": [
+    "concert-stage"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "dollar",
+   "aliases": [
+    "دولار",
+    "الدولار",
+    "عملة",
+    "بنكنوت"
+   ],
+   "frames": [
+    "dollar-note"
    ]
   }
  ]
