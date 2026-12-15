@@ -1427,7 +1427,12 @@ def apply_images(seq):
             it['image'] = frame['file']
             it['img_local'] = True
             it['img_caption'] = 'صورة أرشيفية'
-            it['img_credit'] = ''
+            _ca = (frame.get('author') or '').strip()
+            _cn = (frame.get('licence') or '').strip()
+            _cu = str(frame.get('licence_url') or '').strip()
+            it['img_credit'] = frame.get('credit_ar') or ', '.join(x for x in (_ca, _cn) if x)
+            it['img_credit_url'] = _cu if _cu.startswith('https://') else ''
+            it['img_credit_short'] = ', '.join(x for x in (_ca, _cn) if x)
         else:
             it['image'] = None
     print('own images: %d, library photos: %d of %d' % (own_n, lib_n, len(seq)), file=sys.stderr)
@@ -1455,8 +1460,12 @@ def front_images(seq, used=None):
         used.add(_pk.get('id'))
         it['front_image'] = _pk['file']
         it['front_caption'] = 'صورة أرشيفية'
-        it['front_credit'] = ''
-        it['front_credit'] = _pk['credit']
+        _fa = (_pk.get('author') or '').strip()
+        _fn = (_pk.get('licence') or '').strip()
+        _fu = str(_pk.get('licence_url') or '').strip()
+        it['front_credit'] = _pk.get('credit_ar') or ', '.join(x for x in (_fa, _fn) if x)
+        it['front_credit_url'] = _fu if _fu.startswith('https://') else ''
+        it['front_credit_short'] = ', '.join(x for x in (_fa, _fn) if x)
 
 
 def front_swap(seq, on):
@@ -1465,15 +1474,20 @@ def front_swap(seq, on):
         if 'front_image' not in it:
             continue
         if on:
-            it['_saved_img'] = (it.get('image'), it.get('img_caption'), it.get('img_credit'))
+            it['_saved_img'] = (it.get('image'), it.get('img_caption'), it.get('img_credit'),
+                               it.get('img_credit_url'), it.get('img_credit_short'))
             it['image'] = it.get('front_image')
             # صورة الصفحة الأولى تُعلَّق أيضًا: ما تُظهره فعلًا، لا تُترك بلا سطر
             it['img_caption'] = it.get('front_caption') or _frame_caption_for(it.get('front_image'))
             it['img_credit'] = it.get('front_credit') or ''
+            it['img_credit_url'] = it.get('front_credit_url') or ''
+            it['img_credit_short'] = it.get('front_credit_short') or ''
         else:
             _sv = it.pop('_saved_img', None)
             if _sv:
-                it['image'], it['img_caption'], it['img_credit'] = _sv
+                it['image'], it['img_caption'], it['img_credit'] = _sv[0], _sv[1], _sv[2]
+                it['img_credit_url'] = _sv[3] if len(_sv) > 3 else ''
+                it['img_credit_short'] = _sv[4] if len(_sv) > 4 else ''
 
 
 WIRE_RECENT = os.path.join(ROOT, 'content/wire-recent.json')

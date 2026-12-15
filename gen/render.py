@@ -241,11 +241,15 @@ def caption(it):
     """تعليق صادق أسفل الصورة، وسطر الحقوق تحته حين تشترطه الرخصة."""
     cap = plain(it.get('img_caption'))
     cred = plain(it.get('img_credit'))
+    curl = str(it.get('img_credit_url') or '').strip()
     if not cap and not cred:
         return ''
     bits = e(cap) if cap else ''
     if cred:
-        bits = (bits + '<br>' if bits else '') + e(cred)
+        _c = e(cred)
+        if curl.startswith('https://'):
+            _c = ('<a href="%s" rel="license noopener" target="_blank">%s</a>' % (e(curl), _c))
+        bits = (bits + '<br>' if bits else '') + _c
     return '<figcaption class="fig-cap">%s</figcaption>' % bits
 
 
@@ -517,7 +521,15 @@ def p_media(it, kind='16x9'):
     if not src and it.get('kind') == 'video' and it.get('video_id'):
         src = 'https://i.ytimg.com/vi/%s/hqdefault.jpg' % it['video_id']
     if src:
-        _tag = '<span class="pimg-tag">صورة أرشيفية</span>' if str(src).startswith('/assets/fallback/') else ''
+        _tag = ''
+        if str(src).startswith('/assets/fallback/'):
+            _short = plain(it.get('img_credit_short'))
+            _url = str(it.get('img_credit_url') or '').strip()
+            if _short and _url.startswith('https://'):
+                _tag = ('<span class="pimg-tag">صورة أرشيفية · <a href="%s" rel="license noopener" '
+                        'target="_blank">%s</a></span>' % (e(_url), e(_short)))
+            else:
+                _tag = '<span class="pimg-tag">صورة أرشيفية</span>'
         return ('<span class="%s"><img src="%s" alt="" loading="lazy" width="800" height="450" '
                 'referrerpolicy="no-referrer">%s</span>' % (cls, e(src), _tag))
     # بلا صورة: بطاقة تحمل الخبر نفسه — القسم بلونه وأول كلمات العنوان بخطّ كبير.
