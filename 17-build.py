@@ -1221,10 +1221,12 @@ def set_lead_image(it):
 
 
 def apply_images(seq):
-    used = set()
+    # لكل قسم مجموعته: الإطار لا يتكرر في الصفحة الواحدة، ويبقى متاحًا لصفحة أخرى
+    used_by_sec = {}
     own_n = 0
     lib_n = 0
     for it in seq:
+        used = used_by_sec.setdefault(it.get('section') or '', set())
         it['img_caption'] = ''
         it['img_credit'] = ''
         if it.get('img_none'):
