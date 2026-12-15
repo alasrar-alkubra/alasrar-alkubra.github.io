@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'content/payloads/*.json'
+  schedule:
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
