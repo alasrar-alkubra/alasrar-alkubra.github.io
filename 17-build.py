@@ -3,6 +3,11 @@
 التشغيل:  python3 build.py [--check]
 """
 import json, os, sys, re, glob, shutil, datetime, urllib.parse, hashlib, time
+
+
+def _plain_credit(s):
+    """سطر حقوق صافٍ: مكتبة الصور تعطيه بوسوم HTML، والصفحة تعرضه نصًّا."""
+    return re.sub(r'<[^>]+>', '', html.unescape(str(s or ''))).strip()
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gen'))
 import data as D
 import render as R
@@ -1247,7 +1252,7 @@ def set_lead_image(it):
         it['image'] = _pk['file']
         it['img_local'] = True
         it['img_caption'] = _pk['cap'] or _frame_caption_for(_pk['file'])
-        it['img_credit'] = _pk['credit']
+        it['img_credit'] = _plain_credit(_pk['credit'])
         return
     if PHOTO_PICK is not None:
         _exp = explain_for(it)
@@ -1300,7 +1305,7 @@ def apply_images(seq):
             it['image'] = _pk['file']
             it['img_local'] = True
             it['img_caption'] = _pk['cap'] or _frame_caption_for(_pk['file'])
-            it['img_credit'] = _pk['credit']
+            it['img_credit'] = _plain_credit(_pk['credit'])
             it['img_licence'] = _pk['licence']
             it['img_licence_url'] = _pk['licence_url']
             it['img_author'] = _pk['author']
