@@ -1,11 +1,9 @@
 {
  "applied": [
   {
-   "payload": "t1.json",
+   "payload": "u1.json",
    "files": [
-    "assets/fallback/photo_pick.py",
-    "assets/fallback/subjects.json",
-    "17-build.py"
+    "content/slug-aliases.json"
    ],
    "already": [],
    "frames": 0
