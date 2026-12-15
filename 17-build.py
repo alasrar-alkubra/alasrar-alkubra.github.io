@@ -138,6 +138,8 @@ PER_FEED_CAP = 40
 # ميزانية سحب المصادر: بعدها لا نبدأ مصدرًا جديدًا، ونبني بما وصل،
 # حتى لا يتجاوز البناء وقته بسبب مصدر بطيء. المصدر نفسه يبقى بمهلة 25 ثانية.
 WIRE_BUDGET = 300
+# المصادر التي لم تُقرأ: تجاوزتها الميزانية، أو فشلت، أو عادت فارغة.
+# حارس السحب الناقص يقرأ هذه القائمة، فمصدر يسقط لا يمر صامتًا.
 SKIPPED_FEEDS = []
 GN_DROPPED = []  # صفوف وصلت برابط جوجل ولم نُدخلها
 
@@ -208,7 +210,10 @@ def live_wire(now):
                     break
         if 'news.google.com' in url:
             time.sleep(0.8)
-        if entries is None:
+        if not entries:
+            # فشل المصدر (429 أو مهلة) أو عودته فارغة: يُسجَّل كما يُسجَّل مصدر تجاوزته الميزانية
+            if name not in SKIPPED_FEEDS:
+                SKIPPED_FEEDS.append(name)
             continue
         capk = name if force is None else name + '/' + force
         for en in entries:
@@ -261,7 +266,7 @@ def live_wire(now):
                           'video_id': None, 'image': en.get('img') or ''})
     print('feed contribution:', ', '.join('%s=%d' % kv for kv in sorted(contrib.items(), key=lambda kv: -kv[1])), file=sys.stderr)
     if SKIPPED_FEEDS:
-        print('feeds skipped by budget (%ds):' % WIRE_BUDGET, ', '.join(SKIPPED_FEEDS), file=sys.stderr)
+        print('feeds skipped (%ds budget or failed):' % WIRE_BUDGET, ', '.join(SKIPPED_FEEDS), file=sys.stderr)
     if GN_DROPPED:
         from collections import Counter as _C
         print('google-news rows dropped:', dict(_C(GN_DROPPED)), file=sys.stderr)
