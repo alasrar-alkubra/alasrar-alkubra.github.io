@@ -15,8 +15,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 PHOTO_LIB = os.path.join(ROOT, 'assets/fallback')
 # إضافات إطارات من مكتب الصور: تُدمج في الفهرس وقت البناء (ملف 244KB لا يمرّ من المحرر)
 try:
-    _fr_add = os.path.join(ROOT, 'content/payloads/frames-add.json')
-    if os.path.exists(_fr_add):
+    _fr_pdir = os.path.join(ROOT, 'content/payloads')
+    _fr_files = sorted(os.path.join(_fr_pdir, _n) for _n in os.listdir(_fr_pdir) if 'frames-add' in _n and _n.endswith('.json')) if os.path.isdir(_fr_pdir) else []
+    for _fr_add in _fr_files:
         _fr_doc = json.load(open(_fr_add, encoding='utf-8'))
         _fr_new = _fr_doc.get('merge_frames') if isinstance(_fr_doc, dict) else _fr_doc
         _fr_idx_p = os.path.join(PHOTO_LIB, 'index.json')
