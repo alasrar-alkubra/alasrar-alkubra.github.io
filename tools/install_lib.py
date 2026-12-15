@@ -19,9 +19,29 @@ def sha256(path):
 
 
 def fetch(url):
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=180) as r:
-        return r.read()
+    """جلب مع إعادة محاولة عند 429 أو خطأ خادم: الحِمل لا يُسقَط لأن كومنز حدّ من المعدل."""
+    import urllib.error, time as _t
+    delays = (5, 20, 45, 90)
+    last = None
+    for i in range(len(delays) + 1):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=180) as r:
+                return r.read()
+        except urllib.error.HTTPError as exc:
+            last = exc
+            if exc.code in (429, 500, 502, 503, 504) and i < len(delays):
+                print('fetch %s: HTTP %s, retry in %ds' % (url[:60], exc.code, delays[i]))
+                _t.sleep(delays[i])
+                continue
+            raise
+        except Exception as exc:
+            last = exc
+            if i < len(delays):
+                _t.sleep(delays[i])
+                continue
+            raise
+    raise last
 
 
 def cover(im, W, H):
@@ -37,7 +57,7 @@ def cover(im, W, H):
 def main():
     idx_path = os.path.join(FB, 'index.json')
     idx = json.load(open(idx_path, encoding='utf-8'))
-    keep, dropped, made = [], [], []
+    keep, dropped, made, pending = [], [], [], []
     for f in idx['frames']:
         name = f['id']
         out = os.path.join(FB, f['file'])
@@ -63,6 +83,12 @@ def main():
                 made.append(name)
                 print('installed', name)
             except Exception as exc:
+                import urllib.error
+                if isinstance(exc, (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError)):
+                    pending.append((name, repr(exc)[:40]))
+                    keep.append(f)
+                    print('pending', name, repr(exc)[:60])
+                    continue
                 dropped.append((name, repr(exc)[:40]))
                 continue
         th = os.path.join(FB, f.get('thumb') or (name + '-thumb.jpg'))
@@ -78,7 +104,7 @@ def main():
     for name in os.listdir(FB):
         if name.endswith('.jpg') and name not in listed:
             subprocess.run(['git', 'rm', '-q', os.path.join(FB, name)])
-    print('installed %d, kept %d, dropped %d' % (len(made), len(keep), len(dropped)))
+    print('installed %d, kept %d, dropped %d, pending %d' % (len(made), len(keep), len(dropped), len(pending)))
     for d in dropped:
         print('  dropped', d[0], d[1])
 
