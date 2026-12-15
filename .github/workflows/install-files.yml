@@ -1,0 +1,57 @@
+name: install-files
+on:
+  push:
+    paths:
+      - 'content/payloads/*.json'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: install-files
+  cancel-in-progress: false
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Decode payloads into their target paths
+        run: |
+          set -e
+          git config user.name "wire-bot"
+          git config user.email "actions@users.noreply.github.com"
+          changed=0
+          for f in content/payloads/*.json; do
+            [ -e "$f" ] || continue
+            python3 - "$f" <<'PYX'
+            import base64, json, os, sys
+            p = sys.argv[1]
+            d = json.load(open(p, encoding='utf-8'))
+            for item in d.get('files') or []:
+                path = (item.get('path') or '').strip()
+                b64 = item.get('b64') or ''
+                if not path or not b64:
+                    print('skip', path)
+                    continue
+                if path.startswith('/') or '..' in path.split('/'):
+                    print('refuse', path)
+                    continue
+                os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
+                open(path, 'wb').write(base64.b64decode(b64))
+                print('wrote', path, os.path.getsize(path))
+PYX
+            rm -f "$f"
+            git add -A
+            changed=1
+          done
+          if [ "$changed" = 0 ]; then echo "nothing to install"; exit 0; fi
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -q -m "install: payload files in place"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main
+            if git push origin HEAD:main; then echo PUSHED; exit 0; fi
+            git rebase origin/main >/dev/null 2>&1 || { git rebase --abort >/dev/null 2>&1 || true; }
+            sleep 4
+          done
+          echo "push failed"; exit 1
