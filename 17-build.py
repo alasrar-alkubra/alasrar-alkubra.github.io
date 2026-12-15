@@ -1716,7 +1716,11 @@ def main():
             'content/pages.json', 'content/curated.json', 'content/redirects.json', 'content/slug-aliases.json']
     files_sig = ''.join(hashlib.sha1(open(os.path.join(ROOT, f), 'rb').read()).hexdigest() for f in srcs if os.path.exists(os.path.join(ROOT, f)))
     wire_sig = '|'.join(f"{i['id']}:{iso(i['dt'])}" for i in items) + '|n%d' % len(older)
-    digest = hashlib.sha1((files_sig + wire_sig).encode()).hexdigest()[:16]
+    # بصمة الطبعة: تغيير صف تحريري على خبر قائم لا يحرّك بصمة الموجة،
+    # فكان النشر يُتخطّى وتُكتب صفحة لا تصل إلى القارئ. الطبعة جزء من بصمة الموقع.
+    ed_sig = '|'.join('%s:%s:%s' % (r.get('slot'), r.get('slug'), r.get('status'))
+                       for r in EDIT_STATE['slots']) + '|' + str(EDIT_STATE.get('generated_at') or '')
+    digest = hashlib.sha1((files_sig + wire_sig + ed_sig).encode()).hexdigest()[:16]
     # نسخة الورقة في رابطها: المتصفح لا يبقى على نسخة قديمة بعد كل تغيير
     # بصمة الأصول: الأنماط والتطبيق معًا، فلا يبقى المتصفح على نسخة قديمة من app.js
     try:
