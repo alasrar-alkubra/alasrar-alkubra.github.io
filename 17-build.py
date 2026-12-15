@@ -1449,9 +1449,7 @@ def apply_editorial(items, older):
                         if (_cand.get('source_url') or '').strip() == _eu:
                             it = _cand
                             break
-            _auth = [str(x).strip() for x in (e.get('body') or []) if str(x).strip()]
-            if (it is not None and not _auth and not any(x is it for x in items)
-                    and (NOW - it['dt']).total_seconds() > EDITORIAL_MAX_AGE):
+            if it is not None and not any(x is it for x in items) and (NOW - it['dt']).total_seconds() > EDITORIAL_MAX_AGE:
                 report.append({'slot': slot, 'slug': slug, 'status': 'fell_back',
                                'reason': 'story older than the freshness window'})
                 continue
