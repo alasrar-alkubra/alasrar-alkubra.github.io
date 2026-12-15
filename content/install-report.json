@@ -1,43 +1,23 @@
 {
- "applied": [
+ "applied": [],
+ "failed": [
   {
-   "payload": "q1.json",
-   "files": [
-    "assets/fallback/banha-nile.jpg",
-    "assets/fallback/banha-nile-thumb.jpg"
-   ],
-   "already": [],
-   "frames": 0
+   "payload": "q5.json",
+   "error": "waiting for parts of assets/fallback/suez-waterfront.jpg: 1 of 2"
   },
   {
-   "payload": "q2.json",
-   "files": [
-    "assets/fallback/matruh-city.jpg",
-    "assets/fallback/matruh-city-thumb.jpg"
-   ],
-   "already": [],
-   "frames": 0
+   "payload": "q6.json",
+   "error": "waiting for parts of assets/fallback/suez-waterfront.jpg: 1 of 2"
   },
   {
-   "payload": "q3.json",
-   "files": [
-    "assets/fallback/kafrelsheikh-nile.jpg",
-    "assets/fallback/kafrelsheikh-nile-thumb.jpg"
-   ],
-   "already": [],
-   "frames": 0
-  },
-  {
-   "payload": "q4.json",
-   "files": [
-    "assets/fallback/damietta-river.jpg",
-    "assets/fallback/damietta-river-thumb.jpg"
-   ],
-   "already": [],
-   "frames": 0
+   "payload": "q7.json",
+   "error": "waiting for parts of assets/fallback/tanta-city.jpg: 1 of 2"
   }
  ],
- "failed": [],
  "pruned": [],
- "pending_after": []
+ "pending_after": [
+  "q5.json",
+  "q6.json",
+  "q7.json"
+ ]
 }
