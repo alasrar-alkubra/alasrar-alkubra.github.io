@@ -1428,10 +1428,18 @@ def apply_editorial(items, older):
                 if not any(x is known[_want] for x in items):
                     items.append(known[_want])
                 continue
+            # أرشيف القصص مفهرس بمعرّف الخبر لا برابطه: البحث بالرابط هو ما كان يفشل،
+            # فتسقط صفحة الخبر حين يغيب عن موجة السحب ولو كانت الطبعة تحمله
             try:
-                _rec = load_archive().get(_want)
+                _arc = load_archive()
             except Exception:
-                _rec = None
+                _arc = {}
+            _rec = _arc.get(_want) if isinstance(_arc, dict) else None
+            if not _rec and isinstance(_arc, dict):
+                for _r in _arc.values():
+                    if (_r.get('slug') or '') == _want:
+                        _rec = _r
+                        break
             if _rec:
                 _keep = {'id': 'a' + hashlib.sha1(_want.encode()).hexdigest()[:8],
                          'slug': _want, 'section': _rec.get('section') or 'akhbar',
