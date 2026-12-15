@@ -1465,6 +1465,25 @@ def apply_editorial(items, older):
                         if (_cand.get('source_url') or '').strip() == _eu:
                             it = _cand
                             break
+            # الخبر غائب عن الموجة وعن الأرشيف: صفحتنا تُكتب من صفّ الطبعة نفسه،
+            # فلا يملك السحب أن يحذف صفحة نشرناها ما دامت الطبعة تحملها
+            if it is None:
+                _hl0 = str(e.get('headline') or '').strip()
+                _bp0 = [str(x).strip() for x in (e.get('body') or []) if str(x).strip()]
+                _sec0 = str(e.get('section') or '').strip()
+                if not _sec0 and slot.startswith('section:'):
+                    _sec0 = slot.split(':', 1)[1]
+                if _hl0 and _bp0 and _sec0:
+                    _it0 = {'id': 'e' + hashlib.sha1(slug.encode('utf-8')).hexdigest()[:8],
+                            'slug': slug, 'section': _sec0, 'headline': _hl0,
+                            'standfirst': str(e.get('standfirst') or '').strip(),
+                            'kind': 'text', 'source_name': '', 'source_url': '',
+                            'dt': NOW, 'time_real': False, 'body': [], 'body_chars': 0,
+                            'sources': [], 'src_all': [], 'src_blocks': [], 'video_id': None,
+                            'image': ''}
+                    known[slug] = _it0
+                    items.append(_it0)
+                    it = _it0
             if it is not None and not any(x is it for x in items) and (NOW - it['dt']).total_seconds() > EDITORIAL_MAX_AGE:
                 report.append({'slot': slot, 'slug': slug, 'status': 'fell_back',
                                'reason': 'story older than the freshness window'})
