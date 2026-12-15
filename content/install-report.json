@@ -1,12 +1,40 @@
 {
  "applied": [
   {
-   "payload": "pd.json",
+   "payload": "q1.json",
    "files": [
-    "tools/install_lib.py"
+    "assets/fallback/banha-nile.jpg",
+    "assets/fallback/banha-nile-thumb.jpg"
    ],
    "already": [],
-   "frames": 11
+   "frames": 0
+  },
+  {
+   "payload": "q2.json",
+   "files": [
+    "assets/fallback/matruh-city.jpg",
+    "assets/fallback/matruh-city-thumb.jpg"
+   ],
+   "already": [],
+   "frames": 0
+  },
+  {
+   "payload": "q3.json",
+   "files": [
+    "assets/fallback/kafrelsheikh-nile.jpg",
+    "assets/fallback/kafrelsheikh-nile-thumb.jpg"
+   ],
+   "already": [],
+   "frames": 0
+  },
+  {
+   "payload": "q4.json",
+   "files": [
+    "assets/fallback/damietta-river.jpg",
+    "assets/fallback/damietta-river-thumb.jpg"
+   ],
+   "already": [],
+   "frames": 0
   }
  ],
  "failed": [],
