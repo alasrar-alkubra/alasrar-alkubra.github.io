@@ -603,6 +603,8 @@ EDITORIAL_STATE = os.path.join(ROOT, 'content/editorial-state.json')
 EDITORIAL_MAX_AGE = 12 * 3600
 EDITORIAL_STALE_AFTER = 20 * 60  # بعدها تُبنى الصفحة من الموجة: لا واجهة على طبعة قديمة
 EDIT_STATE = {'state': 'absent', 'applied': [], 'slots': [], 'merged_from': 'incoming', 'generated_at': ''}
+# خانات طُبّقت في بناء سابق وصفحاتها لم تُكتب: تُذكر في التقرير ولا توقف البناء
+ORPHAN_SLOTS = []
 SECOND_SLOT = set()
 WIRE_FALLBACK = []
 
@@ -1603,6 +1605,9 @@ def write(path, text):
 
 def main():
     check = '--check' in sys.argv
+    # حالة التحرير كما كانت على الموقع قبل هذا البناء: بها نقارن ما لا صفحة له
+    _prev_slots = _saved_editorial()
+    _prev_slots = list(_prev_slots) if isinstance(_prev_slots, list) else []
     items = build_items()
     fix_headlines(items)
     items = [i for i in items if not any(x in i['headline'] for x in EXCLUDE_HEADLINES)]
@@ -1722,6 +1727,7 @@ def main():
              and (not v['newest'] or (NOW - datetime.datetime.fromisoformat(v['newest'])).total_seconds() > 24 * 3600)]
     state = {'hash': digest, 'last_change': iso(last_change), 'checked': iso(NOW), 'built_at': iso(NOW),
              'items': len(items),
+             'orphan_slots': list(ORPHAN_SLOTS),
              'newest': iso(items[0]['dt']) if items else '',
              'feeds': feed_health, 'quiet_feeds': sorted(quiet),
              'skipped_feeds': list(SKIPPED_FEEDS),
@@ -2104,6 +2110,19 @@ def main():
     # روابط قديمة: تحويل دائم إلى الرابط الثابت للخبر
     written = {it['slug'] for it in items + older
                if (not EDITORIAL_ONLY) or it.get('edited') or it.get('kind') == 'video'}
+    # خانة طُبّقت في بناء سابق وما زالت بلا صفحة: عطل صامت يُقال في التقرير
+    for _e in _prev_slots:
+        _sl = str(_e.get('slug') or '')
+        if not _sl or _sl in written:
+            continue
+        _sec = str(_e.get('section') or '')
+        if not _sec and str(_e.get('slot') or '').startswith('section:'):
+            _sec = str(_e['slot']).split(':', 1)[1]
+        ORPHAN_SLOTS.append({'slot': _e.get('slot'), 'slug': _sl, 'section': _sec})
+    if ORPHAN_SLOTS:
+        print('ORPHAN SLOTS (applied earlier, still no page): '
+              + ', '.join('%s [%s]' % (o['slug'], o['section'] or o['slot']) for o in ORPHAN_SLOTS),
+              file=sys.stderr)
     for _sid, _rec in load_archive().items():
         _slug = _rec.get('slug')
         if _slug not in written:
