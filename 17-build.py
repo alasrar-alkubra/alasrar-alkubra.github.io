@@ -557,12 +557,32 @@ def merge_archive(items):
         seen = list(rec.get('slugs_seen') or [])
         if slug not in seen:
             seen.append(slug)
+        # خبر عاد إلى الموجة بعد أن نُشر: تُكتب صفحته بنصّنا لا بنصّ الخلاصة
+        if not it.get('edited') and rec.get('slug') == slug:
+            if rec.get('headline'):
+                it['headline'] = rec['headline']
+            if rec.get('standfirst'):
+                it['standfirst'] = rec['standfirst']
+            _rb = list(rec.get('body') or [])
+            if len(_rb) > len(it.get('body') or []):
+                it['body'] = _rb
+                it['body_chars'] = sum(len(x) for x in _rb)
+            # المتن المرئي يأتي من ed_body وحدها، فنصّ الصفحة المنشورة يُوضع هناك
+            if _rb and not it.get('ed_body'):
+                it['ed_body'] = _rb
+        # نصّ الصفحة المنشورة يسبق نصّ الموجة: خبر عاد إلى الموجة لا يمحو ما كتبناه
+        _old_body = list(rec.get('body') or [])
+        _new_body = list(it.get('ed_body') or it.get('body') or [])
+        if len(_old_body) > len(_new_body):
+            _new_body = _old_body
+        _keep_h = '' if it.get('edited') else (rec.get('headline') or '')
+        _keep_s = '' if it.get('edited') else (rec.get('standfirst') or '')
         live[sid] = {
             'id': sid, 'slug': slug, 'slugs_seen': seen,
-            'section': it['section'], 'headline': clean_headline(it['headline'], it['source_name']),
-            'standfirst': it.get('standfirst') or '',
+            'section': it['section'], 'headline': _keep_h or clean_headline(it['headline'], it['source_name']),
+            'standfirst': _keep_s or (it.get('standfirst') or ''),
             'dt': iso(it['dt']), 'source_name': it['source_name'], 'source_url': it['source_url'],
-            'body': (it.get('body') or [])[:40], 'body_chars': it.get('body_chars', 0),
+            'body': _new_body[:40], 'body_chars': sum(len(x) for x in _new_body),
             'sources': it.get('sources') or [], 'image': it.get('image') or '',
             'kind': it['kind'], 'video_id': it.get('video_id'),
             'src_blocks': it.get('src_blocks') or [], 'src_all': it.get('src_all') or [],
@@ -2069,6 +2089,26 @@ def main():
             write('section/%s/index.html' % slug if pnum == 1 else 'section/%s/page/%d/index.html' % (slug, pnum),
                   R.page(title + ' | ' + R.SITE['agency'], desc, path, sbody, NOW, sections, slug))
 
+    # ما نُشر فعلًا: فهرس البحث الحيّ. فشله أو قصّه لا يعني أن لا شيء نُشر.
+    PUBLISHED_SLUGS = set()
+    try:
+        _praw = D.fetch(BASE + '/assets/search-index.json', timeout=20).decode('utf-8')
+        for _r in (json.loads(_praw) or []):
+            _u = str((_r or {}).get('u') or '')
+            if _u.startswith('/news/'):
+                _s = _u[6:].strip('/')
+                if _s:
+                    PUBLISHED_SLUGS.add(_s)
+        if len(PUBLISHED_SLUGS) < 50:
+            print('published index short: %d rows, ignored' % len(PUBLISHED_SLUGS), file=sys.stderr)
+            PUBLISHED_SLUGS = set()
+            state['published_set'] = {'source': 'short', 'count': 0}
+        else:
+            state['published_set'] = {'source': 'live-index', 'count': len(PUBLISHED_SLUGS)}
+    except Exception as _exc:
+        PUBLISHED_SLUGS = set()
+        state['published_set'] = {'source': 'unavailable', 'count': 0, 'error': str(_exc)[:120]}
+        print('published set unavailable: %s' % _exc, file=sys.stderr)
     # البحث: فهرس ثابت وصفحة بحث
     # فهرس البحث يقتصر على ما كتبناه: لا عناوين من غيرنا حتى في ملف البحث
     idx = [{'t': it['headline'], 'u': '/news/%s/' % it['slug'], 'd': clock(it['dt']),
@@ -2076,6 +2116,34 @@ def main():
     os.makedirs(os.path.join(DIST, 'assets'), exist_ok=True)
     json.dump(idx, open(os.path.join(DIST, 'assets/search-index.json'), 'w', encoding='utf-8'),
               ensure_ascii=False)
+    # مادة نُشرت وخرجت من الطبعة: تبقى في الفهرس، وإلا اختفت في البناء التالي
+    if PUBLISHED_SLUGS:
+        _idx_u = {r.get('u') for r in idx}
+        _arc_bs = {}
+        for _r in load_archive().values():
+            _s0 = _r.get('slug') or ''
+            if _s0 and _s0 not in _arc_bs:
+                _arc_bs[_s0] = _r
+        _idx_add = 0
+        for _s in sorted(PUBLISHED_SLUGS):
+            _u = '/news/%s/' % _s
+            if _u in _idx_u:
+                continue
+            _rec = _arc_bs.get(_s)
+            if not _rec:
+                continue
+            try:
+                _dt = datetime.datetime.fromisoformat(_rec.get('dt'))
+            except Exception:
+                _dt = NOW
+            idx.append({'t': _rec.get('headline') or '', 'u': _u, 'd': clock(_dt),
+                        'n': SEC_NAME.get(_rec.get('section') or '', '')})
+            _idx_u.add(_u)
+            _idx_add += 1
+        if _idx_add:
+            json.dump(idx, open(os.path.join(DIST, 'assets/search-index.json'), 'w', encoding='utf-8'),
+                      ensure_ascii=False)
+        state['index_backfilled'] = _idx_add
     sbody = ('<div class="section-head"><div class="kicker">بحث</div><h1>ابحث في الوكالة</h1>'
              '<p>ابحث في كل مادة منشورة بالعنوان. النتائج تحمل وقت النشر وقسم المادة.</p></div>'
              '<div class="search-in"><input id="q" type="search" placeholder="اكتب كلمة من العنوان" '
@@ -2085,7 +2153,8 @@ def main():
 
     # صفحات المواد
     for it in items + older:
-        if EDITORIAL_ONLY and not it.get('edited') and it.get('kind') != 'video':
+        if (EDITORIAL_ONLY and not it.get('edited') and it.get('kind') != 'video'
+                and (it.get('slug') or '') not in PUBLISHED_SLUGS):
             # خبر لم نكتبه: لا صفحة له على الموقع إطلاقًا، فلا رابط يفتحه قارئ.
             # الفيديو استثناء: مادة من إنتاج الوكالة، وصفحتها مشغّل ومصدرها قناتنا.
             continue
@@ -2224,29 +2293,13 @@ def main():
     except Exception as _exc:
         state['archived_from_edition'] = -1
         print('archive of published pages failed: %s' % _exc, file=sys.stderr)
-    # فهرس البحث الحيّ يقول ما نُشر فعلًا. فشله أو قصّه لا يعني أن لا شيء نُشر.
-    try:
-        _raw = D.fetch(BASE + '/assets/search-index.json', timeout=20).decode('utf-8')
-        _rows = json.loads(_raw)
-        _pub = []
-        for _r in (_rows or []):
-            _u = str((_r or {}).get('u') or '')
-            if _u.startswith('/news/'):
-                _s = _u[6:].strip('/')
-                if _s:
-                    _pub.append(_s)
-        if len(_pub) < 50:
-            state['published_set'] = {'source': 'short', 'count': len(_pub)}
-        else:
-            _arc_slugs = {(_r.get('slug') or '') for _r in load_archive().values()}
-            _miss = [_s for _s in _pub if _s not in WRITTEN and _s not in _arc_slugs]
-            state['published_set'] = {'source': 'live-index', 'count': len(_pub),
-                                      'missing': len(_miss), 'missing_slugs': _miss[:20]}
-            if _miss:
-                print('PUBLISHED BUT GONE: %d: %s' % (len(_miss), ', '.join(_miss[:10])), file=sys.stderr)
-    except Exception as _exc:
-        state['published_set'] = {'source': 'unavailable', 'count': 0, 'error': str(_exc)[:120]}
-        print('published set unavailable: %s' % _exc, file=sys.stderr)
+    # ما نُشر ولم يبق له أثر: يُقال في التقرير ولا يوقف البناء
+    if PUBLISHED_SLUGS:
+        _arc_slugs = {(_r.get('slug') or '') for _r in load_archive().values()}
+        _miss = [_s for _s in PUBLISHED_SLUGS if _s not in WRITTEN and _s not in _arc_slugs]
+        state['published_set'].update({'missing': len(_miss), 'missing_slugs': _miss[:20]})
+        if _miss:
+            print('PUBLISHED BUT GONE: %d: %s' % (len(_miss), ', '.join(_miss[:10])), file=sys.stderr)
     for _sid, _rec in load_archive().items():
         _slug = _rec.get('slug')
         if _slug not in written:
