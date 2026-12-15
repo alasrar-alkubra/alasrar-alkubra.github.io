@@ -7,7 +7,8 @@ import json, os, sys, re, glob, shutil, datetime, urllib.parse, hashlib, time
 
 def _plain_credit(s):
     """سطر حقوق صافٍ: مكتبة الصور تعطيه بوسوم HTML، والصفحة تعرضه نصًّا."""
-    return re.sub(r'<[^>]+>', '', html.unescape(str(s or ''))).strip()
+    import html as _h
+    return re.sub(r'<[^>]+>', '', _h.unescape(str(s or ''))).strip()
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gen'))
 import data as D
 import render as R
