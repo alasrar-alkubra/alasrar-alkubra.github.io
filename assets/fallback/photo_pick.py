@@ -158,9 +158,13 @@ def _street_same_place(f, s):
         return False
     if f.get('heritage') or f.get('tourism') or f.get('kind') != 'place':
         return False
-    fp = norm(str(f.get('place') or ''))
     sp = norm(str(s.get('place') or ''))
-    return bool(fp) and fp == sp
+    if not sp:
+        return False
+    names = [norm(str(f.get('place') or '')), norm(str(f.get('place_ar') or ''))]
+    names += [norm(str(x)) for x in (f.get('aliases') or [])]
+    names += [norm(str(x)) for x in (f.get('match_terms') or [])]
+    return sp in [n for n in names if n]
 
 
 # المكان داخل اسم جهة أو شركة ليس ذكراً للمكان: «نادي قطر»، «شركة الإسكندرية للأسمنت»،
