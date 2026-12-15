@@ -2161,6 +2161,9 @@ def main():
         print('ORPHAN SLOTS (applied earlier, still no page): '
               + ', '.join('%s [%s]' % (o['slug'], o['section'] or o['slot']) for o in ORPHAN_SLOTS),
               file=sys.stderr)
+    # الحالة تُكتب في آخر البناء: نحدّثها هنا بعد أن صارت الصفحات معروفة
+    state['orphan_slots'] = list(ORPHAN_SLOTS)
+    state['written_count'] = len(WRITTEN)
     for _sid, _rec in load_archive().items():
         _slug = _rec.get('slug')
         if _slug not in written:
