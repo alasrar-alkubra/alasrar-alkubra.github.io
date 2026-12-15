@@ -13,6 +13,36 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 
 # مكتبة الصور: photo_pick.py وindex.json وsubjects.json في assets/fallback نفسها
 PHOTO_LIB = os.path.join(ROOT, 'assets/fallback')
+# إضافات إطارات من مكتب الصور: تُدمج في الفهرس وقت البناء (ملف 244KB لا يمرّ من المحرر)
+try:
+    _fr_add = os.path.join(ROOT, 'content/payloads/frames-add.json')
+    if os.path.exists(_fr_add):
+        _fr_doc = json.load(open(_fr_add, encoding='utf-8'))
+        _fr_new = _fr_doc.get('merge_frames') if isinstance(_fr_doc, dict) else _fr_doc
+        _fr_idx_p = os.path.join(PHOTO_LIB, 'index.json')
+        _fr_base = json.load(open(_fr_idx_p, encoding='utf-8'))
+        _fr_rows = _fr_base.get('frames') if isinstance(_fr_base, dict) else _fr_base
+        if isinstance(_fr_rows, list) and isinstance(_fr_new, list):
+            _fk = lambda r: (r.get('id') or r.get('file'))
+            _fpos = {_fk(r): i for i, r in enumerate(_fr_rows)}
+            _fn = 0
+            for _r in _fr_new:
+                _k = _fk(_r)
+                if not _k:
+                    continue
+                if _k in _fpos:
+                    if _fr_rows[_fpos[_k]] != _r:
+                        _fr_rows[_fpos[_k]] = _r
+                        _fn += 1
+                else:
+                    _fr_rows.append(_r)
+                    _fpos[_k] = len(_fr_rows) - 1
+                    _fn += 1
+            if _fn:
+                json.dump(_fr_base, open(_fr_idx_p, 'w', encoding='utf-8'), ensure_ascii=False)
+                print('photo frames merged: %d (index %d)' % (_fn, len(_fr_rows)), file=sys.stderr)
+except Exception as _exc:
+    print('photo frames merge failed: %r' % (_exc,), file=sys.stderr)
 try:
     if PHOTO_LIB not in sys.path:
         sys.path.insert(0, PHOTO_LIB)
