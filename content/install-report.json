@@ -1,32 +1,15 @@
 {
  "applied": [
   {
-   "payload": "probe-b.json",
+   "payload": "trigger-2020.json",
    "files": [
-    "content/.probe-b"
+    "content/.install-trigger"
    ],
    "already": [],
    "frames": 0
   }
  ],
- "failed": [
-  {
-   "payload": "1-build-authored-archive.json",
-   "error": "older payload refused for: 17-build.py"
-  },
-  {
-   "payload": "1-nophoto-health-render.json",
-   "error": "older payload refused for: gen/render.py"
-  },
-  {
-   "payload": "1-nophoto-health-render2.json",
-   "error": "older payload refused for: gen/render.py"
-  }
- ],
- "pruned": [
-  "content/payloads/1-build-authored-archive.json",
-  "content/payloads/1-nophoto-health-render.json",
-  "content/payloads/1-nophoto-health-render2.json"
- ],
+ "failed": [],
+ "pruned": [],
  "pending_after": []
 }
