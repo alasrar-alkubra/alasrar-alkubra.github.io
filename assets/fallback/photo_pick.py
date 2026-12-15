@@ -151,22 +151,6 @@ def _seizure_or_animal(head):
     return _has(head, SEIZURE + ANIMAL)
 
 
-def _street_same_place(f, s):
-    """إطار شارع من المكان نفسه يصلح لخبر ضبط أو حيازة: الشارع ليس معلماً ولا مسرحاً للحادث.
-    المعالم والسياحة تبقى ممنوعة، وكذلك أي إطار من محافظة أخرى."""
-    if 'street' not in str(f.get('id') or ''):
-        return False
-    if f.get('heritage') or f.get('tourism') or f.get('kind') != 'place':
-        return False
-    sp = norm(str(s.get('place') or ''))
-    if not sp:
-        return False
-    names = [norm(str(f.get('place') or '')), norm(str(f.get('place_ar') or ''))]
-    names += [norm(str(x)) for x in (f.get('aliases') or [])]
-    names += [norm(str(x)) for x in (f.get('match_terms') or [])]
-    return sp in [n for n in names if n]
-
-
 # المكان داخل اسم جهة أو شركة ليس ذكراً للمكان: «نادي قطر»، «شركة الإسكندرية للأسمنت»،
 # «مطار القاهرة». صورة المدينة على خبر النادي أو الشركة حشو، ولا تُقرأ على أنها الخبر.
 # فعالية داخل مؤسسة (يوم علمي، مؤتمر، ندوة، محاضرة، ورشة، تكريم): صورة المبنى أو اللافتة
@@ -203,6 +187,7 @@ def _place_in_name(head, aliases):
                 return True
     return False
 
+MAX_REPEAT = 3
 PRIORITY = {'person': 0, 'place': 1, 'org': 2, 'phenomenon': 3, 'object': 4}
 
 
@@ -218,34 +203,55 @@ def pick(entry, used=None):
     # العنوان أولاً، ثم أول ما ذُكر في العنوان، ثم نوع الموضوع، ثم الاسم الأطول
     hits.sort(key=lambda h: (h[0], h[1], PRIORITY.get(h[3]['kind'], 9), -h[2]))
     inc = _incident(head)
+    # used قد يكون مجموعة أو عدّاداً {id: عدد}. العدّاد يسمح بتكرار إطار المكان العام
+    # (شارع/مدينة) على صفوف الحادث داخل الصفحة، بحد أقصى MAX_REPEAT، مع تعليق الأرشيف.
+    # المجموعة تعني «لا تكرار» كما كان.
+    counting = isinstance(used, dict)
+    skipped_used = []
+    blocked = {}
     for _, _pos, _n, s in hits:
         for fid in s['frames']:
             f = idx['by_id'].get(fid)
-            if not f or fid in used:
+            if not f:
+                continue
+            if counting:
+                cnt = int(used.get(fid, 0))
+                repeatable = (inc and s['kind'] == 'place' and f.get('general_view'))
+                if cnt and not (repeatable and cnt < MAX_REPEAT):
+                    skipped_used.append(fid)
+                    continue
+            elif fid in used:
+                skipped_used.append(fid)
                 continue
             # لا صورة بديلة على خبر حادث: لا شيء (object) ولا ظاهرة، ولا معلم ضيّق،
             # إلا صورة مكان مصرّح بأنها عامة (general_view).
             # إطار مصرّح بأنه «صورة عامة» (general_view) يمرّ على خبر الحادث:
             # سماء مدينة عريضة، أو أرض ملعب فارغة. ما لا يمرّ هو المعلم الضيّق والحشد.
             if inc and s['kind'] in ('object', 'phenomenon') and not f.get('general_view'):
+                blocked['incident_object'] = blocked.get('incident_object', 0) + 1
                 continue
             # على خبر الحادث: صورة مدينة عريضة مصرّح بها (wide_view) فقط.
             # معلم بعينه — مسجد أو كنيسة أو برج — لا يصلح: يُقرأ على أنه مسرح الحادث.
             if inc and s['kind'] == 'place' and not f.get('wide_view'):
+                blocked['incident_landmark'] = blocked.get('incident_landmark', 0) + 1
                 continue
-            if (s['kind'] == 'place' and f.get('general_view') and _seizure_or_animal(head)
-                    and not _street_same_place(f, s)):
+            if s['kind'] == 'place' and f.get('general_view') and _seizure_or_animal(head):
+                blocked['seizure'] = blocked.get('seizure', 0) + 1
                 continue
             _req = FRAME_REQUIRES.get(fid)
             if _req and not _has(head, _req):
                 continue
             if s['kind'] == 'object' and _has(head, INSTITUTION_EVENT):
+                blocked['institution_event'] = blocked.get('institution_event', 0) + 1
                 continue
             if s['kind'] == 'place' and _place_in_name(head, s['_n']):
+                blocked['place_in_name'] = blocked.get('place_in_name', 0) + 1
                 continue
             if s['kind'] == 'place' and _place_is_counterparty(head, s['_n']):
+                blocked['place_counterparty'] = blocked.get('place_counterparty', 0) + 1
                 continue
             if any(norm(w) in text for w in VETO.get(fid, ())):
+                blocked['veto'] = blocked.get('veto', 0) + 1
                 continue
             return {
                 'action': 'photo',
@@ -259,7 +265,19 @@ def pick(entry, used=None):
                 'kind': s['kind'],
                 'why': 'matched %s «%s»' % (s['kind'], s['label']),
             }
-    return {'action': 'card', 'why': 'the true frame for this subject is already used on this page'}
+    # السبب الحقيقي للبطاقة، لا رسالة ثابتة: كان كل انسداد يخرج بعبارة «استُخدمت على
+    # هذه الصفحة» حتى ومجموعة الاستخدام فارغة — وهي سبب مضلّل أبلغ عنه مكتب الموقع.
+    if blocked and not skipped_used:
+        why = 'every true frame for this subject is blocked on this kind of story (%s)' % ', '.join(
+            '%s x%d' % (k, v) for k, v in sorted(blocked.items()))
+    elif skipped_used and not blocked:
+        why = 'the true frame for this subject is already used on this page'
+    elif skipped_used and blocked:
+        why = 'no free true frame left: %d already used on this page, %d blocked (%s)' % (
+            len(skipped_used), sum(blocked.values()), ', '.join(sorted(blocked)))
+    else:
+        why = 'no frame left for this subject'
+    return {'action': 'card', 'why': why}
 
 
 if __name__ == '__main__':

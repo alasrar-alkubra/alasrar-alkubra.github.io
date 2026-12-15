@@ -1163,7 +1163,7 @@ def photo_pick_for(it, used=None):
              'standfirst': it.get('standfirst') or '',
              'body': list(_body)[:3]}
     try:
-        res = PHOTO_PICK.pick(entry, used=set(used or ()))
+        res = PHOTO_PICK.pick(entry, used=used if isinstance(used, dict) else set(used or ()))
     except Exception as exc:
         print('photo pick failed: %r' % (exc,), file=sys.stderr)
         return None
@@ -1373,7 +1373,7 @@ def apply_images(seq):
     own_n = 0
     lib_n = 0
     for it in seq:
-        used = used_by_sec.setdefault(it.get('section') or '', set())
+        used = used_by_sec.setdefault(it.get('section') or '', {})
         it['img_caption'] = ''
         it['img_credit'] = ''
         if it.get('img_none'):
@@ -1400,7 +1400,11 @@ def apply_images(seq):
         _pk = photo_pick_for(it, used)
         if _pk:
             lib_n += 1
-            used.add(_pk.get('id'))
+            _uid = _pk.get('id')
+            if isinstance(used, dict):
+                used[_uid] = used.get(_uid, 0) + 1
+            else:
+                used.add(_uid)
             it['image'] = _pk['file']
             it['img_local'] = True
             it['img_caption'] = 'صورة أرشيفية'
@@ -1462,7 +1466,11 @@ def front_images(seq, used=None):
         _pk = photo_pick_for(it, used)
         if not _pk:
             continue
-        used.add(_pk.get('id'))
+        _uid = _pk.get('id')
+        if isinstance(used, dict):
+            used[_uid] = used.get(_uid, 0) + 1
+        else:
+            used.add(_uid)
         it['front_image'] = _pk['file']
         it['front_caption'] = 'صورة أرشيفية'
         _fa = (_pk.get('author') or '').strip()

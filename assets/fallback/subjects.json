@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-13",
+ "generated": "2026-12-15",
  "subjects": [
   {
    "kind": "place",
@@ -222,7 +222,11 @@
    "frames": [
     "belgrade-city",
     "belgrade-fortress",
-    "serbia-parliament"
+    "serbia-parliament",
+    "belgrade-city-2",
+    "serbia-parliament-2",
+    "serbia-church",
+    "serbia-church-2"
    ]
   },
   {
@@ -232,7 +236,8 @@
     "نوفي ساد"
    ],
    "frames": [
-    "novi-sad"
+    "novi-sad",
+    "novi-sad-2"
    ]
   },
   {
@@ -628,8 +633,7 @@
    "kind": "place",
    "label": "Suez Canal",
    "aliases": [
-    "قناة السويس",
-    "السويس"
+    "قناة السويس"
    ],
    "frames": [
     "suez-canal-ships",
@@ -1039,7 +1043,8 @@
    ],
    "frames": [
     "electricity-pylon",
-    "energy-wind"
+    "energy-wind",
+    "energy-wind-2"
    ]
   },
   {
@@ -1067,7 +1072,8 @@
    ],
    "frames": [
     "ship-cargo",
-    "ship-tanker"
+    "ship-tanker",
+    "ship-navy"
    ]
   },
   {
@@ -1411,6 +1417,117 @@
    ],
    "frames": [
     "dollar-note"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Suez",
+   "aliases": [
+    "السويس"
+   ],
+   "frames": [
+    "suez-city",
+    "suez-waterfront"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Ismailia",
+   "aliases": [
+    "الإسماعيلية",
+    "الاسماعيلية"
+   ],
+   "frames": [
+    "ismailia-city"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Sohag",
+   "aliases": [
+    "سوهاج"
+   ],
+   "frames": [
+    "sohag-corniche"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Damietta",
+   "aliases": [
+    "دمياط"
+   ],
+   "frames": [
+    "damietta-nile",
+    "damietta-river"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Tanta",
+   "aliases": [
+    "طنطا"
+   ],
+   "frames": [
+    "tanta-city"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Banha",
+   "aliases": [
+    "بنها"
+   ],
+   "frames": [
+    "banha-nile"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Kafr el-Sheikh",
+   "aliases": [
+    "كفر الشيخ"
+   ],
+   "frames": [
+    "kafrelsheikh-nile"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Marsa Matruh",
+   "aliases": [
+    "مرسى مطروح",
+    "مطروح"
+   ],
+   "frames": [
+    "matruh-city"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "fuel",
+   "aliases": [
+    "بنزين",
+    "البنزين",
+    "وقود",
+    "محطة وقود",
+    "السولار"
+   ],
+   "frames": [
+    "fuel-station"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "bridge",
+   "aliases": [
+    "جسر",
+    "كباري",
+    "كوبري"
+   ],
+   "frames": [
+    "infra-bridge",
+    "infra-bridge-2"
    ]
   }
  ]

@@ -1,11 +1,13 @@
 {
  "applied": [
   {
-   "payload": "r6.json",
-   "files": [],
-   "already": [
-    "assets/fallback/photo_pick.py"
+   "payload": "t1.json",
+   "files": [
+    "assets/fallback/photo_pick.py",
+    "assets/fallback/subjects.json",
+    "17-build.py"
    ],
+   "already": [],
    "frames": 0
   }
  ],
