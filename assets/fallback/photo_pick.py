@@ -232,6 +232,56 @@ EGYPT_PLACES = (
 PRIORITY = {'person': 0, 'org': 1, 'object': 2, 'phenomenon': 3, 'place': 4}
 
 
+# --- 16/12، قرار سليمان: صورة مدينة أو دولة ممنوعة على خبر دولة تانية ---------------
+# «تل أبيب» جنب خبر عن دمشق تُقرأ علاقةً غير موجودة، ولو كُتب تحتها «صورة عامة».
+# الدولة المقصودة في الخبر تُقرأ من أول مكان مسمّى في العنوان؛ وإطار من دولة أخرى يُحجب.
+def _country_by_subject(idx):
+    if _INDEX.get('country') is not None:
+        return _INDEX['country']
+    m = {}
+    for s in idx['subjects']:
+        cs = set()
+        for f in s['frames']:
+            fr = idx['by_id'].get(f)
+            if fr and fr.get('country'):
+                cs.add(fr['country'])
+        if len(cs) == 1:
+            m[s['label']] = cs.pop()
+    _INDEX['country'] = m
+    return m
+
+
+def _story_country(idx, head):
+    cm = _country_by_subject(idx)
+    best = None
+    for h in _hits(head, '', idx['subjects']):
+        if h[3]['label'] in cm and (best is None or h[1] < best[1]):
+            best = h
+    return cm.get(best[3]['label']) if best else None
+
+
+# --- 16/12، قرار سليمان: خبر رياضي مالوش صورة رياضية ياخد فريم القسم ----------------
+# بوابة جدة القديمة على خبر لاعب لا تُقرأ رياضة ولا تُضيف. الاستثناء: خبر عن ملعب أو
+# مدينة مستضيفة، وساعتها صورة المدينة ليها معنى.
+SPORT_SECTION = ('riyada', 'sport', 'sports', 'رياضه')
+SPORT_WORDS = ('مباراه', 'مباريات', 'الدوري', 'كاس', 'لاعب', 'لاعبين', 'لاعبه', 'فريق', 'منتخب',
+               'اولمبياد', 'بطوله', 'مونديال', 'مدرب', 'تصفيات', 'جودو', 'ملاكمه', 'تنس',
+               'سباحه', 'العاب', 'ملعب', 'استاد')
+SPORT_FRAMES = {'sport-stadium', 'sport-stadium-2', 'sport-football', 'sport-football-2',
+                'zamalek-sc'}
+# الاستثناء: خبر عن ملعب أو مدينة مستضيفة - أي عنوان فيه ملعب/استضافة أو اسم بطولة مع مكان،
+# فصورة المدينة ساعتها ليها معنى (شرم الشيخ وبطولة الجودو). خبر لاعب في نادي مدينة لا يمرّ.
+HOST_WORDS = ('ملعب', 'استاد', 'صاله', 'يستضيف', 'تستضيف', 'استضافه',
+              'بطوله', 'دوري', 'كاس', 'اولمبياد', 'مونديال', 'دوره')
+
+
+def _is_sport(entry, head):
+    sec = str(entry.get('section') or '').strip().lower()
+    if sec in SPORT_SECTION:
+        return True
+    return _has(head, SPORT_WORDS)
+
+
 def pick(entry, used=None):
     used = used or set()
     idx = _load()
@@ -248,6 +298,8 @@ def pick(entry, used=None):
     hits.sort(key=lambda h: (h[0], PRIORITY.get(h[3]['kind'], 9), h[1], -h[2]))
     inc = _incident(head)
     egypt_story = _story_is_egypt(entry, head, rest)
+    story_country = _story_country(idx, head)
+    sport_story = _is_sport(entry, head)
     # used قد يكون مجموعة أو عدّاداً {id: عدد}. العدّاد يسمح بتكرار إطار المكان العام
     # (شارع/مدينة) على صفوف الحادث داخل الصفحة، بحد أقصى MAX_REPEAT، مع تعليق الأرشيف.
     # المجموعة تعني «لا تكرار» كما كان.
@@ -272,6 +324,13 @@ def pick(entry, used=None):
             # إلا صورة مكان مصرّح بأنها عامة (general_view).
             # إطار مصرّح بأنه «صورة عامة» (general_view) يمرّ على خبر الحادث:
             # سماء مدينة عريضة، أو أرض ملعب فارغة. ما لا يمرّ هو المعلم الضيّق والحشد.
+            if story_country and f.get('country') and f['country'] != story_country:
+                blocked['other_country'] = blocked.get('other_country', 0) + 1
+                continue
+            if sport_story and fid not in SPORT_FRAMES and not (
+                    s['kind'] == 'place' and _has(head, HOST_WORDS)):
+                blocked['sports_no_sport_frame'] = blocked.get('sports_no_sport_frame', 0) + 1
+                continue
             if inc and s['kind'] in ('object', 'phenomenon') and not f.get('general_view'):
                 # استثناء ضيّق: شيء يسمّيه العنوان بنفسه يمرّ، ويُعلَّم «صورة تعبيرية».
                 if not (s['kind'] == 'object' and _has(head, NAMED_THING)):
