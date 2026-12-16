@@ -609,9 +609,20 @@ def clean_headline(h, source_name=''):
     return h
 
 
+ARCHIVE_GZ = ARCHIVE + '.gz'
+ARCHIVE_LIMIT_MB = 80
+
+
 def load_archive():
     try:
         d = json.load(open(ARCHIVE, encoding='utf-8'))
+        return d.get('stories') or {}
+    except Exception:
+        pass
+    try:
+        import gzip
+        with gzip.open(ARCHIVE_GZ, 'rt', encoding='utf-8') as fh:
+            d = json.load(fh)
         return d.get('stories') or {}
     except Exception:
         return {}
@@ -622,6 +633,29 @@ def save_archive(stories):
     tmp = ARCHIVE + '.tmp'
     json.dump({'stories': stories}, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, sort_keys=True)
     os.replace(tmp, ARCHIVE)
+    try:
+        import gzip
+        payload = json.dumps({'stories': stories}, ensure_ascii=False, sort_keys=True).encode('utf-8')
+        with open(ARCHIVE_GZ, 'wb') as raw:
+            with gzip.GzipFile(fileobj=raw, mode='wb', mtime=0) as gz:
+                gz.write(payload)
+    except Exception as exc:
+        print('archive gzip failed: ' + str(exc), file=sys.stderr)
+    _archive_size_guard()
+
+
+def _archive_size_guard():
+    for _p in (ARCHIVE, ARCHIVE_GZ):
+        try:
+            mb = os.path.getsize(_p) / (1024.0 * 1024.0)
+        except Exception:
+            continue
+        if mb > ARCHIVE_LIMIT_MB:
+            print('ARCHIVE TOO LARGE: ' + os.path.basename(_p) + ' is ' + ('%.1f' % mb)
+                  + ' MB (limit ' + str(ARCHIVE_LIMIT_MB) + ' MB, GitHub rejects over 100 MB)',
+                  file=sys.stderr)
+            raise SystemExit(3)
+        print('archive ' + os.path.basename(_p) + ': ' + ('%.1f' % mb) + ' MB', file=sys.stderr)
 
 
 def _norm_headline(s):
