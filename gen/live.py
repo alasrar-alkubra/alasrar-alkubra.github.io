@@ -201,7 +201,7 @@ def _shell(title, canonical, body, extra_head=''):
 
 KIND_AR = {'corner': 'ركنية', 'var': 'فيديو', 'goal': 'هدف', 'ht': 'نهاية الشوط',
            'kickoff': 'انطلاق', 'card': 'كارت', 'sub': 'تبديل', 'lineup': 'تشكيل',
-           'note': 'ملاحظة', 'half': 'نهاية الشوط'}
+           'note': 'ملاحظة', 'half': 'نهاية الشوط', '2h': 'الشوط الثاني', '1h': 'الشوط الأول'}
 
 
 def _updates_html(m):
@@ -325,7 +325,7 @@ def render_match(m, now, base, doc_updated=''):
     var out='<ul class="lv-tl">';
     for(var i=0;i<d.updates.length;i++){var u=d.updates[i];
       var mn=u.minute_label?u.minute_label:((u.minute===null||u.minute===undefined||u.minute==='')?'':('د '+ar(u.minute)));
-      var KN={'corner':'ركنية','var':'فيديو','goal':'هدف','ht':'نهاية الشوط','kickoff':'انطلاق','card':'كارت','sub':'تبديل','lineup':'تشكيل','note':'ملاحظة'};
+      var KN={'corner':'ركنية','var':'فيديو','goal':'هدف','ht':'نهاية الشوط','kickoff':'انطلاق','card':'كارت','sub':'تبديل','lineup':'تشكيل','note':'ملاحظة','2h':'الشوط الثاني','1h':'الشوط الأول'};
       var k=u.kind?('<span class="lv-kind">'+(KN[u.kind]||u.kind)+'</span> '):'';
       out+='<li><span class="lv-min">'+mn+'</span><span class="lv-upd">'+k+(u.text||'')+'</span></li>';}
     el.innerHTML=out+'</ul>';
