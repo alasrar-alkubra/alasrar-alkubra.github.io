@@ -321,7 +321,7 @@ def render_match(m, now, base, doc_updated=''):
   var el=document.getElementById('lv-tl'); if(!el) return;
   var MID=%s, cur=%s;
   var RAW='https://raw.githubusercontent.com/alasrar-alkubra/alasrar-alkubra.github.io/live-data/content/live.json';
-  function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});}
+  function ar(n){var A='\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';return String(n).replace(/[0-9]/g,function(d){return A[+d];});}
   function draw(d){
     if(!d||!d.updates||!d.updates.length) return;
     var out='<ul class="lv-tl">';
@@ -404,6 +404,31 @@ def _day_badge(d, now):
     return '%s %s' % (WDAYS[d.weekday()], ar_num(d.day))
 
 
+LIVE_ST = ('live', '1h', '2h', 'ht', 'et', 'pens')
+DONE_ST = ('ft', 'postponed', 'cancelled', 'awarded')
+
+
+def _st(m):
+    return str(m.get('status') or 'scheduled').strip().lower()
+
+
+def _is_live(st):
+    return st in LIVE_ST
+
+
+def _state_label(m):
+    st = _st(m)
+    if _is_live(st):
+        return 'مباشر'
+    if st == 'ft':
+        return 'انتهت'
+    if st == 'postponed':
+        return 'مؤجلة'
+    if st in ('cancelled', 'awarded'):
+        return 'ملغاة'
+    return ''
+
+
 def _match_row(m, now):
     slug = m.get('id') or m.get('slug') or ''
     st = str(m.get('status') or 'scheduled')
@@ -439,14 +464,19 @@ def _group_by_day(ms, now):
 
 
 def _row(m, now, linked):
-    st = str(m.get('status') or 'scheduled')
+    st = _st(m)
     ko = _dt(m.get('kickoff'))
     when = _clock(ko) if ko else 'لم يُعلن'
     comp_round = m.get('round') or ''
     score = ''
     sc = m.get('score') or {}
-    if st in ('live', 'ft') and sc.get('home') is not None:
-        score = '<span class="lv-sc">%s – %s</span>' % (ar_num(sc['home']), ar_num(sc['away']))
+    lab = _state_label(m)
+    if st in ('ft', 'postponed', 'cancelled', 'awarded') or _is_live(st):
+        if sc.get('home') is not None and sc.get('away') is not None:
+            score = '<span class="lv-sc">%s – %s</span>' % (ar_num(sc['home']), ar_num(sc['away']))
+        if lab:
+            _cls = 'lv-rc-live' if _is_live(st) else 'lv-rc-time'
+            score = '<span class="%s">%s</span>' % (_cls, e(lab)) + score
     venue = (m.get('venue') or '').strip()
     chan = (m.get('channel') or '').strip()
     _un = 'لم يُعلن'
@@ -463,19 +493,69 @@ def _row(m, now, linked):
     meta = ' · '.join(x for x in (e(comp_round), tail) if x)
     main = ('<span class="lv-rc-main"><span class="lv-team">%s × %s</span>'
             '<span class="lv-meta">%s</span></span>') % (e(m.get('home') or ''), e(m.get('away') or ''), meta)
-    side = score or '<span class="lv-rc-time">%s</span>' % e(when)
+    if score and ko:
+        side = score + '<span class="lv-rc-time">%s</span>' % e(when)
+    else:
+        side = score or '<span class="lv-rc-time">%s</span>' % e(when)
     if linked:
-        side += '<span class="lv-rc-live">بث مباشر ←</span>'
-        return '<a class="lv-row-card lv-row-live" href="/live/%s/">%s<span class="lv-rc-side">%s</span></a>' % (
-            e(m.get('id') or ''), main, side)
-    return '<div class="lv-row-card">%s<span class="lv-rc-side">%s</span></div>' % (main, side)
+        side += ('<span class="lv-rc-live">بث مباشر ←</span>' if _is_live(st)
+                 else '<span class="lv-rc-time">التفاصيل ←</span>')
+        return ('<a class="lv-row-card lv-row-live" href="/live/%s/">%s'
+                '<span class="lv-rc-side" data-mid="%s">%s</span></a>') % (
+            e(m.get('id') or ''), main, e(m.get('id') or ''), side)
+    return ('<div class="lv-row-card">%s<span class="lv-rc-side" data-mid="%s">%s</span></div>') % (
+        main, e(m.get('id') or ''), side)
 
+
+INDEX_REFRESH_JS = """
+<script>
+(function(){
+  var RAW='https://raw.githubusercontent.com/alasrar-alkubra/alasrar-alkubra.github.io/live-data/content/live.json';
+  var LIVE=['live','1h','2h','ht','et','pens'], DONE=['ft','postponed','cancelled','awarded'];
+  function ar(n){var A='\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';return String(n).replace(/[0-9]/g,function(d){return A[+d];});}
+  function clk(iso){var d=new Date(iso); if(isNaN(d)) return '';
+    var h=d.getHours(), m=d.getMinutes();
+    return ar(('0'+h).slice(-2))+':'+ar(('0'+m).slice(-2));}
+  function side(m){
+    var st=String(m.status||'scheduled').toLowerCase(), sc=m.score||{}, out='';
+    var isLIVE=LIVE.indexOf(st)>=0, isDONE=DONE.indexOf(st)>=0;
+    if(isLIVE) out+='<span class="lv-rc-live">\u0645\u0628\u0627\u0634\u0631</span>';
+    else if(st==='ft') out+='<span class="lv-rc-time">\u0627\u0646\u062a\u0647\u062a</span>';
+    else if(st==='postponed') out+='<span class="lv-rc-time">\u0645\u0624\u062c\u0644\u0629</span>';
+    if((isLIVE||isDONE) && sc.home!=null && sc.away!=null)
+      out+='<span class="lv-sc">'+ar(sc.home)+' \u2013 '+ar(sc.away)+'</span>';
+    if(m.live && m.live.minute!=null && isLIVE) out+='<span class="lv-rc-time">'+ar(m.live.minute)+'</span>';
+    if(m.kickoff && (isLIVE||isDONE)) out+='<span class="lv-rc-time">'+clk(m.kickoff)+'</span>';
+    if(!out) out='<span class="lv-rc-time">'+clk(m.kickoff)+'</span>';
+    if(m.live) out+=(isLIVE?'<span class="lv-rc-live">\u0628\u062b \u0645\u0628\u0627\u0634\u0631 \u2190</span>':'<span class="lv-rc-time">\u0627\u0644\u062a\u0641\u0627\u0635\u064a\u0644 \u2190</span>');
+    return out;
+  }
+  function draw(doc){
+    var ms=(doc&&doc.matches)||[];
+    for(var i=0;i<ms.length;i++){
+      var m=ms[i], el=document.querySelector('[data-mid="'+m.id+'"]');
+      if(el) el.innerHTML=side(m);
+    }
+    var st=document.querySelector('.lv-stamp');
+    if(st && doc && doc.updated){
+      var d=new Date(doc.updated);
+      if(!isNaN(d)) st.textContent='\u0622\u062e\u0631 \u062a\u062d\u062f\u064a\u062b '+ar(('0'+d.getHours()).slice(-2))+':'+ar(('0'+d.getMinutes()).slice(-2))+' \u00b7 \u0627\u0644\u062a\u0648\u0642\u064a\u062a \u0628\u062a\u0648\u0642\u064a\u062a \u0627\u0644\u0642\u0627\u0647\u0631\u0629';
+    }
+  }
+  function tick(){
+    fetch(RAW+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();})
+      .then(draw).catch(function(){});
+  }
+  tick(); setInterval(tick,25000);
+})();
+</script>
+"""
 
 def render_index(doc, now, base):
     ms = doc.get('matches') or []
-    live = [m for m in ms if str(m.get('status')) == 'live']
-    soon = [m for m in ms if str(m.get('status')) == 'scheduled']
-    done = [m for m in ms if str(m.get('status')) in ('ft', 'postponed')]
+    live = [m for m in ms if _is_live(_st(m))]
+    soon = [m for m in ms if _st(m) not in LIVE_ST and _st(m) not in DONE_ST]
+    done = [m for m in ms if _st(m) in DONE_ST]
     upd = _dt(doc.get('updated'))
     stamp = ('آخر تحديث %s' % _clock(upd)) if upd else ''
 
@@ -511,6 +591,7 @@ def render_index(doc, now, base):
         parts.append('<div class="lv-empty">مفيش ماتشات مضافة دلوقتي.</div>')
 
     parts.append('<div class="lv-more"><a href="/section/riyada/">أخبار الرياضة كلها ←</a></div>')
+    parts.append(INDEX_REFRESH_JS)
     return _shell('مواعيد الماتشات والنتايج | %s' % BRAND, base + '/live/', ''.join(parts))
 
 
