@@ -1,7 +1,7 @@
 {
  "version": 4,
  "generated": "2026-12-14",
- "count": 179,
+ "count": 180,
  "rule": "Accepted: Public domain, CC0, CC BY, CC BY-SA, Unsplash License, Pexels License. Never a photo from a news outlet or a site that does not allow reuse. A rights credit in Arabic prints under any frame whose licence requires attribution.",
  "matching": {
   "place": "the frame place must equal a place the story names",
@@ -7282,6 +7282,48 @@
    "frame_sha256": "9c99bd86a4f6e78ee32d59e1424823feace9fc0f43b78edb0b6e71e5f08c5c70",
    "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Castellon_pharmacy_New_Orleans_-_interior_Oct_2023.jpg/1920px-Castellon_pharmacy_New_Orleans_-_interior_Oct_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
    "foreign_place": true
+  },
+  {
+   "id": "pharmacy-egypt",
+   "file": "pharmacy-egypt.jpg",
+   "thumb": "pharmacy-egypt-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "object",
+   "place": null,
+   "country": "Egypt",
+   "depicts": "مدخل صيدلية مصرية وواجهة عرض عليها علب دواء",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "any",
+   "subjects": [
+    "pharmacy"
+   ],
+   "aliases": [
+    "pharmacy"
+   ],
+   "match_terms": [
+    "صيدلية",
+    "الصيدلية",
+    "صيدليات"
+   ],
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "licence_note": "https://commons.wikimedia.org/wiki/File:Pharmacy_Anwar.jpg",
+   "author": "𐰇𐱅𐰚𐰤",
+   "credit_source": "commons-api",
+   "source_file": "https://commons.wikimedia.org/wiki/File:Pharmacy_Anwar.jpg",
+   "credit_ar": "الصورة: 𐰇𐱅𐰚𐰤 / ويكيميديا كومنز، CC BY-SA 4.0",
+   "verified": "2026-12-16",
+   "verified_how": "Commons API metadata read (CC BY-SA 4.0; category Pharmacies in Egypt, taken in Cairo 2023); picture viewed before indexing; crop chosen to exclude the shop name; 16:9 fill, 1200x675",
+   "wide": false,
+   "general_view": false,
+   "wide_view": false,
+   "caption_ar": null,
+   "source_sha256": "e320cbe76d2b50b7215e3afafd3af0258d927d5db81e8f54ad28567f13c7b11f",
+   "frame_sha256": "f931444c8980155a037347b8017c37beb611684923cbc85b9e876337d3a24470",
+   "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Pharmacy_Anwar.jpg/3840px-Pharmacy_Anwar.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
   }
  ],
  "rejected_2026_12_13": {
