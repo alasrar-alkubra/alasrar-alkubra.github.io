@@ -1545,7 +1545,7 @@ except Exception:
 
 
 def explain_for(it):
-    """صورة توضيحية لهذا الخبر إن وُجدت. لا تُسأل إلا بعد أن يقول المطابق: بطاقة.
+    """رسم توضيحي لهذا الخبر إن وُجدت. لا تُسأل إلا بعد أن يقول المطابق: بطاقة.
     غياب الملف يعني بطاقة اليوم، لا خطأ في البناء."""
     try:
         slug = (it.get('slug') or '').strip()
@@ -1588,7 +1588,7 @@ def set_lead_image(it):
             it['image'] = explain_thumb_for(it)
             it['img_local'] = True
             it['img_illustrative'] = True
-            it['img_caption'] = 'صورة توضيحية'
+            it['img_caption'] = 'رسم توضيحي'
             it['img_credit'] = ''
         else:
             it['image'] = None
@@ -1632,7 +1632,7 @@ def apply_images(seq):
             it['image'] = explain_thumb_for(it) or _exp0
             it['img_local'] = True
             it['img_illustrative'] = True
-            it['img_caption'] = 'صورة توضيحية'
+            it['img_caption'] = 'رسم توضيحي'
             it['img_credit'] = ''
             continue
         # مكتبة الصور أولًا: صورة حقيقية للخبر نفسه، وتعليقها وسطر حقوقها معها
@@ -1647,6 +1647,7 @@ def apply_images(seq):
             _mark_frame(used, _pk)
             it['image'] = _pk['file']
             it['img_local'] = True
+            it['img_library'] = True
             it['img_caption'] = (_pk.get('cap') or 'صورة تعبيرية') if _pk.get('rep') else 'صورة أرشيفية'
             _pa = (_pk.get('author') or '').strip()
             _pn = (_pk.get('licence') or '').strip()
@@ -1666,7 +1667,7 @@ def apply_images(seq):
                 it['image'] = explain_thumb_for(it) or _exp
                 it['img_local'] = True
                 it['img_illustrative'] = True
-                it['img_caption'] = 'صورة توضيحية'
+                it['img_caption'] = 'رسم توضيحي'
                 it['img_credit'] = ''
             else:
                 it['image'] = None
@@ -1698,27 +1699,21 @@ def front_images(seq, used=None):
         it['front_image'] = None
         it['front_caption'] = ''
         it['front_credit'] = ''
+        # الصورة الحقيقية اللي البناء اختارها للخبر هي نفسها صورة الكارت على الرئيسية.
+        # قبل كده كانت بتُختار تاني بعد ما الفريم اتسجل «مستخدم»، فترجع فاضي والرئيسية
+        # تقع على فريم القسم — صفر صورة مكتبة على الرئيسية (main 16/12 22:55).
+        if not it.get('img_none') and it.get('img_library') and it.get('image'):
+            it['front_image'] = it['image']
+            it['front_caption'] = it.get('img_caption') or ''
+            it['front_credit'] = it.get('img_credit') or ''
+            it['front_credit_url'] = it.get('img_credit_url') or ''
+            it['front_credit_short'] = it.get('img_credit_short') or ''
+            continue
         _own = explain_for(it)
         if _own:
             it['front_image'] = explain_thumb_for(it) or _own
-            it['front_caption'] = 'صورة توضيحية'
+            it['front_caption'] = 'رسم توضيحي'
             continue
-        if it.get('img_none') or not it.get('image'):
-            continue
-        _pk = photo_pick_for(it, used)
-        if not _pk:
-            continue
-        _uid = _pk.get('id')
-        # التكرار للمؤسسات فقط (قرار المالك 16/12).
-        _mark_frame(used, _pk)
-        it['front_image'] = _pk['file']
-        it['front_caption'] = (_pk.get('cap') or 'صورة تعبيرية') if _pk.get('rep') else 'صورة أرشيفية'
-        _fa = (_pk.get('author') or '').strip()
-        _fn = (_pk.get('licence') or '').strip()
-        _fu = str(_pk.get('licence_url') or '').strip()
-        it['front_credit'] = _pk.get('credit_ar') or ', '.join(x for x in (_fa, _fn) if x)
-        it['front_credit_url'] = _fu if _fu.startswith('https://') else ''
-        it['front_credit_short'] = ', '.join(x for x in (_fa, _fn) if x)
 
 
 def front_swap(seq, on):
@@ -2842,7 +2837,7 @@ def main():
             _ex = explain_for(it)
             if _ex:
                 it['page_image'] = _ex
-                it['img_caption'] = it.get('img_caption') or 'صورة توضيحية'
+                it['img_caption'] = it.get('img_caption') or 'رسم توضيحي'
         if it['kind'] == 'video':
             img, og_w, og_h = ('https://i.ytimg.com/vi/%s/hqdefault.jpg' % it['video_id']), 480, 360
         elif (it.get('slug') or '') in PHOTO_RIGHTS and it.get('image'):
