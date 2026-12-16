@@ -1779,6 +1779,17 @@ def save_recent(items):
     rows = sorted(keep.values(), key=lambda r: r.get('dt') or '', reverse=True)[:1500]
     try:
         os.makedirs(os.path.dirname(WIRE_RECENT), exist_ok=True)
+        # المسار الرسمي الوحيد اللي الديسكات بتقرا منه (main 16:29):
+        # https://raw.githubusercontent.com/alasrar-alkubra/alasrar-alkubra.github.io/main/content/wire-recent.json
+        # بيتكتب في كل بناء، نافذة 60 دقيقة. الحقول لكل صف: slug, dt, section, title, url
+        # (+ headline/source_url/standfirst/body للتوافق القديم). wire-state.json للحالة الداخلية بس.
+        for _r in rows:
+            _r.setdefault('title', _r.get('headline') or '')
+            _r.setdefault('url', _r.get('source_url') or '')
+            if not _r.get('title'):
+                _r['title'] = _r.get('headline') or ''
+            if not _r.get('url'):
+                _r['url'] = _r.get('source_url') or ''
         json.dump({'generated_at': iso(NOW), 'minutes': RECENT_MIN, 'items': rows},
                   open(WIRE_RECENT, 'w', encoding='utf-8'), ensure_ascii=False)
     except Exception as exc:
