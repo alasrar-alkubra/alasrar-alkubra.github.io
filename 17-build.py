@@ -25,6 +25,8 @@ def _credit_ok(pk):
         return False
     return True
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gen'))
+_T0 = time.time()
+
 import data as D
 import render as R
 from data import ar, clock, day, rel, iso
@@ -2783,21 +2785,15 @@ def main():
     if _cleared:
         print('frame guard: %d pages turned into cards (repeat limit)' % _cleared, file=sys.stderr)
 
-    # ملفات الصفحات القديمة تتمسح قبل الكتابة (main 17:51): صفحة اتشالت من البناء
-    # كان ملفها بيفضل مخدوم من docs للأبد. نبدأ من نظيف.
+    # مفيش مسح أعمى للصفحات (main 18:12): لينك اتشارك عمره ما يقع 404.
+    # بنسجّل اللي موجود قبل الكتابة، وبعد الكتابة بنبلّغ عن أي صفحة مااتكتبتش
+    # في البناء ده — بتفضل مخدومة لحد ما جدول التحويلات الدائم يغطيها.
     _news_dir = os.path.join(DIST, 'news')
-    _old_pages = 0
+    _before_pages = set()
     if os.path.isdir(_news_dir):
         for _d in os.listdir(_news_dir):
-            _f = os.path.join(_news_dir, _d, 'index.html')
-            if os.path.exists(_f):
-                try:
-                    os.remove(_f)
-                    _old_pages += 1
-                except Exception:
-                    pass
-    if _old_pages:
-        print('news: cleared %d old page file(s) before writing' % _old_pages)
+            if os.path.exists(os.path.join(_news_dir, _d, 'index.html')):
+                _before_pages.add(_d)
 
     # صفحات المواد
     for it in items + older:
@@ -3063,6 +3059,15 @@ def main():
             print('wire auto-redirects: %d' % _auto)
     except Exception as _ex:
         print('wire auto-redirects skipped: %s' % _ex)
+
+    if _before_pages:
+        _stale = [d for d in sorted(_before_pages)
+                  if os.path.exists(os.path.join(_news_dir, d, 'index.html'))
+                  and os.path.getmtime(os.path.join(_news_dir, d, 'index.html')) < _T0
+                  and ('news/' + d) not in UNPUBLISH]
+        if _stale:
+            print('news: %d page(s) kept from an earlier build (not written now, no 404): %s'
+                  % (len(_stale), ', '.join(_stale[:6])))
 
     _check_ads()
 
