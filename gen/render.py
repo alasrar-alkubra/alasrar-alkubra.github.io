@@ -314,7 +314,7 @@ def article_figure(it, now=None):
     """صورة الخبر نفسها أعلى صفحة المادة، مع سطر الإسناد إلى الجهة التي نشرتها."""
     if _no_photo(it) or not (it.get('page_image') or it.get('image')):
         return ''
-    _alt = 'صورة توضيحية' if it.get('img_illustrative') else (it.get('img_caption') or '')
+    _alt = 'رسم توضيحي' if it.get('img_illustrative') else (it.get('img_caption') or '')
     return ('<figure class="lead-fig art-fig" style="margin:0 0 16px"><img src="%s" alt="%s" width="800" height="450" loading="eager" '
             'referrerpolicy="no-referrer">%s</figure>' % (e(it.get('page_image') or it['image']), e(_alt), caption(it)))
 
@@ -736,7 +736,7 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
         capt = ' · '.join(x for x in ((e(cap) if cap else ''), cred) if x)
         out.append('<figure class="pfig"><img src="%s" alt="%s" width="728" height="410" loading="eager" '
                    'referrerpolicy="no-referrer"><figcaption class="pfig-cap"><span class="pfig-cat">%s</span>'
-                   '%s</figcaption></figure>' % (e(it.get('page_image') or it['image']), e(cap or 'صورة توضيحية'), e(sec), capt))
+                   '%s</figcaption></figure>' % (e(it.get('page_image') or it['image']), e(cap or 'رسم توضيحي'), e(sec), capt))
     out.append('<div class="pbyline">'
                '<span class="pby-a">%sهيئة تحرير الأسرار</span>'
                '<span class="pby-d">%s<time datetime="%s">%s — %s</time></span>'
