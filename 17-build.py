@@ -2450,6 +2450,18 @@ def main():
     # مساحة إعلانية أولى: أسفل شريط العاجل، ومفيش HTML لو مفيش حملة
     body += R.ad_slot('home-billboard', 'ad-slot--billboard')
     body += R.p_hero(hero_items, secondary, vid=_vid_item, most=most)
+    # قسم الرياضة: /live/ ومواعيد ونتايج + صفحة لكل ماتش كبير + شريط على الرئيسية
+    try:
+        _gdir = os.path.join(ROOT, 'gen')
+        if _gdir not in sys.path:
+            sys.path.insert(0, _gdir)
+        import live as _LIVE
+        _lv_files, _lv_band = _LIVE.render_all(ROOT, DIST, BASE, NOW)
+        print('live: %d files' % len(_lv_files), file=sys.stderr)
+    except Exception as _exc:
+        _lv_band = ''
+        print('live section failed: %r' % (_exc,), file=sys.stderr)
+    body += _lv_band
     _kinds = ['a', 'b', 'c', 'd']
     _band = 0
     _pending_c = None
@@ -2900,6 +2912,14 @@ def main():
 
     # sitemap + robots
     urls = [('/', NOW, 'hourly', '1.0'), ('/urgent/', NOW, 'hourly', '0.9')]
+    urls += [('/live/', NOW, 'hourly', '0.7')]
+    try:
+        import json as _j
+        _lv = _j.load(open(os.path.join(ROOT, 'content/live.json'), encoding='utf-8'))
+        urls += [('/live/%s/' % _m['id'], NOW, 'hourly', '0.6')
+                 for _m in (_lv.get('matches') or []) if _m.get('live') and _m.get('id')]
+    except Exception:
+        pass
     urls += [('/section/%s/' % s, NOW, 'hourly', '0.8') for s in sections]
     _su = {}
     for _it in items + older:
