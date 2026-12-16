@@ -2842,8 +2842,10 @@ def main():
                 it['img_caption'] = it.get('img_caption') or 'رسم توضيحي'
         if it['kind'] == 'video':
             img, og_w, og_h = ('https://i.ytimg.com/vi/%s/hqdefault.jpg' % it['video_id']), 480, 360
-        elif (it.get('slug') or '') in PHOTO_RIGHTS and it.get('image'):
-            # صورة بترخيص مسجّل فقط؛ وإلا بطاقة القسم
+        elif ((it.get('slug') or '') in PHOTO_RIGHTS
+              or (it.get('img_library') and it.get('img_licence') and it.get('img_credit_url'))) and it.get('image'):
+            # صورة بترخيص مسجّل فقط؛ وإلا بطاقة القسم.
+            # صور المكتبة بترخيصها المسجّل (img_licence + رابط الترخيص) تدخل هنا كمان (main 23:44)
             img, og_w, og_h = it['image'], None, None
         else:
             img, og_w, og_h = og_card(it), 1200, 630
