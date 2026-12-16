@@ -171,8 +171,9 @@ BODY = """
     if(!r.ok) throw new Error('http ' + r.status); return r.json(); }); }
 
   function metals(){
-    Promise.all([get('https://api.gold-api.com/price/XAU?t=' + Date.now()),
-                 get('https://api.gold-api.com/price/XAG?t=' + Date.now())])
+    // gold-api بيرفض أي query string ويعتبرها رمز غلط («Symbol not found») — الكاش بلاستر هنا بيكسر الطلب
+    Promise.all([get('https://api.gold-api.com/price/XAU'),
+                 get('https://api.gold-api.com/price/XAG')])
       .then(function(a){
         var ts = (a[0].updatedAt || '').slice(11,16);
         paintMetals(a[0].price, a[1].price, ts ? ts + ' UTC' : '');
