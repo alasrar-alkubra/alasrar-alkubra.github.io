@@ -163,7 +163,10 @@ jobs:
             git commit -m "photo rights: remove copied publisher photos [skip ci]" || true
             git push || true
           fi
+      # الأرشيف حالة داخلية، ومش أولوية على إن الموقع ينشر (main 16:33):
+      # مهما فشلت الخطوة دي، خطوة النشر بعدها بتشتغل.
       - name: Keep the story archive in the repo
+        continue-on-error: true
         run: |
           if [ -n "$(git status --porcelain content/)" ]; then
             git config user.name "alasrar-wire-bot"
@@ -183,7 +186,7 @@ jobs:
               git rm --cached -q --ignore-unmatch content/6-archive.json || true
             git add -- content/6-archive.json.gz content/images.json content/editorial-state.json content/wire-recent.json
               if git diff --cached --quiet; then ok=1; break; fi
-              git commit -m "archive: keep story pages [skip ci]" -- content/6-archive.json.gz content/images.json content/editorial-state.json content/wire-recent.json
+              git commit -m "archive: keep story pages [skip ci]" -- content/6-archive.json.gz content/images.json content/editorial-state.json content/wire-recent.json || true
               sleep 3
             done
             test "$ok" = 1
