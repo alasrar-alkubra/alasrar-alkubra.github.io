@@ -177,7 +177,9 @@ jobs:
               echo "push rejected (attempt $i): merging main instead of rebasing"
               git fetch -q origin main
               python3 build.py --merge-content
-              git reset -q --soft origin/main
+              # مفيش reset --soft هنا: بعد --merge-content بيبقى فيه merge جاري،
+              # وgit بيرفض: fatal: Cannot do a soft reset in the middle of a merge (exit 128).
+              # بنعمل commit للدمج ونعيد المحاولة في البوش بدل كده.
               git rm --cached -q --ignore-unmatch content/6-archive.json || true
             git add -- content/6-archive.json.gz content/images.json content/editorial-state.json content/wire-recent.json
               if git diff --cached --quiet; then ok=1; break; fi
