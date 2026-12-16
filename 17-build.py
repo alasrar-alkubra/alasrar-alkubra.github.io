@@ -1263,6 +1263,41 @@ def photo_pick_for(it, used=None):
     return _out
 
 
+_BUILD_USED = {}   # عدّاد واحد للبناء كله: فريم -> عدد مرات التركيب (قرار المالك 16/12)
+_MAX_ORG_USES = 5  # فريم المؤسسة يتكرر بحد أقصى؛ غيره مرة واحدة
+
+
+_ORG_COUNT = {}    # عدّاد فريمات المؤسسات وحدها، عشان الحد الأقصى يشتغل
+
+
+def _mark_frame(used, frame):
+    """يسجّل كل فريم اتركب فعلًا، بما فيه فريم البديل.
+    المطابق بيتخطى أي فريم موجود في العدّاد، فغير المؤسسات يتقيّد من أول استخدام،
+    وفريم المؤسسة يفضل متاح لحد ما يوصل الحد الأقصى وبعدها يتقيّد."""
+    if not frame:
+        return
+    if isinstance(frame, dict):
+        fid = frame.get('id')
+        is_org = (frame.get('kind') or '') == 'org'
+    else:
+        fid, is_org = frame, False
+    if not fid:
+        return
+    if is_org:
+        _ORG_COUNT[fid] = _ORG_COUNT.get(fid, 0) + 1
+        if _ORG_COUNT[fid] < _MAX_ORG_USES:
+            return
+        if isinstance(used, dict):
+            used[fid] = _ORG_COUNT[fid]
+        else:
+            used.add(fid)
+        return
+    if isinstance(used, dict):
+        used[fid] = used.get(fid, 0) + 1
+    else:
+        used.add(fid)
+
+
 def pick_fallback(it, used):
     """إطار بديل: مطابقة مكان صريحة، ثم شيء لا يدّعي مكانًا، وإلا بطاقة الختم."""
     try:
@@ -1271,6 +1306,12 @@ def pick_fallback(it, used):
         print('match failed', repr(exc)[:80], file=sys.stderr)
         return SEAL_FRAME
     if res.get('action') in ('frame', 'photo'):
+        # الفريم البديل يخضع لنفس عدّاد البناء: ممنوع يتكرر إلا لو مؤسسة
+        try:
+            if res.get('id') in used:
+                return None
+        except TypeError:
+            pass
         _f = next((f for f in fb_matcher().frames if f['id'] == res['id']), None)
         _sf = story_fields(it)
         # الصورة لا بد أن تُظهر ما يسمّيه الخبر: مكان مطابق بالاسم.
@@ -1283,9 +1324,8 @@ def pick_fallback(it, used):
         if _f and _f.get('kind') == 'place' and _incident:
             return None
         if _ok or (_f and _f.get('kind') == 'portrait'):
-            used.add(res['id'])
             return {'id': res['id'], 'file': '/assets/fallback/' + os.path.basename(res['file']),
-                    'cap': frame_caption(_f)}
+                    'cap': frame_caption(_f), 'kind': (_f.get('kind') or '')}
     return None
 
 
@@ -1413,8 +1453,9 @@ def set_lead_image(it):
         return
     if (it.get('image') or '').startswith('/assets/wire/'):
         return
-    _pk = photo_pick_for(it)
+    _pk = photo_pick_for(it, _BUILD_USED)
     if _pk:
+        _mark_frame(_BUILD_USED, _pk)
         it['image'] = _pk['file']
         it['img_local'] = True
         it['img_caption'] = _pk['cap'] or _frame_caption_for(_pk['file'])
@@ -1434,8 +1475,9 @@ def set_lead_image(it):
             it['img_caption'] = ''
             it['img_credit'] = ''
         return
-    frame = pick_fallback(it, set())
+    frame = pick_fallback(it, _BUILD_USED)
     if frame:
+        _mark_frame(_BUILD_USED, frame)
         it['image'] = frame['file']
         it['img_local'] = True
         it['img_caption'] = frame.get('cap') or ''
@@ -1445,12 +1487,11 @@ def set_lead_image(it):
 
 
 def apply_images(seq):
-    # لكل قسم مجموعته: الإطار لا يتكرر في الصفحة الواحدة، ويبقى متاحًا لصفحة أخرى
-    used_by_sec = {}
+    # عدّاد واحد للبناء كله: الفريم يتركب مرة واحدة إلا لو مؤسسة
+    used = _BUILD_USED
     own_n = 0
     lib_n = 0
     for it in seq:
-        used = used_by_sec.setdefault(it.get('section') or '', {})
         it['img_caption'] = ''
         it['img_credit'] = ''
         if it.get('img_none'):
@@ -1481,11 +1522,7 @@ def apply_images(seq):
             # التكرار للمؤسسات فقط (برلمان، وزارة، محكمة) لأنها تتكرر طبيعي في الأخبار.
             # كل حاجة تانية - أشخاص وأشياء وأماكن ومشاهد - مرة واحدة؛ ولو مفيش فريم غير
             # مستخدم يبقى كارت أوضح من صورة مكررة للمرة العاشرة. قرار المالك 16/12.
-            if _pk.get('kind') != 'org':
-                if isinstance(used, dict):
-                    used[_uid] = used.get(_uid, 0) + 1
-                else:
-                    used.add(_uid)
+            _mark_frame(used, _pk)
             it['image'] = _pk['file']
             it['img_local'] = True
             it['img_caption'] = (_pk.get('cap') or 'صورة تعبيرية') if _pk.get('rep') else 'صورة أرشيفية'
@@ -1514,6 +1551,7 @@ def apply_images(seq):
             continue
         frame = pick_fallback(it, used)
         if frame:
+            _mark_frame(used, frame)
             it['image'] = frame['file']
             it['img_local'] = True
             it['img_caption'] = 'صورة أرشيفية'
@@ -1530,9 +1568,9 @@ def apply_images(seq):
 
 
 def front_images(seq, used=None):
-    """نسخة الصفحة الأولى: لا تتكرر الصورة نفسها مرتين على الشاشة نفسها."""
+    """نسخة الصفحة الأولى: نفس عدّاد البناء، فلا تتكرر الصورة مرتين في الموقع."""
     if used is None:
-        used = set()
+        used = _BUILD_USED
     for it in seq:
         it['front_image'] = None
         it['front_caption'] = ''
@@ -1549,11 +1587,7 @@ def front_images(seq, used=None):
             continue
         _uid = _pk.get('id')
         # التكرار للمؤسسات فقط (قرار المالك 16/12).
-        if _pk.get('kind') != 'org':
-            if isinstance(used, dict):
-                used[_uid] = used.get(_uid, 0) + 1
-            else:
-                used.add(_uid)
+        _mark_frame(used, _pk)
         it['front_image'] = _pk['file']
         it['front_caption'] = (_pk.get('cap') or 'صورة تعبيرية') if _pk.get('rep') else 'صورة أرشيفية'
         _fa = (_pk.get('author') or '').strip()
@@ -2470,6 +2504,35 @@ def main():
              'aria-label="ابحث في العناوين" autocomplete="off"></div>'
              '<div id="resbox" hidden><p class="note">النتائج</p><ul class="search-results" id="res"></ul></div>')
     write('search/index.html', R.page('بحث — ' + R.SITE['agency'], 'ابحث في كل مواد الأسرار بالعنوان.', '/search/', sbody, NOW, sections, ''))
+
+    # ===== حارس التكرار النهائي =====
+    # عدّاد واحد لكل ما سيُنشر: الفريم غير المؤسسي مرة واحدة، وفريم المؤسسة بحد أقصى.
+    # أي صفحة تزيد عن الحد تتحول لكارت. يُطبَّق بعد كل مسارات الصور (المختارة والبديلة).
+    try:
+        _idx = json.load(open(os.path.join(ROOT, 'assets/fallback/index.json'), encoding='utf-8'))
+        _kind = {f['id']: (f.get('kind') or '') for f in _idx.get('frames', [])}
+    except Exception:
+        _kind = {}
+    _INST = ('parliament', 'ministry', 'court', 'cabinet', 'presidency', 'police-hq')
+    _seen = {}
+    _cleared = 0
+    for it in items + older:
+        _img = it.get('image') or ''
+        if not _img.startswith('/assets/fallback/'):
+            continue
+        _fid = os.path.basename(_img)[:-4]
+        _lim = _MAX_ORG_USES if (any(_t in _fid for _t in _INST) or _kind.get(_fid) == 'org') else 1
+        _seen[_fid] = _seen.get(_fid, 0) + 1
+        if _seen[_fid] > _lim:
+            it['image'] = None
+            it['img_local'] = False
+            it['img_caption'] = ''
+            it['img_credit'] = ''
+            it['img_credit_url'] = ''
+            it['img_credit_short'] = ''
+            _cleared += 1
+    if _cleared:
+        print('frame guard: %d pages turned into cards (repeat limit)' % _cleared, file=sys.stderr)
 
     # صفحات المواد
     for it in items + older:
