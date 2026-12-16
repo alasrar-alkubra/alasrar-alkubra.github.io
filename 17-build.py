@@ -3179,6 +3179,14 @@ def main():
     # الديسكان بيقراوا القائمة منه، فمفيش تصغير قبل ما النشر يرجع.
     _rows = state.get('wire') or []
     if ED_MERGED.get('entries'):
+        # وقت البناء الحقيقي وعدد صفوف اللايف جوّه الملف نفسه (main 21:32):
+        # نفس المقياس اللي في wire-version.json، عشان pages.dev وgithub.io يتقاسوا بنفس المسطرة.
+        ED_MERGED['built_at'] = iso(NOW)
+        ED_MERGED['items'] = len(items)
+        try:
+            ED_MERGED['hash'] = digest
+        except Exception:
+            pass
         _ep = os.path.join(DIST, 'edition.json')
         with open(_ep + '.tmp', 'w', encoding='utf-8') as _fh:
             _fh.write(json.dumps(ED_MERGED, ensure_ascii=False))
