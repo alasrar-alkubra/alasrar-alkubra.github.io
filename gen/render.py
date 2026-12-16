@@ -572,12 +572,14 @@ def p_media(it, kind='16x9'):
                 else '<span class="pimg-cap">%s</span>' % _lab
         return ('<span class="%s"><img src="%s" alt="" loading="lazy" width="800" height="450" '
                 'referrerpolicy="no-referrer"></span>%s' % (cls, e(src), _cap))
-    # بلا صورة: بطاقة تحمل الخبر نفسه — القسم بلونه وأول كلمات العنوان بخطّ كبير.
+    # بلا صورة: إطار مصمّم للقسم (صورة حقيقية في الوسم، لا بطاقة بيضاء) والنص فوقه.
     _words = ' '.join((it.get('headline') or '').split()[:3])
-    return ('<span class="%s pimg--none" data-section="%s"><span class="pimg-c">'
+    return ('<span class="%s pimg--none" data-section="%s">'
+            '<img src="/assets/frames/sec-%s.svg" alt="" loading="lazy" width="800" height="450">'
+            '<span class="pimg-c">'
             '<span class="pimg-c-s">%s</span>'
             '<span class="pimg-c-h">%s</span></span></span>'
-            % (cls, e(it['section']), e(secname(it)), e(_words)))
+            % (cls, e(it['section']), e(it['section']), e(secname(it)), e(_words)))
 
 
 def p_meta(it):
