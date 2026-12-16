@@ -1491,7 +1491,9 @@ def apply_images(seq):
     used = _BUILD_USED
     own_n = 0
     lib_n = 0
-    for it in seq:
+    # الصفوف اللي كتبناها بأيدينا تاخد الفريم النادر الأول، قبل صفوف الموجة (قرار المالك 16/12)
+    _ordered = sorted(seq, key=lambda x: 0 if x.get('authored') else 1)
+    for it in _ordered:
         it['img_caption'] = ''
         it['img_credit'] = ''
         if it.get('img_none'):
