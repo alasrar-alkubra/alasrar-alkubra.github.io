@@ -264,10 +264,18 @@ def render_match(m, now, base, doc_updated=''):
     _ph, _pa = pre.get('home') or {}, pre.get('away') or {}
     if _ph.get('pts') is not None and _pa.get('pts') is not None:
         def _side(name, d):
-            _pl = (' من %s' % ar_num(d.get('played'))) if d.get('played') else ''
-            return '%s: المركز %s · %s نقطة%s · له %s عليه %s' % (
-                e(name), ar_num(d.get('pos') or ''), ar_num(d.get('pts')), _pl,
-                ar_num(d.get('gf') if d.get('gf') is not None else ''), ar_num(d.get('ga') if d.get('ga') is not None else ''))
+            bits = []
+            if d.get('pos') is not None:
+                bits.append('المركز %s' % ar_num(d.get('pos')))
+            if d.get('played') is not None:
+                bits.append('%s مباريات' % ar_num(d.get('played')))
+            if d.get('pts') is not None:
+                bits.append('%s نقطة' % ar_num(d.get('pts')))
+            if d.get('gf') is not None:
+                bits.append('له %s' % ar_num(d.get('gf')))
+            if d.get('ga') is not None:
+                bits.append('عليه %s' % ar_num(d.get('ga')))
+            return '%s: %s' % (e(name), ' · '.join(bits))
         _pre_rows.append(('الترتيب', _side(m.get('home') or '', _ph)))
         _pre_rows.append(('', _side(m.get('away') or '', _pa)))
         if _ph.get('last'):
@@ -409,11 +417,12 @@ def _row(m, now, linked):
     _un = 'لم يُعلن'
     _v = '' if (not venue or _un in venue) else e(venue)
     _c = '' if (not chan or _un in chan) else e(chan)
-    _miss = (not _v) or (not _c)
     if _v and _c:
         tail = '%s · %s' % (_v, _c)
-    elif _v or _c:
-        tail = (_v or _c) + ' · الملعب أو القناة: لم يُعلنا'
+    elif _v:
+        tail = '%s · القناة: لم يُعلن' % _v
+    elif _c:
+        tail = '%s · الملعب: لم يُعلن' % _c
     else:
         tail = 'الملعب والقناة: لم يُعلنا'
     meta = ' · '.join(x for x in (e(comp_round), tail) if x)
