@@ -77,6 +77,20 @@ jobs:
           fi
       - name: Build the wire from live sources
         run: python3 build.py
+      - name: Stamp the real build time into edition.json
+        run: |
+          python3 - <<'PYSTAMP'
+          import json, datetime
+          p = 'docs/edition.json'
+          try:
+              d = json.load(open(p, encoding='utf-8'))
+          except Exception as exc:
+              print('edition.json unreadable: %r' % (exc,))
+              raise SystemExit(0)
+          d['built_at'] = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2))).replace(microsecond=0).isoformat()
+          json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False)
+          print('edition.json built_at=%s' % d['built_at'])
+          PYSTAMP
       # مجلد docs/ هو ناتج البناء: يُحفظ في الريبو بعد كل بناء حتى تخدم Pages
       # نسخة محدّثة، ولا يبقى في الريبو بناء قديم (قرار المالك 16/12).
       - name: Keep the built site in the repo
