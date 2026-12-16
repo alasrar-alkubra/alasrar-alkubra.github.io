@@ -880,6 +880,9 @@ def _saved_editorial():
         return {}
 
 
+ED_MERGED = {}
+
+
 def _merge_edition_parts(raw):
     """طبعات مقسّمة: كل إصدار ملف صغير في content/ed/ بيتدمج بالترتيب على الأساس.
     الكوميت بيبقى صغير (بضعة كيلوبايت) بدل ما الملف كله يكبر لحد ما يفشل الرفع."""
@@ -912,23 +915,15 @@ def _merge_edition_parts(raw):
     raw['generated_at'] = newest
     raw['parts'] = parts
     print('edition parts merged: %d file(s), %d rows total' % (len(parts), len(raw['entries'])), file=sys.stderr)
-    # المرجع الرسمي للإصدار (main 17:45): ملف مجمّع صغير على مسار ثابت.
-    # الديسكات تقرا منه، مش من editorial.json (اللي بقى 404).
-    try:
-        _out = {'generated_at': raw.get('generated_at') or '', 'parts': parts,
-                'count': len(raw['entries']),
-                'entries': [{'slot': e.get('slot') or '', 'slug': e.get('slug') or '',
-                             'section': str(e.get('slot') or '').replace('section:', ''),
-                             'headline': e.get('headline') or '',
-                             'dt': str(e.get('dt') or '')} for e in raw['entries']]}
-        os.makedirs(DIST, exist_ok=True)
-        _p = os.path.join(DIST, 'edition.json')
-        with open(_p + '.tmp', 'w', encoding='utf-8') as _fh:
-            _fh.write(json.dumps(_out, ensure_ascii=False))
-        os.replace(_p + '.tmp', _p)
-        print('edition.json written: %d rows' % _out['count'], file=sys.stderr)
-    except Exception as _exc:
-        print('edition.json not written: %r' % _exc, file=sys.stderr)
+    # المرجع الرسمي للإصدار (main 17:45): بنحتفظ بالصفوف هنا ونكتب الملف
+    # في آخر البناء — DIST بيتمسح في نص البناء فالكتابة من هنا بتضيع.
+    global ED_MERGED
+    ED_MERGED = {'generated_at': raw.get('generated_at') or '', 'parts': parts,
+                 'count': len(raw['entries']),
+                 'entries': [{'slot': e.get('slot') or '', 'slug': e.get('slug') or '',
+                              'section': str(e.get('slot') or '').replace('section:', ''),
+                              'headline': e.get('headline') or '',
+                              'dt': str(e.get('dt') or '')} for e in raw['entries']]}
     return raw
 
 
@@ -3183,6 +3178,13 @@ def main():
     # رجوع كامل (main 16:24): الملف المنشور = الحالة الكاملة بمصفوفة الصفوف.
     # الديسكان بيقراوا القائمة منه، فمفيش تصغير قبل ما النشر يرجع.
     _rows = state.get('wire') or []
+    if ED_MERGED.get('entries'):
+        _ep = os.path.join(DIST, 'edition.json')
+        with open(_ep + '.tmp', 'w', encoding='utf-8') as _fh:
+            _fh.write(json.dumps(ED_MERGED, ensure_ascii=False))
+        os.replace(_ep + '.tmp', _ep)
+        print('edition.json written: %d rows' % ED_MERGED.get('count', 0))
+
     if not _rows:
         print('STATE GUARD FAILED: the published wire has no rows - refusing to publish',
               file=sys.stderr)
