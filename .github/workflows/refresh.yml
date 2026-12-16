@@ -147,13 +147,23 @@ jobs:
             done
             test "$ok" = 1
           fi
+      # الفحص مايقفلش النشر: لو مقدرناش نقرا الهاش (ملف فاضي، رد مش 200، شبكة)
+      # ننشر ونسجّل تحذير - مرآة قديمة أسوأ من نشر زيادة (قرار المالك 16/12 15:33).
       - name: Deploy only when the wire changed
         id: diff
         run: |
-          new=$(python3 -c "import json;print(json.load(open('docs/wire-state.json'))['hash'])")
-          old=$(curl -fsS --max-time 20 https://alasrar-alkubra.pages.dev/wire-state.json | python3 -c "import sys,json;print(json.load(sys.stdin).get('hash',''))" || true)
-          echo "built=$new live=$old"
-          if [ "$new" = "$old" ]; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+          new=""
+          if [ -s docs/wire-state.json ]; then
+            new=$(python3 -c "import json;print(json.load(open('docs/wire-state.json')).get('hash',''))" 2>/dev/null || true)
+          fi
+          old=$(curl -fsS --max-time 20 https://alasrar-alkubra.pages.dev/wire-state.json 2>/dev/null | python3 -c "import sys,json;print(json.load(sys.stdin).get('hash',''))" 2>/dev/null || true)
+          echo "built=${new:-<unreadable>} live=${old:-<unreadable>}"
+          if [ -n "$new" ] && [ "$new" = "$old" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            if [ -z "$new" ]; then echo "::warning::wire-state hash unreadable in docs/; publishing anyway (fail-open)"; fi
+          fi
       - uses: actions/configure-pages@v5
         if: steps.diff.outputs.changed == 'true'
       - uses: actions/upload-pages-artifact@v3
