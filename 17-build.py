@@ -2634,6 +2634,14 @@ def main():
         fbody = fbody.replace('</ul>', '</ul><p class="note">لا توجد مواد عاجلة الآن. آخر المواد المنشورة في الصفحة الرئيسية.</p>')
     write('urgent/index.html', R.page('عاجل — ' + R.SITE['agency'], 'أحدث ما نشرته الأسرار خلال الساعات الماضية.', '/urgent/', fbody, NOW, sections, 'urgent'))
 
+    # صفحة الأسعار (main 22:48): العملات والذهب والفضة لحظيًا في المتصفح،
+    # والحديد والأسمنت بآخر نشرة معلنة. لو فشلت الصفحة ما توقفش البناء.
+    try:
+        import prices_page as _PP
+        _PP.write_prices(write, R, NOW, ROOT, sections)
+    except Exception as _exc:
+        print('prices page failed: %r' % (_exc,), file=sys.stderr)
+
     # الأقسام
     PER = 40
     for slug, name in R.NAV:
