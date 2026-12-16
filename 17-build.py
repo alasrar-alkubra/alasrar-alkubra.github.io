@@ -1478,9 +1478,10 @@ def apply_images(seq):
         if _pk:
             lib_n += 1
             _uid = _pk.get('id')
-            # التكرار ممنوع على الأماكن والمشاهد فقط؛ فريم المؤسسة (مبنى البرلمان مثلاً)
-            # ينفع على أكتر من خبر، وأحسن من مشهد مدينة غلط. قرار المالك 16/12.
-            if _pk.get('kind') in ('place', 'scene'):
+            # التكرار للمؤسسات فقط (برلمان، وزارة، محكمة) لأنها تتكرر طبيعي في الأخبار.
+            # كل حاجة تانية - أشخاص وأشياء وأماكن ومشاهد - مرة واحدة؛ ولو مفيش فريم غير
+            # مستخدم يبقى كارت أوضح من صورة مكررة للمرة العاشرة. قرار المالك 16/12.
+            if _pk.get('kind') != 'org':
                 if isinstance(used, dict):
                     used[_uid] = used.get(_uid, 0) + 1
                 else:
@@ -1547,8 +1548,8 @@ def front_images(seq, used=None):
         if not _pk:
             continue
         _uid = _pk.get('id')
-        # التكرار ممنوع على الأماكن والمشاهد فقط (قرار المالك 16/12).
-        if _pk.get('kind') in ('place', 'scene'):
+        # التكرار للمؤسسات فقط (قرار المالك 16/12).
+        if _pk.get('kind') != 'org':
             if isinstance(used, dict):
                 used[_uid] = used.get(_uid, 0) + 1
             else:
