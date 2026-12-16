@@ -2971,6 +2971,32 @@ def main():
     if _rn:
         print('section redirects: %d' % _rn)
 
+    # قاعدة عامة (main 17:28): أي سلاگ في الواير مبقاش له صفحة، والخبر نفسه منشور
+    # بسلاگ تاني (نفس رابط المصدر) → تحويل تلقائي بدل 404. مش يدوي كل مرة.
+    try:
+        _by_url = {}
+        for _it in items:
+            _su = str(_it.get('source_url') or '').strip()
+            _sl = str(_it.get('slug') or '').strip()
+            if _su and _sl and os.path.exists(os.path.join(DIST, 'news', _sl, 'index.html')):
+                _by_url.setdefault(_su, _sl)
+        _auto = 0
+        for _w in (state.get('wire') or []):
+            _sl = str(_w.get('slug') or '').strip()
+            _su = str(_w.get('url') or '').strip()
+            if not _sl or not _su:
+                continue
+            if os.path.exists(os.path.join(DIST, 'news', _sl, 'index.html')):
+                continue
+            _tgt = _by_url.get(_su)
+            if _tgt and _tgt != _sl:
+                write('news/%s/index.html' % _sl, redirect_page(BASE + '/news/%s/' % _tgt))
+                _auto += 1
+        if _auto:
+            print('wire auto-redirects: %d' % _auto)
+    except Exception as _ex:
+        print('wire auto-redirects skipped: %s' % _ex)
+
     _check_ads()
 
     # صفحات ثابتة
