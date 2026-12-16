@@ -1,0 +1,446 @@
+# -*- coding: utf-8 -*-
+"""قسم البث المباشر: صفحة فهرس + صفحة لكل ماتش + JSON قصير بيتقرا بالـpolling.
+
+قاعدة المحتوى: النتيجة والمتابعة النصية بس. الفيديو مشغّل embed بيظهر **فقط**
+لما ييجي مصدر رسمي مسموح بالتضمين (يوتيوب/فيسبوك الجهة صاحبة الحق)؛ لو مفيش،
+الخانة بتتشال خالص - مفيش مشغّل فاضي ولا صورة مكانه.
+
+الملفات بتتولد من content/live.json، وبتتكتب في مجلد البناء. نفس الدالة
+بتستخدمها tools/live_fast.py وقت الماتش عشان التحديث يوصل في أقل من دقيقة
+من غير إعادة بناء الموقع كله.
+"""
+import html
+import json
+import os
+import re
+import datetime
+
+TZ = datetime.timezone(datetime.timedelta(hours=2))
+BRAND = 'الأسرار'
+TAG = 'السر في الخبر'
+
+# مسموح بالتضمين من دول بس: نطاق رسمي وصيغة embed
+EMBED_ALLOW = (
+    'https://www.youtube.com/embed/',
+    'https://www.youtube-nocookie.com/embed/',
+    'https://www.facebook.com/plugins/video.php',
+)
+
+AR_DIGITS = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+
+
+def e(x):
+    return html.escape(str(x or ''), quote=True)
+
+
+def ar_num(n):
+    return str(n).translate(AR_DIGITS)
+
+
+def _dt(s):
+    try:
+        d = datetime.datetime.fromisoformat(str(s).replace('Z', '+00:00'))
+    except Exception:
+        return None
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=TZ)
+    return d.astimezone(TZ)
+
+
+def _clock(d):
+    return ar_num('%d:%02d' % (d.hour, d.minute))
+
+
+def _day_label(d, now):
+    delta = (d.date() - now.date()).days
+    if delta == 0:
+        return 'النهاردة'
+    if delta == 1:
+        return 'بكرة'
+    if delta == -1:
+        return 'إمبارح'
+    return ar_num('%d/%d' % (d.day, d.month))
+
+
+def load(path):
+    try:
+        with open(path, encoding='utf-8') as fh:
+            doc = json.load(fh)
+    except Exception:
+        return {'updated': '', 'matches': []}
+    if not isinstance(doc, dict):
+        return {'updated': '', 'matches': []}
+    doc.setdefault('matches', [])
+    return doc
+
+
+def video_ok(m):
+    """الفيديو بيتحمّل بس من مصدر رسمي معلَّم ومسموح بالتضمين."""
+    v = m.get('video') or {}
+    if not isinstance(v, dict) or not v.get('official'):
+        return ''
+    url = str(v.get('url') or '').strip()
+    if not any(url.startswith(p) for p in EMBED_ALLOW):
+        return ''
+    return url
+
+
+def _status_line(m):
+    st = str(m.get('status') or 'scheduled')
+    sc = m.get('score') or {}
+    minute = m.get('minute')
+    if st == 'live':
+        tail = (' — الدقيقة %s' % ar_num(minute)) if minute not in (None, '') else ''
+        return 'مباشر الآن' + tail
+    if st == 'ft':
+        return 'انتهت'
+    if st == 'postponed':
+        return 'مؤجلة'
+    ko = _dt(m.get('kickoff'))
+    return ('البداية %s' % _clock(ko)) if ko else 'لم تبدأ'
+
+
+def _score_block(m):
+    sc = m.get('score') or {}
+    h, a = sc.get('home'), sc.get('away')
+    if h is None or a is None:
+        return '<div class="lv-score lv-vs">ضد</div>'
+    return '<div class="lv-score"><b>%s</b><span>–</span><b>%s</b></div>' % (ar_num(h), ar_num(a))
+
+
+CSS = """
+.lv-wrap{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+.lv-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #e6e0d4;padding-bottom:10px;margin-bottom:16px}
+.lv-brand{font-weight:800;font-size:20px;color:#1a1a1a;text-decoration:none}
+.lv-tag{font-size:12px;color:#8a7a55}
+.lv-title{font-size:22px;font-weight:800;margin:6px 0 14px}
+.lv-card{border:1px solid #e6e0d4;border-radius:10px;padding:14px;margin-bottom:12px;background:#fffdf8}
+.lv-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lv-team{font-weight:700;font-size:17px}
+.lv-score{font-size:26px;font-weight:800;letter-spacing:1px;display:flex;gap:8px;align-items:baseline}
+.lv-score span{color:#8a7a55;font-weight:400}
+.lv-vs{font-size:15px;color:#8a7a55;font-weight:400}
+.lv-meta{font-size:13px;color:#6b6b6b;margin-top:6px}
+.lv-live{color:#b3261e;font-weight:700}
+.lv-video{position:relative;width:100%;padding-top:56.25%;margin:0 0 16px;background:#000;border-radius:10px;overflow:hidden}
+.lv-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lv-note{font-size:12px;color:#6b6b6b;margin:-8px 0 16px}
+.lv-tl{list-style:none;padding:0;margin:0}
+.lv-tl li{border-right:3px solid #d9c98f;padding:8px 12px 8px 0;margin-bottom:8px;background:#fffdf8}
+.lv-min{font-weight:800;color:#8a7a55;font-size:13px;display:block}
+.lv-upd{font-size:15px;line-height:1.7}
+.lv-kind{font-size:12px;color:#b3261e;font-weight:700}
+.lv-empty{color:#6b6b6b;padding:24px 0;text-align:center}
+.lv-h2{font-size:17px;margin:20px 0 8px;font-weight:800}
+.lv-daylabel{font-size:12.5px;color:#8a7a55;font-weight:700;margin:8px 0 6px}
+.lv-comp{font-size:15px;font-weight:800;margin:22px 0 4px;padding-right:2px;border-right:3px solid #d9c98f;padding-right:8px}
+.lv-row-live{border-color:#d9c98f;background:#fffaf0}
+.lv-rc-side{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:64px}
+.lv-rc-time{font-size:17px;font-weight:800;color:#1a1a1a;letter-spacing:.5px}
+.lv-sc{font-size:19px;font-weight:800;letter-spacing:1px}
+.lv-rc-live{font-size:11px;color:#b3261e;font-weight:800;white-space:nowrap}
+.lv-row-card{padding:13px 15px}
+.lv-stamp{margin:-6px 0 14px}
+.lv-row-card{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #e6e0d4;border-radius:10px;padding:11px 13px;margin-bottom:8px;background:#fffdf8;text-decoration:none;color:#1a1a1a}
+.lv-rc-main{display:flex;flex-direction:column;gap:2px}
+.lv-rc-side{display:flex;align-items:center;gap:8px}
+.lv-more{margin-top:22px;font-size:14px}
+.lv-more a{color:#8a7a55;text-decoration:none;font-weight:700}
+.lv-list a{color:#1a1a1a;text-decoration:none}
+.lv-list a:hover{text-decoration:underline}
+"""
+
+
+def _shell(title, canonical, body, extra_head=''):
+    return (
+        '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<title>%s</title>'
+        '<link rel="canonical" href="%s">'
+        '<meta property="og:title" content="%s">'
+        '<meta property="og:url" content="%s">'
+        '<link rel="stylesheet" href="/assets/style.css">'
+        '<style>%s</style>%s</head><body>'
+        '<div class="lv-wrap">'
+        '<div class="lv-head"><a class="lv-brand" href="/">%s</a>'
+        '<span class="lv-tag"><a href="/" style="color:#8a7a55;text-decoration:none">الرئيسية</a>'
+        ' · %s</span></div>%s</div></body></html>'
+    ) % (e(title), e(canonical), e(title), e(canonical), CSS, extra_head, e(BRAND), e(TAG), body)
+
+
+def _updates_html(m):
+    ups = m.get('updates') or []
+    if not ups:
+        return '<div class="lv-empty">المتابعة النصية هتبدأ مع صافرة البداية.</div>'
+    rows = []
+    for u in ups:
+        minute = u.get('minute')
+        min_txt = ('د %s' % ar_num(minute)) if minute not in (None, '') else ''
+        kind = u.get('kind') or ''
+        kind_txt = '<span class="lv-kind">%s</span> ' % e(kind) if kind else ''
+        rows.append(
+            '<li><span class="lv-min">%s</span><span class="lv-upd">%s%s</span></li>'
+            % (e(min_txt), kind_txt, e(u.get('text')))
+        )
+    return '<ul class="lv-tl">%s</ul>' % ''.join(rows)
+
+
+def match_payload(m):
+    return {
+        'id': m.get('id') or m.get('slug') or '',
+        'status': m.get('status') or 'scheduled',
+        'minute': m.get('minute'),
+        'score': m.get('score') or {},
+        'updated': m.get('updated') or '',
+        'updates': m.get('updates') or [],
+    }
+
+
+def render_match(m, now, base, doc_updated=''):
+    slug = m.get('id') or m.get('slug') or ''
+    title = '%s × %s' % (m.get('home') or '', m.get('away') or '')
+    comp = ' · '.join(x for x in (m.get('comp') or '', m.get('round') or '') if x)
+    ko = _dt(m.get('kickoff'))
+    st = str(m.get('status') or 'scheduled')
+    live_cls = ' lv-live' if st == 'live' else ''
+    head = (
+        '<h1 class="lv-title">%s</h1>'
+        '<div class="lv-card"><div class="lv-row">'
+        '<span class="lv-team">%s</span>%s<span class="lv-team">%s</span>'
+        '</div><div class="lv-meta%s">%s%s</div></div>'
+    ) % (
+        e(title),
+        e(m.get('home') or ''), _score_block(m), e(m.get('away') or ''),
+        live_cls,
+        e(comp),
+        (' · ' + e(_status_line(m))),
+    )
+    vid = video_ok(m)
+    vblock = ''
+    if vid:
+        vblock = ('<div class="lv-video"><iframe src="%s" title="%s" allowfullscreen '
+                  'allow="autoplay; encrypted-media; picture-in-picture" '
+                  'referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'
+                  '<div class="lv-note">البث من المصدر الرسمي صاحب الحق.</div>') % (e(vid), e(title))
+    if ko:
+        head += '<div class="lv-meta">%s — %s%s</div>' % (
+            e(_day_label(ko, now)), e(_clock(ko)),
+            (' · ' + e(m.get('venue'))) if m.get('venue') else '')
+    _u = _dt(m.get('updated') or doc_updated)
+    if _u:
+        head += '<div class="lv-meta lv-stamp" id="lv-stamp">آخر تحديث %s · التوقيت بتوقيت القاهرة</div>' % _clock(_u)
+    body = (
+        '<a class="lv-tag" href="/live/">كل الماتشات</a>'
+        + head + vblock
+        + '<h2 class="lv-title" style="font-size:17px">المتابعة النصية</h2>'
+        + '<div id="lv-tl">%s</div>' % _updates_html(m)
+    )
+    # التحديث الذاتي: الملف الصغير بيتقرا كل 20 ثانية، ولو الـupdated اتغير بنعيد الرسم
+    js = """
+(function(){
+  var el=document.getElementById('lv-tl'); if(!el) return;
+  var MID=%s, cur=%s;
+  var RAW='https://raw.githubusercontent.com/alasrar-alkubra/alasrar-alkubra.github.io/live-data/content/live.json';
+  function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});}
+  function draw(d){
+    if(!d||!d.updates||!d.updates.length) return;
+    var out='<ul class="lv-tl">';
+    for(var i=0;i<d.updates.length;i++){var u=d.updates[i];
+      var mn=(u.minute===null||u.minute===undefined||u.minute==='')?'':('د '+ar(u.minute));
+      var k=u.kind?('<span class="lv-kind">'+u.kind+'</span> '):'';
+      out+='<li><span class="lv-min">'+mn+'</span><span class="lv-upd">'+k+(u.text||'')+'</span></li>';}
+    el.innerHTML=out+'</ul>';
+  }
+  function apply(d){
+    if(!d||!d.updated||d.updated===cur) return;
+    cur=d.updated; draw(d);
+    var st=document.getElementById('lv-stamp');
+    if(st){var t=new Date(d.updated); if(!isNaN(t)) st.textContent='آخر تحديث '+ar(('0'+t.getHours()).slice(-2))+':'+ar(('0'+t.getMinutes()).slice(-2))+' · التوقيت بتوقيت القاهرة';}
+  }
+  function tick(){
+    fetch(RAW+'?t='+Date.now(),{cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(doc){
+        var m=(doc.matches||[]).filter(function(x){return x.id===MID;})[0];
+        if(m) apply({updated:m.updated||doc.updated,updates:m.updates});
+      })
+      .catch(function(){
+        fetch('live.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(apply).catch(function(){});
+      });
+  }
+  setInterval(tick,20000);
+})();
+""" % (json.dumps(str(m.get('id') or '')), json.dumps(str(m.get('updated') or doc_updated or '')))
+    extra = '<script>%s</script>' % js
+    page = _shell('%s — بث مباشر | %s' % (title, BRAND), base + '/live/%s/' % slug, body, extra)
+    return page, json.dumps(match_payload(m), ensure_ascii=False, indent=1)
+
+
+WDAYS = ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد']
+
+
+def _day_badge(d, now):
+    delta = (d.date() - now.date()).days
+    if delta == 0:
+        return 'النهاردة'
+    if delta == 1:
+        return 'بكرة'
+    if delta == -1:
+        return 'إمبارح'
+    return '%s %s' % (WDAYS[d.weekday()], ar_num(d.day))
+
+
+def _match_row(m, now):
+    slug = m.get('id') or m.get('slug') or ''
+    st = str(m.get('status') or 'scheduled')
+    ko = _dt(m.get('kickoff'))
+    when = _clock(ko) if ko else ''
+    dayb = _day_badge(ko, now) if ko else ''
+    comp = ' · '.join(x for x in (m.get('comp') or '', m.get('round') or '') if x)
+    badge = '<span class="lv-live">مباشر</span>' if st == 'live' else ''
+    score = _score_block(m) if st in ('live', 'ft') else ''
+    meta = ' · '.join(x for x in (e(comp), e(dayb), e(when)) if x)
+    return (
+        '<a class="lv-row-card" href="/live/%s/">'
+        '<span class="lv-rc-main"><span class="lv-team">%s × %s</span>'
+        '<span class="lv-meta">%s</span></span>'
+        '<span class="lv-rc-side">%s%s</span></a>'
+    ) % (e(slug), e(m.get('home') or ''), e(m.get('away') or ''), meta, badge, score)
+
+
+def _group_by_day(ms, now):
+    buckets = []
+    seen = []
+    for m in sorted(ms, key=lambda x: (_dt(x.get('kickoff')) or now)):
+        ko = _dt(m.get('kickoff'))
+        key = ko.date().isoformat() if ko else 'unknown'
+        if key not in seen:
+            seen.append(key)
+            buckets.append((key, ko, []))
+        for b in buckets:
+            if b[0] == key:
+                b[2].append(m)
+                break
+    return buckets
+
+
+def _row(m, now, linked):
+    st = str(m.get('status') or 'scheduled')
+    ko = _dt(m.get('kickoff'))
+    when = _clock(ko) if ko else 'لم يُعلن'
+    comp_round = m.get('round') or ''
+    score = ''
+    sc = m.get('score') or {}
+    if st in ('live', 'ft') and sc.get('home') is not None:
+        score = '<span class="lv-sc">%s – %s</span>' % (ar_num(sc['home']), ar_num(sc['away']))
+    venue = m.get('venue') or ''
+    chan = m.get('channel') or ''
+    meta = ' · '.join(x for x in (e(comp_round), e(venue), e(chan)) if x)
+    main = ('<span class="lv-rc-main"><span class="lv-team">%s × %s</span>'
+            '<span class="lv-meta">%s</span></span>') % (e(m.get('home') or ''), e(m.get('away') or ''), meta)
+    side = score or '<span class="lv-rc-time">%s</span>' % e(when)
+    if linked:
+        side += '<span class="lv-rc-live">بث مباشر ←</span>'
+        return '<a class="lv-row-card lv-row-live" href="/live/%s/">%s<span class="lv-rc-side">%s</span></a>' % (
+            e(m.get('id') or ''), main, side)
+    return '<div class="lv-row-card">%s<span class="lv-rc-side">%s</span></div>' % (main, side)
+
+
+def render_index(doc, now, base):
+    ms = doc.get('matches') or []
+    live = [m for m in ms if str(m.get('status')) == 'live']
+    soon = [m for m in ms if str(m.get('status')) == 'scheduled']
+    done = [m for m in ms if str(m.get('status')) in ('ft', 'postponed')]
+    upd = _dt(doc.get('updated'))
+    stamp = ('آخر تحديث %s' % _clock(upd)) if upd else ''
+
+    parts = ['<h1 class="lv-title">مواعيد الماتشات والنتايج</h1>']
+    if stamp:
+        parts.append('<div class="lv-meta lv-stamp">%s · التوقيت بتوقيت القاهرة</div>' % e(stamp))
+
+    if live:
+        parts.append('<h2 class="lv-h2">شغال دلوقتي</h2>')
+        parts += [_row(m, now, bool(m.get('live'))) for m in live]
+
+    if soon:
+        parts.append('<h2 class="lv-h2">المواعيد</h2>')
+        comps = []
+        for m in soon:
+            c = m.get('comp') or 'ماتشات'
+            if c not in comps:
+                comps.append(c)
+        for c in comps:
+            group = [m for m in soon if (m.get('comp') or 'ماتشات') == c]
+            parts.append('<div class="lv-comp">%s</div>' % e(c))
+            for key, ko, day_group in _group_by_day(group, now):
+                label = _day_badge(ko, now) if ko else 'لم يُعلن'
+                parts.append('<div class="lv-daylabel">%s</div>' % e(label))
+                parts += [_row(m, now, bool(m.get('live'))) for m in day_group]
+
+    if done:
+        parts.append('<h2 class="lv-h2">نتايج</h2>')
+        for m in sorted(done, key=lambda x: (_dt(x.get('kickoff')) or now), reverse=True):
+            parts.append(_row(m, now, bool(m.get('live'))))
+
+    if not ms:
+        parts.append('<div class="lv-empty">مفيش ماتشات مضافة دلوقتي.</div>')
+
+    parts.append('<div class="lv-more"><a href="/section/riyada/">أخبار الرياضة كلها ←</a></div>')
+    return _shell('مواعيد الماتشات والنتايج | %s' % BRAND, base + '/live/', ''.join(parts))
+
+
+def band(doc, now):
+    """شريط الرئيسية: بيظهر بس لو فيه ماتش مباشر أو ماتش النهاردة."""
+    ms = doc.get('matches') or []
+    live = [m for m in ms if str(m.get('status')) == 'live']
+    today = [m for m in ms if str(m.get('status')) == 'scheduled'
+             and _dt(m.get('kickoff')) and _dt(m.get('kickoff')).date() == now.date()]
+    pick = live or today
+    if not pick:
+        return ''
+    m = pick[0]
+    slug = m.get('id') or m.get('slug') or ''
+    ko = _dt(m.get('kickoff'))
+    if str(m.get('status')) == 'live':
+        line = 'مباشر الآن · %s' % _status_line(m)
+    else:
+        line = 'النهاردة %s' % (_clock(ko) if ko else '')
+    sc = m.get('score') or {}
+    score = ''
+    if sc.get('home') is not None and sc.get('away') is not None:
+        score = ' %s – %s' % (ar_num(sc['home']), ar_num(sc['away']))
+    return (
+        '<a class="lv-band" href="/live/%s/" style="display:flex;gap:10px;align-items:center;'
+        'justify-content:space-between;border:1px solid #e6e0d4;border-radius:10px;'
+        'padding:10px 14px;margin:0 0 14px;text-decoration:none;background:#fffdf8">'
+        '<span style="font-weight:800">بث مباشر: %s × %s%s</span>'
+        '<span style="font-size:13px;color:#b3261e;font-weight:700">%s</span></a>'
+    ) % (e(slug), e(m.get('home') or ''), e(m.get('away') or ''), e(score), e(line))
+
+
+def render_all(root, dist, base, now=None):
+    """يكتب /live/ و/live/<id>/ و/live/<id>/live.json تحت مجلد البناء."""
+    now = now or datetime.datetime.now(TZ)
+    doc = load(os.path.join(root, 'content/live.json'))
+    out = os.path.join(dist, 'live')
+    os.makedirs(out, exist_ok=True)
+    written = []
+    idx = os.path.join(out, 'index.html')
+    with open(idx, 'w', encoding='utf-8') as fh:
+        fh.write(render_index(doc, now, base))
+    written.append(idx)
+    for m in doc.get('matches') or []:
+        if not m.get('live'):
+            continue
+        slug = m.get('id') or m.get('slug') or ''
+        if not slug:
+            continue
+        d = os.path.join(out, slug)
+        os.makedirs(d, exist_ok=True)
+        page, payload = render_match(m, now, base, doc.get('updated') or '')
+        with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as fh:
+            fh.write(page)
+        with open(os.path.join(d, 'live.json'), 'w', encoding='utf-8') as fh:
+            fh.write(payload)
+        written += [os.path.join(d, 'index.html'), os.path.join(d, 'live.json')]
+    return written, band(doc, now)
