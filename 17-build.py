@@ -1784,9 +1784,14 @@ def merge_recent(items):
 
 def save_recent(items):
     keep = {}
+    # نفس الخبر لو دخل النافذة بسلاج لحظة الجلب واتغيّر سلاجه بعد الطبقة التحريرية،
+    # الصف الجديد هو اللي يفضل (main 22:24: الديسكات بتوصل من السلاج لصفحة الخبر).
+    _titles = {(it.get('headline') or '').strip() for it in items if it.get('slug')}
     for r in load_recent():
         dt = D.pub_dt(r.get('dt'))
         if dt and (NOW - dt).total_seconds() <= RECENT_MIN * 60 and r.get('slug'):
+            if (r.get('headline') or '').strip() in _titles:
+                continue
             keep[r['slug']] = r
     for it in items:
         sl = it.get('slug')
@@ -2242,6 +2247,9 @@ def main():
         older = [i for i in older if (i.get('slug') or '') not in UNPUBLISH]
         print('unpublish: withheld %d from the wire, %d from the archive' % (_u_items, _u_older),
               file=sys.stderr)
+    # النافذة تتحفظ تاني بالسلاج النهائي: بعد الطبقة التحريرية وسحب المالك (main 22:24).
+    # قبل كده كانت بتتحفظ بسلاج لحظة الجلب، فالديسك يقرا سلاگ مالوش صفحة (404).
+    save_recent(items)
     if EDITORIAL_ONLY:
         # السحب والبناء كما هما: كل خبر في الموجة له صفحته. العرض وحده يقتصر على ما كتبناه
         for it in items + older:
