@@ -1,5 +1,14 @@
 {
- "applied": [],
+ "applied": [
+  {
+   "payload": "0806-edition.json",
+   "files": [
+    "content/editorial.json"
+   ],
+   "already": [],
+   "frames": 0
+  }
+ ],
  "failed": [
   {
    "payload": "q5.json",
