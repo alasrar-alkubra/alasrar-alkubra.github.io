@@ -577,3 +577,18 @@ footer.site a{color:var(--ink2)}
 .row-thumb.tc::before,.cell-thumb.tc::before{background-size:190% auto;background-position:center top;opacity:.9}
 .row-thumb.tc>span,.cell-thumb.tc>span{position:relative;z-index:2;background:rgba(252,251,248,.92);
   color:#8A6A1F;font-family:var(--kufi);font-weight:700;font-size:11px;line-height:1.4;padding:3px 7px}
+
+/* ===== المساحات الإعلانية: لا فراغ ولا إطار نائب =====
+   المساحة ما تُصدر HTML أصلًا لو مفيش حملة سارية، فمفيش بلاصهولدر.
+   اللابل «إعلان» ظاهر دائمًا فوق الإعلان نفسه. */
+.ad-slot{margin:24px auto;max-width:970px;text-align:center}
+.ad-slot .ad-label{display:block;font-family:var(--sans);font-size:11px;line-height:1;color:var(--ink3);margin:0 0 6px}
+.ad-slot img{display:block;margin:0 auto;max-width:100%;height:auto;border:0}
+.ad-slot--billboard{max-width:970px}
+.ad-slot--leaderboard{max-width:728px}
+.ad-slot--inline{max-width:336px;margin:20px auto}
+.ad-slot--box{max-width:300px}
+@media (max-width:900px){
+  .ad-slot--box{display:none}
+  .ad-slot--inline{max-width:300px}
+}
