@@ -199,6 +199,11 @@ def _shell(title, canonical, body, extra_head=''):
     ) % (e(title), e(canonical), e(title), e(canonical), CSS, extra_head, e(BRAND), e(TAG), body)
 
 
+KIND_AR = {'corner': 'ركنية', 'var': 'فيديو', 'goal': 'هدف', 'ht': 'نهاية الشوط',
+           'kickoff': 'انطلاق', 'card': 'كارت', 'sub': 'تبديل', 'lineup': 'تشكيل',
+           'note': 'ملاحظة', 'half': 'نهاية الشوط'}
+
+
 def _updates_html(m):
     ups = m.get('updates') or []
     if not ups:
@@ -206,9 +211,9 @@ def _updates_html(m):
     rows = []
     for u in ups:
         minute = u.get('minute')
-        min_txt = ('د %s' % ar_num(minute)) if minute not in (None, '') else ''
+        min_txt = u.get('minute_label') or (('د %s' % ar_num(minute)) if minute not in (None, '') else '')
         kind = u.get('kind') or ''
-        kind_txt = '<span class="lv-kind">%s</span> ' % e(kind) if kind else ''
+        kind_txt = ('<span class="lv-kind">%s</span> ' % e(KIND_AR.get(kind, kind))) if kind else ''
         rows.append(
             '<li><span class="lv-min">%s</span><span class="lv-upd">%s%s</span></li>'
             % (e(min_txt), kind_txt, e(u.get('text')))
@@ -319,8 +324,9 @@ def render_match(m, now, base, doc_updated=''):
     if(!d||!d.updates||!d.updates.length) return;
     var out='<ul class="lv-tl">';
     for(var i=0;i<d.updates.length;i++){var u=d.updates[i];
-      var mn=(u.minute===null||u.minute===undefined||u.minute==='')?'':('د '+ar(u.minute));
-      var k=u.kind?('<span class="lv-kind">'+u.kind+'</span> '):'';
+      var mn=u.minute_label?u.minute_label:((u.minute===null||u.minute===undefined||u.minute==='')?'':('د '+ar(u.minute)));
+      var KN={'corner':'ركنية','var':'فيديو','goal':'هدف','ht':'نهاية الشوط','kickoff':'انطلاق','card':'كارت','sub':'تبديل','lineup':'تشكيل','note':'ملاحظة'};
+      var k=u.kind?('<span class="lv-kind">'+(KN[u.kind]||u.kind)+'</span> '):'';
       out+='<li><span class="lv-min">'+mn+'</span><span class="lv-upd">'+k+(u.text||'')+'</span></li>';}
     el.innerHTML=out+'</ul>';
   }
