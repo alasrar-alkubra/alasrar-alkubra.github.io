@@ -1,0 +1,277 @@
+# -*- coding: utf-8 -*-
+"""صفحة الأسعار: العملات والذهب والفضة (لحظي في المتصفح) والحديد والأسمنت (آخر نشرة معلنة).
+
+قاعدة العرض (main 16 Dec 22:48):
+- الذهب والفضة: «السعر العالمي بالجنيه» + سطر يوضح إنه محوَّل بسعر الدولار الرسمي،
+  وإن سعر السوق المصري يختلف بالمصنعية والدمغة وهامش التاجر. ممنوع تسميته سعرًا محليًا.
+- الحديد والأسمنت: أسعار توريد بتتغير أسبوعيًا/شهريًا، فتُعرض «آخر سعر معلن + تاريخه + مصدره»،
+  ومفيش رقم بدون مصدر. لو مفيش نشرة، يظهر «قيد التحديث».
+"""
+import json
+import os
+
+METALS_EVERY = 60          # ثانية: الذهب والفضة (المصدر يسمح 6 طلبات/ثانية وكاش 26 ثانية)
+FX_EVERY = 15 * 60         # ثانية: الدولار/الجنيه (المصدر يومي)
+
+DISCLAIMER = ('السعر العالمي محوَّل بسعر الدولار الرسمي. سعر السوق المحلي يختلف '
+              'بسبب المصنعية والدمغة وهامش التاجر.')
+
+CSS = """
+<style>
+.pr-wrap{--pr-line:#e6e1d6}
+.pr-hero{border-bottom:2px solid var(--line,#e6e1d6);padding:18px 0 10px;margin-bottom:6px}
+.pr-hero h1{font-size:30px;margin:0 0 6px}
+.pr-hero p{margin:0;color:#666;font-size:15px;line-height:1.7}
+.pr-grid{display:grid;grid-template-columns:1fr;gap:18px;margin:18px 0}
+@media(min-width:760px){.pr-grid{grid-template-columns:1fr 1fr}}
+.pr-card{border:1px solid #e6e1d6;border-radius:14px;padding:14px 14px 6px;background:#fff}
+.pr-card h2{font-size:20px;margin:0 0 2px}
+.pr-sub{color:#666;font-size:13.5px;line-height:1.65;margin:4px 0 10px}
+.pr-stamp{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#666;
+  background:#f5f2ea;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.pr-stamp i{width:7px;height:7px;border-radius:50%;background:#2e9e5b;display:inline-block}
+.pr-stamp.off i{background:#c23b22}
+table.pr-t{width:100%;border-collapse:collapse;font-size:15px}
+table.pr-t th,table.pr-t td{padding:9px 6px;border-bottom:1px solid #efeae0;text-align:right}
+table.pr-t th{font-size:13px;color:#666;font-weight:600}
+table.pr-t td.pr-n{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+table.pr-t tr:last-child td{border-bottom:0}
+.pr-note{font-size:12.5px;color:#7a7267;line-height:1.7;margin:8px 0 12px}
+.pr-src{font-size:12.5px;color:#7a7267;margin:6px 0 12px;line-height:1.7}
+.pr-src a{color:#8a6d1f}
+.pr-pending{background:#f7f4ec;border:1px dashed #d8cfba;border-radius:12px;
+  padding:12px;color:#6b6255;font-size:14px;line-height:1.7}
+</style>
+"""
+
+BODY = """
+<div class="pr-wrap">
+  <div class="pr-hero">
+    <h1>الأسعار</h1>
+    <p>العملات والذهب والفضة تُحدَّث تلقائيًا من مصادرها العالمية، والحديد والأسمنت بآخر نشرة معلنة.
+       الصفحة لا تحتاج إعادة تحميل: الأرقام تتحرك من نفسها.</p>
+  </div>
+
+  <div class="pr-grid">
+
+    <section class="pr-card" id="pr-metals">
+      <h2>الذهب — السعر العالمي بالجنيه</h2>
+      <p class="pr-sub">__DISCLAIMER__</p>
+      <span class="pr-stamp" id="pr-metal-stamp"><i></i><span>جارٍ التحديث…</span></span>
+      <table class="pr-t">
+        <thead><tr><th>الوحدة</th><th>بالجنيه المصري</th></tr></thead>
+        <tbody>
+          <tr><td>عيار 24 — جرام</td><td class="pr-n" id="pr-g24">—</td></tr>
+          <tr><td>عيار 21 — جرام</td><td class="pr-n" id="pr-g21">—</td></tr>
+          <tr><td>عيار 18 — جرام</td><td class="pr-n" id="pr-g18">—</td></tr>
+          <tr><td>عيار 14 — جرام</td><td class="pr-n" id="pr-g14">—</td></tr>
+          <tr><td>الأونصة (بالدولار)</td><td class="pr-n" id="pr-ozusd">—</td></tr>
+          <tr><td>الأونصة (بالجنيه)</td><td class="pr-n" id="pr-ozegp">—</td></tr>
+        </tbody>
+      </table>
+      <p class="pr-note">الحساب: سعر الأونصة العالمي ÷ 31.1035 × سعر الدولار الرسمي × نسبة العيار.</p>
+    </section>
+
+    <section class="pr-card" id="pr-silver">
+      <h2>الفضة — السعر العالمي بالجنيه</h2>
+      <p class="pr-sub">__DISCLAIMER__</p>
+      <span class="pr-stamp" id="pr-silver-stamp"><i></i><span>جارٍ التحديث…</span></span>
+      <table class="pr-t">
+        <thead><tr><th>الوحدة</th><th>بالجنيه المصري</th></tr></thead>
+        <tbody>
+          <tr><td>جرام 999</td><td class="pr-n" id="pr-s999">—</td></tr>
+          <tr><td>جرام 925</td><td class="pr-n" id="pr-s925">—</td></tr>
+          <tr><td>الأونصة (بالدولار)</td><td class="pr-n" id="pr-sozusd">—</td></tr>
+          <tr><td>الأونصة (بالجنيه)</td><td class="pr-n" id="pr-sozegp">—</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="pr-card" id="pr-cur">
+      <h2>العملات مقابل الجنيه المصري</h2>
+      <p class="pr-sub">سعر مرجعي بين البنوك (سوق بين البنوك)، مش سعر بيع أو شراء بنك بعينه.</p>
+      <span class="pr-stamp" id="pr-cur-stamp"><i></i><span>جارٍ التحديث…</span></span>
+      <table class="pr-t">
+        <thead><tr><th>العملة</th><th>بالجنيه المصري</th></tr></thead>
+        <tbody id="pr-cur-body">
+          <tr><td>الدولار الأمريكي</td><td class="pr-n" data-c="USD">—</td></tr>
+          <tr><td>اليورو</td><td class="pr-n" data-c="EUR">—</td></tr>
+          <tr><td>الجنيه الإسترليني</td><td class="pr-n" data-c="GBP">—</td></tr>
+          <tr><td>الريال السعودي</td><td class="pr-n" data-c="SAR">—</td></tr>
+          <tr><td>الدرهم الإماراتي</td><td class="pr-n" data-c="AED">—</td></tr>
+          <tr><td>الدينار الكويتي</td><td class="pr-n" data-c="KWD">—</td></tr>
+          <tr><td>الريال القطري</td><td class="pr-n" data-c="QAR">—</td></tr>
+          <tr><td>الدينار البحريني</td><td class="pr-n" data-c="BHD">—</td></tr>
+          <tr><td>الريال العماني</td><td class="pr-n" data-c="OMR">—</td></tr>
+          <tr><td>الدينار الأردني</td><td class="pr-n" data-c="JOD">—</td></tr>
+          <tr><td>الليرة التركية</td><td class="pr-n" data-c="TRY">—</td></tr>
+          <tr><td>اليوان الصيني</td><td class="pr-n" data-c="CNY">—</td></tr>
+        </tbody>
+      </table>
+      <p class="pr-note">المصدر بيتحدّث مرة في اليوم، فالأرقام دي مرجع يومي مش حركة لحظية.</p>
+    </section>
+
+    <section class="pr-card" id="pr-build">
+      <h2>الحديد والأسمنت — آخر سعر معلن</h2>
+      <p class="pr-sub">أسعار توريد تسليم أرض المصنع. بتتغير أسبوعيًا أو شهريًا، مش لحظيًا،
+         فالمعروض هنا آخر رقم معلن بتاريخه.</p>
+      __BUILD_TABLES__
+    </section>
+
+  </div>
+</div>
+<script>
+(function(){
+  var METALS_EVERY = __METALS_EVERY__, FX_EVERY = __FX_EVERY__;
+  var FB = __FALLBACK__;
+  var OZ = 31.1035;
+  var fx = FB.egp || 0, fxStamp = FB.ts || '';
+
+  function n(v, d){ if(!isFinite(v)) return '—';
+    return v.toLocaleString('ar-EG',{minimumFractionDigits:(d||0),maximumFractionDigits:(d||0)}); }
+  function stamp(id, txt, ok){
+    var el = document.getElementById(id); if(!el) return;
+    el.className = 'pr-stamp' + (ok ? '' : ' off');
+    el.lastElementChild.textContent = txt;
+  }
+  function paintMetals(xau, xag, src){
+    if(!fx) return;
+    var g = xau / OZ * fx;
+    document.getElementById('pr-g24').textContent = n(g);
+    document.getElementById('pr-g21').textContent = n(g*21/24);
+    document.getElementById('pr-g18').textContent = n(g*18/24);
+    document.getElementById('pr-g14').textContent = n(g*14/24);
+    document.getElementById('pr-ozusd').textContent = n(xau,2) + ' $';
+    document.getElementById('pr-ozegp').textContent = n(xau*fx);
+    var s = xag / OZ * fx;
+    document.getElementById('pr-s999').textContent = n(s);
+    document.getElementById('pr-s925').textContent = n(s*0.925);
+    document.getElementById('pr-sozusd').textContent = n(xag,2) + ' $';
+    document.getElementById('pr-sozegp').textContent = n(xag*fx);
+    var t = src || 'الآن';
+    stamp('pr-metal-stamp', 'آخر تحديث ' + t, true);
+    stamp('pr-silver-stamp', 'آخر تحديث ' + t, true);
+  }
+  function paintCur(rates, t){
+    if(!rates || !rates.EGP) return;
+    var base = rates.EGP;
+    var cells = document.querySelectorAll('#pr-cur-body td[data-c]');
+    for(var i=0;i<cells.length;i++){
+      var c = cells[i].getAttribute('data-c'), r = rates[c];
+      cells[i].textContent = r ? n(base / r, 2) : '—';
+    }
+    stamp('pr-cur-stamp', 'آخر تحديث ' + (t || ''), true);
+  }
+  function paintOffline(){
+    paintMetals(FB.xau, FB.xag, FB.ts ? FB.ts + ' (آخر قيمة معروفة)' : '');
+    stamp('pr-metal-stamp', 'تعذّر الاتصال بالمصدر — آخر قيمة معروفة ' + (FB.ts||''), false);
+    stamp('pr-silver-stamp', 'تعذّر الاتصال بالمصدر — آخر قيمة معروفة ' + (FB.ts||''), false);
+  }
+  function get(u){ return fetch(u, {cache:'no-store'}).then(function(r){
+    if(!r.ok) throw new Error('http ' + r.status); return r.json(); }); }
+
+  function metals(){
+    Promise.all([get('https://api.gold-api.com/price/XAU?t=' + Date.now()),
+                 get('https://api.gold-api.com/price/XAG?t=' + Date.now())])
+      .then(function(a){
+        var ts = (a[0].updatedAt || '').slice(11,16);
+        paintMetals(a[0].price, a[1].price, ts ? ts + ' UTC' : '');
+      })
+      .catch(function(){ paintOffline(); });
+  }
+  function currencies(){
+    get('https://open.er-api.com/v6/latest/USD?t=' + Date.now()).then(function(d){
+      if(!d || !d.rates) throw new Error('no rates');
+      var egp = d.rates.EGP;
+      if(egp){ fx = egp; fxStamp = d.time_last_update_utc || ''; }
+      paintCur(d.rates, (d.time_last_update_utc || '').slice(0,16));
+      if(!document.getElementById('pr-g24').textContent.match(/[0-9٠-٩]/)) paintMetals(FB.xau, FB.xag, FB.ts);
+    }).catch(function(){
+      stamp('pr-cur-stamp', 'تعذّر الاتصال بمصدر العملات — الأرقام محجوبة لحد ما يرجع', false);
+    });
+  }
+  currencies();
+  metals();
+  setInterval(metals, METALS_EVERY * 1000);
+  setInterval(currencies, FX_EVERY * 1000);
+})();
+</script>
+"""
+
+
+def _load_build(ROOT):
+    try:
+        with open(os.path.join(ROOT, 'content/prices-build.json'), encoding='utf-8') as fh:
+            return json.load(fh)
+    except Exception:
+        return {}
+
+
+def _load_fallback(ROOT):
+    try:
+        with open(os.path.join(ROOT, 'content/prices-fallback.json'), encoding='utf-8') as fh:
+            return json.load(fh)
+    except Exception:
+        return {}
+
+
+def _ar_num(v, d=0):
+    try:
+        s = ('%.' + str(d) + 'f') % float(v)
+    except Exception:
+        return '—'
+    whole, _, frac = s.partition('.')
+    whole = '{:,}'.format(int(whole)).replace(',', '٬')
+    return whole + ('٫' + frac if frac else '')
+
+
+def _table(rows, name_col, price_col):
+    out = ['<table class="pr-t"><thead><tr><th>%s</th><th>%s</th></tr></thead><tbody>'
+           % (name_col, price_col)]
+    for r in rows:
+        out.append('<tr><td>%s</td><td class="pr-n">%s</td></tr>'
+                   % (r.get('name') or '', _ar_num(r.get('price'))))
+    out.append('</tbody></table>')
+    return ''.join(out)
+
+
+def build_tables(ROOT):
+    d = _load_build(ROOT)
+    iron = d.get('iron') or []
+    cement = d.get('cement') or []
+    out = []
+    if iron:
+        out.append('<h3 style="font-size:16px;margin:14px 0 6px">الحديد</h3>')
+        out.append(_table(iron, 'المنتج', 'جنيه / طن'))
+    if cement:
+        out.append('<h3 style="font-size:16px;margin:16px 0 6px">الأسمنت</h3>')
+        out.append(_table(cement, 'النوع', 'جنيه / طن'))
+    if not iron and not cement:
+        out.append('<div class="pr-pending">قيد التحديث — لسه مفيش نشرة أسعار معلنة مربوطة بالصفحة. '
+                   'مش بنعرض رقم من غير مصدر.</div>')
+    note = d.get('note')
+    if note:
+        out.append('<p class="pr-note">%s</p>' % note)
+    if d.get('as_of') or d.get('source'):
+        src = d.get('source') or ''
+        url = d.get('source_url') or ''
+        asof = d.get('as_of') or ''
+        line = 'آخر نشرة معلنة: %s' % asof if asof else ''
+        if src:
+            line += (' — ' if line else '') + ('<a href="%s" rel="nofollow noopener">%s</a>' % (url, src)
+                                               if url else src)
+        out.append('<p class="pr-src">%s</p>' % line)
+    return ''.join(out)
+
+
+def write_prices(write, R, NOW, ROOT, sections):
+    fb = _load_fallback(ROOT)
+    body = (CSS + BODY.replace('__DISCLAIMER__', DISCLAIMER)
+            .replace('__BUILD_TABLES__', build_tables(ROOT))
+            .replace('__METALS_EVERY__', str(METALS_EVERY))
+            .replace('__FX_EVERY__', str(FX_EVERY))
+            .replace('__FALLBACK__', json.dumps(fb, ensure_ascii=False)))
+    write('prices/index.html', R.page(
+        'الأسعار — العملات والذهب والفضة والحديد والأسمنت',
+        'أسعار العملات والذهب والفضة (السعر العالمي بالجنيه) والحديد والأسمنت بآخر نشرة معلنة.',
+        '/prices/', body, NOW, sections, 'prices'))
