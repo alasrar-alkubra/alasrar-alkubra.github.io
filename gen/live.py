@@ -254,10 +254,13 @@ def render_match(m, now, base, doc_updated=''):
     vid = video_ok(m)
     vblock = ''
     if vid:
-        vblock = ('<div class="lv-video"><iframe src="%s" title="%s" allowfullscreen '
+        # عنوان ظاهر فوق الفيديو (main 23:17): القارئ لازم يعرف إنه ملخص رسمي ولمين
+        _vt = str((m.get('video') or {}).get('title') or '').strip() or 'ملخص المباراة'
+        vblock = ('<h2 class="lv-h2">%s</h2>'
+                  '<div class="lv-video"><iframe src="%s" title="%s" allowfullscreen '
                   'allow="autoplay; encrypted-media; picture-in-picture" '
                   'referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'
-                  '<div class="lv-note">البث من المصدر الرسمي صاحب الحق.</div>') % (e(vid), e(title))
+                  '<div class="lv-note">الفيديو من المصدر الرسمي صاحب الحق.</div>') % (e(_vt), e(vid), e(_vt))
     if ko:
         head += '<div class="lv-meta">%s — %s%s</div>' % (
             e(_day_label(ko, now)), e(_clock(ko)),
