@@ -1252,6 +1252,8 @@ def photo_pick_for(it, used=None):
     if not _cap and res.get('kind') == 'place':
         _cap = _place_caption(res.get('id'))
     _out = {'file': res['file'], 'cap': _cap,
+            'rep': bool(res.get('representative')),
+            'kind': res.get('kind') or '',
             'credit': (res.get('credit_ar') or '').strip(),
             'licence': res.get('licence') or '', 'licence_url': res.get('licence_url') or '',
             'author': res.get('author') or '', 'id': res.get('id') or ''}
@@ -1476,13 +1478,16 @@ def apply_images(seq):
         if _pk:
             lib_n += 1
             _uid = _pk.get('id')
-            if isinstance(used, dict):
-                used[_uid] = used.get(_uid, 0) + 1
-            else:
-                used.add(_uid)
+            # التكرار ممنوع على الأماكن والمشاهد فقط؛ فريم المؤسسة (مبنى البرلمان مثلاً)
+            # ينفع على أكتر من خبر، وأحسن من مشهد مدينة غلط. قرار المالك 16/12.
+            if _pk.get('kind') in ('place', 'scene'):
+                if isinstance(used, dict):
+                    used[_uid] = used.get(_uid, 0) + 1
+                else:
+                    used.add(_uid)
             it['image'] = _pk['file']
             it['img_local'] = True
-            it['img_caption'] = 'صورة أرشيفية'
+            it['img_caption'] = (_pk.get('cap') or 'صورة تعبيرية') if _pk.get('rep') else 'صورة أرشيفية'
             _pa = (_pk.get('author') or '').strip()
             _pn = (_pk.get('licence') or '').strip()
             _pu = str(_pk.get('licence_url') or '').strip()
@@ -1542,12 +1547,14 @@ def front_images(seq, used=None):
         if not _pk:
             continue
         _uid = _pk.get('id')
-        if isinstance(used, dict):
-            used[_uid] = used.get(_uid, 0) + 1
-        else:
-            used.add(_uid)
+        # التكرار ممنوع على الأماكن والمشاهد فقط (قرار المالك 16/12).
+        if _pk.get('kind') in ('place', 'scene'):
+            if isinstance(used, dict):
+                used[_uid] = used.get(_uid, 0) + 1
+            else:
+                used.add(_uid)
         it['front_image'] = _pk['file']
-        it['front_caption'] = 'صورة أرشيفية'
+        it['front_caption'] = (_pk.get('cap') or 'صورة تعبيرية') if _pk.get('rep') else 'صورة أرشيفية'
         _fa = (_pk.get('author') or '').strip()
         _fn = (_pk.get('licence') or '').strip()
         _fu = str(_pk.get('licence_url') or '').strip()
