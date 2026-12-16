@@ -2791,7 +2791,7 @@ def main():
 
     # صفحات ثابتة
     for key, path in (('about', '/about/'), ('standards', '/standards/'), ('contact', '/contact/'),
-                      ('privacy', '/privacy/'), ('advertise', '/advertise/')):
+                      ('privacy', '/privacy/')):
         p = pages[key]
         html_body = ''.join(p['html']).replace('{{BUILT}}', day(NOW) + '، ' + clock(NOW) + ' بتوقيت القاهرة')
         pb = (f'<div class="page"><div class="kicker">{e(p["kicker"])}</div><h1>{e(p["title"])}</h1>'
@@ -2834,7 +2834,7 @@ def main():
         if (_it.get('edited') or _it.get('kind') == 'video') and _it['slug'] not in _su:
             _su[_it['slug']] = _it
     urls += [('/news/%s/' % _it['slug'], _it['dt'], 'daily', '0.7') for _it in _su.values()]
-    urls += [('/about/', NOW, 'monthly', '0.5'), ('/advertise/', NOW, 'monthly', '0.5'),
+    urls += [('/about/', NOW, 'monthly', '0.5'),
              ('/standards/', NOW, 'monthly', '0.5'),
              ('/corrections/', NOW, 'weekly', '0.5'), ('/contact/', NOW, 'monthly', '0.4')]
     sm = ''.join(f'<url><loc>{BASE}{p}</loc><lastmod>{d.strftime("%Y-%m-%d")}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>'
