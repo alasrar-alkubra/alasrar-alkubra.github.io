@@ -1,9 +1,17 @@
 {
  "applied": [
   {
-   "payload": "livepay2.json",
+   "payload": "livepay3.json",
    "files": [
     "content/live.json"
+   ],
+   "already": [],
+   "frames": 0
+  },
+  {
+   "payload": "livepay4.json",
+   "files": [
+    "gen/live.py"
    ],
    "already": [],
    "frames": 0

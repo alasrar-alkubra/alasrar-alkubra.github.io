@@ -150,6 +150,7 @@ CSS = """
 .lv-video{position:relative;width:100%;padding-top:56.25%;margin:0 0 16px;background:#000;border-radius:10px;overflow:hidden}
 .lv-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .lv-note{font-size:12px;color:#6b6b6b;margin:-8px 0 16px}
+.lv-note-row{font-size:12px;color:#6b6b6b;line-height:1.6;margin:-4px 14px 10px}
 .lv-tl{list-style:none;padding:0;margin:0}
 .lv-tl li{border-right:3px solid #d9c98f;padding:8px 12px 8px 0;margin-bottom:8px;background:#fffdf8}
 .lv-min{font-weight:800;color:#8a7a55;font-size:13px;display:block}
@@ -503,11 +504,16 @@ def _row(m, now, linked):
     if linked:
         side += ('<span class="lv-rc-live">بث مباشر ←</span>' if _is_live(st)
                  else '<span class="lv-rc-time">التفاصيل ←</span>')
-        return ('<a class="lv-row-card lv-row-live" href="/live/%s/">%s'
+        card = ('<a class="lv-row-card lv-row-live" href="/live/%s/">%s'
                 '<span class="lv-rc-side" data-mid="%s">%s</span></a>') % (
             e(m.get('id') or ''), main, e(m.get('id') or ''), side)
-    return ('<div class="lv-row-card">%s<span class="lv-rc-side" data-mid="%s">%s</span></div>') % (
-        main, e(m.get('id') or ''), side)
+    else:
+        card = ('<div class="lv-row-card">%s<span class="lv-rc-side" data-mid="%s">%s</span></div>') % (
+            main, e(m.get('id') or ''), side)
+    _nt = (m.get('note') or '').strip()
+    if _nt:
+        card += '<div class="lv-note-row" data-note="%s">%s</div>' % (e(m.get('id') or ''), e(_nt))
+    return card
 
 
 INDEX_REFRESH_JS = """
@@ -538,6 +544,8 @@ INDEX_REFRESH_JS = """
     for(var i=0;i<ms.length;i++){
       var m=ms[i], el=document.querySelector('[data-mid="'+m.id+'"]');
       if(el) el.innerHTML=side(m);
+      var nt=document.querySelector('[data-note="'+m.id+'"]');
+      if(nt){ var _t=String(m.note||'').replace(/^\s+|\s+$/g,''); nt.textContent=_t; nt.style.display=_t?'':'none'; }
     }
     var st=document.querySelector('.lv-stamp');
     if(st && doc && doc.updated){
