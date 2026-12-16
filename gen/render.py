@@ -566,11 +566,10 @@ def p_media(it, kind='16x9'):
             _short = plain(it.get('img_credit_short'))
             _url = str(it.get('img_credit_url') or '').strip()
             _lab = 'صورة تعبيرية' if 'تعبيرية' in plain(it.get('img_caption')) else 'صورة أرشيفية'
-            if _short and _url.startswith('https://'):
-                _cap = ('<span class="pimg-cap">%s · <a href="%%s" rel="license noopener" '
-                        'target="_blank">%%s</a></span>' % _lab % (e(_url), e(_short)))
-            else:
-                _cap = '<span class="pimg-cap">%s</span>' % _lab
+            # الكريديت نص فقط داخل البطاقة: رابط داخل رابط يقطع بنية البطاقة في المتصفح.
+            # الرابط يبقى في صفحة الخبر وحدها (figcaption خارج أي رابط).
+            _cap = ('<span class="pimg-cap">%s · %s</span>' % (_lab, e(_short))) if _short \
+                else '<span class="pimg-cap">%s</span>' % _lab
         return ('<span class="%s"><img src="%s" alt="" loading="lazy" width="800" height="450" '
                 'referrerpolicy="no-referrer"></span>%s' % (cls, e(src), _cap))
     # بلا صورة: بطاقة تحمل الخبر نفسه — القسم بلونه وأول كلمات العنوان بخطّ كبير.
