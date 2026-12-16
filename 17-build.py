@@ -141,6 +141,9 @@ def wire_file():
 
 
 GN = 'https://news.google.com/rss/search?q=site:%s+when:1d&hl=ar&gl=EG&ceid=EG:ar'
+# قاعدة المصادر (قرار المالك 16/12 15:37): لو الناشر عنده فيد RSS استخدمه هو.
+# بحث جوجل نيوز (GN) للحالات اللي مفيش فيها فيد للناشر بس - لأنه بيرجّع صفحة تحويل
+# مش صفحة ناشرة، ومش بيفهرس كل الناشرين بسرعة (خمسة مصادر كانت ساكتة بسببه).
 FEEDS = [
     ('https://feeds.bbci.co.uk/arabic/rss.xml', 'بي بي سي عربي'),
     ('https://www.aljazeera.net/rss', 'الجزيرة نت'),
@@ -156,14 +159,11 @@ FEEDS = [
     ('https://www.almodon.com/rss', 'المدن'),
     ('https://www.noonpost.com/rss', 'نون بوست'),
     (GN % 'alarabiya.net', 'العربية'),
-    (GN % 'independentarabia.com', 'اندبندنت عربية'),
+    ('https://www.independentarabia.com/rss.xml', 'اندبندنت عربية'),
     (GN % 'shorouknews.com', 'الشروق'),
-    (GN % 'masrawy.com', 'مصراوي'),
+    ('https://www.masrawy.com/rss/feed/25/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1', 'مصراوي'),
     (GN % 'youm7.com', 'اليوم السابع'),
-    (GN % 'cnbcarabia.com', 'CNBC عربية'),
-    (GN % 'yallakora.com', 'يلا كورة'),
     (GN % 'al-sharq.com', 'الشرق'),
-    (GN % 'spa.gov.sa', 'واس'),
     (GN % 'aleqt.com', 'الاقتصادية'),
     ('https://www.elbalad.news/rss.aspx', 'صدى البلد'),
     ('https://www.cairo24.com/rss.aspx', 'القاهرة ٢٤'),
