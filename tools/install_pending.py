@@ -13,6 +13,8 @@ import base64, glob, json, os, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAYLOADS = os.path.join(ROOT, 'content', 'payloads')
 REPORT = os.path.join(ROOT, 'content', 'install-report.json')
+STATE = os.path.join(ROOT, 'content', 'payload-state.json')
+STALE_AFTER = 3   # حِمل فشل ٣ تشغيلات متتالية يتعلَّم «بايت» ويتوقف عن إعادة المحاولة
 INDEX = os.path.join(ROOT, 'assets', 'fallback', 'index.json')
 
 
@@ -139,20 +141,41 @@ def prune(paths):
     return done
 
 
+def load_state():
+    try:
+        d = json.load(open(STATE, encoding='utf-8'))
+        return d if isinstance(d, dict) else {}
+    except Exception:
+        return {}
+
+
 def main():
     paths = sorted(glob.glob(os.path.join(PAYLOADS, '*.json')))
     applied, skipped, failed, pruned = [], [], [], []
+    pstate = load_state()
+    stale_now = []
     for p in paths:
         name = os.path.basename(p)
+        if (pstate.get(name) or {}).get('stale'):
+            stale_now.append({'payload': name, 'fails': pstate[name].get('fails', 0),
+                              'error': pstate[name].get('last_error', '')})
+            continue
         try:
             d = json.load(open(p, encoding='utf-8'))
             if isinstance(d, dict) and d.get('delete') and not d.get('files') and d.get('merge_frames') is None:
                 continue
             written, already, merged = apply_payload(p)
         except Exception as exc:
-            failed.append({'payload': name, 'error': str(exc)[:200]})
-            print('FAILED %s: %s' % (name, exc))
+            _e = str(exc)[:200]
+            _n = int((pstate.get(name) or {}).get('fails', 0)) + 1
+            pstate[name] = {'fails': _n, 'last_error': _e, 'stale': _n >= STALE_AFTER}
+            failed.append({'payload': name, 'error': _e, 'fails': _n,
+                           'stale': pstate[name]['stale']})
+            print('FAILED %s (%d/%d): %s' % (name, _n, STALE_AFTER, exc))
+            if pstate[name]['stale']:
+                print('STALE %s: توقف عن إعادة المحاولة بعد %d فشل، والملف باقٍ مكانه' % (name, _n))
             continue
+        pstate.pop(name, None)
         os.remove(p)
         applied.append({'payload': name, 'files': written, 'already': already, 'frames': merged})
         print('applied %s (%d written, %d already, %d frames)' % (name, len(written), len(already), merged))
@@ -189,9 +212,15 @@ def main():
         pruned.extend(['%s -> %s' % ab for ab in moved])
         print('moved %d via %s' % (len(moved), name))
     left = sorted(os.path.basename(x) for x in glob.glob(os.path.join(PAYLOADS, '*.json')))
-    json.dump({'applied': applied, 'failed': failed, 'pruned': pruned, 'pending_after': left},
+    stale_all = sorted(n for n, v in pstate.items() if (v or {}).get('stale'))
+    json.dump({'applied': applied, 'failed': failed, 'pruned': pruned, 'pending_after': left,
+               'stale': stale_all},
               open(REPORT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print('applied %d, failed %d, pruned %d, pending after %d' % (len(applied), len(failed), len(pruned), len(left)))
+    json.dump(pstate, open(STATE, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('applied %d, failed %d, pruned %d, pending after %d, stale %d'
+          % (len(applied), len(failed), len(pruned), len(left), len(stale_all)))
+    for n in stale_all:
+        print(' STALE payload waiting for a decision:', n)
     for n in left:
         print(' pending:', n)
     return 0
