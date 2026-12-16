@@ -525,11 +525,12 @@ def p_media(it, kind='16x9'):
         if str(src).startswith('/assets/fallback/'):
             _short = plain(it.get('img_credit_short'))
             _url = str(it.get('img_credit_url') or '').strip()
+            _lab = 'صورة تعبيرية' if 'تعبيرية' in plain(it.get('img_caption')) else 'صورة أرشيفية'
             if _short and _url.startswith('https://'):
-                _tag = ('<span class="pimg-tag">صورة أرشيفية · <a href="%s" rel="license noopener" '
-                        'target="_blank">%s</a></span>' % (e(_url), e(_short)))
+                _tag = ('<span class="pimg-tag">%s · <a href="%%s" rel="license noopener" '
+                        'target="_blank">%%s</a></span>' % _lab % (e(_url), e(_short)))
             else:
-                _tag = '<span class="pimg-tag">صورة أرشيفية</span>'
+                _tag = '<span class="pimg-tag">%s</span>' % _lab
         return ('<span class="%s"><img src="%s" alt="" loading="lazy" width="800" height="450" '
                 'referrerpolicy="no-referrer">%s</span>' % (cls, e(src), _tag))
     # بلا صورة: بطاقة تحمل الخبر نفسه — القسم بلونه وأول كلمات العنوان بخطّ كبير.
