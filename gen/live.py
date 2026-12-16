@@ -309,9 +309,11 @@ def render_match(m, now, base, doc_updated=''):
         head += '<div class="lv-meta lv-stamp" id="lv-stamp">آخر تحديث %s · التوقيت بتوقيت القاهرة</div>' % _clock(_u)
     body = (
         '<a class="lv-tag" href="/live/">كل الماتشات</a>'
-        + head + vblock + _pre
+        + head + _pre
         + '<h2 class="lv-title" style="font-size:17px">المتابعة النصية</h2>'
         + '<div id="lv-tl">%s</div>' % _updates_html(m)
+        # الملخص الرسمي تحت التايم لاين (main 22:50): النتيجة والتايم لاين أهم من الفيديو
+        + vblock
     )
     # التحديث الذاتي: الملف الصغير بيتقرا كل 20 ثانية، ولو الـupdated اتغير بنعيد الرسم
     js = """
