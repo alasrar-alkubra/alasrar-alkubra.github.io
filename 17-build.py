@@ -2195,7 +2195,7 @@ def main():
     quiet = [n for n, v in feed_health.items()
              if n not in SKIPPED_FEEDS
              and (not v['newest'] or (NOW - datetime.datetime.fromisoformat(v['newest'])).total_seconds() > 24 * 3600)]
-    state = {'hash': digest, 'last_change': iso(last_change), 'checked': iso(NOW), 'built_at': iso(NOW),
+    state = {'state': 'ok', 'hash': digest, 'last_change': iso(last_change), 'checked': iso(NOW), 'built_at': iso(NOW),
              'items': len(items),
              'orphan_slots': list(ORPHAN_SLOTS),
              'unpublished': sorted(UNPUBLISH),
