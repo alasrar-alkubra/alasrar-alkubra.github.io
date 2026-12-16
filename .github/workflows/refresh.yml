@@ -118,8 +118,16 @@ jobs:
           git config user.name "alasrar-alkubra"
           git config user.email "alasrar-alkubra@users.noreply.github.com"
           git add -- docs || true
+          # مفيش كوميت docs لو الواير نفسه مااتغيرش (main 18:54): البناء بيعيد كتابة
+          # كل صفحة بختم وقت جديد، فـmain كان بيتحرك كل ٥ دقايق وده اللي بيخلي
+          # رفع الإصدارات من المتصفح يضيع (الصفحة على HEAD قديم).
+          NEWH=$(python3 -c "import json;print(json.load(open('docs/wire-state.json')).get('hash',''))" 2>/dev/null || echo "")
+          OLDH=$(git show HEAD:docs/wire-state.json 2>/dev/null | python3 -c "import sys,json;print(json.load(sys.stdin).get('hash',''))" 2>/dev/null || echo "")
           if git diff --cached --quiet; then
             echo "docs unchanged"
+          elif [ -n "$NEWH" ] && [ "$NEWH" = "$OLDH" ]; then
+            echo "wire hash unchanged ($NEWH) - discarding timestamp-only docs changes"
+            git reset -q --hard HEAD -- docs || true
           else
             git commit -m "docs: keep the built site in the repo [skip ci]" -- docs
             for i in 1 2 3; do
