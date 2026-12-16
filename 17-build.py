@@ -536,6 +536,27 @@ EXCLUDE_HEADLINES = (
     'نقص المهندسين في الهند يهدد خطة أبل',
 )
 
+# إلغاء نشر: صفحات يقرر المالك سحبها من الموقع. لا تُبنى ولا تُعرض ولا يُكتب لها تحويل.
+UNPUBLISH = set()
+
+
+def _load_unpublish():
+    p = os.path.join(ROOT, 'content', 'unpublish.json')
+    try:
+        d = json.load(open(p, encoding='utf-8'))
+    except Exception:
+        return set()
+    rows = d.get('slugs') if isinstance(d, dict) else d
+    out = set()
+    for x in rows or []:
+        s = str((x.get('slug') if isinstance(x, dict) else x) or '').strip()
+        if s:
+            out.add(s)
+    return out
+
+
+UNPUBLISH = _load_unpublish()
+
 # لاحقات أسماء المواقع والأقسام التي تصل ملتصقة بآخر العنوان من خلاصات جوجل.
 # لا نقصّ أي شرطة عشوائية: العنوان قد يحمل شرطة أصلية («الأميركي - الصيني»).
 OUTLET_TAIL = {
@@ -696,7 +717,7 @@ def merge_archive(items):
         }
     older = []
     for sid, rec in stories.items():
-        if sid in live or not rec.get('slug'):
+        if sid in live or not rec.get('slug') or (rec.get('slug') or '') in UNPUBLISH:
             continue
         try:
             dt = datetime.datetime.fromisoformat(rec['dt'])
@@ -1926,6 +1947,14 @@ def main():
     if _gone:
         items = [i for i in items if (i.get('slug') or '') not in _gone]
         older = [i for i in older if (i.get('slug') or '') not in _gone]
+    # سحب المالك: الصفحة لا تُبنى ولا تُعرض، ولا يُكتب لها تحويل
+    if UNPUBLISH:
+        _u_items = len([i for i in items if (i.get('slug') or '') in UNPUBLISH])
+        _u_older = len([i for i in older if (i.get('slug') or '') in UNPUBLISH])
+        items = [i for i in items if (i.get('slug') or '') not in UNPUBLISH]
+        older = [i for i in older if (i.get('slug') or '') not in UNPUBLISH]
+        print('unpublish: withheld %d from the wire, %d from the archive' % (_u_items, _u_older),
+              file=sys.stderr)
     load_rules()
     apply_editorial(items, older)
     if EDITORIAL_ONLY:
@@ -1987,7 +2016,8 @@ def main():
     fresh = sorted([i for i in shown if i['dt'] >= fresh_cut], key=lambda x: x['dt'], reverse=True)
     # بصمة المحتوى: لا ننشر إلا إذا تغيّر الخبر فعلاً
     srcs = ['build.py', '17-build.py', 'gen/data.py', 'gen/render.py', 'assets/style.css', 'assets/asrar-cards.css', 'assets/parity.css', 'assets/app.js', 'content/img-library.json',
-            'content/pages.json', 'content/curated.json', 'content/redirects.json', 'content/slug-aliases.json']
+            'content/pages.json', 'content/curated.json', 'content/redirects.json', 'content/slug-aliases.json',
+            'content/unpublish.json']
     files_sig = ''.join(hashlib.sha1(open(os.path.join(ROOT, f), 'rb').read()).hexdigest() for f in srcs if os.path.exists(os.path.join(ROOT, f)))
     wire_sig = '|'.join(f"{i['id']}:{iso(i['dt'])}" for i in items) + '|n%d' % len(older)
     # بصمة الطبعة: تغيير صف تحريري على خبر قائم لا يحرّك بصمة الموجة،
@@ -2038,6 +2068,7 @@ def main():
     state = {'hash': digest, 'last_change': iso(last_change), 'checked': iso(NOW), 'built_at': iso(NOW),
              'items': len(items),
              'orphan_slots': list(ORPHAN_SLOTS),
+             'unpublished': sorted(UNPUBLISH),
              'orphan_prev_rows': len(_prev_slots),
              'written_count': len(WRITTEN),
              'newest': iso(items[0]['dt']) if items else '',
@@ -2060,6 +2091,7 @@ def main():
                                  'min_sources': RULES_STATE['min_sources']}}
 
     if check:
+        print('unpublish: %d slugs withheld from the site: %s' % (len(UNPUBLISH), ', '.join(sorted(UNPUBLISH))))
         _probe_drop = guard_probe(items + older)
         print('guard: would refuse %d of the pages it would write' % len(_probe_drop))
         for _it in _probe_drop:
@@ -2562,7 +2594,8 @@ def main():
     # ما نُشر ولم يبق له أثر: يُقال في التقرير ولا يوقف البناء
     if PUBLISHED_SLUGS:
         _arc_slugs = {(_r.get('slug') or '') for _r in load_archive().values()}
-        _miss = [_s for _s in PUBLISHED_SLUGS if _s not in WRITTEN and _s not in _arc_slugs]
+        _miss = [_s for _s in PUBLISHED_SLUGS if _s not in WRITTEN and _s not in _arc_slugs
+                 and _s not in UNPUBLISH]
         state['published_set'].update({'missing': len(_miss), 'missing_slugs': _miss[:20]})
         if _miss:
             print('PUBLISHED BUT GONE: %d: %s' % (len(_miss), ', '.join(_miss[:10])), file=sys.stderr)
@@ -2593,6 +2626,8 @@ def main():
     for _old, _new in (_alias or {}).items():
         if not _old or not _new or _old == _new:
             continue
+        if _old in UNPUBLISH or _new in UNPUBLISH:
+            continue
         if os.path.exists(os.path.join(DIST, 'news', _new, 'index.html')):
             write('news/%s/index.html' % _old, redirect_page(BASE + '/news/%s/' % _new))
             _an += 1
@@ -2607,6 +2642,8 @@ def main():
     _rn = 0
     for _old, _target in (_rmap.get('links') or {}).items():
         if not _old or not _target:
+            continue
+        if _old in UNPUBLISH:
             continue
         if os.path.exists(os.path.join(DIST, 'news', _old, 'index.html')):
             continue
