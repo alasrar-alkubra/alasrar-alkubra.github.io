@@ -350,8 +350,10 @@ def render_match(m, now, base, doc_updated=''):
 })();
 """ % (json.dumps(str(m.get('id') or '')), json.dumps(str(m.get('updated') or doc_updated or '')),
        json.dumps(str(m.get('kickoff') or '')))
+    # السكربت لازم ينزل آخر الصفحة: في الـhead كان بيلاقي #lv-tl لسه مش موجود
+    # فيرجّع من أول سطر وما بيجدولش أي تحديث (اتأكد 16/12 18:09: الصفحة ما بتتحدثش).
     extra = '<script>%s</script>' % js
-    page = _shell('%s — بث مباشر | %s' % (title, BRAND), base + '/live/%s/' % slug, body, extra)
+    page = _shell('%s — بث مباشر | %s' % (title, BRAND), base + '/live/%s/' % slug, body + extra, '')
     return page, json.dumps(match_payload(m), ensure_ascii=False, indent=1)
 
 
