@@ -188,6 +188,36 @@ def _place_in_name(head, aliases):
     return False
 
 MAX_REPEAT = 3
+
+# إطار شيء مصوَّر خارج مصر (صيدلية أميركية، ممر مستشفى في نيو أورلينز) يصلح لخبر عام عن
+# الدواء أو المستشفيات، ولا يصلح لخبر يسمّي مكاناً مصرياً بعينه: يُقرأ بلداً آخر.
+# سليمان، 16/12: «not fine on a story specifically about an Egyptian pharmacy».
+EGYPT_SECTIONS = ('misr', 'محليات', 'مصر', 'egypt')
+
+# الحكم على «الخبر مصري» لا يأتي من العنوان وحده: عنوان بلا مكان على قسم مصر مصريٌّ،
+# وكذلك خبر يحمل مكاناً مصرياً في مقدمة أو متن أو حقل مكان من الوير.
+def _story_is_egypt(entry, head, rest):
+    sec = str(entry.get('section') or '').strip().lower()
+    if sec in EGYPT_SECTIONS:
+        return True
+    ctry = str(entry.get('country') or '').strip().lower()
+    if ctry in ('مصر', 'egypt', 'eg'):
+        return True
+    ctx = ' '.join([head, rest,
+                    str(entry.get('place') or ''), str(entry.get('governorate') or ''),
+                    str(entry.get('city') or ''), str(entry.get('standfirst') or ''),
+                    str(entry.get('summary') or '')])
+    return _has(norm(ctx), EGYPT_PLACES)
+
+EGYPT_PLACES = (
+    'القاهرة', 'الجيزة', 'الإسكندرية', 'الاسكندرية', 'الدقهلية', 'المنصورة', 'البحيرة', 'دمنهور',
+    'كفر الشيخ', 'الغربية', 'طنطا', 'المحلة', 'المنوفية', 'شبين الكوم', 'القليوبية', 'بنها',
+    'الشرقية', 'الزقازيق', 'دمياط', 'بورسعيد', 'الإسماعيلية', 'الاسماعيلية', 'السويس', 'شمال سيناء',
+    'العريش', 'جنوب سيناء', 'شرم الشيخ', 'الفيوم', 'بني سويف', 'المنيا', 'أسيوط', 'اسيوط', 'سوهاج',
+    'قنا', 'الأقصر', 'الاقصر', 'أسوان', 'اسوان', 'البحر الأحمر', 'الغردقة', 'الوادي الجديد',
+    'مطروح', 'مرسى مطروح', 'العلمين'
+)
+
 PRIORITY = {'person': 0, 'place': 1, 'org': 2, 'phenomenon': 3, 'object': 4}
 
 
@@ -203,6 +233,7 @@ def pick(entry, used=None):
     # العنوان أولاً، ثم أول ما ذُكر في العنوان، ثم نوع الموضوع، ثم الاسم الأطول
     hits.sort(key=lambda h: (h[0], h[1], PRIORITY.get(h[3]['kind'], 9), -h[2]))
     inc = _incident(head)
+    egypt_story = _story_is_egypt(entry, head, rest)
     # used قد يكون مجموعة أو عدّاداً {id: عدد}. العدّاد يسمح بتكرار إطار المكان العام
     # (شارع/مدينة) على صفوف الحادث داخل الصفحة، بحد أقصى MAX_REPEAT، مع تعليق الأرشيف.
     # المجموعة تعني «لا تكرار» كما كان.
@@ -249,6 +280,9 @@ def pick(entry, used=None):
                 continue
             if s['kind'] == 'place' and _place_is_counterparty(head, s['_n']):
                 blocked['place_counterparty'] = blocked.get('place_counterparty', 0) + 1
+                continue
+            if f.get('foreign_place') and egypt_story:
+                blocked['foreign_object_on_egypt_place'] = blocked.get('foreign_object_on_egypt_place', 0) + 1
                 continue
             if any(norm(w) in text for w in VETO.get(fid, ())):
                 blocked['veto'] = blocked.get('veto', 0) + 1

@@ -1027,10 +1027,14 @@
    "aliases": [
     "التأمين الصحي",
     "مستشفى",
-    "المستشفيات"
+    "المستشفيات",
+    "المستشفى",
+    "جراحة",
+    "طوارئ"
    ],
    "frames": [
-    "hospital-emergency"
+    "hospital-emergency",
+    "hospital-corridor"
    ]
   },
   {
@@ -1083,10 +1087,17 @@
     "هيئة الدواء",
     "مطهر",
     "الدواء",
-    "عبوات"
+    "عبوات",
+    "دواء",
+    "الأدوية",
+    "أدوية",
+    "علاج",
+    "لقاح",
+    "لقاحات"
    ],
    "frames": [
-    "medicine-pills"
+    "medicine-pills",
+    "medicine-boxes"
    ]
   },
   {
@@ -1528,6 +1539,76 @@
    "frames": [
     "infra-bridge",
     "infra-bridge-2"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "pharmacy",
+   "aliases": [
+    "صيدلية",
+    "الصيدلية",
+    "صيدليات"
+   ],
+   "frames": [
+    "pharmacy-interior"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "education",
+   "aliases": [
+    "مدرسة",
+    "المدارس",
+    "طلاب",
+    "الطلاب",
+    "تعليم",
+    "فصل دراسي",
+    "جامعة"
+   ],
+   "frames": [
+    "classroom-desks"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "electricity",
+   "aliases": [
+    "كهرباء",
+    "الكهرباء",
+    "شبكة الكهرباء",
+    "أبراج الكهرباء",
+    "تخفيف الأحمال"
+   ],
+   "frames": [
+    "power-pylon"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "bread",
+   "aliases": [
+    "خبز",
+    "الخبز",
+    "رغيف",
+    "مخبز",
+    "دقيق"
+   ],
+   "frames": [
+    "bread-loaves"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "police",
+   "aliases": [
+    "شرطة",
+    "الشرطة",
+    "كمين",
+    "دورية"
+   ],
+   "frames": [
+    "police-car-egypt",
+    "police-car-egypt-2"
    ]
   }
  ]
