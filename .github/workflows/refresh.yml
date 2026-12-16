@@ -17,6 +17,10 @@ jobs:
       group: refresh-build
       cancel-in-progress: false
     runs-on: ubuntu-latest
+    # Bound a wedged build: a sweep that hangs on a feed must not sit on the
+    # queue for the next half hour. Nothing partial is published - the deploy
+    # only runs on a completed build.
+    timeout-minutes: 20
     outputs:
       changed: ${{ steps.diff.outputs.changed }}
     steps:
