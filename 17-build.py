@@ -74,6 +74,35 @@ except Exception as _exc:  # بلا مكتبة يبقى البناء كما هو
     print('photo library unavailable: %r' % (_exc,), file=sys.stderr)
 DIST = os.environ.get('DIST_DIR') or os.path.join(ROOT, 'docs')
 NOW = datetime.datetime.now(D.TZ)
+
+# ===== تحقق الحملات الإعلانية: صورة مفقودة أو مقاس غلط يوقف البناء =====
+def _check_ads():
+    _p = os.path.join(ROOT, 'data/ads.json')
+    if not os.path.exists(_p):
+        return
+    try:
+        _c = json.load(open(_p, encoding='utf-8')).get('campaigns') or []
+    except Exception as exc:
+        raise SystemExit('ads.json invalid: %r' % (exc,))
+    _today = NOW.date().isoformat()
+    for c in _c:
+        if not (str(c.get('start') or '') <= _today <= str(c.get('end') or '9999-12-31')):
+            continue
+        src = str(c.get('src') or '')
+        full = os.path.join(ROOT, src.lstrip('/'))
+        if not src or not os.path.exists(full):
+            raise SystemExit('ad campaign %r: image missing: %s' % (c.get('slot'), src))
+        try:
+            from PIL import Image
+            with Image.open(full) as im:
+                if (int(c.get('w') or 0), int(c.get('h') or 0)) != im.size:
+                    raise SystemExit('ad campaign %r: %s is %dx%d, campaign says %sx%s'
+                                     % (c.get('slot'), src, im.size[0], im.size[1], c.get('w'), c.get('h')))
+        except ImportError:
+            pass
+    print('ads: %d campaign(s) checked' % len(_c), file=sys.stderr)
+
+
 BASE = os.environ.get('SITE_BASE', 'https://alasrar-alkubra.github.io').rstrip('/')
 R.SITE['base'] = BASE
 R.SITE['lockup'] = True
@@ -2345,6 +2374,8 @@ def main():
     R.HOUSE['kicker'] = excl_title
     _vids = [i for i in items if i['kind'] == 'video' and i.get('video_id')][:6]
     body = R.urgent_strip(ticker, NOW)
+    # مساحة إعلانية أولى: أسفل شريط العاجل، ومفيش HTML لو مفيش حملة
+    body += R.ad_slot('home-billboard', 'ad-slot--billboard')
     body += R.p_hero(hero_items, secondary, vid=_vid_item, most=most)
     _kinds = ['a', 'b', 'c', 'd']
     _band = 0
@@ -2371,6 +2402,8 @@ def main():
         else:
             body += R.p_band(kind, R.p_block(slug, title, kind, picks), gray=(kind == 'a'))
         _band += 1
+        if _band == 2:
+            body += R.ad_slot('home-leaderboard', 'ad-slot--leaderboard')
         # شريط الفيديو بعد أول شريط قسم: قناة الأسرار حاضرة في الصفحة الأولى
         if _band == 1 and _vids:
             body += R.p_video_band(_vids)
@@ -2401,6 +2434,8 @@ def main():
             path = '/section/%s/' % slug if pnum == 1 else '/section/%s/page/%d/' % (slug, pnum)
             sbody = (f'<div class="section-head"><h1>{e(name)}</h1>'
                      f'<p class="sec-desc">{e(desc)}</p></div>')
+            # مساحة أعلى القسم: بعد العنوان وقبل أول عنصر، ومفيش HTML لو مفيش حملة
+            sbody += R.ad_slot('section-top', 'ad-slot--leaderboard')
             _bi = 0
             _bn = 0
             _ch = list(chunk)
@@ -2424,6 +2459,9 @@ def main():
                 sbody += R.p_band('a', '<div class="pblock"><div class="pcard">' + _inner + '</div></div>', gray=(_bn % 2 == 1))
                 _bi += 5
                 _bn += 1
+                if _bn == 1:
+                    # مساحة داخل القسم بعد أول خمس مواد، ومفيش HTML لو مفيش حملة
+                    sbody += R.ad_slot('section-infeed', 'ad-slot--leaderboard')
             if not lst:
                 sbody += ('<p class="note">لا توجد مواد منشورة في هذا القسم الآن. القسم يبقى مفتوحًا، '
                           'ويُملأ أول ما يصل خبر يستحق النشر فيه.</p>')
@@ -2748,9 +2786,11 @@ def main():
     if _rn:
         print('section redirects: %d' % _rn)
 
+    _check_ads()
+
     # صفحات ثابتة
     for key, path in (('about', '/about/'), ('standards', '/standards/'), ('contact', '/contact/'),
-                      ('privacy', '/privacy/')):
+                      ('privacy', '/privacy/'), ('advertise', '/advertise/')):
         p = pages[key]
         html_body = ''.join(p['html']).replace('{{BUILT}}', day(NOW) + '، ' + clock(NOW) + ' بتوقيت القاهرة')
         pb = (f'<div class="page"><div class="kicker">{e(p["kicker"])}</div><h1>{e(p["title"])}</h1>'
@@ -2793,7 +2833,8 @@ def main():
         if (_it.get('edited') or _it.get('kind') == 'video') and _it['slug'] not in _su:
             _su[_it['slug']] = _it
     urls += [('/news/%s/' % _it['slug'], _it['dt'], 'daily', '0.7') for _it in _su.values()]
-    urls += [('/about/', NOW, 'monthly', '0.5'), ('/standards/', NOW, 'monthly', '0.5'),
+    urls += [('/about/', NOW, 'monthly', '0.5'), ('/advertise/', NOW, 'monthly', '0.5'),
+             ('/standards/', NOW, 'monthly', '0.5'),
              ('/corrections/', NOW, 'weekly', '0.5'), ('/contact/', NOW, 'monthly', '0.4')]
     sm = ''.join(f'<url><loc>{BASE}{p}</loc><lastmod>{d.strftime("%Y-%m-%d")}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>'
                  for p, d, c, pr in urls)
