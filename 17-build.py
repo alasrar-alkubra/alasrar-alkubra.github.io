@@ -1585,7 +1585,8 @@ def apply_images(seq):
             _mark_frame(used, frame)
             it['image'] = frame['file']
             it['img_local'] = True
-            it['img_caption'] = 'صورة أرشيفية'
+            # فريم البديل مش صورة الحدث نفسه أبدًا: ياخد «صورة تعبيرية» زي أي فريم مختار.
+            it['img_caption'] = 'صورة تعبيرية'
             _ca = (frame.get('author') or '').strip()
             _cn = (frame.get('licence') or '').strip()
             _cu = str(frame.get('licence_url') or '').strip()
