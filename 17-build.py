@@ -801,7 +801,8 @@ def _saved_editorial():
     try:
         sd = json.load(open(EDITORIAL_STATE, encoding='utf-8'))
         saved = sd.get('entries') if isinstance(sd, dict) else sd
-        return [e for e in (saved or []) if e.get('slot') and e.get('slug')]
+        return [e for e in (saved or []) if e.get('slot') and e.get('slug')
+                and str(e.get('slug') or '').strip() not in UNPUBLISH]
     except Exception:
         return {}
 
@@ -851,7 +852,9 @@ def load_editorial():
                     slug = D.slug(_h, hashlib.sha1(_h.encode('utf-8')).hexdigest()[:4])
             if not slug:
                 continue
-            key = (slot, slug)
+            if slug in UNPUBLISH:
+                # صفحة سحبها المالك: لا صف تحريري لها، ولا إعادة إصدار من الأرشيف
+                continue
             if key in seen:
                 continue
             seen.add(key)
@@ -915,6 +918,8 @@ def load_editorial():
             if _front_named and slot == 'front':
                 continue
             if _slug in _retire:
+                continue
+            if _slug in UNPUBLISH:
                 continue
             incoming_keys.add((slot, _slug))
             if slot not in order:
@@ -1947,7 +1952,10 @@ def main():
     if _gone:
         items = [i for i in items if (i.get('slug') or '') not in _gone]
         older = [i for i in older if (i.get('slug') or '') not in _gone]
-    # سحب المالك: الصفحة لا تُبنى ولا تُعرض، ولا يُكتب لها تحويل
+    load_rules()
+    apply_editorial(items, older)
+    # سحب المالك: الصفحة لا تُبنى ولا تُعرض ولا يُكتب لها تحويل. بعد الطبقة التحريرية،
+    # فلا تعود الصفحة من صف تحريري محفوظ ولا من إصدار من الأرشيف.
     if UNPUBLISH:
         _u_items = len([i for i in items if (i.get('slug') or '') in UNPUBLISH])
         _u_older = len([i for i in older if (i.get('slug') or '') in UNPUBLISH])
@@ -1955,8 +1963,6 @@ def main():
         older = [i for i in older if (i.get('slug') or '') not in UNPUBLISH]
         print('unpublish: withheld %d from the wire, %d from the archive' % (_u_items, _u_older),
               file=sys.stderr)
-    load_rules()
-    apply_editorial(items, older)
     if EDITORIAL_ONLY:
         # السحب والبناء كما هما: كل خبر في الموجة له صفحته. العرض وحده يقتصر على ما كتبناه
         for it in items + older:
@@ -2398,6 +2404,9 @@ def main():
         PUBLISHED_SLUGS = set()
         state['published_set'] = {'source': 'unavailable', 'count': 0, 'error': str(_exc)[:120]}
         print('published set unavailable: %s' % _exc, file=sys.stderr)
+    # صفحة سحبتها المالك ليست "منشورة": لا تعود إلى الفهرس من تلقاء نفسها
+    if PUBLISHED_SLUGS and UNPUBLISH:
+        PUBLISHED_SLUGS -= UNPUBLISH
     # البحث: فهرس ثابت وصفحة بحث
     # فهرس البحث يقتصر على ما كتبناه: لا عناوين من غيرنا حتى في ملف البحث
     idx = [{'t': it['headline'], 'u': '/news/%s/' % it['slug'], 'd': clock(it['dt']),
