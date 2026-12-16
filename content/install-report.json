@@ -22,12 +22,12 @@
    "error": "older payload refused for: assets/fallback/suez-waterfront.jpg"
   }
  ],
- "pruned": [],
- "pending_after": [
-  "q5.json",
-  "q6.json",
-  "q7.json",
-  "q8.json",
-  "r1.json"
- ]
+ "pruned": [
+  "content/payloads/q5.json",
+  "content/payloads/q6.json",
+  "content/payloads/q7.json",
+  "content/payloads/q8.json",
+  "content/payloads/r1.json"
+ ],
+ "pending_after": []
 }
