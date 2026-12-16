@@ -125,9 +125,6 @@ jobs:
           OLDH=$(git show HEAD:docs/wire-state.json 2>/dev/null | python3 -c "import sys,json;print(json.load(sys.stdin).get('hash',''))" 2>/dev/null || echo "")
           if git diff --cached --quiet; then
             echo "docs unchanged"
-          elif [ -n "$NEWH" ] && [ "$NEWH" = "$OLDH" ]; then
-            echo "wire hash unchanged ($NEWH) - discarding timestamp-only docs changes"
-            git reset -q --hard HEAD -- docs || true
           else
             git commit -m "docs: keep the built site in the repo [skip ci]" -- docs
             for i in 1 2 3; do
