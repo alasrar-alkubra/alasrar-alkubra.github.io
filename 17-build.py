@@ -734,15 +734,6 @@ EDIT_STATE = {'state': 'absent', 'applied': [], 'slots': [], 'merged_from': 'inc
 ORPHAN_SLOTS = []
 WRITTEN = set()
 WRITTEN_ITEMS = []  # كل مادة كُتبت لها صفحة في هذا البناء: تُحفظ في الأرشيف فتبقى بعد خروجها من الطبعة
-EMPTY_BODY = []  # صفحات رُفض نشرها لأن متنها كان سيخرج فارغًا: تُسمّى في السجل والحالة
-
-def _pbody_empty(html):
-    """حارس المتن: صفحة مادة بلا فقرة واحدة أسوأ من صفحة غائبة، لأنها تبدو منشورة."""
-    import re as _re
-    _m = _re.search(r'<div class="pbody">(.*?)</div>', html or '', _re.S)
-    if _m is None:
-        return False  # ليست صفحة مادة بهذا القالب: الحارس لا يقرّر عنها
-    return not _re.search(r'<p[ >]', _m.group(1) or '')
 SECOND_SLOT = set()
 WIRE_FALLBACK = []
 
@@ -1924,22 +1915,6 @@ def main():
     # مكتبة الصور: تعمل فقط إذا كانت الإطارات مرفوعة مع الموقع (لا نُشير إلى ملف غير موجود)
     if os.path.isdir(os.path.join(ROOT, 'assets/lib')) and os.path.exists(os.path.join(ROOT, 'assets/lib/P01.jpg')):
         apply_images([it for it in items + older if it.get('edited')])
-    # حارس المتن الفارغ، قبل بناء الواجهة: خبر بلا فقرة واحدة لا يصل إلى الأمام ولا إلى قسم
-    _empty_drop = []
-    for _it in items:
-        if _it.get('kind') == 'video':
-            continue
-        try:
-            _probe = R.p_story(_it, NOW, [], [], ar_tags(_it), '')
-        except Exception:
-            continue
-        if _pbody_empty(_probe):
-            _empty_drop.append(_it)
-    if _empty_drop:
-        for _it in _empty_drop:
-            EMPTY_BODY.append(_it.get('slug') or '')
-            print('EMPTY BODY REFUSED %s' % (_it.get('slug') or ''), file=sys.stderr)
-        items = [x for x in items if x not in _empty_drop]
     shown = [it for it in items if it.get('edited')] or list(items)
     sections = {}
     for it in shown:
@@ -2393,11 +2368,6 @@ def main():
         if _sl_hit:
             it['src_line'] = _sl_hit
         b = R.p_story(it, NOW, rel_items, _most, ar_tags(it), _note)
-        # حارس المتن الفارغ: لا تُكتب صفحة مادتها فارغة، ويُقال اسمها بصراحة
-        if it['kind'] != 'video' and _pbody_empty(b):
-            EMPTY_BODY.append(it['slug'])
-            print('EMPTY BODY REFUSED %s' % it['slug'], file=sys.stderr)
-            continue
         # صفحة بلا صورة حقيقية: البطاقة التوضيحية لهذا الخبر إن وُجدت، وإلا فلا صورة
         if not it.get('page_image') and not it.get('image'):
             _ex = explain_for(it)
@@ -2462,7 +2432,6 @@ def main():
               file=sys.stderr)
     # الحالة تُكتب في آخر البناء: نحدّثها هنا بعد أن صارت الصفحات معروفة
     state['orphan_slots'] = list(ORPHAN_SLOTS)
-    state['empty_body_refused'] = list(EMPTY_BODY)
     state['written_count'] = len(WRITTEN)
     # قاعدة دائمة: صفحة نُشرت تبقى. الطبعة تحدّد الواجهة والأقسام، والأرشيف يحدّد ما يوجد.
     try:
@@ -2627,8 +2596,6 @@ def main():
     write('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
     write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /wire-state.json\nDisallow: /wire-version.json\nDisallow: /assets/search-index.json\n\nSitemap: {BASE}/sitemap.xml\n')
     write('wire-state.json', json.dumps(state, ensure_ascii=False))
-    if EMPTY_BODY:
-        print('EMPTY BODY REFUSED (%d): %s' % (len(EMPTY_BODY), ', '.join(EMPTY_BODY)), file=sys.stderr)
     # بصمة صغيرة تقرأها الصفحة كل دقيقة: تغيّر البناء يعرف من هنا، لا من تحميل الحالة كلها
     write('wire-version.json', json.dumps({'built_at': iso(NOW), 'hash': digest,
                                            'items': len(items),
