@@ -9,6 +9,11 @@ permissions:
   contents: write
   pages: write
   id-token: write
+# تشغيل واحد للـworkflow كله في المرة: كوميتات من أكتر من مصدر على نفس الملفات
+# هي اللي عملت تعارض جيت في wire-state.json (16/12). التصفيح هنا يمنع التكرار.
+concurrency:
+  group: refresh-workflow
+  cancel-in-progress: false
 # Concurrency lives on the deploy job, not the whole workflow: a slow or wedged
 # Pages deploy must not hold up builds or swallow scheduled fires.
 jobs:
@@ -76,6 +81,40 @@ jobs:
       # نسخة محدّثة، ولا يبقى في الريبو بناء قديم (قرار المالك 16/12).
       - name: Keep the built site in the repo
         run: |
+          # حارس الملفات: مفيش كوميت لملف حالة تالف أو فيه علامات تعارض جيت
+          python3 - <<'PYGUARD'
+          import json, os, sys
+          bad = []
+          for d in ('content', 'docs'):
+              if not os.path.isdir(d):
+                  continue
+              for n in sorted(os.listdir(d)):
+                  if not n.endswith('.json'):
+                      continue
+                  fp = os.path.join(d, n)
+                  if not os.path.isfile(fp):
+                      continue
+                  try:
+                      raw = open(fp, encoding='utf-8').read()
+                  except Exception:
+                      continue
+                  if '<<<<<<<' in raw or '>>>>>>>' in raw:
+                      bad.append((fp, 'git conflict markers'))
+                      continue
+                  if not raw.strip():
+                      bad.append((fp, 'empty state file'))
+                      continue
+                  try:
+                      json.loads(raw)
+                  except Exception as exc:
+                      bad.append((fp, 'invalid json: %r' % (repr(exc)[:60],)))
+          if bad:
+              print('REFUSING TO COMMIT - invalid state files:', file=sys.stderr)
+              for fp, why in bad:
+                  print('  %s: %s' % (fp, why), file=sys.stderr)
+              sys.exit(1)
+          print('state files ok')
+          PYGUARD
           git config user.name "alasrar-alkubra"
           git config user.email "alasrar-alkubra@users.noreply.github.com"
           git add -- docs || true
