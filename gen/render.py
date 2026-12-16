@@ -176,6 +176,8 @@ def nav(active, sections):
     out = ['<nav class="tiles" aria-label="الأقسام"><div class="wrap tiles-in">']
     out.append('<a class="tile%s" href="/urgent/">%s<span>عاجل</span></a>'
                % (' on' if active == 'urgent' else '', _icon('urgent')))
+    out.append('<a class="tile%s" href="/live/">%s<span>المباريات</span></a>'
+               % (' on' if active == 'live' else '', _icon('riyada')))
     for slug, name in NAV:
         cur = ' on' if active == slug else ''
         out.append(f'<a class="tile{cur}" href="/section/{slug}/">{_icon(slug)}<span>{e(name)}</span></a>')
@@ -183,6 +185,7 @@ def nav(active, sections):
     # شريط الأقسام على سطح المكتب: نص لا شرائح، ومعه «المزيد» في الطرف
     out.append('<nav class="psecbar" aria-label="الأقسام"><div class="wrap psecbar-in">')
     out.append('<a class="psec%s" href="/urgent/">عاجل</a>' % (' on' if active == 'urgent' else ''))
+    out.append('<a class="psec%s" href="/live/">المباريات</a>' % (' on' if active == 'live' else ''))
     for slug, name in NAV:
         out.append('<a class="psec%s" href="/section/%s/">%s</a>'
                    % (' on' if active == slug else '', slug, e(name)))
