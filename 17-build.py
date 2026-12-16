@@ -2799,6 +2799,16 @@ def main():
                  for p, d, c, pr in urls)
     write('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
     write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /wire-state.json\nDisallow: /wire-version.json\nDisallow: /assets/search-index.json\n\nSitemap: {BASE}/sitemap.xml\n')
+    # حالة طوابير التثبيت: حِمل فشل ثلاث تشغيلات يظهر في التقرير كسطر واضح (قرار المالك 16/12)
+    try:
+        _rep = json.load(open(os.path.join(ROOT, 'content/install-report.json'), encoding='utf-8'))
+        _st = _rep.get('stale') or []
+        if _st:
+            state['install_stale'] = _st
+            print('INSTALL STALE: %d payload(s) stopped retrying and waiting for a decision: %s'
+                  % (len(_st), ', '.join(_st)), file=sys.stderr)
+    except Exception:
+        pass
     write('wire-state.json', json.dumps(state, ensure_ascii=False))
     if EMPTY_BODY:
         print('EMPTY BODY REFUSED (%d): %s' % (len(EMPTY_BODY), ', '.join(EMPTY_BODY)), file=sys.stderr)
