@@ -2851,6 +2851,32 @@ def main():
                   % (len(_st), ', '.join(_st)), file=sys.stderr)
     except Exception:
         pass
+    # مؤشر الطبعة: عدد الصفوف في ملف الطبعة مقابل عدد الصفحات المبنية منها.
+    # الفرق يعني صفوفًا دخلت الملف وما وصلتش الموقع — يُعلن أحمر، لا ok (قرار المالك 16/12).
+    _edf_dt = None
+    try:
+        _edf = json.load(open(EDITORIAL, encoding='utf-8'))
+        _g = str(_edf.get('generated_at') or '')
+        if _g:
+            _edf_dt = datetime.datetime.fromisoformat(_g.replace('Z', '+00:00'))
+            if _edf_dt.tzinfo is None:
+                _edf_dt = _edf_dt.replace(tzinfo=D.TZ)
+        _ed_rows = _edf.get('entries') or []
+        _ed_slugs = [str(e.get('slug') or '').strip() for e in _ed_rows
+                     if e.get('slot') and str(e.get('slug') or '').strip()]
+        _ed_missing = [x for x in _ed_slugs
+                       if not os.path.exists(os.path.join(DIST, 'news', x, 'index.html'))]
+        state['editorial_rows'] = len(_ed_slugs)
+        state['editorial_pages'] = len(_ed_slugs) - len(_ed_missing)
+        state['editorial_state'] = EDIT_STATE.get('state')
+        state['editorial_age_min'] = round((NOW - _edf_dt).total_seconds() / 60.0, 1) if _edf_dt else None
+        if _ed_missing:
+            state['editorial_missing'] = _ed_missing[:40]
+            state['state'] = 'inconsistent'
+            print('EDITORIAL INCONSISTENT: %d row(s) in the edition have no page: %s'
+                  % (len(_ed_missing), ', '.join(_ed_missing[:6])), file=sys.stderr)
+    except Exception as _exc:
+        print('editorial indicator failed: %s' % _exc, file=sys.stderr)
     write('wire-state.json', json.dumps(state, ensure_ascii=False))
     if EMPTY_BODY:
         print('EMPTY BODY REFUSED (%d): %s' % (len(EMPTY_BODY), ', '.join(EMPTY_BODY)), file=sys.stderr)
