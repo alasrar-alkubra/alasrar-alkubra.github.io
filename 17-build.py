@@ -191,7 +191,7 @@ SEC_FEEDS = [
 ]
 # القسم المفروض لا يقبل إلا عنوانًا يخصّه: مطابقة جوجل الفضفاضة تجلب مواد ليست من القسم
 SEC_TERM = {
-    'fan': re.compile('فن|فنان|فنية|معرض|متحف|مزاد|لوحة|سينما|فيلم|مسلسل|مسرح|موسيقى|دراما|ممثل|أوبرا|جوجنهايم|سوثبي'),
+    'fan': re.compile(r'(?:^|[^\u0621-\u064A])(?:وال|بال|كال|فال|لل|ال|وب|ول|فل|بل|كل|و|ف|ب|ك|ل)?(?:فن|فنون|فني|فنية|فنان|فنانة|فنانين|معرض|معارض|متحف|متاحف|مزاد|مزادات|لوحة|لوحات|سينما|سينمائي|سينمائية|فيلم|أفلام|مسلسل|مسلسلات|مسرح|مسرحية|موسيقى|موسيقي|دراما|ممثل|ممثلة|أوبرا|جوجنهايم|سوثبي|بينالي|أوسكار)(?![\u0621-\u064A])'),
     'mohafazat': re.compile('محافظ|محافظة'),
     'hawadeth': re.compile('حادث|حوادث|مصرع|إصابة|أصيب|ضبط|حبس|جريمة|حريق|غرق|النيابة|محكمة|جنح|جنايات|سجن|مخدرات|قتل|قتيل|مشاجرة'),
 }
@@ -331,6 +331,9 @@ def live_wire(now):
             # الخارجي الذي لم ينتمِ لقسم آخر يذهب إلى عالمي، لا إلى الأخبار العامة
             if sec == 'akhbar' and D.FOREIGN.search(en['title'] or ''):
                 sec = 'alami'
+            # عنوان فيه كلمة فن حقيقية لا يبقى في «أخبار» العامة (main 17 Dec 01:46)
+            if sec == 'akhbar' and SEC_TERM.get('fan') is not None and SEC_TERM['fan'].search(en['title'] or ''):
+                sec = 'fan'
             full = en.get('body') or ''
             if len(full) < 250:
                 full = en['desc'] if len(en['desc']) > len(full) else full
@@ -1753,13 +1756,72 @@ def load_recent():
         return []
 
 
+_SEC_RANK = {'siyasa': 0, 'alami': 0, 'misr': 0, 'arabi': 0, 'iqtisad': 1, 'riyada': 1,
+             'teknologia': 1, 'sihha': 1, 'tarikh': 1, 'hawadeth': 1, 'mohafazat': 1,
+             'fan': 2, 'akhbar': 3}
+_STOP = set('في من على إلى عن مع بعد قبل أن إن ما لا هل ثم قد كان كانت هذا هذه ذلك تلك التي الذي الذين'.split())
+
+
+def _ev_words(title):
+    t = re.sub(r'[^\w\s]', ' ', title or '')
+    return [w for w in t.split() if len(w) > 2 and w not in _STOP]
+
+
+def _ev_dup(a, b):
+    """نفس الحدث؟ تطابق كلمات العنوان بدرجة عالية، أو نفس رابط المصدر."""
+    if not a or not b:
+        return False
+    wa, wb = set(a), set(b)
+    if len(wa) < 3 or len(wb) < 3:
+        return False
+    inter = len(wa & wb)
+    return inter >= 3 and inter / float(min(len(wa), len(wb))) >= 0.6
+
+
+def dedupe_items(items):
+    """خبر واحد = صف واحد: نفس العنوان أو نفس الحدث في نافذة قصيرة يبقى مرة واحدة،
+    وفي القسم الأصح (السياسة/العالم/مصر قبل فن، وفن قبل أخبار عامة)."""
+    out = []
+    for it in sorted(items, key=lambda x: x.get('dt') or NOW, reverse=True):
+        w = _ev_words(it.get('headline') or it.get('title') or '')
+        url = (it.get('source_url') or '').strip()
+        hit = None
+        for k in out:
+            if url and url == (k.get('source_url') or '').strip():
+                hit = k
+                break
+            if _ev_dup(w, k.get('_evw') or []):
+                hit = k
+                break
+        if hit is None:
+            it['_evw'] = w
+            out.append(it)
+            continue
+        # الصف الأصح: القسم الأدق، وعند التساوي الأحدث
+        if _SEC_RANK.get(it.get('section'), 9) < _SEC_RANK.get(hit.get('section'), 9):
+            it['_evw'] = w
+            out[out.index(hit)] = it
+    for it in out:
+        it.pop('_evw', None)
+    if len(out) != len(items):
+        print('wire dedupe: %d duplicate row(s) dropped' % (len(items) - len(out)), file=sys.stderr)
+    return out
+
+
 def merge_recent(items):
     """نافذة السحب ساعة كاملة: صف رآه المحرر لا يسقط لأنه خرج من جلب هذه الدقيقة."""
     have = {i.get('slug') for i in items}
     added = 0
+    _evw_have = [_ev_words(i.get('headline') or i.get('title') or '') for i in items]
+    _url_have = {(i.get('source_url') or '').strip() for i in items if i.get('source_url')}
     for r in load_recent():
         sl = (r.get('slug') or '').strip()
         if not sl or sl in have:
+            continue
+        _rw = _ev_words(r.get('headline') or r.get('title') or '')
+        if (r.get('source_url') or '').strip() in _url_have:
+            continue
+        if any(_ev_dup(_rw, w) for w in _evw_have):
             continue
         dt = D.pub_dt(r.get('dt'))
         if dt is None or (NOW - dt).total_seconds() > RECENT_MIN * 60:
@@ -2206,7 +2268,7 @@ def main():
         json.dump(_cache, open(IMG_CACHE, 'w', encoding='utf-8'), ensure_ascii=False, sort_keys=True)
     except Exception as exc:
         print('image cache save failed', exc, file=sys.stderr)
-    items = merge_recent(items)
+    items = dedupe_items(merge_recent(items))
     # Thin-sweep guard: a sweep that did not read all its feeds must not replace a fuller wire.
     # It must not stop the build either: refusing to build freezes the public page, and a page
     # ten minutes behind is survivable while a page that stops rebuilding is not. On a thin
@@ -3069,89 +3131,6 @@ def main():
             print('wire auto-redirects: %d' % _auto)
     except Exception as _ex:
         print('wire auto-redirects skipped: %s' % _ex)
-
-    # أي لينك داخلي بيشاور على سلاگ قديم بقى له صفحة تحويل → يتحول للسلاگ النهائي (main 17 Dec 00:28)
-    try:
-        _fix = {}
-        for _o0, _n0 in (_alias or {}).items():
-            if _o0 and _n0 and _o0 != _n0 and _o0 not in UNPUBLISH:
-                _fix[str(_o0)] = str(_n0)
-        for _rec in load_archive().values():
-            _sl = str(_rec.get('slug') or '')
-            for _o0 in _rec.get('slugs_seen') or []:
-                _o0 = str(_o0 or '')
-                if _o0 and _sl and _o0 != _sl and _o0 not in UNPUBLISH:
-                    _fix[_o0] = _sl
-        try:
-            _by_url2 = {}
-            for _it in items:
-                _su = str(_it.get('source_url') or '').strip()
-                _sl = str(_it.get('slug') or '').strip()
-                if _su and _sl and os.path.exists(os.path.join(DIST, 'news', _sl, 'index.html')):
-                    _by_url2.setdefault(_su, _sl)
-            for _w in (state.get('wire') or []):
-                _sl = str(_w.get('slug') or '').strip()
-                _su = str(_w.get('url') or '').strip()
-                if not _sl or not _su or _sl in _fix:
-                    continue
-                if os.path.exists(os.path.join(DIST, 'news', _sl, 'index.html')):
-                    continue
-                _tgt = _by_url2.get(_su)
-                if _tgt and _tgt != _sl:
-                    _fix[_sl] = _tgt
-        except Exception:
-            pass
-        # أي سلاگ عنده صفحة تحويل جاهزة في الموقع → اللينك يمشي على هدف التحويل
-        try:
-            _nd = os.path.join(DIST, 'news')
-            for _d in os.listdir(_nd):
-                if _d in _fix:
-                    continue
-                _p0 = os.path.join(_nd, _d, 'index.html')
-                if not os.path.exists(_p0):
-                    continue
-                try:
-                    _hh = open(_p0, encoding='utf-8').read(4096)
-                except Exception:
-                    continue
-                if 'انتقلت هذه المادة' not in _hh:
-                    continue
-                _mm = re.search(r"url=[^\"' ]*?/news/([^/\"' ]+)/", _hh)
-                if _mm and _mm.group(1) != _d:
-                    _fix[_d] = _mm.group(1)
-        except Exception:
-            pass
-        _fixn = 0
-        if _fix:
-            _pats = [('/news/%s/' % _o, '/news/%s/' % _n) for _o, _n in _fix.items()
-                     if _o and _n and _o != _n]
-            for _root, _dirs, _files in os.walk(DIST):
-                if 'assets' in _root.split(os.sep):
-                    continue
-                for _fn in _files:
-                    if not _fn.endswith('.html'):
-                        continue
-                    _p = os.path.join(_root, _fn)
-                    try:
-                        _h = open(_p, encoding='utf-8').read()
-                    except Exception:
-                        continue
-                    if '/news/' not in _h:
-                        continue
-                    _h2 = _h
-                    for _a, _b in _pats:
-                        if _a in _h2:
-                            _h2 = _h2.replace(_a, _b)
-                    if _h2 != _h:
-                        try:
-                            open(_p, 'w', encoding='utf-8').write(_h2)
-                            _fixn += 1
-                        except Exception:
-                            pass
-        if _fixn:
-            print('internal links: %d page(s) now point at the final slug' % _fixn)
-    except Exception as _ex:
-        print('internal link fix skipped: %s' % _ex)
 
     if _before_pages:
         _stale = [d for d in sorted(_before_pages)
