@@ -3070,6 +3070,69 @@ def main():
     except Exception as _ex:
         print('wire auto-redirects skipped: %s' % _ex)
 
+    # أي لينك داخلي بيشاور على سلاگ قديم بقى له صفحة تحويل → يتحول للسلاگ النهائي (main 17 Dec 00:28)
+    try:
+        _fix = {}
+        for _o0, _n0 in (_alias or {}).items():
+            if _o0 and _n0 and _o0 != _n0 and _o0 not in UNPUBLISH:
+                _fix[str(_o0)] = str(_n0)
+        for _rec in load_archive().values():
+            _sl = str(_rec.get('slug') or '')
+            for _o0 in _rec.get('slugs_seen') or []:
+                _o0 = str(_o0 or '')
+                if _o0 and _sl and _o0 != _sl and _o0 not in UNPUBLISH:
+                    _fix[_o0] = _sl
+        try:
+            _by_url2 = {}
+            for _it in items:
+                _su = str(_it.get('source_url') or '').strip()
+                _sl = str(_it.get('slug') or '').strip()
+                if _su and _sl and os.path.exists(os.path.join(DIST, 'news', _sl, 'index.html')):
+                    _by_url2.setdefault(_su, _sl)
+            for _w in (state.get('wire') or []):
+                _sl = str(_w.get('slug') or '').strip()
+                _su = str(_w.get('url') or '').strip()
+                if not _sl or not _su or _sl in _fix:
+                    continue
+                if os.path.exists(os.path.join(DIST, 'news', _sl, 'index.html')):
+                    continue
+                _tgt = _by_url2.get(_su)
+                if _tgt and _tgt != _sl:
+                    _fix[_sl] = _tgt
+        except Exception:
+            pass
+        _fixn = 0
+        if _fix:
+            _pats = [('/news/%s/' % _o, '/news/%s/' % _n) for _o, _n in _fix.items()
+                     if _o and _n and _o != _n]
+            for _root, _dirs, _files in os.walk(DIST):
+                if 'assets' in _root.split(os.sep):
+                    continue
+                for _fn in _files:
+                    if not _fn.endswith('.html'):
+                        continue
+                    _p = os.path.join(_root, _fn)
+                    try:
+                        _h = open(_p, encoding='utf-8').read()
+                    except Exception:
+                        continue
+                    if '/news/' not in _h:
+                        continue
+                    _h2 = _h
+                    for _a, _b in _pats:
+                        if _a in _h2:
+                            _h2 = _h2.replace(_a, _b)
+                    if _h2 != _h:
+                        try:
+                            open(_p, 'w', encoding='utf-8').write(_h2)
+                            _fixn += 1
+                        except Exception:
+                            pass
+        if _fixn:
+            print('internal links: %d page(s) now point at the final slug' % _fixn)
+    except Exception as _ex:
+        print('internal link fix skipped: %s' % _ex)
+
     if _before_pages:
         _stale = [d for d in sorted(_before_pages)
                   if os.path.exists(os.path.join(_news_dir, d, 'index.html'))
