@@ -108,6 +108,12 @@ def _status_line(m):
     if st == 'live':
         tail = (' — الدقيقة %s' % ar_num(minute)) if minute not in (None, '') else ''
         return 'مباشر الآن' + tail
+    if st in ('1H', 'first'):
+        return 'الشوط الأول'
+    if st in ('HT', 'half'):
+        return 'بين الشوطين'
+    if st in ('2H', 'second'):
+        return 'الشوط الثاني'
     if st == 'ft':
         return 'انتهت'
     if st == 'postponed':
@@ -122,9 +128,9 @@ def _score_block(m):
     if h is None or a is None:
         ko = _dt(m.get('kickoff'))
         if ko:
-            return '<div class="lv-score lv-kick">%s</div>' % ar_num(_clock(ko))
-        return '<div class="lv-score lv-kick">— : —</div>'
-    return '<div class="lv-score"><b>%s</b><span>–</span><b>%s</b></div>' % (ar_num(h), ar_num(a))
+            return '<div class="lv-score lv-kick" id="lv-score">%s</div>' % ar_num(_clock(ko))
+        return '<div class="lv-score lv-kick" id="lv-score">— : —</div>'
+    return '<div class="lv-score" id="lv-score"><b>%s</b><span>–</span><b>%s</b></div>' % (ar_num(h), ar_num(a))
 
 
 CSS = """
@@ -238,7 +244,7 @@ def render_match(m, now, base, doc_updated=''):
         e(m.get('home') or ''), _score_block(m), e(m.get('away') or ''),
         live_cls,
         e(comp),
-        (' · ' + e(_status_line(m))),
+        (' · <span id="lv-badge">' + e(_status_line(m)) + '</span>'),
     )
     vid = video_ok(m)
     vblock = ''
@@ -318,8 +324,27 @@ def render_match(m, now, base, doc_updated=''):
       out+='<li><span class="lv-min">'+mn+'</span><span class="lv-upd">'+k+(u.text||'')+'</span></li>';}
     el.innerHTML=out+'</ul>';
   }
+  function live(d){
+    var sd=document.getElementById('lv-score');
+    var st=d.status||'';
+    if(sd){
+      var sc=d.score||{};
+      var has=sc.home!==null&&sc.home!==undefined&&sc.away!==null&&sc.away!==undefined;
+      if(has&&st!=='scheduled'&&st!=='pre'){
+        sd.className='lv-score';
+        sd.innerHTML='<b>'+ar(sc.home)+'</b><span>–</span><b>'+ar(sc.away)+'</b>';
+      }
+    }
+    var bd=document.getElementById('lv-badge');
+    if(bd){
+      var map={'scheduled':'البداية','pre':'البداية','live':'مباشر الآن','1H':'الشوط الأول','HT':'بين الشوطين','2H':'الشوط الثاني','ft':'انتهت','postponed':'مؤجلة'};
+      if(map[st]!==undefined) bd.textContent=map[st];
+    }
+  }
   function apply(d){
-    if(!d||!d.updated||d.updated===cur) return;
+    if(!d) return;
+    if(d.status||d.score) live(d);
+    if(!d.updated||d.updated===cur) return;
     cur=d.updated; draw(d);
     var st=document.getElementById('lv-stamp');
     if(st){var t=new Date(d.updated); if(!isNaN(t)) st.textContent='آخر تحديث '+ar(('0'+t.getHours()).slice(-2))+':'+ar(('0'+t.getMinutes()).slice(-2))+' · التوقيت بتوقيت القاهرة';}
@@ -329,7 +354,7 @@ def render_match(m, now, base, doc_updated=''):
       .then(function(r){ if(!r.ok) throw 0; return r.json(); })
       .then(function(doc){
         var m=(doc.matches||[]).filter(function(x){return x.id===MID;})[0];
-        if(m) apply({updated:m.updated||doc.updated,updates:m.updates});
+        if(m) apply({updated:m.updated||doc.updated,updates:m.updates,status:m.status,score:m.score});
       })
       .catch(function(){
         fetch('live.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(apply).catch(function(){});
