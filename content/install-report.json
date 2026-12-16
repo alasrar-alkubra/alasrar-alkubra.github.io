@@ -1,5 +1,14 @@
 {
- "applied": [],
+ "applied": [
+  {
+   "payload": "livepay5.json",
+   "files": [
+    "content/live.json"
+   ],
+   "already": [],
+   "frames": 0
+  }
+ ],
  "failed": [],
  "pruned": [],
  "pending_after": [],
