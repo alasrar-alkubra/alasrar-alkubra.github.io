@@ -101,7 +101,9 @@ VETO = {
     'food-market': ['ضبط', 'ضبطت', 'مصادرة', 'مصادره', 'مجهولة المصدر', 'منتهية الصلاحية',
                     'فاسدة', 'تهريب', 'حجز', 'احتكار', 'اعدام', 'إعدام'],
     # 15 Dec: مبنى مجلس النواب المصري على أخبار برلمانات أخرى
-    'parliament-of-egypt': ['البرلمان العربي', 'البرلمان الأوروبي', 'البرلمان الأفريقي', 'برلمان الكويت'],
+    'parliament-of-egypt': ['البرلمان العربي', 'البرلمان الأوروبي', 'البرلمان الأفريقي', 'برلمان الكويت',
+                             'النواب الكويتي', 'البرلمان الكويتي', 'مجلس النواب الكويتي', 'البرلمان الإيراني',
+                             'مجلس النواب الإيراني', 'البرلمان العراقي', 'مجلس النواب العراقي', 'الكنيست'],
     # 15 Dec: «سيول» في عنوان كوريا عاصمة لا فيضاناً
     'weather-flood': ['كوريا', 'بيونغ يانغ', 'بيونغ يانج', 'سيول الكورية'],
     # 14 Dec: صور عامة ظهرت على أخبار ليست عنها
@@ -189,6 +191,13 @@ def _place_in_name(head, aliases):
 
 MAX_REPEAT = 3
 
+# الشيء المسمّى في العنوان: إطار الشيء يُسمح له على صف حادث أو ضبط فقط إذا كان العنوان
+# يسمّي الشيء نفسه - هاتف، بيانات، شرائح، أوراق. رف الخضار على خبر ضبط اللحوم يبقى ممنوعاً
+# لأن الرف ليس مسمّىً في العنوان، والموبايل على خبر بيع بيانات العملاء مسموح لأنه هو الخبر.
+NAMED_THING = ('هاتف', 'الهاتف', 'الهواتف', 'موبايل', 'بيانات', 'بيانات عملاء', 'شريحة', 'شرائح',
+               'أوراق', 'مستندات', 'وثائق')
+
+
 # إطار شيء مصوَّر خارج مصر (صيدلية أميركية، ممر مستشفى في نيو أورلينز) يصلح لخبر عام عن
 # الدواء أو المستشفيات، ولا يصلح لخبر يسمّي مكاناً مصرياً بعينه: يُقرأ بلداً آخر.
 # سليمان، 16/12: «not fine on a story specifically about an Egyptian pharmacy».
@@ -218,7 +227,9 @@ EGYPT_PLACES = (
     'مطروح', 'مرسى مطروح', 'العلمين'
 )
 
-PRIORITY = {'person': 0, 'place': 1, 'org': 2, 'phenomenon': 3, 'object': 4}
+# سليمان، 16/12: «الفريم اللي بيطابق الموضوع يغلب مشهد المدينة العام لما الموضوع نفسه هو الخبر».
+# الكورنيش لا يقول شيئاً عن صيدلية، والصيدلية تقول. المكان صار آخر الترتيب.
+PRIORITY = {'person': 0, 'org': 1, 'object': 2, 'phenomenon': 3, 'place': 4}
 
 
 def pick(entry, used=None):
@@ -231,7 +242,10 @@ def pick(entry, used=None):
         return {'action': 'card', 'why': 'no named subject in the library'}
     # العنوان قبل المتن، ثم نوع الموضوع (شخص، مكان، جهة، ظاهرة، شيء)، ثم الاسم الأطول
     # العنوان أولاً، ثم أول ما ذُكر في العنوان، ثم نوع الموضوع، ثم الاسم الأطول
-    hits.sort(key=lambda h: (h[0], h[1], PRIORITY.get(h[3]['kind'], 9), -h[2]))
+    # الترتيب: العنوان قبل المتن، ثم نوع الموضوع، ثم موضعه في العنوان.
+    # كان الموضع قبل النوع، فمكان في أول العنوان يغلب موضوعاً أدقّ في آخره:
+    # «الإسكندرية: صيدلية السيوف…» كانت تأخذ كورنيش الإسكندرية لا الصيدلية.
+    hits.sort(key=lambda h: (h[0], PRIORITY.get(h[3]['kind'], 9), h[1], -h[2]))
     inc = _incident(head)
     egypt_story = _story_is_egypt(entry, head, rest)
     # used قد يكون مجموعة أو عدّاداً {id: عدد}. العدّاد يسمح بتكرار إطار المكان العام
@@ -259,8 +273,10 @@ def pick(entry, used=None):
             # إطار مصرّح بأنه «صورة عامة» (general_view) يمرّ على خبر الحادث:
             # سماء مدينة عريضة، أو أرض ملعب فارغة. ما لا يمرّ هو المعلم الضيّق والحشد.
             if inc and s['kind'] in ('object', 'phenomenon') and not f.get('general_view'):
-                blocked['incident_object'] = blocked.get('incident_object', 0) + 1
-                continue
+                # استثناء ضيّق: شيء يسمّيه العنوان بنفسه يمرّ، ويُعلَّم «صورة تعبيرية».
+                if not (s['kind'] == 'object' and _has(head, NAMED_THING)):
+                    blocked['incident_object'] = blocked.get('incident_object', 0) + 1
+                    continue
             # على خبر الحادث: صورة مدينة عريضة مصرّح بها (wide_view) فقط.
             # معلم بعينه — مسجد أو كنيسة أو برج — لا يصلح: يُقرأ على أنه مسرح الحادث.
             if inc and s['kind'] == 'place' and not f.get('wide_view'):
@@ -287,15 +303,20 @@ def pick(entry, used=None):
             if any(norm(w) in text for w in VETO.get(fid, ())):
                 blocked['veto'] = blocked.get('veto', 0) + 1
                 continue
+            # الفريم العام ليس المكان: على خبر يسمّي مكاناً أو محلاً بعينه يُكتب تحته
+            # «صورة تعبيرية»، لأن الكريديت وحده لا يمنع القارئ من ظنه المكان نفسه.
+            _rep = (s['kind'] == 'object') or bool(f.get('general_view'))
+            _cap = 'صورة تعبيرية' if _rep else f.get('caption_ar')
             return {
                 'action': 'photo',
+                'representative': _rep,
                 'id': fid,
                 'file': '/assets/fallback/' + os.path.basename(f['file']),
                 'credit_ar': f.get('credit_ar'),
                 'licence': f.get('licence'),
                 'licence_url': f.get('licence_url'),
                 'author': f.get('author'),
-                'caption_ar': f.get('caption_ar'),
+                'caption_ar': _cap,
                 'kind': s['kind'],
                 'why': 'matched %s «%s»' % (s['kind'], s['label']),
             }
