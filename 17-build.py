@@ -2068,7 +2068,45 @@ def write(path, text):
     open(full, 'w', encoding='utf-8').write(text)
 
 
+
+def _guard_state_files():
+    """تعارض صامت في ملف حالة أخطر من بناء فاشل: نوقف البناء قبل ما ننشر تالف."""
+    bad = []
+    root = os.path.dirname(os.path.abspath(__file__))
+    for d in (os.path.join(root, 'content'), os.path.join(root, 'docs')):
+        if not os.path.isdir(d):
+            continue
+        for name in sorted(os.listdir(d)):
+            if not name.endswith('.json'):
+                continue
+            if os.path.basename(d) == 'docs' and name == 'wire-state.json':
+                continue
+            fp = os.path.join(d, name)
+            if not os.path.isfile(fp):
+                continue
+            try:
+                raw = open(fp, encoding='utf-8').read()
+            except Exception:
+                continue
+            if '<<<<<<<' in raw or '>>>>>>>' in raw:
+                bad.append((fp, 'git conflict markers'))
+                continue
+            if not raw.strip() and name.startswith(('editorial', 'wire-state', 'live')):
+                bad.append((fp, 'empty state file'))
+                continue
+            try:
+                json.loads(raw)
+            except Exception as exc:
+                bad.append((fp, 'invalid json: %s' % repr(exc)[:60]))
+    if bad:
+        print('STATE FILE GUARD FAILED - refusing to build:', file=sys.stderr)
+        for fp, why in bad:
+            print('  %s: %s' % (fp, why), file=sys.stderr)
+        sys.exit(2)
+
+
 def main():
+    _guard_state_files()
     check = '--check' in sys.argv
     # حالة التحرير كما كانت على الموقع قبل هذا البناء: بها نقارن ما لا صفحة له
     _prev_slots = _saved_editorial()
@@ -2969,7 +3007,19 @@ def main():
                   % (len(_ed_missing), ', '.join(_ed_missing[:6])), file=sys.stderr)
     except Exception as _exc:
         print('editorial indicator failed: %s' % _exc, file=sys.stderr)
-    write('wire-state.json', json.dumps(state, ensure_ascii=False))
+    # الملف الكامل (2 ميجا) يفضل في الريبو فقط: مش محتاج ينتشر على الدومين.
+    try:
+        with open(os.path.join(ROOT, 'content/wire-state-full.json'), 'w', encoding='utf-8') as _wf:
+            json.dump(state, _wf, ensure_ascii=False)
+    except Exception as _exc:
+        print('full state write failed: %r' % (_exc,), file=sys.stderr)
+    _slim_keys = ('state', 'hash', 'last_change', 'checked', 'built_at', 'items', 'written_count',
+                  'newest', 'editorial_rows', 'editorial_pages', 'editorial_state',
+                  'editorial_missing', 'install_stale', 'unpublished',
+                  'quiet_feeds', 'skipped_feeds', 'orphan_slots', 'wire_fallback')
+    _slim = {k: state[k] for k in _slim_keys if k in state}
+    _slim['feeds_count'] = len(state.get('feeds') or {})
+    write('wire-state.json', json.dumps(_slim, ensure_ascii=False))
     if EMPTY_BODY:
         print('EMPTY BODY REFUSED (%d): %s' % (len(EMPTY_BODY), ', '.join(EMPTY_BODY)), file=sys.stderr)
     # بصمة صغيرة تقرأها الصفحة كل دقيقة: تغيّر البناء يعرف من هنا، لا من تحميل الحالة كلها
