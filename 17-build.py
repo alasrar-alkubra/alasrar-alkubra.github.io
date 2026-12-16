@@ -2653,8 +2653,7 @@ def main():
     for _old, _target in (_rmap.get('links') or {}).items():
         if not _old or not _target:
             continue
-        if _old in UNPUBLISH:
-            continue
+        # تحويل صريح يسبق السحب: الرابط المسحوب يوصل إلى الصفحة الصحيحة بدل 404
         if os.path.exists(os.path.join(DIST, 'news', _old, 'index.html')):
             continue
         _u = _target if _target.startswith('http') else BASE + _target
