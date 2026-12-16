@@ -1720,10 +1720,21 @@ def apply_editorial(items, older):
                     known[slug] = _it0
                     items.append(_it0)
                     it = _it0
+            _row_body = [str(x).strip() for x in (e.get('body') or []) if str(x).strip()]
+            _authored_row = bool(e.get('authored')) and bool(_row_body)
             if it is not None and not any(x is it for x in items) and (NOW - it['dt']).total_seconds() > EDITORIAL_MAX_AGE:
-                report.append({'slot': slot, 'slug': slug, 'status': 'fell_back',
-                               'reason': 'story older than the freshness window'})
-                continue
+                if _authored_row:
+                    # صدور من الأرشيف: صفّ مؤلَّف بمتن يبقى صفحته قائمة بعد خروج خبره من نافذة الموجة
+                    it = dict(it)
+                    it['dt'] = NOW
+                    it['time_real'] = False
+                    known[slug] = it
+                    report.append({'slot': slot, 'slug': slug, 'status': 'archive_emitted',
+                                   'reason': 'authored row kept past the freshness window'})
+                else:
+                    report.append({'slot': slot, 'slug': slug, 'status': 'fell_back',
+                                   'reason': 'story older than the freshness window'})
+                    continue
             if it is not None and not any(x is it for x in items):
                 items.append(it)
             if it is None:
@@ -1732,10 +1743,17 @@ def apply_editorial(items, older):
                 continue
             if slot.startswith('section:'):
                 want = slot.split(':', 1)[1]
-                if (it.get('section') or '') != want:
-                    report.append({'slot': slot, 'slug': slug, 'status': 'rejected',
-                                   'reason': 'story section is %s, not %s' % (it.get('section'), want)})
-                    continue
+                _have_sec = it.get('section') or ''
+                if _have_sec != want:
+                    if e.get('authored'):
+                        # تجاوز القسم: صفّ مؤلَّف يحمل قسمه، ويُنشر هناك مهما قال الموجة
+                        it['section'] = want
+                        report.append({'slot': slot, 'slug': slug, 'status': 're_sectioned',
+                                       'reason': 'wire said %s, row says %s' % (_have_sec, want)})
+                    else:
+                        report.append({'slot': slot, 'slug': slug, 'status': 'rejected',
+                                       'reason': 'story section is %s, not %s' % (_have_sec, want)})
+                        continue
             # الجسم: إن جاء مع الخانة فهو نصّنا الوحيد على الصفحة، وإن سقط التحقق
             # تسقط الخانة كلها ولا يُعرض نص جهة أخرى بأي حال
             _bp = []
