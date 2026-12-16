@@ -871,9 +871,45 @@ def _saved_editorial():
         return {}
 
 
+def _merge_edition_parts(raw):
+    """طبعات مقسّمة: كل إصدار ملف صغير في content/ed/ بيتدمج بالترتيب على الأساس.
+    الكوميت بيبقى صغير (بضعة كيلوبايت) بدل ما الملف كله يكبر لحد ما يفشل الرفع."""
+    d = os.path.join(ROOT, 'content/ed')
+    if not isinstance(raw, dict) or not os.path.isdir(d):
+        return raw
+    parts = sorted(n for n in os.listdir(d) if n.endswith('.json'))
+    if not parts:
+        return raw
+    base = {}
+    for e in (raw.get('entries') or []):
+        if e.get('slot') and e.get('slug'):
+            base[(e.get('slot'), e.get('slug'))] = e
+    newest = str(raw.get('generated_at') or '')
+    for n in parts:
+        try:
+            pd = json.load(open(os.path.join(d, n), encoding='utf-8'))
+        except Exception as exc:
+            print('edition part %s unreadable: %r' % (n, exc), file=sys.stderr)
+            continue
+        pgen = str(pd.get('generated_at') or '')
+        if pgen > newest:
+            newest = pgen
+        rows = pd.get('entries') or pd.get('rows') or []
+        for e in rows:
+            if not (e.get('slot') and e.get('slug')):
+                continue
+            base[(e.get('slot'), e.get('slug'))] = e
+    raw['entries'] = list(base.values())
+    raw['generated_at'] = newest
+    raw['parts'] = parts
+    print('edition parts merged: %d file(s), %d rows total' % (len(parts), len(raw['entries'])), file=sys.stderr)
+    return raw
+
+
 def load_editorial():
     try:
         raw = json.load(open(EDITORIAL, encoding='utf-8'))
+        raw = _merge_edition_parts(raw)
     except FileNotFoundError:
         EDIT_STATE['state'] = 'absent'
         return _saved_editorial()
