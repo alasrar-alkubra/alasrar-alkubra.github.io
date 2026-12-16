@@ -36,7 +36,25 @@ def pub_dt(s, now=None):
         try:
             dt = datetime.datetime.fromisoformat(s.replace('Z', '+00:00'))
         except Exception:
-            return None
+            # تواريخ رقمية زي 12/16/2026 3:18:56 PM (فيد مصراوي): مش RFC ولا ISO.
+            # الشهر أولًا لما أول رقم 12 أو أقل والتاني أكبر منه، وإلا اليوم أولًا.
+            dt = None
+            _m = re.match(r'^(\d{1,2})/(\d{1,2})/(\d{4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([AaPp][Mm])?)?$', s)
+            if _m:
+                _a, _b, _y = int(_m.group(1)), int(_m.group(2)), int(_m.group(3))
+                _mo, _da = (_a, _b) if _a <= 12 and (_b > 12 or _a <= 12) else (_b, _a)
+                _hh, _mi, _ss = int(_m.group(4) or 0), int(_m.group(5) or 0), int(_m.group(6) or 0)
+                _ap = (_m.group(7) or '').upper()
+                if _ap == 'PM' and _hh < 12:
+                    _hh += 12
+                if _ap == 'AM' and _hh == 12:
+                    _hh = 0
+                try:
+                    dt = datetime.datetime(_y, _mo, _da, _hh, _mi, _ss, tzinfo=TZ)
+                except Exception:
+                    dt = None
+            if dt is None:
+                return None
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=TZ)
     wall = dt.replace(tzinfo=None)
