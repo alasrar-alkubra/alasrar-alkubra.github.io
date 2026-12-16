@@ -3101,6 +3101,26 @@ def main():
                     _fix[_sl] = _tgt
         except Exception:
             pass
+        # أي سلاگ عنده صفحة تحويل جاهزة في الموقع → اللينك يمشي على هدف التحويل
+        try:
+            _nd = os.path.join(DIST, 'news')
+            for _d in os.listdir(_nd):
+                if _d in _fix:
+                    continue
+                _p0 = os.path.join(_nd, _d, 'index.html')
+                if not os.path.exists(_p0):
+                    continue
+                try:
+                    _hh = open(_p0, encoding='utf-8').read(4096)
+                except Exception:
+                    continue
+                if 'انتقلت هذه المادة' not in _hh:
+                    continue
+                _mm = re.search(r"url=[^\"' ]*?/news/([^/\"' ]+)/", _hh)
+                if _mm and _mm.group(1) != _d:
+                    _fix[_d] = _mm.group(1)
+        except Exception:
+            pass
         _fixn = 0
         if _fix:
             _pats = [('/news/%s/' % _o, '/news/%s/' % _n) for _o, _n in _fix.items()
