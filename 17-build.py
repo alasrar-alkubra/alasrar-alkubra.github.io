@@ -2130,6 +2130,21 @@ def _guard_state_files():
             if not raw.strip() and name.startswith(('editorial', 'wire-state', 'live')):
                 bad.append((fp, 'empty state file'))
                 continue
+            if os.path.basename(d) == 'docs' and name == 'wire-state.json' and raw.strip():
+                try:
+                    _d = json.loads(raw)
+                except Exception:
+                    bad.append((fp, 'unreadable json'))
+                    continue
+                _rw = _d.get('wire') if isinstance(_d, dict) else None
+                if not _rw:
+                    bad.append((fp, 'published wire has no rows'))
+                    continue
+                _need = ('slug', 'dt', 'section', 'title')
+                _broken = [str((x or {}).get('slug') or '?') for x in _rw
+                           if not all(str((x or {}).get(k) or '').strip() for k in _need)]
+                if _broken:
+                    bad.append((fp, 'row missing fields: %s' % _broken[0]))
             try:
                 json.loads(raw)
             except Exception as exc:
@@ -3054,8 +3069,19 @@ def main():
                   'editorial_missing', 'install_stale', 'unpublished',
                   'quiet_feeds', 'skipped_feeds', 'orphan_slots', 'wire_fallback')
     _slim = {k: state[k] for k in _slim_keys if k in state}
-    _slim['feeds_count'] = len(state.get('feeds') or {})
-    write('wire-state.json', json.dumps(_slim, ensure_ascii=False))
+    _slim['feeds'] = state.get('feeds') or {}
+    _slim['feeds_count'] = len(_slim['feeds'])
+    # رجوع كامل (main 16:24): الملف المنشور = الحالة الكاملة بمصفوفة الصفوف.
+    # الديسكان بيقراوا القائمة منه، فمفيش تصغير قبل ما النشر يرجع.
+    _rows = state.get('wire') or []
+    if not _rows:
+        print('STATE GUARD FAILED: the published wire has no rows - refusing to publish',
+              file=sys.stderr)
+        sys.exit(3)
+    _tmp = os.path.join(DIST, 'wire-state.json.tmp')
+    with open(_tmp, 'w', encoding='utf-8') as _fh:
+        _fh.write(json.dumps(state, ensure_ascii=False))
+    os.replace(_tmp, os.path.join(DIST, 'wire-state.json'))
     if EMPTY_BODY:
         print('EMPTY BODY REFUSED (%d): %s' % (len(EMPTY_BODY), ', '.join(EMPTY_BODY)), file=sys.stderr)
     # بصمة صغيرة تقرأها الصفحة كل دقيقة: تغيّر البناء يعرف من هنا، لا من تحميل الحالة كلها
