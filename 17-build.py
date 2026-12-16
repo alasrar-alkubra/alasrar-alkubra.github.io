@@ -856,6 +856,7 @@ def load_editorial():
             if slug in UNPUBLISH:
                 # صفحة سحبها المالك: لا صف تحريري لها، ولا إعادة إصدار من الأرشيف
                 continue
+            key = (slot, slug)
             if key in seen:
                 continue
             seen.add(key)
@@ -942,13 +943,23 @@ def load_editorial():
     out = []
     for slot in order:
         out.extend([r for r in by_slot.get(slot, []) if r.get('slug')])
+    # مؤشر الصدق: كم صفاً جاء في الطبعة، وكم صفاً في الحالة بعد الدمج، وكم صفاً
+    # من الوارد لم يصل. صفر وارد مع «ok» كان يمرّ كأنه نجاح.
+    _in_keys = {(r['slot'], r['slug']) for r in rows}
+    _out_keys = {(r['slot'], r['slug']) for r in out}
+    EDIT_STATE['incoming_rows'] = len(rows)
+    EDIT_STATE['rows'] = len(out)
+    EDIT_STATE['incoming_missing'] = len([k for k in _in_keys if k not in _out_keys])
+    if EDIT_STATE['incoming_missing']:
+        EDIT_STATE['state'] = 'inconsistent'
     EDIT_STATE['merged_from'] = 'incoming+state' if saved else 'incoming'
     try:
         json.dump({'generated_at': iso(NOW), 'entries': out},
                   open(EDITORIAL_STATE, 'w', encoding='utf-8'), ensure_ascii=False)
     except Exception as exc:
         print('editorial state save failed', exc, file=sys.stderr)
-    EDIT_STATE['state'] = 'ok'
+    if EDIT_STATE.get('state') != 'inconsistent':
+        EDIT_STATE['state'] = 'ok'
     return out
 
 
@@ -2090,6 +2101,8 @@ def main():
                                        'status': r.get('status'), 'reason': r.get('reason') or ''}
                                       for r in EDIT_STATE['slots'] if r.get('status') != 'applied'],
              'editorial': {'state': EDIT_STATE['state'], 'generated_at': EDIT_STATE.get('generated_at') or '',
+                           'rows': EDIT_STATE.get('rows'), 'incoming_rows': EDIT_STATE.get('incoming_rows'),
+                           'incoming_missing': EDIT_STATE.get('incoming_missing'),
                            'applied': list(EDIT_STATE['applied']),
                            'slots': list(EDIT_STATE['slots']),
                            'text_verbatim': not TEXT_MISMATCH,
