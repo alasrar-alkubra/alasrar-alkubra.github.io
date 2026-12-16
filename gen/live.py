@@ -39,7 +39,7 @@ def ar_num(n):
 
 def _dt(s):
     try:
-        d = datetime.datetime.fromisoformat(str(s).replace('Z', '+00:00'))
+        d = datetime.datetime.fromisoformat(str(s).replace('Z', '+00:00').replace(' ', 'T'))
     except Exception:
         return None
     if d.tzinfo is None:
@@ -85,6 +85,22 @@ def video_ok(m):
     return url
 
 
+def _countdown(ko, now):
+    """عدّاد حقيقي بالوقت الفعلي، مش نص ثابت."""
+    if not ko:
+        return ''
+    d = ko - now
+    mins = int(d.total_seconds() // 60)
+    if mins < 0:
+        return 'بدأت'
+    h, m = mins // 60, mins % 60
+    if h and m:
+        return 'بعد %s ساعة و%s دقيقة' % (ar_num(h), ar_num(m))
+    if h:
+        return 'بعد %s ساعة' % ar_num(h)
+    return 'بعد %s دقيقة' % ar_num(m)
+
+
 def _status_line(m):
     st = str(m.get('status') or 'scheduled')
     sc = m.get('score') or {}
@@ -104,7 +120,10 @@ def _score_block(m):
     sc = m.get('score') or {}
     h, a = sc.get('home'), sc.get('away')
     if h is None or a is None:
-        return '<div class="lv-score lv-vs">ضد</div>'
+        ko = _dt(m.get('kickoff'))
+        if ko:
+            return '<div class="lv-score lv-kick">%s</div>' % ar_num(_clock(ko))
+        return '<div class="lv-score lv-kick">— : —</div>'
     return '<div class="lv-score"><b>%s</b><span>–</span><b>%s</b></div>' % (ar_num(h), ar_num(a))
 
 
@@ -144,6 +163,12 @@ CSS = """
 .lv-row-card{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #e6e0d4;border-radius:10px;padding:11px 13px;margin-bottom:8px;background:#fffdf8;text-decoration:none;color:#1a1a1a}
 .lv-rc-main{display:flex;flex-direction:column;gap:2px}
 .lv-rc-side{display:flex;align-items:center;gap:8px}
+.lv-pre{border:1px solid #e6e0d4;border-radius:10px;background:#fffdf8;padding:6px 14px;margin-bottom:6px}
+.lv-pre-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #f1ebdd;font-size:14px}
+.lv-pre-row:last-child{border-bottom:0}
+.lv-pre-k{color:#8a7a55;font-weight:700}
+.lv-pre-v{font-weight:600;text-align:left}
+.lv-kick{font-size:22px;color:#1a1a1a}
 .lv-more{margin-top:22px;font-size:14px}
 .lv-more a{color:#8a7a55;text-decoration:none;font-weight:700}
 .lv-list a{color:#1a1a1a;text-decoration:none}
@@ -226,12 +251,46 @@ def render_match(m, now, base, doc_updated=''):
         head += '<div class="lv-meta">%s — %s%s</div>' % (
             e(_day_label(ko, now)), e(_clock(ko)),
             (' · ' + e(m.get('venue'))) if m.get('venue') else '')
+    pre = m.get('pre') or {}
+    _pre_rows = []
+    if m.get('round'):
+        _pre_rows.append(('الجولة', m.get('round')))
+    _ch = pre.get('channel') or m.get('channel') or ''
+    if _ch and 'لم يُعلن' not in _ch:
+        _pre_rows.append(('القناة الناقلة', _ch))
+    _vn = pre.get('venue') or m.get('venue') or ''
+    if _vn and 'لم يُعلن' not in _vn:
+        _pre_rows.append(('الملعب', _vn))
+    _ph, _pa = pre.get('home') or {}, pre.get('away') or {}
+    if _ph.get('pts') is not None and _pa.get('pts') is not None:
+        def _side(name, d):
+            _pl = (' من %s' % ar_num(d.get('played'))) if d.get('played') else ''
+            return '%s: المركز %s · %s نقطة%s · له %s عليه %s' % (
+                e(name), ar_num(d.get('pos') or ''), ar_num(d.get('pts')), _pl,
+                ar_num(d.get('gf') if d.get('gf') is not None else ''), ar_num(d.get('ga') if d.get('ga') is not None else ''))
+        _pre_rows.append(('الترتيب', _side(m.get('home') or '', _ph)))
+        _pre_rows.append(('', _side(m.get('away') or '', _pa)))
+        if _ph.get('last'):
+            _pre_rows.append(('آخر ماتش — %s' % (m.get('home') or ''), _ph['last']))
+        if _pa.get('last'):
+            _pre_rows.append(('آخر ماتش — %s' % (m.get('away') or ''), _pa['last']))
+        if _ph.get('coach'):
+            _pre_rows.append(('المدرب — %s' % (m.get('home') or ''), _ph['coach']))
+        if _pa.get('coach'):
+            _pre_rows.append(('المدرب — %s' % (m.get('away') or ''), _pa['coach']))
+    _pre = ''
+    if _pre_rows or (ko and st == 'scheduled'):
+        rows = ''.join('<div class="lv-pre-row"><span class="lv-pre-k">%s</span>'
+                       '<span class="lv-pre-v">%s</span></div>' % (e(k), e(v)) for k, v in _pre_rows)
+        cd = ('<div class="lv-pre-row"><span class="lv-pre-k">البداية</span>'
+              '<span class="lv-pre-v" id="lv-count">%s</span></div>' % e(_countdown(ko, now))) if (ko and st == 'scheduled') else ''
+        _pre = '<h2 class="lv-h2">قبل الماتش</h2><div class="lv-pre">%s%s</div>' % (rows, cd)
     _u = _dt(m.get('updated') or doc_updated)
     if _u:
         head += '<div class="lv-meta lv-stamp" id="lv-stamp">آخر تحديث %s · التوقيت بتوقيت القاهرة</div>' % _clock(_u)
     body = (
         '<a class="lv-tag" href="/live/">كل الماتشات</a>'
-        + head + vblock
+        + head + vblock + _pre
         + '<h2 class="lv-title" style="font-size:17px">المتابعة النصية</h2>'
         + '<div id="lv-tl">%s</div>' % _updates_html(m)
     )
@@ -268,9 +327,21 @@ def render_match(m, now, base, doc_updated=''):
         fetch('live.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(apply).catch(function(){});
       });
   }
+  var KO=%s;
+  function cd(){
+    var el2=document.getElementById('lv-count'); if(!el2||!KO) return;
+    var d=(new Date(KO)).getTime()-Date.now();
+    if(isNaN(d)) return;
+    var mins=Math.floor(d/60000);
+    if(mins<0){el2.textContent='بدأت';return;}
+    var h=Math.floor(mins/60), m=mins%%60;
+    el2.textContent = h&&m ? ('بعد '+ar(h)+' ساعة و'+ar(m)+' دقيقة') : (h? ('بعد '+ar(h)+' ساعة') : ('بعد '+ar(m)+' دقيقة'));
+  }
+  cd(); setInterval(cd,30000);
   setInterval(tick,20000);
 })();
-""" % (json.dumps(str(m.get('id') or '')), json.dumps(str(m.get('updated') or doc_updated or '')))
+""" % (json.dumps(str(m.get('id') or '')), json.dumps(str(m.get('updated') or doc_updated or '')),
+       json.dumps(str(m.get('kickoff') or '')))
     extra = '<script>%s</script>' % js
     page = _shell('%s — بث مباشر | %s' % (title, BRAND), base + '/live/%s/' % slug, body, extra)
     return page, json.dumps(match_payload(m), ensure_ascii=False, indent=1)
@@ -333,9 +404,19 @@ def _row(m, now, linked):
     sc = m.get('score') or {}
     if st in ('live', 'ft') and sc.get('home') is not None:
         score = '<span class="lv-sc">%s – %s</span>' % (ar_num(sc['home']), ar_num(sc['away']))
-    venue = m.get('venue') or ''
-    chan = m.get('channel') or ''
-    meta = ' · '.join(x for x in (e(comp_round), e(venue), e(chan)) if x)
+    venue = (m.get('venue') or '').strip()
+    chan = (m.get('channel') or '').strip()
+    _un = 'لم يُعلن'
+    _v = '' if (not venue or _un in venue) else e(venue)
+    _c = '' if (not chan or _un in chan) else e(chan)
+    _miss = (not _v) or (not _c)
+    if _v and _c:
+        tail = '%s · %s' % (_v, _c)
+    elif _v or _c:
+        tail = (_v or _c) + ' · الملعب أو القناة: لم يُعلنا'
+    else:
+        tail = 'الملعب والقناة: لم يُعلنا'
+    meta = ' · '.join(x for x in (e(comp_round), tail) if x)
     main = ('<span class="lv-rc-main"><span class="lv-team">%s × %s</span>'
             '<span class="lv-meta">%s</span></span>') % (e(m.get('home') or ''), e(m.get('away') or ''), meta)
     side = score or '<span class="lv-rc-time">%s</span>' % e(when)
