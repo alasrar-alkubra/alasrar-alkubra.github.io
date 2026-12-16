@@ -1,33 +1,7 @@
 {
  "applied": [],
- "failed": [
-  {
-   "payload": "q5.json",
-   "error": "waiting for parts of assets/fallback/suez-waterfront.jpg: 1 of 2"
-  },
-  {
-   "payload": "q6.json",
-   "error": "waiting for parts of assets/fallback/suez-waterfront.jpg: 1 of 2"
-  },
-  {
-   "payload": "q7.json",
-   "error": "waiting for parts of assets/fallback/tanta-city.jpg: 1 of 2"
-  },
-  {
-   "payload": "q8.json",
-   "error": "waiting for parts of assets/fallback/tanta-city.jpg: 1 of 2"
-  },
-  {
-   "payload": "r1.json",
-   "error": "older payload refused for: assets/fallback/suez-waterfront.jpg"
-  }
- ],
- "pruned": [
-  "content/payloads/q5.json",
-  "content/payloads/q6.json",
-  "content/payloads/q7.json",
-  "content/payloads/q8.json",
-  "content/payloads/r1.json"
- ],
- "pending_after": []
+ "failed": [],
+ "pruned": [],
+ "pending_after": [],
+ "stale": []
 }
