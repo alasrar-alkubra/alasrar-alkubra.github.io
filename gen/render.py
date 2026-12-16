@@ -1,9 +1,47 @@
 """طبقة العرض: توليد صفحات HTML ثابتة، بلا أي مكتبة واجهة."""
-import html, datetime, re
+import html, datetime, re, json, os
 from urllib.parse import quote as _q
 from data import ar, clock, day, rel, iso, YT_URL
 
 e = html.escape
+
+
+
+# ===== المساحات الإعلانية =====
+# لا تُصدر أي HTML إن لم توجد حملة سارية في data/ads.json: مفيش فراغ ولا بلاصهولدر.
+_ADS_CACHE = {'v': None}
+
+
+def _ads():
+    if _ADS_CACHE['v'] is None:
+        try:
+            _p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'ads.json')
+            _ADS_CACHE['v'] = json.load(open(_p, encoding='utf-8')).get('campaigns') or []
+        except Exception:
+            _ADS_CACHE['v'] = []
+    return _ADS_CACHE['v']
+
+
+def ad_slot(slot, cls=''):
+    """مساحة إعلانية مباعة مباشرة. ترجع '' لما مفيش حملة سارية في تاريخ البناء."""
+    _today = datetime.date.today().isoformat()
+    for c in _ads():
+        if (c.get('slot') or '') != slot:
+            continue
+        if _today < str(c.get('start') or ''):
+            continue
+        if _today > str(c.get('end') or '9999-12-31'):
+            continue
+        src = str(c.get('src') or '')
+        if not src:
+            continue
+        return ('<div class="ad-slot %s" data-slot="%s"><span class="ad-label">%s</span>'
+                '<a href="%s" rel="sponsored nofollow noopener" target="_blank" data-sponsored="true">'
+                '<img src="%s" alt="%s" width="%s" height="%s" loading="lazy" referrerpolicy="no-referrer">'
+                '</a></div>'
+                % (cls, e(slot), e(c.get('label') or 'إعلان'), e(str(c.get('href') or '#')),
+                   e(src), e(str(c.get('alt') or '')), int(c.get('w') or 0), int(c.get('h') or 0)))
+    return ''
 
 
 def plain(s):
@@ -498,6 +536,7 @@ def aside(sections, counts, now, most='', vids=''):
     lis = ''.join(f'<li><a href="/section/{s}/">{e(n)}</a><span>{ar(counts[s])}</span></li>' for s, n in NAV if s in sections)
     return f'''<aside class="aside" aria-label="أقسام وروابط">
 <h2>الأقسام</h2><ul>{lis}</ul>
+{ad_slot('home-sidebar', 'ad-slot--box')}
 <div class="box"><p>وكالة أنباء عربية: كل مادة بوقتها، والأرقام بسنتها. الفيديو إضافة، والنص هو الأصل.</p><a href="/about/">عن الوكالة</a></div>
 {most}{vids}<h2>الالتزام</h2><ul>
 <li><a href="/standards/">المعايير التحريرية</a></li>
@@ -624,6 +663,7 @@ def p_side(vid, most):
     if most:
         out.append('<div class="pside-card"><h2>الأكثر قراءة</h2>'
                    + ''.join(p_item(i) for i in most[:4]) + '</div>')
+    out.append(ad_slot('home-sidebar', 'ad-slot--box'))
     out.append('</aside>')
     return ''.join(out)
 
@@ -702,9 +742,13 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
     out.append('<div class="pbody">')
     if it['kind'] == 'video':
         out.append(video_figure(it))
-    for _p in (it.get('ed_body') or []):
-        out.append('<p>%s</p>' % e(_p))
+    _paras = [e(_p) for _p in (it.get('ed_body') or [])]
+    for _i, _p in enumerate(_paras):
+        out.append('<p>%s</p>' % _p)
+        if _i == 2:
+            out.append(ad_slot('article-inline', 'ad-slot--inline'))
     out.append('</div>')
+    out.append(ad_slot('article-footer', 'ad-slot--leaderboard'))
     if note:
         out.append(note)
     _sl = it.get('src_line') or {}
@@ -738,6 +782,7 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
     if most:
         out.append('<div class="pside-card"><h2>الأكثر مشاهدة</h2>'
                    + ''.join(p_most_item(i) for i in most[:8]) + '</div>')
+    out.append(ad_slot('article-sidebar', 'ad-slot--box'))
     out.append('</aside></div>')
     return ''.join(out)
 
