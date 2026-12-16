@@ -103,7 +103,7 @@ def _check_ads():
     print('ads: %d campaign(s) checked' % len(_c), file=sys.stderr)
 
 
-BASE = os.environ.get('SITE_BASE', 'https://alasrar-alkubra.github.io').rstrip('/')
+BASE = os.environ.get('SITE_BASE', 'https://alasrar-alkubra.pages.dev').rstrip('/')
 R.SITE['base'] = BASE
 R.SITE['lockup'] = True
 
