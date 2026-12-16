@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-16T20:11:00+02:00",
- "generated_at_cairo": "2026-12-16 16:00",
+ "updated": "2026-12-16T20:35:19+02:00",
+ "generated_at_cairo": "2026-12-16 20:35",
  "note": "مواعيد ونتايج من ديسك الرياضة. «لم يُعلن» تفضل زي ما هي.",
  "matches": [
   {
@@ -12,11 +12,15 @@
    "kickoff": "2026-12-16T17:00:00+02:00",
    "venue": "استاد المقاولون العرب",
    "channel": "On Sport",
-   "status": "scheduled",
-   "score": {},
+   "status": "ft",
+   "score": {
+    "home": 1,
+    "away": 3
+   },
    "live": false,
    "video": null,
-   "updates": []
+   "updates": [],
+   "updated": "2026-12-16T20:35:19+02:00"
   },
   {
    "id": "m-cc1c0b9984",
@@ -27,11 +31,15 @@
    "kickoff": "2026-12-16T18:00:00+02:00",
    "venue": "استاد أحمد بن علي – قطر",
    "channel": "beIN SPORTS 1",
-   "status": "scheduled",
-   "score": {},
+   "status": "ft",
+   "score": {
+    "home": 2,
+    "away": 0
+   },
    "live": true,
    "video": null,
-   "updates": []
+   "updates": [],
+   "updated": "2026-12-16T20:35:19+02:00"
   },
   {
    "id": "m-a551faa95a",
@@ -42,11 +50,15 @@
    "kickoff": "2026-12-16T20:00:00+02:00",
    "venue": "استاد السلام",
    "channel": "On Sport MAX",
-   "status": "scheduled",
-   "score": {},
+   "status": "1H",
+   "score": {
+    "home": 0,
+    "away": 0
+   },
    "live": false,
    "video": null,
-   "updates": []
+   "updates": [],
+   "updated": "2026-12-16T20:35:19+02:00"
   },
   {
    "id": "m-f8eb96ca72",
@@ -60,7 +72,7 @@
    "status": "1H",
    "score": {
     "home": 0,
-    "away": 0
+    "away": 1
    },
    "live": true,
    "video": null,
@@ -117,6 +129,62 @@
      },
      "text": "انطلاق المباراة — الشوط الأول 0-0",
      "ts": "2026-12-16T20:02:00+02:00"
+    },
+    {
+     "minute": 4,
+     "minute_label": "د4",
+     "kind": "د4",
+     "type": "corner",
+     "team": "غزل المحلة",
+     "player": "عبد الرحمن أسامة شيكا",
+     "score": {
+      "home": null,
+      "away": null
+     },
+     "text": "أول ركلة ركنية في المباراة لغزل المحلة.",
+     "ts": "2026-12-16T20:06:00+02:00"
+    },
+    {
+     "minute": 14,
+     "minute_label": "د14",
+     "kind": "د14",
+     "type": "corner",
+     "team": "المصري",
+     "player": "محمد مخلوف",
+     "score": {
+      "home": null,
+      "away": null
+     },
+     "text": "ركلة ركنية للمصري عن طريق محمد مخلوف.",
+     "ts": "2026-12-16T20:16:00+02:00"
+    },
+    {
+     "minute": 23,
+     "minute_label": "د23",
+     "kind": "د23",
+     "type": "goal",
+     "team": "غزل المحلة",
+     "player": "مصطفى أوفا",
+     "score": {
+      "home": null,
+      "away": null
+     },
+     "text": "هدف لغزل المحلة: تبادل كرات سريع ينتهي بانفراد مصطفى أوفا وتسديدة في الشباك بعدما مرت بين قدمي محمد سيحا حارس المصري.",
+     "ts": "2026-12-16T20:25:00+02:00"
+    },
+    {
+     "minute": 26,
+     "minute_label": "د26",
+     "kind": "د26",
+     "type": "corner",
+     "team": "المصري",
+     "player": "عبد الرحيم دغموم",
+     "score": {
+      "home": null,
+      "away": null
+     },
+     "text": "ركلة ركنية أخرى للمصري، هذه المرة عن طريق عبد الرحيم دغموم.",
+     "ts": "2026-12-16T20:28:00+02:00"
     }
    ],
    "pre": {
@@ -139,7 +207,8 @@
      "coach": "خالد جلال"
     }
    },
-   "updated": "2026-12-16T20:11:00+02:00"
+   "updated": "2026-12-16T20:35:19+02:00",
+   "minute": 30
   },
   {
    "id": "m-a3264c3a21",
