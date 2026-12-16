@@ -561,17 +561,18 @@ def p_media(it, kind='16x9'):
         src = 'https://i.ytimg.com/vi/%s/hqdefault.jpg' % it['video_id']
     if src:
         _tag = ''
+        _cap = ''
         if str(src).startswith('/assets/fallback/'):
             _short = plain(it.get('img_credit_short'))
             _url = str(it.get('img_credit_url') or '').strip()
             _lab = 'صورة تعبيرية' if 'تعبيرية' in plain(it.get('img_caption')) else 'صورة أرشيفية'
             if _short and _url.startswith('https://'):
-                _tag = ('<span class="pimg-tag">%s · <a href="%%s" rel="license noopener" '
+                _cap = ('<span class="pimg-cap">%s · <a href="%%s" rel="license noopener" '
                         'target="_blank">%%s</a></span>' % _lab % (e(_url), e(_short)))
             else:
-                _tag = '<span class="pimg-tag">%s</span>' % _lab
+                _cap = '<span class="pimg-cap">%s</span>' % _lab
         return ('<span class="%s"><img src="%s" alt="" loading="lazy" width="800" height="450" '
-                'referrerpolicy="no-referrer">%s</span>' % (cls, e(src), _tag))
+                'referrerpolicy="no-referrer"></span>%s' % (cls, e(src), _cap))
     # بلا صورة: بطاقة تحمل الخبر نفسه — القسم بلونه وأول كلمات العنوان بخطّ كبير.
     _words = ' '.join((it.get('headline') or '').split()[:3])
     return ('<span class="%s pimg--none" data-section="%s"><span class="pimg-c">'
