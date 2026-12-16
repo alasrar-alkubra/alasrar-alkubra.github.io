@@ -196,10 +196,12 @@
    "kind": "place",
    "label": "Kyiv",
    "aliases": [
-    "كييف"
+    "كييف",
+    "أوكرانيا"
    ],
    "frames": [
-    "kyiv-st-andrew"
+    "kyiv-st-andrew",
+    "kyiv-panorama"
    ]
   },
   {
@@ -1243,10 +1245,17 @@
    "label": "lab",
    "aliases": [
     "مختبر",
-    "تحاليل"
+    "تحاليل",
+    "دراسة",
+    "الدراسة",
+    "دراسات",
+    "بحث",
+    "أبحاث",
+    "تجربة سريرية"
    ],
    "frames": [
-    "laboratory-work"
+    "laboratory-work",
+    "lab-research"
    ]
   },
   {
@@ -1616,6 +1625,29 @@
    "frames": [
     "police-car-egypt",
     "police-car-egypt-2"
+   ]
+  },
+  {
+   "kind": "org",
+   "label": "united nations",
+   "aliases": [
+    "الأمم المتحدة",
+    "مجلس الأمن",
+    "الجمعية العامة"
+   ],
+   "frames": [
+    "un-geneva"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Tuna el-Gebel",
+   "aliases": [
+    "تونة الجبل",
+    "طهنا الجبل"
+   ],
+   "frames": [
+    "tuna-el-gebel"
    ]
   }
  ]

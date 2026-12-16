@@ -1,7 +1,7 @@
 {
  "version": 4,
- "generated": "2026-12-14",
- "count": 180,
+ "generated": "2026-12-16",
+ "count": 184,
  "rule": "Accepted: Public domain, CC0, CC BY, CC BY-SA, Unsplash License, Pexels License. Never a photo from a news outlet or a site that does not allow reuse. A rights credit in Arabic prints under any frame whose licence requires attribution.",
  "matching": {
   "place": "the frame place must equal a place the story names",
@@ -7324,6 +7324,167 @@
    "source_sha256": "e320cbe76d2b50b7215e3afafd3af0258d927d5db81e8f54ad28567f13c7b11f",
    "frame_sha256": "f931444c8980155a037347b8017c37beb611684923cbc85b9e876337d3a24470",
    "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Pharmacy_Anwar.jpg/3840px-Pharmacy_Anwar.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
+  },
+  {
+   "id": "lab-research",
+   "file": "lab-research.jpg",
+   "thumb": "lab-research-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "object",
+   "place": null,
+   "country": null,
+   "depicts": "علماء يعملون في مختبر بحثي",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "any",
+   "subjects": [
+    "lab"
+   ],
+   "aliases": [
+    "lab"
+   ],
+   "match_terms": [
+    "دراسة",
+    "الدراسة",
+    "دراسات",
+    "بحث",
+    "أبحاث",
+    "مختبر",
+    "تجربة سريرية"
+   ],
+   "licence": "CC0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+   "licence_note": "https://commons.wikimedia.org/wiki/File%3AA_group_of_scientists_working_in_a_laboratory_Esculab.jpg",
+   "author": "Esculab",
+   "credit_source": "commons-api",
+   "source_file": "https://commons.wikimedia.org/wiki/File%3AA_group_of_scientists_working_in_a_laboratory_Esculab.jpg",
+   "credit_ar": "الصورة: Esculab / ويكيميديا كومنز، ملكية عامة",
+   "verified": "2026-12-16",
+   "verified_how": "Commons API metadata read (CC0); picture viewed before indexing; 16:9 crop to fill, 1200x675",
+   "wide": false,
+   "general_view": false,
+   "wide_view": false,
+   "caption_ar": null
+  },
+  {
+   "id": "un-geneva",
+   "file": "un-geneva.jpg",
+   "thumb": "un-geneva-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "org",
+   "place": null,
+   "country": null,
+   "depicts": "مبنى الأمم المتحدة في جنيف",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "any",
+   "subjects": [
+    "united nations"
+   ],
+   "aliases": [
+    "united nations"
+   ],
+   "match_terms": [
+    "الأمم المتحدة",
+    "مجلس الأمن",
+    "الجمعية العامة"
+   ],
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "licence_note": "https://commons.wikimedia.org/wiki/File%3AUnited_Nations_Building%2C_Geneva%28Ank_Kumar%29_01.jpg",
+   "author": "Ank gsx",
+   "credit_source": "commons-api",
+   "source_file": "https://commons.wikimedia.org/wiki/File%3AUnited_Nations_Building%2C_Geneva%28Ank_Kumar%29_01.jpg",
+   "credit_ar": "الصورة: Ank gsx / ويكيميديا كومنز، CC BY-SA 4.0",
+   "verified": "2026-12-16",
+   "verified_how": "Commons API metadata read (CC BY-SA 4.0); picture viewed before indexing; 16:9 crop to fill, 1200x675",
+   "wide": false,
+   "general_view": false,
+   "wide_view": false,
+   "caption_ar": null
+  },
+  {
+   "id": "tuna-el-gebel",
+   "file": "tuna-el-gebel.jpg",
+   "thumb": "tuna-el-gebel-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "place",
+   "place": "Tuna el-Gebel",
+   "country": "Egypt",
+   "depicts": "مقابر أثرية منحوتة في الصخر بتونة الجبل",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "any",
+   "subjects": [
+    "tuna el-gebel"
+   ],
+   "aliases": [
+    "tuna el-gebel"
+   ],
+   "match_terms": [
+    "تونة الجبل",
+    "طهنا الجبل",
+    "المنيا",
+    "آثار",
+    "مقابر"
+   ],
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "licence_note": "https://commons.wikimedia.org/wiki/File%3ATunaGebelIsidora.jpg",
+   "author": "Roland Unger",
+   "credit_source": "commons-api",
+   "source_file": "https://commons.wikimedia.org/wiki/File%3ATunaGebelIsidora.jpg",
+   "credit_ar": "الصورة: Roland Unger / ويكيميديا كومنز، CC BY-SA 3.0",
+   "verified": "2026-12-16",
+   "verified_how": "Commons API metadata read (CC BY-SA 3.0); picture viewed before indexing; 16:9 crop to fill, 1200x675",
+   "wide": false,
+   "general_view": true,
+   "wide_view": true,
+   "caption_ar": "تونة الجبل بالمنيا، صورة عامة"
+  },
+  {
+   "id": "kyiv-panorama",
+   "file": "kyiv-panorama.jpg",
+   "thumb": "kyiv-panorama-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "place",
+   "place": "Kyiv",
+   "country": "Ukraine",
+   "depicts": "منظر عام لمدينة كييف والنهر",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "any",
+   "subjects": [
+    "kyiv"
+   ],
+   "aliases": [
+    "kyiv"
+   ],
+   "match_terms": [
+    "كييف",
+    "أوكرانيا"
+   ],
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "licence_note": "https://commons.wikimedia.org/wiki/File%3AKyiv_-_Podil_Panorama_-_April_2018.jpg",
+   "author": "Lystopad",
+   "credit_source": "commons-api",
+   "source_file": "https://commons.wikimedia.org/wiki/File%3AKyiv_-_Podil_Panorama_-_April_2018.jpg",
+   "credit_ar": "الصورة: Lystopad / ويكيميديا كومنز، CC BY-SA 4.0",
+   "verified": "2026-12-16",
+   "verified_how": "Commons API metadata read (CC BY-SA 4.0); picture viewed before indexing; 16:9 crop to fill, 1200x675",
+   "wide": false,
+   "general_view": true,
+   "wide_view": true,
+   "caption_ar": "كييف، صورة عامة"
   }
  ],
  "rejected_2026_12_13": {
