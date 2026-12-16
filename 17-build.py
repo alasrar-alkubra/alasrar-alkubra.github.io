@@ -734,6 +734,43 @@ EDIT_STATE = {'state': 'absent', 'applied': [], 'slots': [], 'merged_from': 'inc
 ORPHAN_SLOTS = []
 WRITTEN = set()
 WRITTEN_ITEMS = []  # كل مادة كُتبت لها صفحة في هذا البناء: تُحفظ في الأرشيف فتبقى بعد خروجها من الطبعة
+EMPTY_BODY = []  # صفحات رُفض نشرها لأن متنها كان سيخرج فارغًا
+
+def _pbody_empty(html):
+    """صفحة مادة بلا فقرة واحدة أسوأ من صفحة غائبة: تبدو منشورة."""
+    import re as _re
+    _m = _re.search(r'<div class="pbody">(.*?)</div>', html or '', _re.S)
+    if _m is None:
+        return False
+    return not _re.search(r'<p[ >]', _m.group(1) or '')
+
+def _will_write(it, published=None):
+    """هل ستُكتب لهذه المادة صفحة في هذا البناء؟ نفس شرط حلقة الصفحات."""
+    if it.get('kind') == 'video':
+        return False
+    if not EDITORIAL_ONLY:
+        return True
+    if it.get('edited'):
+        return True
+    _sl = it.get('slug') or ''
+    if published is not None:
+        return _sl in published
+    return bool(_sl) and os.path.exists(os.path.join(DIST, 'news', _sl, 'index.html'))
+
+def guard_probe(items, published=None):
+    """يرشّح المواد التي ستُكتب صفحاتها فعلًا ويعيد التي سيخرج متنها فارغًا. لا يكتب شيئًا."""
+    out = []
+    for it in items:
+        if not _will_write(it, published):
+            continue
+        try:
+            html = R.p_story(it, NOW, [], [], ar_tags(it), '')
+        except Exception as _exc:
+            print('guard probe failed %s: %s' % (it.get('slug'), _exc), file=sys.stderr)
+            continue
+        if _pbody_empty(html):
+            out.append(it)
+    return out
 SECOND_SLOT = set()
 WIRE_FALLBACK = []
 
@@ -1915,6 +1952,13 @@ def main():
     # مكتبة الصور: تعمل فقط إذا كانت الإطارات مرفوعة مع الموقع (لا نُشير إلى ملف غير موجود)
     if os.path.isdir(os.path.join(ROOT, 'assets/lib')) and os.path.exists(os.path.join(ROOT, 'assets/lib/P01.jpg')):
         apply_images([it for it in items + older if it.get('edited')])
+    # حارس المتن الفارغ: على المواد التي ستُكتب صفحاتها فقط، وقبل بناء الواجهة
+    _drop = guard_probe(items)
+    if _drop:
+        for _it in _drop:
+            EMPTY_BODY.append(_it.get('slug') or '')
+            print('EMPTY BODY REFUSED %s' % (_it.get('slug') or ''), file=sys.stderr)
+        items = [x for x in items if x not in _drop]
     shown = [it for it in items if it.get('edited')] or list(items)
     sections = {}
     for it in shown:
@@ -1998,6 +2042,10 @@ def main():
                                  'min_sources': RULES_STATE['min_sources']}}
 
     if check:
+        _probe_drop = guard_probe(items + older)
+        print('guard: would refuse %d of the pages it would write' % len(_probe_drop))
+        for _it in _probe_drop:
+            print('  REFUSE', _it.get('section'), _it.get('slug'), '|', (_it.get('headline') or '')[:60])
         print('source:', wire_file()[0], 'items:', len(items))
         for it in items:
             print(it['dt'].strftime('%m-%d %H:%M'), it['section'], '|', it['headline'][:60], '|', it['source_name'])
@@ -2368,6 +2416,11 @@ def main():
         if _sl_hit:
             it['src_line'] = _sl_hit
         b = R.p_story(it, NOW, rel_items, _most, ar_tags(it), _note)
+        if it['kind'] != 'video' and _pbody_empty(b):
+            if it['slug'] not in EMPTY_BODY:
+                EMPTY_BODY.append(it['slug'])
+            print('EMPTY BODY REFUSED (late) %s' % it['slug'], file=sys.stderr)
+            continue
         # صفحة بلا صورة حقيقية: البطاقة التوضيحية لهذا الخبر إن وُجدت، وإلا فلا صورة
         if not it.get('page_image') and not it.get('image'):
             _ex = explain_for(it)
@@ -2432,6 +2485,7 @@ def main():
               file=sys.stderr)
     # الحالة تُكتب في آخر البناء: نحدّثها هنا بعد أن صارت الصفحات معروفة
     state['orphan_slots'] = list(ORPHAN_SLOTS)
+    state['empty_body_refused'] = list(EMPTY_BODY)
     state['written_count'] = len(WRITTEN)
     # قاعدة دائمة: صفحة نُشرت تبقى. الطبعة تحدّد الواجهة والأقسام، والأرشيف يحدّد ما يوجد.
     try:
@@ -2596,6 +2650,8 @@ def main():
     write('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
     write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /wire-state.json\nDisallow: /wire-version.json\nDisallow: /assets/search-index.json\n\nSitemap: {BASE}/sitemap.xml\n')
     write('wire-state.json', json.dumps(state, ensure_ascii=False))
+    if EMPTY_BODY:
+        print('EMPTY BODY REFUSED (%d): %s' % (len(EMPTY_BODY), ', '.join(EMPTY_BODY)), file=sys.stderr)
     # بصمة صغيرة تقرأها الصفحة كل دقيقة: تغيّر البناء يعرف من هنا، لا من تحميل الحالة كلها
     write('wire-version.json', json.dumps({'built_at': iso(NOW), 'hash': digest,
                                            'items': len(items),
