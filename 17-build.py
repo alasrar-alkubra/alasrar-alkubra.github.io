@@ -1648,7 +1648,9 @@ def apply_images(seq):
             it['image'] = _pk['file']
             it['img_local'] = True
             it['img_library'] = True
-            it['img_caption'] = (_pk.get('cap') or 'صورة تعبيرية') if _pk.get('rep') else 'صورة أرشيفية'
+            # الكابشن مصدره المنتقي: نطبعه زي ما رجع (main 23:29) — «صورة عامة» لإطار
+            # المدينة/المحافظة، «صورة تعبيرية» لإطار الشيء. القالب مابيكتبش كابشن من عنده.
+            it['img_caption'] = (_pk.get('cap') or '').strip()
             _pa = (_pk.get('author') or '').strip()
             _pn = (_pk.get('licence') or '').strip()
             _pu = str(_pk.get('licence_url') or '').strip()
