@@ -1716,12 +1716,50 @@ def save_recent(items):
     return len(rows)
 
 
+
+AR_SEP = '\u066c'
+
+
+def fmt_num_sep(s):
+    """فاصل الآلاف العربي في الأرقام ذات الأربع خانات فأكثر، وقت العرض فقط.
+    السنوات 1900-2100 تبقى كما هي، والأرقام داخل تاريخ أو عشري لا تُلمس."""
+    if not isinstance(s, str) or len(s) < 4:
+        return s
+
+    def _rep(m):
+        run = m.group(0)
+        if len(run) < 4:
+            return run
+        val = int(''.join(chr(ord(c) - 0x0660 + 48) if '\u0660' <= c <= '\u0669' else c for c in run))
+        if len(run) == 4 and 1900 <= val <= 2100:
+            return run
+        out = []
+        for i, ch in enumerate(run):
+            out.append(ch)
+            rem = len(run) - i - 1
+            if rem and rem % 3 == 0:
+                out.append(AR_SEP)
+        return ''.join(out)
+
+    return re.sub(r'(?<![0-9\u0660-\u0669.,:/-])([0-9\u0660-\u0669]{4,})(?![0-9\u0660-\u0669.,:/-])', _rep, s)
+
+
+def _fmt_slot_text(e):
+    for k in ('headline', 'standfirst'):
+        if isinstance(e.get(k), str):
+            e[k] = fmt_num_sep(e[k])
+    if isinstance(e.get('body'), list):
+        e['body'] = [fmt_num_sep(x) if isinstance(x, str) else x for x in e['body']]
+    return e
+
+
 def apply_editorial(items, older):
     """يطبّق الخانات التي يقابلها خبر في هذا البناء فقط، ويترك الباقي كما هو."""
     try:
         slots = load_editorial()
         if not slots:
             return
+        slots = [_fmt_slot_text(e) for e in slots]
         # صفحة بُدّلت بأخرى (slug-aliases.json) لا تُعاد بناؤها من الخانات المحفوظة
         try:
             _al = json.load(open(os.path.join(ROOT, 'content/slug-aliases.json'), encoding='utf-8'))
