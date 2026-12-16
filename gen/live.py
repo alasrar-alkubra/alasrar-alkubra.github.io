@@ -236,7 +236,7 @@ def match_payload(m):
 def render_match(m, now, base, doc_updated=''):
     slug = m.get('id') or m.get('slug') or ''
     title = '%s × %s' % (m.get('home') or '', m.get('away') or '')
-    comp = ' · '.join(x for x in (m.get('comp') or '', m.get('round') or '') if x)
+    comp = ' · '.join(x for x in (m.get('comp') or '', ar_num(m.get('round') or '')) if x)
     ko = _dt(m.get('kickoff'))
     st = str(m.get('status') or 'scheduled')
     live_cls = ' lv-live' if st == 'live' else ''
@@ -269,7 +269,7 @@ def render_match(m, now, base, doc_updated=''):
     pre = m.get('pre') or {}
     _pre_rows = []
     if m.get('round'):
-        _pre_rows.append(('الجولة', m.get('round')))
+        _pre_rows.append(('الجولة', ar_num(m.get('round'))))
     _ch = pre.get('channel') or m.get('channel') or ''
     if _ch and 'لم يُعلن' not in _ch:
         _pre_rows.append(('القناة الناقلة', _ch))
@@ -439,7 +439,7 @@ def _match_row(m, now):
     ko = _dt(m.get('kickoff'))
     when = _clock(ko) if ko else ''
     dayb = _day_badge(ko, now) if ko else ''
-    comp = ' · '.join(x for x in (m.get('comp') or '', m.get('round') or '') if x)
+    comp = ' · '.join(x for x in (m.get('comp') or '', ar_num(m.get('round') or '')) if x)
     badge = '<span class="lv-live">مباشر</span>' if st == 'live' else ''
     score = _score_block(m) if st in ('live', 'ft') else ''
     meta = ' · '.join(x for x in (e(comp), e(dayb), e(when)) if x)
@@ -471,7 +471,7 @@ def _row(m, now, linked):
     st = _st(m)
     ko = _dt(m.get('kickoff'))
     when = _clock(ko) if ko else 'لم يُعلن'
-    comp_round = m.get('round') or ''
+    comp_round = ar_num(m.get('round') or '')
     score = ''
     sc = m.get('score') or {}
     lab = _state_label(m)
@@ -489,11 +489,11 @@ def _row(m, now, linked):
     if _v and _c:
         tail = '%s · %s' % (_v, _c)
     elif _v:
-        tail = '%s · القناة: لم يُعلن' % _v
+        tail = _v
     elif _c:
-        tail = '%s · الملعب: لم يُعلن' % _c
+        tail = _c
     else:
-        tail = 'الملعب والقناة: لم يُعلنا'
+        tail = ''
     meta = ' · '.join(x for x in (e(comp_round), tail) if x)
     main = ('<span class="lv-rc-main"><span class="lv-team">%s × %s</span>'
             '<span class="lv-meta">%s</span></span>') % (e(m.get('home') or ''), e(m.get('away') or ''), meta)
