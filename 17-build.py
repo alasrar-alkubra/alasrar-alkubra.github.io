@@ -727,6 +727,7 @@ def merge_archive(items):
         item.update({'id': sid, 'dt': dt, 'video_id': rec.get('video_id'),
                      'src_blocks': rec.get('src_blocks') or [], 'src_all': rec.get('src_all') or [],
                      'sources': rec.get('sources') or [], 'body': rec.get('body') or [],
+                     'ed_body': rec.get('ed_body') or (rec.get('body') or []),
                      'standfirst': rec.get('standfirst') or '', 'body_chars': rec.get('body_chars') or 0,
                      'image': rec.get('image') or '', 'kind': rec.get('kind') or 'text',
                      'section': rec.get('section') or 'akhbar',
