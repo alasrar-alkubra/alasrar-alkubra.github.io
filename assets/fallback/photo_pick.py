@@ -306,7 +306,15 @@ def pick(entry, used=None):
             # الفريم العام ليس المكان: على خبر يسمّي مكاناً أو محلاً بعينه يُكتب تحته
             # «صورة تعبيرية»، لأن الكريديت وحده لا يمنع القارئ من ظنه المكان نفسه.
             _rep = (s['kind'] == 'object') or bool(f.get('general_view'))
-            _cap = 'صورة تعبيرية' if _rep else f.get('caption_ar')
+            # الصورة العامة للمكان تُعلَّم «صورة عامة» بنصّها، لا «صورة تعبيرية»:
+            # قاعدة أشرف أن صور المحافظات والمدن تظهر معلَّمة «صورة عامة» صراحةً.
+            # كان كل general_view يخرج «صورة تعبيرية»، فما ظهرت «صورة عامة» على الموقع أبداً.
+            if s['kind'] == 'object':
+                _cap = 'صورة تعبيرية'
+            elif f.get('general_view'):
+                _cap = f.get('caption_ar') or 'صورة عامة'
+            else:
+                _cap = f.get('caption_ar')
             return {
                 'action': 'photo',
                 'representative': _rep,
