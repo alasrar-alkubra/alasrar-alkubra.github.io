@@ -569,6 +569,9 @@ EXCLUDE_HEADLINES = (
 UNPUBLISH = set()
 
 
+UNPUBLISH_TARGETS = {}
+
+
 def _load_unpublish():
     p = os.path.join(ROOT, 'content', 'unpublish.json')
     try:
@@ -581,6 +584,10 @@ def _load_unpublish():
         s = str((x.get('slug') if isinstance(x, dict) else x) or '').strip()
         if s:
             out.add(s)
+            if isinstance(x, dict):
+                _t = str(x.get('redirect_to') or '').strip()
+                if _t:
+                    UNPUBLISH_TARGETS[s] = _t
     return out
 
 
@@ -903,6 +910,23 @@ def _merge_edition_parts(raw):
     raw['generated_at'] = newest
     raw['parts'] = parts
     print('edition parts merged: %d file(s), %d rows total' % (len(parts), len(raw['entries'])), file=sys.stderr)
+    # المرجع الرسمي للإصدار (main 17:45): ملف مجمّع صغير على مسار ثابت.
+    # الديسكات تقرا منه، مش من editorial.json (اللي بقى 404).
+    try:
+        _out = {'generated_at': raw.get('generated_at') or '', 'parts': parts,
+                'count': len(raw['entries']),
+                'entries': [{'slot': e.get('slot') or '', 'slug': e.get('slug') or '',
+                             'section': str(e.get('slot') or '').replace('section:', ''),
+                             'headline': e.get('headline') or '',
+                             'dt': str(e.get('dt') or '')} for e in raw['entries']]}
+        os.makedirs(DIST, exist_ok=True)
+        _p = os.path.join(DIST, 'edition.json')
+        with open(_p + '.tmp', 'w', encoding='utf-8') as _fh:
+            _fh.write(json.dumps(_out, ensure_ascii=False))
+        os.replace(_p + '.tmp', _p)
+        print('edition.json written: %d rows' % _out['count'], file=sys.stderr)
+    except Exception as _exc:
+        print('edition.json not written: %r' % _exc, file=sys.stderr)
     return raw
 
 
@@ -2759,6 +2783,22 @@ def main():
     if _cleared:
         print('frame guard: %d pages turned into cards (repeat limit)' % _cleared, file=sys.stderr)
 
+    # ملفات الصفحات القديمة تتمسح قبل الكتابة (main 17:51): صفحة اتشالت من البناء
+    # كان ملفها بيفضل مخدوم من docs للأبد. نبدأ من نظيف.
+    _news_dir = os.path.join(DIST, 'news')
+    _old_pages = 0
+    if os.path.isdir(_news_dir):
+        for _d in os.listdir(_news_dir):
+            _f = os.path.join(_news_dir, _d, 'index.html')
+            if os.path.exists(_f):
+                try:
+                    os.remove(_f)
+                    _old_pages += 1
+                except Exception:
+                    pass
+    if _old_pages:
+        print('news: cleared %d old page file(s) before writing' % _old_pages)
+
     # صفحات المواد
     for it in items + older:
         if (EDITORIAL_ONLY and not it.get('edited') and it.get('kind') != 'video'
@@ -2952,6 +2992,33 @@ def main():
             _an += 1
     if _an:
         print('slug aliases: %d' % _an)
+
+    # السحب لازم يمسح الملف القديم (main 17:51): unpublish بيشيل الصفحة من القوائم
+    # بس، وملفها اللي اتكتب في بناء سابق بيفضل مخدوم من docs. نمسحه قبل التحويلات.
+    _up_del = 0
+    _up_404 = []
+    for _u in UNPUBLISH:
+        _us = str(_u or '').strip().strip('/')
+        if not _us.startswith('news/'):
+            continue
+        _f = os.path.join(DIST, _us, 'index.html')
+        if os.path.exists(_f):
+            try:
+                os.remove(_f)
+                _up_del += 1
+            except Exception:
+                pass
+        _t = UNPUBLISH_TARGETS.get(_u) or UNPUBLISH_TARGETS.get('/' + _us + '/')
+        if _t:
+            _tu = _t if _t.startswith('http') else BASE + (_t if _t.startswith('/') else '/' + _t)
+            write('%s/index.html' % _us, redirect_page(_tu))
+        else:
+            _up_404.append(_us)
+    if _up_del:
+        print('unpublish: removed %d stale page file(s) from docs' % _up_del)
+    if _up_404:
+        print('unpublish: %d withdrawn page(s) answer 404 (no redirect_to): %s'
+              % (len(_up_404), ', '.join(_up_404)))
 
     # روابط شاركناها ولم يبق لها صفحة: تحويل إلى القسم، فلا يقع القارئ على لا شيء
     try:
