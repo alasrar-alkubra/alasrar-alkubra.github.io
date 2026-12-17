@@ -1,11 +1,11 @@
 {
  "payload-redirects-and-ed0940.json": {
-  "fails": 1,
+  "fails": 2,
   "last_error": "older payload refused for: 17-build.py",
   "stale": false
  },
  "payload-refresh-deploy-guard.json": {
-  "fails": 1,
+  "fails": 2,
   "last_error": "older payload refused for: .github/workflows/refresh.yml",
   "stale": false
  }
