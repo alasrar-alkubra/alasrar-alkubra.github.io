@@ -715,6 +715,14 @@ def p_most_item(it):
             % (it['slug'], p_media(it, 'sq'), e(it['headline'])))
 
 
+def pub_time_html(it, svg):
+    """وقت النشر على الصفحة. الصف الذي لا وقت نشر معروف له لا يُعرض بساعة:
+    الساعة المطبوعة كانت وقت بناء، وهي ليست وقت نشر (main 17/12 22:33)."""
+    if it.get('time_real') is False:
+        return '%s<span class="pby-unknown">وقت النشر غير معلوم</span>' % svg
+    return '%s<time datetime="%s">%s — %s</time>' % (svg, iso(it['dt']), day(it['dt']), clock(it['dt']))
+
+
 def p_story(it, now, rel=(), most=(), tags=(), note=''):
     """صفحة الخبر بترتيب القاهرة 24: عنوان، صورة وشريط تعليق، صف توقيع، متن،
     ثم «تابعوا» والكلمات المفتاحية و«مواد متعلقة»، وبجانبها «الأكثر مشاهدة»."""
@@ -739,11 +747,11 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
                    '%s</figcaption></figure>' % (e(it.get('page_image') or it['image']), e(cap or 'رسم توضيحي'), e(sec), capt))
     out.append('<div class="pbyline">'
                '<span class="pby-a">%sهيئة تحرير الأسرار</span>'
-               '<span class="pby-d">%s<time datetime="%s">%s — %s</time></span>'
+               '<span class="pby-d">%s</span>'
                '%s'
                '<button class="pby-b" type="button" data-fav="%s">%sأضف للمفضلة</button>'
                '<button class="pby-b" type="button" data-share>%sشارك</button>'
-               '</div>' % (_svg('pen'), _svg('clock'), iso(it['dt']), day(it['dt']), clock(it['dt']),
+               '</div>' % (_svg('pen'), pub_time_html(it, _svg('clock')),
                            ('<span class="pby-u">آخر تحديث <time datetime="%s">%s</time></span>'
                             % (iso(upd_time(it)), clock(upd_time(it)))) if upd_time(it) else '',
                            it['slug'], _svg('mark'), _svg('share')))
