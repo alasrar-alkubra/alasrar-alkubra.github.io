@@ -1,16 +1,16 @@
 {
- "applied": [
+ "applied": [],
+ "failed": [
   {
-   "payload": "payload-fix-bare-slot.json",
-   "files": [
-    "17-build.py"
-   ],
-   "already": [],
-   "frames": 0
+   "payload": "payload-cards-real-photo-first.json",
+   "error": "older payload refused for: 17-build.py, assets/fallback/photo_pick.py",
+   "fails": 1,
+   "stale": false
   }
  ],
- "failed": [],
  "pruned": [],
- "pending_after": [],
+ "pending_after": [
+  "payload-cards-real-photo-first.json"
+ ],
  "stale": []
 }
