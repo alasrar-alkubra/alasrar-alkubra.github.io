@@ -1,7 +1,7 @@
 {
  "version": 4,
  "generated": "2026-12-17",
- "count": 192,
+ "count": 194,
  "rule": "Accepted: Public domain, CC0, CC BY, CC BY-SA, Unsplash License, Pexels License. Never a photo from a news outlet or a site that does not allow reuse. A rights credit in Arabic prints under any frame whose licence requires attribution.",
  "matching": {
   "place": "the frame place must equal a place the story names",
@@ -7847,6 +7847,100 @@
    "frame_sha256": "792dc37e4c8287afa0ba003fa59a61376a1d2cfb181614193bfddfc2d3b932e9",
    "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Street-veggie-market-1.jpg/1920px-Street-veggie-market-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "bytes_in_repo": 191167
+  },
+  {
+   "id": "station-egypt",
+   "file": "station-egypt.jpg",
+   "thumb": "station-egypt-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "object",
+   "place": null,
+   "country": "Egypt",
+   "depicts": "قطارات مصرية واقفة على رصيف محطة، وسقف حديدي زجاجي فوقها",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "transport",
+   "subjects": [
+    "railway station"
+   ],
+   "aliases": [
+    "railway station egypt",
+    "train station"
+   ],
+   "match_terms": [
+    "قطار",
+    "القطار",
+    "القطارات",
+    "سكة حديد",
+    "محطة قطار",
+    "محطة مصر",
+    "السكك الحديدية"
+   ],
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "licence_note": "https://commons.wikimedia.org/wiki/File:Egyptian_Railways.jpg",
+   "author": "Marwa elchazly",
+   "credit_source": "commons-api",
+   "source_file": "https://commons.wikimedia.org/wiki/File:Egyptian_Railways.jpg",
+   "credit_ar": "الصورة: Marwa elchazly / ويكيميديا كومنز، CC BY-SA 4.0",
+   "verified": "2026-12-17",
+   "verified_how": "Commons API metadata read (CC BY-SA 4.0); author from Artist field; picture viewed before indexing; 16:9 crop to fill, 1200x675; no black bars",
+   "wide": false,
+   "general_view": false,
+   "wide_view": false,
+   "caption_ar": null,
+   "source_sha256": "c4918bbd558c752cd06585cee7437ee54ac943f2c30e810b02845d779038ec68",
+   "frame_sha256": "72b9db549e0b9bbd6760c7ab816a417ae7a631bcd06b6ae2907ff6b9ad5bd2b5",
+   "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Egyptian_Railways.jpg/1920px-Egyptian_Railways.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "bytes_in_repo": 183030
+  },
+  {
+   "id": "aswan-station",
+   "file": "aswan-station.jpg",
+   "thumb": "aswan-station-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "object",
+   "place": null,
+   "country": "Egypt",
+   "depicts": "واجهة محطة قطار أسوان وناس يعبرون أمامها",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "transport",
+   "subjects": [
+    "railway station"
+   ],
+   "aliases": [
+    "railway station egypt",
+    "train station"
+   ],
+   "match_terms": [
+    "قطار",
+    "القطارات",
+    "محطة قطار",
+    "سكة حديد",
+    "السكك الحديدية"
+   ],
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "licence_note": "https://commons.wikimedia.org/wiki/File:Aswan_Railway_station_(Egypt).jpg",
+   "author": "Petar Milošević",
+   "credit_source": "commons-api",
+   "source_file": "https://commons.wikimedia.org/wiki/File:Aswan_Railway_station_(Egypt).jpg",
+   "credit_ar": "الصورة: Petar Milošević / ويكيميديا كومنز، CC BY-SA 4.0",
+   "verified": "2026-12-17",
+   "verified_how": "Commons API metadata read (CC BY-SA 4.0); author from Artist field; picture viewed before indexing; 16:9 crop to fill, 1200x675; no black bars",
+   "wide": false,
+   "general_view": false,
+   "wide_view": false,
+   "caption_ar": null,
+   "source_sha256": "a14bc7a3a2d68effbcb1a7fb27ed65396964b0d875619d517a66438f18957b6b",
+   "frame_sha256": "54ba6e6fa98fee89f080498f11db02b2efa151ee62a4cb6b7f2e4af2e1dcae28",
+   "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Aswan_Railway_station_%28Egypt%29.jpg/1920px-Aswan_Railway_station_%28Egypt%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "bytes_in_repo": 143239
   }
  ],
  "rejected_2026_12_13": {
