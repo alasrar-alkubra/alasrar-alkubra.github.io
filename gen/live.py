@@ -562,6 +562,49 @@ INDEX_REFRESH_JS = """
 </script>
 """
 
+def _fixture_rows(root):
+    """مواعيد الأسبوع من content/fixtures.json: تُعرض في «المواعيد» ولا تُنشئ صفحات ماتش."""
+    doc = load(os.path.join(root, 'content/fixtures.json'))
+    rows = []
+    for m in doc.get('matches') or []:
+        date = str(m.get('date') or '').strip()
+        t = str(m.get('time_cairo') or '').strip()
+        home = str(m.get('home') or '').strip()
+        away = str(m.get('away') or '').strip()
+        if not (len(date) == 10 and date[4] == '-' and t and home and away):
+            continue
+        if str(m.get('status') or '').strip().lower() not in ('upcoming', 'scheduled', ''):
+            continue
+        rows.append({'id': '', 'comp': m.get('competition') or 'ماتشات',
+                     'round': m.get('round') or '', 'home': home, 'away': away,
+                     'kickoff': '%sT%s:00+02:00' % (date, t[:5]),
+                     'venue': m.get('venue') or '', 'channel': m.get('channel') or '',
+                     'status': 'scheduled', 'score': {}, 'live': False,
+                     'video': None, 'updates': [], 'from_fixtures': True})
+    return rows
+
+
+def _merge_fixtures(root, ms, now, days=7):
+    """مواعيد ١٧→٢٤ (main 17:50): سحب fixtures.json تتجمع على مواعيد live.json بلا تكرار وبلا صفحات جديدة."""
+    seen = set()
+    for m in ms:
+        ko = _dt(m.get('kickoff'))
+        seen.add((str(m.get('home') or '').strip(), str(m.get('away') or '').strip(),
+                  ko.date().isoformat() if ko else ''))
+    horizon = now.date() + datetime.timedelta(days=days)
+    for m in _fixture_rows(root):
+        ko = _dt(m.get('kickoff'))
+        if not ko or ko.date() < now.date() or ko.date() > horizon:
+            continue
+        key = (m['home'], m['away'], ko.date().isoformat())
+        if key in seen:
+            continue
+        seen.add(key)
+        ms.append(m)
+    ms.sort(key=lambda x: _dt(x.get('kickoff')) or now)
+    return ms
+
+
 def render_index(doc, now, base):
     ms = doc.get('matches') or []
     live = [m for m in ms if _is_live(_st(m))]
@@ -639,6 +682,8 @@ def render_all(root, dist, base, now=None):
     """يكتب /live/ و/live/<id>/ و/live/<id>/live.json تحت مجلد البناء."""
     now = now or datetime.datetime.now(TZ)
     doc = load(os.path.join(root, 'content/live.json'))
+    # المواعيد ١٧→٢٤: سحب fixtures.json تُضاف للعرض وحده (بلا صفحات ماتش جديدة)
+    doc['matches'] = _merge_fixtures(root, doc.get('matches') or [], now)
     out = os.path.join(dist, 'live')
     os.makedirs(out, exist_ok=True)
     written = []
