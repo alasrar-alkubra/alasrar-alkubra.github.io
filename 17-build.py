@@ -3024,10 +3024,16 @@ def main():
     # روابط قديمة: تحويل دائم إلى الرابط الثابت للخبر
     written = {it['slug'] for it in items + older
                if (not EDITORIAL_ONLY) or it.get('edited') or it.get('kind') == 'video'}
+    # صفحات الأرشيف بترجع لـdocs بعد البناء من الـworkflow: الخانة اللي صفحتها في الأرشيف
+    # مش معلّقة، وصفحتها مش ناقصة — الفحص القديم كان يعلنها عطل كل بناء.
+    try:
+        _arch_slugs = {(_r.get('slug') or '') for _r in (load_archive() or {}).values()}
+    except Exception:
+        _arch_slugs = set()
     # خانة طُبّقت في بناء سابق وما زالت بلا صفحة: عطل صامت يُقال في التقرير
     for _e in _prev_slots:
         _sl = str(_e.get('slug') or '')
-        if not _sl or _sl in WRITTEN:
+        if not _sl or _sl in WRITTEN or _sl in _arch_slugs:
             continue
         _sec = str(_e.get('section') or '')
         if not _sec and str(_e.get('slot') or '').startswith('section:'):
@@ -3308,7 +3314,8 @@ def main():
         _ed_slugs = [str(e.get('slug') or '').strip() for e in _ed_rows
                      if e.get('slot') and str(e.get('slug') or '').strip()]
         _ed_missing = [x for x in _ed_slugs
-                       if not os.path.exists(os.path.join(DIST, 'news', x, 'index.html'))]
+                       if x not in _arch_slugs
+                       and not os.path.exists(os.path.join(DIST, 'news', x, 'index.html'))]
         state['editorial_rows'] = len(_ed_slugs)
         state['editorial_pages'] = len(_ed_slugs) - len(_ed_missing)
         state['editorial_state'] = EDIT_STATE.get('state')
