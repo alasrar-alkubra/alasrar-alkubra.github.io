@@ -121,30 +121,6 @@ jobs:
           json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False)
           print('edition.json built_at=%s' % d['built_at'])
           PYSTAMP
-      # الفهرسة (main 17/12 23:53): خاصية Search Console الموثقة هي github.io، وخريطة
-      # الموقع كانت كلها روابط pages.dev — نطاق مختلف عن الخاصية، فجوجل بيرفضها.
-      # الخريطة وrobots على github.io، وcanonical بيفضل pages.dev زي ما هو.
-      - name: Point sitemap and robots at the indexed host
-        run: |
-          python3 - <<'PYSEO'
-          import pathlib, re
-          host = 'https://alasrar-alkubra.github.io'
-          old = 'https://alasrar-alkubra.pages.dev'
-          sm = pathlib.Path('docs/sitemap.xml')
-          if sm.exists():
-              t = sm.read_text(encoding='utf-8')
-              n = t.count(old)
-              if n:
-                  sm.write_text(t.replace(old, host), encoding='utf-8')
-              print('sitemap: %d loc(s) -> %s' % (n, host))
-          rb = pathlib.Path('docs/robots.txt')
-          if rb.exists():
-              t = rb.read_text(encoding='utf-8')
-              t2 = re.sub(r'(?m)^Sitemap: .*$', 'Sitemap: %s/sitemap.xml' % host, t)
-              if t2 != t:
-                  rb.write_text(t2, encoding='utf-8')
-              print('robots: sitemap -> %s/sitemap.xml' % host)
-          PYSEO
       # حارس الصفحات: صفحة كانت منشورة في docs وما اتبنتش في البناء ده ترجع من الكوميت
       # السابق، فلا يقع القارئ على 404 (main 17:12). صفحات السحب (unpublish) مستثناة.
       - name: Restore published pages the build did not write
