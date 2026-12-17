@@ -1857,12 +1857,30 @@ def save_recent(items):
             if (r.get('headline') or '').strip() in _titles:
                 continue
             keep[r['slug']] = r
+    # وقت النشر الأصلي لا يتقدّم مع إعادة البناء: صف موجود قبل كده يفضل بتوقيته (main 17 Dec 04:24)
+    _prev_dt = {}
+    for _r in load_recent():
+        _pdt = D.pub_dt(_r.get('dt'))
+        if _pdt is None:
+            continue
+        for _k in ((_r.get('slug') or ''), (_r.get('source_url') or ''),
+                   re.sub(r'\W+', '', (_r.get('headline') or _r.get('title') or ''))[:60]):
+            if _k and _k not in _prev_dt:
+                _prev_dt[_k] = _pdt
     for it in items:
         sl = it.get('slug')
         if not sl or (NOW - it['dt']).total_seconds() > RECENT_MIN * 60:
             continue
+        _dtw = it['dt']
+        for _k in (sl, (it.get('source_url') or ''),
+                   re.sub(r'\W+', '', (it.get('headline') or ''))[:60]):
+            _old = _prev_dt.get(_k) if _k else None
+            if _old is not None:
+                if _old < _dtw:
+                    _dtw = _old
+                break
         keep[sl] = {'slug': sl, 'section': it.get('section'), 'headline': it.get('headline'),
-                    'standfirst': it.get('standfirst') or '', 'dt': iso(it['dt']),
+                    'standfirst': it.get('standfirst') or '', 'dt': iso(_dtw),
                     'source_name': it.get('source_name') or '', 'source_url': it.get('source_url') or '',
                     'body': (it.get('body') or [])[:8], 'body_chars': it.get('body_chars') or 0,
                     'image': it.get('image') if str(it.get('image') or '').startswith('http') else ''}
