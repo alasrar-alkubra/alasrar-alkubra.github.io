@@ -1725,6 +1725,30 @@
    "frames": [
     "microbus-alexandria"
    ]
+  },
+  {
+   "kind": "object",
+   "label": "felucca",
+   "aliases": [
+    "فلوكة",
+    "فلوك",
+    "فلوكات",
+    "مركب شراعي"
+   ],
+   "frames": [
+    "felucca-nile"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "Nile river scene",
+   "aliases": [
+    "النيل",
+    "نهر النيل"
+   ],
+   "frames": [
+    "felucca-nile"
+   ]
   }
  ]
 }

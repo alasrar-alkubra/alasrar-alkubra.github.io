@@ -1,7 +1,7 @@
 {
  "version": 4,
  "generated": "2026-12-17",
- "count": 190,
+ "count": 191,
  "rule": "Accepted: Public domain, CC0, CC BY, CC BY-SA, Unsplash License, Pexels License. Never a photo from a news outlet or a site that does not allow reuse. A rights credit in Arabic prints under any frame whose licence requires attribution.",
  "matching": {
   "place": "the frame place must equal a place the story names",
@@ -7753,6 +7753,52 @@
    "frame_sha256": "44559f437401f19818e28cfa74b53b9813c6662803f3c2ed3b1b44d28e4c78af",
    "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Microbus_of_Alexandria.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "bytes_in_repo": 155001
+  },
+  {
+   "id": "felucca-nile",
+   "file": "felucca-nile.jpg",
+   "thumb": "felucca-nile-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "object",
+   "place": null,
+   "country": "Egypt",
+   "depicts": "فلوكات شراعية على النيل في القاهرة، ومباني المدينة في الخلفية",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "any",
+   "subjects": [
+    "felucca",
+    "nile"
+   ],
+   "aliases": [
+    "felucca",
+    "nile boat"
+   ],
+   "match_terms": [
+    "فلوكة",
+    "فلوك",
+    "النيل",
+    "نهر النيل",
+    "مركب شراعي"
+   ],
+   "licence": "CC BY-SA 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "licence_note": "https://commons.wikimedia.org/wiki/File:FELUCCA_NILE_TRIP_(2).jpg",
+   "author": "Myousry6666",
+   "credit_source": "commons-api",
+   "source_file": "https://commons.wikimedia.org/wiki/File:FELUCCA_NILE_TRIP_(2).jpg",
+   "credit_ar": "الصورة: Myousry6666 / ويكيميديا كومنز، CC BY-SA 4.0",
+   "verified": "2026-12-17",
+   "verified_how": "Commons API metadata read (CC BY-SA 4.0); author from Artist field; picture viewed before indexing; 16:9 crop to fill, 1200x675; no black bars",
+   "wide": false,
+   "general_view": false,
+   "wide_view": false,
+   "caption_ar": null,
+   "source_sha256": "a3f49fbb53f4e8eaaef1ab04e8495eb9eac8dcaddcdd71afb8c4abba39cba4c1",
+   "frame_sha256": "12104c9f2bc01adb9e91f5764aed93fba6408ad5657d9506765218f11898aae3",
+   "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/FELUCCA_NILE_TRIP_%282%29.jpg/1920px-FELUCCA_NILE_TRIP_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
   }
  ],
  "rejected_2026_12_13": {
