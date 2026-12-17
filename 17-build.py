@@ -1871,6 +1871,9 @@ def save_recent(items):
         sl = it.get('slug')
         if not sl or (NOW - it['dt']).total_seconds() > RECENT_MIN * 60:
             continue
+        # صف الطبعة/الأرشيف مش خبرًا جديدًا: توقيته وقت البناء، فلا يدخل نافذة الواير (main 17 Dec 04:24)
+        if it.get('time_real') is False:
+            continue
         _dtw = it['dt']
         for _k in (sl, (it.get('source_url') or ''),
                    re.sub(r'\W+', '', (it.get('headline') or ''))[:60]):
