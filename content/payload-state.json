@@ -1,7 +1,7 @@
 {
  "livepay17.json": {
-  "fails": 2,
+  "fails": 3,
   "last_error": "older payload refused for: content/editorial-state.json",
-  "stale": false
+  "stale": true
  }
 }

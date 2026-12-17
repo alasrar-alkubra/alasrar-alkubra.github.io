@@ -4,13 +4,15 @@
   {
    "payload": "livepay17.json",
    "error": "older payload refused for: content/editorial-state.json",
-   "fails": 2,
-   "stale": false
+   "fails": 3,
+   "stale": true
   }
  ],
  "pruned": [],
  "pending_after": [
   "livepay17.json"
  ],
- "stale": []
+ "stale": [
+  "livepay17.json"
+ ]
 }
