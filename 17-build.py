@@ -3301,6 +3301,10 @@ def main():
             if _edf_dt.tzinfo is None:
                 _edf_dt = _edf_dt.replace(tzinfo=D.TZ)
         _ed_rows = _edf.get('entries') or []
+        # المؤشر يقيس الطبعة المنشورة فعلاً (الملف الأساس + ملفات content/ed معاً)،
+        # لا الملف الأساس وحده: صفوف الأجزاء كانت تُحسب ناقصة.
+        if ED_MERGED.get('entries'):
+            _ed_rows = ED_MERGED['entries']
         _ed_slugs = [str(e.get('slug') or '').strip() for e in _ed_rows
                      if e.get('slot') and str(e.get('slug') or '').strip()]
         _ed_missing = [x for x in _ed_slugs
