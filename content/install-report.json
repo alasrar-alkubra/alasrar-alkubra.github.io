@@ -1,17 +1,23 @@
 {
- "applied": [
+ "applied": [],
+ "failed": [
   {
-   "payload": "payload-cards-real-photo-first.json",
-   "files": [
-    "17-build.py",
-    "assets/fallback/photo_pick.py"
-   ],
-   "already": [],
-   "frames": 0
+   "payload": "payload-redirects-and-ed0940.json",
+   "error": "older payload refused for: 17-build.py",
+   "fails": 1,
+   "stale": false
+  },
+  {
+   "payload": "payload-refresh-deploy-guard.json",
+   "error": "older payload refused for: .github/workflows/refresh.yml",
+   "fails": 1,
+   "stale": false
   }
  ],
- "failed": [],
  "pruned": [],
- "pending_after": [],
+ "pending_after": [
+  "payload-redirects-and-ed0940.json",
+  "payload-refresh-deploy-guard.json"
+ ],
  "stale": []
 }
