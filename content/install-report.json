@@ -1,17 +1,18 @@
 {
- "applied": [],
- "failed": [
+ "applied": [
   {
    "payload": "payload-section-inherit.json",
-   "error": "older payload refused for: 17-build.py",
-   "fails": 1,
-   "stale": false
+   "files": [
+    "17-build.py"
+   ],
+   "already": [],
+   "frames": 0
   }
  ],
+ "failed": [],
  "pruned": [],
  "pending_after": [
-  "payload-redirects-and-ed0940.json",
-  "payload-section-inherit.json"
+  "payload-redirects-and-ed0940.json"
  ],
  "stale": [
   "payload-redirects-and-ed0940.json",

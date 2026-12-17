@@ -2107,6 +2107,25 @@ def apply_editorial(items, older):
                 if not _sec0 and slot in SEC_NAME:
                     # خانة باسم القسم وحده (siyasa / iqtisad / alami …): القسم هو اسم الخانة
                     _sec0 = slot
+                if not _sec0:
+                    # خانة غير قسمية (front مثلاً) لخبر خرج من نافذة الموجة: القسم من الأرشيف
+                    # بنفس السلاگ، وإلا يسقط الصف بصمت ويبقى العنوان القديم على الصفحة
+                    # (main 17/12 10:50 — تحديث تشيناكوري).
+                    try:
+                        _arc0 = load_archive()
+                        _r0 = _arc0.get(slug) if isinstance(_arc0, dict) else None
+                        if not _r0 and isinstance(_arc0, dict):
+                            for _c in _arc0.values():
+                                if (_c.get('slug') or '') == slug:
+                                    _r0 = _c
+                                    break
+                        if _r0:
+                            _sec0 = str(_r0.get('section') or '').strip()
+                    except Exception:
+                        pass
+                if not _sec0:
+                    _sec0 = 'akhbar'
+                    print('row without a section, filed under akhbar: %s' % slug, file=sys.stderr)
                 if _hl0 and _bp0 and _sec0:
                     _it0 = {'id': 'e' + hashlib.sha1(slug.encode('utf-8')).hexdigest()[:8],
                             'slug': slug, 'section': _sec0, 'headline': _hl0,
