@@ -2,7 +2,7 @@
 """يبني موقع الأسرار للأنباء: HTML ثابت، بلا أطر عمل.
 التشغيل:  python3 build.py [--check]
 """
-import json, os, sys, re, glob, shutil, datetime, urllib.parse, hashlib, time
+import json, os, sys, re, glob, shutil, tempfile, datetime, urllib.parse, hashlib, time
 
 
 def _plain_credit(s):
@@ -2276,10 +2276,49 @@ def redirect_page(target):
             % (target, target, target, target))
 
 
+# كل صفحة تحويل نكتبها في هذا البناء: سلاگ قديم -> الصفحة الحالية.
+# تُصدَّر في docs/_redirects حتى يردّ السيرفر 301 بدل صفحة تحويل HTML (main 17/12 09:31).
+REDIRECT_MAP = {}
+
+
 def write(path, text):
     full = os.path.join(DIST, path.lstrip('/'))
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, 'w', encoding='utf-8').write(text)
+    try:
+        _p = str(path or '').strip('/')
+        if _p.startswith('news/') and _p.endswith('/index.html') and 'http-equiv="refresh"' in text:
+            _slug = _p[len('news/'):-len('/index.html')]
+            _m = re.search(r'content="0;url=([^"]+)"', text)
+            _tgt = (_m.group(1) or '').strip() if _m else ''
+            if _slug and _tgt and ('/news/%s/' % _slug) not in _tgt:
+                REDIRECT_MAP.setdefault(_slug, _tgt)
+    except Exception:
+        pass
+
+
+def write_redirects_file():
+    """جدول التحويلات الثابت لـCloudflare Pages: سلاگ قديم -> الصفحة الحالية، 301."""
+    try:
+        lines = ['# 17-build.py — old slugs 301 to the current page']
+        n = 0
+        for _slug in sorted(REDIRECT_MAP):
+            _tgt = REDIRECT_MAP[_slug]
+            if not _tgt:
+                continue
+            if _tgt.startswith(BASE):
+                _tgt = _tgt[len(BASE):] or '/'
+            if not _tgt.startswith('/'):
+                continue
+            lines.append('/news/%s/ %s 301' % (_slug, _tgt))
+            n += 1
+        lines.append('')
+        write('_redirects', '\n'.join(lines))
+        print('_redirects: %d rule(s)' % n, file=sys.stderr)
+        if n > 1900:
+            print('_redirects: WARNING over the 2000 static-rule limit', file=sys.stderr)
+    except Exception as _ex:
+        print('_redirects skipped: %s' % _ex, file=sys.stderr)
 
 
 
@@ -2537,6 +2576,19 @@ def main():
             print(it['dt'].strftime('%m-%d %H:%M'), it['section'], '|', it['headline'][:60], '|', it['source_name'])
         print('counts', counts, 'fresh', len(fresh))
         return
+    # صفحات منشورة موجودة قبل البناء: تُحفظ جانبًا وتُعاد بعد البناء إن لم تُكتب في هذا البناء.
+    # أي مشغّل يبني من المصدر (ومنهم Cloudflare Pages) كان يمسح docs ثم يبني، فصفحة خرجت من
+    # نافذة الموجة تختفي وتصير 404 لحد ما تشغيل GitHub يرجّعها — ومن هنا تقلب الصفحتين
+    # بين 200 و404 (main 17/12 09:37).
+    _prev_news = None
+    try:
+        _pnews = os.path.join(DIST, 'news')
+        if os.path.isdir(_pnews):
+            _prev_news = tempfile.mkdtemp(prefix='alasrar-prevnews-')
+            shutil.copytree(_pnews, os.path.join(_prev_news, 'news'))
+    except Exception as _ex:
+        _prev_news = None
+        print('prev-news snapshot skipped: %s' % _ex, file=sys.stderr)
     if os.path.isdir(DIST):
         shutil.rmtree(DIST)
     for d in ('assets', 'assets/fonts'):
@@ -3107,6 +3159,26 @@ def main():
         state['archived_from_edition'] = -1
         print('archive of published pages failed: %s' % _exc, file=sys.stderr)
     # ما نُشر ولم يبق له أثر: يُقال في التقرير ولا يوقف البناء
+    # إعادة الصفحات اللي كانت موجودة قبل البناء ولم تُكتب الآن (ما عدا المسحوبة بقرار المالك)
+    if _prev_news:
+        _restored = 0
+        _psrc = os.path.join(_prev_news, 'news')
+        try:
+            for _d in sorted(os.listdir(_psrc)):
+                _f = os.path.join(_psrc, _d, 'index.html')
+                if not os.path.isfile(_f) or ('news/' + _d) in UNPUBLISH:
+                    continue
+                _dst = os.path.join(_news_dir, _d, 'index.html')
+                if os.path.exists(_dst):
+                    continue
+                os.makedirs(os.path.dirname(_dst), exist_ok=True)
+                shutil.copy(_f, _dst)
+                _restored += 1
+        except Exception as _ex:
+            print('prev-news restore skipped: %s' % _ex, file=sys.stderr)
+        shutil.rmtree(_prev_news, ignore_errors=True)
+        print('news: %d page(s) restored from the previous build (no 404)' % _restored, file=sys.stderr)
+
     if PUBLISHED_SLUGS:
         _arc_slugs = {(_r.get('slug') or '') for _r in load_archive().values()}
         _miss = [_s for _s in PUBLISHED_SLUGS if _s not in WRITTEN and _s not in _arc_slugs
@@ -3250,6 +3322,8 @@ def main():
             print('headline redirects: %d old slug(s) go to the current page' % _moved, file=sys.stderr)
     except Exception as _ex:
         print('headline redirects skipped: %s' % _ex, file=sys.stderr)
+
+    write_redirects_file()
 
     if _before_pages:
         _stale = [d for d in sorted(_before_pages)

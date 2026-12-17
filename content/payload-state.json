@@ -9,11 +9,6 @@
   "last_error": "older payload refused for: .github/workflows/refresh.yml",
   "stale": true
  },
- "payload-build-only-keep-pages.json": {
-  "fails": 1,
-  "last_error": "older payload refused for: 17-build.py",
-  "stale": false
- },
  "payload-keep-pages-and-redirects.json": {
   "fails": 1,
   "last_error": "older payload refused for: 17-build.py, .github/workflows/refresh.yml",
