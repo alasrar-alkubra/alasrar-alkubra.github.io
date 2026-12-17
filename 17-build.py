@@ -3555,6 +3555,8 @@ def main():
                  for p, d, c, pr in urls)
     write('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
     write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /wire-state.json\nDisallow: /wire-version.json\nDisallow: /assets/search-index.json\n\nSitemap: {BASE}/sitemap.xml\n')
+    # توثيق Search Console لـpages.dev (main 18/12 01:40): ملف تحقق في الجذر
+    write('googlef9f3ecbd3e398a5f.html', 'google-site-verification: googlef9f3ecbd3e398a5f.html\n')
     # حالة طوابير التثبيت: حِمل فشل ثلاث تشغيلات يظهر في التقرير كسطر واضح (قرار المالك 16/12)
     try:
         _rep = json.load(open(os.path.join(ROOT, 'content/install-report.json'), encoding='utf-8'))
