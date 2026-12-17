@@ -143,59 +143,90 @@ jobs:
           echo "restored $n published page(s) from the previous commit"
       # مجلد docs/ هو ناتج البناء: يُحفظ في الريبو بعد كل بناء حتى تخدم Pages
       # نسخة محدّثة، ولا يبقى في الريبو بناء قديم (قرار المالك 16/12).
-      - name: Keep the built site in the repo
+      - name: Set up the publication guard
+        shell: bash
         run: |
-          # حارس الملفات: مفيش كوميت لملف حالة تالف أو فيه علامات تعارض جيت
-          python3 - <<'PYGUARD'
-          import json, os, sys
-          bad = []
-          for d in ('content', 'docs'):
-              if not os.path.isdir(d):
-                  continue
-              for n in sorted(os.listdir(d)):
-                  if not n.endswith('.json'):
-                      continue
-                  fp = os.path.join(d, n)
-                  if not os.path.isfile(fp):
-                      continue
+          cat > "$RUNNER_TEMP/asrar-validate-publish.py" <<'PYGUARD'
+          import json
+          import re
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          root=Path('docs')
+          separator=re.compile(rb'(?m)^={7}\r?$')
+          try:
+              errors=[]
+              if subprocess.check_output(['git', 'ls-files', '-u']):
+                  errors.append('The Git index still contains unmerged paths.')
+              for path in (root/'index.html', root/'wire-version.json', root/'wire-state.json'):
+                  if not path.is_file():
+                      errors.append(f'Missing required publication file: {path}')
+              for path in sorted(root.rglob('*')):
+                  if path.is_symlink():
+                      errors.append(f'Symlink is not allowed in the publication: {path}')
+                  elif path.is_file():
+                      data=path.read_bytes()
+                      if b'<'*7 in data or b'>'*7 in data or separator.search(data):
+                          errors.append(f'Git conflict markers in publication file: {path}')
+              for path in sorted([*root.glob('*.json'), *Path('content').glob('*.json')]):
                   try:
-                      raw = open(fp, encoding='utf-8').read()
-                  except Exception:
-                      continue
-                  if '<<<<<<<' in raw or '>>>>>>>' in raw:
-                      bad.append((fp, 'git conflict markers'))
-                      continue
-                  if not raw.strip():
-                      bad.append((fp, 'empty state file'))
-                      continue
-                  try:
-                      json.loads(raw)
-                  except Exception as exc:
-                      bad.append((fp, 'invalid json: %r' % (repr(exc)[:60],)))
-          if bad:
-              print('REFUSING TO COMMIT - invalid state files:', file=sys.stderr)
-              for fp, why in bad:
-                  print('  %s: %s' % (fp, why), file=sys.stderr)
+                      data=path.read_bytes()
+                      if b'<'*7 in data or b'>'*7 in data or separator.search(data):
+                          errors.append(f'Git conflict markers in state file: {path}')
+                      else:
+                          json.loads(data)
+                  except (ValueError, OSError) as e:
+                      errors.append(f'State file is missing or invalid JSON: {path} ({type(e).__name__})')
+              if errors:
+                  print('REFUSING TO PUBLISH: site validation failed', file=sys.stderr)
+                  for msg in dict.fromkeys(errors):
+                      print(msg, file=sys.stderr)
+                  sys.exit(1)
+          except (OSError, subprocess.SubprocessError) as e:
+              print(f'REFUSING TO PUBLISH: validation could not read the snapshot ({type(e).__name__})', file=sys.stderr)
               sys.exit(1)
-          print('state files ok')
+          print('Publication guard passed: no Git conflict markers or unmerged paths.')
           PYGUARD
-          git config user.name "alasrar-alkubra"
-          git config user.email "alasrar-alkubra@users.noreply.github.com"
-          git add -- docs || true
-          # مفيش كوميت docs لو الواير نفسه مااتغيرش (main 18:54): البناء بيعيد كتابة
-          # كل صفحة بختم وقت جديد، فـmain كان بيتحرك كل ٥ دقايق وده اللي بيخلي
-          # رفع الإصدارات من المتصفح يضيع (الصفحة على HEAD قديم).
-          NEWH=$(python3 -c "import json;print(json.load(open('docs/wire-state.json')).get('hash',''))" 2>/dev/null || echo "")
-          OLDH=$(git show HEAD:docs/wire-state.json 2>/dev/null | python3 -c "import sys,json;print(json.load(sys.stdin).get('hash',''))" 2>/dev/null || echo "")
-          if git diff --cached --quiet; then
-            echo "docs unchanged"
-          else
-            git commit -m "docs: keep the built site in the repo" -- docs
-            for i in 1 2 3; do
-              if git push; then echo "docs pushed"; break; fi
-              sleep 5; git pull --rebase --autostash || true
-            done
+      - name: Keep the built site in the repo
+        shell: bash
+        run: |
+          set -euo pipefail
+          validate="$RUNNER_TEMP/asrar-validate-publish.py"
+          python3 "$validate"
+          git config user.name 'alasrar-alkubra'
+          git config user.email 'alasrar-alkubra@users.noreply.github.com'
+          git add -- docs
+          if git diff --cached --quiet -- docs; then
+            echo 'docs unchanged'
+            exit 0
           fi
+          git commit -m 'docs: keep the built site in the repo' -- docs
+          push_log=$(mktemp)
+          for attempt in 1 2; do
+            python3 "$validate"
+            if git push origin HEAD:main > "$push_log" 2>&1; then
+              cat "$push_log"
+              echo 'docs pushed'
+              exit 0
+            fi
+            cat "$push_log" >&2
+            if (( attempt == 2 )); then
+              echo 'REFUSING TO PUBLISH: the snapshot push failed again after one rebase.' >&2
+              exit 1
+            fi
+            if ! grep -Eq '\[rejected\].*\((fetch first|non-fast-forward)\)' "$push_log"; then
+              echo 'REFUSING TO PUBLISH: repository push failed for a reason other than branch divergence.' >&2
+              exit 1
+            fi
+            if ! git pull --rebase --autostash origin main; then
+              if ! git rebase --abort; then
+                echo 'Rebase cleanup failed or no rebase remained to abort.' >&2
+              fi
+              echo 'REFUSING TO PUBLISH: repository rebase failed; the previous deployment is untouched.' >&2
+              exit 1
+            fi
+          done
       - name: Remove the frames that did not show what they claimed
         run: |
           changed=0
@@ -262,6 +293,9 @@ jobs:
           fi
       # الفحص مايقفلش النشر: لو مقدرناش نقرا الهاش (ملف فاضي، رد مش 200، شبكة)
       # ننشر ونسجّل تحذير - مرآة قديمة أسوأ من نشر زيادة (قرار المالك 16/12 15:33).
+      - name: Validate the final Pages artifact after repository writes
+        shell: bash
+        run: python3 "$RUNNER_TEMP/asrar-validate-publish.py"
       - name: Deploy only when the wire changed
         id: diff
         run: |
