@@ -3215,6 +3215,37 @@ def main():
     except Exception as _ex:
         print('wire auto-redirects skipped: %s' % _ex)
 
+    # نفس الخبر بسلاگ تاني: صف ديسك بسلاج غير سلاج الواير كان بيخلي لينك الخبر القديم
+    # يموت (main 18:12). التحويل بالعنوان لما رابط المصدر ما يطابقش.
+    try:
+        _by_head = {}
+        for _it in list(items) + list(older):
+            _h = str(_it.get('headline') or '').strip()
+            _sl = str(_it.get('slug') or '').strip()
+            if _h and _sl and os.path.exists(os.path.join(DIST, 'news', _sl, 'index.html')):
+                _by_head.setdefault(_h, _sl)
+        _arch_head = {}
+        for _r in (load_archive() or {}).values():
+            _sl = str(_r.get('slug') or '').strip()
+            _h = str(_r.get('headline') or '').strip()
+            if _sl and _h:
+                _arch_head[_sl] = _h
+        _moved = 0
+        for _old in sorted(str(x) for x in (PUBLISHED_SLUGS or set())):
+            if not _old or _old in UNPUBLISH:
+                continue
+            if os.path.exists(os.path.join(DIST, 'news', _old, 'index.html')):
+                continue
+            _h = _arch_head.get(_old) or ''
+            _new = _by_head.get(_h) if _h else None
+            if _new and _new != _old:
+                write('news/%s/index.html' % _old, redirect_page(BASE + '/news/%s/' % _new))
+                _moved += 1
+        if _moved:
+            print('headline redirects: %d old slug(s) go to the current page' % _moved, file=sys.stderr)
+    except Exception as _ex:
+        print('headline redirects skipped: %s' % _ex, file=sys.stderr)
+
     if _before_pages:
         _stale = [d for d in sorted(_before_pages)
                   if os.path.exists(os.path.join(_news_dir, d, 'index.html'))
