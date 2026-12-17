@@ -2102,6 +2102,9 @@ def apply_editorial(items, older):
                 _sec0 = str(e.get('section') or '').strip()
                 if not _sec0 and slot.startswith('section:'):
                     _sec0 = slot.split(':', 1)[1]
+                if not _sec0 and slot in SEC_NAME:
+                    # خانة باسم القسم وحده (siyasa / iqtisad / alami …): القسم هو اسم الخانة
+                    _sec0 = slot
                 if _hl0 and _bp0 and _sec0:
                     _it0 = {'id': 'e' + hashlib.sha1(slug.encode('utf-8')).hexdigest()[:8],
                             'slug': slug, 'section': _sec0, 'headline': _hl0,

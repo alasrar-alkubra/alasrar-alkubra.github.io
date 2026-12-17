@@ -1,16 +1,16 @@
 {
- "applied": [],
- "failed": [
+ "applied": [
   {
    "payload": "payload-fix-bare-slot.json",
-   "error": "older payload refused for: 17-build.py",
-   "fails": 1,
-   "stale": false
+   "files": [
+    "17-build.py"
+   ],
+   "already": [],
+   "frames": 0
   }
  ],
+ "failed": [],
  "pruned": [],
- "pending_after": [
-  "payload-fix-bare-slot.json"
- ],
+ "pending_after": [],
  "stale": []
 }
