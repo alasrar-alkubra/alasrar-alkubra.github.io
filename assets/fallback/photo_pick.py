@@ -252,6 +252,26 @@ def _country_by_subject(idx):
     return m
 
 
+# 17/12: دولة الفاعل ليست مكان الخبر. «إسرائيل تقتل عبد الرحمن أبو عون» أول مكان فيها
+# إسرائيل، لكن الخبر عن غزة؛ فصورة تل أبيب عليه تُقرأ خطأً. المكان المتبوع بفعل عنف
+# يُسجَّل «دولة فاعل»، وإطارها يُحجب على صفوف الحادث.
+VIOLENCE_AFTER = ('تقتل', 'قتل', 'قتلت', 'قصفت', 'تقصف', 'قصف', 'هاجمت', 'تهاجم', 'استهدفت',
+                  'تستهدف', 'ضربت', 'تدمر', 'دمرت', 'اقتحمت', 'اعتقلت', 'توغل')
+
+
+def _actor_country(idx, head):
+    cm = _country_by_subject(idx)
+    for h in sorted(_hits(head, '', idx['subjects']), key=lambda x: x[1]):
+        lab = h[3]['label']
+        if lab not in cm:
+            continue
+        after = head[h[1]:]
+        word = after.split()[1] if len(after.split()) > 1 else ''
+        if word in VIOLENCE_AFTER:
+            return cm[lab]
+    return None
+
+
 def _story_country(idx, head):
     cm = _country_by_subject(idx)
     best = None
@@ -301,6 +321,7 @@ def pick(entry, used=None):
     egypt_story = _story_is_egypt(entry, head, rest)
     story_country = _story_country(idx, head)
     sport_story = _is_sport(entry, head)
+    actor_country = _actor_country(idx, head) if inc else None
     # used قد يكون مجموعة أو عدّاداً {id: عدد}. العدّاد يسمح بتكرار إطار المكان العام
     # (شارع/مدينة) على صفوف الحادث داخل الصفحة، بحد أقصى MAX_REPEAT، مع تعليق الأرشيف.
     # المجموعة تعني «لا تكرار» كما كان.
@@ -325,6 +346,9 @@ def pick(entry, used=None):
             # إلا صورة مكان مصرّح بأنها عامة (general_view).
             # إطار مصرّح بأنه «صورة عامة» (general_view) يمرّ على خبر الحادث:
             # سماء مدينة عريضة، أو أرض ملعب فارغة. ما لا يمرّ هو المعلم الضيّق والحشد.
+            if actor_country and f.get('country') == actor_country:
+                blocked['actor_country_on_incident'] = blocked.get('actor_country_on_incident', 0) + 1
+                continue
             if story_country and f.get('country') and f['country'] != story_country:
                 blocked['other_country'] = blocked.get('other_country', 0) + 1
                 continue

@@ -1667,16 +1667,8 @@ def apply_images(seq):
             it['image'] = own
             it['img_local'] = True
             continue
-        # صورتنا التوضيحية للخبر تتقدم على أي صورة بديلة في البطاقة والمادة
-        _exp0 = explain_for(it)
-        if _exp0:
-            it['page_image'] = _exp0
-            it['image'] = explain_thumb_for(it) or _exp0
-            it['img_local'] = True
-            it['img_illustrative'] = True
-            it['img_caption'] = 'رسم توضيحي'
-            it['img_credit'] = ''
-            continue
+        # الترتيب (main 17/12 09:28): صورة حقيقية مطابقة أولًا، والرسمة بديل لا أصل.
+        # الرسمة كانت هنا قبل المنتقي، فالكارت كان يعرض رسمة مع أن المكتبة عندها صورة.
         # مكتبة الصور أولًا: صورة حقيقية للخبر نفسه، وتعليقها وسطر حقوقها معها
         # الإطار المستخدم في هذه الصفحة لا يعود عليها: used يُمرَّر ويُسجّل كل اختيار
         _pk = photo_pick_for(it, used)
@@ -1715,6 +1707,16 @@ def apply_images(seq):
                 it['img_credit'] = ''
             else:
                 it['image'] = None
+            continue
+        # لا منتقي صور: الرسمة التوضيحية للخبر قبل الإطار العام
+        _exp1 = explain_for(it)
+        if _exp1:
+            it['page_image'] = _exp1
+            it['image'] = explain_thumb_for(it) or _exp1
+            it['img_local'] = True
+            it['img_illustrative'] = True
+            it['img_caption'] = 'رسم توضيحي'
+            it['img_credit'] = ''
             continue
         frame = pick_fallback(it, used)
         if frame:

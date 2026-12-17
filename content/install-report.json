@@ -1,16 +1,17 @@
 {
- "applied": [],
- "failed": [
+ "applied": [
   {
    "payload": "payload-cards-real-photo-first.json",
-   "error": "older payload refused for: 17-build.py, assets/fallback/photo_pick.py",
-   "fails": 1,
-   "stale": false
+   "files": [
+    "17-build.py",
+    "assets/fallback/photo_pick.py"
+   ],
+   "already": [],
+   "frames": 0
   }
  ],
+ "failed": [],
  "pruned": [],
- "pending_after": [
-  "payload-cards-real-photo-first.json"
- ],
+ "pending_after": [],
  "stale": []
 }
