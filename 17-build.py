@@ -1826,8 +1826,13 @@ def merge_recent(items):
         dt = D.pub_dt(r.get('dt'))
         if dt is None or (NOW - dt).total_seconds() > RECENT_MIN * 60:
             continue
+        _sec = r.get('section') or 'akhbar'
+        _hl = r.get('headline') or ''
+        # صف قديم اتخزن بقسم غلط (مطابقة «فن» جوه «السفن») يتصحح عند إعادة تحميله
+        if _sec == 'fan' and not (SEC_TERM.get('fan') and SEC_TERM['fan'].search(_hl)):
+            _sec = 'alami' if D.FOREIGN.search(_hl) else 'akhbar'
         items.append({'id': 'r' + hashlib.sha1(sl.encode()).hexdigest()[:8], 'slug': sl,
-                      'gn_unresolved': False, 'kind': 'text', 'section': r.get('section') or 'akhbar',
+                      'gn_unresolved': False, 'kind': 'text', 'section': _sec,
                       'headline': r.get('headline') or '', 'standfirst': r.get('standfirst') or '',
                       'source_name': r.get('source_name') or '', 'source_url': r.get('source_url') or '',
                       'dt': dt, 'time_real': True, 'body': r.get('body') or [], 'body_chars': r.get('body_chars') or 0,
