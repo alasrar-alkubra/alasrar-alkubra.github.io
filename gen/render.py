@@ -96,6 +96,7 @@ def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets
 <meta name="robots" content="{'noindex,follow' if noindex else 'index,follow,max-image-preview:large'}">
 <meta name="theme-color" content="#101a24">
 <meta name="google-site-verification" content="0hkgHW2U-4UDAMydFBv7EQY33fE8A_V983Rgm9ou1M4">
+<meta name="google-site-verification" content="T6W1b6bdgkkeD6WM_HSPdbBL-o46Nsm2zdzeIU3l56s">
 <link rel="icon" href="/assets/13-favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/14-favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/15-favicon-16.png">
