@@ -3190,6 +3190,15 @@ def main():
                 _dst = os.path.join(_news_dir, _d, 'index.html')
                 if os.path.exists(_dst):
                     continue
+                # ملف فيه علامات تعارض جيت لا يُعاد أبدًا: القرّاء شافوا العلامات على
+                # github.io (main 17/12 11:06). الصفحة تُبنى من المصدر أو ما تُنشرش.
+                try:
+                    _raw = open(_f, encoding='utf-8', errors='replace').read()
+                except Exception:
+                    continue
+                if '<<<<<<<' in _raw or '>>>>>>>' in _raw:
+                    print('prev-news restore skipped a conflicted file: %s' % _d, file=sys.stderr)
+                    continue
                 os.makedirs(os.path.dirname(_dst), exist_ok=True)
                 shutil.copy(_f, _dst)
                 _restored += 1
@@ -3341,6 +3350,47 @@ def main():
             print('headline redirects: %d old slug(s) go to the current page' % _moved, file=sys.stderr)
     except Exception as _ex:
         print('headline redirects skipped: %s' % _ex, file=sys.stderr)
+
+    # حارس التعارض: أي ملف منشور فيه علامات تعارض جيت يتشال فورًا، والبناء يفشل لو فضل واحد
+    try:
+        _bad = []
+        for _root, _dirs, _files in os.walk(DIST):
+            for _n in _files:
+                if not (_n.endswith('.html') or _n.endswith('.json')):
+                    continue
+                _fp = os.path.join(_root, _n)
+                try:
+                    _txt = open(_fp, encoding='utf-8', errors='replace').read()
+                except Exception:
+                    continue
+                if '<<<<<<<' in _txt or '>>>>>>>' in _txt:
+                    _bad.append(_fp)
+                    try:
+                        os.remove(_fp)
+                    except Exception:
+                        pass
+        if _bad:
+            print('CONFLICT MARKERS removed from %d file(s): %s'
+                  % (len(_bad), ', '.join(os.path.relpath(x, DIST) for x in _bad[:10])), file=sys.stderr)
+        _left = []
+        for _root, _dirs, _files in os.walk(DIST):
+            for _n in _files:
+                if not (_n.endswith('.html') or _n.endswith('.json')):
+                    continue
+                _fp = os.path.join(_root, _n)
+                try:
+                    _txt = open(_fp, encoding='utf-8', errors='replace').read()
+                except Exception:
+                    continue
+                if '<<<<<<<' in _txt or '>>>>>>>' in _txt:
+                    _left.append(_fp)
+        if _left:
+            print('REFUSING TO PUBLISH: conflict markers still present in %d file(s)' % len(_left), file=sys.stderr)
+            sys.exit(1)
+    except SystemExit:
+        raise
+    except Exception as _ex:
+        print('conflict guard skipped: %s' % _ex, file=sys.stderr)
 
     write_redirects_file()
 

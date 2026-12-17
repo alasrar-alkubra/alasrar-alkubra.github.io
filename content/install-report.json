@@ -1,18 +1,25 @@
 {
- "applied": [],
- "failed": [
+ "applied": [
   {
    "payload": "payload-conflict-guard.json",
-   "error": "older payload refused for: 17-build.py",
-   "fails": 1,
-   "stale": false
+   "files": [
+    "17-build.py"
+   ],
+   "already": [],
+   "frames": 0
+  },
+  {
+   "payload": "payload-conflict-guard2.json",
+   "files": [],
+   "already": [
+    "17-build.py"
+   ],
+   "frames": 0
   }
  ],
+ "failed": [],
  "pruned": [],
- "pending_after": [
-  "payload-conflict-guard.json",
-  "payload-redirects-and-ed0940.json"
- ],
+ "pending_after": [],
  "stale": [
   "payload-redirects-and-ed0940.json",
   "payload-refresh-deploy-guard.json"
