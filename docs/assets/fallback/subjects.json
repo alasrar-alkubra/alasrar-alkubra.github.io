@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-15",
+ "generated": "2026-12-17",
  "subjects": [
   {
    "kind": "place",
@@ -1671,6 +1671,59 @@
    ],
    "frames": [
     "minsk-city"
+   ]
+  },
+  {
+   "kind": "place",
+   "label": "Asyut",
+   "aliases": [
+    "أسيوط",
+    "اسيوط",
+    "خزان أسيوط"
+   ],
+   "frames": [
+    "assiut-barrage"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "ambulance",
+   "aliases": [
+    "إسعاف",
+    "الإسعاف",
+    "سيارة إسعاف",
+    "إسعافات"
+   ],
+   "frames": [
+    "ambulance-egypt"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "banknote",
+   "aliases": [
+    "جنيه",
+    "الجنيه",
+    "بنكنوت",
+    "عملة",
+    "أوراق مالية",
+    "قرش"
+   ],
+   "frames": [
+    "egypt-pound-note"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "microbus",
+   "aliases": [
+    "ميكروباص",
+    "الميكروباص",
+    "ميكروباصات",
+    "سرفيس"
+   ],
+   "frames": [
+    "microbus-alexandria"
    ]
   }
  ]
