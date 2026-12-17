@@ -1861,6 +1861,15 @@ def save_recent(items):
                     'source_name': it.get('source_name') or '', 'source_url': it.get('source_url') or '',
                     'body': (it.get('body') or [])[:8], 'body_chars': it.get('body_chars') or 0,
                     'image': it.get('image') if str(it.get('image') or '').startswith('http') else ''}
+    # نفس العنوان لا يتكرر في الملف المنشور: الأحدث يفوز (main 17 Dec 01:46)
+    _by_t = {}
+    for _r in keep.values():
+        _k = re.sub(r'[^\w\s]', '', (_r.get('headline') or _r.get('title') or ''))
+        _k = re.sub(r'\s+', ' ', _k).strip()
+        _old = _by_t.get(_k)
+        if _old is None or str(_r.get('dt') or '') > str(_old.get('dt') or ''):
+            _by_t[_k] = _r
+    keep = {r['slug']: r for r in _by_t.values() if r.get('slug')}
     rows = sorted(keep.values(), key=lambda r: r.get('dt') or '', reverse=True)[:1500]
     try:
         os.makedirs(os.path.dirname(WIRE_RECENT), exist_ok=True)
