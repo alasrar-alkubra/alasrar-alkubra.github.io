@@ -1,16 +1,16 @@
 {
- "applied": [
+ "applied": [],
+ "failed": [
   {
-   "payload": "livepay16.json",
-   "files": [
-    "content/slug-aliases.json"
-   ],
-   "already": [],
-   "frames": 0
+   "payload": "livepay17.json",
+   "error": "older payload refused for: content/editorial-state.json",
+   "fails": 1,
+   "stale": false
   }
  ],
- "failed": [],
  "pruned": [],
- "pending_after": [],
+ "pending_after": [
+  "livepay17.json"
+ ],
  "stale": []
 }
