@@ -921,6 +921,8 @@ def guard_probe(items, published=None):
     return out
 SECOND_SLOT = set()
 WIRE_FALLBACK = []
+# بناء بلا صفوف في نافذة الواير ليس نتيجة: نحتفظ بالملف السابق ونعلّمه قديمًا
+WIRE_RECENT_STALE = []
 
 
 def _saved_editorial():
@@ -1994,6 +1996,12 @@ def save_recent(items):
             _by_t[_k] = _r
     keep = {r['slug']: r for r in _by_t.values() if r.get('slug')}
     rows = sorted(keep.values(), key=lambda r: r.get('dt') or '', reverse=True)[:1500]
+    if not rows:
+        # صفر صفوف مش نتيجة صحيحة، دي فشل قراءة: نُبقي الملف السابق ونعلّمه قديمًا
+        print('WIRE RECENT GUARD: no rows in this build - keeping the previous content/wire-recent.json',
+              file=sys.stderr)
+        WIRE_RECENT_STALE.append(True)
+        return
     try:
         os.makedirs(os.path.dirname(WIRE_RECENT), exist_ok=True)
         # المسار الرسمي الوحيد اللي الديسكات بتقرا منه (main 16:29):
@@ -2638,6 +2646,7 @@ def main():
              'feeds': feed_health, 'quiet_feeds': sorted(quiet),
              'skipped_feeds': list(SKIPPED_FEEDS),
              'wire_fallback': bool(WIRE_FALLBACK),
+             'wire_recent_stale': bool(WIRE_RECENT_STALE),
              # صف الخبر: رابط الخبر الأصلي للتحرير، وبلا عنوان أو اسم جهة من غيرنا
              'wire': [{'slug': i.get('slug'), 'section': i.get('section'),
                        **_wire_publication_fields(i),
@@ -3109,9 +3118,15 @@ def main():
                     _have.add(_x['id'])
                 if len(_most) >= 8:
                     break
-        _note = (f'<p class="pnote">نُشرت هذه المادة في {day(it["dt"])} الساعة {clock(it["dt"])} بتوقيت القاهرة. '
-                 f'آخر تحديث للصفحة {day(NOW)}، {clock(NOW)}. تجد سياسة التصحيح في '
-                 '<a href="/corrections/">سجل التصحيحات</a>.</p>')
+        if it.get('time_real') is False:
+            # وقت النشر غير معروف: لا نطبع ساعة بنيت من وقت البناء
+            _note = (f'<p class="pnote">وقت النشر غير معلوم. '
+                     f'آخر تحديث للصفحة {day(NOW)}، {clock(NOW)}. تجد سياسة التصحيح في '
+                     '<a href="/corrections/">سجل التصحيحات</a>.</p>')
+        else:
+            _note = (f'<p class="pnote">نُشرت هذه المادة في {day(it["dt"])} الساعة {clock(it["dt"])} بتوقيت القاهرة. '
+                     f'آخر تحديث للصفحة {day(NOW)}، {clock(NOW)}. تجد سياسة التصحيح في '
+                     '<a href="/corrections/">سجل التصحيحات</a>.</p>')
         # نصّنا وحده على الصفحة: لا نص جهة أخرى، ولا إسناد لها، ولا قائمة مصادر
         _sl_hit = SOURCE_LINES.get(it.get('slug') or '')
         if _sl_hit:
@@ -3590,7 +3605,7 @@ def main():
     _slim_keys = ('state', 'hash', 'last_change', 'checked', 'built_at', 'items', 'written_count',
                   'newest', 'editorial_rows', 'editorial_pages', 'editorial_state',
                   'editorial_missing', 'install_stale', 'unpublished',
-                  'quiet_feeds', 'skipped_feeds', 'orphan_slots', 'wire_fallback')
+                  'quiet_feeds', 'skipped_feeds', 'orphan_slots', 'wire_fallback', 'wire_recent_stale')
     _slim = {k: state[k] for k in _slim_keys if k in state}
     _slim['feeds'] = state.get('feeds') or {}
     _slim['feeds_count'] = len(_slim['feeds'])
