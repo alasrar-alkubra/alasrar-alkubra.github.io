@@ -1,0 +1,164 @@
+name: cloudflare-mirror
+on:
+  workflow_run:
+    workflows: [refresh]
+    branches: [main]
+    types: [completed]
+  schedule:
+    - cron: '17 */3 * * *'
+    - cron: '47 1-23/3 * * *'
+  workflow_dispatch:
+    inputs:
+      bootstrap:
+        description: 'Activate after Cloudflare production points to the verified mirror branch'
+        type: boolean
+        default: false
+      used_builds:
+        description: 'Builds used this month at cutover (a conservative upper estimate)'
+        type: string
+        required: false
+permissions:
+  contents: write
+concurrency:
+  group: cloudflare-mirror-writer
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Publish checked docs snapshot within rate and budget limits
+        shell: bash
+        env:
+          BOOTSTRAP: ${{ inputs.bootstrap }}
+          USED_BUILDS: ${{ inputs.used_builds }}
+        run: |
+          set -euo pipefail
+          mirror=cloudflare-production
+          dest=refs/heads/$mirror
+          previous=$(git ls-remote --heads origin "$dest" | awk '{print $1}')
+          if [[ ! "$previous" =~ ^[a-f0-9]{40}$ ]]; then
+            echo 'Mirror branch has no verified seed; refusing to publish.' >&2
+            exit 1
+          fi
+          git fetch --no-tags --depth 1 origin "$dest"
+          if [[ $(git rev-parse FETCH_HEAD) != "$previous" ]]; then
+            echo 'Mirror moved while checking quota; refusing to push.' >&2
+            exit 1
+          fi
+          previous_docs=$(git rev-parse "${previous}:docs")
+          budget=$(mktemp)
+          if git cat-file -e "${previous}:mirror-budget.json"; then
+            if [[ "${BOOTSTRAP:-}" == true ]]; then
+              echo 'The production budget is already active; refusing to bootstrap again.' >&2
+              exit 1
+            fi
+            now=$(date +%s)
+            last=$(git show -s --format=%ct "$previous")
+            if (( now - last < 5400 )); then
+              echo "90-minute publication limit; retry after $((5400 - now + last))s."
+              exit 0
+            fi
+            docs_tree=$(git rev-parse 'HEAD:docs')
+            if [[ "$previous_docs" == "$docs_tree" ]]; then
+              echo 'No change to the docs tree.'
+              exit 0
+            fi
+            snapshot_from=$(git rev-parse HEAD)
+            git show "${previous}:mirror-budget.json" > "$budget"
+            python3 - "$budget" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+          path = Path(sys.argv[1])
+          data = json.loads(path.read_text())
+          issued, cap = data['issued'], data['cap']
+          if not (type(issued) is int and type(cap) is int and 1 <= issued <= cap <= 185):
+              raise SystemExit('Invalid publication budget. No deployment requested.')
+          if issued == cap:
+              raise SystemExit('Cloudflare release allowance exhausted; recheck account usage before resuming.')
+          data['issued'] += 1
+          path.write_text(json.dumps(data, sort_keys=True) + '\n')
+          print(f'Publication budget: {issued+1}/{cap} attempts reserved, including this one.')
+          PY
+            prev_paths=$(mktemp)
+            next_paths=$(mktemp)
+            git ls-tree -r --name-only "$previous" -- docs/news | grep '/index.html$' | LC_ALL=C sort > "$prev_paths"
+            git ls-tree -r --name-only HEAD -- docs/news | grep '/index.html$' | LC_ALL=C sort > "$next_paths"
+            missing=$(LC_ALL=C comm -23 "$prev_paths" "$next_paths")
+            if [[ -n "$missing" ]]; then
+              echo 'Refusing to deploy: snapshot drops previously mirrored article paths.' >&2
+              printf '%s\n' "$missing" | sed -n '1,20p' >&2
+              exit 1
+            fi
+          else
+            if [[ "${BOOTSTRAP:-}" != true ]]; then
+              echo 'Mirror has not been activated. No deployment requested.'
+              exit 0
+            fi
+            python3 - "$budget" "${USED_BUILDS:-}" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+          raw = sys.argv[2]
+          if not (raw.isascii() and raw.isdigit() and len(raw) <= 3 and int(raw) <= 440):
+              raise SystemExit('A verified usage estimate and at least 60 remaining builds are required.')
+          used = int(raw)
+          cap = min(185, 500 - used - 32)
+          Path(sys.argv[1]).write_text(json.dumps({'issued': 1, 'cap': cap, 'used_at_cutover': used}, sort_keys=True) + '\n')
+          print(f'Publication budget: 1/{cap} attempts reserved, including this one.')
+          PY
+            # Use the exact artifact tested in the Cloudflare preview for the first production deploy.
+            git restore --source "$previous" --staged --worktree -- docs
+            docs_tree=$previous_docs
+            snapshot_from=$previous
+          fi
+          guard=$(mktemp)
+          cat > "$guard" <<'PY'
+          import json
+          import re
+          from datetime import datetime
+          from pathlib import Path
+
+          root = Path('docs')
+          required = ('index.html', 'live/index.html', 'prices/index.html', '404.html')
+          for name in required:
+              page = (root / name).read_text(encoding='utf-8')
+              if len(page.strip()) < 128 or re.search(r'^<{7}|^>{7}', page, re.MULTILINE):
+                  raise SystemExit(f'Blank or conflicted page: {name}')
+          version = json.loads((root / 'wire-version.json').read_text(encoding='utf-8'))
+          state = json.loads((root / 'wire-state.json').read_text(encoding='utf-8'))
+          if state.get('state') != 'ok' or not version.get('hash') or any(
+              version.get(k) != state.get(k) for k in ('built_at', 'hash', 'items')
+          ):
+              raise SystemExit('Invalid or mismatched wire snapshot')
+          if datetime.fromisoformat(version['built_at']).tzinfo is None:
+              raise SystemExit('Wire build timestamp has no timezone')
+          index = json.loads((root / 'assets/search-index.json').read_text(encoding='utf-8'))
+          if not isinstance(index, list) or not index:
+              raise SystemExit('The published search index is missing or empty')
+          count = 0
+          for record in index:
+              url = record.get('u', '')
+              if not re.fullmatch(r'/news/[A-Za-z0-9_-]+/', url):
+                  raise SystemExit(f'Unexpected article path in the published index: {url!r}')
+              path = root / url.strip('/') / 'index.html'
+              if not path.is_file() or path.stat().st_size < 128:
+                  raise SystemExit(f'Published article missing from docs: {url}')
+              count += 1
+          print(f'Validated {count} indexed article paths, version {version["built_at"]}. No files generated.')
+          PY
+          python3 "$guard"
+          generator_guard=$(git hash-object -w "$guard")
+          budget_blob=$(git hash-object -w "$budget")
+          tree=$(printf '100644 blob %s\tbuild.py\n040000 tree %s\tdocs\n100644 blob %s\tmirror-budget.json\n' "$generator_guard" "$docs_tree" "$budget_blob" | git mktree)
+          git config user.name 'alasrar-mirror[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          commit=$(git commit-tree "$tree" -p "$previous" -m "Mirror validated docs from ${snapshot_from:0:8}")
+          git push origin "$commit:$dest"
+          echo "Snapshot ${commit} contains unchanged docs tree ${docs_tree}."
