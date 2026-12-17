@@ -75,6 +75,27 @@ jobs:
               sleep 3
             done
           fi
+      # الجدولة عند GitHub بتتأخر (ساعة لكل workflow تقريباً على الريبو ده)، فالبيلود
+      # المعلّق كان يستنى دورة install-files المنفصلة. البناء نفسه بيركّبه الأول.
+      - name: Install any pending payloads before building
+        run: |
+          set -e
+          if [ -d content/payloads ] && [ -n "$(ls -A content/payloads 2>/dev/null)" ]; then
+            python3 tools/install_pending.py || echo "payload install failed; the wire keeps building"
+            git add -A
+            if ! git diff --cached --quiet; then
+              git commit -q -m "install: pending payloads applied before the build [skip ci]" || true
+              for i in 1 2 3; do
+                if git push -q origin HEAD:main; then echo "payloads pushed"; break; fi
+                echo "push rejected (attempt $i)"
+                git fetch -q origin main
+                git rebase -q origin/main || { git rebase --abort || true; break; }
+                sleep 3
+              done
+            fi
+          else
+            echo "no pending payloads"
+          fi
       - name: Build the wire from live sources
         run: python3 build.py
       - name: Stamp the real build time into edition.json
@@ -91,6 +112,31 @@ jobs:
           json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False)
           print('edition.json built_at=%s' % d['built_at'])
           PYSTAMP
+      # حارس الصفحات: صفحة كانت منشورة في docs وما اتبنتش في البناء ده ترجع من الكوميت
+      # السابق، فلا يقع القارئ على 404 (main 17:12). صفحات السحب (unpublish) مستثناة.
+      - name: Restore published pages the build did not write
+        run: |
+          python3 - <<'PYUNPUB' > /tmp/unpub.txt
+          import json
+          try:
+              d = json.load(open('content/unpublish.json', encoding='utf-8'))
+          except Exception:
+              d = {}
+          rows = d.get('slugs') if isinstance(d, dict) else d
+          for x in rows or []:
+              s = str((x.get('slug') if isinstance(x, dict) else x) or '').strip().strip('/')
+              if s:
+                  print('news/%s/index.html' % s)
+          PYUNPUB
+          n=0
+          for f in $(git ls-tree -r --name-only HEAD -- docs/news | grep '/index.html$'); do
+            if [ ! -f "$f" ]; then
+              if grep -qxF "$f" /tmp/unpub.txt; then continue; fi
+              mkdir -p "$(dirname "$f")"
+              if git show "HEAD:$f" > "$f" 2>/dev/null; then n=$((n+1)); fi
+            fi
+          done
+          echo "restored $n published page(s) from the previous commit"
       # مجلد docs/ هو ناتج البناء: يُحفظ في الريبو بعد كل بناء حتى تخدم Pages
       # نسخة محدّثة، ولا يبقى في الريبو بناء قديم (قرار المالك 16/12).
       - name: Keep the built site in the repo
