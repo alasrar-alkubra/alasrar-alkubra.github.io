@@ -1818,6 +1818,9 @@ def merge_recent(items):
         sl = (r.get('slug') or '').strip()
         if not sl or sl in have:
             continue
+        # نافذة الواير للمواد المسحوبة من مصدر باسمه؛ صف الطبعة ماله مصدر ولا توقيت نشر حقيقي
+        if not (r.get('source_name') or '').strip():
+            continue
         _rw = _ev_words(r.get('headline') or r.get('title') or '')
         if (r.get('source_url') or '').strip() in _url_have:
             continue
