@@ -1764,6 +1764,23 @@
    "frames": [
     "street-market-egypt"
    ]
+  },
+  {
+   "kind": "object",
+   "label": "railway station",
+   "aliases": [
+    "قطار",
+    "القطار",
+    "القطارات",
+    "سكة حديد",
+    "محطة قطار",
+    "محطة مصر",
+    "السكك الحديدية"
+   ],
+   "frames": [
+    "station-egypt",
+    "aswan-station"
+   ]
   }
  ]
 }
