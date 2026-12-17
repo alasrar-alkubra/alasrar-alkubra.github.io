@@ -626,17 +626,21 @@ ARCHIVE_LIMIT_MB = 80
 
 
 def load_archive():
-    try:
-        d = json.load(open(ARCHIVE, encoding='utf-8'))
-        return d.get('stories') or {}
-    except Exception:
-        pass
+    # The workflow publishes the gzip archive to Git. The raw working copy
+    # can be a tracked legacy snapshot and must not hide the persisted record.
     try:
         import gzip
         with gzip.open(ARCHIVE_GZ, 'rt', encoding='utf-8') as fh:
             d = json.load(fh)
+        if isinstance(d.get('stories'), dict):
+            return d['stories']
+    except (OSError, ValueError, AttributeError, EOFError):
+        pass
+    try:
+        with open(ARCHIVE, encoding='utf-8') as fh:
+            d = json.load(fh)
         return d.get('stories') or {}
-    except Exception:
+    except (OSError, ValueError, AttributeError):
         return {}
 
 
@@ -678,6 +682,37 @@ def _slug_suffix(s):
     return hashlib.sha1(_norm_headline(s).encode('utf-8')).hexdigest()[:4]
 
 
+def _parse_publication_time(value):
+    if isinstance(value, str) and value:
+        try:
+            value = datetime.datetime.fromisoformat(value.replace('Z', '+00:00'))
+        except ValueError:
+            return None
+    if isinstance(value, datetime.datetime) and value.tzinfo is not None:
+        return value.astimezone(D.TZ)
+    return None
+
+
+def _publication_time(row):
+    # An archived legacy dt or a build-time fallback is not evidence of publication.
+    if 'published_at' in row:
+        return _parse_publication_time(row['published_at'])
+    return _parse_publication_time(row.get('dt')) if row.get('time_real') is True else None
+
+
+def _publication_iso(row):
+    dt = _publication_time(row)
+    return iso(dt) if dt is not None else None
+
+
+def _wire_publication_fields(row):
+    dt = _publication_iso(row)
+    fields = {'dt': dt, 'published_at': dt, 'time_status': 'verified' if dt else 'unknown'}
+    if not dt:
+        fields['time_label'] = 'غير معلوم'
+    return fields
+
+
 def refresh_archive_bodies(items):
     """الأرشيف يُكتب قبل تطبيق الطبعة فيحمل نصّ الموجة. بعد التطبيق نُثبّت نصّنا في السجل،
     وإلا عادت الصفحة إلى نصّ الموجة (وباسم مصدره) حين يخرج الخبر من الطبعة."""
@@ -706,7 +741,8 @@ def refresh_archive_bodies(items):
                     'section': it.get('section') or 'akhbar',
                     'headline': it.get('headline') or '',
                     'standfirst': it.get('standfirst') or '',
-                    'dt': iso(it.get('dt') or NOW), 'source_name': '', 'source_url': '',
+                    'dt': iso(it.get('dt') or NOW), 'published_at': _publication_iso(it),
+                    'source_name': '', 'source_url': '',
                     'body': _b[:40], 'body_chars': sum(len(x) for x in _b),
                     'sources': [], 'image': it.get('image') or '',
                     'kind': it.get('kind') or 'text', 'video_id': it.get('video_id'),
@@ -716,6 +752,10 @@ def refresh_archive_bodies(items):
             n += 1
             continue
         _sid, _rec = _hit
+        _pub = _publication_iso(it)
+        if _pub and not _parse_publication_time(_rec.get('published_at')):
+            _rec['published_at'] = _pub
+            n += 1
         _old = list(_rec.get('body') or [])
         if _b == _old:
             continue
@@ -745,6 +785,11 @@ def merge_archive(items):
         _h = _norm_headline(_r.get('headline') or '')
         if _s and _h and _h not in _hl:
             _hl[_h] = _s
+    stored_dates = {}
+    for rec in stories.values():
+        dt = _parse_publication_time(rec.get('published_at'))
+        if rec.get('slug') and dt is not None:
+            stored_dates.setdefault(rec['slug'], dt)
     live = {}
     for it in items:
         sid = it['id']
@@ -757,6 +802,11 @@ def merge_archive(items):
                 or _hl.get(_norm_headline(it['headline']))
                 or D.slug(it['headline'], _slug_suffix(it['headline'])))
         it['slug'] = slug
+        stamped = stored_dates.get(slug) or _publication_time(it)
+        it['published_at'] = iso(stamped) if stamped is not None else None
+        if stamped is not None:
+            stored_dates.setdefault(slug, stamped)
+            it['dt'] = stamped
         seen = list(rec.get('slugs_seen') or [])
         if slug not in seen:
             seen.append(slug)
@@ -784,7 +834,8 @@ def merge_archive(items):
             'id': sid, 'slug': slug, 'slugs_seen': seen,
             'section': it['section'], 'headline': _keep_h or clean_headline(it['headline'], it['source_name']),
             'standfirst': _keep_s or (it.get('standfirst') or ''),
-            'dt': iso(it['dt']), 'source_name': it['source_name'], 'source_url': it['source_url'],
+            'dt': iso(it['dt']), 'published_at': _publication_iso(it),
+            'source_name': it['source_name'], 'source_url': it['source_url'],
             'body': _new_body[:40], 'body_chars': sum(len(x) for x in _new_body),
             'sources': it.get('sources') or [], 'image': it.get('image') or '',
             'kind': it['kind'], 'video_id': it.get('video_id'),
@@ -1034,6 +1085,7 @@ def load_editorial():
                          'position': str(e.get('position') or '').strip(),
                          'body': [str(x).strip() for x in _body if str(x).strip()][:40],
                          'authored': bool(e.get('authored')),
+                         'published_at': str(e.get('published_at') or '').strip(),
                          'updated_at': str(e.get('updated_at') or '').strip(),
                          'section': str(e.get('section') or '').strip()})
         except Exception:
@@ -1098,6 +1150,7 @@ def load_editorial():
                                   'position': str(e.get('position') or '').strip(),
                                   'body': [str(x).strip() for x in _b if str(x).strip()][:40],
                                   'authored': bool(e.get('authored')),
+                                  'published_at': str(e.get('published_at') or '').strip(),
                                   'updated_at': str(e.get('updated_at') or '').strip(),
                                   'section': str(e.get('section') or '').strip()})
         except Exception:
@@ -2078,7 +2131,9 @@ def apply_editorial(items, older):
                          'kind': 'text', 'source_name': _rec.get('source_name') or '',
                          'source_url': _rec.get('source_url') or '',
                          'dt': D.pub_dt(_rec.get('dt')) or NOW,
-                         'time_real': bool(D.pub_dt(_rec.get('dt'))), 'body': [], 'body_chars': 0,
+                         'published_at': _rec.get('published_at'),
+                         'time_real': bool(_parse_publication_time(_rec.get('published_at'))),
+                         'body': [], 'body_chars': 0,
                          'sources': [], 'src_all': [], 'src_blocks': [], 'video_id': None, 'image': ''}
                 known[_want] = _keep
                 items.append(_keep)
@@ -2211,6 +2266,9 @@ def apply_editorial(items, older):
                 it['headline'] = e['headline']
             if e['standfirst']:
                 it['standfirst'] = e['standfirst']
+            _editor_pub = _parse_publication_time(e.get('published_at'))
+            if _editor_pub is not None and _publication_time(it) is None:
+                it['published_at'] = iso(_editor_pub)
             # وقت تحديث موثّق من المحرر: يُنقل كما هو، ولا يُستنتج ولا يُصحّح هنا.
             _upd = str(e.get('updated_at') or '').strip()
             if _upd:
@@ -2248,13 +2306,16 @@ def article_jsonld(it):
     url = BASE + '/news/' + it['slug'] + '/'
     img = ('https://i.ytimg.com/vi/%s/maxresdefault.jpg' % it['video_id']) if it['kind'] == 'video' else BASE + og_card(it)
     d = {'@context': 'https://schema.org', '@type': 'NewsArticle', 'headline': it['headline'][:110],
-         'description': it['standfirst'][:200], 'datePublished': iso(it['dt']), 'dateModified': iso(NOW),
+         'description': it['standfirst'][:200], 'dateModified': iso(NOW),
          'inLanguage': 'ar', 'url': url, 'mainEntityOfPage': {'@type': 'WebPage', '@id': url},
          'isAccessibleForFree': True, 'articleSection': SEC_NAME[it['section']],
          'author': {'@type': 'Organization', 'name': R.SITE['agency'], 'url': BASE},
          'publisher': {'@type': 'NewsMediaOrganization', 'name': R.SITE['agency'], 'url': BASE,
                        'logo': {'@type': 'ImageObject', 'url': BASE + '/assets/pwa-512.png', 'width': 512, 'height': 512}},
          'image': [img]}
+    _pub = _publication_iso(it)
+    if _pub:
+        d['datePublished'] = _pub
     # لا إسناد لجهة في البيانات المنظمة: لا اسم مصدر ولا رابطه على نطاقنا
     bc = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'الرئيسية', 'item': BASE + '/'},
@@ -2437,6 +2498,12 @@ def main():
         older = [i for i in older if (i.get('slug') or '') not in _gone]
     load_rules()
     apply_editorial(items, older)
+    for it in items + older:
+        _pubtime = _publication_time(it)
+        it['published_at'] = iso(_pubtime) if _pubtime is not None else None
+        it['time_real'] = _pubtime is not None
+        if _pubtime is not None:
+            it['dt'] = _pubtime
     # سحب المالك: الصفحة لا تُبنى ولا تُعرض ولا يُكتب لها تحويل. بعد الطبقة التحريرية،
     # فلا تعود الصفحة من صف تحريري محفوظ ولا من إصدار من الأرشيف.
     if UNPUBLISH:
@@ -2505,13 +2572,14 @@ def main():
     counts = {s: len(v) for s, v in sections.items()}
     fresh_cut = NOW - datetime.timedelta(hours=8)
     # الأحدث أولًا دائمًا: الشريط وصفحة «عاجل» تقرآن هذه القائمة كما هي
-    fresh = sorted([i for i in shown if i['dt'] >= fresh_cut], key=lambda x: x['dt'], reverse=True)
+    fresh = sorted([i for i in shown if i.get('time_real') and i['dt'] >= fresh_cut],
+                   key=lambda x: x['dt'], reverse=True)
     # بصمة المحتوى: لا ننشر إلا إذا تغيّر الخبر فعلاً
     srcs = ['build.py', '17-build.py', 'gen/data.py', 'gen/render.py', 'assets/style.css', 'assets/asrar-cards.css', 'assets/parity.css', 'assets/app.js', 'content/img-library.json',
             'content/pages.json', 'content/curated.json', 'content/redirects.json', 'content/slug-aliases.json',
             'content/unpublish.json']
     files_sig = ''.join(hashlib.sha1(open(os.path.join(ROOT, f), 'rb').read()).hexdigest() for f in srcs if os.path.exists(os.path.join(ROOT, f)))
-    wire_sig = '|'.join(f"{i['id']}:{iso(i['dt'])}" for i in items) + '|n%d' % len(older)
+    wire_sig = '|'.join(f"{i['id']}:{_publication_iso(i) or 'unknown'}" for i in items) + '|n%d' % len(older)
     # بصمة الطبعة: تغيير صف تحريري على خبر قائم لا يحرّك بصمة الموجة،
     # فكان النشر يُتخطّى وتُكتب صفحة لا تصل إلى القارئ. الطبعة جزء من بصمة الموقع.
     ed_sig = '|'.join('%s:%s:%s' % (r.get('slot'), r.get('slug'), r.get('status'))
@@ -2549,11 +2617,14 @@ def main():
         last_change = NOW
     R.SITE['last_change'] = last_change
     R.SITE['checked'] = NOW
-    R.SITE['newest'] = items[0]['dt'] if items else NOW
+    _newest_publication = max((i['dt'] for i in items if i.get('time_real')), default=None)
+    _newest_iso = iso(_newest_publication) if _newest_publication is not None else ''
+    R.SITE['newest'] = _newest_publication
     feed_health = {}
     for name in {n for _, n in FEEDS}:
         mine = [i for i in items if i['source_name'] == name]
-        feed_health[name] = {'items': len(mine), 'newest': iso(mine[0]['dt']) if mine else ''}
+        _feed_newest = max((i['dt'] for i in mine if i.get('time_real')), default=None)
+        feed_health[name] = {'items': len(mine), 'newest': iso(_feed_newest) if _feed_newest is not None else ''}
     quiet = [n for n, v in feed_health.items()
              if n not in SKIPPED_FEEDS
              and (not v['newest'] or (NOW - datetime.datetime.fromisoformat(v['newest'])).total_seconds() > 24 * 3600)]
@@ -2563,12 +2634,13 @@ def main():
              'unpublished': sorted(UNPUBLISH),
              'orphan_prev_rows': len(_prev_slots),
              'written_count': len(WRITTEN),
-             'newest': iso(items[0]['dt']) if items else '',
+             'newest': _newest_iso,
              'feeds': feed_health, 'quiet_feeds': sorted(quiet),
              'skipped_feeds': list(SKIPPED_FEEDS),
              'wire_fallback': bool(WIRE_FALLBACK),
              # صف الخبر: رابط الخبر الأصلي للتحرير، وبلا عنوان أو اسم جهة من غيرنا
-             'wire': [{'slug': i.get('slug'), 'section': i.get('section'), 'dt': iso(i['dt']),
+             'wire': [{'slug': i.get('slug'), 'section': i.get('section'),
+                       **_wire_publication_fields(i),
                        'title': i.get('headline') or '',
                        'url': i.get('source_url') or ''} for i in items],
              'editorial_not_applied': [{'slot': r.get('slot'), 'slug': r.get('slug'),
@@ -2735,9 +2807,10 @@ def main():
     # مادة بلا وقت نشر حقيقي (خانة كتبها المحرر) لا تدخل شريط «عاجل»: لا نصنع وقتًا
     _fresh_desc = sorted([i for i in fresh if not i.get('authored')], key=lambda x: x['dt'], reverse=True)
     _tick_skip = {i['slug'] for i in hero_items} | ({_second['slug']} if _second is not None else set())
+    _dated_items = sorted([i for i in items if i.get('time_real')], key=lambda x: x['dt'], reverse=True)
     ticker = [i for i in _fresh_desc if i['slug'] not in _tick_skip][:5] \
-        or [i for i in sorted(items, key=lambda x: x['dt'], reverse=True) if i['slug'] not in _tick_skip][:3] \
-        or sorted(items, key=lambda x: x['dt'], reverse=True)[:3]
+        or [i for i in _dated_items if i['slug'] not in _tick_skip][:3] \
+        or _dated_items[:3]
     rest = [i for i in rest if i['slug'] not in {x['slug'] for x in ticker}]
     secondary = rest[0:4]
     # هوية الخبر على الصفحة رابطه: مرة واحدة، أيًا كان موضعه فيها
@@ -3158,7 +3231,7 @@ def main():
                 'section': _it.get('section') or 'akhbar',
                 'headline': _it.get('headline') or '',
                 'standfirst': _it.get('standfirst') or '',
-                'dt': iso(_it['dt']),
+                'dt': iso(_it['dt']), 'published_at': _publication_iso(_it),
                 'source_name': _it.get('source_name') or '',
                 'source_url': _it.get('source_url') or '',
                 'body': _paras[:40], 'body_chars': sum(len(x) for x in _paras),
@@ -3433,7 +3506,9 @@ def main():
         return dt.astimezone(datetime.timezone.utc).strftime('%a, %d %b %Y %H:%M:%S +0000')
     ents = ''.join(
         f'<item><title>{e(i["headline"])}</title><link>{BASE}/news/{i["slug"]}/</link>'
-        f'<guid isPermaLink="true">{BASE}/news/{i["slug"]}/</guid><pubDate>{rfc(i["dt"])}</pubDate>'
+        f'<guid isPermaLink="true">{BASE}/news/{i["slug"]}/</guid>'
+        + (f'<pubDate>{rfc(i["dt"])}</pubDate>' if i.get('time_real') else '')
+        +
         f'<category>{e(SEC_NAME[i["section"]])}</category><description>{e(i["standfirst"])}</description></item>'
         for i in [x for x in items if x.get('edited')][:40])
     write('feed.xml', f'''<?xml version="1.0" encoding="UTF-8"?>
@@ -3550,7 +3625,7 @@ def main():
     # بصمة صغيرة تقرأها الصفحة كل دقيقة: تغيّر البناء يعرف من هنا، لا من تحميل الحالة كلها
     write('wire-version.json', json.dumps({'built_at': iso(NOW), 'hash': digest,
                                            'items': len(items),
-                                           'newest': iso(items[0]['dt']) if items else ''},
+                                           'newest': _newest_iso},
                                           ensure_ascii=False))
     print(json.dumps({'items': len(items), 'sections': counts, 'pages': len(items) + len(sections) + 6,
                       'base': BASE, 'built': NOW.isoformat(), 'hash': digest, 'last_change': iso(last_change)}, ensure_ascii=False))
