@@ -124,6 +124,7 @@ VETO = {
 # محاكمة، ضبط، سرقة، حادث طريق...): لا صورة بديلة عليه. الشخص المُسمّى في العنوان يبقى،
 # وصورة المكان العامة تبقى فقط إذا كانت مصرّحاً بأنها «صورة عامة» (general_view).
 INCIDENT = (
+    'استهداف', 'استهدف', 'استهدفت', 'تفجير', 'اعتداء', 'اعتداءات',
     'قتل', 'قتيل', 'قتلى', 'مقتل', 'مصرع', 'مصاب', 'مصابين', 'إصابة', 'أصيب', 'جرحى',
     'انفجار', 'قصف', 'غارة', 'هجوم', 'إطلاق نار', 'اشتباك', 'مظاهرة', 'احتجاز', 'جنازة',
     'تشييع', 'مباراة', 'يفوز', 'فوز', 'محاكمة', 'اعتقال', 'توقيف', 'ضبط', 'حريق', 'غرق',
@@ -303,6 +304,39 @@ def _is_sport(entry, head):
     return _has(head, SPORT_WORDS)
 
 
+# 17/12: مدينة داخل نفس البلد. «أسوان: افتتاح محطة وقود» كانت تاخد مسجد القاهرة لأن
+# قاعدة الدولة تمرّ (الاتنين مصر). المدينة المسمّاة في العنوان تحدد إطار المكان المسموح؛
+# وأسماء الدول في الأسماء المستعارة (مصر، سوريا…) لا تُعدّ مدينة، فخبر «مصر: الأسعار»
+# يفضل مفتوح لكل إطار مصري.
+COUNTRY_ALIASES = {'مصر', 'سوريا', 'لبنان', 'العراق', 'ايران', 'إيران', 'تركيا', 'السعوديه',
+                   'السعودية', 'الكويت', 'قطر', 'الامارات', 'الإمارات', 'الاردن', 'الأردن',
+                   'اليمن', 'روسيا', 'اوكرانيا', 'أوكرانيا', 'الصين', 'اليابان', 'فرنسا',
+                   'بريطانيا', 'امريكا', 'أمريكا', 'اسرائيل', 'إسرائيل', 'ليبيا', 'السودان',
+                   'بيلاروسيا', 'صربيا', 'بلجيكا', 'كوبا', 'افغانستان', 'أفغانستان', 'الصومال',
+                   'كوريا الشماليه', 'كوريا الشمالية', 'الفاتيكان', 'الولايات المتحده',
+                   'الولايات المتحدة'}
+
+
+def _story_cities(idx, head):
+    out = set()
+    for s in idx['subjects']:
+        if s['kind'] != 'place':
+            continue
+        for a in s['aliases']:
+            na = norm(a)
+            if na in COUNTRY_ALIASES:
+                continue
+            if _find(head, na) >= 0:
+                places = set()
+                for fid in s['frames']:
+                    fr = idx['by_id'].get(fid)
+                    if fr and fr.get('place'):
+                        places.add(fr['place'])
+                out |= places
+                break
+    return out
+
+
 def pick(entry, used=None):
     used = used or set()
     idx = _load()
@@ -316,12 +350,25 @@ def pick(entry, used=None):
     # الترتيب: العنوان قبل المتن، ثم نوع الموضوع، ثم موضعه في العنوان.
     # كان الموضع قبل النوع، فمكان في أول العنوان يغلب موضوعاً أدقّ في آخره:
     # «الإسكندرية: صيدلية السيوف…» كانت تأخذ كورنيش الإسكندرية لا الصيدلية.
-    hits.sort(key=lambda h: (h[0], PRIORITY.get(h[3]['kind'], 9), h[1], -h[2]))
+    # 17/12: اسم الدولة وحده ليس موضوعاً. «مصر: ارتفاع أسعار الخضار» كانت تاخد مسجد
+    # القاهرة لأن «مصر» في أول العنوان؛ الاسم المحدَّد (خضار، صيدلية، ميكروباص) يسبق
+    # الاسم العام للدولة.
+    def _specific(s_):
+        for a in s_['aliases']:
+            na = norm(a)
+            if na in COUNTRY_ALIASES:
+                continue
+            if _find(head, na) >= 0:
+                return True
+        return False
+    hits.sort(key=lambda h: (h[0], 0 if _specific(h[3]) else 1,
+                             PRIORITY.get(h[3]['kind'], 9), h[1], -h[2]))
     inc = _incident(head)
     egypt_story = _story_is_egypt(entry, head, rest)
     story_country = _story_country(idx, head)
     sport_story = _is_sport(entry, head)
     actor_country = _actor_country(idx, head) if inc else None
+    story_cities = _story_cities(idx, head)
     # used قد يكون مجموعة أو عدّاداً {id: عدد}. العدّاد يسمح بتكرار إطار المكان العام
     # (شارع/مدينة) على صفوف الحادث داخل الصفحة، بحد أقصى MAX_REPEAT، مع تعليق الأرشيف.
     # المجموعة تعني «لا تكرار» كما كان.
@@ -346,6 +393,9 @@ def pick(entry, used=None):
             # إلا صورة مكان مصرّح بأنها عامة (general_view).
             # إطار مصرّح بأنه «صورة عامة» (general_view) يمرّ على خبر الحادث:
             # سماء مدينة عريضة، أو أرض ملعب فارغة. ما لا يمرّ هو المعلم الضيّق والحشد.
+            if story_cities and f.get('place') and f['place'] not in story_cities:
+                blocked['other_city'] = blocked.get('other_city', 0) + 1
+                continue
             if actor_country and f.get('country') == actor_country:
                 blocked['actor_country_on_incident'] = blocked.get('actor_country_on_incident', 0) + 1
                 continue
