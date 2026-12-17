@@ -1,12 +1,22 @@
 {
  "payload-redirects-and-ed0940.json": {
-  "fails": 2,
+  "fails": 3,
+  "last_error": "older payload refused for: 17-build.py",
+  "stale": true
+ },
+ "payload-refresh-deploy-guard.json": {
+  "fails": 3,
+  "last_error": "older payload refused for: .github/workflows/refresh.yml",
+  "stale": true
+ },
+ "payload-build-only-keep-pages.json": {
+  "fails": 1,
   "last_error": "older payload refused for: 17-build.py",
   "stale": false
  },
- "payload-refresh-deploy-guard.json": {
-  "fails": 2,
-  "last_error": "older payload refused for: .github/workflows/refresh.yml",
+ "payload-keep-pages-and-redirects.json": {
+  "fails": 1,
+  "last_error": "older payload refused for: 17-build.py, .github/workflows/refresh.yml",
   "stale": false
  }
 }
