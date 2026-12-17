@@ -1,22 +1,5 @@
 {
- "applied": [
-  {
-   "payload": "payload-conflict-guard.json",
-   "files": [
-    "17-build.py"
-   ],
-   "already": [],
-   "frames": 0
-  },
-  {
-   "payload": "payload-conflict-guard2.json",
-   "files": [],
-   "already": [
-    "17-build.py"
-   ],
-   "frames": 0
-  }
- ],
+ "applied": [],
  "failed": [],
  "pruned": [],
  "pending_after": [],
