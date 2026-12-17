@@ -895,8 +895,31 @@ def _merge_edition_parts(raw):
     parts = sorted(n for n in os.listdir(d) if n.endswith('.json'))
     if not parts:
         return raw
+    # سلاج متقفل له صفحة حيّة (slug-aliases.json): الصف يُنقل لسلاج الصفحة الحيّة قبل
+    # الدمج، فما يبقاش صفّين لنفس الخبر في الخانة، والطبعة تعرض الصفحة اللي موجودة.
+    try:
+        _al = json.load(open(os.path.join(ROOT, 'content/slug-aliases.json'), encoding='utf-8'))
+    except Exception:
+        _al = {}
+    _al = {str(k): str(v) for k, v in (_al or {}).items() if k and v and str(k) != str(v)}
+
+    def _remap(rows):
+        out = []
+        for e in rows:
+            if not isinstance(e, dict):
+                continue
+            _e = dict(e)
+            _s = str(_e.get('slug') or '').strip()
+            if _s in _al:
+                _e['slug'] = _al[_s]
+            out.append(_e)
+        if _al:
+            # الصف الأصلي ياخد الخانة: صفوف السلاج المتقفل تتكتب الأول
+            out.sort(key=lambda x: 0 if str(x.get('slug') or '').strip() in _al else 1)
+        return out
+
     base = {}
-    for e in (raw.get('entries') or []):
+    for e in _remap(raw.get('entries') or []):
         if e.get('slot') and e.get('slug'):
             base[(e.get('slot'), e.get('slug'))] = e
     newest = str(raw.get('generated_at') or '')
@@ -909,7 +932,7 @@ def _merge_edition_parts(raw):
         pgen = str(pd.get('generated_at') or '')
         if pgen > newest:
             newest = pgen
-        rows = pd.get('entries') or pd.get('rows') or []
+        rows = _remap(pd.get('entries') or pd.get('rows') or [])
         for e in rows:
             if not (e.get('slot') and e.get('slug')):
                 continue
@@ -962,9 +985,21 @@ def load_editorial():
     except Exception:
         EDIT_STATE['state'] = 'unreadable'
         return {}
+    # صفحة بُدّلت بصفحة أخرى للخبر نفسه (slug-aliases.json): الصف يُنقل لسلاج الصفحة
+    # الحيّة قبل الدمج، فلا يبقى صفّان لنفس الخبر في الخانة ولا خانة بلا صفحة.
+    try:
+        _al = json.load(open(os.path.join(ROOT, 'content/slug-aliases.json'), encoding='utf-8'))
+    except Exception:
+        _al = {}
+    _al = {str(k): str(v) for k, v in (_al or {}).items()
+           if k and v and str(k) != str(v)}
+    _entries = list(entries)
+    if _al:
+        # الصف الأصلي (سلاج الصفحة الحيّة) ياخد الخانة قبل صف السلاج المتقفل
+        _entries.sort(key=lambda e: 1 if str((e or {}).get('slug') or '').strip() in _al else 0)
     rows = []
     seen = set()
-    for e in entries:
+    for e in _entries:
         try:
             slot = str(e.get('slot') or '').strip()
             slug = str(e.get('slug') or '').strip()
@@ -978,6 +1013,9 @@ def load_editorial():
                 continue
             if slug in UNPUBLISH:
                 # صفحة سحبها المالك: لا صف تحريري لها، ولا إعادة إصدار من الأرشيف
+                continue
+            slug = _al.get(slug, slug)
+            if slug in UNPUBLISH:
                 continue
             key = (slot, slug)
             if key in seen:
@@ -1038,6 +1076,7 @@ def load_editorial():
         try:
             slot = str(e.get('slot') or '').strip()
             _slug = str(e.get('slug') or '').strip()
+            _slug = _al.get(_slug, _slug)
             if not slot or not _slug or (slot, _slug) in incoming_keys:
                 continue
             if _front_named and slot == 'front':
