@@ -1,9 +1,10 @@
 {
  "applied": [
   {
-   "payload": "livepay11.json",
+   "payload": "livepay12.json",
    "files": [
-    "17-build.py"
+    "gen/prices_page.py",
+    "content/prices-build.json"
    ],
    "already": [],
    "frames": 0
