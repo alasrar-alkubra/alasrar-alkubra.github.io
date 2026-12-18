@@ -212,6 +212,13 @@ if _NOTE_OK:
     _sys.stderr.write('note-without-unknown patch: applied\n')
 else:
     _sys.stderr.write('note-without-unknown patch: anchor missing, skipped\n')
+_NOTE3_OLD = "else 'وقت النشر: غير معلوم. ')"
+_NOTE3_NEW = "else '')"
+if _NOTE3_OLD in _src:
+    _src = _src.replace(_NOTE3_OLD, _NOTE3_NEW, 1)
+    _sys.stderr.write('note-pubtime patch: applied\n')
+else:
+    _sys.stderr.write('note-pubtime patch: anchor missing, skipped\n')
 _PATCH_APPLIED = _DEDUP_OLD in _src
 if _DEDUP_OLD in _src:
     _src = _src.replace(_DEDUP_OLD, _DEDUP_NEW, 1)
