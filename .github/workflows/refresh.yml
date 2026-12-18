@@ -210,7 +210,7 @@ jobs:
           fi
           git commit -m 'docs: keep the built site in the repo' -- docs content/published-index.json content/page-first-seen.json
           push_log=$(mktemp)
-          for attempt in 1 2; do
+          for attempt in 1 2 3; do
             python3 "$validate"
             if git push origin HEAD:main > "$push_log" 2>&1; then
               cat "$push_log"
@@ -218,8 +218,8 @@ jobs:
               exit 0
             fi
             cat "$push_log" >&2
-            if (( attempt == 2 )); then
-              echo 'REFUSING TO PUBLISH: the snapshot push failed again after one rebase.' >&2
+            if (( attempt == 3 )); then
+              echo 'REFUSING TO PUBLISH: the snapshot push failed again after three attempts.' >&2
               exit 1
             fi
             # cannot lock ref سباق على الخادم لا تعارض فروع: نعيد المحاولة بدل ما نفشل البناء
@@ -227,6 +227,8 @@ jobs:
               echo 'REFUSING TO PUBLISH: repository push failed for a reason other than branch divergence.' >&2
               exit 1
             fi
+            # فاصل قصير قبل كل إعادة محاولة: السباق على refs/heads/main بيخلص في ثانية
+            sleep 5
             if ! git pull --rebase --autostash origin main; then
               if ! git rebase --abort; then
                 echo 'Rebase cleanup failed or no rebase remained to abort.' >&2
