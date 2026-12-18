@@ -2435,6 +2435,12 @@ def apply_editorial(items, older):
             if it is None and _page_live:
                 # الصفحة موجودة لكن الخبر مش في الموجة: نُنشئ صفًا من الصف التحريري نفسه
                 _sec1 = slot.split(':', 1)[1] if slot.startswith('section:') else (str(e.get('section') or '').strip() or 'akhbar')
+                # 'section' في الصف التحريري لازم يكون قسمًا حقيقيًا لا اسم خانة (main 18/12):
+                # صف 'front' كان بيكتب section='front' فيسقط الخبر من الواجهة بصمت.
+                if _sec1 not in _site_sections() and not slot.startswith('section:'):
+                    print('row section %r is not a section, keeping the wire section (%s)'
+                          % (_sec1, slug), file=sys.stderr)
+                    _sec1 = str((known.get(slug) or {}).get('section') or 'akhbar')
                 _it1 = {'id': slug, 'slug': slug, 'section': _sec1,
                         'headline': str(e.get('headline') or '').strip(),
                         'standfirst': str(e.get('standfirst') or '').strip(),
