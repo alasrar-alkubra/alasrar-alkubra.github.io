@@ -52,7 +52,7 @@ def plain(s):
 def secname(it):
     """وسم القسم كما يُعرض للقارئ: خانة التحرير إن وُجدت، وإلا قسم الخبر نفسه."""
     lab = str(it.get('ed_label') or '').strip()
-    return lab or SECNAME[it['section']]
+    return lab or SECNAME.get(it['section'], '')
 
 SEC_SHORT = {'akhbar': 'أخبار'}
 CSS_V = '4'
@@ -70,6 +70,9 @@ NAV = [('misr', 'مصر'), ('mohafazat', 'محافظات'), ('hawadeth', 'حوا
        ('sihha', 'صحة'), ('tarikh', 'تاريخ وجغرافيا'), ('akhbar', 'أحدث الأخبار')]
 
 SECNAME = dict(NAV)
+# أقسام تُضاف من البناء عند أول خبر (17-build.py يضيفها إلى NAV حينها) — الاسم هنا
+# حتى لا يسقط البناء بـKeyError قبل أن تصل للناڤبار.
+SECNAME.update({'taelim': 'تعليم', 'sayarat': 'سيارات'})
 FOOT = [('/about/', 'عن الوكالة'), ('/standards/', 'المعايير التحريرية'),
         ('/corrections/', 'التصحيحات'), ('/contact/', 'تواصل'), ('/privacy/', 'الخصوصية'),
         ('/feed.xml', 'RSS')]
@@ -380,10 +383,8 @@ def hero(items, now):
         elif True:
             # بلا صورة صادقة: غلاف مصمّم — حقل بلون القسم وختم الأسرار الذهبي واسم القسم.
             # لا رسم شرائح ولا مربع فارغ: الصفحة تبدأ بغلاف مقصود لا بصورة ناقصة.
-            # غلاف الهيرو: صورة محايدة (فريم الختم) واسم القسم، لا شعار الموقع.
-            # الشعار في أول ما يقرأه الزائر يوحي بصفحة فارغة (main 18 Dec 09:12).
             media = (f'<span class="hero-cover" data-section="{e(it["section"])}">'
-                     f'<img src="/assets/lib/neutral.jpg" alt="" width="800" height="450" loading="lazy">'
+                     f'<img src="{TC_MARK}" alt="" width="120" height="57">'
                      f'<span class="hero-cover-s">{e(secname(it))}</span></span>')
             cover = True
         else:
@@ -579,8 +580,12 @@ def p_media(it, kind='16x9'):
             # الرابط يبقى في صفحة الخبر وحدها (figcaption خارج أي رابط).
             _cap = ('<span class="pimg-cap">%s · %s</span>' % (_lab, e(_short))) if _short \
                 else '<span class="pimg-cap">%s</span>' % _lab
+        # أي صورة تفشل في التحميل تسقط على فريم القسم، فلا يظهر كارت بلا صورة أبدًا
+        # (main 18 Dec 10:21: «مفيش خبر من غير صورة»). onerror مرة واحدة ثم يُلغى.
+        _fb = '/assets/frames/sec-%s.svg' % e(it.get('section') or 'akhbar')
         return ('<span class="%s"><img src="%s" alt="" loading="lazy" width="800" height="450" '
-                'referrerpolicy="no-referrer"></span>%s' % (cls, e(src), _cap))
+                'referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=\'%s\'"></span>%s'
+                % (cls, e(src), _fb, _cap))
     # بلا صورة: إطار مصمّم للقسم (صورة حقيقية في الوسم، لا بطاقة بيضاء) والنص فوقه.
     _words = ' '.join((it.get('headline') or '').split()[:3])
     return ('<span class="%s pimg--none" data-section="%s">'
