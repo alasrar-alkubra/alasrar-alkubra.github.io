@@ -1991,6 +1991,14 @@ def set_lead_image(it):
             it['img_credit'] = ''
         return
     frame = pick_fallback(it, _BUILD_USED)
+    if not frame:
+        # مفيش كارت من غير صورة خالص (قرار المالك 18/12 20:25): إطار قسم عام،
+        # والكابشن «صورة تعبيرية» يفضل يقول إنها مش صورة الخبر.
+        _sf = section_frame(it, _BUILD_USED)
+        if _sf:
+            frame = {'id': _sf['id'], 'file': '/assets/fallback/' + os.path.basename(_sf['file']),
+                     'cap': 'صورة تعبيرية'}
+            _mark_frame(_BUILD_USED, frame)
     if frame:
         _mark_frame(_BUILD_USED, frame)
         it['image'] = frame['file']
@@ -2083,6 +2091,12 @@ def apply_images(seq):
             it['img_credit'] = ''
             continue
         frame = pick_fallback(it, used)
+        if not frame:
+            _sf2 = section_frame(it, used)
+            if _sf2:
+                frame = {'id': _sf2['id'], 'file': '/assets/fallback/' + os.path.basename(_sf2['file']),
+                         'cap': 'صورة تعبيرية'}
+                _mark_frame(used, frame)
         if frame:
             _mark_frame(used, frame)
             it['image'] = frame['file']
