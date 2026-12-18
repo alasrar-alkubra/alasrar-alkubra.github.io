@@ -203,12 +203,12 @@ jobs:
           python3 "$validate"
           git config user.name 'alasrar-alkubra'
           git config user.email 'alasrar-alkubra@users.noreply.github.com'
-          git add -- docs content/published-index.json
+          git add -- docs content/published-index.json content/page-first-seen.json
           if git diff --cached --quiet -- docs; then
             echo 'docs unchanged'
             exit 0
           fi
-          git commit -m 'docs: keep the built site in the repo' -- docs content/published-index.json
+          git commit -m 'docs: keep the built site in the repo' -- docs content/published-index.json content/page-first-seen.json
           push_log=$(mktemp)
           for attempt in 1 2; do
             python3 "$validate"
