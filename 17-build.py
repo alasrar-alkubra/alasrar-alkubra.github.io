@@ -3001,18 +3001,9 @@ def main():
                 _sf = section_frame(_h, _BUILD_USED)
                 if not _sf:
                     # قسم الهيرو بياخد فريمه أول، فممكن تكون فريمات قسمه خلصت قبل ما نوصل هنا.
-                    # نجيب أي إطار محايد (بلا بلد ولا مكان) لسه ما اتركبش على الصفحة، قبل غلاف اللوجو.
-                    try:
-                        _sf = next((f for f in fb_matcher().frames
-                                    if f['id'] not in _BUILD_USED and not f.get('country') and not f.get('place')),
-                                   None)
-                        if not _sf:
-                            # آخر خطوة قبل غلاف اللوجو: إطار محايد ولو مستخدم في كارت أسفل الصفحة.
-                            # صورة مكرّرة مرة واحدة أقل سوءًا من لوجو في أول ما يقرأه الزائر (main 09:12).
-                            _sf = next((f for f in fb_matcher().frames
-                                        if not f.get('country') and not f.get('place')), None)
-                    except Exception:
-                        _sf = None
+                    # ما نختارش صورة موضوعية عشوائية: قطار على خبر فحم وكرة قدم على قانون كهرباء
+                    # أسوأ من لا صورة (main 18 Dec 09:36). البديل المحايد هو فريم الختم فقط.
+                    _sf = SEAL_FRAME
                 if _sf:
                     _mark_frame(_BUILD_USED, {'id': _sf['id'], 'kind': _sf.get('kind') or ''})
                     _h['image'] = '/assets/fallback/' + os.path.basename(_sf['file'])
