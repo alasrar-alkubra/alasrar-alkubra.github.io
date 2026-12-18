@@ -3153,6 +3153,17 @@ def main():
                        ('library' if photo_pick_for(_lead) else 'section frame'))
             print('lead has no picture, using %s (%s)' % (_fbname, _lead['slug']), file=sys.stderr)
     hero_items = [_lead] + [i for i in lead_ok if i['slug'] != _lead['slug']][:4]
+    # سلايد الهيرو ممنوع يكون اللوجو أو neutral (main 18/12 13:06): اللوجو على أول شاشة
+    # يقول للقارئ إن الموقع فاضي. الصورة تأتي من: صورة مصدر ← خريطة ← مكتبة ← رسمة،
+    # ومن لا صورة له يُشال من الشريط فيبقى ٣ سلايدات بدل ٤.
+    _hero_ok = []
+    for _h in hero_items:
+        _im = _h.get('image') or ''
+        if _im and 'neutral' not in _im and 'logo' not in _im.lower():
+            _hero_ok.append(_h)
+        else:
+            print('hero slide dropped (no picture): %s' % _h.get('slug'), file=sys.stderr)
+    hero_items = _hero_ok or hero_items[:1]
     # الخبر الأحدث بعد الخبر الأول يأخذ الخانة الثانية الظاهرة على الصفحة،
     # لا شريحة ثانية في الشريط الدوّار: الأحدث يظل مرئيًا بلا تدوير.
     _lead_slug = hero_items[0]['slug'] if hero_items else None
