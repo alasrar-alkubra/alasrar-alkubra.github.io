@@ -425,6 +425,13 @@ def pick(entry, used=None):
             # 18/12 (تعديل سليمان): الحجب يقع على الصورة اللي بتصوّر مكاناً (مبنى، شارع،
             # ميدان، أفق، معلم) ومالهاش `place` نتحقق بيه. صورة شيء (عيش، فلوس، ماكينة،
             # أدوية) تمرّ على أي خبر بتعليق «صورة تعبيرية» ولو العنوان سمّى مدينة.
+            # 18/12: مشهد مكان مصري على خبر غير مصري. «كيم يفتتح مصنعاً في سينويجو» أخد
+            # قمين طوب مصري لأن دولة الخبر مش في المكتبة. المشهد المكاني المصري يحتاج
+            # دليلاً على أن الخبر مصري؛ صور الأشياء (ماكينة، عيش، فلوس) تفضل حرة.
+            if (f.get('depicts_place') and f.get('country') == 'Egypt'
+                    and not egypt_story):
+                blocked['egypt_place_scene_on_foreign_story'] = blocked.get('egypt_place_scene_on_foreign_story', 0) + 1
+                continue
             if (f.get('depicts_place') and not f.get('place')
                     and (story_cities or any(_place_in_name(head, hh[3]['_n']) for hh in hits))):
                 blocked['place_scene_on_named_place'] = blocked.get('place_scene_on_named_place', 0) + 1
