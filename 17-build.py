@@ -826,7 +826,9 @@ def merge_archive(items):
         # نصّ الصفحة المنشورة يسبق نصّ الموجة: خبر عاد إلى الموجة لا يمحو ما كتبناه
         _old_body = list(rec.get('body') or [])
         _new_body = list(it.get('ed_body') or it.get('body') or [])
-        if len(_old_body) > len(_new_body):
+        # متن الطبعة يسبق متن الأرشيف دائمًا (main 18/12 03:29): نصّنا المكتوب هو الصفحة،
+        # والأرشيف يكمل فقط حين لا يكون لنا نصّ. الطول مش معيار أسبقية.
+        if not it.get('ed_body') and len(_old_body) > len(_new_body):
             _new_body = _old_body
         _keep_h = '' if it.get('edited') else (rec.get('headline') or '')
         _keep_s = '' if it.get('edited') else (rec.get('standfirst') or '')
@@ -3390,8 +3392,16 @@ def main():
         if not _old or not _target:
             continue
         # تحويل صريح يسبق السحب: الرابط المسحوب يوصل إلى الصفحة الصحيحة بدل 404
-        if os.path.exists(os.path.join(DIST, 'news', _old, 'index.html')):
-            continue
+        # تحويل دمج (هدفه صفحة خبر) يحلّ محل الصفحة لو اتبنت في البناء ده (main 18/12 03:29):
+        # الصفحتين بقوا صفحة واحدة، والتانية تخدم تحويلًا لا مقالًا كاملًا.
+        _old_page = os.path.join(DIST, 'news', _old, 'index.html')
+        if os.path.exists(_old_page):
+            if not str(_target).startswith('/news/'):
+                continue
+            try:
+                os.remove(_old_page)
+            except Exception:
+                continue
         _u = _target if _target.startswith('http') else BASE + _target
         write('news/%s/index.html' % _old, redirect_page(_u))
         _rn += 1
