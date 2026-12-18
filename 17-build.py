@@ -3006,6 +3006,11 @@ def main():
                         _sf = next((f for f in fb_matcher().frames
                                     if f['id'] not in _BUILD_USED and not f.get('country') and not f.get('place')),
                                    None)
+                        if not _sf:
+                            # آخر خطوة قبل غلاف اللوجو: إطار محايد ولو مستخدم في كارت أسفل الصفحة.
+                            # صورة مكرّرة مرة واحدة أقل سوءًا من لوجو في أول ما يقرأه الزائر (main 09:12).
+                            _sf = next((f for f in fb_matcher().frames
+                                        if not f.get('country') and not f.get('place')), None)
                     except Exception:
                         _sf = None
                 if _sf:
