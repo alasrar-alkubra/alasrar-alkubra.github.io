@@ -3248,6 +3248,16 @@ def main():
     body = R.urgent_strip(ticker, NOW)
     # مساحة إعلانية أولى: أسفل شريط العاجل، ومفيش HTML لو مفيش حملة
     body += R.ad_slot('home-billboard', 'ad-slot--billboard')
+    # حارس أخير قبل الرسم: سلايد بلا صورة حقيقية لا يدخل الشريط (main 18/12 13:06).
+    # الشرائح كانت تُعاد إضافتها بعد الفلتر الأول، فنتحقق هنا مرة أخرى.
+    _hero_final = []
+    for _h in hero_items:
+        _im = (_h.get('image') or '')
+        if _im and 'logo' not in _im.lower() and 'neutral' not in _im:
+            _hero_final.append(_h)
+        else:
+            print('hero slide dropped (no picture): %s' % _h.get('slug'), file=sys.stderr)
+    hero_items = _hero_final or hero_items[:1]
     body += R.p_hero(hero_items, secondary, vid=_vid_item, most=most)
     # قسم الرياضة: /live/ ومواعيد ونتايج + صفحة لكل ماتش كبير + شريط على الرئيسية
     try:
