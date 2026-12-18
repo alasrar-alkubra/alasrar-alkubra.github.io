@@ -1,173 +1,215 @@
 {
- "note": "source photos mapped to story slugs (desk: do not guess a path from a slug)",
+ "note": "source photos: one 1200x675 file per story (desk, 18 Dec 11:07). Do not guess a path from a slug.",
  "cards": {
-  "alkharjya-alhndya-asaba-3-bhara-wfqdan-2-akhryn-athr-hjwm-al-5871": {
-   "image": "/assets/news/alkharjya-alhndya-asaba-3-bhara-wfqdan-2-akhryn-athr-hjwm-al-5871.jpg",
-   "thumb": "/assets/news/alkharjya-alhndya-asaba-3-bhara-wfqdan-2-akhryn-athr-hjwm-al-5871-thumb.jpg"
-  },
-  "drasa-almya-sw-alttghdhya-wra-734-mlywn-wfa-fy-2023": {
-   "image": "/assets/news/drasa-almya-sw-alttghdhya-wra-734-mlywn-wfa-fy-2023.jpg",
-   "thumb": "/assets/news/drasa-almya-sw-alttghdhya-wra-734-mlywn-wfa-fy-2023-thumb.jpg"
-  },
-  "bad-tjawz-fytw-tramb-4-mn-dhaya-abstyn-yqadwn-wzara-aladl-al-9ddb": {
-   "image": "/assets/news/bad-tjawz-fytw-tramb-4-mn-dhaya-abstyn-yqadwn-wzara-aladl-al-9ddb.jpg",
-   "thumb": "/assets/news/bad-tjawz-fytw-tramb-4-mn-dhaya-abstyn-yqadwn-wzara-aladl-al-9ddb-thumb.jpg"
-  },
   "6-dwl-arbya-tdyn-tjdd-alaatdaat-alayranya-ala-alkwyt-218d": {
    "image": "/assets/news/6-dwl-arbya-tdyn-tjdd-alaatdaat-alayranya-ala-alkwyt-218d.jpg",
-   "thumb": "/assets/news/6-dwl-arbya-tdyn-tjdd-alaatdaat-alayranya-ala-alkwyt-218d-thumb.jpg"
+   "thumb": "/assets/news/6-dwl-arbya-tdyn-tjdd-alaatdaat-alayranya-ala-alkwyt-218d.jpg",
+   "file": "6-dwl-arbya-tdyn-tjdd-alaatdaat-alayranya-ala-alkwyt-218d.jpg"
   },
-  "alsytra-ala-hryq-fy-mkhbz-baswan-1c2a": {
-   "image": "/assets/news/alsytra-ala-hryq-fy-mkhbz-baswan-1c2a.jpg",
-   "thumb": "/assets/news/alsytra-ala-hryq-fy-mkhbz-baswan-1c2a-thumb.jpg"
+  "alaraq-ywqa-mswdty-atfaq-ma-shrkty-akswn-mwbyl-w-shyfrwn-ltt-43ac": {
+   "image": "/assets/news/alaraq-ywqa-mswdty-atfaq-ma-shrkty-akswn-mwbyl-w-shyfrwn-ltt.jpg",
+   "thumb": "/assets/news/alaraq-ywqa-mswdty-atfaq-ma-shrkty-akswn-mwbyl-w-shyfrwn-ltt.jpg",
+   "file": "alaraq-ywqa-mswdty-atfaq-ma-shrkty-akswn-mwbyl-w-shyfrwn-ltt.jpg"
   },
-  "alhkwma-tkhss-4-qta-arad-balmjan-fy-4-mhafzat-ma-alsbb-cf8f": {
-   "image": "/assets/news/alhkwma-tkhss-4-qta-arad-balmjan-fy-4-mhafzat-ma-alsbb-cf8f.jpg",
-   "thumb": "/assets/news/alhkwma-tkhss-4-qta-arad-balmjan-fy-4-mhafzat-ma-alsbb-cf8f-thumb.jpg"
+  "wardat-alyaban-mn-alnft-tsjl-fy-nwfmbr-mstwa-qyasya-balyn-122d": {
+   "image": "/assets/news/wardat-alyaban-mn-alnft-tsjl-fy-nwfmbr-mstwa-qyasya-balyn-12.jpg",
+   "thumb": "/assets/news/wardat-alyaban-mn-alnft-tsjl-fy-nwfmbr-mstwa-qyasya-balyn-12.jpg",
+   "file": "wardat-alyaban-mn-alnft-tsjl-fy-nwfmbr-mstwa-qyasya-balyn-12.jpg"
   },
   "tajyl-mhakma-168-mthma-fy-khlya-altjma-ljlsa-23-ynayr-8b29": {
    "image": "/assets/news/tajyl-mhakma-168-mthma-fy-khlya-altjma-ljlsa-23-ynayr-8b29.jpg",
-   "thumb": "/assets/news/tajyl-mhakma-168-mthma-fy-khlya-altjma-ljlsa-23-ynayr-8b29-thumb.jpg"
-  },
-  "anqtaa-wdaf-almyah-an-add-mn-almnatq-baldqhlya-12-saaa-alsbt-4473": {
-   "image": "/assets/news/anqtaa-wdaf-almyah-an-add-mn-almnatq-baldqhlya-12-saaa-alsbt-4473.jpg",
-   "thumb": "/assets/news/anqtaa-wdaf-almyah-an-add-mn-almnatq-baldqhlya-12-saaa-alsbt-4473-thumb.jpg"
-  },
-  "reys-hyea-alsd-alaaly-mnzwma-alsd-ttmta-bmrwna-kbyra-fy-mwaj-c82b": {
-   "image": "/assets/news/reys-hyea-alsd-alaaly-mnzwma-alsd-ttmta-bmrwna-kbyra-fy-mwaj-c82b.jpg",
-   "thumb": "/assets/news/reys-hyea-alsd-alaaly-mnzwma-alsd-ttmta-bmrwna-kbyra-fy-mwaj-c82b-thumb.jpg"
-  },
-  "alqamws-alashary-alrsmy-lldwla-almsrya-18-alfa-w700-ashara-l-64ba": {
-   "image": "/assets/news/alqamws-alashary-alrsmy-lldwla-almsrya-18-alfa-w700-ashara-l-64ba.jpg",
-   "thumb": "/assets/news/alqamws-alashary-alrsmy-lldwla-almsrya-18-alfa-w700-ashara-l-64ba-thumb.jpg"
+   "thumb": "/assets/news/tajyl-mhakma-168-mthma-fy-khlya-altjma-ljlsa-23-ynayr-8b29.jpg",
+   "file": "tajyl-mhakma-168-mthma-fy-khlya-altjma-ljlsa-23-ynayr-8b29.jpg"
   },
   "lbnan-ghara-asraeylya-tsthdf-kfrtbnyt-fy-qda-alnbtya-8b49": {
    "image": "/assets/news/lbnan-ghara-asraeylya-tsthdf-kfrtbnyt-fy-qda-alnbtya-8b49.jpg",
-   "thumb": "/assets/news/lbnan-ghara-asraeylya-tsthdf-kfrtbnyt-fy-qda-alnbtya-8b49-thumb.jpg"
+   "thumb": "/assets/news/lbnan-ghara-asraeylya-tsthdf-kfrtbnyt-fy-qda-alnbtya-8b49.jpg",
+   "file": "lbnan-ghara-asraeylya-tsthdf-kfrtbnyt-fy-qda-alnbtya-8b49.jpg"
   },
-  "hyea-bhrya-tard-naqla-ldrba-bmqdhwf-qbala-swahl-alsawdya-1af0": {
-   "image": "/assets/news/hyea-bhrya-tard-naqla-ldrba-bmqdhwf-qbala-swahl-alsawdya-1af0.jpg",
-   "thumb": "/assets/news/hyea-bhrya-tard-naqla-ldrba-bmqdhwf-qbala-swahl-alsawdya-1af0-thumb.jpg"
+  "anqtaa-wdaf-almyah-an-add-mn-almnatq-baldqhlya-12-saaa-alsbt-4473": {
+   "image": "/assets/news/anqtaa-wdaf-almyah-an-add-mn-almnatq-baldqhlya-12-saaa-alsbt.jpg",
+   "thumb": "/assets/news/anqtaa-wdaf-almyah-an-add-mn-almnatq-baldqhlya-12-saaa-alsbt.jpg",
+   "file": "anqtaa-wdaf-almyah-an-add-mn-almnatq-baldqhlya-12-saaa-alsbt.jpg"
   },
-  "fy-qdya-altamr-1-btwns-alsjn-23-sna-lmsowlyn-sabqyn-w11-sna-3377": {
-   "image": "/assets/news/fy-qdya-altamr-1-btwns-alsjn-23-sna-lmsowlyn-sabqyn-w11-sna-3377.jpg",
-   "thumb": "/assets/news/fy-qdya-altamr-1-btwns-alsjn-23-sna-lmsowlyn-sabqyn-w11-sna-3377-thumb.jpg"
+  "drasa-mtaadw-alqnb-yhtajwn-msknat-afywnya-akthr-bad-jrahat-altwary": {
+   "image": "/assets/news/drasa-mtaadw-alqnb-yhtajwn-msknat-afywnya-akthr-bad-jrahat-a.jpg",
+   "thumb": "/assets/news/drasa-mtaadw-alqnb-yhtajwn-msknat-afywnya-akthr-bad-jrahat-a.jpg",
+   "file": "drasa-mtaadw-alqnb-yhtajwn-msknat-afywnya-akthr-bad-jrahat-a.jpg"
   },
-  "la-astbaad-bsbb-alwzyfa-aw-almnsb-altmwyn-tkshf-maayyr-tnqya-8a6d": {
-   "image": "/assets/news/la-astbaad-bsbb-alwzyfa-aw-almnsb-altmwyn-tkshf-maayyr-tnqya-8a6d.jpg",
-   "thumb": "/assets/news/la-astbaad-bsbb-alwzyfa-aw-almnsb-altmwyn-tkshf-maayyr-tnqya-8a6d-thumb.jpg"
+  "bsbb-mwazna-2027-aalam-abry-alknyst-alasraeyly-mhdd-balhl-wa-4527": {
+   "image": "/assets/news/bsbb-mwazna-2027-aalam-abry-alknyst-alasraeyly-mhdd-balhl-wa.jpg",
+   "thumb": "/assets/news/bsbb-mwazna-2027-aalam-abry-alknyst-alasraeyly-mhdd-balhl-wa.jpg",
+   "file": "bsbb-mwazna-2027-aalam-abry-alknyst-alasraeyly-mhdd-balhl-wa.jpg"
+  },
+  "amryka-tmdd-antshar-hamla-altaerat-jwrj-bwsh-fy-alshrq-alaws-9fe5": {
+   "image": "/assets/news/amryka-tmdd-antshar-hamla-altaerat-jwrj-bwsh-fy-alshrq-alaws.jpg",
+   "thumb": "/assets/news/amryka-tmdd-antshar-hamla-altaerat-jwrj-bwsh-fy-alshrq-alaws.jpg",
+   "file": "amryka-tmdd-antshar-hamla-altaerat-jwrj-bwsh-fy-alshrq-alaws.jpg"
+  },
+  "mtalbat-ammya-balgha-awamr-aghlaq-baldfa-alghrbya-wtazyz-ala-b191": {
+   "image": "/assets/news/mtalbat-ammya-balgha-awamr-aghlaq-baldfa-alghrbya-wtazyz-ala.jpg",
+   "thumb": "/assets/news/mtalbat-ammya-balgha-awamr-aghlaq-baldfa-alghrbya-wtazyz-ala.jpg",
+   "file": "mtalbat-ammya-balgha-awamr-aghlaq-baldfa-alghrbya-wtazyz-ala.jpg"
+  },
+  "bad-waqh-alanhyar-walfalq-alardy-hl-jra-nhr-alnyl-qdyma-fy-arady-alwady-aljdyd": {
+   "image": "/assets/news/bad-waqh-alanhyar-walfalq-alardy-hl-jra-nhr-alnyl-qdyma-fy-a.jpg",
+   "thumb": "/assets/news/bad-waqh-alanhyar-walfalq-alardy-hl-jra-nhr-alnyl-qdyma-fy-a.jpg",
+   "file": "bad-waqh-alanhyar-walfalq-alardy-hl-jra-nhr-alnyl-qdyma-fy-a.jpg"
   },
   "blwk-tdfa-nhw-mlyar-dwlar-ltswya-mlf-ghsl-amwal-1865": {
    "image": "/assets/news/blwk-tdfa-nhw-mlyar-dwlar-ltswya-mlf-ghsl-amwal-1865.jpg",
-   "thumb": "/assets/news/blwk-tdfa-nhw-mlyar-dwlar-ltswya-mlf-ghsl-amwal-1865-thumb.jpg"
+   "thumb": "/assets/news/blwk-tdfa-nhw-mlyar-dwlar-ltswya-mlf-ghsl-amwal-1865.jpg",
+   "file": "blwk-tdfa-nhw-mlyar-dwlar-ltswya-mlf-ghsl-amwal-1865.jpg"
   },
-  "shrktan-tyran-amrkyttan-ttlban-dma-akbr-lrhalt-almnatq-alnayya": {
-   "image": "/assets/news/shrktan-tyran-amrkyttan-ttlban-dma-akbr-lrhalt-almnatq-alnayya.jpg",
-   "thumb": "/assets/news/shrktan-tyran-amrkyttan-ttlban-dma-akbr-lrhalt-almnatq-alnayya-thumb.jpg"
-  },
-  "wardat-alyaban-mn-alnft-tsjl-fy-nwfmbr-mstwa-qyasya-balyn-122d": {
-   "image": "/assets/news/wardat-alyaban-mn-alnft-tsjl-fy-nwfmbr-mstwa-qyasya-balyn-122d.jpg",
-   "thumb": "/assets/news/wardat-alyaban-mn-alnft-tsjl-fy-nwfmbr-mstwa-qyasya-balyn-122d-thumb.jpg"
-  },
-  "wzyr-altmwyn-afttah-120-mnfdha-tmwynya-balama-kary-awn-ghda-4b47": {
-   "image": "/assets/news/wzyr-altmwyn-afttah-120-mnfdha-tmwynya-balama-kary-awn-ghda-4b47.jpg",
-   "thumb": "/assets/news/wzyr-altmwyn-afttah-120-mnfdha-tmwynya-balama-kary-awn-ghda-4b47-thumb.jpg"
-  },
-  "bwtyn-ytwqa-alsytra-ala-kaml-aqlym-dwnbas-alawkrany-bhlwl-yw-5f40": {
-   "image": "/assets/news/bwtyn-ytwqa-alsytra-ala-kaml-aqlym-dwnbas-alawkrany-bhlwl-yw-5f40.jpg",
-   "thumb": "/assets/news/bwtyn-ytwqa-alsytra-ala-kaml-aqlym-dwnbas-alawkrany-bhlwl-yw-5f40-thumb.jpg"
-  },
-  "alaraq-ywqa-mswdty-atfaq-ma-shrkty-akswn-mwbyl-w-shyfrwn-ltt-43ac": {
-   "image": "/assets/news/alaraq-ywqa-mswdty-atfaq-ma-shrkty-akswn-mwbyl-w-shyfrwn-ltt-43ac.jpg",
-   "thumb": "/assets/news/alaraq-ywqa-mswdty-atfaq-ma-shrkty-akswn-mwbyl-w-shyfrwn-ltt-43ac-thumb.jpg"
-  },
-  "mjls-alshykh-ytjawz-fytw-trmb-fy-mlf-abstyn-7198": {
-   "image": "/assets/news/mjls-alshykh-ytjawz-fytw-trmb-fy-mlf-abstyn-7198.jpg",
-   "thumb": "/assets/news/mjls-alshykh-ytjawz-fytw-trmb-fy-mlf-abstyn-7198-thumb.jpg"
-  },
-  "asraeyl-tghtal-njl-kmal-abw-awn-adw-almktb-alsyasy-lhmas-3639": {
-   "image": "/assets/news/asraeyl-tghtal-njl-kmal-abw-awn-adw-almktb-alsyasy-lhmas-3639.jpg",
-   "thumb": "/assets/news/asraeyl-tghtal-njl-kmal-abw-awn-adw-almktb-alsyasy-lhmas-3639-thumb.jpg"
-  },
-  "bsbb-mwazna-2027-aalam-abry-alknyst-alasraeyly-mhdd-balhl-wa-4527": {
-   "image": "/assets/news/bsbb-mwazna-2027-aalam-abry-alknyst-alasraeyly-mhdd-balhl-wa-4527.jpg",
-   "thumb": "/assets/news/bsbb-mwazna-2027-aalam-abry-alknyst-alasraeyly-mhdd-balhl-wa-4527-thumb.jpg"
-  },
-  "kas-alrabt-manshstr-syty-ma-ayfrtwn-wlyfrbwl-ma-krystal-balas-fy-alnsf": {
-   "image": "/assets/news/kas-alrabt-manshstr-syty-ma-ayfrtwn-wlyfrbwl-ma-krystal-balas-fy-alnsf.jpg",
-   "thumb": "/assets/news/kas-alrabt-manshstr-syty-ma-ayfrtwn-wlyfrbwl-ma-krystal-balas-fy-alnsf-thumb.jpg"
-  },
-  "nhayyat-dwry-alswbr-lltayra-tntlq-26-dysmbr-wtkhtm-27-mars": {
-   "image": "/assets/news/nhayyat-dwry-alswbr-lltayra-tntlq-26-dysmbr-wtkhtm-27-mars.jpg",
-   "thumb": "/assets/news/nhayyat-dwry-alswbr-lltayra-tntlq-26-dysmbr-wtkhtm-27-mars-thumb.jpg"
-  },
-  "ntflyks-tfwz-bhqwq-bth-kas-alam-2030-w2034-fy-alwlayat-almthd": {
-   "image": "/assets/news/ntflyks-tfwz-bhqwq-bth-kas-alam-2030-w2034-fy-alwlayat-almthd.jpg",
-   "thumb": "/assets/news/ntflyks-tfwz-bhqwq-bth-kas-alam-2030-w2034-fy-alwlayat-almthd-thumb.jpg"
-  },
-  "alahly-yhzm-sada-krwzyrw-3-1-wytahl-lnsf-nhayy-mwndyal-alandya-lltayra": {
-   "image": "/assets/news/alahly-yhzm-sada-krwzyrw-3-1-wytahl-lnsf-nhayy-mwndyal-alandya-lltayra.jpg",
-   "thumb": "/assets/news/alahly-yhzm-sada-krwzyrw-3-1-wytahl-lnsf-nhayy-mwndyal-alandya-lltayra-thumb.jpg"
-  },
-  "fyfa-yatmd-twzya-mqaad-mondyal-2030-9-mbashra-lafryqya-wmqdan-fy-almlhq-5e1d": {
-   "image": "/assets/news/fyfa-yatmd-twzya-mqaad-mondyal-2030-9-mbashra-lafryqya-wmqdan-fy-almlhq-5e1d.jpg",
-   "thumb": "/assets/news/fyfa-yatmd-twzya-mqaad-mondyal-2030-9-mbashra-lafryqya-wmqdan-fy-almlhq-5e1d-thumb.jpg"
-  },
-  "amryka-tmdd-antshar-hamla-altaerat-jwrj-bwsh-fy-alshrq-alaws-9fe5": {
-   "image": "/assets/news/amryka-tmdd-antshar-hamla-altaerat-jwrj-bwsh-fy-alshrq-alaws-9fe5.jpg",
-   "thumb": "/assets/news/amryka-tmdd-antshar-hamla-altaerat-jwrj-bwsh-fy-alshrq-alaws-9fe5-thumb.jpg"
-  },
-  "alathad-alawrwby-yghrm-tyk-twk-1-9-mlyar-ywrw-bsbb-myzath-al-37b1": {
-   "image": "/assets/news/alathad-alawrwby-yghrm-tyk-twk-1-9-mlyar-ywrw-bsbb-myzath-al-37b1.jpg",
-   "thumb": "/assets/news/alathad-alawrwby-yghrm-tyk-twk-1-9-mlyar-ywrw-bsbb-myzath-al-37b1-thumb.jpg"
+  "drasa-almya-sw-alttghdhya-wra-734-mlywn-wfa-fy-2023": {
+   "image": "/assets/news/drasa-almya-sw-alttghdhya-wra-734-mlywn-wfa-fy-2023.jpg",
+   "thumb": "/assets/news/drasa-almya-sw-alttghdhya-wra-734-mlywn-wfa-fy-2023.jpg",
+   "file": "drasa-almya-sw-alttghdhya-wra-734-mlywn-wfa-fy-2023.jpg"
   },
   "alraq-ystmr-hjb-tylyjram-hty-ashar-akhr-ladm-amtthal-alshrka-llmttlbat-6e2a": {
-   "image": "/assets/news/alraq-ystmr-hjb-tylyjram-hty-ashar-akhr-ladm-amtthal-alshrka-llmttlbat-6e2a.jpg",
-   "thumb": "/assets/news/alraq-ystmr-hjb-tylyjram-hty-ashar-akhr-ladm-amtthal-alshrka-llmttlbat-6e2a-thumb.jpg"
+   "image": "/assets/news/alraq-ystmr-hjb-tylyjram-hty-ashar-akhr-ladm-amtthal-alshrka.jpg",
+   "thumb": "/assets/news/alraq-ystmr-hjb-tylyjram-hty-ashar-akhr-ladm-amtthal-alshrka.jpg",
+   "file": "alraq-ystmr-hjb-tylyjram-hty-ashar-akhr-ladm-amtthal-alshrka.jpg"
   },
-  "qrar-hkwmy-rsmy-bshan-mrtbat-dysmbr-2026-bshra-lmlayyn-almwz-003a": {
-   "image": "/assets/news/qrar-hkwmy-rsmy-bshan-mrtbat-dysmbr-2026-bshra-lmlayyn-almwz-003a.jpg",
-   "thumb": "/assets/news/qrar-hkwmy-rsmy-bshan-mrtbat-dysmbr-2026-bshra-lmlayyn-almwz-003a-thumb.jpg"
+  "alhkwma-tkhss-4-qta-arad-balmjan-fy-4-mhafzat-ma-alsbb-cf8f": {
+   "image": "/assets/news/alhkwma-tkhss-4-qta-arad-balmjan-fy-4-mhafzat-ma-alsbb-cf8f.jpg",
+   "thumb": "/assets/news/alhkwma-tkhss-4-qta-arad-balmjan-fy-4-mhafzat-ma-alsbb-cf8f.jpg",
+   "file": "alhkwma-tkhss-4-qta-arad-balmjan-fy-4-mhafzat-ma-alsbb-cf8f.jpg"
   },
-  "fyfa-yrfd-thqyqa-mstqla-fy-mshrwa-astthmary-lby-hqwq-almondyal-b47-mlyar-dwlar-2c8e": {
-   "image": "/assets/news/fyfa-yrfd-thqyqa-mstqla-fy-mshrwa-astthmary-lby-hqwq-almondyal-b47-mlyar-dwlar-2c8e.jpg",
-   "thumb": "/assets/news/fyfa-yrfd-thqyqa-mstqla-fy-mshrwa-astthmary-lby-hqwq-almondyal-b47-mlyar-dwlar-2c8e-thumb.jpg"
+  "fyfa-yatmd-twzya-mqaad-mondyal-2030-9-mbashra-lafryqya-wmqdan-fy-almlhq-5e1d": {
+   "image": "/assets/news/fyfa-yatmd-twzya-mqaad-mondyal-2030-9-mbashra-lafryqya-wmqda.jpg",
+   "thumb": "/assets/news/fyfa-yatmd-twzya-mqaad-mondyal-2030-9-mbashra-lafryqya-wmqda.jpg",
+   "file": "fyfa-yatmd-twzya-mqaad-mondyal-2030-9-mbashra-lafryqya-wmqda.jpg"
   },
-  "myta-tfrd-tnbyhat-wqywd-jdyda-ala-almrahqyn-fy-anstjram-wfysbwk-4b1e": {
-   "image": "/assets/news/myta-tfrd-tnbyhat-wqywd-jdyda-ala-almrahqyn-fy-anstjram-wfysbwk-4b1e.jpg",
-   "thumb": "/assets/news/myta-tfrd-tnbyhat-wqywd-jdyda-ala-almrahqyn-fy-anstjram-wfysbwk-4b1e-thumb.jpg"
+  "wzyr-altmwyn-afttah-120-mnfdha-tmwynya-balama-kary-awn-ghda-4b47": {
+   "image": "/assets/news/wzyr-altmwyn-afttah-120-mnfdha-tmwynya-balama-kary-awn-ghda-.jpg",
+   "thumb": "/assets/news/wzyr-altmwyn-afttah-120-mnfdha-tmwynya-balama-kary-awn-ghda-.jpg",
+   "file": "wzyr-altmwyn-afttah-120-mnfdha-tmwynya-balama-kary-awn-ghda-.jpg"
   },
-  "wolwrths-alastralya-tlq-altswq-alalktrwny-hty-alamr-almqbl-bad-hjmat-alktrwnya": {
-   "image": "/assets/news/wolwrths-alastralya-tlq-altswq-alalktrwny-hty-alamr-almqbl-bad-hjmat-alktrwnya.jpg",
-   "thumb": "/assets/news/wolwrths-alastralya-tlq-altswq-alalktrwny-hty-alamr-almqbl-bad-hjmat-alktrwnya-thumb.jpg"
+  "alathad-alawrwby-yghrm-tyk-twk-1-9-mlyar-ywrw-bsbb-myzath-al-37b1": {
+   "image": "/assets/news/alathad-alawrwby-yghrm-tyk-twk-1-9-mlyar-ywrw-bsbb-myzath-al.jpg",
+   "thumb": "/assets/news/alathad-alawrwby-yghrm-tyk-twk-1-9-mlyar-ywrw-bsbb-myzath-al.jpg",
+   "file": "alathad-alawrwby-yghrm-tyk-twk-1-9-mlyar-ywrw-bsbb-myzath-al.jpg"
   },
-  "drasa-mtaadw-alqnb-yhtajwn-msknat-afywnya-akthr-bad-jrahat-altwary": {
-   "image": "/assets/news/drasa-mtaadw-alqnb-yhtajwn-msknat-afywnya-akthr-bad-jrahat-altwary.jpg",
-   "thumb": "/assets/news/drasa-mtaadw-alqnb-yhtajwn-msknat-afywnya-akthr-bad-jrahat-altwary-thumb.jpg"
-  },
-  "wfyt-aybwla-fy-alkwnghw-aldymqratya-trtafa-ila-6678-mn-13346-esaba-7a3d": {
-   "image": "/assets/news/wfyt-aybwla-fy-alkwnghw-aldymqratya-trtafa-ila-6678-mn-13346-esaba-7a3d.jpg",
-   "thumb": "/assets/news/wfyt-aybwla-fy-alkwnghw-aldymqratya-trtafa-ila-6678-mn-13346-esaba-7a3d-thumb.jpg"
-  },
-  "ntaej-waadh-lnmw-alshar-lda-80-mn-alrjal-hbwb-ywmya-jdyda-lalaj-tsaqt-alshar": {
-   "image": "/assets/news/ntaej-waadh-lnmw-alshar-lda-80-mn-alrjal-hbwb-ywmya-jdyda-lalaj-tsaqt-alshar.jpg",
-   "thumb": "/assets/news/ntaej-waadh-lnmw-alshar-lda-80-mn-alrjal-hbwb-ywmya-jdyda-lalaj-tsaqt-alshar-thumb.jpg"
-  },
-  "sha-ghza-twqf-mwld-alkhrba-alreysy-fy-mjma-flstyn-altby-yhdd-b5d7": {
-   "image": "/assets/news/sha-ghza-twqf-mwld-alkhrba-alreysy-fy-mjma-flstyn-altby-yhdd-b5d7.jpg",
-   "thumb": "/assets/news/sha-ghza-twqf-mwld-alkhrba-alreysy-fy-mjma-flstyn-altby-yhdd-b5d7-thumb.jpg"
-  },
-  "bad-waqh-alanhyar-walfalq-alardy-hl-jra-nhr-alnyl-qdyma-fy-arady-alwady-aljdyd": {
-   "image": "/assets/news/bad-waqh-alanhyar-walfalq-alardy-hl-jra-nhr-alnyl-qdyma-fy-arady-alwady-aljdyd.jpg",
-   "thumb": "/assets/news/bad-waqh-alanhyar-walfalq-alardy-hl-jra-nhr-alnyl-qdyma-fy-arady-alwady-aljdyd-thumb.jpg"
-  },
-  "mtalbat-ammya-balgha-awamr-aghlaq-baldfa-alghrbya-wtazyz-ala-b191": {
-   "image": "/assets/news/mtalbat-ammya-balgha-awamr-aghlaq-baldfa-alghrbya-wtazyz-ala-b191.jpg",
-   "thumb": "/assets/news/mtalbat-ammya-balgha-awamr-aghlaq-baldfa-alghrbya-wtazyz-ala-b191-thumb.jpg"
+  "kas-alrabt-manshstr-syty-ma-ayfrtwn-wlyfrbwl-ma-krystal-balas-fy-alnsf": {
+   "image": "/assets/news/kas-alrabt-manshstr-syty-ma-ayfrtwn-wlyfrbwl-ma-krystal-bala.jpg",
+   "thumb": "/assets/news/kas-alrabt-manshstr-syty-ma-ayfrtwn-wlyfrbwl-ma-krystal-bala.jpg",
+   "file": "kas-alrabt-manshstr-syty-ma-ayfrtwn-wlyfrbwl-ma-krystal-bala.jpg"
   },
   "lamyn-yamal-alaghla-fy-tarykh-kra-alqdm-3c78": {
    "image": "/assets/news/lamyn-yamal-alaghla-fy-tarykh-kra-alqdm-3c78.jpg",
-   "thumb": "/assets/news/lamyn-yamal-alaghla-fy-tarykh-kra-alqdm-3c78-thumb.jpg"
+   "thumb": "/assets/news/lamyn-yamal-alaghla-fy-tarykh-kra-alqdm-3c78.jpg",
+   "file": "lamyn-yamal-alaghla-fy-tarykh-kra-alqdm-3c78.jpg"
+  },
+  "reys-hyea-alsd-alaaly-mnzwma-alsd-ttmta-bmrwna-kbyra-fy-mwaj-c82b": {
+   "image": "/assets/news/reys-hyea-alsd-alaaly-mnzwma-alsd-ttmta-bmrwna-kbyra-fy-mwaj.jpg",
+   "thumb": "/assets/news/reys-hyea-alsd-alaaly-mnzwma-alsd-ttmta-bmrwna-kbyra-fy-mwaj.jpg",
+   "file": "reys-hyea-alsd-alaaly-mnzwma-alsd-ttmta-bmrwna-kbyra-fy-mwaj.jpg"
+  },
+  "myta-tfrd-tnbyhat-wqywd-jdyda-ala-almrahqyn-fy-anstjram-wfysbwk-4b1e": {
+   "image": "/assets/news/myta-tfrd-tnbyhat-wqywd-jdyda-ala-almrahqyn-fy-anstjram-wfys.jpg",
+   "thumb": "/assets/news/myta-tfrd-tnbyhat-wqywd-jdyda-ala-almrahqyn-fy-anstjram-wfys.jpg",
+   "file": "myta-tfrd-tnbyhat-wqywd-jdyda-ala-almrahqyn-fy-anstjram-wfys.jpg"
+  },
+  "wolwrths-alastralya-tlq-altswq-alalktrwny-hty-alamr-almqbl-bad-hjmat-alktrwnya": {
+   "image": "/assets/news/wolwrths-alastralya-tlq-altswq-alalktrwny-hty-alamr-almqbl-b.jpg",
+   "thumb": "/assets/news/wolwrths-alastralya-tlq-altswq-alalktrwny-hty-alamr-almqbl-b.jpg",
+   "file": "wolwrths-alastralya-tlq-altswq-alalktrwny-hty-alamr-almqbl-b.jpg"
+  },
+  "alahly-yhzm-sada-krwzyrw-3-1-wytahl-lnsf-nhayy-mwndyal-alandya-lltayra": {
+   "image": "/assets/news/alahly-yhzm-sada-krwzyrw-3-1-wytahl-lnsf-nhayy-mwndyal-aland.jpg",
+   "thumb": "/assets/news/alahly-yhzm-sada-krwzyrw-3-1-wytahl-lnsf-nhayy-mwndyal-aland.jpg",
+   "file": "alahly-yhzm-sada-krwzyrw-3-1-wytahl-lnsf-nhayy-mwndyal-aland.jpg"
+  },
+  "qrar-hkwmy-rsmy-bshan-mrtbat-dysmbr-2026-bshra-lmlayyn-almwz-003a": {
+   "image": "/assets/news/qrar-hkwmy-rsmy-bshan-mrtbat-dysmbr-2026-bshra-lmlayyn-almwz.jpg",
+   "thumb": "/assets/news/qrar-hkwmy-rsmy-bshan-mrtbat-dysmbr-2026-bshra-lmlayyn-almwz.jpg",
+   "file": "qrar-hkwmy-rsmy-bshan-mrtbat-dysmbr-2026-bshra-lmlayyn-almwz.jpg"
+  },
+  "alsytra-ala-hryq-fy-mkhbz-baswan-1c2a": {
+   "image": "/assets/news/alsytra-ala-hryq-fy-mkhbz-baswan-1c2a.jpg",
+   "thumb": "/assets/news/alsytra-ala-hryq-fy-mkhbz-baswan-1c2a.jpg",
+   "file": "alsytra-ala-hryq-fy-mkhbz-baswan-1c2a.jpg"
+  },
+  "sha-ghza-twqf-mwld-alkhrba-alreysy-fy-mjma-flstyn-altby-yhdd-b5d7": {
+   "image": "/assets/news/sha-ghza-twqf-mwld-alkhrba-alreysy-fy-mjma-flstyn-altby-yhdd.jpg",
+   "thumb": "/assets/news/sha-ghza-twqf-mwld-alkhrba-alreysy-fy-mjma-flstyn-altby-yhdd.jpg",
+   "file": "sha-ghza-twqf-mwld-alkhrba-alreysy-fy-mjma-flstyn-altby-yhdd.jpg"
+  },
+  "nhayyat-dwry-alswbr-lltayra-tntlq-26-dysmbr-wtkhtm-27-mars": {
+   "image": "/assets/news/nhayyat-dwry-alswbr-lltayra-tntlq-26-dysmbr-wtkhtm-27-mars.jpg",
+   "thumb": "/assets/news/nhayyat-dwry-alswbr-lltayra-tntlq-26-dysmbr-wtkhtm-27-mars.jpg",
+   "file": "nhayyat-dwry-alswbr-lltayra-tntlq-26-dysmbr-wtkhtm-27-mars.jpg"
+  },
+  "alkharjya-alhndya-asaba-3-bhara-wfqdan-2-akhryn-athr-hjwm-al-5871": {
+   "image": "/assets/news/alkharjya-alhndya-asaba-3-bhara-wfqdan-2-akhryn-athr-hjwm-al.jpg",
+   "thumb": "/assets/news/alkharjya-alhndya-asaba-3-bhara-wfqdan-2-akhryn-athr-hjwm-al.jpg",
+   "file": "alkharjya-alhndya-asaba-3-bhara-wfqdan-2-akhryn-athr-hjwm-al.jpg"
+  },
+  "la-astbaad-bsbb-alwzyfa-aw-almnsb-altmwyn-tkshf-maayyr-tnqya-8a6d": {
+   "image": "/assets/news/la-astbaad-bsbb-alwzyfa-aw-almnsb-altmwyn-tkshf-maayyr-tnqya.jpg",
+   "thumb": "/assets/news/la-astbaad-bsbb-alwzyfa-aw-almnsb-altmwyn-tkshf-maayyr-tnqya.jpg",
+   "file": "la-astbaad-bsbb-alwzyfa-aw-almnsb-altmwyn-tkshf-maayyr-tnqya.jpg"
+  },
+  "ntaej-waadh-lnmw-alshar-lda-80-mn-alrjal-hbwb-ywmya-jdyda-lalaj-tsaqt-alshar": {
+   "image": "/assets/news/ntaej-waadh-lnmw-alshar-lda-80-mn-alrjal-hbwb-ywmya-jdyda-la.jpg",
+   "thumb": "/assets/news/ntaej-waadh-lnmw-alshar-lda-80-mn-alrjal-hbwb-ywmya-jdyda-la.jpg",
+   "file": "ntaej-waadh-lnmw-alshar-lda-80-mn-alrjal-hbwb-ywmya-jdyda-la.jpg"
+  },
+  "fy-qdya-altamr-1-btwns-alsjn-23-sna-lmsowlyn-sabqyn-w11-sna-3377": {
+   "image": "/assets/news/fy-qdya-altamr-1-btwns-alsjn-23-sna-lmsowlyn-sabqyn-w11-sna-.jpg",
+   "thumb": "/assets/news/fy-qdya-altamr-1-btwns-alsjn-23-sna-lmsowlyn-sabqyn-w11-sna-.jpg",
+   "file": "fy-qdya-altamr-1-btwns-alsjn-23-sna-lmsowlyn-sabqyn-w11-sna-.jpg"
+  },
+  "asraeyl-tghtal-njl-kmal-abw-awn-adw-almktb-alsyasy-lhmas-3639": {
+   "image": "/assets/news/asraeyl-tghtal-njl-kmal-abw-awn-adw-almktb-alsyasy-lhmas-363.jpg",
+   "thumb": "/assets/news/asraeyl-tghtal-njl-kmal-abw-awn-adw-almktb-alsyasy-lhmas-363.jpg",
+   "file": "asraeyl-tghtal-njl-kmal-abw-awn-adw-almktb-alsyasy-lhmas-363.jpg"
+  },
+  "ntflyks-tfwz-bhqwq-bth-kas-alam-2030-w2034-fy-alwlayat-almthd": {
+   "image": "/assets/news/ntflyks-tfwz-bhqwq-bth-kas-alam-2030-w2034-fy-alwlayat-almth.jpg",
+   "thumb": "/assets/news/ntflyks-tfwz-bhqwq-bth-kas-alam-2030-w2034-fy-alwlayat-almth.jpg",
+   "file": "ntflyks-tfwz-bhqwq-bth-kas-alam-2030-w2034-fy-alwlayat-almth.jpg"
+  },
+  "shrktan-tyran-amrkyttan-ttlban-dma-akbr-lrhalt-almnatq-alnayya": {
+   "image": "/assets/news/shrktan-tyran-amrkyttan-ttlban-dma-akbr-lrhalt-almnatq-alnay.jpg",
+   "thumb": "/assets/news/shrktan-tyran-amrkyttan-ttlban-dma-akbr-lrhalt-almnatq-alnay.jpg",
+   "file": "shrktan-tyran-amrkyttan-ttlban-dma-akbr-lrhalt-almnatq-alnay.jpg"
+  },
+  "mjls-alshykh-ytjawz-fytw-trmb-fy-mlf-abstyn-7198": {
+   "image": "/assets/news/mjls-alshykh-ytjawz-fytw-trmb-fy-mlf-abstyn-7198.jpg",
+   "thumb": "/assets/news/mjls-alshykh-ytjawz-fytw-trmb-fy-mlf-abstyn-7198.jpg",
+   "file": "mjls-alshykh-ytjawz-fytw-trmb-fy-mlf-abstyn-7198.jpg"
+  },
+  "bwtyn-ytwqa-alsytra-ala-kaml-aqlym-dwnbas-alawkrany-bhlwl-yw-5f40": {
+   "image": "/assets/news/bwtyn-ytwqa-alsytra-ala-kaml-aqlym-dwnbas-alawkrany-bhlwl-yw.jpg",
+   "thumb": "/assets/news/bwtyn-ytwqa-alsytra-ala-kaml-aqlym-dwnbas-alawkrany-bhlwl-yw.jpg",
+   "file": "bwtyn-ytwqa-alsytra-ala-kaml-aqlym-dwnbas-alawkrany-bhlwl-yw.jpg"
+  },
+  "bad-tjawz-fytw-tramb-4-mn-dhaya-abstyn-yqadwn-wzara-aladl-al-9ddb": {
+   "image": "/assets/news/bad-tjawz-fytw-tramb-4-mn-dhaya-abstyn-yqadwn-wzara-aladl-al.jpg",
+   "thumb": "/assets/news/bad-tjawz-fytw-tramb-4-mn-dhaya-abstyn-yqadwn-wzara-aladl-al.jpg",
+   "file": "bad-tjawz-fytw-tramb-4-mn-dhaya-abstyn-yqadwn-wzara-aladl-al.jpg"
+  },
+  "fyfa-yrfd-thqyqa-mstqla-fy-mshrwa-astthmary-lby-hqwq-almondyal-b47-mlyar-dwlar-2c8e": {
+   "image": "/assets/news/fyfa-yrfd-thqyqa-mstqla-fy-mshrwa-astthmary-lby-hqwq-almondy.jpg",
+   "thumb": "/assets/news/fyfa-yrfd-thqyqa-mstqla-fy-mshrwa-astthmary-lby-hqwq-almondy.jpg",
+   "file": "fyfa-yrfd-thqyqa-mstqla-fy-mshrwa-astthmary-lby-hqwq-almondy.jpg"
+  },
+  "alqamws-alashary-alrsmy-lldwla-almsrya-18-alfa-w700-ashara-l-64ba": {
+   "image": "/assets/news/alqamws-alashary-alrsmy-lldwla-almsrya-18-alfa-w700-ashara-l.jpg",
+   "thumb": "/assets/news/alqamws-alashary-alrsmy-lldwla-almsrya-18-alfa-w700-ashara-l.jpg",
+   "file": "alqamws-alashary-alrsmy-lldwla-almsrya-18-alfa-w700-ashara-l.jpg"
+  },
+  "hyea-bhrya-tard-naqla-ldrba-bmqdhwf-qbala-swahl-alsawdya-1af0": {
+   "image": "/assets/news/hyea-bhrya-tard-naqla-ldrba-bmqdhwf-qbala-swahl-alsawdya-1af.jpg",
+   "thumb": "/assets/news/hyea-bhrya-tard-naqla-ldrba-bmqdhwf-qbala-swahl-alsawdya-1af.jpg",
+   "file": "hyea-bhrya-tard-naqla-ldrba-bmqdhwf-qbala-swahl-alsawdya-1af.jpg"
+  },
+  "wfyt-aybwla-fy-alkwnghw-aldymqratya-trtafa-ila-6678-mn-13346-esaba-7a3d": {
+   "image": "/assets/news/wfyt-aybwla-fy-alkwnghw-aldymqratya-trtafa-ila-6678-mn-13346.jpg",
+   "thumb": "/assets/news/wfyt-aybwla-fy-alkwnghw-aldymqratya-trtafa-ila-6678-mn-13346.jpg",
+   "file": "wfyt-aybwla-fy-alkwnghw-aldymqratya-trtafa-ila-6678-mn-13346.jpg"
   }
  }
 }
