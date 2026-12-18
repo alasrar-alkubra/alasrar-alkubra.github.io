@@ -2495,15 +2495,11 @@ def apply_editorial(items, older):
                                    'reason': 'unknown section %s' % want})
                     continue
                 if _have_sec != want:
-                    if e.get('authored'):
-                        # تجاوز القسم: صفّ مؤلَّف يحمل قسمه، ويُنشر هناك مهما قال الموجة
-                        it['section'] = want
-                        report.append({'slot': slot, 'slug': slug, 'status': 're_sectioned',
-                                       'reason': 'wire said %s, row says %s' % (_have_sec, want)})
-                    else:
-                        report.append({'slot': slot, 'slug': slug, 'status': 'rejected',
-                                       'reason': 'story section is %s, not %s' % (_have_sec, want)})
-                        continue
+                    # المحرر يكسب دائمًا (main 18/12 12:32): الواير يصنّف آليًا، والمحرر يقرأ الخبر.
+                    # ما دام القسم موجودًا على الموقع، الخبر يُنشر في قسم الصف ويُغيَّر قسم الواير.
+                    it['section'] = want
+                    report.append({'slot': slot, 'slug': slug, 'status': 're_sectioned',
+                                   'reason': 'wire said %s, row says %s' % (_have_sec, want)})
             # الجسم: إن جاء مع الخانة فهو نصّنا الوحيد على الصفحة، وإن سقط التحقق
             # تسقط الخانة كلها ولا يُعرض نص جهة أخرى بأي حال
             _bp = []
@@ -3004,7 +3000,8 @@ def main():
                        'url': i.get('source_url') or ''} for i in items],
              'editorial_not_applied': [{'slot': r.get('slot'), 'slug': r.get('slug'),
                                        'status': r.get('status'), 'reason': r.get('reason') or ''}
-                                      for r in EDIT_STATE['slots'] if r.get('status') != 'applied'],
+                                      for r in EDIT_STATE['slots']
+                                      if r.get('status') not in ('applied', 're_sectioned', 'applied_from_page')],
              'editorial': {'state': EDIT_STATE['state'], 'generated_at': EDIT_STATE.get('generated_at') or '',
                            'rows': EDIT_STATE.get('rows'), 'incoming_rows': EDIT_STATE.get('incoming_rows'),
                            'incoming_missing': EDIT_STATE.get('incoming_missing'),
