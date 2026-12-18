@@ -1,5 +1,5 @@
 """طبقة العرض: توليد صفحات HTML ثابتة، بلا أي مكتبة واجهة."""
-import html, datetime, re, json, os
+import html, datetime, re, json, os, sys
 from urllib.parse import quote as _q
 from data import ar, clock, day, rel, iso, YT_URL
 
@@ -52,7 +52,15 @@ def plain(s):
 def secname(it):
     """وسم القسم كما يُعرض للقارئ: خانة التحرير إن وُجدت، وإلا قسم الخبر نفسه."""
     lab = str(it.get('ed_label') or '').strip()
-    return lab or SECNAME.get(it['section'], '')
+    _sec = it.get('section') or ''
+    _nm = SECNAME.get(_sec)
+    if not _nm:
+        # قسم غير معروف في الخريطة: يُعرض بمعرّفه ويُسجَّل تحذيرًا — لا يوقف البناء أبدًا
+        if _sec not in _WARNED_SECS:
+            _WARNED_SECS.add(_sec)
+            sys.stderr.write('unknown section in SECNAME: %r\n' % (_sec,))
+        return lab or _sec
+    return lab or _nm
 
 SEC_SHORT = {'akhbar': 'أخبار'}
 CSS_V = '4'
@@ -73,6 +81,7 @@ SECNAME = dict(NAV)
 # أقسام تُضاف من البناء عند أول خبر (17-build.py يضيفها إلى NAV حينها) — الاسم هنا
 # حتى لا يسقط البناء بـKeyError قبل أن تصل للناڤبار.
 SECNAME.update({'taelim': 'تعليم', 'sayarat': 'سيارات'})
+_WARNED_SECS = set()
 FOOT = [('/about/', 'عن الوكالة'), ('/standards/', 'المعايير التحريرية'),
         ('/corrections/', 'التصحيحات'), ('/contact/', 'تواصل'), ('/privacy/', 'الخصوصية'),
         ('/feed.xml', 'RSS')]
