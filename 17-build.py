@@ -898,6 +898,48 @@ def load_published_index():
     return {str(s or '').strip().strip('/') for s in (rows or []) if str(s or '').strip()}
 
 
+FIRST_SEEN = os.path.join(ROOT, 'content/page-first-seen.json')
+_FIRST_SEEN_CACHE = None
+
+
+def load_first_seen():
+    """أول مرة ظهرت فيها الصفحة على الموقع — سجلّنا الخاص، لا وقت المصدر.
+    يُكتب مرة واحدة لكل سلاگ ولا يُعدّل بعدها أبدًا."""
+    global _FIRST_SEEN_CACHE
+    if _FIRST_SEEN_CACHE is not None:
+        return _FIRST_SEEN_CACHE
+    try:
+        with open(FIRST_SEEN, encoding='utf-8') as fh:
+            d = json.load(fh)
+        rows = d.get('slugs') if isinstance(d, dict) else d
+        _FIRST_SEEN_CACHE = {str(k): str(v) for k, v in (rows or {}).items() if k and v}
+    except (OSError, ValueError):
+        _FIRST_SEEN_CACHE = {}
+    return _FIRST_SEEN_CACHE
+
+
+def save_first_seen(written, now):
+    """نضيف السلاگات الجديدة بوقت هذا البناء، ونحتفظ بكل تاريخ قديم كما هو."""
+    try:
+        cur = dict(load_first_seen())
+        stamp = now.isoformat(timespec='seconds')
+        added = 0
+        for slug in (written or ()):
+            slug = str(slug or '').strip()
+            if slug and slug not in cur:
+                cur[slug] = stamp
+                added += 1
+        os.makedirs(os.path.dirname(FIRST_SEEN), exist_ok=True)
+        with open(FIRST_SEEN + '.tmp', 'w', encoding='utf-8') as fh:
+            json.dump({'generated_at': stamp, 'count': len(cur), 'slugs': cur}, fh, ensure_ascii=False)
+        os.replace(FIRST_SEEN + '.tmp', FIRST_SEEN)
+        print('first seen: %d slug(s), +%d' % (len(cur), added), file=sys.stderr)
+        return cur
+    except Exception as exc:
+        print('first seen save failed: %r' % (exc,), file=sys.stderr)
+        return {}
+
+
 def _redirect_slugs():
     out = set()
     try:
@@ -3376,6 +3418,8 @@ def main():
                     print('LEAK %s source url' % it['slug'], file=sys.stderr)
             except Exception as _exc:
                 print('leak check failed', _exc, file=sys.stderr)
+        _fsmap = load_first_seen()
+        it['first_seen'] = _fsmap.get(it['slug'])
         write('news/%s/index.html' % it['slug'],
               R.page(it['headline'] + ' | ' + R.SITE['agency'], (it['standfirst'] or it['headline'])[:155],
                      '/news/%s/' % it['slug'], b, NOW, sections, it['section'],
@@ -3410,6 +3454,7 @@ def main():
     state['empty_body_refused'] = list(EMPTY_BODY)
     state['written_count'] = len(WRITTEN)
     _pub_keep = save_published_index(WRITTEN)
+    save_first_seen(WRITTEN, NOW)
     state['published_index'] = len(_pub_keep)
     # قاعدة دائمة: صفحة نُشرت تبقى. الطبعة تحدّد الواجهة والأقسام، والأرشيف يحدّد ما يوجد.
     try:
