@@ -1116,6 +1116,19 @@ def _saved_editorial():
 ED_MERGED = {}
 
 
+SECTION_SLOTS = set(SEC_SLUG.values()) | {'akhbar'}
+
+
+def _slot_key(slot):
+    """الخانة المكتوبة باسم القسم المجرّد ('iqtisad') والخانة المكتوبة بالبادئة
+    ('section:iqtisad') هما نفس الخانة لنفس الخبر. المفتاح بيوحّدهما في الدمج
+    وفي الحالة، وقيمة slot نفسها ما تتغيّرش — فمكان النشر زي ما هو."""
+    s = str(slot or '').strip()
+    if s and ':' not in s and s in SECTION_SLOTS:
+        return 'section:' + s
+    return s
+
+
 def _merge_edition_parts(raw):
     """طبعات مقسّمة: كل إصدار ملف صغير في content/ed/ بيتدمج بالترتيب على الأساس.
     الكوميت بيبقى صغير (بضعة كيلوبايت) بدل ما الملف كله يكبر لحد ما يفشل الرفع."""
@@ -1163,7 +1176,7 @@ def _merge_edition_parts(raw):
     base = {}
     for e in _remap(raw.get('entries') or []):
         if e.get('slot') and e.get('slug'):
-            base[(e.get('slot'), e.get('slug'))] = e
+            base[(_slot_key(e.get('slot')), e.get('slug'))] = e
     newest = str(raw.get('generated_at') or '')
     for pgen, n, pd in _loaded:
         if pgen > newest:
@@ -1172,7 +1185,7 @@ def _merge_edition_parts(raw):
         for e in rows:
             if not (e.get('slot') and e.get('slug')):
                 continue
-            _key = (e.get('slot'), e.get('slug'))
+            _key = (_slot_key(e.get('slot')), e.get('slug'))
             _cur = base.get(_key)
             # صفّ أحدث بلا متن لا يمحو متنًا مؤلَّفًا موجود: المتن هو الصفحة
             if (_cur is not None and not (e.get('body') or [])
@@ -1259,7 +1272,7 @@ def load_editorial():
             slug = _al.get(slug, slug)
             if slug in UNPUBLISH:
                 continue
-            key = (slot, slug)
+            key = (_slot_key(slot), slug)
             if key in seen:
                 continue
             seen.add(key)
@@ -1313,7 +1326,7 @@ def load_editorial():
         except Exception:
             continue
     _retire -= set(r['slug'] for r in rows)
-    incoming_keys = set((r['slot'], r['slug']) for r in rows)
+    incoming_keys = set((_slot_key(r['slot']), r['slug']) for r in rows)
     # Front is a single-row slot: an edition that names it replaces the saved lead outright.
     _front_named = any(r['slot'] == 'front' for r in rows)
     for e in saved or []:
@@ -1321,7 +1334,7 @@ def load_editorial():
             slot = str(e.get('slot') or '').strip()
             _slug = str(e.get('slug') or '').strip()
             _slug = _al.get(_slug, _slug)
-            if not slot or not _slug or (slot, _slug) in incoming_keys:
+            if not slot or not _slug or (_slot_key(slot), _slug) in incoming_keys:
                 continue
             if _front_named and slot == 'front':
                 continue
@@ -1329,7 +1342,7 @@ def load_editorial():
                 continue
             if _slug in UNPUBLISH:
                 continue
-            incoming_keys.add((slot, _slug))
+            incoming_keys.add((_slot_key(slot), _slug))
             if slot not in order:
                 order.append(slot)
                 by_slot[slot] = []
@@ -1353,8 +1366,8 @@ def load_editorial():
         out.extend([r for r in by_slot.get(slot, []) if r.get('slug')])
     # مؤشر الصدق: كم صفاً جاء في الطبعة، وكم صفاً في الحالة بعد الدمج، وكم صفاً
     # من الوارد لم يصل. صفر وارد مع «ok» كان يمرّ كأنه نجاح.
-    _in_keys = {(r['slot'], r['slug']) for r in rows}
-    _out_keys = {(r['slot'], r['slug']) for r in out}
+    _in_keys = {(_slot_key(r['slot']), r['slug']) for r in rows}
+    _out_keys = {(_slot_key(r['slot']), r['slug']) for r in out}
     EDIT_STATE['incoming_rows'] = len(rows)
     EDIT_STATE['rows'] = len(out)
     EDIT_STATE['incoming_missing'] = len([k for k in _in_keys if k not in _out_keys])
