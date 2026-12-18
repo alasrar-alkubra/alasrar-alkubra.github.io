@@ -49,6 +49,31 @@ def plain(s):
     return re.sub(r'<[^>]+>', '', html.unescape(str(s or ''))).strip()
 
 
+_FRAMES_DIR = None
+
+
+def _sec_frame(sec):
+    """فريم القسم، ولا 404 أبدًا: قسم جديد بلا فريم مصمّم ياخد فريمًا موجودًا.
+
+    أقسام sayarat/taelim اتضافت قبل ما الديسك يسلّم فريماتها، فكانت البطاقة
+    تطلب ملفًا غير موجود وتظهر مكسورة (18 Dec 14:28).
+    """
+    global _FRAMES_DIR
+    sec = str(sec or 'akhbar')
+    try:
+        if _FRAMES_DIR is None:
+            import os as _os
+            _d = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', 'assets', 'frames')
+            _FRAMES_DIR = set(_os.listdir(_d)) if _os.path.isdir(_d) else set()
+        if ('sec-%s.svg' % sec) in _FRAMES_DIR:
+            return '/assets/frames/sec-%s.svg' % sec
+        if 'sec-akhbar.svg' in _FRAMES_DIR:
+            return '/assets/frames/sec-akhbar.svg'
+    except Exception:
+        pass
+    return '/assets/frames/sec-%s.svg' % sec
+
+
 def secname(it):
     """وسم القسم كما يُعرض للقارئ: خانة التحرير إن وُجدت، وإلا قسم الخبر نفسه."""
     lab = str(it.get('ed_label') or '').strip()
@@ -591,18 +616,18 @@ def p_media(it, kind='16x9'):
                 else '<span class="pimg-cap">%s</span>' % _lab
         # أي صورة تفشل في التحميل تسقط على فريم القسم، فلا يظهر كارت بلا صورة أبدًا
         # (main 18 Dec 10:21: «مفيش خبر من غير صورة»). onerror مرة واحدة ثم يُلغى.
-        _fb = '/assets/frames/sec-%s.svg' % e(it.get('section') or 'akhbar')
+        _fb = _sec_frame(it.get('section') or 'akhbar')
         return ('<span class="%s"><img src="%s" alt="" loading="lazy" width="800" height="450" '
                 'referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=\'%s\'"></span>%s'
                 % (cls, e(src), _fb, _cap))
     # بلا صورة: إطار مصمّم للقسم (صورة حقيقية في الوسم، لا بطاقة بيضاء) والنص فوقه.
     _words = ' '.join((it.get('headline') or '').split()[:3])
     return ('<span class="%s pimg--none" data-section="%s">'
-            '<img src="/assets/frames/sec-%s.svg" alt="" loading="lazy" width="800" height="450">'
+            '<img src="%s" alt="" loading="lazy" width="800" height="450">'
             '<span class="pimg-c">'
             '<span class="pimg-c-s">%s</span>'
             '<span class="pimg-c-h">%s</span></span></span>'
-            % (cls, e(it['section']), e(it['section']), e(secname(it)), e(_words)))
+            % (cls, e(it['section']), _sec_frame(it['section']), e(secname(it)), e(_words)))
 
 
 def p_meta(it):
