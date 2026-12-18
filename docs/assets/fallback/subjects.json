@@ -1273,7 +1273,12 @@
    "kind": "object",
    "label": "solar",
    "aliases": [
-    "الطاقة الشمسية"
+    "الطاقة الشمسية",
+    "طاقة شمسية",
+    "محطة شمسية",
+    "محطات شمسية",
+    "ألواح شمسية",
+    "الخلايا الشمسية"
    ],
    "frames": [
     "solar-farm"
@@ -1795,6 +1800,26 @@
    "frames": [
     "hospital-egypt",
     "hospital-egypt-2"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "factory",
+   "aliases": [
+    "مصنع",
+    "المصنع",
+    "مصانع",
+    "المصانع",
+    "ورشة",
+    "ورش",
+    "عمال",
+    "صناعة",
+    "إنتاج",
+    "factory"
+   ],
+   "frames": [
+    "factory-egypt",
+    "factory-machine"
    ]
   }
  ]
