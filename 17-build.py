@@ -115,6 +115,16 @@ SEC_SLUG = {'مصر': 'misr', 'عربي': 'arabi', 'عالمي': 'alami', 'اق�
             'تعليم': 'taelim', 'سيارات': 'sayarat'}
 SEC_NAME = {v: k for k, v in SEC_SLUG.items()}
 
+
+class _SecName(dict):
+    """اسم القسم: قسم غير معروف يُعرض بمعرّفه ويُسجَّل تحذيرًا — لا يوقف البناء."""
+    def __missing__(self, key):
+        print('unknown section in SEC_NAME: %r' % (key,), file=sys.stderr)
+        return str(key)
+
+
+SEC_NAME = _SecName(SEC_NAME)
+
 pages = json.load(open(os.path.join(ROOT, 'content/pages.json'), encoding='utf-8'))
 # أقسام أُضيفت في الكود: إن غاب وصفها من pages.json نضع وصفها هنا بدل أن يفشل البناء
 SEC_DEFAULTS = {
