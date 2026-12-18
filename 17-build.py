@@ -2831,7 +2831,8 @@ def main():
     # مادة بلا وقت نشر حقيقي (خانة كتبها المحرر) لا تدخل شريط «عاجل»: لا نصنع وقتًا
     _fresh_desc = sorted([i for i in fresh if not i.get('authored')], key=lambda x: x['dt'], reverse=True)
     _tick_skip = {i['slug'] for i in hero_items} | ({_second['slug']} if _second is not None else set())
-    _dated_items = sorted([i for i in items if i.get('time_real')], key=lambda x: x['dt'], reverse=True)
+    # الشريط لا يخرج عن الصفوف التي لها صفحة: البديل كان يقرأ كل الموجة فيعرض روابط ميتة
+    _dated_items = sorted([i for i in shown if i.get('time_real')], key=lambda x: x['dt'], reverse=True)
     ticker = [i for i in _fresh_desc if i['slug'] not in _tick_skip][:5] \
         or [i for i in _dated_items if i['slug'] not in _tick_skip][:3] \
         or _dated_items[:3]
