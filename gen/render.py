@@ -408,8 +408,12 @@ def hero(items, now):
     slides = []
     for n, it in enumerate(items):
         cover = False
-        if it.get('page_image') or it.get('image'):
-            media = (f'<img src="{e(it.get("page_image") or it["image"])}" alt="" width="800" height="450" loading="{"eager" if n == 0 else "lazy"}" '
+        # كارت الهيرو بياخد صورة الكارت بس — الرسمة التوضيحية صفحة، مش كارت (main 18/12 21:12)
+        _card_img = str(it.get('image') or '')
+        if _card_img.startswith('/assets/explain/') or _card_img.startswith('/assets/frames/'):
+            _card_img = ''
+        if _card_img:
+            media = (f'<img src="{e(_card_img)}" alt="" width="800" height="450" loading="{"eager" if n == 0 else "lazy"}" '
                      f'referrerpolicy="no-referrer">')
         elif it['kind'] == 'video' and it.get('video_id'):
             media = (f'<img src="https://i.ytimg.com/vi/{it["video_id"]}/hqdefault.jpg" alt="" width="800" height="450" '
