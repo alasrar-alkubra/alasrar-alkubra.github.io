@@ -2999,6 +2999,15 @@ def main():
             # set_lead_image يغطي الأولين؛ لو ما زال بلا صورة نأخذ فريم القسم قبل غلاف اللوجو.
             if not (_h.get('image') or _h.get('page_image')) and _h.get('kind') != 'video':
                 _sf = section_frame(_h, _BUILD_USED)
+                if not _sf:
+                    # قسم الهيرو بياخد فريمه أول، فممكن تكون فريمات قسمه خلصت قبل ما نوصل هنا.
+                    # نجيب أي إطار محايد (بلا بلد ولا مكان) لسه ما اتركبش على الصفحة، قبل غلاف اللوجو.
+                    try:
+                        _sf = next((f for f in fb_matcher().frames
+                                    if f['id'] not in _BUILD_USED and not f.get('country') and not f.get('place')),
+                                   None)
+                    except Exception:
+                        _sf = None
                 if _sf:
                     _mark_frame(_BUILD_USED, {'id': _sf['id'], 'kind': _sf.get('kind') or ''})
                     _h['image'] = '/assets/fallback/' + os.path.basename(_sf['file'])
