@@ -816,6 +816,19 @@ def merge_archive(items):
                 or D.slug(it['headline'], _slug_suffix(it['headline'])))
         it['slug'] = slug
         stamped = stored_dates.get(slug) or _publication_time(it)
+        if stamped is None and it.get('edited'):
+            # مادة لها صف تحريري بلا وقت نشر: وقتها = أول نشر لنا، وإلا وقت هذا البناء.
+            # بدونها كانت تسقط من الرئيسية وهي منشورة (main 18/12 12:11).
+            _fsv = first_seen_cached(slug)
+            if isinstance(_fsv, str) and _fsv.strip():
+                try:
+                    stamped = datetime.datetime.fromisoformat(_fsv.strip())
+                except ValueError:
+                    stamped = None
+            if stamped is None:
+                stamped = NOW
+                print('edited row without a publication time, dated at this build: %s' % slug,
+                      file=sys.stderr)
         it['published_at'] = iso(stamped) if stamped is not None else None
         if stamped is not None:
             stored_dates.setdefault(slug, stamped)
@@ -914,6 +927,19 @@ def load_published_index():
 FIRST_SEEN = os.path.join(ROOT, 'content/page-first-seen.json')
 _FIRST_SEEN_CACHE = None
 _FIRST_SEEN_LEGACY = set()
+
+
+_FS_CACHE = {}
+
+
+def first_seen_cached(slug):
+    """خريطة أول نشر محمّلة مرة واحدة (main 18/12 12:11)."""
+    if not _FS_CACHE:
+        try:
+            _FS_CACHE.update(load_first_seen() or {})
+        except Exception:
+            _FS_CACHE['__miss__'] = None
+    return _FS_CACHE.get(slug)
 
 
 def load_first_seen():
