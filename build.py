@@ -9,6 +9,21 @@ try:
 except Exception as _exc:
     _sys.stderr.write('front page install skipped: %r\n' % (_exc,))
 
+# «وقت النشر غير معلوم» مايتكتبش (main 19/12 00:43): لو الخبر له وقت يظهر،
+# ولو ملهوش السطر يتشال — القارئ مش محتاج يعرف إن فيه وقت ناقص.
+try:
+    _orig_pub_time = _R.pub_time_html
+
+    def _pub_time_html(it, svg):
+        if it.get('time_real') is False:
+            return ''
+        return _orig_pub_time(it, svg)
+
+    _R.pub_time_html = _pub_time_html
+    _sys.stderr.write('no-unknown-time patch: applied\n')
+except Exception as _exc2:
+    _sys.stderr.write('no-unknown-time patch skipped: %r\n' % (_exc2,))
+
 # قسم واحد لكل خبر (main 18/12 21:30): صفّان لخبر واحد في قسمين كانا يضعانه في
 # القسمين معًا. آخر صف تحريري هو صاحب القسم، والقسم الآخر يسقط ويُسجَّل في اللوج.
 # الرقعة تُطبَّق على نصّ 17-build.py وقت التشغيل، ولا توقف البناء لو تغيّر مكانها.
@@ -187,6 +202,16 @@ if _EMPTY_OLD in _src:
     _sys.stderr.write('empty-section patch: applied\n')
 else:
     _sys.stderr.write('empty-section patch: anchor missing, skipped\n')
+_NOTE1_OLD = "            _note = (f'<p class=\"pnote\">وقت النشر غير معلوم. '\n"
+_NOTE1_NEW = "            _note = (f'<p class=\"pnote\">'\n"
+_NOTE2_OLD = "(('<p class=\"pnote\">وقت النشر غير معلوم. ' if not _real3 else"
+_NOTE2_NEW = "(('<p class=\"pnote\">' if not _real3 else"
+_NOTE_OK = _NOTE1_OLD in _src and _NOTE2_OLD in _src
+if _NOTE_OK:
+    _src = _src.replace(_NOTE1_OLD, _NOTE1_NEW, 1).replace(_NOTE2_OLD, _NOTE2_NEW, 1)
+    _sys.stderr.write('note-without-unknown patch: applied\n')
+else:
+    _sys.stderr.write('note-without-unknown patch: anchor missing, skipped\n')
 _PATCH_APPLIED = _DEDUP_OLD in _src
 if _DEDUP_OLD in _src:
     _src = _src.replace(_DEDUP_OLD, _DEDUP_NEW, 1)
