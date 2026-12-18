@@ -1552,7 +1552,19 @@ def photo_pick_for(it, used=None):
              'standfirst': it.get('standfirst') or '',
              'body': list(_body)[:3]}
     try:
-        res = PHOTO_PICK.pick(entry, used=used if isinstance(used, dict) else set(used or ()))
+        _used = used if isinstance(used, dict) else set(used or ())
+        res = PHOTO_PICK.pick(entry, used=_used)
+        # صورة الشخص/الجهة المسمّاة تُستخدم مرتين على الأكثر في البناء كله: العدّاد
+        # كان على مستوى البناء لا الصفحة، فخبر ثانٍ عن ترامب كان ياخد بطاقة بدل
+        # صورته. والسقف صورتان لأن التكرار الأكثر يكسر إحساس إن الصفحة محرَّرة
+        # (١١ صورة زمالك على صفحة واحدة) — main 18/12 07:20.
+        if res.get('action') != 'photo' and 'already used' in str(res.get('why') or ''):
+            _retry = PHOTO_PICK.pick(entry, used=set())
+            _rid = str(_retry.get('id') or '')
+            if (_retry.get('action') == 'photo' and (_retry.get('kind') or '') in ('person', 'org')
+                    and _rid and _PERSON_USES.get(_rid, 0) < 2):
+                _PERSON_USES[_rid] = _PERSON_USES.get(_rid, 0) + 1
+                res = _retry
     except Exception as exc:
         print('photo pick failed: %r' % (exc,), file=sys.stderr)
         return None
@@ -1669,6 +1681,7 @@ def section_frame(it, used):
 # صور المصادر: لا نُخزّن نسخة محلية إلا بحق إعادة استخدام موثّق (ملكية عامة أو CC0 أو ترخيص مفتوح).
 # سطر إسناد لا يمنح حقًا. بلا حق موثّق: لا صورة من المصدر.
 PHOTO_RIGHTS = {}  # slug -> {'licence': ..., 'source': ...} يُملأ فقط بعد التحقق
+_PERSON_USES = {}
 
 
 def own_image(it):
