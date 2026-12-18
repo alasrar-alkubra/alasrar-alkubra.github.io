@@ -201,3 +201,14 @@
   .f2-grid4 { grid-template-columns: 1fr; }
   .f2-vrow { grid-template-columns: 1fr; }
 }
+
+/* «وارد الآن»: طبقة جافاسكريبت تحقن شريطًا فوق التيكر — التيكر بتاعنا كفاية (main 18/12 21:39) */
+body:has(.f2) .liveband { display: none !important; }
+
+/* منيو الديسكتوب: الأقسام في صف واحد، والأدوات في ناحية لوحدها */
+.psecbar a.psec[href="/search/"] { display: none; }
+.psec-more { order: 99; margin-inline-start: auto; }
+@media (min-width: 1000px) {
+  .psecbar-in { flex-wrap: nowrap; gap: 4px 12px; }
+  .psec { font-size: 13.5px; }
+}
