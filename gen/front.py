@@ -340,12 +340,27 @@ def install(R):
     for name in ('p_hero', 'p_block', 'p_video_band', 'urgent_strip'):
         if hasattr(R, name):
             _ORIG[name] = getattr(R, name)
+    if hasattr(R, 'p_media'):
+        _ORIG['p_media'] = R.p_media
+        R.p_media = _w_media
     R.p_hero = _w_hero
     R.p_block = _w_block
     R.p_video_band = _w_vids
     R.urgent_strip = _w_ticker
     R.page = _w_page
     R.head = _w_head
+
+
+def _w_media(it, kind='16x9'):
+    """كارت الصورة: لو الصورة فشلت في التحميل، السقوط على صورة فوتوغرافية عامة —
+    مش على فريم القسم المرسوم (main 18/12 21:28: مفيش مسار بيرجّع رسمة لكارت)."""
+    html_out = _ORIG['p_media'](it, kind)
+    if '/assets/frames/' in html_out:
+        slug = str(it.get('slug') or '')
+        h = int(hashlib.md5(slug.encode('utf-8')).hexdigest(), 16)
+        photo = '/assets/fallback/' + GENERIC[h % len(GENERIC)]
+        html_out = re.sub(r"this\.src='/assets/frames/[^']*'", "this.src='" + photo + "'", html_out)
+    return html_out
 
 
 def _w_hero(hero_items, secondary, vid=None, most=None):
