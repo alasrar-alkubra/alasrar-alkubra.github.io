@@ -3426,7 +3426,8 @@ def main():
     # خانة الترويسة البيتية: أحدث مادة خاصة، وإلا تعريف بالوكالة
     R.HOUSE['lead'] = excl[0] if excl else None
     R.HOUSE['kicker'] = excl_title
-    _vids = [i for i in items if i['kind'] == 'video' and i.get('video_id')][:6]
+    _vids = [i for i in items if i['kind'] == 'video' and i.get('video_id')
+             and (i.get('slug') or '') not in FRONT_HIDE][:6]
     body = R.urgent_strip(ticker, NOW)
     # مساحة إعلانية أولى: أسفل شريط العاجل، ومفيش HTML لو مفيش حملة
     body += R.ad_slot('home-billboard', 'ad-slot--billboard')
