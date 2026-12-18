@@ -2355,9 +2355,11 @@ def apply_editorial(items, older):
                 known[_want] = _keep
                 items.append(_keep)
         report = []
+        _seen_rows = {}
         for e in slots:
             slot = e['slot']
             slug = e['slug']
+            _seen_rows[(slot, slug)] = len(report)
             it = by_slug.get(slug) or known.get(slug)
             # خانة تشير إلى صف في الموجة برابطه: الخبر الجديد يُنشئ صفحته، لا يُرفض
             # لأنّ صفحته لم تُبنَ بعد. المطابقة على فهرس الموجة نفسه.
@@ -2532,6 +2534,14 @@ def apply_editorial(items, older):
                 it['ed_body'] = _bp
             it['ed_slots'] = sorted(set(it.get('ed_slots') or []) | {slot})
             report.append({'slot': slot, 'slug': slug, 'status': 'applied'})
+        # كل صف تحريري لازم يظهر في التقرير: الرفض الصامت هو ما ضيّع ساعتين على صف الواجهة (main 11:50)
+        for _e in slots:
+            _k = (_e.get('slot'), _e.get('slug'))
+            if len(report) == _seen_rows.get(_k, len(report)):
+                report.append({'slot': _e.get('slot'), 'slug': _e.get('slug'),
+                               'status': 'no_effect', 'reason': 'row processed but changed nothing'})
+                print('editorial row had no effect: %s %s' % (_e.get('slot'), _e.get('slug')),
+                      file=sys.stderr)
         EDIT_STATE['slots'] = report
         EDIT_STATE['applied'] = [r['slot'] for r in report if r['status'] == 'applied']
         if CHECK_ONLY:
