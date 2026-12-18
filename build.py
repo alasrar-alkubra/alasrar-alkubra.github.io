@@ -23,7 +23,7 @@ if not isinstance(index, list) or not index:
 count = 0
 for record in index:
     url = record.get('u', '')
-    if not re.fullmatch(r'/news/[A-Za-z0-9_-]+/', url):
+    if not re.fullmatch(r"/news/[A-Za-z0-9_'\-]+/", url):
         raise SystemExit(f'Unexpected article path in the published index: {url!r}')
     path = root / url.strip('/') / 'index.html'
     if not path.is_file() or path.stat().st_size < 128:
