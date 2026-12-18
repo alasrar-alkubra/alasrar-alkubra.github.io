@@ -380,8 +380,10 @@ def hero(items, now):
         elif True:
             # بلا صورة صادقة: غلاف مصمّم — حقل بلون القسم وختم الأسرار الذهبي واسم القسم.
             # لا رسم شرائح ولا مربع فارغ: الصفحة تبدأ بغلاف مقصود لا بصورة ناقصة.
+            # غلاف الهيرو: صورة محايدة (فريم الختم) واسم القسم، لا شعار الموقع.
+            # الشعار في أول ما يقرأه الزائر يوحي بصفحة فارغة (main 18 Dec 09:12).
             media = (f'<span class="hero-cover" data-section="{e(it["section"])}">'
-                     f'<img src="{TC_MARK}" alt="" width="120" height="57">'
+                     f'<img src="/assets/lib/neutral.jpg" alt="" width="800" height="450" loading="lazy">'
                      f'<span class="hero-cover-s">{e(secname(it))}</span></span>')
             cover = True
         else:
