@@ -108,7 +108,10 @@ def _check_ads():
     print('ads: %d campaign(s) checked' % len(_c), file=sys.stderr)
 
 
-BASE = os.environ.get('SITE_BASE', 'https://alasrar-alkubra.pages.dev').rstrip('/')
+# العنوان الأساسي هو اللي بيتحدّث فعلًا (main 18/12 15:27): github.io بيبني كل ٥–٨ دقايق،
+# وpages.dev مرآة مقيَّدة بحد ٩٠ دقيقة لحماية رصيد بناء Cloudflare. فالكانونيكال والـog:url
+# وأول <loc> في الـsitemap كلهم على github.io، وpages.dev بيفضل شغال كمرآة خارج الخريطة.
+BASE = os.environ.get('SITE_BASE', 'https://alasrar-alkubra.github.io').rstrip('/')
 R.SITE['base'] = BASE
 R.SITE['lockup'] = True
 
