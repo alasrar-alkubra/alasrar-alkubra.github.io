@@ -2508,8 +2508,10 @@ def apply_editorial(items, older):
                 _bad = None
                 if not _bp:
                     _bad = 'empty body'
-                elif len(_bp) > 12:
-                    _bad = 'more than twelve paragraphs'
+                elif len(_bp) > 24:
+                    # سقف مرتفع عن قصد (main 18/12 13:12): صفحة قائمة تكبر بالزيادة
+                    # لا تُقصّ. ٢٤ فقرة تكفي تحديثًا طويلًا وتمنع لصق مقال كامل.
+                    _bad = 'more than twenty-four paragraphs'
                 else:
                     for _x in _bp:
                         if len(_x) > 1200:
