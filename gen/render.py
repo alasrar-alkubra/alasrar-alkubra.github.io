@@ -464,7 +464,7 @@ def card_time(it):
 def tab(it):
     """وسم القسم داخل البطاقة: خانة التحرير، وإلا الاسم القصير للقسم، لا عنوان القسم الكامل."""
     lab = str(it.get('ed_label') or '').strip()
-    return lab or SEC_SHORT.get(it['section'], SECNAME[it['section']])
+    return lab or SEC_SHORT.get(it['section']) or SECNAME.get(it['section']) or str(it.get('section') or '')
 
 
 def tile(it, kind, now=None):
@@ -527,7 +527,7 @@ def mobile_videos(items, limit=3):
     cards = ''.join(
         f'<li><a href="/news/{i["slug"]}/"><img src="https://i.ytimg.com/vi/{i["video_id"]}/hqdefault.jpg" alt="" '
         f'loading="lazy" width="480" height="270" referrerpolicy="no-referrer"><span class="vh">{e(i["headline"])}</span>'
-        f'<time datetime="{iso(i["dt"])}">{clock(i["dt"])} · {e(SECNAME[i["section"]])}</time></a></li>' for i in vids)
+        f'<time datetime="{iso(i["dt"])}">{clock(i["dt"])} · {e(SECNAME.get(i["section"]) or i["section"])}</time></a></li>' for i in vids)
     return f'<section class="mvids"><h2>أحدث الفيديوهات</h2><ul class="vids">{cards}</ul></section>'
 
 
@@ -547,7 +547,7 @@ def latest_videos(items, limit=3):
     cards = ''.join(
         f'<li><a href="/news/{i["slug"]}/"><img src="https://i.ytimg.com/vi/{i["video_id"]}/hqdefault.jpg" alt="" '
         f'loading="lazy" width="480" height="270" referrerpolicy="no-referrer"><span class="vh">{e(i["headline"])}</span>'
-        f'<time datetime="{iso(i["dt"])}">{clock(i["dt"])} · {e(SECNAME[i["section"]])}</time></a></li>' for i in vids)
+        f'<time datetime="{iso(i["dt"])}">{clock(i["dt"])} · {e(SECNAME.get(i["section"]) or i["section"])}</time></a></li>' for i in vids)
     return f'<h2>أحدث الفيديوهات</h2><ul class="vids">{cards}</ul>'
 
 
@@ -743,10 +743,10 @@ def pub_time_html(it, svg):
 def p_story(it, now, rel=(), most=(), tags=(), note=''):
     """صفحة الخبر بترتيب القاهرة 24: عنوان، صورة وشريط تعليق، صف توقيع، متن،
     ثم «تابعوا» والكلمات المفتاحية و«مواد متعلقة»، وبجانبها «الأكثر مشاهدة»."""
-    sec = it.get('ed_label') or SECNAME[it['section']]
+    sec = it.get('ed_label') or SECNAME.get(it['section']) or it['section']
     out = ['<div class="pstory"><article class="part">']
     out.append('<div class="pcrumbs"><a href="/">الرئيسية</a><span>›</span>'
-               '<a href="/section/%s/">%s</a></div>' % (it['section'], e(SECNAME[it['section']])))
+               '<a href="/section/%s/">%s</a></div>' % (it['section'], e(SECNAME.get(it['section']) or it['section'])))
     out.append('<h1 class="ph1">%s</h1>' % e(it['headline']))
     if it.get('standfirst'):
         out.append('<p class="pdek">%s</p>' % e(it['standfirst']))
@@ -810,7 +810,7 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
                    + ''.join('<li><a href="/news/%s/">%s</a></li>' % (i['slug'], e(i['headline']))
                              for i in most[:5]) + '</ol></section>')
     out.append('<a class="pmore pmore--sec" href="/section/%s/"><span>المزيد من قسم %s</span></a>'
-               % (it['section'], e(SECNAME[it['section']])))
+               % (it['section'], e(SECNAME.get(it['section']) or it['section'])))
     out.append('</article><aside class="pside pside--story">')
     if most:
         out.append('<div class="pside-card"><h2>الأكثر مشاهدة</h2>'
