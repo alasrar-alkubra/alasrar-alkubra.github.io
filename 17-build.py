@@ -2929,6 +2929,32 @@ def main():
         if it.get('ed_body'):
             return True
         return False
+    # قاعدة المالك (18/12 18:23): مفيش خبر على الموقع من غير صورة حقيقية.
+    # الحقيقي = صورة مصدر (/assets/news/) أو صورة مكتبة مرخّصة (/assets/fallback/ وبس،
+    # مش فريم .svg). الرسمات (/assets/explain/)، الفريمات (/assets/frames/) واللوجو
+    # ممنوعين كبديل — والخبر اللي ماله صورة حقيقية يُشال من الموقع كله (رئيسية وقسم وصفحة).
+    def _real_photo(it):
+        _im = str(it.get('image') or '')
+        if not _im:
+            return False
+        if _im.startswith('/assets/news/'):
+            return True
+        if _im.startswith('/assets/fallback/') and _im.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')):
+            return True
+        return False
+    _kept = []
+    _nophoto = []
+    for _it in items:
+        if _real_photo(_it):
+            _kept.append(_it)
+        else:
+            _nophoto.append(_it.get('slug') or '')
+    for _s in _nophoto:
+        print('dropped (no real photo): %s' % _s, file=sys.stderr)
+    print('dropped (no real photo): %d of %d rows' % (len(_nophoto), len(items)), file=sys.stderr)
+    _nophoto_set = set(_nophoto)
+    items = _kept
+    older = [x for x in older if (x.get('slug') or '') not in _nophoto_set]
     _linked = [it for it in items if it.get('edited') and _has_page(it)]
     shown = _linked or [it for it in items if it.get('edited')] or list(items)
     # خبر بلا وقت مصدر (dt فارغ) لا يختفي: نأخذ وقت أول نشر لنا من الخريطة (main 18/12 11:59).
