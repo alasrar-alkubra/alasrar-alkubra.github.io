@@ -1803,6 +1803,28 @@ try:
     print('source photos: %d mapped' % len(SOURCE_PHOTOS), file=sys.stderr)
 except (OSError, ValueError):
     SOURCE_PHOTOS = {}
+
+
+def apply_source_photos(seq):
+    """خريطة صور المصدر تُطبَّق عند نقطة الاستخدام: صفوف الطبعة تُنشأ بعد خطوة
+    الصور، فكانت تخرج بلا صورة وتسقط على فريم القسم (18/12 18:43)."""
+    _n = 0
+    for _it in seq:
+        _p = SOURCE_PHOTOS.get((_it.get('slug') or '').strip())
+        if not _p:
+            continue
+        if _it.get('image') != _p:
+            _n += 1
+        _it['image'] = _p
+        _it['thumb'] = _p
+        _it['img_local'] = True
+        _it['img_source_photo'] = True
+        _it['img_library'] = True
+        _it['img_none'] = False
+    if _n:
+        print('source photos applied at point of use: %d rows' % _n, file=sys.stderr)
+
+
 _PERSON_USES = {}
 
 
@@ -2949,25 +2971,7 @@ def main():
     for _s in _nophoto:
         print('hidden (no real photo): %s' % _s, file=sys.stderr)
     print('hidden (no real photo): %d of %d rows' % (len(_nophoto), len(items)), file=sys.stderr)
-    # صور المصادر تُطبَّق هنا مرة أخرى، عند نقطة الاستخدام: صفوف الطبعة التي تُنشأ
-    # بعد خطوة الصور (apply_images) كانت تخرج بلا صورة فتسقط على فريم القسم.
-    def _apply_source_photos(seq):
-        _n = 0
-        for _it in seq:
-            _p = SOURCE_PHOTOS.get((_it.get('slug') or '').strip())
-            if not _p:
-                continue
-            if _it.get('image') != _p:
-                _n += 1
-            _it['image'] = _p
-            _it['thumb'] = _p
-            _it['img_local'] = True
-            _it['img_source_photo'] = True
-            _it['img_library'] = True
-            _it['img_none'] = False
-        if _n:
-            print('source photos applied at point of use: %d rows' % _n, file=sys.stderr)
-    _apply_source_photos(items + older)
+    apply_source_photos(items + older)
     _linked = [it for it in items if it.get('edited') and _has_page(it) and _real_photo(it)]
     shown = _linked or [it for it in items if it.get('edited') and _real_photo(it)] \
         or [it for it in items if _real_photo(it)] or list(items)
@@ -3319,6 +3323,7 @@ def main():
     home_blocks = []
     for slug in (RULES_STATE['section_order'] or ['misr', 'arabi', 'mohafazat', 'hawadeth', 'fan', 'alami']):
         lst = egypt_items(shown) if slug == 'misr' else sections.get(slug, [])
+        apply_source_photos(lst)
         picks = [i for i in sorted(lst, key=lambda x: x['dt'], reverse=True) if i['slug'] not in used][:7]
         if not picks:
             continue
@@ -3610,6 +3615,7 @@ def main():
 
     # صفحات المواد
     for it in items + older:
+        apply_source_photos([it])
         if (EDITORIAL_ONLY and not it.get('edited') and it.get('kind') != 'video'
                 and (it.get('slug') or '') not in PUBLISHED_SLUGS):
             # خبر لم نكتبه: لا صفحة له على الموقع إطلاقًا، فلا رابط يفتحه قارئ.
