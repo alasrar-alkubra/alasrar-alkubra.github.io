@@ -2978,6 +2978,17 @@ def main():
         print('hidden (no real photo): %s' % _s, file=sys.stderr)
     print('hidden (no real photo): %d of %d rows' % (len(_nophoto), len(items)), file=sys.stderr)
     apply_source_photos(items + older)
+    # بطاقات سحبها الديسك من الواجهة (main 18/12 19:35): الصفحة تبقى، الكارت يخرج.
+    FRONT_HIDE = set()
+    try:
+        _fh = json.load(open(os.path.join(ROOT, 'content/front-hide.json'), encoding='utf-8'))
+        FRONT_HIDE = {str(x).strip() for x in (_fh.get('slugs') or []) if str(x).strip()}
+    except (OSError, ValueError):
+        FRONT_HIDE = set()
+    if FRONT_HIDE:
+        _before_hide = len(shown)
+        shown = [it for it in shown if (it.get('slug') or '') not in FRONT_HIDE]
+        print('front-hide: %d cards out of the front lists' % (_before_hide - len(shown)), file=sys.stderr)
     _linked = [it for it in items if it.get('edited') and _has_page(it) and _real_photo(it)]
     shown = _linked or [it for it in items if it.get('edited') and _real_photo(it)] \
         or [it for it in items if _real_photo(it)] or list(items)
@@ -3228,8 +3239,10 @@ def main():
     today = NOW.date()
     # الرئيسية: كروت بصور حقيقية فقط (main 18/12 18:23). لو قلّت عن ٣٠ كارت،
     # نكمّل من الأرشيف أخبارًا عندها صور حتى ٤٠ — بدل ما تبقى الواجهة فاضية.
-    pool = [i for i in items if i.get('edited') and _has_page(i) and _real_photo(i)] \
-        or [i for i in items if i['dt'].date() == today and _real_photo(i)]
+    pool = [i for i in items if i.get('edited') and _has_page(i) and _real_photo(i)
+            and (i.get('slug') or '') not in FRONT_HIDE] \
+        or [i for i in items if i['dt'].date() == today and _real_photo(i)
+            and (i.get('slug') or '') not in FRONT_HIDE]
     if len(pool) < 30:
         _seen_ids = {id(x) for x in pool}
         for _x in older:
