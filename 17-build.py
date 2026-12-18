@@ -1814,9 +1814,18 @@ def demote_drawing_cards(seq):
     used = set()
     n = 0
     for it in seq:
-        if not it.get('img_illustrative'):
+        _im0 = str(it.get('image') or '')
+        # مش بنعتمد على العلم لوحده: الرسمة بتتعرف من مسارها كمان (18/12 20:53)
+        if not (it.get('img_illustrative') or _im0.startswith('/assets/explain/')):
             continue
         _f = generic_photo(used, it)
+        if not _f:
+            # آخر حل: أي صورة فوتوغرافية من المكتبة، وممنوع نرجع رسمة لكارت (main 18/12 20:53)
+            try:
+                _f = next((f for f in fb_matcher().frames
+                           if str(f.get('file') or '').lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))), None)
+            except Exception:
+                _f = None
         if not _f:
             continue
         used.add(_f['id'])
