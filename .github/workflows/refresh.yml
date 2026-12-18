@@ -208,7 +208,7 @@ jobs:
             echo 'docs unchanged'
             exit 0
           fi
-          git commit -m 'docs: keep the built site in the repo' -- docs
+          git commit -m 'docs: keep the built site in the repo' -- docs content/published-index.json
           push_log=$(mktemp)
           for attempt in 1 2; do
             python3 "$validate"
