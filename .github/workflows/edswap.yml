@@ -2,6 +2,11 @@ name: edswap
 on:
   push:
     branches: [main]
+    # كل push كان بيشغّل edswap مع البناء على نفس الكوميت، والاتنين بيتنافسوا على
+    # مجموعة main-writer فيُلغى الشغّال (21 إلغاء من 32 بناء النهارده). edswap ماله
+    # شغل إلا لما توصل طبعة معلّقة، فالبوش يتقيّد بملفات الطبعة وبس.
+    paths:
+      - 'content/*-editorial-new.json'
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
