@@ -3361,7 +3361,8 @@ def main():
         home_blocks.append((slug, picks))
     # الأكثر قراءة: عدد المصادر التي حملت الخبر، وهو رقم من عندنا لا من عند غيرنا،
     # ومن غير أن يعود خبر ظاهر على الصفحة مرة ثانية
-    multi = [i for i in shown if len(i.get('src_all') or []) > 1 and i['slug'] not in used]
+    multi = [i for i in shown if len(i.get('src_all') or []) > 1 and i['slug'] not in used
+             and (i.get('slug') or '') not in FRONT_HIDE]
     most = sorted(multi, key=lambda x: (-len(x['src_all']), x['dt']))[:6]
     if len(most) < 3:
         most += [i for i in shown if i['slug'] not in used and i not in most][:3 - len(most)]
@@ -3653,7 +3654,8 @@ def main():
             continue
         rel_items = [x for x in sections.get(it['section'], []) if x['id'] != it['id']][:3]
         # الأكثر مشاهدة: أكثر المواد تداولًا، ويُكمَّل بأحدث مواد القسم حتى ثماني مواد
-        _most = [m for m in most if m['id'] != it['id']][:8]
+        _most = [m for m in most if m['id'] != it['id']
+                 and (m.get('slug') or '') not in FRONT_HIDE][:8]
         if len(_most) < 6:
             _have = {m['id'] for m in _most}
             for _x in sections.get(it['section'], []):
