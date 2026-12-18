@@ -3,6 +3,7 @@
 التشغيل:  python3 build.py [--check]
 """
 import json, os, sys, re, glob, shutil, tempfile, datetime, urllib.parse, hashlib, time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 
 def _plain_credit(s):
@@ -237,9 +238,13 @@ DROP_TITLES = {'حوادث', 'حوادثومخالفات', 'أخبارالحوا
 # سقف لكل مصدر حتى لا يبتلع مصدر واحد الصفحة، والوكالات تبقى متوازنة
 PER_FEED_CAP = 40
 
-# ميزانية سحب المصادر: بعدها لا نبدأ مصدرًا جديدًا، ونبني بما وصل،
-# حتى لا يتجاوز البناء وقته بسبب مصدر بطيء. المصدر نفسه يبقى بمهلة 25 ثانية.
-WIRE_BUDGET = 300
+# كل المصادر تُقرأ في كل تشغيل، بالتوازي، بمهلة قصيرة ثابتة لكل مصدر (main 18 Dec 19:59).
+# لا مصدر يُتخطى لأن غيره كان بطيئًا؛ المصدر البطيء يُقطع عند مهلته ولا يعطّل الباقي.
+FEED_TIMEOUT = 10
+FEED_WORKERS = 12
+# ميزانية معالجة الصفوف بعد وصولها (ليست ميزانية جلب): لا تُستخدم لتخطي مصدر.
+WIRE_BUDGET = 900
+FEED_FAILURES = {}
 # المصادر التي لم تُقرأ: تجاوزتها الميزانية، أو فشلت، أو عادت فارغة.
 # حارس السحب الناقص يقرأ هذه القائمة، فمصدر يسقط لا يمر صامتًا.
 SKIPPED_FEEDS = []
@@ -286,34 +291,58 @@ def wait_for_older_harvest():
         print('waiting for older refresh run(s):', older, file=sys.stderr)
         time.sleep(15)
 
+def _fetch_feed(url):
+    """قراءة خلاصة واحدة بمهلة قصيرة. تُعيد (entries, err)."""
+    ua = 'Mozilla/5.0' if 'youm7.com' in url else None
+    last = ''
+    for attempt in (1, 2):
+        try:
+            # خلاصات اليوم السابع ترفض وكيل الجوال وتعيد خلاصة فارغة
+            return (D.rss(url, ua=ua, timeout=FEED_TIMEOUT), '')
+        except TypeError:
+            try:
+                return (D.rss(url, ua=ua), '')
+            except Exception as exc:
+                last = str(exc)
+                break
+        except Exception as exc:
+            last = str(exc)
+            print('feed failed', url, exc, file=sys.stderr)
+            if attempt == 1 and '429' in last:
+                time.sleep(3)
+                continue
+            break
+    return (None, last or 'failed')
+
+
 def live_wire(now):
     wait_for_older_harvest()
     """يسحب المصادر العامة بنفسه: لا يعتمد على أي ملف محلي."""
     items, seen = [], set()
     contrib = {}
     SKIPPED_FEEDS.clear()
+    FEED_FAILURES.clear()
+    plan = SEC_FEEDS + [(u, n, None) for u, n in FEEDS]
+    # كل المصادر في تشغيل واحد، بالتوازي: مصدر بطيء لا يمنع قراءة غيره
+    fetched = {}
+    with ThreadPoolExecutor(max_workers=FEED_WORKERS) as ex:
+        futs = {ex.submit(_fetch_feed, u): i for i, (u, _n, _f) in enumerate(plan)}
+        for fut in as_completed(futs):
+            i = futs[fut]
+            try:
+                fetched[i] = fut.result()
+            except Exception as exc:
+                fetched[i] = (None, str(exc))
     started = time.time()
-    for url, name, force in SEC_FEEDS + [(u, n, None) for u, n in FEEDS]:
+    for i, (url, name, force) in enumerate(plan):
         if time.time() - started > WIRE_BUDGET:
             if name not in SKIPPED_FEEDS:
                 SKIPPED_FEEDS.append(name)
             continue
-        entries = None
-        for attempt in (1, 2):
-            try:
-                # خلاصات اليوم السابع ترفض وكيل الجوال وتعيد خلاصة فارغة
-                entries = D.rss(url, ua='Mozilla/5.0' if 'youm7.com' in url else None)
-                break
-            except Exception as exc:
-                print('feed failed', url, exc, file=sys.stderr)
-                if attempt == 1 and '429' in str(exc):
-                    time.sleep(3)
-                else:
-                    break
-        if 'news.google.com' in url:
-            time.sleep(0.8)
+        entries, err = fetched.get(i, (None, 'not fetched'))
         if not entries:
-            # فشل المصدر (429 أو مهلة) أو عودته فارغة: يُسجَّل كما يُسجَّل مصدر تجاوزته الميزانية
+            # فشل حقيقي (429 أو مهلة أو خلاصة فارغة): يُسجَّل بسببه ويُعاد في التشغيل التالي
+            FEED_FAILURES[name] = err or 'empty'
             if name not in SKIPPED_FEEDS:
                 SKIPPED_FEEDS.append(name)
             continue
@@ -370,6 +399,10 @@ def live_wire(now):
                           'body': paras[:40], 'body_chars': len(full), 'sources': [],
                           'video_id': None, 'image': en.get('img') or ''})
     print('feed contribution:', ', '.join('%s=%d' % kv for kv in sorted(contrib.items(), key=lambda kv: -kv[1])), file=sys.stderr)
+    if FEED_FAILURES:
+        print('feeds failed (will retry next run):',
+              ', '.join('%s=%s' % kv for kv in sorted(FEED_FAILURES.items())), file=sys.stderr)
+    print('feeds read: %d of %d' % (len(plan) - len(SKIPPED_FEEDS), len(plan)), file=sys.stderr)
     if SKIPPED_FEEDS:
         print('feeds skipped (%ds budget or failed):' % WIRE_BUDGET, ', '.join(SKIPPED_FEEDS), file=sys.stderr)
     if GN_DROPPED:
