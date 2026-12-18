@@ -162,6 +162,31 @@ if _HERO_OLD in _src:
     _sys.stderr.write('hero generic-photo patch: applied\n')
 else:
     _sys.stderr.write('hero generic-photo patch: anchor missing, skipped\n')
+# قسم بلا محتوى تفضل صفحته موجودة (main 18/12 22:28): «محافظات» خرج من المنيو
+# لأن مفيش مواد، لكن رابطه لازم يفتح — الصفحة تفضل، والناڤبار ميتغيّرش.
+_EMPTY_OLD = ("                  R.page(title + ' | ' + R.SITE['agency'], desc, path, sbody, NOW, sections, slug))\n")
+_EMPTY_NEW = ("                  R.page(title + ' | ' + R.SITE['agency'], desc, path, sbody, NOW, sections, slug))\n"
+              "    for _es in ('mohafazat',):\n"
+              "        try:\n"
+              "            _ep = os.path.join(DIST, 'section', _es, 'index.html')\n"
+              "            if os.path.exists(_ep):\n"
+              "                continue\n"
+              "            _en = R.SECNAME.get(_es, _es)\n"
+              "            _eb = ('<div class=\"section-head\"><h1>' + e(_en) + '</h1>'\n"
+              "                   '<p class=\"sec-desc\">أخبار المحافظات من الأسرار.</p></div>'\n"
+              "                   '<p class=\"note\">لا توجد مواد منشورة في هذا القسم الآن. آخر الأخبار في '\n"
+              "                   '<a href=\"/\">الصفحة الرئيسية</a>.</p>')\n"
+              "            write('section/%s/index.html' % _es,\n"
+              "                  R.page(_en + ' | ' + R.SITE['agency'], 'أخبار المحافظات من الأسرار.',\n"
+              "                         '/section/%s/' % _es, _eb, NOW, sections, _es))\n"
+              "            print('empty section page kept: %s' % _es, file=sys.stderr)\n"
+              "        except Exception as _ee:\n"
+              "            print('empty section page failed (%s): %r' % (_es, _ee), file=sys.stderr)\n")
+if _EMPTY_OLD in _src:
+    _src = _src.replace(_EMPTY_OLD, _EMPTY_NEW, 1)
+    _sys.stderr.write('empty-section patch: applied\n')
+else:
+    _sys.stderr.write('empty-section patch: anchor missing, skipped\n')
 _PATCH_APPLIED = _DEDUP_OLD in _src
 if _DEDUP_OLD in _src:
     _src = _src.replace(_DEDUP_OLD, _DEDUP_NEW, 1)
@@ -200,6 +225,7 @@ finally:
                     'generic_photo': {'applied': bool(_g3.get('_FILL_APPLIED'))},
                     'keep_photo': {'applied': bool(_g3.get('_KEEP_OK')), 'tail': bool(_g3.get('_KEEP3_OLD') in _src)},
                     'hero_photo': {'applied': bool(_g3.get('_HERO_OLD') in _src)},
+                    'empty_section': {'applied': bool(_g3.get('_EMPTY_OLD') in _src)},
                     'pagination': {'applied': bool(_g3.get('_PG_OK')),
                                    'counter': bool(_g3.get('_CNT_OK')),
                                    'sitemap': bool(_g3.get('_SM_OK'))},
