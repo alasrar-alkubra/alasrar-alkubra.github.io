@@ -2578,7 +2578,24 @@ def main():
     # لا رابط على الواجهة لصفحة لن تُكتب (main 18/12 03:15): الرئيسية والأقسام والشريط
     # تعرض ما له صفحة فعلًا. الصف الذي له خانة تحريرية بلا متن كان يُعرض ثم يفتح 404،
     # لأن حلقة الصفحات ترفض صفحة بلا فقرة واحدة.
+    # السلاگ اللي بقى تحويلًا (redirects أو alias) ماله صفحة: يخرج من القوائم ومن الخريطة
+    # تلقائيًا، لا ننتظر أن يضيفه الديسك لقائمة التنظيف كل مرة (main 18/12 04:49).
+    _redir_slugs = set()
+    try:
+        _rm0 = json.load(open(os.path.join(ROOT, 'content/redirects.json'), encoding='utf-8'))
+        _redir_slugs |= {str(k).strip().strip('/') for k in (_rm0.get('links') or {})}
+    except Exception:
+        pass
+    try:
+        _al0 = json.load(open(os.path.join(ROOT, 'content/slug-aliases.json'), encoding='utf-8'))
+        if isinstance(_al0, dict):
+            _redir_slugs |= {str(k).strip().strip('/') for k in _al0}
+    except Exception:
+        pass
+
     def _has_page(it):
+        if (it.get('slug') or '') in _redir_slugs:
+            return False
         # الصفحة تُكتب من متننا نحن (ed_body) أو للفيديو؛ وخبر بلا متن مكتوب
         # تُرفض صفحته، فلا يُعرض له رابط. body_chars هو متن الوكالة، وليس صفحة.
         if it.get('kind') == 'video':
@@ -3573,7 +3590,8 @@ def main():
     for _it in items + older:
         if (_it.get('edited') or _it.get('kind') == 'video') and _it['slug'] not in _su:
             _su[_it['slug']] = _it
-    urls += [('/news/%s/' % _it['slug'], _it['dt'], 'daily', '0.7') for _it in _su.values()]
+    urls += [('/news/%s/' % _it['slug'], _it['dt'], 'daily', '0.7')
+             for _it in _su.values() if _it['slug'] not in _redir_slugs]
     urls += [('/about/', NOW, 'monthly', '0.5'),
              ('/standards/', NOW, 'monthly', '0.5'),
              ('/corrections/', NOW, 'weekly', '0.5'), ('/contact/', NOW, 'monthly', '0.4')]
