@@ -1805,6 +1805,14 @@ except (OSError, ValueError):
     SOURCE_PHOTOS = {}
 
 
+_PHOTO_CAPTIONS = {}
+try:
+    _pc = json.load(open(os.path.join(ROOT, 'content/photo-captions.json'), encoding='utf-8'))
+    _PHOTO_CAPTIONS = {str(k).strip(): str(v).strip() for k, v in (_pc.get('captions') or {}).items()}
+except (OSError, ValueError):
+    _PHOTO_CAPTIONS = {}
+
+
 def apply_source_photos(seq):
     """خريطة صور المصدر تُطبَّق عند نقطة الاستخدام: صفوف الطبعة تُنشأ بعد خطوة
     الصور، فكانت تخرج بلا صورة وتسقط على فريم القسم (18/12 18:43)."""
@@ -1821,6 +1829,9 @@ def apply_source_photos(seq):
         _it['img_source_photo'] = True
         _it['img_library'] = True
         _it['img_none'] = False
+        _cap = _PHOTO_CAPTIONS.get((_it.get('slug') or '').strip())
+        if _cap:
+            _it['img_caption'] = _cap
     if _n:
         print('source photos applied at point of use: %d rows' % _n, file=sys.stderr)
 
