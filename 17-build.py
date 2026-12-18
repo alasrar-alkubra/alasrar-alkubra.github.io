@@ -2949,6 +2949,25 @@ def main():
     for _s in _nophoto:
         print('hidden (no real photo): %s' % _s, file=sys.stderr)
     print('hidden (no real photo): %d of %d rows' % (len(_nophoto), len(items)), file=sys.stderr)
+    # صور المصادر تُطبَّق هنا مرة أخرى، عند نقطة الاستخدام: صفوف الطبعة التي تُنشأ
+    # بعد خطوة الصور (apply_images) كانت تخرج بلا صورة فتسقط على فريم القسم.
+    def _apply_source_photos(seq):
+        _n = 0
+        for _it in seq:
+            _p = SOURCE_PHOTOS.get((_it.get('slug') or '').strip())
+            if not _p:
+                continue
+            if _it.get('image') != _p:
+                _n += 1
+            _it['image'] = _p
+            _it['thumb'] = _p
+            _it['img_local'] = True
+            _it['img_source_photo'] = True
+            _it['img_library'] = True
+            _it['img_none'] = False
+        if _n:
+            print('source photos applied at point of use: %d rows' % _n, file=sys.stderr)
+    _apply_source_photos(items + older)
     _linked = [it for it in items if it.get('edited') and _has_page(it) and _real_photo(it)]
     shown = _linked or [it for it in items if it.get('edited') and _real_photo(it)] \
         or [it for it in items if _real_photo(it)] or list(items)
