@@ -2441,6 +2441,7 @@ def apply_editorial(items, older):
                             break
             # الخبر غائب عن الموجة وعن الأرشيف: صفحتنا تُكتب من صفّ الطبعة نفسه،
             # فلا يملك السحب أن يحذف صفحة نشرناها ما دامت الطبعة تحملها
+            _created_row = False
             if it is None:
                 _hl0 = str(e.get('headline') or '').strip()
                 _bp0 = [str(x).strip() for x in (e.get('body') or []) if str(x).strip()]
@@ -2480,6 +2481,9 @@ def apply_editorial(items, older):
                     known[slug] = _it0
                     items.append(_it0)
                     it = _it0
+                    _created_row = True
+                    print('editorial row had no matching item, item created from the row: %s' % slug,
+                          file=sys.stderr)
             _row_body = [str(x).strip() for x in (e.get('body') or []) if str(x).strip()]
             _authored_row = bool(e.get('authored')) and bool(_row_body)
             # صفحة منشورة فعلًا: صف التحديث يُقبل ولو خرج الخبر من نافذة الموجة (main 18/12 05:03).
@@ -2611,7 +2615,9 @@ def apply_editorial(items, older):
             if _bp:
                 it['ed_body'] = _bp
             it['ed_slots'] = sorted(set(it.get('ed_slots') or []) | {slot})
-            report.append({'slot': slot, 'slug': slug, 'status': 'applied'})
+            report.append({'slot': slot, 'slug': slug,
+                           'status': 'created' if _created_row else 'applied',
+                           'reason': ('no matching item: item created from the row' if _created_row else '')})
         # كل صف تحريري لازم يظهر في التقرير: الرفض الصامت هو ما ضيّع ساعتين على صف الواجهة (main 11:50)
         for _e in slots:
             _k = (_e.get('slot'), _e.get('slug'))
@@ -3731,6 +3737,37 @@ def main():
                      article_jsonld(it), 'article', img, noindex=thin_single, og_w=og_w, og_h=og_h))
         WRITTEN.add(it['slug'])
         WRITTEN_ITEMS.append(it)
+
+    # الفهرس يُبنى من الصفحات المكتوبة فعلًا، لا من الصفوف المطبَّقة (main 18/12 19:00):
+    # أي سلاج في الفهرس لازم يكون ملفه موجودًا، وإلا وصل القارئ إلى 404.
+    try:
+        _idxp = os.path.join(DIST, 'assets/search-index.json')
+        _idx_all = json.load(open(_idxp, encoding='utf-8'))
+        _keep, _dropped = [], []
+        for _r in _idx_all:
+            _sl = str(_r.get('u') or '')
+            _sl = _sl[6:].strip('/') if _sl.startswith('/news/') else ''
+            if _sl and (_sl in WRITTEN or os.path.exists(os.path.join(DIST, 'news', _sl, 'index.html'))):
+                _keep.append(_r)
+            else:
+                _dropped.append(_sl)
+        if _dropped:
+            print('index dropped, page not written: %d rows' % len(_dropped), file=sys.stderr)
+            for _s in _dropped[:20]:
+                print('index dropped, page not written: %s' % _s, file=sys.stderr)
+            json.dump(_keep, open(_idxp, 'w', encoding='utf-8'), ensure_ascii=False)
+        state['index_dropped_no_page'] = _dropped
+    except Exception as _exc:
+        print('index trim failed: %r' % (_exc,), file=sys.stderr)
+    # صفوف الطبعة التي قالت applied وبلا صفحة على القرص: تُبلَّغ صراحةً
+    _row_missing = [r.get('slug') for r in (EDIT_STATE.get('slots') or [])
+                    if r.get('status') in ('applied', 'created') and r.get('slug')
+                    and not os.path.exists(os.path.join(DIST, 'news', r.get('slug'), 'index.html'))]
+    if _row_missing:
+        print('editorial row applied but no page written: %d rows' % len(_row_missing), file=sys.stderr)
+        for _s in _row_missing[:20]:
+            print('editorial row applied but no page written: %s' % _s, file=sys.stderr)
+    state['editorial_rows_without_page'] = _row_missing
 
     # روابط قديمة: تحويل دائم إلى الرابط الثابت للخبر
     written = {it['slug'] for it in items + older
