@@ -1033,6 +1033,18 @@ def _merge_edition_parts(raw):
     parts = sorted(n for n in os.listdir(d) if n.endswith('.json'))
     if not parts:
         return raw
+    # الأجزاء بتتقرأ بترتيب زمني حقيقي مش بترتيب الاسم: الأسماء مختلطة (2210.json من
+    # أمس و20261218-0329.json من النهارده)، والترتيب الأبجدي كان بيخلّي طبعة أمس
+    # تكتب فوق طبعة النهارده — صفحة هرمز فضلت بنص قديم بعد البناء (18/12 06:40).
+    _loaded = []
+    for _n in parts:
+        try:
+            _pd = json.load(open(os.path.join(d, _n), encoding='utf-8'))
+        except Exception as exc:
+            print('edition part %s unreadable: %r' % (_n, exc), file=sys.stderr)
+            continue
+        _loaded.append((str(_pd.get('generated_at') or ''), _n, _pd))
+    _loaded.sort(key=lambda x: (x[0], x[1]))
     # سلاج متقفل له صفحة حيّة (slug-aliases.json): الصف يُنقل لسلاج الصفحة الحيّة قبل
     # الدمج، فما يبقاش صفّين لنفس الخبر في الخانة، والطبعة تعرض الصفحة اللي موجودة.
     try:
@@ -1061,20 +1073,20 @@ def _merge_edition_parts(raw):
         if e.get('slot') and e.get('slug'):
             base[(e.get('slot'), e.get('slug'))] = e
     newest = str(raw.get('generated_at') or '')
-    for n in parts:
-        try:
-            pd = json.load(open(os.path.join(d, n), encoding='utf-8'))
-        except Exception as exc:
-            print('edition part %s unreadable: %r' % (n, exc), file=sys.stderr)
-            continue
-        pgen = str(pd.get('generated_at') or '')
+    for pgen, n, pd in _loaded:
         if pgen > newest:
             newest = pgen
         rows = _remap(pd.get('entries') or pd.get('rows') or [])
         for e in rows:
             if not (e.get('slot') and e.get('slug')):
                 continue
-            base[(e.get('slot'), e.get('slug'))] = e
+            _key = (e.get('slot'), e.get('slug'))
+            _cur = base.get(_key)
+            # صفّ أحدث بلا متن لا يمحو متنًا مؤلَّفًا موجود: المتن هو الصفحة
+            if (_cur is not None and not (e.get('body') or [])
+                    and (_cur.get('body') or []) and _cur.get('authored')):
+                continue
+            base[_key] = e
     raw['entries'] = list(base.values())
     raw['generated_at'] = newest
     raw['parts'] = parts
