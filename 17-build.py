@@ -2484,6 +2484,23 @@ def _guard_state_files():
         sys.exit(2)
 
 
+def _pick_slug_copy(cur, new):
+    """نسخة واحدة لكل سلاج على الصفحة. نسخة الطبقة التحريرية (اللي عليها ed_slots) تغلب
+    نسخة الأرشيف، وإلا كان متن الأرشيف الأطول يمحو ما كتبناه (صفحة هرمز 18/12 03:35).
+    ولو مفيش طبقة تحريرية لأي منهما، الأغنى متنًا هو اللي يفضل."""
+    _keys = ('ed_slots', 'ed_label', 'edited', 'ed_body', 'ed_headline', 'ed_standfirst')
+    _new_ed = bool(new.get('ed_slots'))
+    _cur_ed = bool(cur.get('ed_slots'))
+    if _new_ed != _cur_ed:
+        _rich, _poor = (new, cur) if _new_ed else (cur, new)
+    else:
+        _rich, _poor = (new, cur) if (new.get('body_chars') or 0) > (cur.get('body_chars') or 0) else (cur, new)
+    for _k in _keys:
+        if _rich.get(_k) in (None, '', []) and _poor.get(_k):
+            _rich[_k] = _poor[_k]
+    return _rich
+
+
 def main():
     _guard_state_files()
     check = '--check' in sys.argv
@@ -2561,12 +2578,7 @@ def main():
         if _cur is None:
             _by_slug[_sl] = _it
             continue
-        _keys = ('ed_slots', 'ed_label', 'edited', 'ed_body', 'ed_headline', 'ed_standfirst')
-        _rich, _poor = (_it, _cur) if (_it.get('body_chars') or 0) > (_cur.get('body_chars') or 0) else (_cur, _it)
-        for _k in _keys:
-            if _rich.get(_k) in (None, '', []) and _poor.get(_k):
-                _rich[_k] = _poor[_k]
-        _by_slug[_sl] = _rich
+        _by_slug[_sl] = _pick_slug_copy(_cur, _it)
     items = [i for i in items if _by_slug.get(i.get('slug') or i['id']) is i]
     # نسخة الأرشيف لا تكتب فوق صفحة الخانة التحريرية: الصفحة تُكتب لخبر الموجة أولًا،
     # ثم تأتي نسخة الأرشيف بلا ed_body فتمحو المتن. نُسقط نسخة الأرشيف إذا للخبر نسخة
