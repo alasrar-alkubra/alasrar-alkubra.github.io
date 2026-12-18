@@ -93,8 +93,8 @@ def fetch(url, timeout=25, ua=None):
     req = urllib.request.Request(url, headers={'User-Agent': ua or UA, 'Accept-Language': 'ar,en;q=0.7'})
     return urllib.request.urlopen(req, timeout=timeout).read()
 
-def rss(url, ua=None):
-    raw = fetch(url, ua=ua).decode('utf-8', 'replace')
+def rss(url, ua=None, timeout=25):
+    raw = fetch(url, ua=ua, timeout=timeout).decode('utf-8', 'replace')
     out = []
     for it in re.findall(r'<item[ >](.*?)</item>', raw, re.S):
         def g(t):
