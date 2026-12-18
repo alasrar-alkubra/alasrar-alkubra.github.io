@@ -1731,6 +1731,18 @@ def section_frame(it, used):
 # صور المصادر: لا نُخزّن نسخة محلية إلا بحق إعادة استخدام موثّق (ملكية عامة أو CC0 أو ترخيص مفتوح).
 # سطر إسناد لا يمنح حقًا. بلا حق موثّق: لا صورة من المصدر.
 PHOTO_RIGHTS = {}  # slug -> {'licence': ..., 'source': ...} يُملأ فقط بعد التحقق
+# صور المصادر الحقيقية (قرار المالك 18 Dec 10:21): تُربط بالسلاج من خريطة الديسك،
+# لا يُخمَّن مسار من اسم السلاج. السجل الداخلي في content/photo-provenance.json.
+SOURCE_PHOTOS = {}
+try:
+    _sp = json.load(open(os.path.join(ROOT, 'content/source-photos.json'), encoding='utf-8'))
+    for _slug, _v in (_sp.get('cards') or {}).items():
+        _img = (_v or {}).get('image') or ''
+        if _slug and _img:
+            SOURCE_PHOTOS[str(_slug).strip()] = _img
+    print('source photos: %d mapped' % len(SOURCE_PHOTOS), file=sys.stderr)
+except (OSError, ValueError):
+    SOURCE_PHOTOS = {}
 _PERSON_USES = {}
 
 
@@ -1875,6 +1887,15 @@ def apply_images(seq):
         it['img_credit'] = ''
         if it.get('img_none'):
             it['image'] = None
+            continue
+        # الترتيب (main 18 Dec 10:24): صورة المصدر الحقيقية أولًا، ثم المكتبة، ثم الرسمة، ثم فريم القسم.
+        _srcp = SOURCE_PHOTOS.get((it.get('slug') or '').strip())
+        if _srcp:
+            it['image'] = _srcp
+            it['img_local'] = True
+            it['img_source_photo'] = True
+            it['img_caption'] = ''
+            it['img_credit'] = ''
             continue
         own = own_image(it)
         if own:
@@ -2948,6 +2969,12 @@ def main():
         os.makedirs(os.path.join(DIST, 'assets/fallback'), exist_ok=True)
         for f in glob.glob(os.path.join(_fbsrc, '*.*')):
             shutil.copy(f, os.path.join(DIST, 'assets/fallback', os.path.basename(f)))
+    # صور المصادر الحقيقية: تُنسخ كما هي إلى الموقع
+    _newssrc = os.path.join(ROOT, 'assets/news')
+    if os.path.isdir(_newssrc):
+        os.makedirs(os.path.join(DIST, 'assets/news'), exist_ok=True)
+        for f in glob.glob(os.path.join(_newssrc, '*.jpg')):
+            shutil.copy(f, os.path.join(DIST, 'assets/news', os.path.basename(f)))
     # فريمات الأقسام (svg): تُنسخ كما هي. كانت لا تُنسخ أبدًا، فكل كارت بلا صورة
     # كان يشير إلى /assets/frames/sec-*.svg غير الموجود = 404 وكارت فارغ (18 Dec 10:21).
     _frmsrc = os.path.join(ROOT, 'assets/frames')
