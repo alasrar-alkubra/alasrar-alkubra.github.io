@@ -2506,8 +2506,10 @@ def apply_editorial(items, older):
                 reason = 'story archived, not in the current wire' if slug in known else 'slug not in this build'
                 report.append({'slot': slot, 'slug': slug, 'status': 'fell_back', 'reason': reason})
                 continue
-            if slot.startswith('section:'):
-                want = slot.split(':', 1)[1]
+            # خانة باسم القسم المجرّد ('alami') تحمل نفس المعنى الذي تحمله
+            # 'section:alami' (main 18/12 12:32 و15:50): المحرر يسمّي القسم، فيُنشر فيه.
+            if slot.startswith('section:') or slot in SECTION_SLOTS:
+                want = slot.split(':', 1)[1] if slot.startswith('section:') else slot
                 _have_sec = it.get('section') or ''
                 if _have_sec != want and want not in _site_sections():
                     # قسم مالوش صفحة على الموقع: الصف يفضل في قسمه ويتسجل للمراجعة،
