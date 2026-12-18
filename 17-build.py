@@ -1892,8 +1892,10 @@ def apply_images(seq):
         _srcp = SOURCE_PHOTOS.get((it.get('slug') or '').strip())
         if _srcp:
             it['image'] = _srcp
+            it['thumb'] = _srcp   # لا مصغّر لصور المصادر بعد: الكارت يستخدم الكاملة
             it['img_local'] = True
             it['img_source_photo'] = True
+            it['img_library'] = True   # كي تأخذ front_images الصورة نفسها لا الرسمة
             it['img_caption'] = ''
             it['img_credit'] = ''
             continue
@@ -1984,6 +1986,11 @@ def front_images(seq, used=None):
         # الصورة الحقيقية اللي البناء اختارها للخبر هي نفسها صورة الكارت على الرئيسية.
         # قبل كده كانت بتُختار تاني بعد ما الفريم اتسجل «مستخدم»، فترجع فاضي والرئيسية
         # تقع على فريم القسم — صفر صورة مكتبة على الرئيسية (main 16/12 22:55).
+        if not it.get('img_none') and it.get('img_source_photo') and it.get('image'):
+            it['front_image'] = it['image']
+            it['front_caption'] = ''
+            it['front_credit'] = ''
+            continue
         if not it.get('img_none') and it.get('img_library') and it.get('image'):
             it['front_image'] = it['image']
             it['front_caption'] = it.get('img_caption') or ''
