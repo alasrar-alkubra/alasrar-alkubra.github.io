@@ -30,6 +30,36 @@ _DEDUP_NEW = ("    sections = {}\n"
               "              % (len(_dup_skipped), ', '.join(_dup_skipped)), file=sys.stderr)\n"
               "    globals()['_DEDUP_SKIPPED'] = _dup_skipped\n")
 _src = open('17-build.py', encoding='utf-8').read()
+# كارت بلا صورة كان يخرج من كل قوائم الواجهة (main 18/12 22:18): الصف الجديد ياخد
+# صورة عامة قبل فلتر «صورة حقيقية»، بدل ما يختفي من قسمه ومن الرئيسية.
+_FILL_OLD = "    _nophoto = [it.get('slug') or '' for it in items if not _real_photo(it)]\n"
+_FILL_NEW = ("    _gused = set()\n"
+             "    _filled = 0\n"
+             "    for _it in items + older:\n"
+             "        if _real_photo(_it):\n"
+             "            continue\n"
+             "        try:\n"
+             "            _gf = generic_photo(_gused, _it)\n"
+             "        except Exception:\n"
+             "            _gf = None\n"
+             "        if not _gf:\n"
+             "            continue\n"
+             "        _gused.add(_gf['id'])\n"
+             "        _it['image'] = '/assets/fallback/' + os.path.basename(_gf['file'])\n"
+             "        _it['img_local'] = True\n"
+             "        _it['img_illustrative'] = False\n"
+             "        _it['img_caption'] = _it.get('img_caption') or 'صورة تعبيرية'\n"
+             "        _filled += 1\n"
+             "    if _filled:\n"
+             "        print('cards without a photo given a generic one: %d' % _filled, file=sys.stderr)\n"
+             + _FILL_OLD)
+if _FILL_OLD in _src:
+    _src = _src.replace(_FILL_OLD, _FILL_NEW, 1)
+    _FILL_APPLIED = True
+    _sys.stderr.write('generic-photo patch: applied\n')
+else:
+    _FILL_APPLIED = False
+    _sys.stderr.write('generic-photo patch: anchor missing, skipped\n')
 _PATCH_APPLIED = _DEDUP_OLD in _src
 if _DEDUP_OLD in _src:
     _src = _src.replace(_DEDUP_OLD, _DEDUP_NEW, 1)
@@ -63,12 +93,9 @@ finally:
         import json as _j3, os as _o3
         _g3 = globals()
         if _o3.path.isdir('docs'):
-            if not _g3.get('_PATCH_APPLIED', False):
-                _st3 = {'one_section': {'applied': False, 'skipped': []},
-                        'note': 'anchor missing in 17-build.py'}
-            else:
-                _st3 = {'one_section': {'applied': True,
-                                        'skipped': _g3.get('_DEDUP_SKIPPED') or []}}
+            _st3 = {'one_section': {'applied': bool(_g3.get('_PATCH_APPLIED')),
+                                    'skipped': _g3.get('_DEDUP_SKIPPED') or []},
+                    'generic_photo': {'applied': bool(_g3.get('_FILL_APPLIED'))}}
             _j3.dump(_st3, open(_o3.path.join('docs', 'patch-state.json'), 'w', encoding='utf-8'),
                      ensure_ascii=False)
     except Exception as _pe3:
