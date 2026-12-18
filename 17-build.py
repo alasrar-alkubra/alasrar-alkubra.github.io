@@ -2552,6 +2552,10 @@ def apply_editorial(items, older):
             _lab = str(e.get('label') or '').strip()
             if _lab:
                 it['ed_label'] = _lab[:24]
+            _ev = str(e.get('event_date') or '').strip()
+            if _ev:
+                # تاريخ الحدث مستقل عن وقت النشر ولا يحلّ محله أبدًا (main 18/12 12:51)
+                it['event_date'] = _ev
             if _bp:
                 it['ed_body'] = _bp
             it['ed_slots'] = sorted(set(it.get('ed_slots') or []) | {slot})
@@ -3512,6 +3516,14 @@ def main():
                      f'آخر تحديث للصفحة {day(NOW)}، {clock(NOW)}. تجد سياسة التصحيح في '
                      '<a href="/corrections/">سجل التصحيحات</a>.</p>')
         # نصّنا وحده على الصفحة: لا نص جهة أخرى، ولا إسناد لها، ولا قائمة مصادر
+        if it.get('event_date'):
+            _evd = None
+            try:
+                _evd = datetime.date.fromisoformat(str(it['event_date'])[:10])
+            except ValueError:
+                _evd = None
+            if _evd is not None:
+                _note = _note.replace('</p>', '</p>\n<p class="pnote pnote-event">تاريخ الحدث: %s.</p>' % day(_evd), 1)
         _sl_hit = SOURCE_LINES.get(it.get('slug') or '')
         if _sl_hit:
             it['src_line'] = _sl_hit
