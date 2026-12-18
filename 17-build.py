@@ -2875,6 +2875,20 @@ def main():
         return False
     _linked = [it for it in items if it.get('edited') and _has_page(it)]
     shown = _linked or [it for it in items if it.get('edited')] or list(items)
+    # خبر بلا وقت مصدر (dt فارغ) لا يختفي: نأخذ وقت أول نشر لنا من الخريطة (main 18/12 11:59).
+    # الترتيب والنافذة كلاهما يقرأ dt، فخبر بلا dt كان يسقط من الرئيسية وهو منشور.
+    _FS_ALL = load_first_seen()
+    for it in items + older:
+        if it.get('dt'):
+            continue
+        _v = _FS_ALL.get(it.get('slug') or '')
+        if isinstance(_v, str) and _v.strip():
+            try:
+                it['dt'] = datetime.datetime.fromisoformat(_v.strip())
+                it['time_real'] = True
+                print('no source time, ordered by first_seen: %s' % it.get('slug'), file=sys.stderr)
+            except ValueError:
+                pass
     sections = {}
     for it in shown:
         sections.setdefault(it['section'], []).append(it)
