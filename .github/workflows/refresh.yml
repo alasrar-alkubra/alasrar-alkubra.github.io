@@ -22,8 +22,10 @@ concurrency:
 # Pages deploy must not hold up builds or swallow scheduled fires.
 jobs:
   build:
+    # مجموعة واحدة لكل من يكتب على main: البناء هنا، وedswap، وinstall-files، والمرآة.
+    # التصفيح على مستوى الـjob مش الـworkflow، عشان الجدولة ما تتلغاش لما الطابور يمتلئ.
     concurrency:
-      group: refresh-build
+      group: main-writer
       cancel-in-progress: false
     runs-on: ubuntu-latest
     # Bound a wedged build: a sweep that hangs on a feed must not sit on the
@@ -32,11 +34,6 @@ jobs:
     timeout-minutes: 20
     outputs:
       changed: ${{ steps.diff.outputs.changed }}
-    # مجموعة واحدة لكل من يكتب على main: البناء هنا، وedswap، وinstall-files، والمرآة.
-    # التصفيح على مستوى الـjob مش الـworkflow، عشان الجدولة ما تتلغاش لما الطابور يمتلئ.
-    concurrency:
-      group: main-writer
-      cancel-in-progress: false
     steps:
       # البناء يبدأ من main الحالية، لا من SHA التشغيل. تشغيل كان مستنيًا في الطابور
       # (أو مجدول اتأخر) كان يفتح نسخة قديمة، والبوش بعدها يترفض بـnon-fast-forward
