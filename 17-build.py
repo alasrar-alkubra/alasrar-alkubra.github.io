@@ -2995,6 +2995,16 @@ def main():
     if hero_items:
         for _h in hero_items:
             set_lead_image(_h)
+            # الترتيب الذي أقره main: صورة حقيقية ثم رسمة إيضاح ثم فريم القسم، واللوجو آخر حل.
+            # set_lead_image يغطي الأولين؛ لو ما زال بلا صورة نأخذ فريم القسم قبل غلاف اللوجو.
+            if not (_h.get('image') or _h.get('page_image')) and _h.get('kind') != 'video':
+                _sf = section_frame(_h, _BUILD_USED)
+                if _sf:
+                    _mark_frame(_BUILD_USED, {'id': _sf['id'], 'kind': _sf.get('kind') or ''})
+                    _h['image'] = '/assets/fallback/' + os.path.basename(_sf['file'])
+                    _h['img_local'] = True
+                    _h['img_caption'] = frame_caption(_sf)
+                    _h['img_credit'] = ''
     rest = [i for i in pool if i['slug'] not in {x['slug'] for x in hero_items}]
     if _second is not None and any(x['slug'] == _second['slug'] for x in rest):
         rest = [_second] + [x for x in rest if x['slug'] != _second['slug']]
