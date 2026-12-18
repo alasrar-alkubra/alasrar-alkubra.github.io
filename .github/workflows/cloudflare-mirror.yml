@@ -24,6 +24,10 @@ concurrency:
   cancel-in-progress: false
 jobs:
   snapshot:
+    # نفس مجموعة الكتابة على main: يستنى البناء بدل ما يصطدم به
+    concurrency:
+      group: main-writer
+      cancel-in-progress: false
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10

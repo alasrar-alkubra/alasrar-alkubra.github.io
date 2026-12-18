@@ -13,6 +13,10 @@ concurrency:
   cancel-in-progress: false
 jobs:
   install:
+    # نفس مجموعة الكتابة على main: يستنى البناء بدل ما يصطدم به
+    concurrency:
+      group: main-writer
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

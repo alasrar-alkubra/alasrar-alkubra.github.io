@@ -32,6 +32,11 @@ jobs:
     timeout-minutes: 20
     outputs:
       changed: ${{ steps.diff.outputs.changed }}
+    # مجموعة واحدة لكل من يكتب على main: البناء هنا، وedswap، وinstall-files، والمرآة.
+    # التصفيح على مستوى الـjob مش الـworkflow، عشان الجدولة ما تتلغاش لما الطابور يمتلئ.
+    concurrency:
+      group: main-writer
+      cancel-in-progress: false
     steps:
       # البناء يبدأ من main الحالية، لا من SHA التشغيل. تشغيل كان مستنيًا في الطابور
       # (أو مجدول اتأخر) كان يفتح نسخة قديمة، والبوش بعدها يترفض بـnon-fast-forward
@@ -220,7 +225,8 @@ jobs:
               echo 'REFUSING TO PUBLISH: the snapshot push failed again after one rebase.' >&2
               exit 1
             fi
-            if ! grep -Eq '\[rejected\].*\((fetch first|non-fast-forward)\)' "$push_log"; then
+            # cannot lock ref سباق على الخادم لا تعارض فروع: نعيد المحاولة بدل ما نفشل البناء
+            if ! grep -Eq '\[rejected\].*\((fetch first|non-fast-forward)\)|cannot lock ref' "$push_log"; then
               echo 'REFUSING TO PUBLISH: repository push failed for a reason other than branch divergence.' >&2
               exit 1
             fi
