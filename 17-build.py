@@ -2889,6 +2889,11 @@ def main():
                 print('no source time, ordered by first_seen: %s' % it.get('slug'), file=sys.stderr)
             except ValueError:
                 pass
+        elif it.get('ed_slots'):
+            # صفحة قديمة سبقت خريطة أول نشر: وقتها الحقيقي هو وقت وصول صفّها التحريري
+            it['dt'] = NOW
+            it['time_real'] = False
+            print('no source time and no first_seen, dated at this build: %s' % it.get('slug'), file=sys.stderr)
     sections = {}
     for it in shown:
         sections.setdefault(it['section'], []).append(it)
