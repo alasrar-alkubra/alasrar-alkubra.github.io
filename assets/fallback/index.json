@@ -1,7 +1,7 @@
 {
  "version": 4,
  "generated": "2026-12-17",
- "count": 194,
+ "count": 196,
  "rule": "Accepted: Public domain, CC0, CC BY, CC BY-SA, Unsplash License, Pexels License. Never a photo from a news outlet or a site that does not allow reuse. A rights credit in Arabic prints under any frame whose licence requires attribution.",
  "matching": {
   "place": "the frame place must equal a place the story names",
@@ -7941,6 +7941,96 @@
    "frame_sha256": "54ba6e6fa98fee89f080498f11db02b2efa151ee62a4cb6b7f2e4af2e1dcae28",
    "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Aswan_Railway_station_%28Egypt%29.jpg/1920px-Aswan_Railway_station_%28Egypt%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "bytes_in_repo": 143239
+  },
+  {
+   "id": "hospital-egypt",
+   "file": "hospital-egypt.jpg",
+   "thumb": "hospital-egypt-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "object",
+   "place": null,
+   "country": "Egypt",
+   "depicts": "مدخل مستشفى عين شمس الجامعي للباطنة بإسعاف واقف وأشخاص يدخلون",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "any",
+   "subjects": [
+    "government hospital"
+   ],
+   "aliases": [
+    "hospital egypt",
+    "ain shams hospital"
+   ],
+   "match_terms": [
+    "مستشفى",
+    "المستشفى",
+    "المستشفيات",
+    "مستشفى حكومي",
+    "مستشفيات حكومية"
+   ],
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "licence_note": "https://commons.wikimedia.org/wiki/File:Ain_Shams_internal_medicine_hospital_3.jpg",
+   "author": "Ashashyou",
+   "credit_source": "commons-api",
+   "source_file": "https://commons.wikimedia.org/wiki/File:Ain_Shams_internal_medicine_hospital_3.jpg",
+   "credit_ar": "الصورة: Ashashyou / ويكيميديا كومنز، CC BY-SA 3.0",
+   "verified": "2026-12-18",
+   "verified_how": "Commons API metadata read (CC BY-SA 3.0); author from Artist field; picture viewed before indexing; 16:9 crop to fill, 1200x675; no black bars",
+   "wide": false,
+   "general_view": false,
+   "wide_view": false,
+   "caption_ar": null,
+   "source_sha256": "fc43d1bb066df20219c78cc7dc160c158bf12d9df736be0cb3b71f29431d0c64",
+   "frame_sha256": "f217e7ab29249bf4d5ea633e5d7ce31a1b792a39e201c320745a751eed630d3e",
+   "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Ain_Shams_internal_medicine_hospital_3.jpg/1920px-Ain_Shams_internal_medicine_hospital_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  },
+  {
+   "id": "hospital-egypt-2",
+   "file": "hospital-egypt-2.jpg",
+   "thumb": "hospital-egypt-2-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "object",
+   "place": null,
+   "country": "Egypt",
+   "depicts": "مبنى مستشفى عين شمس الجامعي بواجهته ونوافذه",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "any",
+   "subjects": [
+    "government hospital"
+   ],
+   "aliases": [
+    "hospital egypt",
+    "ain shams hospital"
+   ],
+   "match_terms": [
+    "مستشفى",
+    "المستشفى",
+    "المستشفيات",
+    "مستشفى حكومي",
+    "مستشفيات حكومية"
+   ],
+   "licence": "CC BY-SA 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "licence_note": "https://commons.wikimedia.org/wiki/File:ASUH3.jpg",
+   "author": "Ashashyou",
+   "credit_source": "commons-api",
+   "source_file": "https://commons.wikimedia.org/wiki/File:ASUH3.jpg",
+   "credit_ar": "الصورة: Ashashyou / ويكيميديا كومنز، CC BY-SA 3.0",
+   "verified": "2026-12-18",
+   "verified_how": "Commons API metadata read (CC BY-SA 3.0); author from Artist field; picture viewed before indexing; 16:9 crop to fill, 1200x675; no black bars",
+   "wide": false,
+   "general_view": false,
+   "wide_view": false,
+   "caption_ar": null,
+   "source_sha256": "3814303fbd920f28bab4356fafa16117d40ce914fc78c38403c302337f5cfd24",
+   "frame_sha256": "fcff06476cd3ef84c213000b83ab86b7920cccce05df608c37ee3320735cceb0",
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/ASUH3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   }
  ],
  "rejected_2026_12_13": {

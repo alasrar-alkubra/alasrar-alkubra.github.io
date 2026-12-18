@@ -1781,6 +1781,21 @@
     "station-egypt",
     "aswan-station"
    ]
+  },
+  {
+   "kind": "object",
+   "label": "government hospital",
+   "aliases": [
+    "مستشفى",
+    "المستشفى",
+    "المستشفيات",
+    "مستشفى حكومي",
+    "مستشفيات حكومية"
+   ],
+   "frames": [
+    "hospital-egypt",
+    "hospital-egypt-2"
+   ]
   }
  ]
 }
