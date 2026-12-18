@@ -3389,6 +3389,7 @@ def main():
     _INST = ('parliament', 'ministry', 'court', 'cabinet', 'presidency', 'police-hq')
     _seen = {}
     _cleared = 0
+    _FSMAP = load_first_seen()
     for it in items + older:
         _img = it.get('image') or ''
         if not _img.startswith('/assets/fallback/'):
@@ -3435,7 +3436,20 @@ def main():
                     _have.add(_x['id'])
                 if len(_most) >= 8:
                     break
-        if it.get('time_real') is False:
+        it['first_seen'] = _FSMAP.get(it['slug'])
+        _fsv = it.get('first_seen')
+        _fsdt = None
+        if isinstance(_fsv, str) and _fsv.strip():
+            try:
+                _fsdt = datetime.datetime.fromisoformat(_fsv.strip())
+            except ValueError:
+                _fsdt = None
+        if it.get('time_real') is False and _fsdt is not None:
+            # أول مرة رأينا فيها الصفحة: الوقت الحقيقي الوحيد الذي نملكه (main 18 Dec 10:09)
+            _note = (f'<p class="pnote">أول نشر لنا لهذه المادة: {day(_fsdt)}، {clock(_fsdt)}. '
+                     f'آخر تحديث للصفحة {day(NOW)}، {clock(NOW)}. تجد سياسة التصحيح في '
+                     '<a href="/corrections/">سجل التصحيحات</a>.</p>')
+        elif it.get('time_real') is False:
             # وقت النشر غير معروف: لا نطبع ساعة بنيت من وقت البناء
             _note = (f'<p class="pnote">وقت النشر غير معلوم. '
                      f'آخر تحديث للصفحة {day(NOW)}، {clock(NOW)}. تجد سياسة التصحيح في '
@@ -3506,8 +3520,6 @@ def main():
                     print('LEAK %s source url' % it['slug'], file=sys.stderr)
             except Exception as _exc:
                 print('leak check failed', _exc, file=sys.stderr)
-        _fsmap = load_first_seen()
-        it['first_seen'] = _fsmap.get(it['slug'])
         write('news/%s/index.html' % it['slug'],
               R.page(it['headline'] + ' | ' + R.SITE['agency'], (it['standfirst'] or it['headline'])[:155],
                      '/news/%s/' % it['slug'], b, NOW, sections, it['section'],
