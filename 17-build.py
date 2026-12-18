@@ -3745,9 +3745,14 @@ def main():
         _idx_all = json.load(open(_idxp, encoding='utf-8'))
         # الأرشيف يعني أن الصفحة نُشرت قبل اليوم وتُستعاد بعد البناء، فلا تُسقط من الفهرس
         try:
-            _arch_slugs = {(r or {}).get('slug') for r in load_archive().values()}
+            _arch_by_slug = {}
+            for _r0 in load_archive().values():
+                _s0 = (_r0 or {}).get('slug')
+                if _s0 and _s0 not in _arch_by_slug:
+                    _arch_by_slug[_s0] = _r0
+            _arch_slugs = set(_arch_by_slug)
         except Exception:
-            _arch_slugs = set()
+            _arch_by_slug, _arch_slugs = {}, set()
         _keep, _dropped = [], []
         for _r in _idx_all:
             _sl = str(_r.get('u') or '')
@@ -3769,11 +3774,7 @@ def main():
                 continue
             if not os.path.exists(os.path.join(ROOT, 'docs', 'news', _s, 'index.html')):
                 continue
-            _rec = None
-            try:
-                _rec = load_archive().get(_s)
-            except Exception:
-                _rec = None
+            _rec = _arch_by_slug.get(_s)
             if not _rec:
                 continue
             try:
