@@ -3757,12 +3757,42 @@ def main():
                 _keep.append(_r)
             else:
                 _dropped.append(_sl)
-        if _dropped:
+        # صفحات الأرشيف الموجودة فعلًا في الريبو (docs) وكانت غايبة عن الفهرس: تُعاد،
+        # وإلا خرج خبر منشور من البحث لمجرد أنه خرج من الموجة (main 18/12 19:00).
+        _have_u = {str(r.get('u') or '') for r in _keep}
+        _restored = 0
+        for _s in sorted(_arch_slugs):
+            if not _s:
+                continue
+            _u = '/news/%s/' % _s
+            if _u in _have_u:
+                continue
+            if not os.path.exists(os.path.join(ROOT, 'docs', 'news', _s, 'index.html')):
+                continue
+            _rec = None
+            try:
+                _rec = load_archive().get(_s)
+            except Exception:
+                _rec = None
+            if not _rec:
+                continue
+            try:
+                _dt = datetime.datetime.fromisoformat(_rec.get('dt'))
+            except Exception:
+                _dt = NOW
+            _keep.append({'t': _rec.get('headline') or '', 'u': _u, 'd': clock(_dt),
+                          'n': SEC_NAME.get(_rec.get('section') or '', '')})
+            _have_u.add(_u)
+            _restored += 1
+        if _restored:
+            print('index restored from the archive: %d rows' % _restored, file=sys.stderr)
+        if _dropped or _restored:
             print('index dropped, page not written: %d rows' % len(_dropped), file=sys.stderr)
             for _s in _dropped[:20]:
                 print('index dropped, page not written: %s' % _s, file=sys.stderr)
             json.dump(_keep, open(_idxp, 'w', encoding='utf-8'), ensure_ascii=False)
         state['index_dropped_no_page'] = _dropped
+        state['index_restored_from_archive'] = _restored
     except Exception as _exc:
         print('index trim failed: %r' % (_exc,), file=sys.stderr)
     # صفوف الطبعة التي قالت applied وبلا صفحة على القرص: تُبلَّغ صراحةً
