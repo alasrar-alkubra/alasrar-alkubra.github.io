@@ -198,7 +198,8 @@ MAX_REPEAT = 3
 NAMED_THING = ('هاتف', 'الهاتف', 'الهواتف', 'موبايل', 'بيانات', 'بيانات عملاء', 'شريحة', 'شرائح',
                'أوراق', 'مستندات', 'وثائق', 'صيدلية', 'الصيدلية', 'صيدليات',
                'ميكروباص', 'الميكروباص', 'ميكروباصات',
-               'قطار', 'القطار', 'القطارات')
+               'قطار', 'القطار', 'القطارات',
+               'مخبز', 'المخبز', 'مخابز')
 
 
 # إطار شيء مصوَّر خارج مصر (صيدلية أميركية، ممر مستشفى في نيو أورلينز) يصلح لخبر عام عن
@@ -394,6 +395,12 @@ def pick(entry, used=None):
             # إلا صورة مكان مصرّح بأنها عامة (general_view).
             # إطار مصرّح بأنه «صورة عامة» (general_view) يمرّ على خبر الحادث:
             # سماء مدينة عريضة، أو أرض ملعب فارغة. ما لا يمرّ هو المعلم الضيّق والحشد.
+            # 18/12، قرار سليمان: صور Pexels/Unsplash مشاهد عامة، ممنوعة على خبر يسمّي
+            # مدينة أو مؤسسة بعينها. تصلح لموضوع (مصنع، مدرسة، ورشة) لا لخبر «القاهرة: …».
+            if (s['kind'] == 'object' and f.get('credit_source') in ('pexels', 'unsplash')
+                    and (story_cities or any(_place_in_name(head, hh[3]['_n']) for hh in hits))):
+                blocked['generic_scene_on_named_place'] = blocked.get('generic_scene_on_named_place', 0) + 1
+                continue
             if story_cities and f.get('place') and f['place'] not in story_cities:
                 blocked['other_city'] = blocked.get('other_city', 0) + 1
                 continue

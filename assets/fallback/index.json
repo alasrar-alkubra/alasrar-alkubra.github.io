@@ -1,7 +1,7 @@
 {
  "version": 4,
  "generated": "2026-12-17",
- "count": 196,
+ "count": 198,
  "rule": "Accepted: Public domain, CC0, CC BY, CC BY-SA, Unsplash License, Pexels License. Never a photo from a news outlet or a site that does not allow reuse. A rights credit in Arabic prints under any frame whose licence requires attribution.",
  "matching": {
   "place": "the frame place must equal a place the story names",
@@ -8031,6 +8031,104 @@
    "source_sha256": "3814303fbd920f28bab4356fafa16117d40ce914fc78c38403c302337f5cfd24",
    "frame_sha256": "fcff06476cd3ef84c213000b83ab86b7920cccce05df608c37ee3320735cceb0",
    "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/ASUH3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+  },
+  {
+   "id": "factory-egypt",
+   "file": "factory-egypt.jpg",
+   "thumb": "factory-egypt-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "object",
+   "place": null,
+   "country": "Egypt",
+   "depicts": "عمال يرصّون قوالب الطوب داخل قمين مصنع طوب في القناطر الخيرية",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "any",
+   "subjects": [
+    "factory"
+   ],
+   "aliases": [
+    "egyptian factory",
+    "workshop egypt"
+   ],
+   "match_terms": [
+    "مصنع",
+    "المصنع",
+    "مصانع",
+    "المصانع",
+    "ورشة",
+    "ورش",
+    "عمال",
+    "صناعة",
+    "إنتاج"
+   ],
+   "licence": "Pexels License",
+   "licence_url": "https://www.pexels.com/license/",
+   "licence_note": "https://www.pexels.com/photo/37712169/",
+   "author": "Mohamed Saied",
+   "credit_source": "pexels",
+   "source_file": "https://www.pexels.com/photo/37712169/",
+   "credit_ar": "الصورة: Mohamed Saied / Pexels",
+   "verified": "2026-12-18",
+   "verified_how": "Pexels photo page read (Pexels License, taken 2026); author from the page; picture viewed before indexing; 16:9 crop to fill, 1200x675; no black bars",
+   "wide": false,
+   "general_view": false,
+   "wide_view": false,
+   "caption_ar": null,
+   "source_sha256": "38e4a8ad60c283b51d5370bf4a8bd365476786aba0ad9b1044270f1b4f0ab4cc",
+   "frame_sha256": "29f3a7ea43b2da48a13347e3a1e438d5ad053b0a6beda6081bcd3a34d5d1d671",
+   "file_url": "https://images.pexels.com/photos/37712169/pexels-photo-37712169.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+   "id": "factory-machine",
+   "file": "factory-machine.jpg",
+   "thumb": "factory-machine-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "object",
+   "place": null,
+   "country": "Egypt",
+   "depicts": "ماكينة صناعية تدور في ورشة بالقاهرة ويد تعمل عليها",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "any",
+   "subjects": [
+    "factory"
+   ],
+   "aliases": [
+    "egyptian factory",
+    "workshop egypt"
+   ],
+   "match_terms": [
+    "مصنع",
+    "المصنع",
+    "مصانع",
+    "المصانع",
+    "ورشة",
+    "ورش",
+    "عمال",
+    "صناعة",
+    "إنتاج"
+   ],
+   "licence": "Pexels License",
+   "licence_url": "https://www.pexels.com/license/",
+   "licence_note": "https://www.pexels.com/photo/37720316/",
+   "author": "Ahmed Salama",
+   "credit_source": "pexels",
+   "source_file": "https://www.pexels.com/photo/37720316/",
+   "credit_ar": "الصورة: Ahmed Salama / Pexels",
+   "verified": "2026-12-18",
+   "verified_how": "Pexels photo page read (Pexels License, taken 2026); author from the page; picture viewed before indexing; 16:9 crop to fill, 1200x675; no black bars",
+   "wide": false,
+   "general_view": false,
+   "wide_view": false,
+   "caption_ar": null,
+   "source_sha256": "0be72a0cf9f2dde90d6e507e49da25486449c19c1abb52feeb6ec7881b5fe83d",
+   "frame_sha256": "de3dc2f0fda2e6dbf6108829e24806317a3686d19e121a6f8f7a00094063bf99",
+   "file_url": "https://images.pexels.com/photos/37720316/pexels-photo-37720316.jpeg?auto=compress&cs=tinysrgb&w=1600"
   }
  ],
  "rejected_2026_12_13": {
