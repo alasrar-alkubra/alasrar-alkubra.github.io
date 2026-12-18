@@ -3613,7 +3613,9 @@ def main():
             _ed = next((i for i in items if ('section:' + slug) in (i.get('ed_slots') or [])), None)
         if _ed is not None:
             lst = [_ed] + [x for x in lst if x['id'] != _ed['id']]
-        desc = pages['sections'][slug]['desc']
+        # قسم مش معروف في pages.json مايوقعش البناء (18/12 21:07): صف بخانة غلط
+        # زي 'section:economy' كان بيعمل قسم جديد ويقع بـKeyError.
+        desc = (pages.get('sections', {}).get(slug) or {}).get('desc') or ''
         n_pages = max(1, (len(lst) + PER - 1) // PER)
         for pnum in range(1, n_pages + 1):
             chunk = lst[(pnum - 1) * PER:pnum * PER]
