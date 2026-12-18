@@ -2979,6 +2979,38 @@ def main():
     for _ns, _nn in (('taelim', 'تعليم'), ('sayarat', 'سيارات')):
         if _ns in sections and (_ns, _nn) not in R.NAV:
             R.NAV = list(R.NAV) + [(_ns, _nn)]
+    # كل قسم له مواد له صفحة، وقسم بلا صور حقيقية يُعوَّض من أرشيف نفسه (main 18/12 18:34).
+    # قسم يفضل فاضي بعد التعويض يخرج من الناڤبار بدل ما يبقى لينك مكسور.
+    _SEC_MIN, _SEC_MAX = 10, 15
+    _arch_by_sec = {}
+    for _x in older:
+        if not _real_photo(_x) or not _x.get('edited') or not _has_page(_x):
+            continue
+        _arch_by_sec.setdefault(_x.get('section') or '', []).append(_x)
+    for _s in sorted(set(sections) | set(_arch_by_sec)):
+        if not _s:
+            continue
+        _lst = sections.get(_s, [])
+        if len(_lst) >= _SEC_MIN:
+            continue
+        _have = {x['id'] for x in _lst}
+        _add = [x for x in _arch_by_sec.get(_s, []) if x['id'] not in _have]
+        _add.sort(key=lambda x: x['dt'], reverse=True)
+        _take = _add[:max(0, _SEC_MAX - len(_lst))]
+        if _take:
+            sections[_s] = _lst + _take
+            print('section topped up from the archive: %s +%d' % (_s, len(_take)), file=sys.stderr)
+    _nav_slugs = {s for s, _n in R.NAV}
+    for _s in sorted(sections):
+        if sections[_s] and _s not in _nav_slugs:
+            R.NAV = list(R.NAV) + [(_s, R.SECNAME.get(_s, _s))]
+            _nav_slugs.add(_s)
+            print('section added to the nav: %s' % _s, file=sys.stderr)
+    _nav_drop = [s for s, _n in R.NAV if not sections.get(s)]
+    if _nav_drop:
+        R.NAV = [(s, n) for (s, n) in R.NAV if sections.get(s)]
+        print('sections out of the nav (no real-photo rows): %s' % ', '.join(_nav_drop), file=sys.stderr)
+    counts = {s: len(v) for s, v in sections.items()}
     fresh_cut = NOW - datetime.timedelta(hours=8)
     # الأحدث أولًا دائمًا: الشريط وصفحة «عاجل» تقرآن هذه القائمة كما هي
     fresh = sorted([i for i in shown if i.get('time_real') and i['dt'] >= fresh_cut],
@@ -3314,12 +3346,18 @@ def main():
     # الشرائح كانت تُعاد إضافتها بعد الفلتر الأول، فنتحقق هنا مرة أخرى.
     _hero_final = []
     for _h in hero_items:
-        _im = (_h.get('image') or '')
-        if _im and 'logo' not in _im.lower() and 'neutral' not in _im:
+        if _real_photo(_h):
             _hero_final.append(_h)
         else:
-            print('hero slide dropped (no picture): %s' % _h.get('slug'), file=sys.stderr)
-    hero_items = _hero_final or hero_items[:1]
+            print('hero slide dropped (no real photo): %s' % _h.get('slug'), file=sys.stderr)
+    if not _hero_final and hero_items:
+        # الخبر الرئيسي يفضل على الواجهة من غير صورة (main 18/12 11:37)، مش برسمة
+        _lead_np = dict(hero_items[0])
+        _lead_np['image'] = None
+        _lead_np['thumb'] = None
+        _hero_final = [_lead_np]
+        print('hero lead kept without a picture: %s' % hero_items[0].get('slug'), file=sys.stderr)
+    hero_items = _hero_final
     body += R.p_hero(hero_items, secondary, vid=_vid_item, most=most)
     # قسم الرياضة: /live/ ومواعيد ونتايج + صفحة لكل ماتش كبير + شريط على الرئيسية
     try:
