@@ -2948,6 +2948,13 @@ def main():
         os.makedirs(os.path.join(DIST, 'assets/fallback'), exist_ok=True)
         for f in glob.glob(os.path.join(_fbsrc, '*.*')):
             shutil.copy(f, os.path.join(DIST, 'assets/fallback', os.path.basename(f)))
+    # فريمات الأقسام (svg): تُنسخ كما هي. كانت لا تُنسخ أبدًا، فكل كارت بلا صورة
+    # كان يشير إلى /assets/frames/sec-*.svg غير الموجود = 404 وكارت فارغ (18 Dec 10:21).
+    _frmsrc = os.path.join(ROOT, 'assets/frames')
+    if os.path.isdir(_frmsrc):
+        os.makedirs(os.path.join(DIST, 'assets/frames'), exist_ok=True)
+        for f in glob.glob(os.path.join(_frmsrc, '*.*')):
+            shutil.copy(f, os.path.join(DIST, 'assets/frames', os.path.basename(f)))
     # الصور التوضيحية: تُنسخ كما هي، والبناء يلتقطها باختبار وجود الملف
     _expsrc = os.path.join(ROOT, 'assets/explain')
     if os.path.isdir(_expsrc):
