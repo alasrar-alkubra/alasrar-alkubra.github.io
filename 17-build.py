@@ -1024,19 +1024,6 @@ def _saved_editorial():
 ED_MERGED = {}
 
 
-SECTION_SLOTS = set(SEC_SLUG.values()) | {'akhbar'}
-
-
-def _slot_key(slot):
-    """الخانة المكتوبة باسم القسم المجرّد ('iqtisad') والخانة المكتوبة بالبادئة
-    ('section:iqtisad') هما نفس الخانة لنفس الخبر. المفتاح بيوحّدهما في الدمج
-    وفي الحالة، وقيمة slot نفسها ما تتغيّرش — فمكان النشر زي ما هو."""
-    s = str(slot or '').strip()
-    if s and ':' not in s and s in SECTION_SLOTS:
-        return 'section:' + s
-    return s
-
-
 def _merge_edition_parts(raw):
     """طبعات مقسّمة: كل إصدار ملف صغير في content/ed/ بيتدمج بالترتيب على الأساس.
     الكوميت بيبقى صغير (بضعة كيلوبايت) بدل ما الملف كله يكبر لحد ما يفشل الرفع."""
@@ -1084,7 +1071,7 @@ def _merge_edition_parts(raw):
     base = {}
     for e in _remap(raw.get('entries') or []):
         if e.get('slot') and e.get('slug'):
-            base[(_slot_key(e.get('slot')), e.get('slug'))] = e
+            base[(e.get('slot'), e.get('slug'))] = e
     newest = str(raw.get('generated_at') or '')
     for pgen, n, pd in _loaded:
         if pgen > newest:
@@ -1093,7 +1080,7 @@ def _merge_edition_parts(raw):
         for e in rows:
             if not (e.get('slot') and e.get('slug')):
                 continue
-            _key = (_slot_key(e.get('slot')), e.get('slug'))
+            _key = (e.get('slot'), e.get('slug'))
             _cur = base.get(_key)
             # صفّ أحدث بلا متن لا يمحو متنًا مؤلَّفًا موجود: المتن هو الصفحة
             if (_cur is not None and not (e.get('body') or [])
@@ -1180,7 +1167,7 @@ def load_editorial():
             slug = _al.get(slug, slug)
             if slug in UNPUBLISH:
                 continue
-            key = (_slot_key(slot), slug)
+            key = (slot, slug)
             if key in seen:
                 continue
             seen.add(key)
@@ -1233,7 +1220,7 @@ def load_editorial():
         except Exception:
             continue
     _retire -= set(r['slug'] for r in rows)
-    incoming_keys = set((_slot_key(r['slot']), r['slug']) for r in rows)
+    incoming_keys = set((r['slot'], r['slug']) for r in rows)
     # Front is a single-row slot: an edition that names it replaces the saved lead outright.
     _front_named = any(r['slot'] == 'front' for r in rows)
     for e in saved or []:
@@ -1241,7 +1228,7 @@ def load_editorial():
             slot = str(e.get('slot') or '').strip()
             _slug = str(e.get('slug') or '').strip()
             _slug = _al.get(_slug, _slug)
-            if not slot or not _slug or (_slot_key(slot), _slug) in incoming_keys:
+            if not slot or not _slug or (slot, _slug) in incoming_keys:
                 continue
             if _front_named and slot == 'front':
                 continue
@@ -1249,7 +1236,7 @@ def load_editorial():
                 continue
             if _slug in UNPUBLISH:
                 continue
-            incoming_keys.add((_slot_key(slot), _slug))
+            incoming_keys.add((slot, _slug))
             if slot not in order:
                 order.append(slot)
                 by_slot[slot] = []
@@ -1272,8 +1259,8 @@ def load_editorial():
         out.extend([r for r in by_slot.get(slot, []) if r.get('slug')])
     # مؤشر الصدق: كم صفاً جاء في الطبعة، وكم صفاً في الحالة بعد الدمج، وكم صفاً
     # من الوارد لم يصل. صفر وارد مع «ok» كان يمرّ كأنه نجاح.
-    _in_keys = {(_slot_key(r['slot']), r['slug']) for r in rows}
-    _out_keys = {(_slot_key(r['slot']), r['slug']) for r in out}
+    _in_keys = {(r['slot'], r['slug']) for r in rows}
+    _out_keys = {(r['slot'], r['slug']) for r in out}
     EDIT_STATE['incoming_rows'] = len(rows)
     EDIT_STATE['rows'] = len(out)
     EDIT_STATE['incoming_missing'] = len([k for k in _in_keys if k not in _out_keys])
@@ -3008,19 +2995,6 @@ def main():
     if hero_items:
         for _h in hero_items:
             set_lead_image(_h)
-            # الترتيب الذي أقره main: صورة حقيقية ثم رسمة إيضاح ثم فريم القسم، واللوجو آخر حل.
-            # set_lead_image يغطي الأولين؛ لو ما زال بلا صورة نأخذ فريم القسم قبل غلاف اللوجو.
-            if not (_h.get('image') or _h.get('page_image')) and _h.get('kind') != 'video':
-                # فريم القسم ما يصلحش للهيرو: قطار على خبر فحم، ملعب مترو على خبر لبنان،
-                # وقناة السويس على قانون كهرباء (قياس 18 Dec 09:39). قاعدة main: لو مش متأكد
-                # من الصورة، فريم محايد أنضف. فالهيرو: صورة مطابقة -> رسمة -> فريم الختم -> غلاف اللوجو.
-                _sf = SEAL_FRAME
-                if _sf:
-                    _mark_frame(_BUILD_USED, {'id': _sf['id'], 'kind': _sf.get('kind') or ''})
-                    _h['image'] = '/assets/fallback/' + os.path.basename(_sf['file'])
-                    _h['img_local'] = True
-                    _h['img_caption'] = frame_caption(_sf)
-                    _h['img_credit'] = ''
     rest = [i for i in pool if i['slug'] not in {x['slug'] for x in hero_items}]
     if _second is not None and any(x['slug'] == _second['slug'] for x in rest):
         rest = [_second] + [x for x in rest if x['slug'] != _second['slug']]
@@ -3337,7 +3311,18 @@ def main():
                      f'آخر تحديث للصفحة {day(NOW)}، {clock(NOW)}. تجد سياسة التصحيح في '
                      '<a href="/corrections/">سجل التصحيحات</a>.</p>')
         else:
-            _note = (f'<p class="pnote">نُشرت هذه المادة في {day(it["dt"])} الساعة {clock(it["dt"])} بتوقيت القاهرة. '
+            # وقت النشر ≠ وقت المصدر (main 18 Dec 09:28). dt هو وقت الخبر عند المصدر،
+            # وطبعه على أنه «نُشرت» كان يعطي القارئ عمرًا غير حقيقي للخبر.
+            # نُسمّي كل وقت باسمه، ونكتب «غير معلوم» بدل رقم مخترع حتى تعمل خريطة أول نشر.
+            _fs = it.get('first_seen')
+            if isinstance(_fs, str) and _fs.strip():
+                try:
+                    _fs = datetime.datetime.fromisoformat(_fs.strip())
+                except ValueError:
+                    _fs = None
+            _pub = (f'نُشرت هذه المادة في {day(_fs)} الساعة {clock(_fs)} بتوقيت القاهرة. '
+                    if isinstance(_fs, datetime.datetime) else 'وقت النشر: غير معلوم. ')
+            _note = (f'<p class="pnote">{_pub}وقت الخبر عند المصدر {day(it["dt"])} الساعة {clock(it["dt"])} بتوقيت القاهرة. '
                      f'آخر تحديث للصفحة {day(NOW)}، {clock(NOW)}. تجد سياسة التصحيح في '
                      '<a href="/corrections/">سجل التصحيحات</a>.</p>')
         # نصّنا وحده على الصفحة: لا نص جهة أخرى، ولا إسناد لها، ولا قائمة مصادر
