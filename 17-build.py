@@ -36,6 +36,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 
 # مكتبة الصور: photo_pick.py وindex.json وsubjects.json في assets/fallback نفسها
 EVENT_DATES = {}
+SECTION_LEAD = {}
 
 PHOTO_LIB = os.path.join(ROOT, 'assets/fallback')
 # إضافات إطارات من مكتب الصور: تُدمج في الفهرس وقت البناء (ملف 244KB لا يمرّ من المحرر)
@@ -2504,6 +2505,9 @@ def apply_editorial(items, older):
                     it['section'] = want
                     report.append({'slot': slot, 'slug': slug, 'status': 're_sectioned',
                                    'reason': 'wire said %s, row says %s' % (_have_sec, want)})
+                # آخر صف تحريري يسمّي القسم هو صاحب الصدارة فيه (main 18/12 13:31):
+                # المحرر يقرر مقدمة القسم، لا ترتيب الواير الزمني.
+                SECTION_LEAD[want] = it
             # الجسم: إن جاء مع الخانة فهو نصّنا الوحيد على الصفحة، وإن سقط التحقق
             # تسقط الخانة كلها ولا يُعرض نص جهة أخرى بأي حال
             _bp = []
@@ -3332,7 +3336,9 @@ def main():
     PER = 40
     for slug, name in R.NAV:
         lst = egypt_items(shown) if slug == 'misr' else sections.get(slug, [])
-        _ed = next((i for i in items if ('section:' + slug) in (i.get('ed_slots') or [])), None)
+        _ed = SECTION_LEAD.get(slug)
+        if _ed is None:
+            _ed = next((i for i in items if ('section:' + slug) in (i.get('ed_slots') or [])), None)
         if _ed is not None:
             lst = [_ed] + [x for x in lst if x['id'] != _ed['id']]
         desc = pages['sections'][slug]['desc']
