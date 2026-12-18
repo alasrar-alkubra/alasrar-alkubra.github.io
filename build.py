@@ -1,5 +1,41 @@
+# الصفحة الأولى الجديدة (main 18 Dec 20:35): تُركَّب في طبقة العرض قبل تنفيذ البناء.
+import os as _os
+import sys as _sys
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'gen'))
 try:
-    exec(compile(open('17-build.py', encoding='utf-8').read(), '17-build.py', 'exec'))
+    import render as _R
+    import front as _F
+    _F.install(_R)
+except Exception as _exc:
+    _sys.stderr.write('front page install skipped: %r\n' % (_exc,))
+
+# قسم واحد لكل خبر (main 18/12 21:30): صفّان لخبر واحد في قسمين كانا يضعانه في
+# القسمين معًا. آخر صف تحريري هو صاحب القسم، والقسم الآخر يسقط ويُسجَّل في اللوج.
+# الرقعة تُطبَّق على نصّ 17-build.py وقت التشغيل، ولا توقف البناء لو تغيّر مكانها.
+_DEDUP_OLD = ("    sections = {}\n"
+              "    for it in shown:\n"
+              "        sections.setdefault(it['section'], []).append(it)\n")
+_DEDUP_NEW = ("    sections = {}\n"
+              "    _last_by_slug = {}\n"
+              "    for _n, it in enumerate(shown):\n"
+              "        _last_by_slug[it.get('slug') or ''] = _n\n"
+              "    _dup_skipped = []\n"
+              "    for _n, it in enumerate(shown):\n"
+              "        if _last_by_slug.get(it.get('slug') or '') != _n:\n"
+              "            _dup_skipped.append('%s (%s)' % (it.get('slug'), it.get('section')))\n"
+              "            continue\n"
+              "        sections.setdefault(it['section'], []).append(it)\n"
+              "    if _dup_skipped:\n"
+              "        print('one section per story: skipped %d duplicate row(s): %s'\n"
+              "              % (len(_dup_skipped), ', '.join(_dup_skipped)), file=sys.stderr)\n")
+_src = open('17-build.py', encoding='utf-8').read()
+if _DEDUP_OLD in _src:
+    _src = _src.replace(_DEDUP_OLD, _DEDUP_NEW, 1)
+    _sys.stderr.write('one-section patch: applied\n')
+else:
+    _sys.stderr.write('one-section patch: anchor missing, skipped\n')
+try:
+    exec(compile(_src, '17-build.py', 'exec'))
 finally:
     import os as _os
     # فهرس خرائط في مسار إضافي (main 18/12 20:44): جوجل مش قادر يجيب /sitemap.xml من
