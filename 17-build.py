@@ -35,6 +35,8 @@ from html import escape as e
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
 # مكتبة الصور: photo_pick.py وindex.json وsubjects.json في assets/fallback نفسها
+EVENT_DATES = {}
+
 PHOTO_LIB = os.path.join(ROOT, 'assets/fallback')
 # إضافات إطارات من مكتب الصور: تُدمج في الفهرس وقت البناء (ملف 244KB لا يمرّ من المحرر)
 try:
@@ -2556,8 +2558,10 @@ def apply_editorial(items, older):
                 it['ed_label'] = _lab[:24]
             _ev = str(e.get('event_date') or '').strip()
             if _ev:
-                # تاريخ الحدث مستقل عن وقت النشر ولا يحلّ محله أبدًا (main 18/12 12:51)
+                # تاريخ الحدث مستقل عن وقت النشر ولا يحلّ محله أبدًا (main 18/12 12:51).
+                # نخزّنه بالسلاج أيضًا: الصفحة قد تُرسم من نسخة أخرى من المادة.
                 it['event_date'] = _ev
+                EVENT_DATES[str(slug)] = _ev
             if _bp:
                 it['ed_body'] = _bp
             it['ed_slots'] = sorted(set(it.get('ed_slots') or []) | {slot})
@@ -3539,10 +3543,11 @@ def main():
                      f'آخر تحديث للصفحة {day(NOW)}، {clock(NOW)}. تجد سياسة التصحيح في '
                      '<a href="/corrections/">سجل التصحيحات</a>.</p>')
         # نصّنا وحده على الصفحة: لا نص جهة أخرى، ولا إسناد لها، ولا قائمة مصادر
-        if it.get('event_date'):
+        _ev_val = it.get('event_date') or EVENT_DATES.get(str(it.get('slug') or ''))
+        if _ev_val:
             _evd = None
             try:
-                _evd = datetime.date.fromisoformat(str(it['event_date'])[:10])
+                _evd = datetime.date.fromisoformat(str(_ev_val)[:10])
             except ValueError:
                 _evd = None
             if _evd is not None:
