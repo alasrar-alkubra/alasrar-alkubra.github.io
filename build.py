@@ -55,26 +55,51 @@ else:
 # كارت بلا صورة كان يخرج من كل قوائم الواجهة (main 18/12 22:18): الصف الجديد ياخد
 # صورة عامة قبل فلتر «صورة حقيقية»، بدل ما يختفي من قسمه ومن الرئيسية.
 _FILL_OLD = "    _nophoto = [it.get('slug') or '' for it in items if not _real_photo(it)]\n"
-_FILL_NEW = ("    _gused = set()\n"
-             "    _filled = 0\n"
-             "    for _it in items + older:\n"
-             "        if _real_photo(_it):\n"
-             "            continue\n"
-             "        try:\n"
-             "            _gf = generic_photo(_gused, _it)\n"
-             "        except Exception:\n"
-             "            _gf = None\n"
-             "        if not _gf:\n"
-             "            continue\n"
-             "        _gused.add(_gf['id'])\n"
-             "        _it['image'] = '/assets/fallback/' + os.path.basename(_gf['file'])\n"
-             "        _it['img_local'] = True\n"
-             "        _it['img_illustrative'] = False\n"
-             "        _it['img_caption'] = _it.get('img_caption') or 'صورة تعبيرية'\n"
-             "        _filled += 1\n"
-             "    if _filled:\n"
-             "        print('cards without a photo given a generic one: %d' % _filled, file=sys.stderr)\n"
-             + _FILL_OLD)
+_FILL_CODE = """    _gused = set()
+    _filled = 0
+    try:
+        _frames_all = fb_matcher().frames
+    except Exception:
+        _frames_all = []
+    _gpool = [f for f in _frames_all
+              if str(f.get('file') or '').lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))
+              and str(f.get('kind') or '') not in ('frame', 'drawing', 'icon')]
+    _gsec_used = {}
+    _gcur = {}
+    for _it in items + older:
+        if _real_photo(_it):
+            continue
+        _gsec = _it.get('section') or ''
+        _gu = _gsec_used.setdefault(_gsec, set())
+        _gf = None
+        try:
+            _gf = generic_photo(_gu, _it)
+        except Exception:
+            _gf = None
+        if _gf is None and _gpool:
+            _gn = _gcur.get(_gsec, 0)
+            for _k in range(len(_gpool)):
+                _cand = _gpool[(_gn + _k) % len(_gpool)]
+                if _cand.get('id') not in _gu:
+                    _gf = _cand
+                    _gcur[_gsec] = _gn + _k + 1
+                    break
+            if _gf is None:
+                _gf = _gpool[_gn % len(_gpool)]
+                _gcur[_gsec] = _gn + 1
+        if not _gf:
+            continue
+        _gu.add(_gf['id'])
+        _gused.add(_gf['id'])
+        _it['image'] = '/assets/fallback/' + os.path.basename(_gf['file'])
+        _it['img_local'] = True
+        _it['img_illustrative'] = False
+        _it['img_caption'] = _it.get('img_caption') or 'صورة تعبيرية'
+        _filled += 1
+    if _filled:
+        print('cards without a photo given a generic one: %d' % _filled, file=sys.stderr)
+"""
+_FILL_NEW = _FILL_CODE + _FILL_OLD
 if _FILL_OLD in _src:
     _src = _src.replace(_FILL_OLD, _FILL_NEW, 1)
     _FILL_APPLIED = True
@@ -82,6 +107,61 @@ if _FILL_OLD in _src:
 else:
     _FILL_APPLIED = False
     _sys.stderr.write('generic-photo patch: anchor missing, skipped\n')
+# صورة الخبر ما تتشالش بعد ما اتحطت (main 18/12 23:45): set_lead_image كان بيمسح
+# الصورة العامة اللي الكارت واخدها، فالسلايد يخرج من الهيرو والخبر يغيب عن الرئيسية.
+_KEEP_OLD = "    if PHOTO_PICK is not None:\n        _exp = explain_for(it)\n        if _exp:\n"
+_KEEP_NEW = ("    _cur0 = str(it.get('image') or '')\n"
+             "    _keep = (_cur0.startswith('/assets/news/') or\n"
+             "             (_cur0.startswith('/assets/fallback/') and _cur0.lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))))\n"
+             "    if PHOTO_PICK is not None:\n        _exp = explain_for(it)\n        if _exp and not _keep:\n")
+_KEEP2_OLD = "        else:\n            it['image'] = None\n            it['img_caption'] = ''\n            it['img_credit'] = ''\n"
+_KEEP2_NEW = "        else:\n            if not _keep:\n                it['image'] = None\n                it['img_caption'] = ''\n                it['img_credit'] = ''\n"
+_KEEP_OK = _KEEP_OLD in _src and _KEEP2_OLD in _src
+if _KEEP_OK:
+    _src = _src.replace(_KEEP_OLD, _KEEP_NEW, 1).replace(_KEEP2_OLD, _KEEP2_NEW, 1)
+    _sys.stderr.write('keep-photo patch: applied\n')
+else:
+    _sys.stderr.write('keep-photo patch: anchor missing, skipped\n')
+# نفس الحماية على آخر set_lead_image: لو مفيش صورة بديلة، الصورة اللي معاه تفضل.
+_KEEP3_OLD = "    else:\n        it['image'] = None\n        it['img_caption'] = ''\n"
+_KEEP3_NEW = "    else:\n        if not _keep:\n            it['image'] = None\n            it['img_caption'] = ''\n"
+if _KEEP3_OLD in _src:
+    _src = _src.replace(_KEEP3_OLD, _KEEP3_NEW, 1)
+    _sys.stderr.write('keep-photo tail patch: applied\n')
+else:
+    _sys.stderr.write('keep-photo tail patch: anchor missing, skipped\n')
+# سلايد الهيرو اللي مالوش صورة بياخد صورة عامة بدل ما يخرج (main 18/12 23:45):
+# القاعدة «صورة عامة أحسن من مفيش صورة» تنفّذ عند نقطة الاستخدام، بعد أي مسح.
+_HERO_OLD = ("    _hero_final = []\n"
+             "    for _h in hero_items:\n"
+             "        if _real_photo(_h):\n"
+             "            _hero_final.append(_h)\n"
+             "        else:\n"
+             "            print('hero slide dropped (no real photo): %s' % _h.get('slug'), file=sys.stderr)\n")
+_HERO_NEW = ("    _hero_final = []\n"
+             "    for _h in hero_items:\n"
+             "        if _real_photo(_h):\n"
+             "            _hero_final.append(_h)\n"
+             "            continue\n"
+             "        try:\n"
+             "            _hp = generic_photo(set(_front_used), _h)\n"
+             "        except Exception:\n"
+             "            _hp = None\n"
+             "        if _hp:\n"
+             "            _h['image'] = '/assets/fallback/' + os.path.basename(_hp['file'])\n"
+             "            _h['img_local'] = True\n"
+             "            _h['img_illustrative'] = False\n"
+             "            _h['img_caption'] = _h.get('img_caption') or 'صورة تعبيرية'\n"
+             "            _front_used.add(_hp['id'])\n"
+             "            _hero_final.append(_h)\n"
+             "            print('hero slide given a generic photo: %s' % (_h.get('slug'),), file=sys.stderr)\n"
+             "        else:\n"
+             "            print('hero slide dropped (no real photo): %s' % _h.get('slug'), file=sys.stderr)\n")
+if _HERO_OLD in _src:
+    _src = _src.replace(_HERO_OLD, _HERO_NEW, 1)
+    _sys.stderr.write('hero generic-photo patch: applied\n')
+else:
+    _sys.stderr.write('hero generic-photo patch: anchor missing, skipped\n')
 _PATCH_APPLIED = _DEDUP_OLD in _src
 if _DEDUP_OLD in _src:
     _src = _src.replace(_DEDUP_OLD, _DEDUP_NEW, 1)
@@ -118,6 +198,8 @@ finally:
             _st3 = {'one_section': {'applied': bool(_g3.get('_PATCH_APPLIED')),
                                     'skipped': _g3.get('_DEDUP_SKIPPED') or []},
                     'generic_photo': {'applied': bool(_g3.get('_FILL_APPLIED'))},
+                    'keep_photo': {'applied': bool(_g3.get('_KEEP_OK')), 'tail': bool(_g3.get('_KEEP3_OLD') in _src)},
+                    'hero_photo': {'applied': bool(_g3.get('_HERO_OLD') in _src)},
                     'pagination': {'applied': bool(_g3.get('_PG_OK')),
                                    'counter': bool(_g3.get('_CNT_OK')),
                                    'sitemap': bool(_g3.get('_SM_OK'))},
