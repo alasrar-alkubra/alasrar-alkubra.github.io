@@ -2990,8 +2990,11 @@ def main():
             if _cand['slug'] != _second['slug'] and all(x['slug'] != _cand['slug'] for x in hero_items):
                 hero_items.append(_cand)
     # صورة الخبر الأول تُختار بموضوعه: بلد أو حدث أو شيء، وإلا إطار محايد
+    # وكل سلايدات الهيرو تأخذ صورتها بالترتيب نفسه: صورة حقيقية ثم رسمة إيضاح ثم فريم القسم.
+    # غلاف اللوجو يبقى آخر حل فقط (main 18 Dec 09:12)، لا بديلًا أول.
     if hero_items:
-        set_lead_image(hero_items[0])
+        for _h in hero_items:
+            set_lead_image(_h)
     rest = [i for i in pool if i['slug'] not in {x['slug'] for x in hero_items}]
     if _second is not None and any(x['slug'] == _second['slug'] for x in rest):
         rest = [_second] + [x for x in rest if x['slug'] != _second['slug']]
