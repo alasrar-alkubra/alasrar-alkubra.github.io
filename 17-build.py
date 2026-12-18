@@ -111,7 +111,8 @@ R.SITE['lockup'] = True
 
 SEC_SLUG = {'مصر': 'misr', 'عربي': 'arabi', 'عالمي': 'alami', 'اقتصاد': 'iqtisad', 'سياسة': 'siyasa',
             'رياضة': 'riyada', 'تكنولوجيا': 'teknologia', 'صحة': 'sihha', 'تاريخ وجغرافيا': 'tarikh',
-            'محافظات': 'mohafazat', 'حوادث': 'hawadeth', 'فن': 'fan', 'أحدث الأخبار': 'akhbar'}
+            'محافظات': 'mohafazat', 'حوادث': 'hawadeth', 'فن': 'fan', 'أحدث الأخبار': 'akhbar',
+            'تعليم': 'taelim', 'سيارات': 'sayarat'}
 SEC_NAME = {v: k for k, v in SEC_SLUG.items()}
 
 pages = json.load(open(os.path.join(ROOT, 'content/pages.json'), encoding='utf-8'))
@@ -121,6 +122,8 @@ SEC_DEFAULTS = {
     'hawadeth': {'name': 'حوادث', 'desc': 'الحوادث والجنايات كما تعلنها الجهات: تفاصيل الواقعة، وما قررته النيابة أو المحكمة.'},
     'fan': {'name': 'فن', 'desc': 'الفنون في مصر والعالم العربي: معارض ومتاحف ومزادات، سينما ودراما ومسرح وموسيقى.'},
     'akhbar': {'name': 'أحدث الأخبار', 'desc': 'أحدث ما وصل من الأخبار، كل مادة بوقتها. وما لم ينتمِ إلى قسم بعينه يظهر هنا بلا وسم قسم.'},
+    'taelim': {'name': 'تعليم', 'desc': 'التعليم في مصر: قرارات الوزارة والجامعات، الامتحانات، والمعلمون والمناهج.'},
+    'sayarat': {'name': 'سيارات', 'desc': 'السيارات في مصر والعالم: طرازات جديدة، أسعار ووكالات، وقرارات تنظيم المرور والترخيص.'},
 }
 for _k, _v in SEC_DEFAULTS.items():
     pages['sections'].setdefault(_k, _v)
@@ -2836,6 +2839,10 @@ def main():
     for it in shown:
         sections.setdefault(it['section'], []).append(it)
     counts = {s: len(v) for s, v in sections.items()}
+    # أقسام جديدة (تعليم/سيارات): لا تظهر في الناڤبار ولا تُبنى صفحتها حتى يصلها أول خبر
+    for _ns, _nn in (('taelim', 'تعليم'), ('sayarat', 'سيارات')):
+        if _ns in sections and (_ns, _nn) not in R.NAV:
+            R.NAV = list(R.NAV) + [(_ns, _nn)]
     fresh_cut = NOW - datetime.timedelta(hours=8)
     # الأحدث أولًا دائمًا: الشريط وصفحة «عاجل» تقرآن هذه القائمة كما هي
     fresh = sorted([i for i in shown if i.get('time_real') and i['dt'] >= fresh_cut],
