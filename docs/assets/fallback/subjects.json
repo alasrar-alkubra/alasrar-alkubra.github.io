@@ -395,7 +395,9 @@
    "label": "Ramallah",
    "aliases": [
     "رام الله",
-    "الضفة"
+    "الضفة",
+    "الضفة الغربية",
+    "west bank"
    ],
    "frames": [
     "ramallah"
@@ -1273,7 +1275,12 @@
    "kind": "object",
    "label": "solar",
    "aliases": [
-    "الطاقة الشمسية"
+    "الطاقة الشمسية",
+    "طاقة شمسية",
+    "محطة شمسية",
+    "محطات شمسية",
+    "ألواح شمسية",
+    "الخلايا الشمسية"
    ],
    "frames": [
     "solar-farm"
@@ -1775,11 +1782,16 @@
     "سكة حديد",
     "محطة قطار",
     "محطة مصر",
-    "السكك الحديدية"
+    "السكك الحديدية",
+    "مترو",
+    "المترو",
+    "محطة مترو"
    ],
    "frames": [
     "station-egypt",
-    "aswan-station"
+    "aswan-station",
+    "metro-cairo",
+    "zagazig-station"
    ]
   },
   {
@@ -1795,6 +1807,26 @@
    "frames": [
     "hospital-egypt",
     "hospital-egypt-2"
+   ]
+  },
+  {
+   "kind": "object",
+   "label": "factory",
+   "aliases": [
+    "مصنع",
+    "المصنع",
+    "مصانع",
+    "المصانع",
+    "ورشة",
+    "ورش",
+    "عمال",
+    "صناعة",
+    "إنتاج",
+    "factory"
+   ],
+   "frames": [
+    "factory-egypt",
+    "factory-machine"
    ]
   }
  ]

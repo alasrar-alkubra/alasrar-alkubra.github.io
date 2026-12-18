@@ -1,7 +1,7 @@
 {
  "version": 4,
  "generated": "2026-12-17",
- "count": 196,
+ "count": 200,
  "rule": "Accepted: Public domain, CC0, CC BY, CC BY-SA, Unsplash License, Pexels License. Never a photo from a news outlet or a site that does not allow reuse. A rights credit in Arabic prints under any frame whose licence requires attribution.",
  "matching": {
   "place": "the frame place must equal a place the story names",
@@ -2489,7 +2489,8 @@
     "معمل تحاليل",
     "مختبر",
     "فحص معملي"
-   ]
+   ],
+   "depicts_place": true
   },
   {
    "id": "oil-refinery",
@@ -2534,7 +2535,8 @@
    "match_terms": [
     "مصفاة",
     "معمل تكرير"
-   ]
+   ],
+   "depicts_place": true
   },
   {
    "id": "gold-bars",
@@ -3490,7 +3492,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "match_terms": [
     "مركز بيانات"
-   ]
+   ],
+   "depicts_place": true
   },
   {
    "id": "wheat-harvest",
@@ -3536,7 +3539,8 @@
    "match_terms": [
     "قمح",
     "حصاد"
-   ]
+   ],
+   "depicts_place": true
   },
   {
    "id": "dam-reservoir",
@@ -3578,7 +3582,8 @@
    "source_bytes": 176716,
    "frame_sha256": "83943946fb45ef66220623b9f9066d3bc414c5068378e43a5fc3313dbe775826",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "match_terms": []
+   "match_terms": [],
+   "depicts_place": true
   },
   {
    "id": "metro-platform",
@@ -3622,7 +3627,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "match_terms": [
     "مترو"
-   ]
+   ],
+   "depicts_place": true
   },
   {
    "id": "airport-apron",
@@ -3664,7 +3670,8 @@
    "source_bytes": 254598,
    "frame_sha256": "d5fc7b417baedf9ef03679516bb233569fef7c025082a791c989da17c797bc5e",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "match_terms": []
+   "match_terms": [],
+   "depicts_place": true
   },
   {
    "id": "hospital-emergency",
@@ -3706,7 +3713,8 @@
    "source_bytes": 195630,
    "frame_sha256": "736e02d8ae84ef0f4d9f50ac28124a908cacb827d90c9cfcee69d04248de2c44",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "match_terms": []
+   "match_terms": [],
+   "depicts_place": true
   },
   {
    "id": "portrait-khamenei",
@@ -3785,7 +3793,8 @@
    "source_sha256": "f99c9038642582325c82d5c89c8a64d690984db8d67caa652193e4679129483c",
    "source_bytes": 726268,
    "frame_sha256": "0f9a67657b1b1caa64c3cc8f136ceca07f810db0f902c78a2e23a0bc7cd93e1b",
-   "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86"
+   "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
+   "depicts_place": true
   },
   {
    "id": "freight-trucks",
@@ -3827,7 +3836,8 @@
    "source_sha256": "604784397417bb5fe7dcc2f0762c4f7e1d3d6fb6d1315a50dd601700146b64a0",
    "source_bytes": 483639,
    "frame_sha256": "11e9890773f5cba8277dc5f7518b233b87ccbced35c0aee5d0db42c236d14d81",
-   "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86"
+   "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
+   "depicts_place": true
   },
   {
    "id": "school-classroom",
@@ -3869,7 +3879,8 @@
    "source_sha256": "37c12b02ed4af5af3aac04dda9aed573d7c2e5ea026bea7270e95774a0e0f981",
    "source_bytes": 148190,
    "frame_sha256": "619c8a0f5b9b7ac359592b3300f01dfe823c4c8e6c1665dedbc58e663f6fa61c",
-   "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86"
+   "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
+   "depicts_place": true
   },
   {
    "id": "weather-rain",
@@ -3911,7 +3922,8 @@
    "source_sha256": "fc961831e74bdffa1bd683f566e7519140f8bbcabfb048e80f58da4a9770a8b3",
    "source_bytes": 207268,
    "frame_sha256": "88cd1790d0a389ee00c6baec094efb5c4f76b0ce6165833764d354fed6dd330a",
-   "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86"
+   "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
+   "depicts_place": true
   },
   {
    "id": "weather-flood",
@@ -3953,7 +3965,8 @@
    "source_sha256": "bc090859366e8286d6c7d826e97f724adcea58bc4f5daf964738c2ea69fedc89",
    "source_bytes": 284958,
    "frame_sha256": "c9c0bcfdaf2cbea8172b230b47aa347db3553579dacb29b4f77d4b6b43887937",
-   "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86"
+   "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
+   "depicts_place": true
   },
   {
    "id": "weather-dust",
@@ -4119,7 +4132,8 @@
    "source_sha256": "8942827a93130beb0e32ffd7db5013e7b83c7570bc30c13c5e91bd5b9f3b508b",
    "source_bytes": 396871,
    "frame_sha256": "d4ca79298f5bceb30fda0e9fc73da89b24ca51905789be44dac670e9e19bccd3",
-   "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86"
+   "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
+   "depicts_place": true
   },
   {
    "id": "weather-lightning",
@@ -4203,7 +4217,8 @@
    "source_sha256": "f34676805409bf12a5c05e0c1344c53adff811fd6bc7f578deedaac93eb3931d",
    "source_bytes": 160062,
    "frame_sha256": "045748bc7f8dfb8677550589b6d1bb2e5e794ffa7e325eff89ede77da20d9673",
-   "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86"
+   "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
+   "depicts_place": true
   },
   {
    "id": "aden-port-yemen",
@@ -6389,7 +6404,8 @@
    "source_bytes": 9624465,
    "frame_sha256": "af34700ec6eece52e2981a7395dfc02941b5f0e5c576596392dd485fbd608072",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
-   "credit_source": "commons-api"
+   "credit_source": "commons-api",
+   "depicts_place": true
   },
   {
    "id": "museum-room",
@@ -6562,7 +6578,8 @@
    "caption_ar": null,
    "source_sha256": "d080bcc9f86976a2b2c91d1f10b05072dd4df16c4916ce466787957a389cf3ca",
    "frame_sha256": "343346c0c25d2731b041d96d9a1afeec295891de571b2bf05fd8e239381cdf7a",
-   "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Mobil_petrol_station%2C_New_Borg_El_Arab_City.jpg/3840px-Mobil_petrol_station%2C_New_Borg_El_Arab_City.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
+   "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Mobil_petrol_station%2C_New_Borg_El_Arab_City.jpg/3840px-Mobil_petrol_station%2C_New_Borg_El_Arab_City.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "depicts_place": true
   },
   {
    "id": "ismailia-city",
@@ -7016,7 +7033,8 @@
    "caption_ar": null,
    "source_sha256": "f8fd0ad171f88ea6b307c45f85705b2d2211a8c3eabbe4fda7144649a57e636c",
    "frame_sha256": "ed0b6d2089be1a3be88aaeb9c1489d0accd41134000a1aad39dbec4474e78ae3",
-   "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Students_at_a_classroom_at_the_CU.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Students_at_a_classroom_at_the_CU.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled",
+   "depicts_place": true
   },
   {
    "id": "hospital-corridor",
@@ -7062,7 +7080,8 @@
    "source_sha256": "0fe64b6fe787bba8aa452e3caf5ed43805522cd4126af7802b0fbc8764a3e4ed",
    "frame_sha256": "ee4aa2e92f52ea298d65ef0580ec261f28cea8f6642e6e62343c97e836dcf10a",
    "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/University_Medical_Center%2C_New_Orleans%2C_December_2023_-_Rolling_bed_in_corridor.jpg/1920px-University_Medical_Center%2C_New_Orleans%2C_December_2023_-_Rolling_bed_in_corridor.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
-   "foreign_place": true
+   "foreign_place": true,
+   "depicts_place": true
   },
   {
    "id": "power-pylon",
@@ -7194,7 +7213,8 @@
    "caption_ar": null,
    "source_sha256": "8aa006da90fb88df13375188d76b5742d0caa7d7fb3719ad0097caba4dfa4cd6",
    "frame_sha256": "df100f0b4bba6f5b6dbb7af1bf221a4f9a886a1a53b8a3a5465cfa33c0d405cf",
-   "file_url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Egypt_police_car_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Egypt_police_car_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled",
+   "depicts_place": true
   },
   {
    "id": "police-car-egypt-2",
@@ -7238,7 +7258,8 @@
    "caption_ar": null,
    "source_sha256": "b7497df64478f2546b622de3367e1be496b04b2ae49bdbc4c505864cf66bc6a8",
    "frame_sha256": "cd37ff8fab0398fb781c425c440e2fdd959224e55b0668681ac9fe9ecbffb98b",
-   "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Egypt_police_car_07.jpg/3840px-Egypt_police_car_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
+   "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Egypt_police_car_07.jpg/3840px-Egypt_police_car_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "depicts_place": true
   },
   {
    "id": "pharmacy-interior",
@@ -7281,7 +7302,8 @@
    "source_sha256": "cef10ca21f7d9291684cd86d615a9ccf48417675e2a71e7d56272746a6747f1a",
    "frame_sha256": "9c99bd86a4f6e78ee32d59e1424823feace9fc0f43b78edb0b6e71e5f08c5c70",
    "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Castellon_pharmacy_New_Orleans_-_interior_Oct_2023.jpg/1920px-Castellon_pharmacy_New_Orleans_-_interior_Oct_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
-   "foreign_place": true
+   "foreign_place": true,
+   "depicts_place": true
   },
   {
    "id": "pharmacy-egypt",
@@ -7323,7 +7345,8 @@
    "caption_ar": null,
    "source_sha256": "e320cbe76d2b50b7215e3afafd3af0258d927d5db81e8f54ad28567f13c7b11f",
    "frame_sha256": "f931444c8980155a037347b8017c37beb611684923cbc85b9e876337d3a24470",
-   "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Pharmacy_Anwar.jpg/3840px-Pharmacy_Anwar.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
+   "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Pharmacy_Anwar.jpg/3840px-Pharmacy_Anwar.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "depicts_place": true
   },
   {
    "id": "lab-research",
@@ -7659,7 +7682,8 @@
    "source_sha256": "f29d22b5e1bfc6626b7ab624badf1b5d22fd5fe20d4298e582e16662db3b21f5",
    "frame_sha256": "3efa3891238e82956bb8162a1ff5e488e0558e45f4eb6ea0f271f04e745cf64d",
    "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Ambulance_in_Egypt_01.jpg/1920px-Ambulance_in_Egypt_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "bytes_in_repo": 135878
+   "bytes_in_repo": 135878,
+   "depicts_place": true
   },
   {
    "id": "egypt-pound-note",
@@ -7752,7 +7776,8 @@
    "source_sha256": "2332ec88bba8be19dfe073b3457808eed02b77a364a8873f643eb76e17301f73",
    "frame_sha256": "44559f437401f19818e28cfa74b53b9813c6662803f3c2ed3b1b44d28e4c78af",
    "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Microbus_of_Alexandria.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "bytes_in_repo": 155001
+   "bytes_in_repo": 155001,
+   "depicts_place": true
   },
   {
    "id": "felucca-nile",
@@ -7846,7 +7871,8 @@
    "source_sha256": "0ce678c69f171784f715e53295cbda4a22a5766d4c484e7f43de084b9aeec076",
    "frame_sha256": "792dc37e4c8287afa0ba003fa59a61376a1d2cfb181614193bfddfc2d3b932e9",
    "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Street-veggie-market-1.jpg/1920px-Street-veggie-market-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "bytes_in_repo": 191167
+   "bytes_in_repo": 191167,
+   "depicts_place": true
   },
   {
    "id": "station-egypt",
@@ -7894,7 +7920,8 @@
    "source_sha256": "c4918bbd558c752cd06585cee7437ee54ac943f2c30e810b02845d779038ec68",
    "frame_sha256": "72b9db549e0b9bbd6760c7ab816a417ae7a631bcd06b6ae2907ff6b9ad5bd2b5",
    "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Egyptian_Railways.jpg/1920px-Egyptian_Railways.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "bytes_in_repo": 183030
+   "bytes_in_repo": 183030,
+   "depicts_place": true
   },
   {
    "id": "aswan-station",
@@ -7940,7 +7967,8 @@
    "source_sha256": "a14bc7a3a2d68effbcb1a7fb27ed65396964b0d875619d517a66438f18957b6b",
    "frame_sha256": "54ba6e6fa98fee89f080498f11db02b2efa151ee62a4cb6b7f2e4af2e1dcae28",
    "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Aswan_Railway_station_%28Egypt%29.jpg/1920px-Aswan_Railway_station_%28Egypt%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "bytes_in_repo": 143239
+   "bytes_in_repo": 143239,
+   "depicts_place": true
   },
   {
    "id": "hospital-egypt",
@@ -7985,7 +8013,8 @@
    "caption_ar": null,
    "source_sha256": "fc43d1bb066df20219c78cc7dc160c158bf12d9df736be0cb3b71f29431d0c64",
    "frame_sha256": "f217e7ab29249bf4d5ea633e5d7ce31a1b792a39e201c320745a751eed630d3e",
-   "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Ain_Shams_internal_medicine_hospital_3.jpg/1920px-Ain_Shams_internal_medicine_hospital_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Ain_Shams_internal_medicine_hospital_3.jpg/1920px-Ain_Shams_internal_medicine_hospital_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "depicts_place": true
   },
   {
    "id": "hospital-egypt-2",
@@ -8030,7 +8059,203 @@
    "caption_ar": null,
    "source_sha256": "3814303fbd920f28bab4356fafa16117d40ce914fc78c38403c302337f5cfd24",
    "frame_sha256": "fcff06476cd3ef84c213000b83ab86b7920cccce05df608c37ee3320735cceb0",
-   "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/ASUH3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/ASUH3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "depicts_place": true
+  },
+  {
+   "id": "factory-egypt",
+   "file": "factory-egypt.jpg",
+   "thumb": "factory-egypt-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "object",
+   "place": null,
+   "country": "Egypt",
+   "depicts": "عمال يرصّون قوالب الطوب داخل قمين مصنع طوب في القناطر الخيرية",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "any",
+   "subjects": [
+    "factory"
+   ],
+   "aliases": [
+    "egyptian factory",
+    "workshop egypt"
+   ],
+   "match_terms": [
+    "مصنع",
+    "المصنع",
+    "مصانع",
+    "المصانع",
+    "ورشة",
+    "ورش",
+    "عمال",
+    "صناعة",
+    "إنتاج"
+   ],
+   "licence": "Pexels License",
+   "licence_url": "https://www.pexels.com/license/",
+   "licence_note": "https://www.pexels.com/photo/37712169/",
+   "author": "Mohamed Saied",
+   "credit_source": "pexels",
+   "source_file": "https://www.pexels.com/photo/37712169/",
+   "credit_ar": "الصورة: Mohamed Saied / Pexels",
+   "verified": "2026-12-18",
+   "verified_how": "Pexels photo page read (Pexels License, taken 2026); author from the page; picture viewed before indexing; 16:9 crop to fill, 1200x675; no black bars",
+   "wide": false,
+   "general_view": false,
+   "wide_view": false,
+   "caption_ar": null,
+   "source_sha256": "38e4a8ad60c283b51d5370bf4a8bd365476786aba0ad9b1044270f1b4f0ab4cc",
+   "frame_sha256": "29f3a7ea43b2da48a13347e3a1e438d5ad053b0a6beda6081bcd3a34d5d1d671",
+   "file_url": "https://images.pexels.com/photos/37712169/pexels-photo-37712169.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "depicts_place": true
+  },
+  {
+   "id": "factory-machine",
+   "file": "factory-machine.jpg",
+   "thumb": "factory-machine-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "object",
+   "place": null,
+   "country": "Egypt",
+   "depicts": "ماكينة صناعية تدور في ورشة بالقاهرة ويد تعمل عليها",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "any",
+   "subjects": [
+    "factory"
+   ],
+   "aliases": [
+    "egyptian factory",
+    "workshop egypt"
+   ],
+   "match_terms": [
+    "مصنع",
+    "المصنع",
+    "مصانع",
+    "المصانع",
+    "ورشة",
+    "ورش",
+    "عمال",
+    "صناعة",
+    "إنتاج"
+   ],
+   "licence": "Pexels License",
+   "licence_url": "https://www.pexels.com/license/",
+   "licence_note": "https://www.pexels.com/photo/37720316/",
+   "author": "Ahmed Salama",
+   "credit_source": "pexels",
+   "source_file": "https://www.pexels.com/photo/37720316/",
+   "credit_ar": "الصورة: Ahmed Salama / Pexels",
+   "verified": "2026-12-18",
+   "verified_how": "Pexels photo page read (Pexels License, taken 2026); author from the page; picture viewed before indexing; 16:9 crop to fill, 1200x675; no black bars",
+   "wide": false,
+   "general_view": false,
+   "wide_view": false,
+   "caption_ar": null,
+   "source_sha256": "0be72a0cf9f2dde90d6e507e49da25486449c19c1abb52feeb6ec7881b5fe83d",
+   "frame_sha256": "de3dc2f0fda2e6dbf6108829e24806317a3686d19e121a6f8f7a00094063bf99",
+   "file_url": "https://images.pexels.com/photos/37720316/pexels-photo-37720316.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+   "id": "metro-cairo",
+   "file": "metro-cairo.jpg",
+   "thumb": "metro-cairo-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "object",
+   "place": null,
+   "country": "Egypt",
+   "depicts": "رصيف محطة مترو أنفاق في القاهرة وقطار واقف بجانبه",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "transport",
+   "subjects": [
+    "railway station"
+   ],
+   "aliases": [
+    "cairo metro",
+    "egypt metro"
+   ],
+   "match_terms": [
+    "مترو",
+    "المترو",
+    "محطة مترو",
+    "قطار",
+    "القطار",
+    "محطة قطار",
+    "السكك الحديدية"
+   ],
+   "licence": "Pexels License",
+   "licence_url": "https://www.pexels.com/license/",
+   "licence_note": "https://www.pexels.com/photo/10248753/",
+   "author": "Mohamed Antr",
+   "credit_source": "pexels",
+   "source_file": "https://www.pexels.com/photo/10248753/",
+   "credit_ar": "الصورة: Mohamed Antr / Pexels",
+   "verified": "2026-12-18",
+   "verified_how": "Pexels photo page read (Pexels License, taken Nov 12, 2021); author from the page; picture viewed before indexing; 16:9 crop to fill, 1200x675; no black bars",
+   "wide": false,
+   "general_view": false,
+   "wide_view": false,
+   "caption_ar": null,
+   "source_sha256": "581dce20b8ac1c29cf2fb3d0c69e2c7968838aef3808e45e4101cc9f5bd01926",
+   "frame_sha256": "edc9945a1be5b37d6ab017f6bf324b3b638bc033ffc08c8fb1e7bb06d8c4381c",
+   "file_url": "https://images.pexels.com/photos/10248753/pexels-photo-10248753.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "depicts_place": true
+  },
+  {
+   "id": "zagazig-station",
+   "file": "zagazig-station.jpg",
+   "thumb": "zagazig-station-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "object",
+   "place": null,
+   "country": "Egypt",
+   "depicts": "برج ساعة محطة قطار الزقازيق وقطار يمر أمامه",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "transport",
+   "subjects": [
+    "railway station"
+   ],
+   "aliases": [
+    "cairo metro",
+    "egypt metro"
+   ],
+   "match_terms": [
+    "مترو",
+    "المترو",
+    "محطة مترو",
+    "قطار",
+    "القطار",
+    "محطة قطار",
+    "السكك الحديدية"
+   ],
+   "licence": "Pexels License",
+   "licence_url": "https://www.pexels.com/license/",
+   "licence_note": "https://www.pexels.com/photo/36645539/",
+   "author": "Abdulrahman Ahmed",
+   "credit_source": "pexels",
+   "source_file": "https://www.pexels.com/photo/36645539/",
+   "credit_ar": "الصورة: Abdulrahman Ahmed / Pexels",
+   "verified": "2026-12-18",
+   "verified_how": "Pexels photo page read (Pexels License, taken Jul 2, 2025); author from the page; picture viewed before indexing; 16:9 crop to fill, 1200x675; no black bars",
+   "wide": false,
+   "general_view": false,
+   "wide_view": false,
+   "caption_ar": null,
+   "source_sha256": "3f1785e696b92bd7d3dbbce736eccde67b1ffa2fc39f3f7930bed9a9d6bb4b99",
+   "frame_sha256": "064f3f6c05897d70625b4b330c435299bcc8c7e99941a3298f45e339d28d0f1b",
+   "file_url": "https://images.pexels.com/photos/36645539/pexels-photo-36645539.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "depicts_place": true
   }
  ],
  "rejected_2026_12_13": {
