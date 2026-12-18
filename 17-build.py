@@ -3743,11 +3743,17 @@ def main():
     try:
         _idxp = os.path.join(DIST, 'assets/search-index.json')
         _idx_all = json.load(open(_idxp, encoding='utf-8'))
+        # الأرشيف يعني أن الصفحة نُشرت قبل اليوم وتُستعاد بعد البناء، فلا تُسقط من الفهرس
+        try:
+            _arch_slugs = {(r or {}).get('slug') for r in load_archive().values()}
+        except Exception:
+            _arch_slugs = set()
         _keep, _dropped = [], []
         for _r in _idx_all:
             _sl = str(_r.get('u') or '')
             _sl = _sl[6:].strip('/') if _sl.startswith('/news/') else ''
-            if _sl and (_sl in WRITTEN or os.path.exists(os.path.join(DIST, 'news', _sl, 'index.html'))):
+            if _sl and (_sl in WRITTEN or _sl in _arch_slugs
+                        or os.path.exists(os.path.join(DIST, 'news', _sl, 'index.html'))):
                 _keep.append(_r)
             else:
                 _dropped.append(_sl)
