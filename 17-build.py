@@ -2204,8 +2204,22 @@ def front_images(seq, used=None):
             continue
         _own = explain_for(it)
         if _own:
-            it['front_image'] = explain_thumb_for(it) or _own
-            it['front_caption'] = 'رسم توضيحي'
+            # الرسمة تفضل على صفحة الخبر بس. كارت الرئيسية ياخد صورة فوتوغرافية
+            # عامة من المكتبة (main 18/12 20:53)، وممنوع يرجع رسمة.
+            _fp = generic_photo(used, it)
+            if not _fp:
+                try:
+                    _fp = next((f for f in fb_matcher().frames
+                                if str(f.get('file') or '').lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))), None)
+                except Exception:
+                    _fp = None
+            if _fp:
+                try:
+                    _mark_frame(used, _fp)
+                except Exception:
+                    pass
+                it['front_image'] = '/assets/fallback/' + os.path.basename(_fp['file'])
+                it['front_caption'] = 'صورة تعبيرية'
             continue
 
 
