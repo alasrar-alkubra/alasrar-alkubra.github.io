@@ -2573,7 +2573,18 @@ def main():
             EMPTY_BODY.append(_it.get('slug') or '')
             print('EMPTY BODY REFUSED %s' % (_it.get('slug') or ''), file=sys.stderr)
         items = [x for x in items if x not in _drop]
-    shown = [it for it in items if it.get('edited')] or list(items)
+    # لا رابط على الواجهة لصفحة لن تُكتب (main 18/12 03:15): الرئيسية والأقسام والشريط
+    # تعرض ما له صفحة فعلًا. الصف الذي له خانة تحريرية بلا متن كان يُعرض ثم يفتح 404،
+    # لأن حلقة الصفحات ترفض صفحة بلا فقرة واحدة.
+    def _has_page(it):
+        if it.get('kind') == 'video':
+            return True
+        if it.get('edited') and (it.get('ed_body') or (it.get('body_chars') or 0) > 0):
+            return True
+        _sl = it.get('slug') or ''
+        return bool(_sl) and os.path.exists(os.path.join(DIST, 'news', _sl, 'index.html'))
+    _linked = [it for it in items if it.get('edited') and _has_page(it)]
+    shown = _linked or [it for it in items if it.get('edited')] or list(items)
     sections = {}
     for it in shown:
         sections.setdefault(it['section'], []).append(it)
@@ -2750,7 +2761,7 @@ def main():
 
     # الرئيسية: خبر أول، أربعة ثانوية، ثم ثلاثة أقسام فقط بست مواد لكل قسم
     today = NOW.date()
-    pool = [i for i in items if i.get('edited')] or [i for i in items if i['dt'].date() == today]
+    pool = [i for i in items if i.get('edited') and _has_page(i)] or [i for i in items if i['dt'].date() == today]
     if len(pool) < 12:
         pool = pool or [i for i in items if (NOW - i['dt']).total_seconds() <= 24 * 3600] or items
     pool = sorted(pool, key=lambda x: x['dt'], reverse=True)
@@ -2771,9 +2782,12 @@ def main():
     # تتصدّر الشريط دائمًا، والأحدث يملأ بقية الشرائح وشريط «عاجل»، فلا تبدو
     # الطبعة قديمة. الطبعة تُعاد كل عشرين دقيقة، فالخانة تتجدّد معها؛ وإن سقطت
     # الخانة (خبر أقدم من نافذة التحرير) عاد الخبر الأول إلى الأحدث كما كان.
-    _front = next((i for i in list(items) + list(older) if 'front' in (i.get('ed_slots') or [])), None)
-    if _front is not None and _front.get('own'):
-        _front = None
+    # أي صف «front» جديد يحلّ محل القديم (main 18/12 03:15): الأحدث وقتًا يتصدّر،
+    # لا أول صف نصادفه في القائمة. بدونه ظل الصف المخزّن في الطبعة يمنع صف الطبعة
+    # الجديدة من الوصول إلى الهيرو.
+    _fronts = [i for i in list(items) + list(older)
+               if 'front' in (i.get('ed_slots') or []) and not i.get('own')]
+    _front = max(_fronts, key=lambda x: x['dt']) if _fronts else None
     if _front is not None:
         _lead = _front
     # الخبر الأول بلا صورة صادقة: نبحث في الساعة نفسها عن خبر له صورة، فلا تبدأ
