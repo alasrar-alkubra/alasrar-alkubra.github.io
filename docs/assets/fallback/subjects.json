@@ -1780,11 +1780,16 @@
     "سكة حديد",
     "محطة قطار",
     "محطة مصر",
-    "السكك الحديدية"
+    "السكك الحديدية",
+    "مترو",
+    "المترو",
+    "محطة مترو"
    ],
    "frames": [
     "station-egypt",
-    "aswan-station"
+    "aswan-station",
+    "metro-cairo",
+    "zagazig-station"
    ]
   },
   {
