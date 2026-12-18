@@ -2577,12 +2577,13 @@ def main():
     # تعرض ما له صفحة فعلًا. الصف الذي له خانة تحريرية بلا متن كان يُعرض ثم يفتح 404،
     # لأن حلقة الصفحات ترفض صفحة بلا فقرة واحدة.
     def _has_page(it):
+        # الصفحة تُكتب من متننا نحن (ed_body) أو للفيديو؛ وخبر بلا متن مكتوب
+        # تُرفض صفحته، فلا يُعرض له رابط. body_chars هو متن الوكالة، وليس صفحة.
         if it.get('kind') == 'video':
             return True
-        if it.get('edited') and (it.get('ed_body') or (it.get('body_chars') or 0) > 0):
+        if it.get('ed_body'):
             return True
-        _sl = it.get('slug') or ''
-        return bool(_sl) and os.path.exists(os.path.join(DIST, 'news', _sl, 'index.html'))
+        return False
     _linked = [it for it in items if it.get('edited') and _has_page(it)]
     shown = _linked or [it for it in items if it.get('edited')] or list(items)
     sections = {}
