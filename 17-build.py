@@ -1805,6 +1805,35 @@ SEC_FRAME_SEC = {'riyada': ['sport'], 'siyasa': ['politics'], 'arabi': ['politic
                  'tarikh': ['heritage', 'religion'], 'sihha': ['cities'], 'akhbar': ['cities']}
 
 
+def generic_photo(used, it=None):
+    """أقرب صورة فوتوغرافية عامة غير مستخدمة من المكتبة، لما مفيش مطابقة مكان.
+
+    صاحب الموقع (18/12 20:28): صورة عامة فوتوغرافية عادي، مش إطار ولا رسم.
+    الأقرب للموضوع الأول: صورة من موضوع القسم، وبعدها أي صورة عامة.
+    """
+    try:
+        frames = fb_matcher().frames
+    except Exception:
+        return None
+    want = SEC_FRAME_SEC.get((it or {}).get('section') or '', [])
+
+    def _ok(f):
+        if f.get('id') in used:
+            return False
+        if not str(f.get('file') or '').lower().endswith(('.jpg', '.jpeg', '.png', '.webp')):
+            return False
+        return str(f.get('kind') or '') not in ('frame', 'drawing', 'icon')
+
+    if want:
+        for f in frames:
+            if _ok(f) and f.get('section') in want:
+                return f
+    for f in frames:
+        if _ok(f):
+            return f
+    return None
+
+
 def section_frame(it, used):
     """إطار قسم لا يدّعي مكانًا: لا بلد ولا مكان في الفهرس، ولا تكرار في الصفحة."""
     try:
@@ -1992,9 +2021,9 @@ def set_lead_image(it):
         return
     frame = pick_fallback(it, _BUILD_USED)
     if not frame:
-        # مفيش كارت من غير صورة خالص (قرار المالك 18/12 20:25): إطار قسم عام،
-        # والكابشن «صورة تعبيرية» يفضل يقول إنها مش صورة الخبر.
-        _sf = section_frame(it, _BUILD_USED)
+        # مفيش كارت من غير صورة خالص (قرار المالك 18/12 20:25 و20:28): أقرب صورة
+        # فوتوغرافية عامة من المكتبة، مش إطار ولا رسم، والكابشن «صورة تعبيرية».
+        _sf = generic_photo(_BUILD_USED, it)
         if _sf:
             frame = {'id': _sf['id'], 'file': '/assets/fallback/' + os.path.basename(_sf['file']),
                      'cap': 'صورة تعبيرية'}
@@ -2092,7 +2121,7 @@ def apply_images(seq):
             continue
         frame = pick_fallback(it, used)
         if not frame:
-            _sf2 = section_frame(it, used)
+            _sf2 = generic_photo(used, it)
             if _sf2:
                 frame = {'id': _sf2['id'], 'file': '/assets/fallback/' + os.path.basename(_sf2['file']),
                          'cap': 'صورة تعبيرية'}
