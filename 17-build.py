@@ -1805,6 +1805,32 @@ SEC_FRAME_SEC = {'riyada': ['sport'], 'siyasa': ['politics'], 'arabi': ['politic
                  'tarikh': ['heritage', 'religion'], 'sihha': ['cities'], 'akhbar': ['cities']}
 
 
+def demote_drawing_cards(seq):
+    """الرسمة التوضيحية تفضل صورة الصفحة، مش صورة الكارت (قرار المالك 18/12 20:28).
+
+    الكارت اللي كان بياخد «رسم توضيحي» ياخد صورة فوتوغرافية عامة من المكتبة،
+    والكابشن «صورة تعبيرية» يقول إنها مش صورة الحدث.
+    """
+    used = set()
+    n = 0
+    for it in seq:
+        if not it.get('img_illustrative'):
+            continue
+        _f = generic_photo(used, it)
+        if not _f:
+            continue
+        used.add(_f['id'])
+        it['image'] = '/assets/fallback/' + os.path.basename(_f['file'])
+        it['img_local'] = True
+        it['img_illustrative'] = False
+        it['img_caption'] = 'صورة تعبيرية'
+        it['img_credit'] = ''
+        it['img_credit_url'] = ''
+        it['img_credit_short'] = ''
+        n += 1
+    print('drawing cards replaced with a generic photo: %d' % n, file=sys.stderr)
+
+
 def generic_photo(used, it=None):
     """أقرب صورة فوتوغرافية عامة غير مستخدمة من المكتبة، لما مفيش مطابقة مكان.
 
@@ -3065,6 +3091,7 @@ def main():
         print('hidden (no real photo): %s' % _s, file=sys.stderr)
     print('hidden (no real photo): %d of %d rows' % (len(_nophoto), len(items)), file=sys.stderr)
     apply_source_photos(items + older)
+    demote_drawing_cards(items + older)
     _linked = [it for it in items if it.get('edited') and _has_page(it) and _real_photo(it)]
     shown = _linked or [it for it in items if it.get('edited') and _real_photo(it)] \
         or [it for it in items if _real_photo(it)] or list(items)
