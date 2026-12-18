@@ -1277,6 +1277,7 @@ def load_editorial():
                          'authored': bool(e.get('authored')),
                          'published_at': str(e.get('published_at') or '').strip(),
                          'updated_at': str(e.get('updated_at') or '').strip(),
+                         'event_date': str(e.get('event_date') or '').strip(),
                          'section': str(e.get('section') or '').strip()})
         except Exception:
             continue
@@ -1342,6 +1343,7 @@ def load_editorial():
                                   'authored': bool(e.get('authored')),
                                   'published_at': str(e.get('published_at') or '').strip(),
                                   'updated_at': str(e.get('updated_at') or '').strip(),
+                                  'event_date': str(e.get('event_date') or '').strip(),
                                   'section': str(e.get('section') or '').strip()})
         except Exception:
             continue
