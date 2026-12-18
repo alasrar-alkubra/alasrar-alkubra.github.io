@@ -3352,10 +3352,73 @@ def main():
         print('news: %d page(s) restored from the previous build (no 404)' % _restored, file=sys.stderr)
 
     if PUBLISHED_SLUGS:
-        _arc_slugs = {(_r.get('slug') or '') for _r in load_archive().values()}
-        _miss = [_s for _s in PUBLISHED_SLUGS if _s not in WRITTEN and _s not in _arc_slugs
-                 and _s not in UNPUBLISH]
+        # استمرار الصفحات المنشورة (main 18/12 05:10): أي صفحة موجودة في فهرس الموقع
+        # ولم تُكتب في البناء ده تُعاد من الأرشيف، إلا لو اتسحبت صراحة أو بقت تحويل.
+        # مفيش سقوط بالسكوت: السقوط كان بيحصل مرة واحدة فالصفحة تضيع للأبد.
+        _arc_by_slug = {}
+        for _r in (load_archive() or {}).values():
+            _s0 = _r.get('slug') or ''
+            if _s0 and _s0 not in _arc_by_slug:
+                _arc_by_slug[_s0] = _r
+        _redir_now = set()
+        try:
+            _rm3 = json.load(open(os.path.join(ROOT, 'content/redirects.json'), encoding='utf-8'))
+            _redir_now |= {str(k).strip().strip('/') for k in (_rm3.get('links') or {})}
+        except Exception:
+            pass
+        try:
+            _al3 = json.load(open(os.path.join(ROOT, 'content/slug-aliases.json'), encoding='utf-8'))
+            if isinstance(_al3, dict):
+                _redir_now |= {str(k).strip().strip('/') for k in _al3}
+        except Exception:
+            pass
+        _revived = []
+        for _s in list(PUBLISHED_SLUGS):
+            if _s in WRITTEN or _s in UNPUBLISH or _s in _redir_now:
+                continue
+            _rec = _arc_by_slug.get(_s)
+            if not _rec:
+                continue
+            try:
+                _body3 = list(_rec.get('body') or [])
+                if not _body3:
+                    continue
+                _dt3 = D.pub_dt(_rec.get('published_at')) or D.pub_dt(_rec.get('dt')) or NOW
+                _real3 = bool(_parse_publication_time(_rec.get('published_at')))
+                _it3 = {'id': _s, 'slug': _s, 'section': _rec.get('section') or 'akhbar',
+                        'headline': _rec.get('headline') or '', 'standfirst': _rec.get('standfirst') or '',
+                        'dt': _dt3, 'time_real': _real3, 'ed_body': _body3, 'body': _body3,
+                        'body_chars': sum(len(x) for x in _body3), 'sources': [], 'src_all': [],
+                        'src_blocks': [], 'video_id': _rec.get('video_id'), 'image': _rec.get('image') or '',
+                        'kind': _rec.get('kind') or 'text', 'source_name': _rec.get('source_name') or '',
+                        'source_url': _rec.get('source_url') or '', 'edited': True}
+                _note3 = (('<p class="pnote">وقت النشر غير معلوم. ' if not _real3 else
+                           '<p class="pnote">نُشرت هذه المادة في %s الساعة %s بتوقيت القاهرة. '
+                           % (day(_dt3), clock(_dt3)))
+                          + 'آخر تحديث للصفحة %s، %s. تجد سياسة التصحيح في '
+                            '<a href="/corrections/">سجل التصحيحات</a>.</p>' % (day(NOW), clock(NOW)))
+                _b3 = R.p_story(_it3, NOW, [], [], ar_tags(_it3), _note3)
+                if _it3['kind'] != 'video' and _pbody_empty(_b3):
+                    print('REVIVE SKIPPED (empty body) %s' % _s, file=sys.stderr)
+                    continue
+                write('news/%s/index.html' % _s, R.page(_it3['headline'] + ' | ' + R.SITE['agency'],
+                      (_it3['standfirst'] or _it3['headline'])[:155], '/news/%s/' % _s, _b3, NOW,
+                      sections, _it3['section'], article_jsonld(_it3), 'article',
+                      _it3.get('image') or og_card(_it3), noindex=False))
+                WRITTEN.add(_s)
+                _revived.append(_s)
+            except Exception as _ex:
+                print('REVIVE FAILED %s: %r' % (_s, _ex), file=sys.stderr)
+        if _revived:
+            print('published pages revived from the archive: %d' % len(_revived), file=sys.stderr)
+        state['published_set'] = dict(state.get('published_set') or {})
+        state['published_set']['revived'] = len(_revived)
+        state['published_set']['revived_slugs'] = _revived[:50]
+        _miss = [_s for _s in PUBLISHED_SLUGS
+                 if _s not in WRITTEN and _s not in UNPUBLISH and _s not in _redir_now]
         state['published_set'].update({'missing': len(_miss), 'missing_slugs': _miss[:20]})
+        for _s in _miss:
+            print('PAGE DROPPED %s (no archive record or empty body)' % _s, file=sys.stderr)
         if _miss:
             print('PUBLISHED BUT GONE: %d: %s' % (len(_miss), ', '.join(_miss[:10])), file=sys.stderr)
     for _sid, _rec in load_archive().items():
