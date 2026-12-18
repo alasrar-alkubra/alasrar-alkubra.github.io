@@ -1,5 +1,5 @@
 """طبقة العرض: توليد صفحات HTML ثابتة، بلا أي مكتبة واجهة."""
-import html, datetime, re, json, os
+import html, datetime, re, json, os, sys
 from urllib.parse import quote as _q
 from data import ar, clock, day, rel, iso, YT_URL
 
@@ -49,10 +49,43 @@ def plain(s):
     return re.sub(r'<[^>]+>', '', html.unescape(str(s or ''))).strip()
 
 
+_FRAMES_DIR = None
+
+
+def _sec_frame(sec):
+    """فريم القسم، ولا 404 أبدًا: قسم جديد بلا فريم مصمّم ياخد فريمًا موجودًا.
+
+    أقسام sayarat/taelim اتضافت قبل ما الديسك يسلّم فريماتها، فكانت البطاقة
+    تطلب ملفًا غير موجود وتظهر مكسورة (18 Dec 14:28).
+    """
+    global _FRAMES_DIR
+    sec = str(sec or 'akhbar')
+    try:
+        if _FRAMES_DIR is None:
+            import os as _os
+            _d = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', 'assets', 'frames')
+            _FRAMES_DIR = set(_os.listdir(_d)) if _os.path.isdir(_d) else set()
+        if ('sec-%s.svg' % sec) in _FRAMES_DIR:
+            return '/assets/frames/sec-%s.svg' % sec
+        if 'sec-akhbar.svg' in _FRAMES_DIR:
+            return '/assets/frames/sec-akhbar.svg'
+    except Exception:
+        pass
+    return '/assets/frames/sec-%s.svg' % sec
+
+
 def secname(it):
     """وسم القسم كما يُعرض للقارئ: خانة التحرير إن وُجدت، وإلا قسم الخبر نفسه."""
     lab = str(it.get('ed_label') or '').strip()
-    return lab or SECNAME[it['section']]
+    _sec = it.get('section') or ''
+    _nm = SECNAME.get(_sec)
+    if not _nm:
+        # قسم غير معروف في الخريطة: يُعرض بمعرّفه ويُسجَّل تحذيرًا — لا يوقف البناء أبدًا
+        if _sec not in _WARNED_SECS:
+            _WARNED_SECS.add(_sec)
+            sys.stderr.write('unknown section in SECNAME: %r\n' % (_sec,))
+        return lab or _sec
+    return lab or _nm
 
 SEC_SHORT = {'akhbar': 'أخبار'}
 CSS_V = '4'
@@ -70,6 +103,10 @@ NAV = [('misr', 'مصر'), ('mohafazat', 'محافظات'), ('hawadeth', 'حوا
        ('sihha', 'صحة'), ('tarikh', 'تاريخ وجغرافيا'), ('akhbar', 'أحدث الأخبار')]
 
 SECNAME = dict(NAV)
+# أقسام تُضاف من البناء عند أول خبر (17-build.py يضيفها إلى NAV حينها) — الاسم هنا
+# حتى لا يسقط البناء بـKeyError قبل أن تصل للناڤبار.
+SECNAME.update({'taelim': 'تعليم', 'sayarat': 'سيارات'})
+_WARNED_SECS = set()
 FOOT = [('/about/', 'عن الوكالة'), ('/standards/', 'المعايير التحريرية'),
         ('/corrections/', 'التصحيحات'), ('/contact/', 'تواصل'), ('/privacy/', 'الخصوصية'),
         ('/feed.xml', 'RSS')]
@@ -452,7 +489,7 @@ def card_time(it):
 def tab(it):
     """وسم القسم داخل البطاقة: خانة التحرير، وإلا الاسم القصير للقسم، لا عنوان القسم الكامل."""
     lab = str(it.get('ed_label') or '').strip()
-    return lab or SEC_SHORT.get(it['section'], SECNAME[it['section']])
+    return lab or SEC_SHORT.get(it['section']) or SECNAME.get(it['section']) or str(it.get('section') or '')
 
 
 def tile(it, kind, now=None):
@@ -515,7 +552,7 @@ def mobile_videos(items, limit=3):
     cards = ''.join(
         f'<li><a href="/news/{i["slug"]}/"><img src="https://i.ytimg.com/vi/{i["video_id"]}/hqdefault.jpg" alt="" '
         f'loading="lazy" width="480" height="270" referrerpolicy="no-referrer"><span class="vh">{e(i["headline"])}</span>'
-        f'<time datetime="{iso(i["dt"])}">{clock(i["dt"])} · {e(SECNAME[i["section"]])}</time></a></li>' for i in vids)
+        f'<time datetime="{iso(i["dt"])}">{clock(i["dt"])} · {e(SECNAME.get(i["section"]) or i["section"])}</time></a></li>' for i in vids)
     return f'<section class="mvids"><h2>أحدث الفيديوهات</h2><ul class="vids">{cards}</ul></section>'
 
 
@@ -535,7 +572,7 @@ def latest_videos(items, limit=3):
     cards = ''.join(
         f'<li><a href="/news/{i["slug"]}/"><img src="https://i.ytimg.com/vi/{i["video_id"]}/hqdefault.jpg" alt="" '
         f'loading="lazy" width="480" height="270" referrerpolicy="no-referrer"><span class="vh">{e(i["headline"])}</span>'
-        f'<time datetime="{iso(i["dt"])}">{clock(i["dt"])} · {e(SECNAME[i["section"]])}</time></a></li>' for i in vids)
+        f'<time datetime="{iso(i["dt"])}">{clock(i["dt"])} · {e(SECNAME.get(i["section"]) or i["section"])}</time></a></li>' for i in vids)
     return f'<h2>أحدث الفيديوهات</h2><ul class="vids">{cards}</ul>'
 
 
@@ -581,16 +618,20 @@ def p_media(it, kind='16x9'):
             # كابشن الصورة الحقيقية يظهر تحت الكارت نفسه (main 18 Dec 20:07):
             # سطر صغير رمادي، وفقط حين يوجد كابشن فعلي.
             _cap = '<span class="pimg-cap">%s</span>' % e(plain(it.get('img_caption')))
+        # أي صورة تفشل في التحميل تسقط على فريم القسم، فلا يظهر كارت بلا صورة أبدًا
+        # (main 18 Dec 10:21: «مفيش خبر من غير صورة»). onerror مرة واحدة ثم يُلغى.
+        _fb = _sec_frame(it.get('section') or 'akhbar')
         return ('<span class="%s"><img src="%s" alt="" loading="lazy" width="800" height="450" '
-                'referrerpolicy="no-referrer"></span>%s' % (cls, e(src), _cap))
+                'referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=\'%s\'"></span>%s'
+                % (cls, e(src), _fb, _cap))
     # بلا صورة: إطار مصمّم للقسم (صورة حقيقية في الوسم، لا بطاقة بيضاء) والنص فوقه.
     _words = ' '.join((it.get('headline') or '').split()[:3])
     return ('<span class="%s pimg--none" data-section="%s">'
-            '<img src="/assets/frames/sec-%s.svg" alt="" loading="lazy" width="800" height="450">'
+            '<img src="%s" alt="" loading="lazy" width="800" height="450">'
             '<span class="pimg-c">'
             '<span class="pimg-c-s">%s</span>'
             '<span class="pimg-c-h">%s</span></span></span>'
-            % (cls, e(it['section']), e(it['section']), e(secname(it)), e(_words)))
+            % (cls, e(it['section']), _sec_frame(it['section']), e(secname(it)), e(_words)))
 
 
 def p_meta(it):
@@ -731,10 +772,10 @@ def pub_time_html(it, svg):
 def p_story(it, now, rel=(), most=(), tags=(), note=''):
     """صفحة الخبر بترتيب القاهرة 24: عنوان، صورة وشريط تعليق، صف توقيع، متن،
     ثم «تابعوا» والكلمات المفتاحية و«مواد متعلقة»، وبجانبها «الأكثر مشاهدة»."""
-    sec = it.get('ed_label') or SECNAME[it['section']]
+    sec = it.get('ed_label') or SECNAME.get(it['section']) or it['section']
     out = ['<div class="pstory"><article class="part">']
     out.append('<div class="pcrumbs"><a href="/">الرئيسية</a><span>›</span>'
-               '<a href="/section/%s/">%s</a></div>' % (it['section'], e(SECNAME[it['section']])))
+               '<a href="/section/%s/">%s</a></div>' % (it['section'], e(SECNAME.get(it['section']) or it['section'])))
     out.append('<h1 class="ph1">%s</h1>' % e(it['headline']))
     if it.get('standfirst'):
         out.append('<p class="pdek">%s</p>' % e(it['standfirst']))
@@ -798,7 +839,7 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
                    + ''.join('<li><a href="/news/%s/">%s</a></li>' % (i['slug'], e(i['headline']))
                              for i in most[:5]) + '</ol></section>')
     out.append('<a class="pmore pmore--sec" href="/section/%s/"><span>المزيد من قسم %s</span></a>'
-               % (it['section'], e(SECNAME[it['section']])))
+               % (it['section'], e(SECNAME.get(it['section']) or it['section'])))
     out.append('</article><aside class="pside pside--story">')
     if most:
         out.append('<div class="pside-card"><h2>الأكثر مشاهدة</h2>'
