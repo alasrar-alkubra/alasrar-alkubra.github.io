@@ -2942,21 +2942,16 @@ def main():
         if _im.startswith('/assets/fallback/') and _im.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')):
             return True
         return False
-    _kept = []
-    _nophoto = []
-    for _it in items:
-        if _real_photo(_it):
-            _kept.append(_it)
-        else:
-            _nophoto.append(_it.get('slug') or '')
+    # الأرشيف يفضل زي ما هو (main 18/12 18:23): الصفحات القديمة لا تُفرَّغ. الفلتر يخصّ
+    # قوائم الواجهة بس — الرئيسية والأقسام. أي كارت برسمة أو فريم يخرج من القائمة،
+    # ومكانه ياخده خبر عنده صورة حقيقية.
+    _nophoto = [it.get('slug') or '' for it in items if not _real_photo(it)]
     for _s in _nophoto:
-        print('dropped (no real photo): %s' % _s, file=sys.stderr)
-    print('dropped (no real photo): %d of %d rows' % (len(_nophoto), len(items)), file=sys.stderr)
-    _nophoto_set = set(_nophoto)
-    items = _kept
-    older = [x for x in older if (x.get('slug') or '') not in _nophoto_set]
-    _linked = [it for it in items if it.get('edited') and _has_page(it)]
-    shown = _linked or [it for it in items if it.get('edited')] or list(items)
+        print('hidden (no real photo): %s' % _s, file=sys.stderr)
+    print('hidden (no real photo): %d of %d rows' % (len(_nophoto), len(items)), file=sys.stderr)
+    _linked = [it for it in items if it.get('edited') and _has_page(it) and _real_photo(it)]
+    shown = _linked or [it for it in items if it.get('edited') and _real_photo(it)] \
+        or [it for it in items if _real_photo(it)] or list(items)
     # خبر بلا وقت مصدر (dt فارغ) لا يختفي: نأخذ وقت أول نشر لنا من الخريطة (main 18/12 11:59).
     # الترتيب والنافذة كلاهما يقرأ dt، فخبر بلا dt كان يسقط من الرئيسية وهو منشور.
     _FS_ALL = load_first_seen()
@@ -3170,7 +3165,20 @@ def main():
 
     # الرئيسية: خبر أول، أربعة ثانوية، ثم ثلاثة أقسام فقط بست مواد لكل قسم
     today = NOW.date()
-    pool = [i for i in items if i.get('edited') and _has_page(i)] or [i for i in items if i['dt'].date() == today]
+    # الرئيسية: كروت بصور حقيقية فقط (main 18/12 18:23). لو قلّت عن ٣٠ كارت،
+    # نكمّل من الأرشيف أخبارًا عندها صور حتى ٤٠ — بدل ما تبقى الواجهة فاضية.
+    pool = [i for i in items if i.get('edited') and _has_page(i) and _real_photo(i)] \
+        or [i for i in items if i['dt'].date() == today and _real_photo(i)]
+    if len(pool) < 30:
+        _seen_ids = {id(x) for x in pool}
+        for _x in older:
+            if len(pool) >= 40:
+                break
+            if id(_x) in _seen_ids or not _real_photo(_x):
+                continue
+            pool.append(_x)
+            _seen_ids.add(id(_x))
+        print('home pool topped up from the archive: %d cards' % len(pool), file=sys.stderr)
     if len(pool) < 12:
         pool = pool or [i for i in items if (NOW - i['dt']).total_seconds() <= 24 * 3600] or items
     pool = sorted(pool, key=lambda x: x['dt'], reverse=True)
