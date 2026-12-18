@@ -209,6 +209,6 @@ body:has(.f2) .liveband { display: none !important; }
 .psecbar a.psec[href="/search/"] { display: none; }
 .psec-more { order: 99; margin-inline-start: auto; }
 @media (min-width: 1000px) {
-  .psecbar-in { flex-wrap: nowrap; gap: 4px 12px; }
-  .psec { font-size: 13.5px; }
+  .psecbar-in { flex-wrap: nowrap; gap: 2px 8px; }
+  .psec { font-size: 13px; padding: 0 2px; }
 }
