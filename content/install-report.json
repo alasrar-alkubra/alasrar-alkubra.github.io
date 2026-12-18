@@ -3,6 +3,8 @@
  "failed": [],
  "pruned": [],
  "pending_after": [],
- "stale": [],
- "stale_resolved_note": "الملفان payload-redirects-and-ed0940.json وpayload-refresh-deploy-guard.json اتجاوزهم الشغل: حارس النشر بقى جوّه refresh.yml، وآلية التحويلات في content/redirects.json وdocs/_redirects. القائمة كانت قديمة ومفيش شغل معلّق (main 18/12 03:18)."
+ "stale": [
+  "payload-redirects-and-ed0940.json",
+  "payload-refresh-deploy-guard.json"
+ ]
 }
