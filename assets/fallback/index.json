@@ -1,7 +1,7 @@
 {
  "version": 4,
  "generated": "2026-12-17",
- "count": 198,
+ "count": 200,
  "rule": "Accepted: Public domain, CC0, CC BY, CC BY-SA, Unsplash License, Pexels License. Never a photo from a news outlet or a site that does not allow reuse. A rights credit in Arabic prints under any frame whose licence requires attribution.",
  "matching": {
   "place": "the frame place must equal a place the story names",
@@ -8129,6 +8129,100 @@
    "source_sha256": "0be72a0cf9f2dde90d6e507e49da25486449c19c1abb52feeb6ec7881b5fe83d",
    "frame_sha256": "de3dc2f0fda2e6dbf6108829e24806317a3686d19e121a6f8f7a00094063bf99",
    "file_url": "https://images.pexels.com/photos/37720316/pexels-photo-37720316.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+   "id": "metro-cairo",
+   "file": "metro-cairo.jpg",
+   "thumb": "metro-cairo-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "object",
+   "place": null,
+   "country": "Egypt",
+   "depicts": "رصيف محطة مترو أنفاق في القاهرة وقطار واقف بجانبه",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "transport",
+   "subjects": [
+    "railway station"
+   ],
+   "aliases": [
+    "cairo metro",
+    "egypt metro"
+   ],
+   "match_terms": [
+    "مترو",
+    "المترو",
+    "محطة مترو",
+    "قطار",
+    "القطار",
+    "محطة قطار",
+    "السكك الحديدية"
+   ],
+   "licence": "Pexels License",
+   "licence_url": "https://www.pexels.com/license/",
+   "licence_note": "https://www.pexels.com/photo/10248753/",
+   "author": "Mohamed Antr",
+   "credit_source": "pexels",
+   "source_file": "https://www.pexels.com/photo/10248753/",
+   "credit_ar": "الصورة: Mohamed Antr / Pexels",
+   "verified": "2026-12-18",
+   "verified_how": "Pexels photo page read (Pexels License, taken Nov 12, 2021); author from the page; picture viewed before indexing; 16:9 crop to fill, 1200x675; no black bars",
+   "wide": false,
+   "general_view": false,
+   "wide_view": false,
+   "caption_ar": null,
+   "source_sha256": "581dce20b8ac1c29cf2fb3d0c69e2c7968838aef3808e45e4101cc9f5bd01926",
+   "frame_sha256": "edc9945a1be5b37d6ab017f6bf324b3b638bc033ffc08c8fb1e7bb06d8c4381c",
+   "file_url": "https://images.pexels.com/photos/10248753/pexels-photo-10248753.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+   "id": "zagazig-station",
+   "file": "zagazig-station.jpg",
+   "thumb": "zagazig-station-thumb.jpg",
+   "w": 1200,
+   "h": 675,
+   "kind": "object",
+   "place": null,
+   "country": "Egypt",
+   "depicts": "برج ساعة محطة قطار الزقازيق وقطار يمر أمامه",
+   "people": [],
+   "event": null,
+   "subject_date": "",
+   "section": "transport",
+   "subjects": [
+    "railway station"
+   ],
+   "aliases": [
+    "cairo metro",
+    "egypt metro"
+   ],
+   "match_terms": [
+    "مترو",
+    "المترو",
+    "محطة مترو",
+    "قطار",
+    "القطار",
+    "محطة قطار",
+    "السكك الحديدية"
+   ],
+   "licence": "Pexels License",
+   "licence_url": "https://www.pexels.com/license/",
+   "licence_note": "https://www.pexels.com/photo/36645539/",
+   "author": "Abdulrahman Ahmed",
+   "credit_source": "pexels",
+   "source_file": "https://www.pexels.com/photo/36645539/",
+   "credit_ar": "الصورة: Abdulrahman Ahmed / Pexels",
+   "verified": "2026-12-18",
+   "verified_how": "Pexels photo page read (Pexels License, taken Jul 2, 2025); author from the page; picture viewed before indexing; 16:9 crop to fill, 1200x675; no black bars",
+   "wide": false,
+   "general_view": false,
+   "wide_view": false,
+   "caption_ar": null,
+   "source_sha256": "3f1785e696b92bd7d3dbbce736eccde67b1ffa2fc39f3f7930bed9a9d6bb4b99",
+   "frame_sha256": "064f3f6c05897d70625b4b330c435299bcc8c7e99941a3298f45e339d28d0f1b",
+   "file_url": "https://images.pexels.com/photos/36645539/pexels-photo-36645539.jpeg?auto=compress&cs=tinysrgb&w=1600"
   }
  ],
  "rejected_2026_12_13": {
