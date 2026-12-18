@@ -2204,21 +2204,42 @@ def apply_editorial(items, older):
                     it = _it0
             _row_body = [str(x).strip() for x in (e.get('body') or []) if str(x).strip()]
             _authored_row = bool(e.get('authored')) and bool(_row_body)
+            # صفحة منشورة فعلًا: صف التحديث يُقبل ولو خرج الخبر من نافذة الموجة (main 18/12 05:03).
+            # الشرط أن الصفحة موجودة على القرص، لا سلاج مخترع، ولا سلاگ مسحوب.
+            _page_live = (bool(slug) and slug not in UNPUBLISH
+                          and os.path.exists(os.path.join(DIST, 'news', slug, 'index.html')))
             if it is not None and not any(x is it for x in items) and (NOW - it['dt']).total_seconds() > EDITORIAL_MAX_AGE:
-                if _authored_row:
+                if _authored_row or _page_live:
                     # صدور من الأرشيف: صفّ مؤلَّف بمتن يبقى صفحته قائمة بعد خروج خبره من نافذة الموجة
                     it = dict(it)
-                    it['dt'] = NOW
-                    it['time_real'] = False
+                    if not _page_live:
+                        it['dt'] = NOW
+                        it['time_real'] = False
                     known[slug] = it
                     report.append({'slot': slot, 'slug': slug, 'status': 'archive_emitted',
-                                   'reason': 'authored row kept past the freshness window'})
+                                   'reason': ('page exists, row accepted past the window'
+                                              if _page_live else 'authored row kept past the freshness window')})
                 else:
                     report.append({'slot': slot, 'slug': slug, 'status': 'fell_back',
                                    'reason': 'story older than the freshness window'})
                     continue
             if it is not None and not any(x is it for x in items):
                 items.append(it)
+            if it is None and _page_live:
+                # الصفحة موجودة لكن الخبر مش في الموجة: نُنشئ صفًا من الصف التحريري نفسه
+                _sec1 = slot.split(':', 1)[1] if slot.startswith('section:') else (str(e.get('section') or '').strip() or 'akhbar')
+                _it1 = {'id': slug, 'slug': slug, 'section': _sec1,
+                        'headline': str(e.get('headline') or '').strip(),
+                        'standfirst': str(e.get('standfirst') or '').strip(),
+                        'kind': 'text', 'source_name': '', 'source_url': '',
+                        'dt': NOW, 'time_real': False, 'body': [], 'body_chars': 0,
+                        'sources': [], 'src_all': [], 'src_blocks': [], 'video_id': None,
+                        'image': ''}
+                known[slug] = _it1
+                items.append(_it1)
+                it = _it1
+                report.append({'slot': slot, 'slug': slug, 'status': 'applied_from_page',
+                               'reason': 'page exists; row accepted outside the wire window'})
             if it is None:
                 reason = 'story archived, not in the current wire' if slug in known else 'slug not in this build'
                 report.append({'slot': slot, 'slug': slug, 'status': 'fell_back', 'reason': reason})
