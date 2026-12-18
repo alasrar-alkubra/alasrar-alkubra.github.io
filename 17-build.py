@@ -884,6 +884,89 @@ EDIT_STATE = {'state': 'absent', 'applied': [], 'slots': [], 'merged_from': 'inc
 ORPHAN_SLOTS = []
 WRITTEN = set()
 WRITTEN_ITEMS = []  # كل مادة كُتبت لها صفحة في هذا البناء: تُحفظ في الأرشيف فتبقى بعد خروجها من الطبعة
+# فهرس دائم: كل سلاگ نُشر يومًا ما. ذاكرة البناء الحالية هي فهرس الموقع الحي، والصفحة
+# الساقطة تخرج منه فما تعود تُرى (3 صفحات 18/12). ده الفهرس اللي بيفضل.
+PUBLISHED_INDEX = os.path.join(ROOT, 'content/published-index.json')
+
+
+def load_published_index():
+    try:
+        d = json.load(open(PUBLISHED_INDEX, encoding='utf-8'))
+    except (OSError, ValueError):
+        return set()
+    rows = d.get('slugs') if isinstance(d, dict) else d
+    return {str(s or '').strip().strip('/') for s in (rows or []) if str(s or '').strip()}
+
+
+def _redirect_slugs():
+    out = set()
+    try:
+        _rm = json.load(open(os.path.join(ROOT, 'content/redirects.json'), encoding='utf-8'))
+        out |= {str(k).strip().strip('/') for k in (_rm.get('links') or {})}
+    except Exception:
+        pass
+    try:
+        _al = json.load(open(os.path.join(ROOT, 'content/slug-aliases.json'), encoding='utf-8'))
+        out |= {str(k).strip().strip('/') for k in (_al or {}) if k and _al[k] and k != _al[k]}
+    except Exception:
+        pass
+    return out
+
+
+def save_published_index(written):
+    """نضيف ما كُتب في هذا البناء ونحتفظ بكل ما نُشر قبلًا، ونستثني المسحوب والتحويل."""
+    try:
+        redir = _redirect_slugs()
+        keep = {s for s in (load_published_index() | set(written or ()))
+                if s and s not in UNPUBLISH and s not in redir}
+        os.makedirs(os.path.dirname(PUBLISHED_INDEX), exist_ok=True)
+        with open(PUBLISHED_INDEX + '.tmp', 'w', encoding='utf-8') as fh:
+            json.dump({'generated_at': iso(NOW), 'count': len(keep), 'slugs': sorted(keep)},
+                      fh, ensure_ascii=False)
+        os.replace(PUBLISHED_INDEX + '.tmp', PUBLISHED_INDEX)
+        print('published index: %d slug(s)' % len(keep), file=sys.stderr)
+        return keep
+    except Exception as exc:
+        print('published index save failed: %r' % (exc,), file=sys.stderr)
+        return set()
+
+
+def rescue_published(index_slugs, items, older, archive):
+    """صفحة نُشرت قبل كده وسقطت من الموجة والأرشيف ترجع من سجل الأرشيف.
+    المسحوب (unpublish) والتحويل (redirects/slug-aliases) مستثنيان صراحةً."""
+    seen = {(x.get('slug') or '') for x in list(items) + list(older)}
+    by_slug = {}
+    for _sid, _rec in (archive or {}).items():
+        _s = (_rec.get('slug') or '').strip()
+        if _s and _s not in by_slug:
+            by_slug[_s] = (_sid, _rec)
+    redir = _redirect_slugs()
+    rescued = 0
+    for s in sorted(index_slugs or ()):
+        if not s or s in seen or s in UNPUBLISH or s in redir:
+            continue
+        hit = by_slug.get(s)
+        if not hit:
+            continue
+        sid, rec = hit
+        try:
+            dt = datetime.datetime.fromisoformat(rec['dt'])
+        except Exception:
+            continue
+        older.append({'id': sid, 'slug': s, 'dt': dt, 'kind': rec.get('kind') or 'text',
+                      'section': rec.get('section') or 'akhbar',
+                      'headline': clean_headline(rec.get('headline') or '', rec.get('source_name') or ''),
+                      'standfirst': rec.get('standfirst') or '',
+                      'source_name': rec.get('source_name') or '', 'source_url': rec.get('source_url') or '',
+                      'body': rec.get('body') or [],
+                      'ed_body': rec.get('ed_body') or (rec.get('body') or []),
+                      'body_chars': rec.get('body_chars') or 0,
+                      'sources': rec.get('sources') or [], 'src_all': rec.get('src_all') or [],
+                      'src_blocks': rec.get('src_blocks') or [], 'video_id': rec.get('video_id'),
+                      'image': rec.get('image') or '', 'rescued': True})
+        seen.add(s)
+        rescued += 1
+    return rescued
 EMPTY_BODY = []  # صفحات رُفض نشرها لأن متنها كان سيخرج فارغًا
 
 def _pbody_empty(html):
@@ -2535,6 +2618,14 @@ def main():
     else:
         save_recent(items)
     older = merge_archive(items)
+    # صفحات نُشرت قبل كده وسقطت من الموجة والأرشيف: الفهرس الدائم بيقول إنها كانت
+    # منشورة، فنرجّعها من سجل الأرشيف بدل ما تفضل 404. المسحوب والتحويل مستثنيان.
+    try:
+        _rescued = rescue_published(load_published_index(), items, older, load_archive())
+        if _rescued:
+            print('published index rescued %d page(s) that had dropped out' % _rescued, file=sys.stderr)
+    except Exception as _exc:
+        print('published index rescue skipped: %r' % (_exc,), file=sys.stderr)
     # صفحة بُدّلت بصفحة أخرى للخبر نفسه (slug-aliases.json): لا تُبنى ولا تُعرض
     try:
         _gone = json.load(open(os.path.join(ROOT, 'content/slug-aliases.json'), encoding='utf-8'))
@@ -3279,6 +3370,8 @@ def main():
     state['orphan_slots'] = list(ORPHAN_SLOTS)
     state['empty_body_refused'] = list(EMPTY_BODY)
     state['written_count'] = len(WRITTEN)
+    _pub_keep = save_published_index(WRITTEN)
+    state['published_index'] = len(_pub_keep)
     # قاعدة دائمة: صفحة نُشرت تبقى. الطبعة تحدّد الواجهة والأقسام، والأرشيف يحدّد ما يوجد.
     try:
         _st = load_archive()
