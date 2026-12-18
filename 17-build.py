@@ -2260,6 +2260,14 @@ def _fmt_slot_text(e):
     return e
 
 
+def _site_sections():
+    """أقسام الموقع الحقيقية: اللي لها صفحة في pages.json، زائد akhbar."""
+    try:
+        return set((pages.get('sections') if isinstance(pages, dict) else pages) or []) | {'akhbar'}
+    except Exception:
+        return set(SEC_SLUG.values()) | {'akhbar'}
+
+
 def apply_editorial(items, older):
     """يطبّق الخانات التي يقابلها خبر في هذا البناء فقط، ويترك الباقي كما هو."""
     try:
@@ -2446,6 +2454,12 @@ def apply_editorial(items, older):
             if slot.startswith('section:'):
                 want = slot.split(':', 1)[1]
                 _have_sec = it.get('section') or ''
+                if _have_sec != want and want not in _site_sections():
+                    # قسم مالوش صفحة على الموقع: الصف يفضل في قسمه ويتسجل للمراجعة،
+                    # بدل ما يسقط البناء أو يطلع صفحة/رابط قسم غير موجود.
+                    report.append({'slot': slot, 'slug': slug, 'status': 'rejected',
+                                   'reason': 'unknown section %s' % want})
+                    continue
                 if _have_sec != want:
                     if e.get('authored'):
                         # تجاوز القسم: صفّ مؤلَّف يحمل قسمه، ويُنشر هناك مهما قال الموجة
