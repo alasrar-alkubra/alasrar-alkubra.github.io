@@ -1,0 +1,395 @@
+"""الصفحة الأولى الجديدة: هيكل صحيفة، من نفس بيانات البناء الحقيقية.
+
+تُركَّب من طبقة العرض بدل تعديل كود البناء: نلتقط المواد التي يمرّرها البناء
+إلى مكوّنات الواجهة (الخبر الرئيسي، بلوكات الأقسام، شريط العاجل، الفيديو،
+الأكثر قراءة) ثم نرسم الصفحة من جديد عند كتابة index.html.
+
+قواعد ثابتة: كل كارت بصورة (حقيقية أو عامة)، ممنوع أي رسمة على أي كارت،
+ولا كارت من غير صورة، ولا بلوك فارغ. أي خطأ هنا لا يوقف البناء: الصفحة
+القديمة تُكتب كما هي.
+"""
+import os
+import re
+import json
+import hashlib
+
+_R = None
+_D = {}
+_ORIG = {}
+
+# صور عامة محايدة (بلا وجوه) من مكتبة /assets/fallback/ — آخر ملاذ لكارت بلا صورة
+GENERIC = [
+    'cairo-sultan-hassan.jpg', 'city-traffic.jpg', 'al-azhar.jpg', 'felucca-nile.jpg',
+    'electricity-pylon.jpg', 'factory-egypt.jpg', 'data-center.jpg', 'dollar-note.jpg',
+    'bread-loaves.jpg', 'ambulance-egypt.jpg', 'damietta-nile.jpg', 'airport-apron.jpg',
+]
+
+BAD_PREFIX = ('/assets/explain/', '/assets/frames/', '/assets/og/')
+BAD_SUB = ('10-al-asrar-logo', '14-favicon', '15-favicon', 'pwa-', 'neutral.jpg')
+
+
+def _is_photo(src):
+    s = str(src or '')
+    if not s or not s.startswith('/'):
+        return False
+    if s.startswith(BAD_PREFIX):
+        return False
+    for b in BAD_SUB:
+        if b in s:
+            return False
+    return s.lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))
+
+
+class _Used(object):
+    """صور مستخدمة على الصفحة: ممنوع نفس الصورة على كارتين لخبرين مختلفين."""
+
+    def __init__(self):
+        self.imgs = set()
+
+    def pick(self, it):
+        for k in ('image', 'front_image', 'thumb'):
+            v = str(it.get(k) or '')
+            if _is_photo(v) and v not in self.imgs:
+                self.imgs.add(v)
+                return v, False
+        slug = str(it.get('slug') or '')
+        h = int(hashlib.md5(slug.encode('utf-8')).hexdigest(), 16)
+        for n in range(len(GENERIC)):
+            f = '/assets/fallback/' + GENERIC[(h + n) % len(GENERIC)]
+            if f not in self.imgs:
+                self.imgs.add(f)
+                return f, True
+        f = '/assets/fallback/' + GENERIC[0]
+        return f, True
+
+
+def _plain(s):
+    return re.sub(r'<[^>]+>', '', str(s or '')).strip()
+
+
+def _dek(it, words=28):
+    sf = _plain(it.get('standfirst'))
+    if sf:
+        return sf
+    body = it.get('ed_body') or []
+    if isinstance(body, str):
+        body = [body]
+    for p in body:
+        t = _plain(p)
+        if len(t) > 40:
+            parts = t.split()
+            return ' '.join(parts[:words]) + ('…' if len(parts) > words else '')
+    return ''
+
+
+def _cap(it, generic):
+    if generic:
+        return 'صورة تعبيرية'
+    c = _plain(it.get('img_caption'))
+    return c
+
+
+def _img(src, alt='', w=800, h=450, eager=False):
+    return ('<img src="%s" alt="%s" width="%d" height="%d" loading="%s" '
+            'referrerpolicy="no-referrer">'
+            % (_R.e(src), _R.e(alt), w, h, 'eager' if eager else 'lazy'))
+
+
+def _thumb(it, used, cls='f2-th'):
+    src, gen = used.pick(it)
+    return ('<span class="%s">%s</span>' % (cls, _img(src, '', 160, 120)))
+
+
+def _card(it, used, cls='f2-card'):
+    src, gen = used.pick(it)
+    cap = _cap(it, gen)
+    caph = ('<span class="f2-cap">%s</span>' % _R.e(cap)) if cap else ''
+    return ('<article class="%s"><a href="/news/%s/">'
+            '<span class="f2-card-m">%s</span>'
+            '<h3>%s</h3>%s'
+            '<div class="f2-meta"><span class="f2-chip">%s</span>'
+            '<time datetime="%s">%s</time></div></a></article>'
+            % (cls, it['slug'], _img(src, '', 800, 450),
+               _R.e(it['headline']), caph,
+               _R.e(_R.secname(it)), _R.iso(it['dt']), _R.clock(it['dt'])))
+
+
+def _prices():
+    """شريط الأسعار: آخر قراءة معلنة في البناء، لا رقم مخترع. لو الملف غاب، الشريط يغيب."""
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    for name in ('prices-fallback.json', 'prices-build.json'):
+        p = os.path.join(root, 'content', name)
+        if not os.path.exists(p):
+            continue
+        try:
+            d = json.load(open(p, encoding='utf-8'))
+        except Exception:
+            continue
+        egp = d.get('egp')
+        xau = d.get('xau')
+        xag = d.get('xag')
+        if not (egp or xau or xag):
+            continue
+        rows = []
+        if egp:
+            try:
+                rows.append(('الدولار', _fmt(float(egp), 2), 'ج.م'))
+            except Exception:
+                pass
+        if xau:
+            try:
+                rows.append(('الذهب', _fmt(float(xau), 0), 'دولار/أونصة'))
+            except Exception:
+                pass
+        if xag:
+            try:
+                rows.append(('الفضة', _fmt(float(xag), 2), 'دولار/أونصة'))
+            except Exception:
+                pass
+        if not rows:
+            continue
+        ts = str(d.get('ts') or d.get('as_of') or '').strip()
+        cells = ''.join('<div class="f2-pr"><span>%s</span><b>%s</b><i>%s</i></div>'
+                        % (_R.e(a), _R.e(b), _R.e(c)) for a, b, c in rows)
+        return ('<div class="f2-prices"><a class="f2-prices-in" href="/prices/">'
+                + cells +
+                '<div class="f2-pr f2-pr--note"><span>آخر قراءة</span><b>%s</b>'
+                '<i>الأسعار لحظيًا في صفحة الأسعار</i></div></a></div>' % _R.e(_when(ts)))
+    return ''
+
+
+def _when(ts):
+    if not ts:
+        return 'البناء الحالي'
+    m = re.match(r'(\d{4})-(\d{2})-(\d{2})', ts)
+    if not m:
+        return ts
+    months = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو',
+              'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+    try:
+        return '%s %s' % (_R.ar(int(m.group(3))), months[int(m.group(2)) - 1])
+    except Exception:
+        return ts
+
+
+def _fmt(v, d=0):
+    s = ('%.' + str(d) + 'f') % v
+    whole, _, frac = s.partition('.')
+    whole = '{:,}'.format(int(whole)).replace(',', '٬')
+    out = whole if not frac else whole + '٫' + frac
+    trans = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+    return out.translate(trans)
+
+
+def _ticker(items):
+    if not items:
+        return ''
+    _brk = any((_D['now'] - i['dt']).total_seconds() <= 90 * 60 for i in items)
+    lab = 'عاجل' if _brk else 'آخر الأخبار'
+    row = ''.join('<a href="/news/%s/"><time>%s</time>%s</a><span class="f2-dot">•</span>'
+                  % (i['slug'], _R.clock(i['dt']), _R.e(i['headline'])) for i in items[:5])
+    return ('<div class="f2-ticker" aria-label="%s"><span class="f2-tag">%s</span>'
+            '<div class="f2-tk"><div class="f2-tk-in">%s%s</div></div>'
+            '<a class="f2-tk-all" href="/urgent/">كل العاجل</a></div>'
+            % (_R.e(lab), _R.e(lab), row, row))
+
+
+def _lead(it, used):
+    src, gen = used.pick(it)
+    cap = _cap(it, gen)
+    caph = ('<figcaption class="f2-cap">%s</figcaption>' % _R.e(cap)) if cap else ''
+    dek = _dek(it)
+    dekh = ('<p class="f2-dek">%s</p>' % _R.e(dek)) if dek else ''
+    return ('<article class="f2-big"><a class="f2-big-m" href="/news/%s/">'
+            '<figure>%s%s</figure></a>'
+            '<div class="f2-big-t"><span class="f2-chip f2-chip--red">%s</span>'
+            '<h1><a href="/news/%s/">%s</a></h1>%s'
+            '<div class="f2-meta"><time datetime="%s">%s</time><span class="f2-dot">·</span>'
+            '<span>%s</span></div></div></article>'
+            % (it['slug'], _img(src, '', 960, 540, eager=True), caph,
+               _R.e(_R.secname(it)), it['slug'], _R.e(it['headline']), dekh,
+               _R.iso(it['dt']), _R.clock(it['dt']), _R.e(_R.day(it['dt']))))
+
+
+def _six(items, used):
+    if not items:
+        return ''
+    lis = []
+    for it in items[:6]:
+        lis.append('<li><a href="/news/%s/">%s<span class="f2-six-t">'
+                   '<span class="f2-chip">%s</span><h3>%s</h3>'
+                   '<time datetime="%s">%s</time></span></a></li>'
+                   % (it['slug'], _thumb(it, used), _R.e(_R.secname(it)),
+                      _R.e(it['headline']), _R.iso(it['dt']), _R.clock(it['dt'])))
+    return '<ul class="f2-six">%s</ul>' % ''.join(lis)
+
+
+def _section(slug, title, items, used):
+    if not items:
+        return ''
+    lead = items[0]
+    src, gen = used.pick(lead)
+    cap = _cap(lead, gen)
+    caph = ('<span class="f2-cap">%s</span>' % _R.e(cap)) if cap else ''
+    titles = ''.join('<li><a href="/news/%s/">%s<span class="f2-sec-t">%s</span></a></li>'
+                     % (i['slug'], '<span class="f2-sec-dot"></span>', _R.e(i['headline']))
+                     for i in items[1:4])
+    return ('<section class="f2-sec"><div class="f2-sec-h"><h2><a href="/section/%s/">%s</a></h2>'
+            '<a class="f2-more" href="/section/%s/">المزيد</a></div>'
+            '<div class="f2-sec-in"><article class="f2-card f2-card--sec"><a href="/news/%s/">'
+            '<span class="f2-card-m">%s</span><h3>%s</h3>%s'
+            '<div class="f2-meta"><time datetime="%s">%s</time></div></a></article>'
+            '<ul class="f2-titles">%s</ul></div></section>'
+            % (slug, _R.e(title), slug, lead['slug'], _img(src, '', 800, 450),
+               _R.e(lead['headline']), caph, _R.iso(lead['dt']), _R.clock(lead['dt']), titles))
+
+
+def _vids(vids, used):
+    vids = [v for v in (vids or []) if v.get('video_id')][:4]
+    if not vids:
+        return ''
+    cards = ''.join('<li><a href="/news/%s/"><span class="f2-vth">'
+                    '<img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" alt="" width="480" height="360" '
+                    'loading="lazy" referrerpolicy="no-referrer"><span class="f2-play"></span></span>'
+                    '<span class="f2-vh">%s</span></a></li>'
+                    % (v['slug'], v['video_id'], _R.e(v['headline'])) for v in vids)
+    yt = _R.e(getattr(_R, 'YT_URL', 'https://www.youtube.com/'))
+    return ('<section class="f2-vband"><div class="f2-vh2"><h2>فيديو · قناة الأسرار</h2>'
+            '<a class="f2-more" href="' + yt + '" rel="noopener">كل الفيديو</a></div>'
+            '<ul class="f2-vrow">' + cards + '</ul></section>')
+
+
+def build(now):
+    hero = _D.get('hero') or ([], [], None, None)
+    hero_items, secondary, vid, most = hero[0], hero[1], hero[2], hero[3]
+    blocks = _D.get('blocks') or []
+    ticker = _D.get('ticker') or []
+    vids = _D.get('vids') or []
+    _D['now'] = now
+    used = _Used()
+    if not hero_items:
+        return ''
+    lead = hero_items[0]
+    out = ['<div class="f2">']
+    out.append(_ticker(ticker))
+    out.append('<div class="f2-lead">%s%s</div>' % (_lead(lead, used), _six(secondary, used)))
+    out.append(_prices())
+    seen = {lead['slug']}
+    seen |= {i['slug'] for i in (secondary or [])[:6]}
+    # أحدث الأخبار: أحدث ٤ مواد لم تظهر فوق — من نفس المواد الحقيقية للبناء
+    pool = []
+    _lists = [[i for i in hero_items[1:]]]
+    for _b in blocks:
+        if isinstance(_b, (list, tuple)) and len(_b) == 4 and isinstance(_b[3], (list, tuple)):
+            _lists.append(list(_b[3]))
+    _lists.append([i for i in ticker])
+    for src_list in _lists:
+        for i in src_list:
+            if not isinstance(i, dict) or not i.get('slug'):
+                continue
+            if i['slug'] not in seen and i not in pool:
+                pool.append(i)
+    pool.sort(key=lambda x: x['dt'], reverse=True)
+    latest = pool[:4]
+    if latest:
+        seen |= {i['slug'] for i in latest}
+        out.append('<section class="f2-latest"><div class="f2-sec-h"><h2>أحدث الأخبار</h2>'
+                   '<a class="f2-more" href="/urgent/">كل الأخبار</a></div>'
+                   '<div class="f2-grid4">%s</div></section>'
+                   % ''.join(_card(i, used) for i in latest))
+    main_col, side = [], []
+    for _b in blocks:
+        if not (isinstance(_b, (list, tuple)) and len(_b) == 4):
+            continue
+        slug, title, kind, items = _b
+        items = [i for i in (items or []) if isinstance(i, dict) and i.get('slug')]
+        picked = [i for i in items if i['slug'] not in seen]
+        if not picked:
+            continue
+        seen |= {i['slug'] for i in picked[:4]}
+        main_col.append(_section(slug, title, picked, used))
+    if main_col:
+        if most:
+            side.append('<div class="f2-side-c"><h2>الأكثر قراءة</h2><ol class="f2-most">'
+                        + ''.join('<li><a href="/news/%s/"><b>%s</b><span>%s</span></a></li>'
+                                  % (i['slug'], _R.ar(n + 1), _R.e(i['headline']))
+                                  for n, i in enumerate(most[:6])) + '</ol></div>')
+        harvest = [i for i in pool if i['slug'] not in seen][:5] or pool[:5]
+        if harvest:
+            side.append('<div class="f2-side-c f2-side-c--gold"><h2>حصاد اللحظة</h2>'
+                        '<ul class="f2-harvest">'
+                        + ''.join('<li><a href="/news/%s/"><time>%s</time>%s</a></li>'
+                                  % (i['slug'], _R.clock(i['dt']), _R.e(i['headline']))
+                                  for i in harvest) + '</ul></div>')
+        out.append('<div class="f2-body"><div class="f2-main">%s</div>'
+                   '<aside class="f2-side">%s</aside></div>'
+                   % (''.join(main_col), ''.join(side)))
+    out.append(_vids(vids, used))
+    out.append('</div>')
+    return ''.join(out)
+
+
+# ===== التركيب =====
+
+def install(R):
+    """يُركَّب مرة واحدة قبل تنفيذ البناء."""
+    global _R
+    _R = R
+    _ORIG['page'] = R.page
+    _ORIG['head'] = R.head
+    for name in ('p_hero', 'p_block', 'p_video_band', 'urgent_strip'):
+        if hasattr(R, name):
+            _ORIG[name] = getattr(R, name)
+    R.p_hero = _w_hero
+    R.p_block = _w_block
+    R.p_video_band = _w_vids
+    R.urgent_strip = _w_ticker
+    R.page = _w_page
+    R.head = _w_head
+
+
+def _w_hero(hero_items, secondary, vid=None, most=None):
+    _D['hero'] = (list(hero_items or []), list(secondary or []), vid, list(most or []))
+    _D['blocks'] = []
+    _D['on'] = True
+    return _ORIG['p_hero'](hero_items, secondary, vid, most)
+
+
+def _w_block(slug, title, kind, items):
+    if _D.get('on'):
+        _D.setdefault('blocks', []).append((slug, title, kind, list(items or [])))
+    return _ORIG['p_block'](slug, title, kind, items)
+
+
+def _w_vids(vids, limit=6):
+    _D['vids'] = list(vids or [])
+    return _ORIG['p_video_band'](vids, limit)
+
+
+def _w_ticker(items, now):
+    _D['ticker'] = list(items or [])
+    return _ORIG['urgent_strip'](items, now)
+
+
+def _w_head(title, desc, path, now, *a, **kw):
+    html_out = _ORIG['head'](title, desc, path, now, *a, **kw)
+    if '/assets/front.css' in html_out:
+        return html_out
+    link = '<link rel="stylesheet" href="/assets/front.css?v=1">\n</head>'
+    return html_out.replace('</head>', link, 1)
+
+
+def _w_page(title, desc, path, body, now, sections, active, *a, **kw):
+    if path == '/' and _D.get('on') and _D.get('hero'):
+        try:
+            new_body = build(now)
+            if new_body:
+                body = new_body
+        except Exception as exc:  # لا يوقف البناء أبدًا
+            import sys as _s, traceback as _tb
+            _s.stderr.write('front page failed, old body kept: %r\n' % (exc,))
+            _tb.print_exc(file=_s.stderr)
+    html_out = _ORIG['page'](title, desc, path, body, now, sections, active, *a, **kw)
+    if path == '/':
+        _D['on'] = False
+    return html_out
