@@ -351,10 +351,24 @@ def install(R):
     R.head = _w_head
 
 
+
+def _generic_for(it):
+    slug = str(it.get('slug') or '')
+    h = int(hashlib.md5(slug.encode('utf-8')).hexdigest(), 16)
+    return '/assets/fallback/' + GENERIC[h % len(GENERIC)]
+
+
 def _w_media(it, kind='16x9'):
     """كارت الصورة: لو الصورة فشلت في التحميل، السقوط على صورة فوتوغرافية عامة —
     مش على فريم القسم المرسوم (main 18/12 21:28: مفيش مسار بيرجّع رسمة لكارت)."""
     html_out = _ORIG['p_media'](it, kind)
+    if 'pimg--none' in html_out:
+        # كارت بلا صورة: صورة فوتوغرافية عامة، مش فريم القسم (main 18/12 22:28)
+        _cls = {'16x9': 'pimg pimg--16x9', 'sq': 'pimg pimg--sq', '43': 'pimg pimg--43'}.get(kind, 'pimg pimg--16x9')
+        _src = _generic_for(it)
+        return ('<span class="%s"><img src="%s" alt="" width="800" height="450" loading="lazy" '
+                'referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=\'%s\'"></span>'
+                '<span class="pimg-cap">صورة تعبيرية</span>' % (_cls, _R.e(_src), _R.e(_src)))
     if '/assets/frames/' in html_out:
         slug = str(it.get('slug') or '')
         h = int(hashlib.md5(slug.encode('utf-8')).hexdigest(), 16)
@@ -405,6 +419,17 @@ def _w_page(title, desc, path, body, now, sections, active, *a, **kw):
             _s.stderr.write('front page failed, old body kept: %r\n' % (exc,))
             _tb.print_exc(file=_s.stderr)
     html_out = _ORIG['page'](title, desc, path, body, now, sections, active, *a, **kw)
+    # rel=next/prev على صفحات الأقسام (main 18/12 22:28): من أزرار التنقّل نفسها
+    if str(path).startswith('/section/'):
+        _links = []
+        _nx = re.search(r'class="pg pg-next" href="([^"]+)"', body or '')
+        if _nx:
+            _links.append('<link rel="next" href="%s">' % _nx.group(1))
+        _pv = re.search(r'class="pg pg-prev" href="([^"]+)"', body or '')
+        if _pv:
+            _links.append('<link rel="prev" href="%s">' % _pv.group(1))
+        if _links and '<link rel="next"' not in html_out and '<link rel="prev"' not in html_out:
+            html_out = html_out.replace('</head>', '\n'.join(_links) + '\n</head>', 1)
     if path == '/':
         _D['on'] = False
     return html_out
