@@ -900,6 +900,7 @@ def load_published_index():
 
 FIRST_SEEN = os.path.join(ROOT, 'content/page-first-seen.json')
 _FIRST_SEEN_CACHE = None
+_FIRST_SEEN_LEGACY = set()
 
 
 def load_first_seen():
@@ -913,6 +914,11 @@ def load_first_seen():
             d = json.load(fh)
         rows = d.get('slugs') if isinstance(d, dict) else d
         _FIRST_SEEN_CACHE = {str(k): str(v) for k, v in (rows or {}).items() if k and v}
+        if isinstance(d, dict):
+            for _lg in (d.get('legacy') or ()):
+                _lg = str(_lg or '').strip()
+                if _lg:
+                    _FIRST_SEEN_LEGACY.add(_lg)
     except (OSError, ValueError):
         _FIRST_SEEN_CACHE = {}
     return _FIRST_SEEN_CACHE
@@ -926,12 +932,14 @@ def save_first_seen(written, now):
         added = 0
         for slug in (written or ()):
             slug = str(slug or '').strip()
-            if slug and slug not in cur:
+            if slug and slug not in cur and slug not in _FIRST_SEEN_LEGACY:
                 cur[slug] = stamp
                 added += 1
         os.makedirs(os.path.dirname(FIRST_SEEN), exist_ok=True)
         with open(FIRST_SEEN + '.tmp', 'w', encoding='utf-8') as fh:
-            json.dump({'generated_at': stamp, 'count': len(cur), 'slugs': cur}, fh, ensure_ascii=False)
+            json.dump({'generated_at': stamp, 'count': len(cur),
+                       'legacy': sorted(_FIRST_SEEN_LEGACY), 'slugs': cur},
+                      fh, ensure_ascii=False)
         os.replace(FIRST_SEEN + '.tmp', FIRST_SEEN)
         print('first seen: %d slug(s), +%d' % (len(cur), added), file=sys.stderr)
         return cur
