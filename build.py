@@ -27,8 +27,10 @@ _DEDUP_NEW = ("    sections = {}\n"
               "        sections.setdefault(it['section'], []).append(it)\n"
               "    if _dup_skipped:\n"
               "        print('one section per story: skipped %d duplicate row(s): %s'\n"
-              "              % (len(_dup_skipped), ', '.join(_dup_skipped)), file=sys.stderr)\n")
+              "              % (len(_dup_skipped), ', '.join(_dup_skipped)), file=sys.stderr)\n"
+              "    globals()['_DEDUP_SKIPPED'] = _dup_skipped\n")
 _src = open('17-build.py', encoding='utf-8').read()
+_PATCH_APPLIED = _DEDUP_OLD in _src
 if _DEDUP_OLD in _src:
     _src = _src.replace(_DEDUP_OLD, _DEDUP_NEW, 1)
     _sys.stderr.write('one-section patch: applied\n')
@@ -56,3 +58,18 @@ finally:
                 _line = 'Sitemap: ' + _BASE + '/sitemap_index.xml\n'
                 _t = _t.replace('\nSitemap:', '\n' + _line + 'Sitemap:')
                 open(_r, 'w', encoding='utf-8').write(_t)
+    # حالة الرقعة: تُكتب بعد البناء (تنظيف docs في أوله يمحو أي ملف قبله)
+    try:
+        import json as _j3, os as _o3
+        _g3 = globals()
+        if _o3.path.isdir('docs'):
+            if not _g3.get('_PATCH_APPLIED', False):
+                _st3 = {'one_section': {'applied': False, 'skipped': []},
+                        'note': 'anchor missing in 17-build.py'}
+            else:
+                _st3 = {'one_section': {'applied': True,
+                                        'skipped': _g3.get('_DEDUP_SKIPPED') or []}}
+            _j3.dump(_st3, open(_o3.path.join('docs', 'patch-state.json'), 'w', encoding='utf-8'),
+                     ensure_ascii=False)
+    except Exception as _pe3:
+        _sys.stderr.write('patch state not written: %r\n' % (_pe3,))
