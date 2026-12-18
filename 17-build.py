@@ -2989,6 +2989,9 @@ def main():
         print('hidden (no real photo): %s' % _s, file=sys.stderr)
     print('hidden (no real photo): %d of %d rows' % (len(_nophoto), len(items)), file=sys.stderr)
     apply_source_photos(items + older)
+    _linked = [it for it in items if it.get('edited') and _has_page(it) and _real_photo(it)]
+    shown = _linked or [it for it in items if it.get('edited') and _real_photo(it)] \
+        or [it for it in items if _real_photo(it)] or list(items)
     # بطاقات سحبها الديسك من الواجهة (main 18/12 19:35): الصفحة تبقى، الكارت يخرج.
     FRONT_HIDE = set()
     try:
@@ -3000,9 +3003,6 @@ def main():
         _before_hide = len(shown)
         shown = [it for it in shown if (it.get('slug') or '') not in FRONT_HIDE]
         print('front-hide: %d cards out of the front lists' % (_before_hide - len(shown)), file=sys.stderr)
-    _linked = [it for it in items if it.get('edited') and _has_page(it) and _real_photo(it)]
-    shown = _linked or [it for it in items if it.get('edited') and _real_photo(it)] \
-        or [it for it in items if _real_photo(it)] or list(items)
     # خبر بلا وقت مصدر (dt فارغ) لا يختفي: نأخذ وقت أول نشر لنا من الخريطة (main 18/12 11:59).
     # الترتيب والنافذة كلاهما يقرأ dt، فخبر بلا dt كان يسقط من الرئيسية وهو منشور.
     _FS_ALL = load_first_seen()
