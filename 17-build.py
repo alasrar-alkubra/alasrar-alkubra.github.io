@@ -3096,6 +3096,24 @@ def _pick_slug_copy(cur, new):
     return _rich
 
 
+def _apply_section_overrides(seq):
+    """أقسام مثبتة بالسلَغ (main 19/12 15:32): نقل قسم خبر من غير ما نلمس كلام الديسك."""
+    try:
+        _so = json.load(open(os.path.join(ROOT, 'content', 'section-overrides.json'), encoding='utf-8'))
+    except Exception:
+        return
+    if not isinstance(_so, dict):
+        return
+    _n = 0
+    for _it in seq or []:
+        _s = str(_so.get((_it.get('slug') or '').strip()) or '').strip()
+        if _s:
+            _it['section'] = _s
+            _n += 1
+    if _n:
+        print('section overrides applied: %d' % _n, file=sys.stderr)
+
+
 def main():
     _guard_state_files()
     check = '--check' in sys.argv
@@ -3113,6 +3131,7 @@ def main():
     except Exception as exc:
         print('image cache save failed', exc, file=sys.stderr)
     items = dedupe_items(merge_recent(items))
+    _apply_section_overrides(items)
     # Thin-sweep guard: a sweep that did not read all its feeds must not replace a fuller wire.
     # It must not stop the build either: refusing to build freezes the public page, and a page
     # ten minutes behind is survivable while a page that stops rebuilding is not. On a thin
@@ -3130,6 +3149,7 @@ def main():
     else:
         save_recent(items)
     older = merge_archive(items)
+    _apply_section_overrides(older)
     # صفحات نُشرت قبل كده وسقطت من الموجة والأرشيف: الفهرس الدائم بيقول إنها كانت
     # منشورة، فنرجّعها من سجل الأرشيف بدل ما تفضل 404. المسحوب والتحويل مستثنيان.
     try:
