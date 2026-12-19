@@ -819,6 +819,11 @@ finally:
             _dst5d = _o5.path.join('docs', 'pkg', 'neutral')
             if _o5.path.isdir(_src5d):
                 _sh5.copytree(_src5d, _dst5d, dirs_exist_ok=True)
+            # فريمات الديسك الاقتصادية (main 19/12 13:45): تُنسخ زي المحايد،
+            # وموقعها في pkg/economy عشان تبقى /pkg/economy/<file>.jpg على الموقع.
+            _srcE = _o5.path.join('pkg', 'economy')
+            if _o5.path.isdir(_srcE):
+                _sh5.copytree(_srcE, _o5.path.join('docs', 'pkg', 'economy'), dirs_exist_ok=True)
                 try:
                     for _fn5 in sorted(_o5.listdir(_src5d)):
                         if not _fn5.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')):
