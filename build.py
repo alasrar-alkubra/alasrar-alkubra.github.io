@@ -544,6 +544,46 @@ if _ARCH_OLD in _src:
 else:
     _sys.stderr.write('archive month split: anchor missing, skipped\n')
 
+# الواجهة تتبع آخر تعيين لا آخر خبر (main 19/12 08:00): صف «front» الأحدث في
+# ملفات الإصدارات هو اللي يتصدّر، مش الخبر الأحدث وقتًا بين كل الصفوف الموسومة.
+FRONT_ASSIGNED = ''
+try:
+    import glob as _gf, json as _jf
+    _best = ('', '')
+    for _fp in sorted(_gf.glob(_os.path.join('content', 'ed', '*.json'))):
+        try:
+            _d = _jf.load(open(_fp, encoding='utf-8'))
+        except Exception:
+            continue
+        _at = str(_d.get('installed_at') or _d.get('generated_at') or '')
+        for _en in (_d.get('entries') or []):
+            if str(_en.get('slot') or '') == 'front' and _en.get('slug'):
+                if _at >= _best[0]:
+                    _best = (_at, str(_en['slug']).strip())
+    FRONT_ASSIGNED = _best[1]
+    if FRONT_ASSIGNED:
+        _sys.stderr.write('front assigned by edition: %s (%s)\n' % (FRONT_ASSIGNED, _best[0]))
+except Exception as _fe:
+    _sys.stderr.write('front assignment read failed: %r\n' % (_fe,))
+
+# الواجهة: تعيين الطبعة الأحدث يغلب الأحدث-وقتًا (main 19/12 08:00)
+_FRONT_SEL_OLD = """    _fronts = [i for i in list(items) + list(older)
+               if 'front' in (i.get('ed_slots') or []) and not i.get('own')]
+    _front = max(_fronts, key=lambda x: x['dt']) if _fronts else None"""
+_FRONT_SEL_NEW = """    _fronts = [i for i in list(items) + list(older)
+               if 'front' in (i.get('ed_slots') or []) and not i.get('own')]
+    _front = max(_fronts, key=lambda x: x['dt']) if _fronts else None
+    _asg = globals().get('FRONT_ASSIGNED') or ''
+    if _asg:
+        _hit = [i for i in _fronts if (i.get('slug') or '') == _asg]
+        if _hit:
+            _front = _hit[0]"""
+if _FRONT_SEL_OLD in _src:
+    _src = _src.replace(_FRONT_SEL_OLD, _FRONT_SEL_NEW, 1)
+    _sys.stderr.write('front assignment patch: applied\n')
+else:
+    _sys.stderr.write('front assignment patch: anchor missing\n')
+
 try:
     exec(compile(_src, '17-build.py', 'exec'))
 finally:
