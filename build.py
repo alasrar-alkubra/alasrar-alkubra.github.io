@@ -832,11 +832,11 @@ finally:
                 continue
             _ch5 = False
             _sec5 = ''
-            _msec5 = _re5.search(r'href="/section/([a-z]+)/"', _t5)
+            _msec5 = _re5.search(r'class="pmore pmore--sec" href="/section/([a-z]+)/"', _t5)
             if _msec5:
                 _sec5 = _msec5.group(1)
-            _cat5 = {'misr': 'egypt', 'arabi': 'arab', 'riyada': 'sport',
-                     'teknologia': 'asia', 'aqtsad': 'energy'}.get(_sec5, 'generic')
+            _cat5 = {'misr': 'egypt', 'hawadeth': 'egypt', 'arabi': 'arab',
+                     'riyada': 'sport', 'teknologia': 'asia'}.get(_sec5, 'generic')
             _cands5 = [c for c in _fb5 if (c.get('category') or '') == _cat5]
             if not _cands5:
                 _cands5 = [c for c in _fb5 if (c.get('category') or '') == 'generic'] or _fb5
@@ -853,12 +853,20 @@ finally:
                 _ch5 = True
                 _nofig5 += 1
                 _lines5.append('no photo: added /assets/fallback/%s to /news/%s/' % (_f5['file'], _slug5))
-            elif _f5 is not None and _fb5 and ('/assets/fallback/' + _fb5[0]['file']) in _t5 \
-                    and _f5['file'] != _fb5[0]['file']:
-                _t5 = _t5.replace('/assets/fallback/' + _fb5[0]['file'], '/assets/fallback/' + _f5['file'])
-                _ch5 = True
-                _recap5 += 1
-                _lines5.append('photo re-pick: /assets/fallback/%s to /news/%s/' % (_f5['file'], _slug5))
+            elif _f5 is not None and _fb5 and _cat5 != 'egypt':
+                _old5 = None
+                for _fo5 in _fb5:
+                    if ('/assets/fallback/' + _fo5['file']) in _t5:
+                        _old5 = _fo5
+                        break
+                if _old5 is not None and _old5['file'] != _f5['file'] \
+                        and (_old5.get('category') or '') == 'egypt':
+                    _t5 = _t5.replace('/assets/fallback/' + _old5['file'],
+                                      '/assets/fallback/' + _f5['file'])
+                    _ch5 = True
+                    _recap5 += 1
+                    _lines5.append('photo re-pick: /assets/fallback/%s -> /assets/fallback/%s on /news/%s/'
+                                   % (_old5['file'], _f5['file'], _slug5))
             if _slug5 not in _CAP_KEEP and '/assets/fallback/' in _t5:
                 def _fix5(_m5):
                     _blk5 = _m5.group(0)
