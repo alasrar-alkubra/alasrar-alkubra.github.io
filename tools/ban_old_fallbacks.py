@@ -26,24 +26,29 @@ def load_sets():
         return {}, DEFAULT
 
 
-def clean(html, sec, sets, default, union):
-    used = {}
-    # القسم بيتغيّر مع الصفحة: على الرئيسية البلوكات ورا بعضها وكل بلوك له لينك قسم،
-    # فبنمشي على النص بالترتيب وكل كارت ياخد من مجموعة قسمه هو (main 19/12 19:55).
-    marks = [(m.start(), m.group(1)) for m in re.finditer(r'/section/([a-z-]+)/', html)]
+def _segments(html):
+    """الصفحة الرئيسية بلوكات لكل قسم: نقسم عند pblock، وكل بلوك ياخد قسمه من أول لينك قسم جواه.
+    من غير كده أول قايمة أقسام في القائمة (nav) كانت بتخلي كل الكروت تاخد قسم واحد."""
+    parts = re.split(r'(?=<div class="pblock")', html)
+    if len(parts) == 1:
+        return [(html, None)]
+    out = []
+    for i, p in enumerate(parts):
+        m = re.search(r'/section/([a-z-]+)/', p)
+        sec = m.group(1) if m else None
+        if i == 0:
+            # أول جزء = الهيدر والواجهة والسايدبار: مالهوش قسم، يبقى «أخبار»
+            sec = 'akhbar'
+        out.append((p, sec))
+    return out
 
-    def sec_at(pos):
-        cur = sec
-        for p, s in marks:
-            if p <= pos:
-                cur = s
-            else:
-                break
-        return cur or 'akhbar'
+
+def _clean_part(html, sec, sets, default, union):
+    used = {}
 
     def rep(m):
         name = m.group(1)
-        first = sets.get(sec_at(m.start())) or default
+        first = sets.get(sec) or default
         pool = list(first) + [f for f in union if f not in first]
         if name in first and used.get(name, 0) < 2:
             used[name] = used.get(name, 0) + 1
@@ -67,6 +72,13 @@ def clean(html, sec, sets, default, union):
     html = re.sub(r'(<img\b[^>]*?src="/assets/fallback/[^"]*"[^>]*?)alt="[^"]*"',
                   r'\1alt="صورة تعبيرية"', html)
     return html
+
+
+def clean(html, sec, sets, default, union):
+    out = []
+    for part, psec in _segments(html):
+        out.append(_clean_part(part, psec or sec, sets, default, union))
+    return ''.join(out)
 
 
 def main(root='docs'):
