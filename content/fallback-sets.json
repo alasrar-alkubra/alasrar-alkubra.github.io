@@ -1,92 +1,162 @@
 {
- "note": "بدائل مؤسسية مفحوصة بالعين (١٤ مقبولة / ١٢ مرفوضة). مفيش لوحات إعلانات ولا ماركات ولا وجوه. الفحص مستمر على دفعات (main 19/12 20:00).",
+ "note": "مجموعة كل قسم جغرافية: صور مصرية في الأقسام المصرية بس (main 19/12 20:40). مفيش خلط بين مجموعة قسم ومجموعة قسم تاني.",
  "sections": {
   "misr": [
    "parliament-of-egypt.jpg",
    "city-traffic.jpg",
    "suez-canal-ships.jpg",
-   "power-pylon.jpg"
+   "data-center.jpg",
+   "power-pylon.jpg",
+   "trading-screen.jpg",
+   "transport-train.jpg",
+   "hospital-emergency.jpg",
+   "infra-road-2.jpg",
+   "oil-refinery.jpg",
+   "infra-port.jpg",
+   "fb-sport-stadium-empty.jpg"
   ],
   "akhbar": [
-   "city-traffic.jpg",
    "parliament-of-egypt.jpg",
-   "infra-port.jpg"
+   "city-traffic.jpg",
+   "suez-canal-ships.jpg",
+   "data-center.jpg",
+   "power-pylon.jpg",
+   "trading-screen.jpg",
+   "transport-train.jpg",
+   "hospital-emergency.jpg",
+   "infra-road-2.jpg",
+   "oil-refinery.jpg",
+   "infra-port.jpg",
+   "fb-sport-stadium-empty.jpg"
+  ],
+  "hawadeth": [
+   "parliament-of-egypt.jpg",
+   "city-traffic.jpg",
+   "suez-canal-ships.jpg",
+   "hospital-emergency.jpg",
+   "infra-road-2.jpg"
+  ],
+  "siyasa": [
+   "beirut-downtown.jpg",
+   "riyadh-skyline.jpg",
+   "data-center.jpg",
+   "power-pylon.jpg",
+   "trading-screen.jpg",
+   "transport-train.jpg",
+   "hospital-emergency.jpg",
+   "infra-road-2.jpg",
+   "oil-refinery.jpg",
+   "infra-port.jpg",
+   "fb-sport-stadium-empty.jpg"
   ],
   "arabi": [
    "beirut-downtown.jpg",
-   "riyadh-skyline.jpg"
+   "riyadh-skyline.jpg",
+   "data-center.jpg",
+   "power-pylon.jpg",
+   "trading-screen.jpg",
+   "transport-train.jpg",
+   "hospital-emergency.jpg",
+   "infra-road-2.jpg",
+   "oil-refinery.jpg",
+   "infra-port.jpg",
+   "fb-sport-stadium-empty.jpg"
   ],
   "alami": [
-   "riyadh-skyline.jpg",
-   "beirut-downtown.jpg",
+   "data-center.jpg",
+   "power-pylon.jpg",
+   "trading-screen.jpg",
+   "transport-train.jpg",
+   "hospital-emergency.jpg",
+   "infra-road-2.jpg",
+   "oil-refinery.jpg",
    "infra-port.jpg",
-   "suez-canal-ships.jpg"
-  ],
-  "siyasa": [
-   "parliament-of-egypt.jpg",
-   "riyadh-skyline.jpg"
+   "fb-sport-stadium-empty.jpg"
   ],
   "iqtisad": [
    "trading-screen.jpg",
    "oil-refinery.jpg",
-   "infra-port.jpg"
-  ],
-  "teknologia": [
-   "data-center.jpg",
-   "power-pylon.jpg"
+   "infra-port.jpg",
+   "transport-train.jpg"
   ],
   "riyada": [
    "fb-sport-stadium-empty.jpg",
    "transport-train.jpg"
   ],
-  "fan": [
-   "city-traffic.jpg",
-   "beirut-downtown.jpg"
-  ],
-  "hawadeth": [
-   "city-traffic.jpg",
-   "hospital-emergency.jpg"
-  ],
-  "sayarat": [
-   "infra-road-2.jpg",
-   "transport-train.jpg",
-   "city-traffic.jpg"
+  "teknologia": [
+   "data-center.jpg",
+   "power-pylon.jpg"
   ],
   "sihha": [
    "hospital-emergency.jpg",
    "data-center.jpg"
   ],
   "taelim": [
-   "parliament-of-egypt.jpg",
-   "city-traffic.jpg"
+   "data-center.jpg",
+   "power-pylon.jpg",
+   "trading-screen.jpg",
+   "transport-train.jpg",
+   "hospital-emergency.jpg",
+   "infra-road-2.jpg",
+   "oil-refinery.jpg",
+   "infra-port.jpg",
+   "fb-sport-stadium-empty.jpg"
+  ],
+  "fan": [
+   "data-center.jpg",
+   "power-pylon.jpg",
+   "trading-screen.jpg",
+   "transport-train.jpg",
+   "hospital-emergency.jpg",
+   "infra-road-2.jpg",
+   "oil-refinery.jpg",
+   "infra-port.jpg",
+   "fb-sport-stadium-empty.jpg"
   ],
   "tarikh": [
    "beirut-downtown.jpg",
-   "riyadh-skyline.jpg"
+   "riyadh-skyline.jpg",
+   "data-center.jpg",
+   "power-pylon.jpg",
+   "trading-screen.jpg",
+   "transport-train.jpg",
+   "hospital-emergency.jpg",
+   "infra-road-2.jpg",
+   "oil-refinery.jpg",
+   "infra-port.jpg",
+   "fb-sport-stadium-empty.jpg"
+  ],
+  "sayarat": [
+   "transport-train.jpg",
+   "infra-road-2.jpg"
   ]
  },
  "default": [
-  "parliament-of-egypt.jpg",
-  "city-traffic.jpg",
+  "data-center.jpg",
+  "power-pylon.jpg",
+  "trading-screen.jpg",
+  "transport-train.jpg",
+  "hospital-emergency.jpg",
+  "infra-road-2.jpg",
+  "oil-refinery.jpg",
   "infra-port.jpg",
-  "riyadh-skyline.jpg",
-  "beirut-downtown.jpg"
+  "fb-sport-stadium-empty.jpg"
  ],
  "verified": [
   "parliament-of-egypt.jpg",
-  "data-center.jpg",
-  "trading-screen.jpg",
-  "power-pylon.jpg",
   "city-traffic.jpg",
-  "infra-road-2.jpg",
-  "fb-sport-stadium-empty.jpg",
+  "suez-canal-ships.jpg",
   "beirut-downtown.jpg",
   "riyadh-skyline.jpg",
-  "hospital-emergency.jpg",
+  "data-center.jpg",
+  "power-pylon.jpg",
+  "trading-screen.jpg",
   "transport-train.jpg",
+  "hospital-emergency.jpg",
+  "infra-road-2.jpg",
   "oil-refinery.jpg",
   "infra-port.jpg",
-  "suez-canal-ships.jpg"
+  "fb-sport-stadium-empty.jpg"
  ],
  "rejected": [
   "airport-apron.jpg",
@@ -101,5 +171,25 @@
   "port-said-street.jpg",
   "school-classroom.jpg",
   "street-market-egypt.jpg"
+ ],
+ "egypt_only": [
+  "parliament-of-egypt.jpg",
+  "city-traffic.jpg",
+  "suez-canal-ships.jpg"
+ ],
+ "neutral": [
+  "data-center.jpg",
+  "power-pylon.jpg",
+  "trading-screen.jpg",
+  "transport-train.jpg",
+  "hospital-emergency.jpg",
+  "infra-road-2.jpg",
+  "oil-refinery.jpg",
+  "infra-port.jpg",
+  "fb-sport-stadium-empty.jpg"
+ ],
+ "arab": [
+  "beirut-downtown.jpg",
+  "riyadh-skyline.jpg"
  ]
 }
