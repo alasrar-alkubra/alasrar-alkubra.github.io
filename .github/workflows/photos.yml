@@ -26,6 +26,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      # نبضة بناء (main 20/12 00:10): في أول التشغيل مش آخره — البناء يبدأ مع بداية جلب الصور.
+      # continue-on-error: فشل النبضة (rate limit مثلًا) مبيوقفش جلب الصور أبدًا.
+      - name: Pulse the build
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run refresh.yml -R alasrar-alkubra/alasrar-alkubra.github.io --ref main \
+            && echo "pulse: refresh dispatched at $(date -u +%H:%M:%SZ) from photos run $GITHUB_RUN_ID"
       # مزامنة على شجرة نضيفة قبل الجلب: السحب بعد الجلب بيتصادم مع ملفات
       # assets/news غير المتتبَّعة اللي بتيجي في نفس الكوميت (فشل #5).
       - name: Sync main before fetching
@@ -104,11 +113,3 @@ jobs:
             sleep 5
             git pull --rebase --autostash origin main || { git rebase --abort || true; exit 1; }
           done
-      # نبضة بناء (main 19/12 21:54): جدولة refresh مخنوقة عند جيت هاب، وphotos بيلعب في ميعاده.
-      # كل تشغيل صور بينادي refresh بنفسه، فتبقى أرضية بناء مضمونة كل ٣٠ دقيقة على الأقل.
-      - name: Pulse the build
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh workflow run refresh.yml --ref main && echo 'refresh dispatched'
