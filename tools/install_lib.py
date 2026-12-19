@@ -101,9 +101,22 @@ def main():
         idx['dropped_at_install'] = [{'id': a, 'why': b} for a, b in dropped]
         json.dump(idx, open(idx_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     listed = {f['file'] for f in keep} | {f.get('thumb') or (f['id'] + '-thumb.jpg') for f in keep}
-    for name in os.listdir(FB):
-        if name.endswith('.jpg') and name not in listed:
-            subprocess.run(['git', 'rm', '-q', os.path.join(FB, name)])
+    # الحذف اتقفل (main 19/12 04:44): مكتبة الصور مش صور يتيمة، ومسح أي ملف مش في
+    # index.json كان بيمسح صور الدفعات الجديدة لأنها متسجلة في index-extra*.json.
+    try:
+        import json as _jx
+        for _xn in ('index-extra.json', 'index-extra-2.json', 'index-extra-3.json'):
+            _xp = os.path.join(FB, _xn)
+            if os.path.exists(_xp):
+                for _xf in ((_jx.load(open(_xp, encoding='utf-8')) or {}).get('frames') or []):
+                    if _xf.get('file'):
+                        listed.add(_xf['file'])
+                    listed.add(_xf.get('thumb') or (str(_xf.get('id')) + '-thumb.jpg'))
+    except Exception as _xe:
+        print('extra listing failed: %r' % (_xe,))
+    _orphans = [n for n in os.listdir(FB) if n.endswith('.jpg') and n not in listed]
+    if _orphans:
+        print('orphan photos kept (deletion disabled): %d' % (len(_orphans),))
     print('installed %d, kept %d, dropped %d, pending %d' % (len(made), len(keep), len(dropped), len(pending)))
     for d in dropped:
         print('  dropped', d[0], d[1])
