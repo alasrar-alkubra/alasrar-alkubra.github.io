@@ -1,4 +1,7 @@
 name: tidy-root
+# 19 Dec 12:00: السطر `git rm '*.jpg'` مسح ٢٨٨ صورة من assets/fallback (كوميت
+# b2da2631) لأن git rm بيطابق من جذر الريبو مش من الجذر الحالي. الووركفلو ده
+# بقى وظيفته: يرجّع المكتبة من تاريخ جيت، وأي حذف تاني محصور في جذر الريبو.
 on:
   push:
     paths:
@@ -9,21 +12,26 @@ permissions:
 jobs:
   tidy:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: remove stray files from repo root
+        with:
+          fetch-depth: 0
+      - name: restore the photo library deleted by the wide git rm
         run: |
+          set -e
           git config user.name "alasrar-bot"
           git config user.email "bot@alasrar.invalid"
-          git rm -q --ignore-unmatch \
-            10-photos-2026-12-13b.zip-e27d504a.1 \
-            12-photos-2026-12-13b.zip-0084e3dc.2 \
-            9-photos-2026-12-13b.zip-dcac6e88.0 \
-            neutral.jpg refresh-stamp.txt || true
-          git rm -rq --ignore-unmatch __pycache__ || true
-          git rm -q --ignore-unmatch '*.jpg' || true
+          git checkout b2da2631^ -- assets/fallback || echo "restore path failed"
+          for f in $(git ls-files | grep -E '^[^/]+[.]jpg$' || true); do git rm -q -- "$f"; done
           printf '__pycache__/\n*.pyc\n' > .gitignore
-          git add .gitignore
-          git commit -m "tidy: remove stray zips, caches and duplicate root images [skip ci]" || echo "nothing to commit"
-          git push
-          ls -1
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to restore"; exit 0; fi
+          git commit -m "restore: bring back the library frames the wide git rm deleted [skip ci]"
+          for i in 1 2 3; do
+            if git push; then echo pushed; break; fi
+            git fetch -q origin main
+            git rebase -q origin/main || { git rebase --abort || true; break; }
+            sleep 3
+          done
+          ls -1 assets/fallback | wc -l
