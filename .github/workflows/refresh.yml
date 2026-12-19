@@ -151,6 +151,7 @@ jobs:
       # والبناء بيقراها من الشيك أوت. مفيش شبكة ولا جلب في مسار النشر (main 19/12 16:58).
       - name: Build the wire from live sources
         timeout-minutes: 10
+        run: python3 build.py
       # صور البدائل المحايدة (main 19/12 20:58): الووركفلو بينزّلها من Pexels كل بناء،
       # مش بتتكوميت. الموجود بيتخطى، والفاشل بيتسجل في اللوج والبناء بيكمل.
       - name: Neutral fallback images
@@ -204,7 +205,6 @@ jobs:
               fh.write('\n'.join(log) + ('\n' if log else ''))
           print('neutral images: ok=%d skip=%d fail=%d' % (ok, skip, fail))
           PYNEU
-        run: python3 build.py
       - name: Institutional fallbacks only
         # حماية دائمة (main 19/12 18:13 و18:44): أي صورة من مكتبة assets/fallback مش
         # من مجموعة الأقسام المؤسسية بتتبدل قبل النشر — كارت، سايدبار، وصفحة خبر.
