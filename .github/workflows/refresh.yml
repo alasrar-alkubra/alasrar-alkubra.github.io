@@ -61,19 +61,49 @@ jobs:
               sleep 3
             done
           fi
+      # الشبكة هنا هي اللي كانت بتعلّق، مش سكربت التعديل: install_lib.py بيجيب
+      # صور من كومنز بـtimeout ١٨٠ ثانية و٥ محاولات لكل رابط، فخطوة واحدة كانت
+      # تقعد على الطابور ٢٠ دقيقة (تشغيل 4194). تعديل 17-build.py بقى في الملف
+      # نفسه (سطر 1777: action in ('frame','photo'))، فمفيش تعديل وقت تشغيل.
+      # كل أمر شبكي له سقف دلوقتي، وفشله مايوقفش البناء.
       - name: Wire the verified photo library
+        timeout-minutes: 6
         run: |
-          sed -i "s/res.get('action') == 'frame'/res.get('action') in ('frame', 'photo')/" 17-build.py
-          python3 -m pip install --quiet --disable-pip-version-check pillow || echo "no pillow"
+          timeout 120 python3 -m pip install --quiet --disable-pip-version-check pillow || echo "no pillow"
           if [ -f tools/install_lib.py ]; then
-            python3 tools/install_lib.py || echo "photo install failed; the wire keeps building"
+            timeout 240 python3 tools/install_lib.py || echo "photo install failed; the wire keeps building"
           fi
+          # لو السقف قطع الجلب في نص صورة، منسيبش ملف ناقص يدخل المكتبة
+          python3 - <<'PYJPG'
+          import pathlib
+          root = pathlib.Path('assets/fallback')
+          try:
+              from PIL import Image
+              def ok(p):
+                  try:
+                      with Image.open(p) as im:
+                          im.verify()
+                      return True
+                  except Exception:
+                      return False
+          except Exception:
+              def ok(p):
+                  b = p.read_bytes()
+                  return len(b) > 2000 and b'\xff\xd9' in b[-64:]
+          bad = 0
+          for p in sorted(root.glob('*.jpg')):
+              if not ok(p):
+                  p.unlink()
+                  bad += 1
+                  print('dropped truncated frame: %s' % p.name)
+          print('dropped %d truncated frame(s)' % bad)
+          PYJPG
           for n in egypt-desert-2 egypt-hospital energy-plant-2 health-hospital-2 money-market nile; do
             if [ -f "assets/fallback/$n.jpg" ]; then git rm -q "assets/fallback/$n.jpg"; fi
           done
           git config user.name "alasrar-wire-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -- assets/fallback 17-build.py
+          git add -- assets/fallback
           if git diff --cached --quiet; then
             echo "photo library already wired"
           else
@@ -89,10 +119,11 @@ jobs:
       # الجدولة عند GitHub بتتأخر (ساعة لكل workflow تقريباً على الريبو ده)، فالبيلود
       # المعلّق كان يستنى دورة install-files المنفصلة. البناء نفسه بيركّبه الأول.
       - name: Install any pending payloads before building
+        timeout-minutes: 5
         run: |
           set -e
           if [ -d content/payloads ] && [ -n "$(ls -A content/payloads 2>/dev/null)" ]; then
-            python3 tools/install_pending.py || echo "payload install failed; the wire keeps building"
+            timeout 150 python3 tools/install_pending.py || echo "payload install failed; the wire keeps building"
             git add -A
             if ! git diff --cached --quiet; then
               git commit -q -m "install: pending payloads applied before the build [skip ci]" || true
@@ -107,7 +138,10 @@ jobs:
           else
             echo "no pending payloads"
           fi
+      # البناء الناجح بياخد ٢–٦ دقايق (4188: دقيقتين، 4186: ٦ دقايق)، فالسقف
+      # هنا ١٠ دقايق: يقطع البناء المعلّق من غير ما يقطع بناءً شغال.
       - name: Build the wire from live sources
+        timeout-minutes: 10
         run: python3 build.py
       - name: Stamp the real build time into edition.json
         run: |
