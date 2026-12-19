@@ -1,0 +1,35 @@
+name: tick
+# نبضة بناء (main 19/12 21:54): جيت هاب بيخنق جدولة refresh (*/5 بقت كل ٣٠–٤٥ دقيقة)،
+# وكل ووركفلو بياخد رصيد جدولة لوحده — photos وcloudflare-mirror شغالين بانتظام.
+# الـtick بيكتب ملف مخفي تحت content/ed/ (موجود في paths بتاعة refresh) فيطلق بناء كل ١٠ دقايق.
+# مفيش [skip ci] في الرسالة — عشان البناء يطلق فعلًا.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: tick-writer
+  cancel-in-progress: false
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Touch the build trigger
+        run: |
+          set -u
+          git config user.name 'alasrar-alkubra'
+          git config user.email 'alasrar-alkubra@users.noreply.github.com'
+          date -u +%Y-%m-%dT%H:%M:%SZ > content/ed/.tick
+          git add -- content/ed/.tick
+          if git diff --cached --quiet; then echo 'tick unchanged'; exit 0; fi
+          git commit -q -m 'tick: build trigger'
+          for i in 1 2 3; do
+            if git push -q origin HEAD:main; then echo 'tick pushed'; exit 0; fi
+            sleep 5
+            git pull --rebase --autostash origin main || exit 1
+          done
+          echo 'tick push failed'; exit 1
