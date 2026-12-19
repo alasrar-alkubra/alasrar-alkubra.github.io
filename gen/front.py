@@ -405,15 +405,21 @@ def _neutral_list():
     return out
 
 
+# بديل مؤسسي محايد لكل قسم — مفيش معالم سياحية ولا معابد (main 19/12 18:13)
 SECTION_PHOTO = {
-    'misr': 'cairo-sultan-hassan.jpg', 'akhbar': 'city-traffic.jpg',
-    'arabi': 'al-azhar.jpg', 'alami': 'airport-apron.jpg',
-    'siyasa': 'cairo-sultan-hassan.jpg', 'iqtisad': 'dollar-note.jpg',
-    'teknologia': 'data-center.jpg', 'riyada': 'airport-apron.jpg',
-    'fan': 'al-azhar.jpg', 'hawadeth': 'ambulance-egypt.jpg',
-    'sayarat': 'city-traffic.jpg', 'sihha': 'ambulance-egypt.jpg',
-    'taelim': 'al-azhar.jpg', 'tarikh': 'al-azhar.jpg',
+    'misr': 'parliament-of-egypt.jpg', 'akhbar': 'giza-street.jpg',
+    'arabi': 'aleppo-city.jpg', 'alami': 'belgrade-city.jpg',
+    'siyasa': 'parliament-of-egypt.jpg', 'iqtisad': 'trading-screen.jpg',
+    'teknologia': 'data-center.jpg', 'riyada': 'sport-stadium-2.jpg',
+    'fan': 'street-market-egypt.jpg', 'hawadeth': 'police-car-egypt.jpg',
+    'sayarat': 'infra-road-2.jpg', 'sihha': 'hospital-egypt.jpg',
+    'taelim': 'school-classroom.jpg', 'tarikh': 'street-market-egypt.jpg',
 }
+
+# أي صورة معلم سياحي أو معبد تتشال من البدائل خالص: أسوأ من مفيش صورة (main 19/12 18:13)
+LANDMARK = ('abu-simbel', 'pyramid', 'sphinx', 'karnak', 'luxor', 'temple',
+            'eiffel', 'colosseum', 'taj-mahal', 'al-azhar', 'brooklyn-bridge',
+            'golden-gate', 'fortress', 'mosque', 'church', 'museum', 'castle')
 
 _USED_GENERIC = {}
 
@@ -435,8 +441,11 @@ def _fallback_pool():
         _d = os.path.join('assets', 'fallback')
         for _f in sorted(os.listdir(_d)):
             _l = _f.lower()
-            if _l.endswith(('.jpg', '.jpeg', '.png', '.webp')) and '-thumb' not in _l:
-                out.append('/assets/fallback/' + _f)
+            if not _l.endswith(('.jpg', '.jpeg', '.png', '.webp')) or '-thumb' in _l:
+                continue
+            if any(_k in _l for _k in LANDMARK):
+                continue
+            out.append('/assets/fallback/' + _f)
     except Exception:
         out = []
     _FB_CACHE['v'] = out
@@ -478,7 +487,7 @@ def _w_media(it, kind='16x9'):
         # كارت بلا صورة: صورة فوتوغرافية عامة، مش فريم القسم (main 18/12 22:28)
         _cls = {'16x9': 'pimg pimg--16x9', 'sq': 'pimg pimg--sq', '43': 'pimg pimg--43'}.get(kind, 'pimg pimg--16x9')
         _src = _generic_for(it)
-        return ('<span class="%s"><img src="%s" alt="" width="800" height="450" loading="lazy" '
+        return ('<span class="%s"><img src="%s" alt="صورة تعبيرية" width="800" height="450" loading="lazy" '
                 'referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=\'%s\'"></span>'
                 '<span class="pimg-cap">صورة تعبيرية</span>' % (_cls, _R.e(_src), _R.e(_src)))
     if '/assets/frames/' in html_out:
