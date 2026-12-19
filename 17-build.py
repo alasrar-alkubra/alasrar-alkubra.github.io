@@ -629,6 +629,14 @@ UNPUBLISH = set()
 UNPUBLISH_TARGETS = {}
 
 
+def _norm_slug(s):
+    """مفتاح موحّد: بعض المدخلات متخزّنة كمسار /news/<slug>/ فما كانتش تطابق السلَغ المجرّد."""
+    s = str(s or '').strip().strip('/')
+    if s.startswith('news/'):
+        s = s[5:]
+    return s.strip('/')
+
+
 def _load_unpublish():
     p = os.path.join(ROOT, 'content', 'unpublish.json')
     try:
@@ -638,7 +646,7 @@ def _load_unpublish():
     rows = d.get('slugs') if isinstance(d, dict) else d
     out = set()
     for x in rows or []:
-        s = str((x.get('slug') if isinstance(x, dict) else x) or '').strip()
+        s = _norm_slug(str((x.get('slug') if isinstance(x, dict) else x) or '').strip())
         if s:
             out.add(s)
             if isinstance(x, dict):
