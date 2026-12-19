@@ -1,42 +1,56 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""حماية دائمة (main 19/12 18:13 و18:44): أي صورة من مكتبة assets/fallback
-مش من المجموعة المؤسسية بتتبدل ببديل مؤسسي قبل النشر، وalt بيبقى «صورة تعبيرية».
-بيتشاف بعد البناء على docs/ نفسها، فمفيش مسار بيعدّي."""
+"""حماية دائمة (main 19/12 18:13، 18:44، 19:08): صور البدائل مؤسسية بس،
+ومفيش ملف بيتكرر أكتر من مرتين على الصفحة الواحدة.
+المجموعات في content/fallback-sets.json — مصدر واحد للموقع وللحماية."""
+import json
 import os
 import re
 import sys
 
-INST = {
-    'misr': 'parliament-of-egypt.jpg', 'akhbar': 'giza-street.jpg',
-    'arabi': 'aleppo-city.jpg', 'alami': 'belgrade-city.jpg',
-    'siyasa': 'parliament-of-egypt.jpg', 'iqtisad': 'trading-screen.jpg',
-    'teknologia': 'data-center.jpg', 'riyada': 'sport-stadium-2.jpg',
-    'fan': 'street-market-egypt.jpg', 'hawadeth': 'police-car-egypt.jpg',
-    'sayarat': 'infra-road-2.jpg', 'sihha': 'hospital-egypt.jpg',
-    'taelim': 'school-classroom.jpg', 'tarikh': 'street-market-egypt.jpg',
-}
-ROT = ('parliament-of-egypt.jpg', 'giza-street.jpg', 'belgrade-city.jpg',
-       'street-market-egypt.jpg', 'united-states-state-department.jpg')
-ALLOW = set(INST.values()) | set(ROT) | {
-    'banha-nile.jpg', 'baghdad-city.jpg', 'us-flag.jpg', 'supreme-court-us.jpg',
-    'dollar-note.jpg', 'european-central-bank.jpg', 'laboratory-work.jpg',
-    'factory-machine.jpg', 'fb-sport-stadium-empty.jpg',
-    'fb-sport-athletics-stadium.jpg', 'police-car-egypt-2.jpg',
-    'hospital-emergency.jpg', 'lab-research.jpg', 'transport-train.jpg',
-    'airport-apron.jpg', 'classroom-desks.jpg', 'power-pylon.jpg', 'infra-port.jpg',
-}
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+SETS_FILE = os.path.join(ROOT, 'content', 'fallback-sets.json')
+DEFAULT = ['giza-street.jpg', 'parliament-of-egypt.jpg', 'city-traffic.jpg',
+           'nile-cairo.jpg', 'belgrade-city.jpg']
 
 
-def swap(name, sec):
-    if name in ALLOW:
-        return name
-    return INST.get(sec) or ROT[sum(map(ord, name)) % len(ROT)]
+def load_sets():
+    try:
+        doc = json.load(open(SETS_FILE, encoding='utf-8'))
+        secs = {k: [str(x) for x in v if x] for k, v in (doc.get('sections') or {}).items()}
+        dflt = [str(x) for x in (doc.get('default') or DEFAULT) if x]
+        return secs, dflt
+    except Exception as exc:
+        sys.stderr.write('fallback guard: sets file unreadable (%r)\n' % (exc,))
+        return {}, DEFAULT
 
 
-def clean(html, sec):
+def clean(html, sec, sets, default, union):
+    used = {}
+
     def rep(m):
-        return m.group(0).replace(m.group(1), swap(m.group(1), sec))
+        name = m.group(1)
+        first = sets.get(sec) or default
+        pool = list(first) + [f for f in union if f not in first]
+        if name in first and used.get(name, 0) < 2:
+            used[name] = used.get(name, 0) + 1
+            return m.group(0)
+        pick = None
+        for f in pool:
+            if used.get(f, 0) < 2:
+                pick = f
+                break
+        if pick is None:
+            best, bestn = pool[0], 10 ** 6
+            for f in pool:
+                n = used.get(f, 0)
+                if n < bestn:
+                    best, bestn = f, n
+            pick = best
+        used[pick] = used.get(pick, 0) + 1
+        return m.group(0).replace(name, pick)
+
     html = re.sub(r"/assets/fallback/([^\"'\s>)]+)", rep, html)
     html = re.sub(r'(<img\b[^>]*?src="/assets/fallback/[^"]*"[^>]*?)alt="[^"]*"',
                   r'\1alt="صورة تعبيرية"', html)
@@ -44,6 +58,14 @@ def clean(html, sec):
 
 
 def main(root='docs'):
+    sets, default = load_sets()
+    union = []
+    for _v in sets.values():
+        for _f in _v:
+            if _f not in union:
+                union.append(_f)
+    if not union:
+        union = list(default)
     changed = 0
     for base, _dirs, files in os.walk(root):
         for fn in files:
@@ -58,7 +80,7 @@ def main(root='docs'):
                 continue
             if '/assets/fallback/' not in t:
                 continue
-            t2 = clean(t, sec)
+            t2 = clean(t, sec, sets, default, union)
             if t2 != t:
                 open(p, 'w', encoding='utf-8').write(t2)
                 changed += 1
