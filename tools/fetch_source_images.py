@@ -154,30 +154,80 @@ def upgrade_url(u):
         return re.sub(r'/\d{2,4}x\d{2,4}o?/', '/1200x675o/', u)
     if re.search(r'-\d{2,4}x\d{2,4}\.(?:jpe?g|png|webp)$', u, re.I):
         return re.sub(r'-\d{2,4}x\d{2,4}(\.(?:jpe?g|png|webp))$', r'\1', u, flags=re.I)
+    # aa.com.tr: thumbs_b_c_<hash>.jpg هو ثامبنيل، والصورة الكاملة هي <hash>.jpg نفسها (main 19/12 20:53)
+    if 'aa.com.tr' in u and 'thumbs_' in u:
+        return re.sub(r'thumbs_[a-z]_c_', '', u)
     return u
 
 
 def page_image_candidates(html, base):
-    out = []
-    for pat in (r'<meta[^>]+property=["\']og:image(?::url)?["\'][^>]+content=["\']([^"\']+)',
-                r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image',
-                r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)'):
-        for m in re.finditer(pat, html, re.I):
-            out.append(m.group(1))
-    for m in re.finditer(r'<img[^>]+(?:data-src|data-lazy-src|src)=["\']([^"\']+\.(?:jpe?g|png|webp)[^"\']*)', html, re.I):
-        out.append(m.group(1))
-    seen, clean = set(), []
-    upgraded = [upgrade_url(u) for u in out]
-    for u in upgraded + out:
+    """يرجّع [(url, source)] بترتيب الأولوية (main 19/12 20:53):
+    JSON-LD → og:image بعد upgrade_url → أكبر srcset → twitter:image → أكبر <img>.
+    الـsource بيتسجل في اللوج عشان نعرف أنهي مصدر بينفع مع أنهي موقع."""
+    ranked = []
+
+    def add(u, source):
+        if not u:
+            return
         u = u.strip().replace('&amp;', '&')
         if u.startswith('//'):
             u = 'https:' + u
         elif u.startswith('/'):
             u = urllib.parse.urljoin(base, u)
-        if not u.startswith('http') or u in seen:
+        if u.startswith('http'):
+            ranked.append((u, source))
+
+    # 1) JSON-LD
+    for m in re.finditer(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', html, re.S | re.I):
+        blob = m.group(1)
+        for im in re.findall(r'"image"\s*:\s*(?:\[[^\]]*?)?["\']([^"\']+\.(?:jpe?g|png|webp)[^"\']*)', blob, re.I):
+            add(im, 'jsonld')
+        for im in re.findall(r'"url"\s*:\s*["\']([^"\']+\.(?:jpe?g|png|webp)[^"\']*)', blob, re.I):
+            if 'logo' not in im.lower():
+                add(im, 'jsonld')
+
+    # 2) og:image بعد upgrade_url
+    for pat in (r'<meta[^>]+property=["\']og:image(?::url)?["\'][^>]+content=["\']([^"\']+)',
+                r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image'):
+        for m in re.finditer(pat, html, re.I):
+            add(upgrade_url(m.group(1)), 'og')
+
+    # 3) أكبر مرشح في srcset
+    for m in re.finditer(r'srcset=["\']([^"\']+)["\']', html, re.I):
+        best, bw = None, 0
+        for part in m.group(1).split(','):
+            bits = part.strip().split()
+            if not bits:
+                continue
+            u = bits[0]
+            w = 0
+            if len(bits) > 1 and bits[1].endswith('w'):
+                try:
+                    w = int(bits[1][:-1])
+                except ValueError:
+                    w = 0
+            if w >= bw:
+                best, bw = u, w
+        add(upgrade_url(best), 'srcset')
+
+    # 4) twitter:image
+    for m in re.finditer(r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)', html, re.I):
+        add(upgrade_url(m.group(1)), 'twitter')
+
+    # 5) أكبر <img> في الصفحة (نتخطى اللوجوهات والأيقونات)
+    for m in re.finditer(r'<img[^>]+(?:data-src|data-lazy-src|src)=["\']([^"\']+\.(?:jpe?g|png|webp)[^"\']*)', html, re.I):
+        u = m.group(1)
+        low = u.lower()
+        if any(k in low for k in ('logo', '/themes/', 'icon', 'sprite', 'avatar', 'flag')):
+            continue
+        add(upgrade_url(u), 'img')
+
+    seen, clean = set(), []
+    for u, source in ranked:
+        if u in seen:
             continue
         seen.add(u)
-        clean.append(u)
+        clean.append((u, source))
     return clean
 
 
@@ -351,14 +401,6 @@ def main():
     # القايمة بتتبني من الصفحة المبنية في نفس التشغيل — مفيش شغل على سلَغات مش معروضة
     # روابط المصادر من الديسك (main 19/12 19:56): بتتقدّم على أي ترتيب تاني
     EXTRA = {}
-    EXCL = set()
-    try:
-        _ex = json.load(open(os.path.join(ROOT, 'content', 'photo-exclusions.json'), encoding='utf-8'))
-        EXCL = set(str((_r or {}).get('slug') or '').strip() for _r in (_ex.get('reject') or []))
-    except Exception:
-        EXCL = set()
-    if EXCL:
-        print('desk photo exclusions: %d' % len(EXCL))
     try:
         _su = json.load(open(os.path.join(ROOT, 'content', 'source-urls.json'), encoding='utf-8'))
         for _r in _su.get('rows') or []:
@@ -428,17 +470,6 @@ def main():
                 and slug not in PENDING and slug not in PRIORITY):
             log_lines.append('%s | %s | - | - | - | - | skipped: no published page' % (slug, url))
             continue
-        if slug in EXCL:
-            _p = os.path.join(NEWS_DIR, slug + '.jpg')
-            if os.path.exists(_p):
-                try:
-                    os.remove(_p)
-                except Exception:
-                    pass
-            cards['cards'].pop(slug, None)
-            prov['photos'].pop(slug, None)
-            log_lines.append('%s | %s | - | - | - | - | skipped: desk rejected' % (slug, url))
-            continue
         if slug in SKIP_SLUGS:
             log_lines.append('%s | %s | - | - | - | - | skipped: blocked slug' % (slug, url))
             continue
@@ -461,7 +492,7 @@ def main():
             if reason:
                 raise ValueError(reason)
             head = set(norm(row.get('title') or ''))
-            for cand in page_image_candidates(html, url)[:4]:
+            for cand, cand_src in page_image_candidates(html, url)[:8]:
                 try:
                     st, data = get(cand, timeout=8)
                 except Exception:
@@ -477,7 +508,7 @@ def main():
                 if head and not (head & ev):
                     reason = 'no headline match: %s' % ((alt or 'no alt')[:40])
                     continue
-                picked = (cand, out, w, h, alt)
+                picked = (cand, out, w, h, alt, cand_src)
                 break
         except urllib.error.HTTPError as exc:
             # 403/429 = حجب، مش مصدر ميت (main 19/12 20:00)
@@ -487,7 +518,7 @@ def main():
         if not picked:
             log_lines.append('%s | %s | - | - | - | - | rejected: %s' % (slug, url, reason or 'no image'))
             continue
-        cand, out, w, h, alt = picked
+        cand, out, w, h, alt, cand_src = picked
         with open(os.path.join(NEWS_DIR, slug + '.jpg'), 'wb') as fh:
             fh.write(out)
         rel = '/assets/news/' + slug + '.jpg'
@@ -497,8 +528,9 @@ def main():
         prov['photos'][slug] = {'page': url, 'image': cand, 'alt': alt,
                                 'fetched': __import__('datetime').date.today().isoformat(),
                                 'resolution': '%dx%d' % (w, h), 'credit': credit}
-        log_lines.append('%s | %s | %s | %s | %s | %dx%d | %s' % (
-            slug, url, cand, credit_for(cand, url), prov['photos'][slug]['fetched'], w, h, credit))
+        prov['photos'][slug]['from'] = cand_src
+        log_lines.append('%s | %s | %s | %s | %s | %dx%d | %s [%s]' % (
+            slug, url, cand, credit_for(cand, url), prov['photos'][slug]['fetched'], w, h, credit, cand_src))
         done += 1
     # مدخلات كاذبة: صورة مسجّلة والملف مش موجود — تتشال (main 19/12 19:17)
     _dropped = []
