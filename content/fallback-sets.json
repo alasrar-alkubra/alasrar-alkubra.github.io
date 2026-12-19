@@ -1,15 +1,16 @@
 {
- "note": "بدائل مؤسسية مفحوصة بالعين: مفيش لوحات إعلانات ولا ماركات ولا وجوه. مرفوض لحد دلوقتي: giza-street (Mobil/ELZINY)، street-market-egypt وport-said-street (وجوه)، alexandria-corniche (TORNADO)، laboratory-work وlab-research (وجوه)، school-classroom (أطفال)، hospital-corridor (Stryker). الفحص مستمر على دفعات (main 19/12 20:00).",
+ "note": "بدائل مؤسسية مفحوصة بالعين (١٤ مقبولة / ١٢ مرفوضة). مفيش لوحات إعلانات ولا ماركات ولا وجوه. الفحص مستمر على دفعات (main 19/12 20:00).",
  "sections": {
   "misr": [
    "parliament-of-egypt.jpg",
    "city-traffic.jpg",
+   "suez-canal-ships.jpg",
    "power-pylon.jpg"
   ],
   "akhbar": [
    "city-traffic.jpg",
    "parliament-of-egypt.jpg",
-   "beirut-downtown.jpg"
+   "infra-port.jpg"
   ],
   "arabi": [
    "beirut-downtown.jpg",
@@ -18,7 +19,8 @@
   "alami": [
    "riyadh-skyline.jpg",
    "beirut-downtown.jpg",
-   "parliament-of-egypt.jpg"
+   "infra-port.jpg",
+   "suez-canal-ships.jpg"
   ],
   "siyasa": [
    "parliament-of-egypt.jpg",
@@ -26,7 +28,8 @@
   ],
   "iqtisad": [
    "trading-screen.jpg",
-   "city-traffic.jpg"
+   "oil-refinery.jpg",
+   "infra-port.jpg"
   ],
   "teknologia": [
    "data-center.jpg",
@@ -34,7 +37,7 @@
   ],
   "riyada": [
    "fb-sport-stadium-empty.jpg",
-   "city-traffic.jpg"
+   "transport-train.jpg"
   ],
   "fan": [
    "city-traffic.jpg",
@@ -46,6 +49,7 @@
   ],
   "sayarat": [
    "infra-road-2.jpg",
+   "transport-train.jpg",
    "city-traffic.jpg"
   ],
   "sihha": [
@@ -78,14 +82,22 @@
   "fb-sport-stadium-empty.jpg",
   "beirut-downtown.jpg",
   "riyadh-skyline.jpg",
-  "hospital-emergency.jpg"
+  "hospital-emergency.jpg",
+  "transport-train.jpg",
+  "oil-refinery.jpg",
+  "infra-port.jpg",
+  "suez-canal-ships.jpg"
  ],
  "rejected": [
+  "airport-apron.jpg",
   "alexandria-corniche.jpg",
+  "factory-egypt.jpg",
   "giza-street.jpg",
   "hospital-corridor.jpg",
+  "hospital-egypt.jpg",
   "lab-research.jpg",
   "laboratory-work.jpg",
+  "metro-platform.jpg",
   "port-said-street.jpg",
   "school-classroom.jpg",
   "street-market-egypt.jpg"
