@@ -436,13 +436,12 @@ def _effective(m, now):
             if m.get('minute') in (None, ''):
                 m['minute'] = 90
     elif st in ('', 'scheduled', 'upcoming'):
-        if 0 <= mins < 120:
-            m['status'] = 'live'
-            m['live'] = True
-            if m.get('minute') in (None, ''):
-                m['minute'] = int(mins)
-        elif mins >= 120:
+        # «مباشر» من التغذية بس. الوقت بيقول «بدأ» أو «انتهت»، ومش بيخترع مباشر
+        # (main 19/12 19:08: ١١ «جارٍ الآن» على صفحة واحدة رقم مش معقول).
+        if mins >= 120:
             m['status'] = 'ft'
+        elif mins >= 0:
+            m['status'] = 'started'
     return m
 
 
@@ -450,6 +449,9 @@ def _state_label(m):
     st = _st(m)
     if _is_live(st):
         return 'جارٍ الآن'
+    if st == 'started':
+        ko = _dt(m.get('kickoff'))
+        return ('بدأ %s' % _clock(ko)) if ko else 'بدأت'
     if st == 'ft':
         return 'انتهت'
     if st == 'postponed':
@@ -505,7 +507,7 @@ def _row(m, now, linked):
     score = ''
     sc = m.get('score') or {}
     lab = _state_label(m)
-    if st in ('ft', 'postponed', 'cancelled', 'awarded') or _is_live(st):
+    if st in ('ft', 'postponed', 'cancelled', 'awarded', 'started') or _is_live(st):
         if sc.get('home') is not None and sc.get('away') is not None:
             score = '<span class="lv-sc">%s – %s</span>' % (ar_num(sc['home']), ar_num(sc['away']))
         if lab:
@@ -513,6 +515,8 @@ def _row(m, now, linked):
             score = '<span class="%s">%s</span>' % (_cls, e(lab)) + score
         if st == 'ft' and not score:
             score = '<span class="lv-rc-time">النتيجة لسه</span>'
+        if st == 'started' and not sc.get('home'):
+            pass
     venue = (m.get('venue') or '').strip()
     chan = (m.get('channel') or '').strip()
     _un = 'لم يُعلن'
@@ -564,7 +568,6 @@ INDEX_REFRESH_JS = """
     var ko0=new Date(m.kickoff||'');
     if(!isNaN(ko0)){ var mins0=(Date.now()-ko0.getTime())/60000;
       if(isLIVE && mins0>=120){ isLIVE=false; isDONE=true; st='ft'; }
-      else if(!isLIVE && !isDONE && mins0>=0 && mins0<120){ isLIVE=true; st='live'; m.live={minute:Math.floor(mins0)}; }
     }
     if(isLIVE) out+='<span class="lv-rc-live">\u0645\u0628\u0627\u0634\u0631</span>';
     else if(st==='ft') out+='<span class="lv-rc-time">\u0627\u0646\u062a\u0647\u062a</span>';
