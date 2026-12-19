@@ -143,11 +143,13 @@ jobs:
       # البناء الناجح بياخد ٢–٦ دقايق (4188: دقيقتين، 4186: ٦ دقايق)، فالسقف
       # هنا ١٠ دقايق: يقطع البناء المعلّق من غير ما يقطع بناءً شغال.
       - name: Fetch source photos for the newest stories
-        timeout-minutes: 6
+        # ميزانية قصيرة: الخطوة كانت بتاخد ٦ دقايق فتأخّر كل بناء (main 19/12 16:10).
+        # اللي ميتلحقش بيتكمّل في الدورة اللي بعدها — الكرون كل ٥ دقايق.
+        timeout-minutes: 4
         continue-on-error: true
         run: |
-          timeout 120 python3 -m pip install --quiet --disable-pip-version-check pillow || echo "no pillow"
-          PYTHONIOENCODING=utf-8 python3 tools/fetch_source_images.py --limit 20
+          timeout 60 python3 -m pip install --quiet --disable-pip-version-check pillow || echo "no pillow"
+          PYTHONIOENCODING=utf-8 python3 tools/fetch_source_images.py --limit 20 --budget 75
       - name: Build the wire from live sources
         timeout-minutes: 10
         run: python3 build.py
