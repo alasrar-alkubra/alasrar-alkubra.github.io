@@ -1684,6 +1684,18 @@ def _place_allowed(fid, it):
     return _ar_find(stand, label) or _ar_find(stand, country)
 
 
+# فريمات الديسك الاقتصادية تُخدم من الموقع (main 19/12 13:25): pkg/economy تُنسخ
+# إلى docs/pkg/economy وقت البناء، زي pkg/neutral. الصور نفسها مش مصرية، والفهرس
+# مش بيدّعي: kind place بلا مكان، والمطابقة بالـmatch_terms في العنوان.
+try:
+    import shutil as _sh_ec
+    _ec_src = os.path.join(ROOT, 'pkg', 'economy')
+    if os.path.isdir(_ec_src):
+        _sh_ec.copytree(_ec_src, os.path.join(ROOT, 'docs', 'pkg', 'economy'), dirs_exist_ok=True)
+except Exception as _exc_ec:
+    print('economy frames not copied: %r' % (_exc_ec,), file=sys.stderr)
+
+
 def story_country(it):
     """بلد الخبر (main 19/12 13:16): القسم ثم ذكر البلد في العنوان، ومش القسم لوحده.
     خبر «الحد الأدنى للأجور» في قسم اقتصاد بلدُه مصر لأن العنوان مصري بالكامل.
