@@ -831,21 +831,20 @@ finally:
             except Exception:
                 continue
             _ch5 = False
-            if '<figure' not in _t5 and 'class="pbyline"' in _t5 and _fb5:
-                _sec5 = ''
-                _msec5 = _re5.search(r'href="/section/([a-z]+)/"', _t5)
-                if _msec5:
-                    _sec5 = _msec5.group(1)
-                _cat5 = {'misr': 'egypt', 'arabi': 'arab', 'riyada': 'sport',
-                         'teknologia': 'asia', 'sihha': 'health'}.get(_sec5, '')
-                _f5 = None
-                if _cat5:
-                    for _cand5 in _fb5:
-                        if (_cand5.get('category') or '') == _cat5:
-                            _f5 = _cand5
-                            break
-                if _f5 is None:
-                    _f5 = _fb5[0]
+            _sec5 = ''
+            _msec5 = _re5.search(r'href="/section/([a-z]+)/"', _t5)
+            if _msec5:
+                _sec5 = _msec5.group(1)
+            _cat5 = {'misr': 'egypt', 'arabi': 'arab', 'riyada': 'sport',
+                     'teknologia': 'asia', 'aqtsad': 'energy'}.get(_sec5, 'generic')
+            _cands5 = [c for c in _fb5 if (c.get('category') or '') == _cat5]
+            if not _cands5:
+                _cands5 = [c for c in _fb5 if (c.get('category') or '') == 'generic'] or _fb5
+            _f5 = None
+            if _cands5:
+                _seed5 = sum(ord(_cx5) for _cx5 in _slug5)
+                _f5 = _cands5[_seed5 % len(_cands5)]
+            if _f5 is not None and '<figure' not in _t5 and 'class="pbyline"' in _t5:
                 _fig5 = ('<figure class="pfig"><img src="/assets/fallback/%s" alt="صورة تعبيرية"'
                          ' width="728" height="410" loading="eager" referrerpolicy="no-referrer">'
                          '<figcaption class="pfig-cap">صورة تعبيرية</figcaption></figure>'
@@ -854,6 +853,12 @@ finally:
                 _ch5 = True
                 _nofig5 += 1
                 _lines5.append('no photo: added /assets/fallback/%s to /news/%s/' % (_f5['file'], _slug5))
+            elif _f5 is not None and _fb5 and ('/assets/fallback/' + _fb5[0]['file']) in _t5 \
+                    and _f5['file'] != _fb5[0]['file']:
+                _t5 = _t5.replace('/assets/fallback/' + _fb5[0]['file'], '/assets/fallback/' + _f5['file'])
+                _ch5 = True
+                _recap5 += 1
+                _lines5.append('photo re-pick: /assets/fallback/%s to /news/%s/' % (_f5['file'], _slug5))
             if _slug5 not in _CAP_KEEP and '/assets/fallback/' in _t5:
                 def _fix5(_m5):
                     _blk5 = _m5.group(0)
