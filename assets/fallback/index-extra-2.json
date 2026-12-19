@@ -2,8 +2,8 @@
  "frames": [
   {
    "id": "offshore-platform",
-   "file": "offshore-platform.jpg",
-   "thumb": "offshore-platform-thumb.jpg",
+   "file": "fb-offshore-platform.jpg",
+   "thumb": "fb-offshore-platform-thumb.jpg",
    "w": 1200,
    "h": 675,
    "kind": "object",
@@ -43,13 +43,12 @@
    "caption_ar": null,
    "source_sha256": "5bce3e38ef5662acdfb03702231419a20d81d46907044a7b02e02fe68c0790fd",
    "frame_sha256": "539083e07cd2f13d1c5ab78be4932455864225d6d8fa2ca073e1a70ca4e84beb",
-   "treatment": "16:9 crop (centre; 30% from top on tall images), resized 1200x675, JPEG q88",
-   "category": "energy"
+   "treatment": "16:9 crop (centre; 30% from top on tall images), resized 1200x675, JPEG q88"
   },
   {
    "id": "oil-storage-tanks",
-   "file": "oil-storage-tanks.jpg",
-   "thumb": "oil-storage-tanks-thumb.jpg",
+   "file": "fb-oil-storage-tanks.jpg",
+   "thumb": "fb-oil-storage-tanks-thumb.jpg",
    "w": 1200,
    "h": 675,
    "kind": "object",
@@ -89,13 +88,12 @@
    "caption_ar": null,
    "source_sha256": "87d76f34d320f2a2596f82565e4bf1eccec51778e6b1eb00eaabb601158ff5c2",
    "frame_sha256": "4b656dface546633fd16ddd54c18aef3d2e0945a00123f5d1f258105ea612189",
-   "treatment": "16:9 crop (centre; 30% from top on tall images), resized 1200x675, JPEG q88",
-   "category": "energy"
+   "treatment": "16:9 crop (centre; 30% from top on tall images), resized 1200x675, JPEG q88"
   },
   {
    "id": "lng-terminal-tanker",
-   "file": "lng-terminal-tanker.jpg",
-   "thumb": "lng-terminal-tanker-thumb.jpg",
+   "file": "fb-lng-terminal-tanker.jpg",
+   "thumb": "fb-lng-terminal-tanker-thumb.jpg",
    "w": 1200,
    "h": 675,
    "kind": "object",
@@ -135,13 +133,12 @@
    "caption_ar": null,
    "source_sha256": "2c628f9c979da7d5d71f9e426eded463f16a8f5a0a941d49dfef457250732d01",
    "frame_sha256": "dc0e562e8d585298432c63a0b667c9411db3f0eca4883f8f5a5977058387471f",
-   "treatment": "16:9 crop (centre; 30% from top on tall images), resized 1200x675, JPEG q88",
-   "category": "energy"
+   "treatment": "16:9 crop (centre; 30% from top on tall images), resized 1200x675, JPEG q88"
   },
   {
    "id": "refinery-panorama",
-   "file": "refinery-panorama.jpg",
-   "thumb": "refinery-panorama-thumb.jpg",
+   "file": "fb-refinery-panorama.jpg",
+   "thumb": "fb-refinery-panorama-thumb.jpg",
    "w": 1200,
    "h": 675,
    "kind": "object",
@@ -181,13 +178,12 @@
    "caption_ar": null,
    "source_sha256": "e593c1e56988d86e235dc5b6fa65fd72af3f42aa715ecd0c8e504f34b5775ffa",
    "frame_sha256": "6db2412e1ffd667f102035e967a6fc13083e0ffa6284b6c5a248a22689ac2712",
-   "treatment": "16:9 crop (centre; 30% from top on tall images), resized 1200x675, JPEG q88",
-   "category": "energy"
+   "treatment": "16:9 crop (centre; 30% from top on tall images), resized 1200x675, JPEG q88"
   },
   {
    "id": "vaccine-vial-syringe",
-   "file": "vaccine-vial-syringe.jpg",
-   "thumb": "vaccine-vial-syringe-thumb.jpg",
+   "file": "fb-vaccine-vial-syringe.jpg",
+   "thumb": "fb-vaccine-vial-syringe-thumb.jpg",
    "w": 1200,
    "h": 675,
    "kind": "object",
@@ -227,13 +223,12 @@
    "caption_ar": null,
    "source_sha256": "0a108291e61a22adcbdc534d653602e57bf97f51046629e34e38aa651649bfc9",
    "frame_sha256": "0ff303ac58b4892603231beac42ebaaebc36a6c62be7c77672fc6b9207b98eb5",
-   "treatment": "16:9 crop (centre; 30% from top on tall images), resized 1200x675, JPEG q88",
-   "category": "health"
+   "treatment": "16:9 crop (centre; 30% from top on tall images), resized 1200x675, JPEG q88"
   },
   {
    "id": "stethoscope-desk",
-   "file": "stethoscope-desk.jpg",
-   "thumb": "stethoscope-desk-thumb.jpg",
+   "file": "fb-stethoscope-desk.jpg",
+   "thumb": "fb-stethoscope-desk-thumb.jpg",
    "w": 1200,
    "h": 675,
    "kind": "object",
@@ -273,13 +268,12 @@
    "caption_ar": null,
    "source_sha256": "0e22bc561bd246a90371f4baa4c60b29589f06bdc11a218a3d0677968d87a7a6",
    "frame_sha256": "ea89e01150cb6046d14d4c79d47a03d383c5ae56b100372421574e7b22b3f785",
-   "treatment": "16:9 crop (centre; 30% from top on tall images), resized 1200x675, JPEG q88",
-   "category": "health"
+   "treatment": "16:9 crop (centre; 30% from top on tall images), resized 1200x675, JPEG q88"
   },
   {
    "id": "lab-microscope",
-   "file": "lab-microscope.jpg",
-   "thumb": "lab-microscope-thumb.jpg",
+   "file": "fb-lab-microscope.jpg",
+   "thumb": "fb-lab-microscope-thumb.jpg",
    "w": 1200,
    "h": 675,
    "kind": "object",
@@ -319,13 +313,12 @@
    "caption_ar": null,
    "source_sha256": "c3e015d663f8c7469de1ede8a756533edfb23df4849218a0bb828afff433fb85",
    "frame_sha256": "29d15803051a853d093b566dfb6faecb8469b5d01adcd18852aed820ff6ef667",
-   "treatment": "16:9 crop (centre; 30% from top on tall images), resized 1200x675, JPEG q88",
-   "category": "health"
+   "treatment": "16:9 crop (centre; 30% from top on tall images), resized 1200x675, JPEG q88"
   },
   {
    "id": "pills-blister",
-   "file": "pills-blister.jpg",
-   "thumb": "pills-blister-thumb.jpg",
+   "file": "fb-pills-blister.jpg",
+   "thumb": "fb-pills-blister-thumb.jpg",
    "w": 1200,
    "h": 675,
    "kind": "object",
@@ -365,8 +358,7 @@
    "caption_ar": null,
    "source_sha256": "a074878a405a65427c0d799a83f3a07a320346db84d8304515684105c1fd01df",
    "frame_sha256": "bcabe24c29c284aa15ccb91dd81a13d91ef7cce138b83c4b967c3568767cbe6d",
-   "treatment": "16:9 crop (centre; 30% from top on tall images), resized 1200x675, JPEG q88",
-   "category": "health"
+   "treatment": "16:9 crop (centre; 30% from top on tall images), resized 1200x675, JPEG q88"
   }
  ]
 }
