@@ -454,6 +454,94 @@ for _da, _db in (("(it['standfirst'] or it['headline'])[:155]", "_trimdesc(it['s
         _DESC_N += 1
 _sys.stderr.write('meta description trim: %d site(s)\n' % (_DESC_N,))
 
+# الأرشيف بالشهور (main 19/12 06:37): الأرشيف يتقسم على content/archive/YYYY-MM.json
+# بدل ملف واحد بيكبر. القراءة بتدمج كل الشهور (+ الملف القديم لو لسه موجود)،
+# والكتابة بتمس ملفات الشهور. الحد بقى على أكبر ملف شهر مش على المجموع.
+_ARCH_OLD = "\n\ndef _norm_headline(s):"
+_ARCH_BLOCK = """
+ARCHIVE_DIR = os.path.join(ROOT, 'content', 'archive')
+ARCHIVE_MONTH_LIMIT_MB = 50
+
+
+def _arch_month(dt):
+    _s = str(dt or '')[:7]
+    return _s if len(_s) == 7 and _s[4] == '-' else 'undated'
+
+
+def _arch_files():
+    if not os.path.isdir(ARCHIVE_DIR):
+        return []
+    return sorted(glob.glob(os.path.join(ARCHIVE_DIR, '*.json')))
+
+
+def load_archive():
+    _out = {}
+    try:
+        import gzip as _gz0
+        with _gz0.open(ARCHIVE_GZ, 'rt', encoding='utf-8') as _fh0:
+            _d0 = json.load(_fh0)
+        if isinstance(_d0.get('stories'), dict):
+            _out.update(_d0['stories'])
+    except Exception:
+        try:
+            with open(ARCHIVE, encoding='utf-8') as _fh0:
+                _d0 = json.load(_fh0)
+            _out.update(_d0.get('stories') or {})
+        except Exception:
+            pass
+    for _p0 in _arch_files():
+        try:
+            with open(_p0, encoding='utf-8') as _fh0:
+                _d0 = json.load(_fh0)
+            _out.update(_d0.get('stories') or {})
+        except Exception as _e0:
+            print('archive month unreadable: %s %r' % (os.path.basename(_p0), _e0), file=sys.stderr)
+    return _out
+
+
+def save_archive(stories):
+    os.makedirs(ARCHIVE_DIR, exist_ok=True)
+    _by = {}
+    for _k0, _v0 in (stories or {}).items():
+        _by.setdefault(_arch_month((_v0 or {}).get('dt')), {})[_k0] = _v0
+    for _m0, _rows0 in _by.items():
+        _p0 = os.path.join(ARCHIVE_DIR, _m0 + '.json')
+        _payload = json.dumps({'stories': _rows0}, ensure_ascii=False, sort_keys=True)
+        _tmp = _p0 + '.tmp'
+        with open(_tmp, 'w', encoding='utf-8') as _fh0:
+            _fh0.write(_payload)
+        os.replace(_tmp, _p0)
+        try:
+            import gzip as _gz1
+            with open(_p0 + '.gz', 'wb') as _raw0:
+                with _gz1.GzipFile(fileobj=_raw0, mode='wb', mtime=0) as _gz2:
+                    _gz2.write(_payload.encode('utf-8'))
+        except Exception as _e1:
+            print('archive gzip failed: %r' % (_e1,), file=sys.stderr)
+    print('archive months: %d file(s), %d stories' % (len(_by), sum(len(x) for x in _by.values())), file=sys.stderr)
+    _archive_size_guard()
+
+
+def _archive_size_guard():
+    _files0 = _arch_files()
+    if not _files0:
+        print('archive: no month files yet', file=sys.stderr)
+        return
+    _big0 = max(_files0, key=os.path.getsize)
+    _mb0 = os.path.getsize(_big0) / (1024.0 * 1024.0)
+    if _mb0 > ARCHIVE_MONTH_LIMIT_MB:
+        print('ARCHIVE TOO LARGE: ' + os.path.basename(_big0) + ' is ' + ('%.1f' % _mb0)
+              + ' MB (limit ' + str(ARCHIVE_MONTH_LIMIT_MB) + ' MB per month file)', file=sys.stderr)
+        raise SystemExit(3)
+    print('archive largest month file: %s %.1f MB (limit %d)'
+          % (os.path.basename(_big0), _mb0, ARCHIVE_MONTH_LIMIT_MB), file=sys.stderr)
+"""
+if _ARCH_OLD in _src:
+    _src = _src.replace(_ARCH_OLD, "\n\n" + _ARCH_BLOCK.strip("\n") + "\n\n\ndef _norm_headline(s):", 1)
+    _sys.stderr.write('archive month split: injected\n')
+else:
+    _sys.stderr.write('archive month split: anchor missing, skipped\n')
+
 try:
     exec(compile(_src, '17-build.py', 'exec'))
 finally:
