@@ -426,7 +426,8 @@ def _effective(m, now):
     m = dict(m)
     ko = _dt(m.get('kickoff'))
     st = str(m.get('status') or 'scheduled').strip().lower()
-    if not ko:
+    if not ko or m.get('hold'):
+        # ماتش معلَّق بقرار الديسك (ميعاد غير مؤكد): الحالة تفضل زي ما هي، مش نخمّن
         return m
     mins = (now - ko).total_seconds() / 60.0
     if st in ('live', '1h', '2h', 'ht', 'et', 'pens'):
