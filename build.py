@@ -820,10 +820,10 @@ finally:
             if _o5.path.isdir(_src5d):
                 _sh5.copytree(_src5d, _dst5d, dirs_exist_ok=True)
                 try:
-                    _man5 = _j5.load(open(_o5.path.join(_src5d, 'neutral-manifest.json'), encoding='utf-8'))
-                    for _fr5 in _man5.get('frames', []):
-                        _fn5 = _fr5.get('file') or ''
-                        if _fn5 and _o5.path.exists(_o5.path.join(_dst5d, _fn5)):
+                    for _fn5 in sorted(_o5.listdir(_src5d)):
+                        if not _fn5.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')):
+                            continue
+                        if _o5.path.exists(_o5.path.join(_dst5d, _fn5)):
                             _neu5.append({'file': _fn5, 'category': 'neutral',
                                           '_src': '/pkg/neutral/' + _fn5})
                 except Exception:
