@@ -79,6 +79,93 @@ _FILL_CODE = """    _gused = set()
     _gpool = [f for f in _frames_all
               if str(f.get('file') or '').lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))
               and str(f.get('kind') or '') not in ('frame', 'drawing', 'icon')]
+    _GEO = {
+        'egypt': ('مصر', 'القاهرة', 'الجيزة', 'الإسكندرية', 'المصرية', 'المصري', 'سيناء', 'الصعيد', 'الدلتا'),
+        'america': ('أمريكا', 'الأمريكية', 'الأميركي', 'واشنطن', 'نيويورك', 'ترمب', 'البيت الأبيض', 'فيدرالي', 'الكونغرس', 'البنتاجون', 'مانهاتن'),
+        'arab': ('السعودية', 'الإمارات', 'قطر', 'الكويت', 'اليمن', 'صنعاء', 'غزة', 'سوريا', 'لبنان', 'العراق', 'إيران', 'الأردن', 'البحرين', 'عمان', 'السودان', 'ليبيا', 'تونس', 'الجزائر', 'المغرب', 'فلسطين', 'دمشق', 'بغداد', 'بيروت', 'طهران', 'الخرطوم', 'عدن', 'تعز'),
+        'europe': ('أوروبا', 'فرنسا', 'ألمانيا', 'بريطانيا', 'لندن', 'إيطاليا', 'الاتحاد الأوروبي', 'إسبانيا', 'أوكرانيا', 'روسيا', 'تركيا', 'بلجيكا', 'بولندا', 'اليونان', 'السويد', 'النرويج'),
+        'asia': ('الصين', 'اليابان', 'كوريا', 'الهند', 'آسيا', 'باكستان', 'أفغانستان', 'بنغلاديش', 'إندونيسيا', 'فيتنام', 'تايلاند'),
+    }
+    _SUBJ = {
+        'sport': ('كرة القدم', 'كرة السلة', 'كرة اليد', 'مباراة', 'دوري', 'منتخب', 'مونديال', 'أولمبياد', 'ملعب', 'بطولة', 'فيفا', 'هداف', 'لاعب', 'الترجي', 'الأهلي', 'الزمالك', 'بيراميدز'),
+        'energy': ('نفط', 'غاز', 'طاقة', 'سفينة', 'ميناء', 'ناقلة', 'كهرباء', 'أنبوب'),
+        'health': ('صحة', 'مرض', 'مستشفى', 'لقاح', 'إيبولا', 'وباء', 'فيروس', 'وبائيات'),
+    }
+    _GEO_COUNTRIES = {
+        'egypt': ('Egypt',),
+        'america': ('United States',),
+        'arab': ('Saudi Arabia', 'UAE', 'Qatar', 'Kuwait', 'Yemen', 'Syria', 'Lebanon', 'Iraq', 'Jordan', 'Libya', 'Algeria', 'Morocco', 'Tunisia', 'Sudan', 'Oman', 'Bahrain', 'Somalia', 'Palestine'),
+        'europe': ('Serbia', 'Turkey', 'Ukraine', 'Belgium', 'France', 'United Kingdom', 'Vatican', 'Belarus', 'Russia', 'Italy', 'Germany', 'Spain', 'Netherlands', 'Sweden', 'Norway', 'Poland', 'Greece', 'Switzerland', 'Austria', 'Portugal', 'Ireland', 'Denmark', 'Finland', 'Czechia', 'Hungary', 'Romania', 'Bulgaria', 'Croatia'),
+        'asia': ('China', 'Japan', 'North Korea', 'South Korea', 'India', 'Pakistan', 'Afghanistan', 'Bangladesh', 'Indonesia', 'Vietnam', 'Thailand', 'Philippines'),
+    }
+    _SUBJ_PHOTO = {
+        'sport': ('football', 'stadium', 'sport'),
+        'energy': ('ship', 'shipping', 'port', 'energy', 'oil', 'gas', 'pipeline'),
+        'health': ('health', 'hospital', 'vaccine', 'clinic'),
+    }
+
+    import re as _re
+
+    def _has(txt, kw):
+        # حدود الكلمة: «استهداف» ماينفعش تتقري «هداف»
+        return _re.search(r'(?<![\u0621-\u064A\u0660-\u0669])' + _re.escape(kw) + r'(?![\u0621-\u064A\u0660-\u0669])', txt) is not None
+
+    def _cat_of(it):
+        _b = it.get('body')
+        _bt = ' '.join(str(x or '') for x in _b) if isinstance(_b, list) else str(_b or '')
+        txt = ' '.join([str(it.get('headline') or ''), str(it.get('standfirst') or ''), _bt])
+        for _c in ('sport', 'energy', 'health'):
+            if any(_has(txt, k) for k in _SUBJ[_c]):
+                return _c
+        for _c in ('egypt', 'america', 'arab', 'europe', 'asia'):
+            if any(_has(txt, k) for k in _GEO[_c]):
+                return _c
+        return ''
+
+    def _cat_photo_of(f):
+        sec = str(f.get('section') or '')
+        subs = ' '.join(str(x or '') for x in (f.get('subjects') or [])).lower()
+        for _c, keys in _SUBJ_PHOTO.items():
+            if sec == _c or any(k in subs for k in keys):
+                return _c
+        ctry = str(f.get('country') or '')
+        for _c, cs in _GEO_COUNTRIES.items():
+            if ctry in cs:
+                return _c
+        return ''
+
+    _gcat = {}
+    for _f in _gpool:
+        _gcat.setdefault(_cat_photo_of(_f), []).append(_f)
+
+    _catcur = {}
+
+    def _cat_photo(used, it):
+        cat = _cat_of(it)
+        if cat:
+            _pool_c = _gcat.get(cat) or []
+            if _pool_c:
+                for _f in _pool_c:
+                    if _f.get('id') not in used:
+                        return _f
+                _n = _catcur.get(cat, 0)
+                _catcur[cat] = _n + 1
+                return _pool_c[_n % len(_pool_c)]
+        _neutral = [f for f in _gpool if not _cat_photo_of(f)]
+        for _f in _neutral:
+            if _f.get('id') not in used:
+                return _f
+        try:
+            _any = generic_photo(used, it)
+        except Exception:
+            _any = None
+        if _any is not None:
+            return _any
+        if _neutral:
+            _n2 = _catcur.get('_n', 0)
+            _catcur['_n'] = _n2 + 1
+            return _neutral[_n2 % len(_neutral)]
+        return None
     _gsec_used = {}
     _gcur = {}
     for _it in items + older:
@@ -88,7 +175,7 @@ _FILL_CODE = """    _gused = set()
         _gu = _gsec_used.setdefault(_gsec, set())
         _gf = None
         try:
-            _gf = generic_photo(_gu, _it)
+            _gf = _cat_photo(_gu, _it)
         except Exception:
             _gf = None
         if _gf is None and _gpool:
