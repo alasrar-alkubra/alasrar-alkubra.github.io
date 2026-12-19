@@ -48,7 +48,10 @@ IMG_RE = re.compile(r'<img\b[^>]*src="/assets/fallback/([^"]+)"[^>]*>', re.I)
 
 def _clean_part(html, sec, sets, default, union, used):
     first = sets.get(sec) or default
-    pool = list(first) + [f for f in union if f not in first]
+    # ممنوع سحب صورة من مجموعة قسم تاني (main 19/12 20:40):
+    # صورة مصرية على خبر صيني أسوأ من كارت بلا صورة. بعد ما مجموعة القسم تخلص،
+    # بنكمل بالمجموعة المحايدة بس، وبعد كده الكارت يفضل بلا صورة.
+    pool = list(first) + [f for f in default if f not in first]
 
     def take(name):
         if name in first and used.get(name, 0) < 4:
