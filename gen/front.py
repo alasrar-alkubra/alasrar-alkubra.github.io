@@ -516,6 +516,13 @@ def _w_media(it, kind='16x9'):
     if '/assets/frames/' in html_out:
         photo = _section_photo(it)
         html_out = re.sub(r"this\.src='/assets/frames/[^']*'", "this.src='" + photo + "'", html_out)
+    # أي صورة مكتبة مش مؤسسية (معلم، كنيسة، قلعة، كوبري، ناقلة) بتتبدل ببديل القسم هنا،
+    # في نقطة واحدة لكل كارت (main 19/12 18:13).
+    _fb = re.findall(r"/assets/fallback/([^\"']+)", html_out)
+    if any(not _institutional_ok(it, '/assets/fallback/' + _b) for _b in _fb):
+        _rep = _section_photo(it)
+        html_out = re.sub(r"/assets/fallback/[^\"']+", _rep, html_out)
+        html_out = re.sub(r'(<img\b[^>]*?)alt="[^"]*"', r'\1alt="صورة تعبيرية"', html_out, count=1)
     return html_out
 
 
