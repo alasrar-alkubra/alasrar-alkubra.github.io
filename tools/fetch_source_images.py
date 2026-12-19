@@ -351,6 +351,14 @@ def main():
     # القايمة بتتبني من الصفحة المبنية في نفس التشغيل — مفيش شغل على سلَغات مش معروضة
     # روابط المصادر من الديسك (main 19/12 19:56): بتتقدّم على أي ترتيب تاني
     EXTRA = {}
+    EXCL = set()
+    try:
+        _ex = json.load(open(os.path.join(ROOT, 'content', 'photo-exclusions.json'), encoding='utf-8'))
+        EXCL = set(str((_r or {}).get('slug') or '').strip() for _r in (_ex.get('reject') or []))
+    except Exception:
+        EXCL = set()
+    if EXCL:
+        print('desk photo exclusions: %d' % len(EXCL))
     try:
         _su = json.load(open(os.path.join(ROOT, 'content', 'source-urls.json'), encoding='utf-8'))
         for _r in _su.get('rows') or []:
@@ -419,6 +427,17 @@ def main():
         if (not os.path.exists(os.path.join(ROOT, 'docs', 'news', slug, 'index.html'))
                 and slug not in PENDING and slug not in PRIORITY):
             log_lines.append('%s | %s | - | - | - | - | skipped: no published page' % (slug, url))
+            continue
+        if slug in EXCL:
+            _p = os.path.join(NEWS_DIR, slug + '.jpg')
+            if os.path.exists(_p):
+                try:
+                    os.remove(_p)
+                except Exception:
+                    pass
+            cards['cards'].pop(slug, None)
+            prov['photos'].pop(slug, None)
+            log_lines.append('%s | %s | - | - | - | - | skipped: desk rejected' % (slug, url))
             continue
         if slug in SKIP_SLUGS:
             log_lines.append('%s | %s | - | - | - | - | skipped: blocked slug' % (slug, url))
