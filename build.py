@@ -810,6 +810,26 @@ finally:
         _CAP_KEEP = ('byrwt-ala-sfyh-sakhn-ansar-hzb-allh-ysadwn-alahtjajat-wyghlq-9dac',)
         _NEU5 = ('city-traffic.jpg', 'infra-road-2.jpg', 'infra-bridge-2.jpg',
                  'weather-sea.jpg', 'dam-reservoir.jpg')
+        # مجموعة المحايد الجديدة (main 19/12 09:42): ٤٠ صورة في pkg/neutral تُنسخ
+        # إلى docs/pkg/neutral قبل بوابة الصور، وتُستخدم للمحايد بدل الخمسة.
+        _neu5 = []
+        try:
+            import shutil as _sh5
+            _src5d = _o5.path.join('pkg', 'neutral')
+            _dst5d = _o5.path.join('docs', 'pkg', 'neutral')
+            if _o5.path.isdir(_src5d):
+                _sh5.copytree(_src5d, _dst5d, dirs_exist_ok=True)
+                try:
+                    _man5 = _j5.load(open(_o5.path.join(_src5d, 'neutral-manifest.json'), encoding='utf-8'))
+                    for _fr5 in _man5.get('frames', []):
+                        _fn5 = _fr5.get('file') or ''
+                        if _fn5 and _o5.path.exists(_o5.path.join(_dst5d, _fn5)):
+                            _neu5.append({'file': _fn5, 'category': 'neutral',
+                                          '_src': '/pkg/neutral/' + _fn5})
+                except Exception:
+                    pass
+        except Exception:
+            _neu5 = []
         _fb5 = []
         _dir5 = _o5.path.join('assets', 'fallback')
         for _x5 in ('index.json', 'index-extra.json', 'index-extra-2.json', 'index-extra-3.json'):
@@ -845,7 +865,7 @@ finally:
             elif _sec5 == 'riyada':
                 _pool5 = [c for c in _fb5 if (c.get('category') or '') == 'sport']
             else:
-                _pool5 = [_by5[_n5] for _n5 in _NEU5 if _n5 in _by5]
+                _pool5 = list(_neu5) if _neu5 else [_by5[_n5] for _n5 in _NEU5 if _n5 in _by5]
             if not _pool5:
                 _pool5 = [c for c in _fb5 if (c.get('category') or '') == 'generic'] or _fb5
             _f5 = None
@@ -853,27 +873,31 @@ finally:
                 _seed5 = sum(ord(_cx5) for _cx5 in _slug5)
                 _f5 = _pool5[_seed5 % len(_pool5)]
             if _f5 is not None and '<figure' not in _t5 and 'class="pbyline"' in _t5:
-                _fig5 = ('<figure class="pfig"><img src="/assets/fallback/%s" alt="صورة تعبيرية"'
+                _src5 = _f5.get('_src') or ('/assets/fallback/' + _f5['file'])
+                _fig5 = ('<figure class="pfig"><img src="%s" alt="صورة تعبيرية"'
                          ' width="728" height="410" loading="eager" referrerpolicy="no-referrer">'
                          '<figcaption class="pfig-cap">صورة تعبيرية</figcaption></figure>'
-                         % _f5['file'])
+                         % _src5)
                 _t5 = _t5.replace('<div class="pbyline">', _fig5 + '<div class="pbyline">', 1)
                 _ch5 = True
                 _nofig5 += 1
-                _lines5.append('no photo: added /assets/fallback/%s to /news/%s/' % (_f5['file'], _slug5))
-            elif _f5 is not None and _fb5:
+                _lines5.append('no photo: added %s to /news/%s/' % (_src5, _slug5))
+            elif _f5 is not None:
+                _src5 = _f5.get('_src') or ('/assets/fallback/' + _f5['file'])
                 _old5 = None
-                for _fo5 in _fb5:
-                    if ('/assets/fallback/' + _fo5['file']) in _t5:
+                _old5src = ''
+                for _fo5 in (_fb5 + _neu5):
+                    _fo5src = _fo5.get('_src') or ('/assets/fallback/' + _fo5['file'])
+                    if _fo5src in _t5:
                         _old5 = _fo5
+                        _old5src = _fo5src
                         break
-                if _old5 is not None and _old5['file'] != _f5['file'] and _old5 not in _pool5:
-                    _t5 = _t5.replace('/assets/fallback/' + _old5['file'],
-                                      '/assets/fallback/' + _f5['file'])
+                if _old5 is not None and _old5src != _src5 and _old5 not in _pool5:
+                    _t5 = _t5.replace(_old5src, _src5)
                     _ch5 = True
                     _recap5 += 1
-                    _lines5.append('photo re-pick: /assets/fallback/%s -> /assets/fallback/%s on /news/%s/'
-                                   % (_old5['file'], _f5['file'], _slug5))
+                    _lines5.append('photo re-pick: %s -> %s on /news/%s/'
+                                   % (_old5src, _src5, _slug5))
             if _slug5 not in _CAP_KEEP and '/assets/fallback/' in _t5:
                 def _fix5(_m5):
                     _blk5 = _m5.group(0)
