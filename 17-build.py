@@ -3111,7 +3111,7 @@ def _apply_arabic_digits(seq):
     """نظام أرقام واحد للموقع (main 19/12 15:14): الأرقام الهندية في النص الظاهر فقط."""
     _n = 0
     for _it in seq or []:
-        for _k in ('title', 'headline', 'standfirst', 'img_caption', 'front_caption'):
+        for _k in ('title', 'headline', 'standfirst', 'ed_headline', 'ed_standfirst', 'img_caption', 'front_caption'):
             _v = _it.get(_k)
             if isinstance(_v, str) and _v:
                 _nv = _v.translate(AR_DIGITS)
@@ -3121,6 +3121,11 @@ def _apply_arabic_digits(seq):
         _b = _it.get('body')
         if isinstance(_b, list):
             _it['body'] = [p.translate(AR_DIGITS) if isinstance(p, str) else p for p in _b]
+        # كلام الديسك (ed_headline/ed_standfirst/ed_body) بيتطبّق بعد التحويل، فكان بيرجّع
+        # الأرقام الغربية تاني (main 19/12 16:31). نحوّله هو كمان.
+        _eb = _it.get('ed_body')
+        if isinstance(_eb, list):
+            _it['ed_body'] = [p.translate(AR_DIGITS) if isinstance(p, str) else p for p in _eb]
     if _n:
         print('arabic digits applied: %d fields' % _n, file=sys.stderr)
 
