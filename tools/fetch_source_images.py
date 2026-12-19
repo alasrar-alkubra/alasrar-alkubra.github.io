@@ -27,6 +27,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -70,7 +71,7 @@ AGENCIES = (
     ('anadolu', 'الأناضول'), ('epa.eu', 'إ.ب.أ'),
 )
 # Hosts that only ever served thumbnails (owner decision 19 Dec 14:24): stop trying them.
-SKIP_HOSTS = ('elbalad.news', 'news.google.com')
+SKIP_HOSTS = ('news.google.com',)  # elbalad.news كان هنا بالغلط: بيحجب، مش ميت (main 19/12 20:00)
 
 # Stories whose source image is the wrong subject (owner decision 19 Dec 14:24: player is not Marmoush).
 SKIP_SLUGS = ('fabryzyw-rwmanw-ykshf-shrt-antqal-amr-mrmwsh-nhaeya-ala-twtn-9920',)
@@ -459,6 +460,9 @@ def main():
                     continue
                 picked = (cand, out, w, h, alt)
                 break
+        except urllib.error.HTTPError as exc:
+            # 403/429 = حجب، مش مصدر ميت (main 19/12 20:00)
+            reason = ('blocked: %s' % exc.code) if exc.code in (403, 429, 503) else ('http %s' % exc.code)
         except Exception as exc:
             reason = reason or str(exc)[:80]
         if not picked:
