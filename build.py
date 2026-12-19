@@ -9,6 +9,43 @@ try:
 except Exception as _exc:
     _sys.stderr.write('front page install skipped: %r\n' % (_exc,))
 
+# مكتبة الصور بتكبر بدفعات (main 19/12 02:30): ملفات index-extra*.json تُدمج في فهرس
+# المطابق وقت التحميل، بدل ما نعيد كتابة index.json الكبير (أكبر من حد التحرير).
+try:
+    _fbdir = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'assets', 'fallback')
+    if _fbdir not in _sys.path:
+        _sys.path.insert(0, _fbdir)
+    import match as _M0
+    _orig_init = _M0.Matcher.__init__
+
+    def _init_with_extra(self, path):
+        _orig_init(self, path)
+        _base = _os.path.dirname(path)
+        _have = {f.get('id') for f in self.frames}
+        for _xf in ('index-extra.json', 'index-extra-2.json', 'index-extra-3.json'):
+            _p = _os.path.join(_base, _xf)
+            if not _os.path.exists(_p):
+                continue
+            try:
+                import json as _j0
+                _d0 = _j0.load(open(_p, encoding='utf-8'))
+                _fr0 = _d0.get('frames') if isinstance(_d0, dict) else _d0
+                _n0 = 0
+                for _f0 in (_fr0 or []):
+                    if _f0.get('id') in _have:
+                        continue
+                    self.frames.append(_f0)
+                    _have.add(_f0.get('id'))
+                    _n0 += 1
+                if _n0:
+                    _sys.stderr.write('library extra merged from %s: %d frames\n' % (_xf, _n0))
+            except Exception as _xe:
+                _sys.stderr.write('library extra failed (%s): %r\n' % (_xf, _xe))
+
+    _M0.Matcher.__init__ = _init_with_extra
+except Exception as _exc3:
+    _sys.stderr.write('library extra patch skipped: %r\n' % (_exc3,))
+
 # «وقت النشر غير معلوم» مايتكتبش (main 19/12 00:43): لو الخبر له وقت يظهر،
 # ولو ملهوش السطر يتشال — القارئ مش محتاج يعرف إن فيه وقت ناقص.
 try:
@@ -84,7 +121,7 @@ _FILL_CODE = """    _gused = set()
         'america': ('أمريكا', 'الأمريكية', 'الأميركي', 'واشنطن', 'نيويورك', 'ترمب', 'البيت الأبيض', 'فيدرالي', 'الكونغرس', 'البنتاجون', 'مانهاتن'),
         'arab': ('السعودية', 'الإمارات', 'قطر', 'الكويت', 'اليمن', 'صنعاء', 'غزة', 'سوريا', 'لبنان', 'العراق', 'إيران', 'الأردن', 'البحرين', 'عمان', 'السودان', 'ليبيا', 'تونس', 'الجزائر', 'المغرب', 'فلسطين', 'دمشق', 'بغداد', 'بيروت', 'طهران', 'الخرطوم', 'عدن', 'تعز'),
         'europe': ('أوروبا', 'فرنسا', 'ألمانيا', 'بريطانيا', 'لندن', 'إيطاليا', 'الاتحاد الأوروبي', 'إسبانيا', 'أوكرانيا', 'روسيا', 'تركيا', 'بلجيكا', 'بولندا', 'اليونان', 'السويد', 'النرويج'),
-        'asia': ('الصين', 'اليابان', 'كوريا', 'الهند', 'آسيا', 'باكستان', 'أفغانستان', 'بنغلاديش', 'إندونيسيا', 'فيتنام', 'تايلاند'),
+        'asia': ('الصين', 'اليابان', 'كوريا', 'الهند', 'آسيا', 'باكستان', 'أفغانستان', 'بنغلاديش', 'إندونيسيا', 'فيتنام', 'تايلاند', 'هونج كونج', 'شنغهاي', 'سيول', 'سنغافورة', 'تايبيه', 'تايوان', 'كوالالمبور', 'أوساكا', 'مومباي', 'نيودلهي', 'هانوي', 'ماليزيا'),
     }
     _SUBJ = {
         'sport': ('كرة القدم', 'كرة السلة', 'كرة اليد', 'مباراة', 'دوري', 'منتخب', 'مونديال', 'أولمبياد', 'ملعب', 'بطولة', 'فيفا', 'هداف', 'لاعب', 'الترجي', 'الأهلي', 'الزمالك', 'بيراميدز'),
@@ -132,6 +169,10 @@ _FILL_CODE = """    _gused = set()
         for _c, cs in _GEO_COUNTRIES.items():
             if ctry in cs:
                 return _c
+        _plc = str(f.get('place') or '').lower()
+        _ASIA_PLACES = ('hong kong', 'shanghai', 'seoul', 'singapore', 'taipei', 'kuala lumpur', 'osaka', 'mumbai', 'new delhi', 'hanoi', 'beijing', 'tokyo', 'pyongyang', 'kabul')
+        if any(_p in _plc for _p in _ASIA_PLACES):
+            return 'asia'
         return ''
 
     _gcat = {}
