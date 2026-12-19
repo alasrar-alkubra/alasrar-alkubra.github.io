@@ -61,18 +61,14 @@ jobs:
               sleep 3
             done
           fi
-      # الشبكة هنا هي اللي كانت بتعلّق، مش سكربت التعديل: install_lib.py بيجيب
-      # صور من كومنز بـtimeout ١٨٠ ثانية و٥ محاولات لكل رابط، فخطوة واحدة كانت
-      # تقعد على الطابور ٢٠ دقيقة (تشغيل 4194). تعديل 17-build.py بقى في الملف
-      # نفسه (سطر 1777: action in ('frame','photo'))، فمفيش تعديل وقت تشغيل.
-      # كل أمر شبكي له سقف دلوقتي، وفشله مايوقفش البناء.
+      # مسار كومنز مقفول: قرار ١٦ ديسمبر (١٠٢ مرشح، ٤٠ اتفحصوا بالعين، صفر
+      # مقبول). الصور بتيجي من المكتبة المنتقاة في pkg/، والبناء مش بيجيب حاجة
+      # من كومنز (main 19/12 10:23). tools/install_lib.py باقي في الريبو لكن
+      # مبيتشغّلش. الـsed القديم كان بيكتب سطرًا موجود أصلًا في 17-build.py.
       - name: Wire the verified photo library
-        timeout-minutes: 6
+        timeout-minutes: 3
         run: |
           timeout 120 python3 -m pip install --quiet --disable-pip-version-check pillow || echo "no pillow"
-          if [ -f tools/install_lib.py ]; then
-            timeout 240 python3 tools/install_lib.py || echo "photo install failed; the wire keeps building"
-          fi
           # لو السقف قطع الجلب في نص صورة، منسيبش ملف ناقص يدخل المكتبة
           python3 - <<'PYJPG'
           import pathlib
