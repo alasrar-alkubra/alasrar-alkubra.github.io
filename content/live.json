@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T09:29:32+02:00",
+ "updated": "2026-12-19T18:55:00+02:00",
  "generated_at_cairo": "2026-12-19 09:29",
  "note": "مواعيد ونتايج من ديسك الرياضة. «لم يُعلن» تفضل زي ما هي.",
  "matches": [
@@ -297,13 +297,17 @@
    "kickoff": "2026-12-19T14:30:00+02:00",
    "venue": "ملعب جتيش كوميونيتي",
    "channel": "لم يُعلن",
-   "status": "scheduled",
-   "score": null,
+   "status": "ft",
+   "score": {
+    "home": 1,
+    "away": 4
+   },
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00",
-   "page": true
+   "updated": "2026-12-19T18:55:00+02:00",
+   "page": true,
+   "minute": 90
   },
   {
    "id": "m-42c763068e",
@@ -314,12 +318,16 @@
    "kickoff": "2026-12-19T15:00:00+02:00",
    "venue": "رامون سانشيز بيزخوان",
    "channel": "لم يُعلن",
-   "status": "scheduled",
-   "score": null,
+   "status": "ft",
+   "score": {
+    "home": 4,
+    "away": 0
+   },
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-19T18:55:00+02:00",
+   "minute": 90
   },
   {
    "id": "m-5be800bca2",
@@ -330,12 +338,16 @@
    "kickoff": "2026-12-19T15:00:00+02:00",
    "venue": "ملعب الأبطال الوطنيين",
    "channel": "لم يُعلن",
-   "status": "scheduled",
-   "score": null,
+   "status": "ft",
+   "score": {
+    "home": 1,
+    "away": 1
+   },
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-19T18:55:00+02:00",
+   "minute": 90
   },
   {
    "id": "m-a5485224c4",
@@ -346,12 +358,16 @@
    "kickoff": "2026-12-19T16:00:00+02:00",
    "venue": "ملعب مابي - سيتا ديل تريكولور",
    "channel": "لم يُعلن",
-   "status": "scheduled",
-   "score": null,
+   "status": "ft",
+   "score": {
+    "home": 4,
+    "away": 1
+   },
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-19T18:55:00+02:00",
+   "minute": 90
   },
   {
    "id": "m-03e1d619a8",
@@ -362,12 +378,16 @@
    "kickoff": "2026-12-19T16:30:00+02:00",
    "venue": "مدرّج رياضي في شبيزن إلفيرسبيرغ",
    "channel": "لم يُعلن",
-   "status": "scheduled",
-   "score": null,
+   "status": "ft",
+   "score": {
+    "home": 1,
+    "away": 1
+   },
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-19T18:55:00+02:00",
+   "minute": 90
   },
   {
    "id": "m-377607634d",
@@ -378,12 +398,16 @@
    "kickoff": "2026-12-19T16:30:00+02:00",
    "venue": "ميوا ارينا",
    "channel": "لم يُعلن",
-   "status": "scheduled",
-   "score": null,
+   "status": "ft",
+   "score": {
+    "home": 2,
+    "away": 2
+   },
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-19T18:55:00+02:00",
+   "minute": 90
   },
   {
    "id": "m-8d98d1440a",
@@ -394,12 +418,16 @@
    "kickoff": "2026-12-19T16:30:00+02:00",
    "venue": "دبليو دبليو كي أرينا",
    "channel": "لم يُعلن",
-   "status": "scheduled",
-   "score": null,
+   "status": "ft",
+   "score": {
+    "home": 3,
+    "away": 2
+   },
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-19T18:55:00+02:00",
+   "minute": 90
   },
   {
    "id": "m-5e75d15a38",
@@ -410,12 +438,16 @@
    "kickoff": "2026-12-19T16:30:00+02:00",
    "venue": "باي ارينا",
    "channel": "لم يُعلن",
-   "status": "scheduled",
-   "score": null,
+   "status": "ft",
+   "score": {
+    "home": 4,
+    "away": 1
+   },
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-19T18:55:00+02:00",
+   "minute": 90
   },
   {
    "id": "m-d744fc0171",
@@ -426,12 +458,16 @@
    "kickoff": "2026-12-19T16:30:00+02:00",
    "venue": "دي لا موسون",
    "channel": "لم يُعلن",
-   "status": "scheduled",
-   "score": null,
+   "status": "ft",
+   "score": {
+    "home": 4,
+    "away": 2
+   },
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-19T18:55:00+02:00",
+   "minute": 90
   },
   {
    "id": "m-ac1a4e56cc",
@@ -442,13 +478,17 @@
    "kickoff": "2026-12-19T17:00:00+02:00",
    "venue": "ملعب الاتحاد",
    "channel": "لم يُعلن",
-   "status": "scheduled",
-   "score": null,
-   "live": false,
+   "status": "live",
+   "score": {
+    "home": 2,
+    "away": 1
+   },
+   "live": true,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00",
-   "page": true
+   "updated": "2026-12-19T18:55:00+02:00",
+   "page": true,
+   "minute": 89
   },
   {
    "id": "m-9a3babfa1f",
@@ -459,12 +499,16 @@
    "kickoff": "2026-12-19T17:00:00+02:00",
    "venue": "ملعب إيلاند روود",
    "channel": "لم يُعلن",
-   "status": "scheduled",
-   "score": null,
-   "live": false,
+   "status": "live",
+   "score": {
+    "home": 2,
+    "away": 0
+   },
+   "live": true,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-19T18:55:00+02:00",
+   "minute": 88
   },
   {
    "id": "m-bf41af86f9",
@@ -475,12 +519,16 @@
    "kickoff": "2026-12-19T17:00:00+02:00",
    "venue": "ملعب فيتاليتي",
    "channel": "لم يُعلن",
-   "status": "scheduled",
-   "score": null,
-   "live": false,
+   "status": "live",
+   "score": {
+    "home": 1,
+    "away": 1
+   },
+   "live": true,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-19T18:55:00+02:00",
+   "minute": 95
   },
   {
    "id": "m-70ee0a388f",
@@ -491,12 +539,16 @@
    "kickoff": "2026-12-19T17:15:00+02:00",
    "venue": "ميستيا",
    "channel": "لم يُعلن",
-   "status": "scheduled",
-   "score": null,
-   "live": false,
+   "status": "live",
+   "score": {
+    "home": 0,
+    "away": 2
+   },
+   "live": true,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-19T18:55:00+02:00",
+   "minute": 75
   },
   {
    "id": "m-34e509baaa",
@@ -507,14 +559,19 @@
    "kickoff": "2026-12-19T18:00:00+02:00",
    "venue": "ستاد القاهرة الدولي",
    "channel": "لم يُعلن",
-   "status": "scheduled",
-   "score": null,
-   "live": false,
+   "status": "live",
+   "score": {
+    "home": 3,
+    "away": 1
+   },
+   "live": true,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00",
+   "updated": "2026-12-19T18:55:00+02:00",
    "page": true,
-   "feature": true
+   "feature": true,
+   "minute": 45,
+   "note": "بين الشوطين — النتيجة من ديسك الرياضة"
   },
   {
    "id": "m-3bce254946",
@@ -525,12 +582,16 @@
    "kickoff": "2026-12-19T18:00:00+02:00",
    "venue": "الملعب الأولمبي حمادي العقربي",
    "channel": "لم يُعلن",
-   "status": "scheduled",
-   "score": null,
-   "live": false,
+   "status": "live",
+   "score": {
+    "home": 0,
+    "away": 0
+   },
+   "live": true,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-19T18:55:00+02:00",
+   "minute": 32
   },
   {
    "id": "m-a8bb12f8ec",
@@ -538,7 +599,7 @@
    "round": "الجولة",
    "home": "ديربان سيتي",
    "away": "الأهلي طرابلس",
-   "kickoff": "2026-12-19T18:00:00+02:00",
+   "kickoff": "2026-12-19T21:00:00+02:00",
    "venue": "ملعب طرابلس الدولي",
    "channel": "لم يُعلن",
    "status": "scheduled",
@@ -546,7 +607,7 @@
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00",
+   "updated": "2026-12-19T18:55:00+02:00",
    "page": true
   },
   {
@@ -558,12 +619,16 @@
    "kickoff": "2026-12-19T18:00:00+02:00",
    "venue": "ملعب 11 نوفمبرو",
    "channel": "لم يُعلن",
-   "status": "scheduled",
-   "score": null,
-   "live": false,
+   "status": "live",
+   "score": {
+    "home": 0,
+    "away": 0
+   },
+   "live": true,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-19T18:55:00+02:00",
+   "minute": 45
   },
   {
    "id": "m-cbafa279e2",
@@ -579,7 +644,7 @@
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-19T18:55:00+02:00"
   },
   {
    "id": "m-dc9068f239",
@@ -595,7 +660,7 @@
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-19T18:55:00+02:00"
   },
   {
    "id": "m-53765fd349",
@@ -611,7 +676,7 @@
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-19T18:55:00+02:00"
   },
   {
    "id": "m-56aaedf93b",
@@ -627,7 +692,7 @@
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-19T18:55:00+02:00"
   },
   {
    "id": "m-e22bead55c",
@@ -643,7 +708,7 @@
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-19T18:55:00+02:00"
   },
   {
    "id": "m-540481588b",
@@ -659,7 +724,7 @@
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-19T18:55:00+02:00"
   },
   {
    "id": "m-773da0f8b8",
@@ -675,7 +740,7 @@
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00",
+   "updated": "2026-12-19T18:55:00+02:00",
    "page": true
   },
   {
@@ -692,7 +757,7 @@
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-19T18:55:00+02:00"
   },
   {
    "id": "m-4901cb1407",
@@ -708,7 +773,7 @@
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-19T18:55:00+02:00"
   },
   {
    "id": "m-09cf90dbbd",
@@ -724,7 +789,7 @@
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-19T18:55:00+02:00"
   },
   {
    "id": "m-161cb676fa",
@@ -740,7 +805,7 @@
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-19T18:55:00+02:00"
   },
   {
    "id": "m-0de4b796a8",
@@ -756,7 +821,7 @@
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-19T18:55:00+02:00"
   },
   {
    "id": "m-af79c888dc",
@@ -772,7 +837,7 @@
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-19T18:55:00+02:00"
   },
   {
    "id": "m-1a7bc2501e",
@@ -788,7 +853,7 @@
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-19T18:55:00+02:00"
   },
   {
    "id": "m-9f77ba7a97",
@@ -804,7 +869,7 @@
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-19T18:55:00+02:00"
   },
   {
    "id": "m-d00e77c8ba",
@@ -820,7 +885,7 @@
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-19T18:55:00+02:00"
   },
   {
    "id": "m-63d1a911bf",
@@ -836,7 +901,7 @@
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-19T18:55:00+02:00"
   },
   {
    "id": "m-2a723ada43",
@@ -1734,6 +1799,101 @@
    "video": null,
    "updates": [],
    "updated": "2026-12-19T09:29:32+02:00"
+  },
+  {
+   "id": "m-c4029f093d",
+   "comp": "كأس فرنسا",
+   "round": "الجولة",
+   "home": "ليز أوليس",
+   "away": "سانت أوين لومون",
+   "kickoff": "2026-12-19T14:00:00+02:00",
+   "venue": null,
+   "channel": null,
+   "status": "ft",
+   "score": {
+    "home": 1,
+    "away": 0
+   },
+   "live": false,
+   "video": null,
+   "updates": [],
+   "updated": "2026-12-19T18:55:00+02:00"
+  },
+  {
+   "id": "m-72ffcac364",
+   "comp": "كأس فرنسا",
+   "round": "الجولة",
+   "home": "ليمونيست",
+   "away": "آنيسي",
+   "kickoff": "2026-12-19T16:30:00+02:00",
+   "venue": null,
+   "channel": null,
+   "status": "ft",
+   "score": {
+    "home": 1,
+    "away": 1
+   },
+   "live": false,
+   "video": null,
+   "updates": [],
+   "updated": "2026-12-19T18:55:00+02:00"
+  },
+  {
+   "id": "m-52dd406f5e",
+   "comp": "كأس فرنسا",
+   "round": "الجولة",
+   "home": "سان بريف",
+   "away": "أورليان",
+   "kickoff": "2026-12-19T16:30:00+02:00",
+   "venue": null,
+   "channel": null,
+   "status": "ft",
+   "score": {
+    "home": 1,
+    "away": 1
+   },
+   "live": false,
+   "video": null,
+   "updates": [],
+   "updated": "2026-12-19T18:55:00+02:00"
+  },
+  {
+   "id": "m-5bdc2752ca",
+   "comp": "كأس فرنسا",
+   "round": "الجولة",
+   "home": "تاون",
+   "away": "كيفيلي",
+   "kickoff": "2026-12-19T16:30:00+02:00",
+   "venue": null,
+   "channel": null,
+   "status": "ft",
+   "score": {
+    "home": 2,
+    "away": 1
+   },
+   "live": false,
+   "video": null,
+   "updates": [],
+   "updated": "2026-12-19T18:55:00+02:00"
+  },
+  {
+   "id": "m-43d5c91834",
+   "comp": "كأس فرنسا",
+   "round": "الجولة",
+   "home": "تشامبلي",
+   "away": "إيبينال",
+   "kickoff": "2026-12-19T16:30:00+02:00",
+   "venue": null,
+   "channel": null,
+   "status": "ft",
+   "score": {
+    "home": 4,
+    "away": 0
+   },
+   "live": false,
+   "video": null,
+   "updates": [],
+   "updated": "2026-12-19T18:55:00+02:00"
   }
  ]
 }
