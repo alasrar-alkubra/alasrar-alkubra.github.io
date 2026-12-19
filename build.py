@@ -8,6 +8,30 @@ try:
     _F.install(_R)
 except Exception as _exc:
     _sys.stderr.write('front page install skipped: %r\n' % (_exc,))
+# وقت النشر المعروض = أول ظهور فعلي (main 19/12 08:23): القالب كان بيطبع it['dt']
+# وده وقت الموجة اللي بيتجدد مع كل إعادة سحب، فالوقت كان بيتحرك لقدام.
+try:
+    import datetime as _dtm
+    _orig_pub_html = _R.pub_time_html
+
+    def _pub_html_fixed(it, svg):
+        _pub = it.get('published_at')
+        _d = None
+        if _pub:
+            try:
+                _d = _dtm.datetime.fromisoformat(str(_pub))
+            except Exception:
+                _d = None
+        if _d is not None:
+            _it2 = dict(it)
+            _it2['dt'] = _d
+            return _orig_pub_html(_it2, svg)
+        return _orig_pub_html(it, svg)
+
+    _R.pub_time_html = _pub_html_fixed
+    _sys.stderr.write('publish time display: first-seen\n')
+except Exception as _pe:
+    _sys.stderr.write('publish time display patch skipped: %r\n' % (_pe,))
 
 # مكتبة الصور بتكبر بدفعات (main 19/12 02:30): ملفات index-extra*.json تُدمج في فهرس
 # المطابق وقت التحميل، بدل ما نعيد كتابة index.json الكبير (أكبر من حد التحرير).
@@ -583,6 +607,54 @@ if _FRONT_SEL_OLD in _src:
     _sys.stderr.write('front assignment patch: applied\n')
 else:
     _sys.stderr.write('front assignment patch: anchor missing\n')
+
+# وقت النشر ما يتقدّمش أبدًا (main 19/12 08:23): الوقت المعروض = أول ظهور فعلي.
+# 1) خزّن أقدم وقت لكل سلاج مش أول واحد نصادفه.
+_PUB1_OLD = """    stored_dates = {}
+    for rec in stories.values():
+        dt = _parse_publication_time(rec.get('published_at'))
+        if rec.get('slug') and dt is not None:
+            stored_dates.setdefault(rec['slug'], dt)"""
+_PUB1_NEW = """    stored_dates = {}
+    for rec in stories.values():
+        dt = _parse_publication_time(rec.get('published_at'))
+        if rec.get('slug') and dt is not None:
+            _cur = stored_dates.get(rec['slug'])
+            if _cur is None or dt < _cur:
+                stored_dates[rec['slug']] = dt"""
+# 2) ممنوع وقت البناء كوقت نشر.
+_PUB2_OLD = """            if stamped is None:
+                stamped = NOW
+                print('edited row without a publication time, dated at this build: %s' % slug,
+                      file=sys.stderr)"""
+_PUB2_NEW = """            if stamped is None:
+                print('edited row without a publication time, left unknown: %s' % slug,
+                      file=sys.stderr)"""
+# 3) لا يتجاوز أول ظهور معروف ولا وقت البناء.
+_PUB3_OLD = """        stamped = stored_dates.get(slug) or _publication_time(it)
+        if stamped is None and it.get('edited'):"""
+_PUB3_NEW = """        stamped = stored_dates.get(slug) or _publication_time(it)
+        if stamped is not None:
+            _fsv0 = first_seen_cached(slug)
+            _fsd0 = None
+            if isinstance(_fsv0, str) and _fsv0.strip():
+                try:
+                    _fsd0 = datetime.datetime.fromisoformat(_fsv0.strip())
+                except ValueError:
+                    _fsd0 = None
+            if _fsd0 is not None and stamped > _fsd0:
+                stamped = _fsd0
+            if stamped > NOW:
+                stamped = _fsd0
+        if stamped is None and it.get('edited'):"""
+_n_pub = 0
+for _o, _n in ((_PUB1_OLD, _PUB1_NEW), (_PUB2_OLD, _PUB2_NEW), (_PUB3_OLD, _PUB3_NEW)):
+    if _o in _src:
+        _src = _src.replace(_o, _n, 1)
+        _n_pub += 1
+    else:
+        _sys.stderr.write('publish-time patch: anchor missing (%d)\n' % (_n_pub,))
+_sys.stderr.write('publish-time patch: %d/3 applied\n' % (_n_pub,))
 
 try:
     exec(compile(_src, '17-build.py', 'exec'))
