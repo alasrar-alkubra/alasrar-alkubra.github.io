@@ -161,7 +161,7 @@ jobs:
           except Exception:
               Image = None
           src = 'content/neutral-images.json'
-          out = os.path.join('assets', 'fallback', 'neutral')
+          out = os.path.join('assets', 'fallback')
           os.makedirs(out, exist_ok=True)
           doc = json.load(open(src, encoding='utf-8'))
           ok = skip = fail = 0
@@ -171,7 +171,7 @@ jobs:
               url = str(it.get('url') or '').strip()
               if not name or not url.startswith('http'):
                   continue
-              path = os.path.join(out, name + '.jpg')
+              path = os.path.join(out, 'neutral-' + name + '.jpg')
               if os.path.exists(path) and os.path.getsize(path) > 20000:
                   skip += 1
                   continue
