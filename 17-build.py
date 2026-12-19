@@ -2870,6 +2870,8 @@ def apply_editorial(items, older):
                 FRONT_SEQ[0] += 1
                 it['front_seq'] = FRONT_SEQ[0]
                 it['ed_slots'] = sorted(set(it['ed_slots']) | {'front'})
+            if e.get('front'):
+                it['front_explicit'] = True
             report.append({'slot': slot, 'slug': slug,
                            'status': 'created' if _created_row else 'applied',
                            'reason': ('no matching item: item created from the row' if _created_row else '')})
@@ -3056,7 +3058,7 @@ def _pick_slug_copy(cur, new):
     """نسخة واحدة لكل سلاج على الصفحة. نسخة الطبقة التحريرية (اللي عليها ed_slots) تغلب
     نسخة الأرشيف، وإلا كان متن الأرشيف الأطول يمحو ما كتبناه (صفحة هرمز 18/12 03:35).
     ولو مفيش طبقة تحريرية لأي منهما، الأغنى متنًا هو اللي يفضل."""
-    _keys = ('ed_slots', 'ed_label', 'edited', 'ed_body', 'ed_headline', 'ed_standfirst', 'front_seq')
+    _keys = ('ed_slots', 'ed_label', 'edited', 'ed_body', 'ed_headline', 'ed_standfirst', 'front_seq', 'front_explicit')
     _new_ed = bool(new.get('ed_slots'))
     _cur_ed = bool(cur.get('ed_slots'))
     if _new_ed != _cur_ed:
@@ -3167,7 +3169,7 @@ def main():
         if _keep is None:
             _older_keep.append(_o)
             continue
-        for _k in ('ed_slots', 'ed_label', 'edited', 'ed_body', 'ed_headline', 'ed_standfirst', 'front_seq'):
+        for _k in ('ed_slots', 'ed_label', 'edited', 'ed_body', 'ed_headline', 'ed_standfirst', 'front_seq', 'front_explicit'):
             if _keep.get(_k) in (None, '', []) and _o.get(_k):
                 _keep[_k] = _o[_k]
     older = _older_keep
@@ -3534,7 +3536,8 @@ def main():
     # الجديدة من الوصول إلى الهيرو.
     _fronts = [i for i in list(items) + list(older)
                if 'front' in (i.get('ed_slots') or []) and not i.get('own')]
-    _front = max(_fronts, key=lambda x: ((x.get('front_seq') or 0), x['dt'])) if _fronts else None
+    _explicit_fronts = [i for i in _fronts if i.get('front_explicit')]
+    _front = max(_explicit_fronts or _fronts, key=lambda x: ((x.get('front_seq') or 0), x['dt'])) if _fronts else None
     if _front is not None:
         _lead = _front
     # الخبر الأول يبقى الأول (main 18/12 11:37): الصحافة أهم من الشكل.
