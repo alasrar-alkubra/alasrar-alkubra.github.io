@@ -1,75 +1,64 @@
 {
- "note": "مجموعات البدائل المؤسسية — الصور اتفحصت بالعين: مفيش لوحات إعلانات ولا ماركات ولا وجوه. المرفوض: giza-street (لوحات Mobil/ELZINY)، street-market-egypt وport-said-street (وجوه)، alexandria-corniche (إعلان TORNADO)، laboratory-work (وجوه)، school-classroom (أطفال)، hospital-corridor (ماركة Stryker). الباقي بيتفحص على دفعات (main 19/12 19:55).",
+ "note": "بدائل مؤسسية مفحوصة بالعين: مفيش لوحات إعلانات ولا ماركات ولا وجوه. مرفوض لحد دلوقتي: giza-street (Mobil/ELZINY)، street-market-egypt وport-said-street (وجوه)، alexandria-corniche (TORNADO)، laboratory-work وlab-research (وجوه)، school-classroom (أطفال)، hospital-corridor (Stryker). الفحص مستمر على دفعات (main 19/12 20:00).",
  "sections": {
   "misr": [
-   "city-traffic.jpg"
+   "parliament-of-egypt.jpg",
+   "city-traffic.jpg",
+   "power-pylon.jpg"
   ],
   "akhbar": [
    "city-traffic.jpg",
-   "parliament-of-egypt.jpg"
+   "parliament-of-egypt.jpg",
+   "beirut-downtown.jpg"
   ],
   "arabi": [
-   "parliament-of-egypt.jpg",
-   "data-center.jpg",
-   "trading-screen.jpg",
-   "power-pylon.jpg",
-   "city-traffic.jpg",
-   "infra-road-2.jpg",
-   "fb-sport-stadium-empty.jpg"
+   "beirut-downtown.jpg",
+   "riyadh-skyline.jpg"
   ],
   "alami": [
-   "parliament-of-egypt.jpg",
-   "data-center.jpg",
-   "trading-screen.jpg",
-   "power-pylon.jpg",
-   "city-traffic.jpg",
-   "infra-road-2.jpg",
-   "fb-sport-stadium-empty.jpg"
-  ],
-  "siyasa": [
+   "riyadh-skyline.jpg",
+   "beirut-downtown.jpg",
    "parliament-of-egypt.jpg"
   ],
+  "siyasa": [
+   "parliament-of-egypt.jpg",
+   "riyadh-skyline.jpg"
+  ],
   "iqtisad": [
-   "trading-screen.jpg"
+   "trading-screen.jpg",
+   "city-traffic.jpg"
   ],
   "teknologia": [
    "data-center.jpg",
-   "power-pylon.jpg",
-   "trading-screen.jpg"
+   "power-pylon.jpg"
   ],
   "riyada": [
-   "fb-sport-stadium-empty.jpg"
+   "fb-sport-stadium-empty.jpg",
+   "city-traffic.jpg"
   ],
   "fan": [
-   "parliament-of-egypt.jpg"
+   "city-traffic.jpg",
+   "beirut-downtown.jpg"
   ],
   "hawadeth": [
-   "city-traffic.jpg"
+   "city-traffic.jpg",
+   "hospital-emergency.jpg"
   ],
   "sayarat": [
    "infra-road-2.jpg",
    "city-traffic.jpg"
   ],
   "sihha": [
-   "parliament-of-egypt.jpg",
-   "data-center.jpg",
-   "trading-screen.jpg",
-   "power-pylon.jpg",
-   "city-traffic.jpg",
-   "infra-road-2.jpg",
-   "fb-sport-stadium-empty.jpg"
+   "hospital-emergency.jpg",
+   "data-center.jpg"
   ],
   "taelim": [
    "parliament-of-egypt.jpg",
-   "data-center.jpg",
-   "trading-screen.jpg",
-   "power-pylon.jpg",
-   "city-traffic.jpg",
-   "infra-road-2.jpg",
-   "fb-sport-stadium-empty.jpg"
+   "city-traffic.jpg"
   ],
   "tarikh": [
-   "parliament-of-egypt.jpg"
+   "beirut-downtown.jpg",
+   "riyadh-skyline.jpg"
   ]
  },
  "default": [
@@ -86,12 +75,16 @@
   "power-pylon.jpg",
   "city-traffic.jpg",
   "infra-road-2.jpg",
-  "fb-sport-stadium-empty.jpg"
+  "fb-sport-stadium-empty.jpg",
+  "beirut-downtown.jpg",
+  "riyadh-skyline.jpg",
+  "hospital-emergency.jpg"
  ],
  "rejected": [
   "alexandria-corniche.jpg",
   "giza-street.jpg",
   "hospital-corridor.jpg",
+  "lab-research.jpg",
   "laboratory-work.jpg",
   "port-said-street.jpg",
   "school-classroom.jpg",
