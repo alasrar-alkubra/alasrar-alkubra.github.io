@@ -3111,7 +3111,7 @@ def _apply_arabic_digits(seq):
     """نظام أرقام واحد للموقع (main 19/12 15:14): الأرقام الهندية في النص الظاهر فقط."""
     _n = 0
     for _it in seq or []:
-        for _k in ('headline', 'standfirst', 'img_caption', 'front_caption'):
+        for _k in ('title', 'headline', 'standfirst', 'img_caption', 'front_caption'):
             _v = _it.get(_k)
             if isinstance(_v, str) and _v:
                 _nv = _v.translate(AR_DIGITS)
