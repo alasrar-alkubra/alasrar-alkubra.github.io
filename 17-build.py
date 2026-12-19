@@ -1789,6 +1789,9 @@ _BUILD_USED = {}   # عدّاد واحد للبناء كله: فريم -> عدد
 _MAX_ORG_USES = 5  # فريم المؤسسة يتكرر بحد أقصى؛ غيره مرة واحدة
 
 
+_USED_FILES = set()  # نفس ملف الصورة ما يتكررش في البناء الواحد (main 19/12 15:14)
+
+
 _ORG_COUNT = {}    # عدّاد فريمات المؤسسات وحدها، عشان الحد الأقصى يشتغل
 
 
@@ -2184,7 +2187,12 @@ def set_lead_image(it):
             frame = _sf
             _mark_frame(_BUILD_USED, frame)
     if frame:
+        _bn = os.path.basename(str(frame.get('file') or ''))
+        if _bn and _bn in _USED_FILES:
+            frame = None
+    if frame:
         _mark_frame(_BUILD_USED, frame)
+        _USED_FILES.add(os.path.basename(str(frame.get('file') or '')))
         it['image'] = frame['file']
         it['img_local'] = True
         it['img_caption'] = frame.get('cap') or ''
