@@ -1133,6 +1133,7 @@ def guard_probe(items, published=None):
             out.append(it)
     return out
 SECOND_SLOT = set()
+FRONT_SEQ = [0]   # ترقيم تركيب صفوف الواجهة: آخر صف طلب الخانة الأولى يكسب (main 19/12 13:13)
 WIRE_FALLBACK = []
 # بناء بلا صفوف في نافذة الواير ليس نتيجة: نحتفظ بالملف السابق ونعلّمه قديمًا
 WIRE_RECENT_STALE = []
@@ -1682,18 +1683,6 @@ def _place_allowed(fid, it):
     if any(_ar_find(head, w) for w in SERVICE_WORDS):
         return False
     return _ar_find(stand, label) or _ar_find(stand, country)
-
-
-# فريمات الديسك الاقتصادية تُخدم من الموقع (main 19/12 13:25): pkg/economy تُنسخ
-# إلى docs/pkg/economy وقت البناء، زي pkg/neutral. الصور نفسها مش مصرية، والفهرس
-# مش بيدّعي: kind place بلا مكان، والمطابقة بالـmatch_terms في العنوان.
-try:
-    import shutil as _sh_ec
-    _ec_src = os.path.join(ROOT, 'pkg', 'economy')
-    if os.path.isdir(_ec_src):
-        _sh_ec.copytree(_ec_src, os.path.join(ROOT, 'docs', 'pkg', 'economy'), dirs_exist_ok=True)
-except Exception as _exc_ec:
-    print('economy frames not copied: %r' % (_exc_ec,), file=sys.stderr)
 
 
 def story_country(it):
@@ -2875,8 +2864,11 @@ def apply_editorial(items, older):
                 it['ed_body'] = _bp
             it['ed_slots'] = sorted(set(it.get('ed_slots') or []) | {slot})
             # علامة front من الطبعة تتصدّر الشريط الأول (main 19/12 13:13): الخانة
-            # واحدة، والأحدث وقتًا يفوز، والبقية ترجع لخاناتها العادية.
-            if e.get('front'):
+            # واحدة، والأحدث يفوز. الترتيب بترقيم تركيب الطبعة مش بـdt الخبر: صف
+            # قديم (هرمز 11:10) كان بيغلب صف أحدث (الأجور 13:12) لأن dt بتاعه اتجدد.
+            if slot == 'front' or e.get('front'):
+                FRONT_SEQ[0] += 1
+                it['front_seq'] = FRONT_SEQ[0]
                 it['ed_slots'] = sorted(set(it['ed_slots']) | {'front'})
             report.append({'slot': slot, 'slug': slug,
                            'status': 'created' if _created_row else 'applied',
@@ -3542,7 +3534,7 @@ def main():
     # الجديدة من الوصول إلى الهيرو.
     _fronts = [i for i in list(items) + list(older)
                if 'front' in (i.get('ed_slots') or []) and not i.get('own')]
-    _front = max(_fronts, key=lambda x: x['dt']) if _fronts else None
+    _front = max(_fronts, key=lambda x: ((x.get('front_seq') or 0), x['dt'])) if _fronts else None
     if _front is not None:
         _lead = _front
     # الخبر الأول يبقى الأول (main 18/12 11:37): الصحافة أهم من الشكل.
