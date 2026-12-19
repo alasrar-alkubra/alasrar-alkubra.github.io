@@ -2907,7 +2907,10 @@ def apply_editorial(items, older):
 
 
 def og_card(it):
-    """بطاقة مشاركة القسم: لا صورة مصدر ولا إطار بديل في الميتاداتا."""
+    """بطاقة المشاركة: صورة الخبر نفسها في بطاقة المشاركة لو موجودة (main 19/12 14:58)، وإلا بطاقة القسم."""
+    _img = (it.get('image') or '').strip()
+    if _img and it.get('img_source_photo'):
+        return _img
     key = R.TC_SECTION.get(it.get('section') or '', 'news')
     return '/assets/og/%s.png?v=2' % key
 
