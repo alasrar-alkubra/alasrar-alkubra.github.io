@@ -43,41 +43,50 @@ def _segments(html):
     return out
 
 
-def _clean_part(html, sec, sets, default, union):
-    used = {}
+IMG_RE = re.compile(r'<img\b[^>]*src="/assets/fallback/([^"]+)"[^>]*>', re.I)
 
-    def rep(m):
-        name = m.group(1)
-        first = sets.get(sec) or default
-        pool = list(first) + [f for f in union if f not in first]
-        if name in first and used.get(name, 0) < 2:
+
+def _clean_part(html, sec, sets, default, union, used):
+    first = sets.get(sec) or default
+    pool = list(first) + [f for f in union if f not in first]
+
+    def take(name):
+        if name in first and used.get(name, 0) < 4:
             used[name] = used.get(name, 0) + 1
-            return m.group(0)
-        pick = None
+            return name
         for f in pool:
-            if used.get(f, 0) < 2:
-                pick = f
-                break
-        if pick is None:
-            best, bestn = pool[0], 10 ** 6
-            for f in pool:
-                n = used.get(f, 0)
-                if n < bestn:
-                    best, bestn = f, n
-            pick = best
-        used[pick] = used.get(pick, 0) + 1
-        return m.group(0).replace(name, pick)
+            if used.get(f, 0) < 4:
+                used[f] = used.get(f, 0) + 1
+                return f
+        return None
 
-    html = re.sub(r"/assets/fallback/([^\"'\s>)]+)", rep, html)
-    html = re.sub(r'(<img\b[^>]*?src="/assets/fallback/[^"]*"[^>]*?)alt="[^"]*"',
-                  r'\1alt="صورة تعبيرية"', html)
+    def img(m):
+        block = m.group(0)
+        pick = take(m.group(1))
+        if pick is None:
+            # مفيش صورة من غير تكرار: الكارت يتنشر بلا صورة (main 19/12 20:14)
+            return '\x00'
+        block = block.replace(m.group(1), pick)
+        block = re.sub(r'(<img\b[^>]*?)alt="[^"]*"', r'\1alt="صورة تعبيرية"', block, count=1)
+        return block
+
+    # 1) مسارات الـonerror الأول (مالهاش عدّاد) — قبل الصور عشان ما تلمسش src اتعدّ
+    def _one(m):
+        name = m.group(1)
+        return m.group(0) if name in first else m.group(0).replace(name, first[0])
+    html = re.sub(r"/assets/fallback/([^\"'\s>)]+)", _one, html)
+    # 2) صور الكروت: مرتين كتير على الملف في الصفحة، وبعد كده الكارت يتنشر بلا صورة
+    html = IMG_RE.sub(img, html)
+    html = re.sub(r'\x00(?:\s*<span class="pimg-cap">.*?</span>)?(?:\s*<figcaption[^>]*>.*?</figcaption>)?', '', html, flags=re.S)
     return html
 
 
 def clean(html, sec, sets, default, union):
+    # العدّاد على مستوى الصفحة كلها، مش البلوك (main 19/12 20:14: حد مرتين للملف في الصفحة)
+    used = {}
     out = []
     for part, psec in _segments(html):
-        out.append(_clean_part(part, psec or sec, sets, default, union))
+        out.append(_clean_part(part, psec or sec, sets, default, union, used))
     return ''.join(out)
 
 
