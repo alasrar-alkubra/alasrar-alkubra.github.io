@@ -325,6 +325,40 @@ def build(now):
                    '<aside class="f2-side">%s</aside></div>'
                    % (''.join(main_col), ''.join(side)))
     out.append(_vids(vids, used))
+    # أرضية ٦٠ كارت (main 19/12 09:57): لو المواد المؤهلة أقل، نوسّع ونضيف
+    # بلوكات أقسام تحت — ٤ كروت لكل قسم، ومفيش كارت من غير صورة (used.pick بيضمن صورة).
+    _html = ''.join(out)
+    _cards = _html.count('class="f2-card') + _html.count('class="f2-big')
+    if _cards < 60:
+        _reserve = []
+        for _b in blocks:
+            if isinstance(_b, (list, tuple)) and len(_b) == 4 and isinstance(_b[3], (list, tuple)):
+                _reserve += [i for i in _b[3] if isinstance(i, dict) and i.get('slug')]
+        _reserve += [i for i in hero_items if isinstance(i, dict) and i.get('slug')]
+        _reserve += [i for i in ticker if isinstance(i, dict) and i.get('slug')]
+        _bys = {}
+        for _i in _reserve:
+            if _i['slug'] in seen:
+                continue
+            seen.add(_i['slug'])
+            _bys.setdefault(_i.get('section') or 'akhbar', []).append(_i)
+        _extra = []
+        _have = _cards
+        for _sec, _its in _bys.items():
+            if _have >= 60:
+                break
+            _take = _its[:4]
+            if not _take:
+                continue
+            _extra.append('<section class="f2-latest"><div class="f2-sec-h"><h2>'
+                          '<a href="/section/%s/">%s</a></h2>'
+                          '<a class="f2-more" href="/section/%s/">المزيد</a></div>'
+                          '<div class="f2-grid4">%s</div></section>'
+                          % (_sec, _R.e(secname(_take[0])), _sec,
+                             ''.join(_card(i, used) for i in _take)))
+            _have += len(_take)
+        if _extra:
+            out.append(''.join(_extra))
     out.append('</div>')
     return ''.join(out)
 
@@ -352,9 +386,31 @@ def install(R):
 
 
 
+_NEU_CACHE = {}
+
+
+def _neutral_list():
+    """المجموعة المحايدة (main 19/12 09:56): كل صور pkg/neutral بدل ١٢ صورة ثابتة."""
+    if 'v' in _NEU_CACHE:
+        return _NEU_CACHE['v']
+    out = []
+    try:
+        for _root, _dirs, _files in os.walk(os.path.join('pkg', 'neutral')):
+            for _f in sorted(_files):
+                if _f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')):
+                    out.append('/pkg/neutral/' + _f)
+    except Exception:
+        out = []
+    _NEU_CACHE['v'] = out
+    return out
+
+
 def _generic_for(it):
     slug = str(it.get('slug') or '')
     h = int(hashlib.md5(slug.encode('utf-8')).hexdigest(), 16)
+    _neu = _neutral_list()
+    if _neu:
+        return _neu[h % len(_neu)]
     return '/assets/fallback/' + GENERIC[h % len(GENERIC)]
 
 
