@@ -673,6 +673,24 @@ if _PUB4_OLD in _src:
 else:
     _sys.stderr.write('publish-time patch 4: anchor missing\n')
 
+# أول ظهور من الأرشيف يشمل السجلات القديمة اللي عندها dt بس (main 19/12 08:35):
+# وقت السحب الأول (dt) هو أول ظهور فعلي لو مفيش published_at، إلا لو معلَّم إنه وقت بناء.
+_PUB5_OLD = """    stored_dates = {}
+    for rec in stories.values():
+        dt = _parse_publication_time(rec.get('published_at'))
+        if rec.get('slug') and dt is not None:"""
+_PUB5_NEW = """    stored_dates = {}
+    for rec in stories.values():
+        dt = _parse_publication_time(rec.get('published_at'))
+        if dt is None and rec.get('time_real') is not False:
+            dt = _parse_publication_time(rec.get('dt'))
+        if rec.get('slug') and dt is not None:"""
+if _PUB5_OLD in _src:
+    _src = _src.replace(_PUB5_OLD, _PUB5_NEW, 1)
+    _sys.stderr.write('publish-time patch 5: applied\n')
+else:
+    _sys.stderr.write('publish-time patch 5: anchor missing\n')
+
 try:
     exec(compile(_src, '17-build.py', 'exec'))
 finally:
