@@ -462,6 +462,46 @@ def _san(it):
     return it
 
 
+_SWAP = {
+    'al-azhar.jpg': 'giza-street.jpg', 'alexandria-2.jpg': 'giza-street.jpg',
+    'belgrade-fortress.jpg': 'belgrade-city.jpg', 'belgrade-city-2.jpg': 'belgrade-city.jpg',
+    'serbia-church.jpg': 'belgrade-city.jpg', 'serbia-church-2.jpg': 'belgrade-city.jpg',
+    'serbia-parliament.jpg': 'united-states-state-department.jpg',
+    'serbia-parliament-2.jpg': 'united-states-state-department.jpg',
+    'novi-sad.jpg': 'belgrade-city.jpg', 'novi-sad-2.jpg': 'belgrade-city.jpg',
+    'ship-cargo.jpg': 'infra-port.jpg', 'ship-tanker.jpg': 'infra-port.jpg',
+    'ship-navy.jpg': 'united-states-state-department.jpg',
+    'energy-wind.jpg': 'power-pylon.jpg', 'energy-wind-2.jpg': 'power-pylon.jpg',
+    'infra-bridge-2.jpg': 'infra-road-2.jpg',
+}
+
+
+def _swap_default(name):
+    n = name.lower()
+    if any(k in n for k in ('azhar', 'alexandria', 'cairo', 'egypt', 'giza', 'nile', 'suez')):
+        return 'giza-street.jpg'
+    return 'belgrade-city.jpg'
+
+
+def _clean_fallbacks(h):
+    """تمريرة أخيرة على HTML الصفحة: أي صورة من المكتبة مش من مجموعة الأقسام المؤسسية
+    بتتبدل، وalt البديل يبقى «صورة تعبيرية» (main 19/12 18:13)."""
+    _ok = set()
+    for _v in SECTION_PHOTO.values():
+        _ok.update(_v)
+
+    def _rep(m):
+        _n = m.group(1)
+        if _n in _ok:
+            return m.group(0)
+        return '/assets/fallback/' + _SWAP.get(_n, _swap_default(_n))
+
+    h = re.sub(r'/assets/fallback/([^"\'\s>]+)', _rep, h)
+    h = re.sub(r'(<img\b[^>]*?src="/assets/fallback/[^"]*"[^>]*?)alt="[^"]*"',
+               r'\1alt="صورة تعبيرية"', h)
+    return h
+
+
 def _fallback_pool():
     """صور المكتبة العامة (بلا -thumb) بديلًا للكروت اللي مالهاش صورة."""
     if 'v' in _FB_CACHE:
@@ -587,4 +627,4 @@ def _w_page(title, desc, path, body, now, sections, active, *a, **kw):
             html_out = html_out.replace('</head>', '\n'.join(_links) + '\n</head>', 1)
     if path == '/':
         _D['on'] = False
-    return html_out
+    return _clean_fallbacks(html_out)
