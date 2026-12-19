@@ -1,5 +1,8 @@
 name: tidy-root
 on:
+  push:
+    paths:
+      - '.github/workflows/tidy-root.yml'
   workflow_dispatch:
 permissions:
   contents: write
