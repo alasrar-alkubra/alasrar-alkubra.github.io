@@ -1,0 +1,59 @@
+name: photos
+# جلب صور المصادر خارج مسار البناء (main 19/12 16:19 و16:27): البناء أهم من الصور.
+# التشغيل العادي قصير؛ والتشغيل الكامل (workflow_dispatch + full=true) بيخلّص قائمة
+# الأولوية كلها في مرة واحدة. لو فشل أو طال ميعطّلش الموقع.
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+    inputs:
+      full:
+        description: 'كمّل قائمة الأولوية كلها في التشغيل ده'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: photos-writer
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Fetch source photos
+        timeout-minutes: 62
+        continue-on-error: true
+        env:
+          FULL: ${{ inputs.full }}
+        run: |
+          timeout 120 python3 -m pip install --quiet --disable-pip-version-check pillow || echo "no pillow"
+          LIMIT=25
+          BUDGET=600
+          if [ "$FULL" = "true" ]; then LIMIT=300; BUDGET=3300; fi
+          echo "limit=$LIMIT budget=$BUDGET"
+          PYTHONIOENCODING=utf-8 timeout $((BUDGET + 120)) python3 tools/fetch_source_images.py --limit $LIMIT --budget $BUDGET
+      - name: Publish the source-photo logs
+        run: |
+          mkdir -p docs
+          cp content/photo-source.log docs/photo-source.log 2>/dev/null || true
+          cp content/photo-sources.json docs/photo-sources.json 2>/dev/null || true
+      - name: Keep the new photos in the repo
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'alasrar-alkubra'
+          git config user.email 'alasrar-alkubra@users.noreply.github.com'
+          git add -- assets/news content/source-photos.json content/photo-sources.json content/photo-source.log docs/photo-source.log docs/photo-sources.json
+          if git diff --cached --quiet; then echo 'no new photos'; exit 0; fi
+          git commit -m 'photos: source photos for new stories'
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then echo 'photos pushed'; exit 0; fi
+            if (( attempt == 3 )); then echo 'photo push failed three times'; exit 1; fi
+            sleep 5
+            git pull --rebase --autostash origin main || { git rebase --abort || true; exit 1; }
+          done
