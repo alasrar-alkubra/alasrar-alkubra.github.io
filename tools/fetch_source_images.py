@@ -59,7 +59,7 @@ PROV = os.path.join(ROOT, 'content', 'photo-sources.json')
 LOG = os.path.join(ROOT, 'content', 'photo-source.log')
 
 MIN_W, MIN_H = 1200, 675      # صفحة الخبر والخبر الرئيسي
-CARD_W, CARD_H = 800, 450      # كارت الرئيسية/الأقسام: العرض ٧٢٨ بكسل (main 19/12 17:55)
+CARD_W, CARD_H = 600, 338      # كارت: أقل عرض مقبول ٦٠٠ (main 19/12 20:54 — elbalad سقفه ٦٠٠)
 OUT_W, OUT_H = 1200, 675
 MAX_BYTES = 180 * 1024
 UA = ('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 '
@@ -303,7 +303,8 @@ def prepare(data):
     if stamp_band(im):
         return None, w, h
     # ١٢٠٠ للصفحة لو متاح، وإلا ٨٠٠ كفاية للكارت — الشريط/الووترمارك يفضل مرفوض
-    out_w, out_h = (OUT_W, OUT_H) if w >= MIN_W else (CARD_W, CARD_H)
+    # الكارت بيتحفظ ٨٠٠×٤٥٠ دايمًا، والخبر الرئيسي/الصفحة ١٢٠٠×٦٧٥ لما المصدر يكفي (main 19/12 20:54)
+    out_w, out_h = (OUT_W, OUT_H) if w >= MIN_W else (800, 450)
     im = im.convert('RGB')
     target = out_w / out_h
     src = w / h
