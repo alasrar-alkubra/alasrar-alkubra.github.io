@@ -51,6 +51,9 @@ AGENCIES = (
     ('afp.com', 'فرانس برس'), ('shutterstock', 'Shutterstock'), ('alamy', 'Alamy'),
     ('anadolu', 'الأناضول'), ('epa.eu', 'إ.ب.أ'),
 )
+# Hosts that only ever served thumbnails (owner decision 19 Dec 14:24): stop trying them.
+SKIP_HOSTS = ('elbalad.news', 'news.google.com')
+
 SITES = {
     'cairo24.com': 'القاهرة ٢٤', 'aawsat.com': 'الشرق الأوسط', 'elbalad.news': 'البلد',
     'youm7.com': 'اليوم السابع', 'masrawy.com': 'مصراوي', 'alarabiya.net': 'العربية',
@@ -237,6 +240,10 @@ def main():
         if not slug or not url.startswith('http'):
             continue
         if slug in cards['cards'] and os.path.exists(os.path.join(NEWS_DIR, slug + '.jpg')):
+            continue
+        host0 = urllib.parse.urlparse(url).netloc.lower().replace('www.', '')
+        if any(host0 == d or host0.endswith('.' + d) for d in SKIP_HOSTS):
+            log_lines.append('%s | %s | - | - | - | - | skipped: dead source (%s)' % (slug, url, host0))
             continue
         tried += 1
         reason = ''
