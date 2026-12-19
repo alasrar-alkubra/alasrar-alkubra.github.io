@@ -841,7 +841,7 @@ finally:
             _by5 = {}
             for _fx5 in _fb5:
                 _by5[(_fx5.get('file') or '')] = _fx5
-            if _sec5 in ('misr', 'hawadeth'):
+            if _sec5 == 'misr':
                 _pool5 = [c for c in _fb5 if (c.get('category') or '') == 'egypt']
             elif _sec5 == 'riyada':
                 _pool5 = [c for c in _fb5 if (c.get('category') or '') == 'sport']
