@@ -7,8 +7,6 @@ on:
     # شغل إلا لما توصل طبعة معلّقة، فالبوش يتقيّد بملفات الطبعة وبس.
     paths:
       - 'content/*-editorial-new.json'
-  schedule:
-    - cron: "*/15 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
