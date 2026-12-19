@@ -948,3 +948,74 @@ finally:
                      ensure_ascii=False)
     except Exception as _pe3:
         _sys.stderr.write('patch state not written: %r\n' % (_pe3,))
+
+
+    # منع تكرار الخبر (main 19/12 10:10): نفس الخبر مرتين بسلَغين بيبان قلة احتراف.
+    # القاعدة: تشابه العنوان ≥ ٧٥٪ أو نص متطابق → الأقدم يتحول redirect على الأحدث.
+    # ٥٥–٧٥٪ → ينشر عادي ويتسجل «شبه مكرر» في اللوج للمراجعة، لأن منع خبر حقيقي أخطر.
+    try:
+        import re as _r9, os as _o9, difflib as _dl9, datetime as _d9
+        _nd = _o9.path.join('docs', 'news')
+        _now9 = _d9.datetime.now(_d9.timezone(_d9.timedelta(hours=2)))
+        _rows9 = []
+        if _o9.path.isdir(_nd):
+            for _sl9 in _o9.listdir(_nd):
+                _p9 = _o9.path.join(_nd, _sl9, 'index.html')
+                if not _o9.path.isfile(_p9):
+                    continue
+                try:
+                    _t9 = open(_p9, encoding='utf-8').read()
+                except Exception:
+                    continue
+                if 'http-equiv="refresh"' in _t9:
+                    continue
+                _mh9 = _r9.search(r'<h1[^>]*>([\s\S]{0,300}?)</h1>', _t9)
+                _mp9 = _r9.search(r'<time datetime="([^"]+)"', _t9)
+                if not _mh9:
+                    continue
+                _h9 = _r9.sub(r'\s+', ' ', _r9.sub(r'<[^>]+>', '', _mh9.group(1))).strip()
+                _d9s = _mp9.group(1) if _mp9 else ''
+                try:
+                    _dd9 = _d9.datetime.fromisoformat(_d9s)
+                    if (_now9 - _dd9).total_seconds() > 48 * 3600:
+                        continue
+                except Exception:
+                    continue
+                _rows9.append((_sl9, _h9, _d9s, _p9, _t9))
+
+        def _n9(s):
+            s = _r9.sub(r'[\u064B-\u0652\u0640]', '', s)
+            s = _r9.sub(r'[^\w\s\u0600-\u06FF]', ' ', s)
+            return _r9.sub(r'\s+', ' ', s).strip()
+
+        _log9 = []
+        _done9 = set()
+        for _i9 in range(len(_rows9)):
+            for _j9 in range(_i9 + 1, len(_rows9)):
+                _a9, _b9 = _rows9[_i9], _rows9[_j9]
+                _na9, _nb9 = _n9(_a9[1]), _n9(_b9[1])
+                if abs(len(_na9) - len(_nb9)) > 80:
+                    continue
+                _rt9 = _dl9.SequenceMatcher(None, _na9, _nb9).ratio()
+                if _rt9 < 0.55:
+                    continue
+                _older, _newer = (_a9, _b9) if _a9[2] <= _b9[2] else (_b9, _a9)
+                if _rt9 >= 0.75:
+                    if _older[0] in _done9:
+                        continue
+                    _done9.add(_older[0])
+                    _red = ('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+                            '<title>%s</title><meta http-equiv="refresh" content="0;url=/news/%s/">'
+                            '<link rel="canonical" href="/news/%s/"><meta name="robots" content="noindex">'
+                            '</head><body><p><a href="/news/%s/">%s</a></p></body></html>'
+                            % (_older[1], _newer[0], _newer[0], _newer[0], _older[1]))
+                    open(_older[3], 'w', encoding='utf-8').write(_red)
+                    _log9.append('duplicate merged: /news/%s/ -> /news/%s/ (%.2f)' % (_older[0], _newer[0], _rt9))
+                else:
+                    _log9.append('near-duplicate: /news/%s/ vs /news/%s/ (%.2f)' % (_older[0], _newer[0], _rt9))
+        if _log9:
+            open(_o9.path.join('docs', 'near-duplicates.log'), 'w', encoding='utf-8').write('\n'.join(_log9) + '\n')
+        _sys.stderr.write('duplicate pass: %d row(s), %d merged, %d near\n'
+                          % (len(_rows9), len(_done9), len(_log9) - len(_done9)))
+    except Exception as _e9:
+        _sys.stderr.write('duplicate pass skipped: %r\n' % (_e9,))
