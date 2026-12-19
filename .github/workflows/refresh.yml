@@ -141,7 +141,7 @@ jobs:
         continue-on-error: true
         run: |
           timeout 120 python3 -m pip install --quiet --disable-pip-version-check pillow || echo "no pillow"
-          python3 tools/fetch_source_images.py --limit 20
+          PYTHONIOENCODING=utf-8 python3 tools/fetch_source_images.py --limit 20
       - name: Build the wire from live sources
         timeout-minutes: 10
         run: python3 build.py
