@@ -448,7 +448,12 @@ def _generic_for(it):
     # كانت بتاخد نفس الهاش فبتاخد نفس الصورة (٧ كروت بصوره برج واحدة — main 19/12 16:30).
     key = str(it.get('slug') or it.get('headline') or it.get('url') or '')
     h = int(hashlib.md5(key.encode('utf-8')).hexdigest(), 16)
-    # المكتبة كلها مش ١٢ صورة: assets/fallback فيها ~٢٤٠ صورة، فحد «مرتين للملف»
+    # بديل القسم الأول (main 19/12 17:55): صورة فوتوغرافية مناسبة للقسم، بحد مرتين.
+    _sec = _section_photo(it)
+    if _USED_GENERIC.get(_sec, 0) < 2:
+        _USED_GENERIC[_sec] = _USED_GENERIC.get(_sec, 0) + 1
+        return _sec
+    # بعد كده المكتبة كلها مش ١٢ صورة: assets/fallback فيها ~٢٤٠ صورة، فحد «مرتين للملف»
     # بيبقى ممكن على صفحة فيها ٧٦ كارت بديل (main 19/12 16:30).
     pool = _fallback_pool() or _neutral_list() or [('/assets/fallback/' + g) for g in GENERIC]
     n = max(1, len(pool))
