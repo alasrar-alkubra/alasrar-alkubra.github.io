@@ -282,8 +282,8 @@ jobs:
             git config user.name "alasrar-wire-bot"
             git config user.email "actions@users.noreply.github.com"
             git rm --cached -q --ignore-unmatch content/6-archive.json || true
-            git add -- content/archive content/6-archive.json.gz content/images.json content/editorial-state.json content/wire-recent.json
-            git commit -m "archive: keep story pages [skip ci]" -- content/archive content/6-archive.json.gz content/images.json content/editorial-state.json content/wire-recent.json || true
+            git add -- content/archive content/images.json content/editorial-state.json content/wire-recent.json
+            git commit -m "archive: keep story pages [skip ci]" -- content/archive content/images.json content/editorial-state.json content/wire-recent.json || true
             ok=0
             for i in 1 2 3; do
               if git push; then ok=1; break; fi
@@ -294,9 +294,9 @@ jobs:
               # وgit بيرفض: fatal: Cannot do a soft reset in the middle of a merge (exit 128).
               # بنعمل commit للدمج ونعيد المحاولة في البوش بدل كده.
               git rm --cached -q --ignore-unmatch content/6-archive.json || true
-            git add -- content/archive content/6-archive.json.gz content/images.json content/editorial-state.json content/wire-recent.json
+            git add -- content/archive content/images.json content/editorial-state.json content/wire-recent.json
               if git diff --cached --quiet; then ok=1; break; fi
-              git commit -m "archive: keep story pages [skip ci]" -- content/archive content/6-archive.json.gz content/images.json content/editorial-state.json content/wire-recent.json || true
+              git commit -m "archive: keep story pages [skip ci]" -- content/archive content/images.json content/editorial-state.json content/wire-recent.json || true
               sleep 3
             done
             test "$ok" = 1
