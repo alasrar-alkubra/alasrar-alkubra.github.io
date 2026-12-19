@@ -423,13 +423,34 @@ def _section_photo(it):
     return '/assets/fallback/' + SECTION_PHOTO.get(str(it.get('section') or ''), 'city-traffic.jpg')
 
 
+_FB_CACHE = {}
+
+
+def _fallback_pool():
+    """صور المكتبة العامة (بلا -thumb) بديلًا للكروت اللي مالهاش صورة."""
+    if 'v' in _FB_CACHE:
+        return _FB_CACHE['v']
+    out = []
+    try:
+        _d = os.path.join('assets', 'fallback')
+        for _f in sorted(os.listdir(_d)):
+            _l = _f.lower()
+            if _l.endswith(('.jpg', '.jpeg', '.png', '.webp')) and '-thumb' not in _l:
+                out.append('/assets/fallback/' + _f)
+    except Exception:
+        out = []
+    _FB_CACHE['v'] = out
+    return out
+
+
 def _generic_for(it):
     # مفتاح ثابت لكل كارت: السلَغ، وإلا العنوان، وإلا الرابط. الكروت اللي مفيهاش سلَغ
     # كانت بتاخد نفس الهاش فبتاخد نفس الصورة (٧ كروت بصوره برج واحدة — main 19/12 16:30).
     key = str(it.get('slug') or it.get('headline') or it.get('url') or '')
     h = int(hashlib.md5(key.encode('utf-8')).hexdigest(), 16)
-    _neu = _neutral_list()
-    pool = _neu or [('/assets/fallback/' + g) for g in GENERIC]
+    # المكتبة كلها مش ١٢ صورة: assets/fallback فيها ~٢٤٠ صورة، فحد «مرتين للملف»
+    # بيبقى ممكن على صفحة فيها ٧٦ كارت بديل (main 19/12 16:30).
+    pool = _fallback_pool() or _neutral_list() or [('/assets/fallback/' + g) for g in GENERIC]
     n = max(1, len(pool))
     # حد أقصى مرتين لنفس الملف، والعدّاد بيتصفّر كل دورة كاملة عشان يفضل لكل صفحة.
     if sum(_USED_GENERIC.values()) >= 2 * n:
