@@ -13,6 +13,8 @@ on:
       - 'content/ed/**'
       # install-files بيدفع content/payloads/** كل ١٥ دقيقة ومثبت إنه شغال، والكرون مخنوق.
       - 'content/payloads/**'
+      - 'content/fallback-sets.json'
+      - 'content/neutral-images.json'
       - '17-build.py'
       - 'build.py'
       - 'gen/**'
