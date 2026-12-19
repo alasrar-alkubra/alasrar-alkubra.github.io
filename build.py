@@ -808,6 +808,9 @@ finally:
     try:
         import re as _re5, os as _o5, json as _j5
         _CAP_KEEP = ('byrwt-ala-sfyh-sakhn-ansar-hzb-allh-ysadwn-alahtjajat-wyghlq-9dac',)
+        _NEU5 = ('weather-drought.jpg', 'weather-heat.jpg', 'weather-lightning.jpg',
+                 'weather-sea.jpg', 'weather-snow.jpg', 'weather-dust.jpg',
+                 'city-traffic.jpg', 'infra-road-2.jpg', 'infra-bridge-2.jpg')
         _fb5 = []
         _dir5 = _o5.path.join('assets', 'fallback')
         for _x5 in ('index.json', 'index-extra.json', 'index-extra-2.json', 'index-extra-3.json'):
@@ -835,15 +838,21 @@ finally:
             _msec5 = _re5.search(r'class="pmore pmore--sec" href="/section/([a-z]+)/"', _t5)
             if _msec5:
                 _sec5 = _msec5.group(1)
-            _cat5 = {'misr': 'egypt', 'hawadeth': 'egypt', 'arabi': 'arab',
-                     'riyada': 'sport', 'teknologia': 'asia'}.get(_sec5, 'generic')
-            _cands5 = [c for c in _fb5 if (c.get('category') or '') == _cat5]
-            if not _cands5:
-                _cands5 = [c for c in _fb5 if (c.get('category') or '') == 'generic'] or _fb5
+            _by5 = {}
+            for _fx5 in _fb5:
+                _by5[(_fx5.get('file') or '')] = _fx5
+            if _sec5 in ('misr', 'hawadeth'):
+                _pool5 = [c for c in _fb5 if (c.get('category') or '') == 'egypt']
+            elif _sec5 == 'riyada':
+                _pool5 = [c for c in _fb5 if (c.get('category') or '') == 'sport']
+            else:
+                _pool5 = [_by5[_n5] for _n5 in _NEU5 if _n5 in _by5]
+            if not _pool5:
+                _pool5 = [c for c in _fb5 if (c.get('category') or '') == 'generic'] or _fb5
             _f5 = None
-            if _cands5:
+            if _pool5:
                 _seed5 = sum(ord(_cx5) for _cx5 in _slug5)
-                _f5 = _cands5[_seed5 % len(_cands5)]
+                _f5 = _pool5[_seed5 % len(_pool5)]
             if _f5 is not None and '<figure' not in _t5 and 'class="pbyline"' in _t5:
                 _fig5 = ('<figure class="pfig"><img src="/assets/fallback/%s" alt="صورة تعبيرية"'
                          ' width="728" height="410" loading="eager" referrerpolicy="no-referrer">'
@@ -853,14 +862,13 @@ finally:
                 _ch5 = True
                 _nofig5 += 1
                 _lines5.append('no photo: added /assets/fallback/%s to /news/%s/' % (_f5['file'], _slug5))
-            elif _f5 is not None and _fb5 and _cat5 != 'egypt':
+            elif _f5 is not None and _fb5:
                 _old5 = None
                 for _fo5 in _fb5:
                     if ('/assets/fallback/' + _fo5['file']) in _t5:
                         _old5 = _fo5
                         break
-                if _old5 is not None and _old5['file'] != _f5['file'] \
-                        and (_old5.get('category') or '') == 'egypt':
+                if _old5 is not None and _old5['file'] != _f5['file'] and _old5 not in _pool5:
                     _t5 = _t5.replace('/assets/fallback/' + _old5['file'],
                                       '/assets/fallback/' + _f5['file'])
                     _ch5 = True
