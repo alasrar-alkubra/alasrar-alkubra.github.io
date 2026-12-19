@@ -193,6 +193,32 @@ jobs:
           echo "restored $n published page(s) from the previous commit"
       # مجلد docs/ هو ناتج البناء: يُحفظ في الريبو بعد كل بناء حتى تخدم Pages
       # نسخة محدّثة، ولا يبقى في الريبو بناء قديم (قرار المالك 16/12).
+      # صفحة سحبها المالك لازم تختفي: البناء مابيكتبهاش، لكن الملف القديم بيفضل في docs/
+      # فالرابط يفضل شغال (main 19/12 15:40). الحذف هنا بعد خطوة الاسترجاع عشان يكسب.
+      - name: Remove unpublished pages
+        run: |
+          python3 - <<'PYDEL'
+          import json, os, shutil
+          try:
+              d = json.load(open("content/unpublish.json", encoding="utf-8"))
+          except Exception:
+              raise SystemExit(0)
+          rows = d.get("slugs") if isinstance(d, dict) else d
+          n = 0
+          for x in rows or []:
+              s = str((x.get("slug") if isinstance(x, dict) else x) or "").strip().strip("/")
+              if s.startswith("news/"):
+                  s = s[5:]
+              s = s.strip("/")
+              if not s or "/" in s:
+                  continue
+              p = os.path.join("docs", "news", s)
+              if os.path.isdir(p):
+                  shutil.rmtree(p)
+                  n += 1
+          print("unpublished pages removed: %d" % n)
+          PYDEL
+
       - name: Set up the publication guard
         shell: bash
         run: |
