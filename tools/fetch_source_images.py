@@ -103,7 +103,34 @@ def _polite(host):
     _LAST_HIT[host] = _t.monotonic()
 
 
+def _q(url):
+    """روابط فيها عربي/مسافات بتكسر الهيدر ('ascii codec'). نرمّزها قبل الطلب."""
+    try:
+        parts = urllib.parse.urlsplit(url)
+        path = urllib.parse.quote(parts.path, safe='/%:@!$&\'()*+,;=~-._')
+        query = urllib.parse.quote(parts.query, safe='=&%:@!$\'()*+,;/?~-._')
+        return urllib.parse.urlunsplit((parts.scheme, parts.netloc, path, query, ''))
+    except Exception:
+        return url
+
+
+def resolve_google(url, timeout=8):
+    """روابط news.google.com مش صفحات مصادر — نفكّ التحويل للرابط الأصلي."""
+    if 'news.google.com' not in str(url):
+        return url
+    try:
+        req = urllib.request.Request(_q(url), headers={'User-Agent': UA, 'Accept-Language': 'ar,en;q=0.8'})
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            final = resp.geturl()
+        if final and 'news.google.com' not in final:
+            return final
+    except Exception:
+        pass
+    return url
+
+
 def get(url, timeout=10):
+    url = _q(url)
     host = urllib.parse.urlparse(url).netloc.lower()
     _polite(host)
     req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'ar,en;q=0.8'})
@@ -371,7 +398,12 @@ def main():
         if slug in SKIP_SLUGS:
             log_lines.append('%s | %s | - | - | - | - | skipped: blocked slug' % (slug, url))
             continue
+        url = resolve_google(url)
         host0 = urllib.parse.urlparse(url).netloc.lower().replace('www.', '')
+        if 'news.google.com' in host0:
+            if slug in PRIORITY:
+                log_lines.append('%s | %s | - | - | - | - | skipped: google-news unresolved' % (slug, url))
+            continue
         if any(host0 == d or host0.endswith('.' + d) for d in SKIP_HOSTS):
             log_lines.append('%s | %s | - | - | - | - | skipped: dead source (%s)' % (slug, url, host0))
             continue
