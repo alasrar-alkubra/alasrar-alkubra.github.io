@@ -57,7 +57,8 @@ CARDS = os.path.join(ROOT, 'content', 'source-photos.json')
 PROV = os.path.join(ROOT, 'content', 'photo-sources.json')
 LOG = os.path.join(ROOT, 'content', 'photo-source.log')
 
-MIN_W, MIN_H = 1200, 675
+MIN_W, MIN_H = 1200, 675      # صفحة الخبر والخبر الرئيسي
+CARD_W, CARD_H = 800, 450      # كارت الرئيسية/الأقسام: العرض ٧٢٨ بكسل (main 19/12 17:55)
 OUT_W, OUT_H = 1200, 675
 MAX_BYTES = 180 * 1024
 UA = ('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 '
@@ -88,7 +89,23 @@ AR_DIAC = re.compile('[\u064B-\u0652\u0670]')
 STOP = set('في من على الى عن مع بعد قبل بين هذا هذه ذلك التي الذي كما لكن حتى او ثم كل بعض غير حول ضد منذ خلال دون عبر ضمن'.split())
 
 
+_LAST_HIT = {}
+
+
+def _polite(host):
+    """ثانية ونص بين الطلبات لنفس النطاق: 429/403 كانوا ٧٦ حالة رفض (main 19/12 17:55)."""
+    import time as _t
+    last = _LAST_HIT.get(host)
+    if last is not None:
+        wait = 1.5 - (_t.monotonic() - last)
+        if wait > 0:
+            _t.sleep(wait)
+    _LAST_HIT[host] = _t.monotonic()
+
+
 def get(url, timeout=10):
+    host = urllib.parse.urlparse(url).netloc.lower()
+    _polite(host)
     req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'ar,en;q=0.8'})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.status, resp.read()
@@ -203,12 +220,14 @@ def prepare(data):
         return None, 0, 0
     im = Image.open(io.BytesIO(data))
     w, h = im.size
-    if w < MIN_W or h < MIN_H:
+    if w < CARD_W or h < CARD_H:
         return None, w, h
     if stamp_band(im):
         return None, w, h
+    # ١٢٠٠ للصفحة لو متاح، وإلا ٨٠٠ كفاية للكارت — الشريط/الووترمارك يفضل مرفوض
+    out_w, out_h = (OUT_W, OUT_H) if w >= MIN_W else (CARD_W, CARD_H)
     im = im.convert('RGB')
-    target = OUT_W / OUT_H
+    target = out_w / out_h
     src = w / h
     if src > target:
         nw = int(h * target)
@@ -218,7 +237,7 @@ def prepare(data):
         nh = int(w / target)
         top = (h - nh) // 3
         im = im.crop((0, top, w, top + nh))
-    im = im.resize((OUT_W, OUT_H), Image.LANCZOS)
+    im = im.resize((out_w, out_h), Image.LANCZOS)
     for q in (70, 62, 55):
         buf = io.BytesIO()
         im.save(buf, 'JPEG', quality=q, optimize=True, progressive=True)
