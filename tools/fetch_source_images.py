@@ -261,6 +261,15 @@ def main():
     os.makedirs(NEWS_DIR, exist_ok=True)
     os.makedirs(os.path.dirname(LOG), exist_ok=True)
     PENDING = pending_edition_slugs()
+    try:
+        _pr = json.load(open(os.path.join(ROOT, 'content', 'priority-slugs.json'), encoding='utf-8'))
+        PRIORITY = set(str(x).strip() for x in (_pr.get('slugs') or []) if str(x).strip())
+    except Exception:
+        PRIORITY = set()
+    if PRIORITY:
+        rows = sorted(rows, key=lambda r: 0 if str((r or {}).get('slug') or '').strip() in PRIORITY else 1)
+        limit = max(limit, 60)
+        print('priority slugs: %d (limit %d)' % (len(PRIORITY), limit))
     print('pending edition slugs: %d' % len(PENDING))
     done = tried = 0
     log_lines = []
@@ -276,7 +285,7 @@ def main():
         # صور لسلَغات مش منشورة بتضيع: البناء بيرسم صفحات لمجموعة أصغر من الواير
         # (main 19/12 14:48: 20 صورة مقبولة وصفر منها على صفحة منشورة).
         if (not os.path.exists(os.path.join(ROOT, 'docs', 'news', slug, 'index.html'))
-                and slug not in PENDING):
+                and slug not in PENDING and slug not in PRIORITY):
             log_lines.append('%s | %s | - | - | - | - | skipped: no published page' % (slug, url))
             continue
         if slug in SKIP_SLUGS:
