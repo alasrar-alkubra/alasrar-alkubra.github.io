@@ -19,7 +19,7 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 70
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -72,17 +72,17 @@ jobs:
           print('priority list rebuilt from live site: %d slugs' % len(data['slugs']))
           PYPRIO
       - name: Fetch source photos
-        timeout-minutes: 62
+        timeout-minutes: 24
         continue-on-error: true
         env:
           FULL: ${{ inputs.full }}
         run: |
           timeout 120 python3 -m pip install --quiet --disable-pip-version-check pillow || echo "no pillow"
           LIMIT=25
-          BUDGET=600
-          if [ "$FULL" = "true" ]; then LIMIT=300; BUDGET=3300; fi
+          BUDGET=1000
+          if [ "$FULL" = "true" ]; then LIMIT=60; fi
           echo "limit=$LIMIT budget=$BUDGET"
-          PYTHONIOENCODING=utf-8 timeout $((BUDGET + 120)) python3 tools/fetch_source_images.py --limit $LIMIT --budget $BUDGET
+          PYTHONIOENCODING=utf-8 timeout $((BUDGET + 60)) python3 tools/fetch_source_images.py --limit $LIMIT --budget $BUDGET
       # مفيش نسخ لـdocs هنا: البناء بينشر اللوج والملفات، والنسخ هنا كان بيعمل
       # تعديل محلي في docs/photo-* فبيلاقي الـautostash تعارض (فشل #1 و#2 و#3).
       - name: Keep the new photos in the repo
