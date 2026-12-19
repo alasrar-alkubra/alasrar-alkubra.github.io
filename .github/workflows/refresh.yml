@@ -219,6 +219,31 @@ jobs:
           print("unpublished pages removed: %d" % n)
           PYDEL
 
+      # شريط الأقسام في صفحة الخبر (tile on) بيتحسب وقت بناء الصفحة من السجل،
+      # فمصفوفة الأقسام لوحدها مش كفاية (main 19/12 15:49). نصلّح الرابط في الملف بعد البناء.
+      - name: Apply section overrides to article pages
+        run: |
+          python3 - <<'PYSEC'
+          import json, os, re
+          try:
+              d = json.load(open("content/section-overrides.json", encoding="utf-8"))
+          except Exception:
+              raise SystemExit(0)
+          n = 0
+          for slug, sec in (d or {}).items():
+              if slug == "note" or not isinstance(sec, str):
+                  continue
+              p = os.path.join("docs", "news", slug, "index.html")
+              if not os.path.isfile(p):
+                  continue
+              html = open(p, encoding="utf-8").read()
+              new = re.sub(r'class="tile on" href="/section/[a-z]+/"', 'class="tile on" href="/section/%s/"' % sec, html, count=1)
+              if new != html:
+                  open(p, "w", encoding="utf-8").write(new)
+                  n += 1
+          print("section tiles fixed: %d" % n)
+          PYSEC
+
       - name: Set up the publication guard
         shell: bash
         run: |
