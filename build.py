@@ -29,6 +29,22 @@ try:
         return _orig_pub_html(it, svg)
 
     _R.pub_time_html = _pub_html_fixed
+    _orig_upd_time = _R.upd_time
+
+    def _upd_time_fixed(it):
+        _u = _orig_upd_time(it)
+        if not _u:
+            return None
+        _pub = it.get('published_at')
+        if _pub:
+            try:
+                if _dtm.datetime.fromisoformat(str(_pub)) >= _u:
+                    return None
+            except Exception:
+                pass
+        return _u
+
+    _R.upd_time = _upd_time_fixed
     _sys.stderr.write('publish time display: first-seen\n')
 except Exception as _pe:
     _sys.stderr.write('publish time display patch skipped: %r\n' % (_pe,))
