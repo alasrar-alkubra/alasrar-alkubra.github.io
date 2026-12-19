@@ -25,6 +25,48 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      # قايمة الأولوية بتتبني من الموقع الحيّ في كل تشغيل (main 19/12 17:37):
+      # لقطة واحدة على موقع أخبار بتبوظ في نص ساعة.
+      - name: Refresh the priority list from the live site
+        continue-on-error: true
+        run: |
+          python3 - <<'PYPRIO'
+          import json
+          import re
+          import urllib.request
+
+          BASE = 'https://alasrar-alkubra.github.io'
+          PAGES = ['/'] + ['/section/%s/' % s for s in
+                            ('misr', 'arabi', 'alami', 'iqtisad', 'riyada',
+                             'teknologia', 'akhbar', 'hawadeth', 'siyasa')]
+          seen = []
+          for path in PAGES:
+              try:
+                  req = urllib.request.Request(BASE + path, headers={'User-Agent': 'alasrar-photos'})
+                  html = urllib.request.urlopen(req, timeout=20).read().decode('utf-8', 'replace')
+              except Exception as exc:
+                  print('skip %s (%s)' % (path, exc))
+                  continue
+              for slug in re.findall(r'href="/news/([a-z0-9-]+)/"', html):
+                  if slug not in seen:
+                      seen.append(slug)
+          if len(seen) < 20:
+              print('live list too short (%d); keeping the stored list' % len(seen))
+              raise SystemExit(0)
+          old = []
+          try:
+              with open('content/priority-slugs.json', encoding='utf-8') as fh:
+                  old = [str(x) for x in (json.load(fh).get('slugs') or [])]
+          except Exception:
+              old = []
+          merged = seen + [s for s in old if s not in seen]
+          data = {'note': 'أولوية جلب صور المصادر: اللي القارئ شايفه دلوقتي أولًا (تتولد في كل تشغيل).',
+                  'generated': 'live', 'slugs': merged[:300]}
+          with open('content/priority-slugs.json', 'w', encoding='utf-8') as fh:
+              json.dump(data, fh, ensure_ascii=False, indent=1)
+              fh.write('\n')
+          print('priority list rebuilt from live site: %d slugs' % len(data['slugs']))
+          PYPRIO
       - name: Fetch source photos
         timeout-minutes: 62
         continue-on-error: true
@@ -51,7 +93,7 @@ jobs:
           git pull --rebase --autostash origin main || { git rebase --abort || true; exit 1; }
           # docs/photo-* بيتكتبوا من البناء نفسه، فلو دفعناهم هنا بيحصل تعارض add/add
           # في الريبيس (فشل تشغيل 16:37). البناء بينشرهم من content/ لوحده.
-          git add -- assets/news content/source-photos.json content/photo-sources.json content/photo-source.log
+          git add -- assets/news content/source-photos.json content/photo-sources.json content/photo-source.log content/priority-slugs.json
           if git diff --cached --quiet; then echo 'no new photos'; exit 0; fi
           git commit -m 'photos: source photos for new stories'
           for attempt in 1 2 3; do
