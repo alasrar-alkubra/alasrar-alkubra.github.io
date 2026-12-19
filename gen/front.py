@@ -444,6 +444,24 @@ def _section_photo(it):
 _FB_CACHE = {}
 
 
+def _institutional_ok(it, img):
+    """صورة المكتبة مسموحة بس لو من مجموعة القسم المؤسسية — غير كده تتشال (main 19/12 18:13)."""
+    if '/assets/fallback/' not in str(img or ''):
+        return True
+    name = str(img).rsplit('/', 1)[-1]
+    return name in _section_photos(it)
+
+
+def _san(it):
+    """أي بديل مش مؤسسي (معلم سياحي، سد، كوبري، بحر) بيتبدل ببديل القسم المؤسسي."""
+    try:
+        if not _institutional_ok(it, it.get('image')):
+            it['image'] = _section_photo(it)
+    except Exception:
+        pass
+    return it
+
+
 def _fallback_pool():
     """صور المكتبة العامة (بلا -thumb) بديلًا للكروت اللي مالهاش صورة."""
     if 'v' in _FB_CACHE:
@@ -502,6 +520,9 @@ def _w_media(it, kind='16x9'):
 
 
 def _w_hero(hero_items, secondary, vid=None, most=None):
+    for _it in list(hero_items or []) + list(secondary or []) + list(most or []):
+        if isinstance(_it, dict):
+            _san(_it)
     _D['hero'] = (list(hero_items or []), list(secondary or []), vid, list(most or []))
     _D['blocks'] = []
     _D['on'] = True
@@ -509,6 +530,9 @@ def _w_hero(hero_items, secondary, vid=None, most=None):
 
 
 def _w_block(slug, title, kind, items):
+    for _it in list(items or []):
+        if isinstance(_it, dict):
+            _san(_it)
     if _D.get('on'):
         _D.setdefault('blocks', []).append((slug, title, kind, list(items or [])))
     return _ORIG['p_block'](slug, title, kind, items)
