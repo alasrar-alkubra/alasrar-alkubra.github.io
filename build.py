@@ -656,6 +656,23 @@ for _o, _n in ((_PUB1_OLD, _PUB1_NEW), (_PUB2_OLD, _PUB2_NEW), (_PUB3_OLD, _PUB3
         _sys.stderr.write('publish-time patch: anchor missing (%d)\n' % (_n_pub,))
 _sys.stderr.write('publish-time patch: %d/3 applied\n' % (_n_pub,))
 
+# نفس القاعدة على الأخبار القديمة اللي خرجت من الموجة (main 19/12 08:23):
+# سجل الأرشيف ممكن يحمل وقت إعادة سحب متأخر، فنرجّعه لأول ظهور للسلاج.
+_PUB4_OLD = """        item = dict(rec)
+        item.update({'id': sid, 'dt': dt, 'video_id': rec.get('video_id'),"""
+_PUB4_NEW = """        item = dict(rec)
+        _fs1 = stored_dates.get(rec.get('slug'))
+        if _fs1 is not None:
+            _p1 = _parse_publication_time(item.get('published_at'))
+            if _p1 is None or _p1 > _fs1:
+                item['published_at'] = iso(_fs1)
+        item.update({'id': sid, 'dt': dt, 'video_id': rec.get('video_id'),"""
+if _PUB4_OLD in _src:
+    _src = _src.replace(_PUB4_OLD, _PUB4_NEW, 1)
+    _sys.stderr.write('publish-time patch 4: applied\n')
+else:
+    _sys.stderr.write('publish-time patch 4: anchor missing\n')
+
 try:
     exec(compile(_src, '17-build.py', 'exec'))
 finally:
