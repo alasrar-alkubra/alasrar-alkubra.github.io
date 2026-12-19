@@ -3056,7 +3056,7 @@ def _pick_slug_copy(cur, new):
     """نسخة واحدة لكل سلاج على الصفحة. نسخة الطبقة التحريرية (اللي عليها ed_slots) تغلب
     نسخة الأرشيف، وإلا كان متن الأرشيف الأطول يمحو ما كتبناه (صفحة هرمز 18/12 03:35).
     ولو مفيش طبقة تحريرية لأي منهما، الأغنى متنًا هو اللي يفضل."""
-    _keys = ('ed_slots', 'ed_label', 'edited', 'ed_body', 'ed_headline', 'ed_standfirst')
+    _keys = ('ed_slots', 'ed_label', 'edited', 'ed_body', 'ed_headline', 'ed_standfirst', 'front_seq')
     _new_ed = bool(new.get('ed_slots'))
     _cur_ed = bool(cur.get('ed_slots'))
     if _new_ed != _cur_ed:
@@ -3167,7 +3167,7 @@ def main():
         if _keep is None:
             _older_keep.append(_o)
             continue
-        for _k in ('ed_slots', 'ed_label', 'edited', 'ed_body', 'ed_headline', 'ed_standfirst'):
+        for _k in ('ed_slots', 'ed_label', 'edited', 'ed_body', 'ed_headline', 'ed_standfirst', 'front_seq'):
             if _keep.get(_k) in (None, '', []) and _o.get(_k):
                 _keep[_k] = _o[_k]
     older = _older_keep
