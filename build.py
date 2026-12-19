@@ -48,6 +48,31 @@ try:
         # ملف فهرس كبير يتعدل بالإيد.
         try:
             _cats = ('sport', 'energy', 'health', 'egypt', 'usa', 'asia', 'arab', 'europe')
+            # صورة اسمها بيقول فئتها تاخد الفئة حتى لو صفها القديم generic
+            _upg = 0
+            for _f in self.frames:
+                _c0 = (_f.get('category') or '').strip().lower()
+                if _c0 and _c0 != 'generic':
+                    continue
+                _stem0 = str(_f.get('file') or '').rsplit('.', 1)[0].lower()
+                _kw = {'energy': ('oil', 'refinery', 'offshore', 'lng', 'tanker', 'pipeline', 'pylon', 'substation', 'solar', 'wind'),
+                       'health': ('pill', 'medicine', 'stethoscope', 'lab-', 'hospital', 'vaccine', 'pharmacy', 'clinic', 'ambulance'),
+                       'sport': ('stadium', 'pitch', 'trophy', 'goal', 'ball', 'tennis', 'swimming', 'athletics', 'indoor-hall')}
+                _hit = ''
+                for _c1 in _cats:
+                    if _stem0.startswith(_c1 + '-') or _stem0.startswith('fb-' + _c1 + '-') or ('-' + _c1 + '-') in _stem0:
+                        _hit = _c1
+                        break
+                if not _hit:
+                    for _c1, _ws in _kw.items():
+                        if any(_w in _stem0 for _w in _ws):
+                            _hit = _c1
+                            break
+                if _hit:
+                    _f['category'] = _hit
+                    _upg += 1
+            if _upg:
+                _sys.stderr.write('library auto-index: %d generic frame(s) took a category from the file name\n' % (_upg,))
             _known = set()
             for _f in self.frames:
                 for _k in ('file', 'thumb'):
