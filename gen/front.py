@@ -405,13 +405,43 @@ def _neutral_list():
     return out
 
 
+SECTION_PHOTO = {
+    'misr': 'cairo-sultan-hassan.jpg', 'akhbar': 'city-traffic.jpg',
+    'arabi': 'al-azhar.jpg', 'alami': 'airport-apron.jpg',
+    'siyasa': 'cairo-sultan-hassan.jpg', 'iqtisad': 'dollar-note.jpg',
+    'teknologia': 'data-center.jpg', 'riyada': 'airport-apron.jpg',
+    'fan': 'al-azhar.jpg', 'hawadeth': 'ambulance-egypt.jpg',
+    'sayarat': 'city-traffic.jpg', 'sihha': 'ambulance-egypt.jpg',
+    'taelim': 'al-azhar.jpg', 'tarikh': 'al-azhar.jpg',
+}
+
+_USED_GENERIC = {}
+
+
+def _section_photo(it):
+    """بديل مناسب للقسم مش ملف واحد للكل (main 19/12 16:30)."""
+    return '/assets/fallback/' + SECTION_PHOTO.get(str(it.get('section') or ''), 'city-traffic.jpg')
+
+
 def _generic_for(it):
-    slug = str(it.get('slug') or '')
-    h = int(hashlib.md5(slug.encode('utf-8')).hexdigest(), 16)
+    # مفتاح ثابت لكل كارت: السلَغ، وإلا العنوان، وإلا الرابط. الكروت اللي مفيهاش سلَغ
+    # كانت بتاخد نفس الهاش فبتاخد نفس الصورة (٧ كروت بصوره برج واحدة — main 19/12 16:30).
+    key = str(it.get('slug') or it.get('headline') or it.get('url') or '')
+    h = int(hashlib.md5(key.encode('utf-8')).hexdigest(), 16)
     _neu = _neutral_list()
-    if _neu:
-        return _neu[h % len(_neu)]
-    return '/assets/fallback/' + GENERIC[h % len(GENERIC)]
+    pool = _neu or [('/assets/fallback/' + g) for g in GENERIC]
+    n = max(1, len(pool))
+    # حد أقصى مرتين لنفس الملف، والعدّاد بيتصفّر كل دورة كاملة عشان يفضل لكل صفحة.
+    if sum(_USED_GENERIC.values()) >= 2 * n:
+        _USED_GENERIC.clear()
+    for k in range(n):
+        p = pool[(h + k) % n]
+        if _USED_GENERIC.get(p, 0) < 2:
+            _USED_GENERIC[p] = _USED_GENERIC.get(p, 0) + 1
+            return p
+    p = pool[h % n]
+    _USED_GENERIC[p] = _USED_GENERIC.get(p, 0) + 1
+    return p
 
 
 def _w_media(it, kind='16x9'):
@@ -426,9 +456,7 @@ def _w_media(it, kind='16x9'):
                 'referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=\'%s\'"></span>'
                 '<span class="pimg-cap">صورة تعبيرية</span>' % (_cls, _R.e(_src), _R.e(_src)))
     if '/assets/frames/' in html_out:
-        slug = str(it.get('slug') or '')
-        h = int(hashlib.md5(slug.encode('utf-8')).hexdigest(), 16)
-        photo = '/assets/fallback/' + GENERIC[h % len(GENERIC)]
+        photo = _section_photo(it)
         html_out = re.sub(r"this\.src='/assets/frames/[^']*'", "this.src='" + photo + "'", html_out)
     return html_out
 
