@@ -38,7 +38,7 @@ WIRE = os.path.join(ROOT, 'docs', 'wire-state.json')
 NEWS_DIR = os.path.join(ROOT, 'assets', 'news')
 CARDS = os.path.join(ROOT, 'content', 'source-photos.json')
 PROV = os.path.join(ROOT, 'content', 'photo-sources.json')
-LOG = os.path.join(ROOT, 'docs', 'photo-source.log')
+LOG = os.path.join(ROOT, 'content', 'photo-source.log')
 
 MIN_W, MIN_H = 1200, 675
 OUT_W, OUT_H = 1200, 675
@@ -300,7 +300,9 @@ def main():
     with open(LOG, 'a', encoding='utf-8') as fh:
         for line in log_lines:
             fh.write(line + '\n')
+            print(line)
     print('source photos: %d fetched, %d tried' % (done, tried))
+    print('pillow: %s' % ('yes' if Image is not None else 'MISSING'))
     return 0
 
 
