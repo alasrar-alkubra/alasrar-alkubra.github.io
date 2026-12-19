@@ -454,9 +454,11 @@ for _da, _db in (("(it['standfirst'] or it['headline'])[:155]", "_trimdesc(it['s
         _DESC_N += 1
 _sys.stderr.write('meta description trim: %d site(s)\n' % (_DESC_N,))
 
-# الأرشيف بالشهور (main 19/12 06:37): الأرشيف يتقسم على content/archive/YYYY-MM.json
-# بدل ملف واحد بيكبر. القراءة بتدمج كل الشهور (+ الملف القديم لو لسه موجود)،
-# والكتابة بتمس ملفات الشهور. الحد بقى على أكبر ملف شهر مش على المجموع.
+# الأرشيف مقسوم (main 19/12 06:37، والوحدة باليوم 06:44): ملف لكل يوم في
+# content/archive/YYYY-MM-DD.json بدل ملف واحد بيكبر. الشهر الواحد لوحده ٦٤ ميجا
+# النهاردة (الأرشيف كله عشرة أيام) فملف الشهر بيعدي أي حد معقول؛ اليوم ~٦ ميجا.
+# القراءة بتدمج كل الملفات (+ الملف القديم لو لسه موجود)، والكتابة بتمس ملفات الأيام.
+# الحد بقى على أكبر ملف مش على المجموع.
 _ARCH_OLD = "\n\ndef _norm_headline(s):"
 _ARCH_BLOCK = """
 ARCHIVE_DIR = os.path.join(ROOT, 'content', 'archive')
@@ -464,8 +466,8 @@ ARCHIVE_MONTH_LIMIT_MB = 50
 
 
 def _arch_month(dt):
-    _s = str(dt or '')[:7]
-    return _s if len(_s) == 7 and _s[4] == '-' else 'undated'
+    _s = str(dt or '')[:10]
+    return _s if len(_s) == 10 and _s[4] == '-' and _s[7] == '-' else 'undated'
 
 
 def _arch_files():
