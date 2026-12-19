@@ -2047,8 +2047,8 @@ def apply_source_photos(seq):
             _it['img_credit'] = _cr
             _it['img_credit_url'] = ''
         _cap = _PHOTO_CAPTIONS.get((_it.get('slug') or '').strip())
-        if _cap:
-            _it['img_caption'] = _cap
+        _it['img_caption'] = _cap or ''
+        _it['img_alt'] = (_cap or _it.get('headline') or '')
     if _n:
         print('source photos applied at point of use: %d rows' % _n, file=sys.stderr)
 
