@@ -1,0 +1,26 @@
+name: tidy-root
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  tidy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: remove stray files from repo root
+        run: |
+          git config user.name "alasrar-bot"
+          git config user.email "bot@alasrar.invalid"
+          git rm -q --ignore-unmatch \
+            10-photos-2026-12-13b.zip-e27d504a.1 \
+            12-photos-2026-12-13b.zip-0084e3dc.2 \
+            9-photos-2026-12-13b.zip-dcac6e88.0 \
+            neutral.jpg refresh-stamp.txt || true
+          git rm -rq --ignore-unmatch __pycache__ || true
+          git rm -q --ignore-unmatch '*.jpg' || true
+          printf '__pycache__/\n*.pyc\n' > .gitignore
+          git add .gitignore
+          git commit -m "tidy: remove stray zips, caches and duplicate root images [skip ci]" || echo "nothing to commit"
+          git push
+          ls -1
