@@ -4,10 +4,16 @@ on:
     - cron: "*/5 * * * *"
   push:
     branches: [main]
-    # docs/ فقط مش بيشغّل الـworkflow تاني: الكوميت بيتعمل عشان Cloudflare
-    # Pages يبني منه، ولو شغّل refresh كمان يبقى حلقة لا نهائية.
-    paths-ignore:
-      - 'docs/**'
+    # البناء من البوش للكود بس (main 19/12 16:10): تعديل content/ أو docs/ ميتطلقش
+    # بناء — الكرون بيبني كل ٥ دقايق وبياخد الدفعات. البوش المتكرر كان بيلغي
+    # التشغيلات المعلّقة ويوقف الموقع.
+    paths:
+      - '17-build.py'
+      - 'build.py'
+      - 'gen/**'
+      - 'tools/**'
+      - 'templates/**'
+      - '.github/workflows/**'
   workflow_dispatch:
 permissions:
   contents: write
