@@ -261,6 +261,42 @@ def save_json(path, data):
     os.replace(tmp, path)
 
 
+def build_priority(root=None):
+    """قايمة الأولوية من الصفحة المبنية في نفس التشغيل (main 19/12 19:17):
+    الرئيسية بالترتيب، وبعدها الأقسام. مفيش سلَغ مش معروض."""
+    root = root or os.path.join(ROOT, 'docs')
+    order = []
+    seen = set()
+
+    def add_from(path):
+        try:
+            html = open(path, encoding='utf-8').read()
+        except Exception:
+            return
+        for m in re.finditer(r'href="/news/([^"/]+)/"', html):
+            slug = m.group(1).strip()
+            if slug and slug not in seen:
+                seen.add(slug)
+                order.append(slug)
+
+    add_from(os.path.join(root, 'index.html'))
+    sec_dir = os.path.join(root, 'section')
+    if os.path.isdir(sec_dir):
+        for name in sorted(os.listdir(sec_dir)):
+            p = os.path.join(sec_dir, name, 'index.html')
+            if os.path.exists(p):
+                add_from(p)
+    out = os.path.join(ROOT, 'content', 'priority-slugs.json')
+    try:
+        json.dump({'note': 'من الصفحة المبنية في نفس التشغيل (main 19/12 19:17)',
+                   'built_at': __import__('datetime').datetime.now().isoformat(timespec='minutes'),
+                   'slugs': order}, open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    except Exception:
+        pass
+    print('priority slugs built from built pages: %d' % len(order))
+    return order
+
+
 def main():
     limit = 20
     budget = 150
@@ -284,13 +320,21 @@ def main():
     os.makedirs(NEWS_DIR, exist_ok=True)
     os.makedirs(os.path.dirname(LOG), exist_ok=True)
     PENDING = pending_edition_slugs()
-    try:
-        _pr = json.load(open(os.path.join(ROOT, 'content', 'priority-slugs.json'), encoding='utf-8'))
-        PRIORITY = set(str(x).strip() for x in (_pr.get('slugs') or []) if str(x).strip())
-    except Exception:
-        PRIORITY = set()
+    # القايمة بتتبني من الصفحة المبنية في نفس التشغيل — مفيش شغل على سلَغات مش معروضة
+    _order = build_priority()
+    _idx = {}
+    for _i, _s in enumerate(_order):
+        _idx.setdefault(_s, _i)
+    PRIORITY = set(_idx)
     if PRIORITY:
-        rows = sorted(rows, key=lambda r: 0 if str((r or {}).get('slug') or '').strip() in PRIORITY else 1)
+        def _rank(r):
+            slug = str((r or {}).get('slug') or '').strip()
+            have = bool(cards['cards'].get(slug)) and os.path.exists(os.path.join(NEWS_DIR, slug + '.jpg'))
+            return (0 if slug in PRIORITY else 1, 0 if not have else 1, _idx.get(slug, 10 ** 6))
+        try:
+            rows = sorted(rows, key=_rank)
+        except Exception:
+            rows = sorted(rows, key=lambda r: 0 if str((r or {}).get('slug') or '').strip() in PRIORITY else 1)
         limit = max(limit, 60)
         print('priority slugs: %d (limit %d)' % (len(PRIORITY), limit))
     print('pending edition slugs: %d' % len(PENDING))
@@ -307,9 +351,16 @@ def main():
             break
         slug = str(row.get('slug') or '').strip()
         url = str(row.get('url') or '').strip()
-        if not slug or not url.startswith('http'):
+        if not slug:
+            continue
+        # كل سلَغ ليه سطر: ممنوع صمت (main 19/12 19:17)
+        if not url.startswith('http'):
+            if slug in PRIORITY:
+                log_lines.append('%s | - | - | - | - | - | skipped: no source url' % slug)
             continue
         if slug in cards['cards'] and os.path.exists(os.path.join(NEWS_DIR, slug + '.jpg')):
+            if slug in PRIORITY:
+                log_lines.append('%s | %s | - | - | - | - | skipped: already have file' % (slug, url))
             continue
         # صور لسلَغات مش منشورة بتضيع: البناء بيرسم صفحات لمجموعة أصغر من الواير
         # (main 19/12 14:48: 20 صورة مقبولة وصفر منها على صفحة منشورة).
@@ -368,6 +419,22 @@ def main():
         log_lines.append('%s | %s | %s | %s | %s | %dx%d | %s' % (
             slug, url, cand, credit_for(cand, url), prov['photos'][slug]['fetched'], w, h, credit))
         done += 1
+    # مدخلات كاذبة: صورة مسجّلة والملف مش موجود — تتشال (main 19/12 19:17)
+    _dropped = []
+    for _slug in list(cards['cards'].keys()):
+        _e = cards['cards'].get(_slug) or {}
+        _img = str(_e.get('image') or '')
+        if '/assets/news/' in _img:
+            _fn = _img.rsplit('/', 1)[-1]
+            if not os.path.exists(os.path.join(NEWS_DIR, _fn)):
+                cards['cards'].pop(_slug, None)
+                prov['photos'].pop(_slug, None)
+                _dropped.append(_slug)
+    if _dropped:
+        with open(LOG, 'a', encoding='utf-8') as fh:
+            for _slug in _dropped:
+                fh.write('%s | - | - | - | - | - | cleaned: entry without file\n' % _slug)
+        print('dropped %d false entries' % len(_dropped))
     save_json(CARDS, cards)
     save_json(PROV, prov)
     with open(LOG, 'a', encoding='utf-8') as fh:
