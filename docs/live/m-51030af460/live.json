@@ -1,8 +1,11 @@
 {
  "id": "m-51030af460",
- "status": "scheduled",
- "minute": null,
- "score": {},
- "updated": "2026-12-19T09:29:32+02:00",
+ "status": "ft",
+ "minute": 90,
+ "score": {
+  "home": 1,
+  "away": 4
+ },
+ "updated": "2026-12-19T18:55:00+02:00",
  "updates": []
 }

@@ -1,8 +1,11 @@
 {
  "id": "m-34e509baaa",
- "status": "scheduled",
- "minute": null,
- "score": {},
- "updated": "2026-12-19T09:29:32+02:00",
+ "status": "live",
+ "minute": 45,
+ "score": {
+  "home": 3,
+  "away": 1
+ },
+ "updated": "2026-12-19T18:55:00+02:00",
  "updates": []
 }
