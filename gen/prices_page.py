@@ -208,6 +208,30 @@ def _load_build(ROOT):
         return {}
 
 
+def _fetch_live(now, timeout=8):
+    """جلب وقت البناء (main 19/12 09:50): الأرقام المحقونة في HTML لازم تكون
+    من قراءة وقت البناء نفسه. لو الجلب فشل نرجّع {} ونكتب «تعذر التحديث»،
+    مش أرقام قديمة من ملف fallback."""
+    import urllib.request as _u
+    out = {}
+    try:
+        for _k, _url in (('xau', 'https://api.gold-api.com/price/XAU'),
+                         ('xag', 'https://api.gold-api.com/price/XAG')):
+            with _u.urlopen(_url, timeout=timeout) as _r:
+                _d = json.load(_r)
+                out[_k] = float(_d.get('price') or 0)
+        with _u.urlopen('https://open.er-api.com/v6/latest/USD', timeout=timeout) as _r:
+            _d = json.load(_r)
+            out['egp'] = float((_d.get('rates') or {}).get('EGP') or 0)
+    except Exception:
+        return {}
+    if not (out.get('xau') and out.get('xag') and out.get('egp')):
+        return {}
+    out['ts'] = now.isoformat() if hasattr(now, 'isoformat') else str(now)
+    out['live'] = True
+    return out
+
+
 def _load_fallback(ROOT):
     try:
         with open(os.path.join(ROOT, 'content/prices-fallback.json'), encoding='utf-8') as fh:
@@ -265,13 +289,66 @@ def build_tables(ROOT):
     return ''.join(out)
 
 
+def _ssr_fill(html, fb, now):
+    """يحقن آخر قراءة معروفة في خلايا HTML نفسها (main 19/12 09:28): الزائر
+    اللي الجافاسكريبت مقفول عنده أو الـAPI واقع يشوف رقم، مش شرطة."""
+    try:
+        oz = 31.1035
+        xau = float(fb.get('xau') or 0)
+        xag = float(fb.get('xag') or 0)
+        egp = float(fb.get('egp') or 0)
+        if not (xau and egp):
+            html = html.replace(
+                '<span class="pr-stamp" id="pr-metal-stamp"><i></i><span>جارٍ التحديث…</span></span>',
+                '<span class="pr-stamp off" id="pr-metal-stamp"><i></i><span>'
+                'تعذر التحديث دلوقتي — الأرقام هتظهر أول ما المصدر يرد</span></span>')
+            return html
+        g24 = xau / oz * egp
+        vals = {
+            'pr-g24': _ar_num(g24, 0), 'pr-g21': _ar_num(g24 * 21 / 24.0, 0),
+            'pr-g18': _ar_num(g24 * 18 / 24.0, 0), 'pr-g14': _ar_num(g24 * 14 / 24.0, 0),
+            'pr-ozusd': _ar_num(xau, 2), 'pr-ozegp': _ar_num(xau * egp, 0),
+            'pr-s999': _ar_num(xag / oz * egp, 0), 'pr-s925': _ar_num(xag / oz * egp * 0.925, 0),
+            'pr-sozusd': _ar_num(xag, 2), 'pr-sozegp': _ar_num(xag * egp, 0),
+        }
+        for _id, _v in vals.items():
+            html = html.replace('id="%s">—<' % _id, 'id="%s">%s<' % (_id, _v))
+        html = html.replace('data-c="USD">—<', 'data-c="USD">%s<' % _ar_num(egp, 2))
+        _tr = lambda s: str(s).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
+        _ts_ar = ''
+        try:
+            import datetime as _dt
+            _d = _dt.datetime.fromisoformat(str(fb.get('ts') or '').replace('Z', '+00:00'))
+            if _d.tzinfo is not None:
+                _d = _d.astimezone(_dt.timezone(_dt.timedelta(hours=2)))
+            _months = ('يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو',
+                       'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر')
+            _h = _d.hour % 12 or 12
+            _ts_ar = '%s %s %s — %s:%s %s' % (_tr(_d.day), _months[_d.month - 1], _tr(_d.year),
+                                              _tr(_h), _tr(('0%d' % _d.minute)[-2:]),
+                                              'ص' if _d.hour < 12 else 'م')
+        except Exception:
+            _ts_ar = ''
+        _line = ('آخر تحديث: %s — الأرقام دي محسوبة وقت البناء والصفحة بتحدّثها لحظيًا' % _ts_ar
+                 if _ts_ar else 'تعذر التحديث دلوقتي — الأرقام هتظهر أول ما المصدر يرد')
+        html = html.replace('<span class="pr-stamp" id="pr-metal-stamp"><i></i><span>جارٍ التحديث…</span></span>',
+                            '<span class="pr-stamp" id="pr-metal-stamp"><i></i><span>%s</span></span>' % _line)
+        return html
+    except Exception:
+        return html
+
+
 def write_prices(write, R, NOW, ROOT, sections):
-    fb = _load_fallback(ROOT)
+    fb = _fetch_live(NOW)
+    if not fb:
+        # الجلب فشل: الصفحة تعرض «تعذر التحديث» بدل أرقام قديمة (main 19/12 09:50)
+        fb = {}
     body = (CSS + BODY.replace('__DISCLAIMER__', DISCLAIMER)
             .replace('__BUILD_TABLES__', build_tables(ROOT))
             .replace('__METALS_EVERY__', str(METALS_EVERY))
             .replace('__FX_EVERY__', str(FX_EVERY))
             .replace('__FALLBACK__', json.dumps(fb, ensure_ascii=False)))
+    body = _ssr_fill(body, fb, NOW)
     write('prices/index.html', R.page(
         'الأسعار — العملات والذهب والفضة والحديد والأسمنت',
         'أسعار العملات والذهب والفضة (السعر العالمي بالجنيه) والحديد والأسمنت بآخر نشرة معلنة.',
