@@ -48,6 +48,9 @@ jobs:
           set -euo pipefail
           git config user.name 'alasrar-alkubra'
           git config user.email 'alasrar-alkubra@users.noreply.github.com'
+          # مزامنة قبل الكوميت: main بيتحرك كل ٥ دقايق بالبناء، والدفع من غير سحب
+          # بيتصادم (main 19/12 16:58).
+          git pull --rebase --autostash origin main || { git rebase --abort || true; exit 1; }
           # docs/photo-* بيتكتبوا من البناء نفسه، فلو دفعناهم هنا بيحصل تعارض add/add
           # في الريبيس (فشل تشغيل 16:37). البناء بينشرهم من content/ لوحده.
           git add -- assets/news content/source-photos.json content/photo-sources.json content/photo-source.log
