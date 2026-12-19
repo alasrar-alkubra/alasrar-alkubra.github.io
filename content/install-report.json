@@ -1,5 +1,18 @@
 {
- "applied": [],
+ "applied": [
+  {
+   "payload": "idx-sport-20261219.json",
+   "files": [],
+   "already": [],
+   "frames": 20
+  },
+  {
+   "payload": "idx-ss-20261219.json",
+   "files": [],
+   "already": [],
+   "frames": 80
+  }
+ ],
  "failed": [],
  "pruned": [],
  "pending_after": [],
