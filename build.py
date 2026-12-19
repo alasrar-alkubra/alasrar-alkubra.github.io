@@ -808,9 +808,8 @@ finally:
     try:
         import re as _re5, os as _o5, json as _j5
         _CAP_KEEP = ('byrwt-ala-sfyh-sakhn-ansar-hzb-allh-ysadwn-alahtjajat-wyghlq-9dac',)
-        _NEU5 = ('weather-drought.jpg', 'weather-heat.jpg', 'weather-lightning.jpg',
-                 'weather-sea.jpg', 'weather-snow.jpg', 'weather-dust.jpg',
-                 'city-traffic.jpg', 'infra-road-2.jpg', 'infra-bridge-2.jpg')
+        _NEU5 = ('city-traffic.jpg', 'infra-road-2.jpg', 'infra-bridge-2.jpg',
+                 'weather-sea.jpg', 'dam-reservoir.jpg')
         _fb5 = []
         _dir5 = _o5.path.join('assets', 'fallback')
         for _x5 in ('index.json', 'index-extra.json', 'index-extra-2.json', 'index-extra-3.json'):
