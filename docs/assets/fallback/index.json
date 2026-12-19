@@ -53,7 +53,8 @@
    "bytes_in_repo": true,
    "caption_ar": "الإسكندرية، صورة عامة",
    "general_view": true,
-   "wide_view": true
+   "wide_view": true,
+   "category": "egypt"
   },
   {
    "id": "al-azhar",
@@ -92,7 +93,8 @@
    "bytes_in_repo": true,
    "caption_ar": "القاهرة، صورة عامة",
    "general_view": true,
-   "wide_view": false
+   "wide_view": false,
+   "category": "egypt"
   },
   {
    "id": "belgrade-fortress",
@@ -130,7 +132,8 @@
    "bytes_in_repo": true,
    "caption_ar": "بلغراد، صورة عامة",
    "general_view": true,
-   "wide_view": false
+   "wide_view": false,
+   "category": "europe"
   },
   {
    "id": "belgrade-city",
@@ -167,7 +170,8 @@
    "bytes_in_repo": true,
    "caption_ar": "بلغراد، صورة عامة",
    "general_view": true,
-   "wide_view": true
+   "wide_view": true,
+   "category": "europe"
   },
   {
    "id": "belgrade-city-2",
@@ -204,7 +208,8 @@
    "bytes_in_repo": true,
    "caption_ar": "بلغراد، صورة عامة",
    "general_view": true,
-   "wide_view": true
+   "wide_view": true,
+   "category": "europe"
   },
   {
    "id": "novi-sad",
@@ -240,7 +245,8 @@
    "bytes_in_repo": true,
    "caption_ar": "نوفي ساد، صورة عامة",
    "general_view": true,
-   "wide_view": true
+   "wide_view": true,
+   "category": "europe"
   },
   {
    "id": "novi-sad-2",
@@ -276,7 +282,8 @@
    "bytes_in_repo": true,
    "caption_ar": "نوفي ساد، صورة عامة",
    "general_view": true,
-   "wide_view": false
+   "wide_view": false,
+   "category": "europe"
   },
   {
    "id": "serbia-parliament",
@@ -314,7 +321,8 @@
    "bytes_in_repo": true,
    "caption_ar": "بلغراد، صورة عامة",
    "general_view": true,
-   "wide_view": false
+   "wide_view": false,
+   "category": "europe"
   },
   {
    "id": "serbia-parliament-2",
@@ -349,7 +357,8 @@
    "w": 800,
    "h": 450,
    "bytes_in_repo": true,
-   "caption_ar": "بلغراد، صورة عامة"
+   "caption_ar": "بلغراد، صورة عامة",
+   "category": "europe"
   },
   {
    "id": "serbia-church",
@@ -385,7 +394,8 @@
    "bytes_in_repo": true,
    "caption_ar": "بلغراد، صورة عامة",
    "general_view": true,
-   "wide_view": false
+   "wide_view": false,
+   "category": "europe"
   },
   {
    "id": "serbia-church-2",
@@ -422,7 +432,8 @@
    "bytes_in_repo": true,
    "caption_ar": "بلغراد، صورة عامة",
    "general_view": true,
-   "wide_view": false
+   "wide_view": false,
+   "category": "europe"
   },
   {
    "id": "ship-cargo",
@@ -461,7 +472,8 @@
    "match_terms": [
     "سفينة حاويات",
     "حاويات"
-   ]
+   ],
+   "category": "generic"
   },
   {
    "id": "ship-tanker",
@@ -500,7 +512,8 @@
    "match_terms": [
     "ناقلة نفط",
     "ناقلة"
-   ]
+   ],
+   "category": "generic"
   },
   {
    "id": "ship-navy",
@@ -539,7 +552,8 @@
    "match_terms": [
     "سفينة حربية",
     "مدمرة"
-   ]
+   ],
+   "category": "generic"
   },
   {
    "id": "energy-wind",
@@ -578,7 +592,8 @@
    "match_terms": [
     "توربينات",
     "طاقة الرياح"
-   ]
+   ],
+   "category": "energy"
   },
   {
    "id": "energy-wind-2",
@@ -617,7 +632,8 @@
    "match_terms": [
     "توربينات",
     "طاقة الرياح"
-   ]
+   ],
+   "category": "energy"
   },
   {
    "id": "infra-bridge-2",
@@ -654,7 +670,8 @@
    "match_terms": [
     "جسر",
     "كوبري"
-   ]
+   ],
+   "category": "generic"
   },
   {
    "id": "infra-port",
@@ -693,7 +710,8 @@
    "match_terms": [
     "ميناء حاويات",
     "أرصفة"
-   ]
+   ],
+   "category": "generic"
   },
   {
    "id": "infra-road-2",
@@ -730,7 +748,8 @@
    "bytes_in_repo": true,
    "match_terms": [
     "طريق سريع"
-   ]
+   ],
+   "category": "generic"
   },
   {
    "id": "transport-train",
@@ -767,7 +786,8 @@
    "bytes_in_repo": true,
    "match_terms": [
     "قطار"
-   ]
+   ],
+   "category": "generic"
   },
   {
    "id": "transport-train-2",
@@ -805,7 +825,8 @@
    "bytes_in_repo": true,
    "match_terms": [
     "قطار"
-   ]
+   ],
+   "category": "generic"
   },
   {
    "id": "city-traffic",
@@ -844,7 +865,8 @@
    "match_terms": [
     "زحام",
     "مرور"
-   ]
+   ],
+   "category": "generic"
   },
   {
    "id": "sport-stadium",
@@ -882,7 +904,8 @@
    "match_terms": [
     "ملعب",
     "استاد"
-   ]
+   ],
+   "category": "sport"
   },
   {
    "id": "sport-stadium-2",
@@ -922,7 +945,8 @@
     "استاد"
    ],
    "general_view": true,
-   "caption_ar": "ملعب، صورة عامة"
+   "caption_ar": "ملعب، صورة عامة",
+   "category": "sport"
   },
   {
    "id": "sport-football",
@@ -962,7 +986,8 @@
     "كرة القدم"
    ],
    "general_view": true,
-   "caption_ar": "ملعب، صورة عامة"
+   "caption_ar": "ملعب، صورة عامة",
+   "category": "sport"
   },
   {
    "id": "sport-football-2",
@@ -1001,7 +1026,8 @@
    "match_terms": [
     "كرة القدم",
     "هدف"
-   ]
+   ],
+   "category": "sport"
   },
   {
    "id": "riyadh-kafd-night",
@@ -1042,7 +1068,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "caption_ar": "الرياض، صورة عامة",
    "general_view": true,
-   "wide_view": true
+   "wide_view": true,
+   "category": "arab"
   },
   {
    "id": "riyadh-kafd-day",
@@ -1083,7 +1110,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "caption_ar": "الرياض، صورة عامة",
    "general_view": true,
-   "wide_view": true
+   "wide_view": true,
+   "category": "arab"
   },
   {
    "id": "riyadh-skyline",
@@ -1126,7 +1154,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "الرياض، صورة عامة",
-   "wide_view": true
+   "wide_view": true,
+   "category": "arab"
   },
   {
    "id": "jeddah-old-gate",
@@ -1167,7 +1196,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "caption_ar": "جدة، صورة عامة",
    "general_view": true,
-   "wide_view": false
+   "wide_view": false,
+   "category": "arab"
   },
   {
    "id": "giza-pyramids-air",
@@ -1210,7 +1240,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "caption_ar": "الجيزة، صورة عامة",
    "general_view": true,
-   "wide_view": false
+   "wide_view": false,
+   "category": "egypt"
   },
   {
    "id": "aswan-philae",
@@ -1253,7 +1284,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "caption_ar": "أسوان، صورة عامة",
    "general_view": true,
-   "wide_view": false
+   "wide_view": false,
+   "category": "egypt"
   },
   {
    "id": "suez-canal-sat",
@@ -1295,7 +1327,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "match_terms": [
     "قناة السويس"
-   ]
+   ],
+   "category": "generic"
   },
   {
    "id": "amman-hills",
@@ -1336,7 +1369,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "عمان، صورة عامة",
-   "wide_view": true
+   "wide_view": true,
+   "category": "arab"
   },
   {
    "id": "brussels-grand-place",
@@ -1376,7 +1410,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "caption_ar": "بروكسل، صورة عامة",
    "general_view": true,
-   "wide_view": true
+   "wide_view": true,
+   "category": "europe"
   },
   {
    "id": "cairo-sultan-hassan",
@@ -1416,7 +1451,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "caption_ar": "القاهرة، صورة عامة",
    "general_view": true,
-   "wide_view": false
+   "wide_view": false,
+   "category": "egypt"
   },
   {
    "id": "cairo-pyramids-haze",
@@ -1457,7 +1493,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "القاهرة، صورة عامة",
-   "wide_view": false
+   "wide_view": false,
+   "category": "egypt"
   },
   {
    "id": "doha-katara",
@@ -1497,7 +1534,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "caption_ar": "الدوحة، صورة عامة",
    "general_view": true,
-   "wide_view": true
+   "wide_view": true,
+   "category": "arab"
   },
   {
    "id": "dubai-burj-khalifa",
@@ -1538,7 +1576,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "دبي، صورة عامة",
-   "wide_view": false
+   "wide_view": false,
+   "category": "arab"
   },
   {
    "id": "istanbul-galata",
@@ -1578,7 +1617,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "caption_ar": "إستانبول، صورة عامة",
    "general_view": true,
-   "wide_view": false
+   "wide_view": false,
+   "category": "europe"
   },
   {
    "id": "istanbul-bosphorus",
@@ -1619,7 +1659,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "إستانبول، صورة عامة",
-   "wide_view": true
+   "wide_view": true,
+   "category": "europe"
   },
   {
    "id": "jeddah-balad",
@@ -1659,7 +1700,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "caption_ar": "جدة، صورة عامة",
    "general_view": true,
-   "wide_view": true
+   "wide_view": true,
+   "category": "arab"
   },
   {
    "id": "kyiv-st-andrew",
@@ -1699,7 +1741,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "caption_ar": "كييف، صورة عامة",
    "general_view": true,
-   "wide_view": false
+   "wide_view": false,
+   "category": "europe"
   },
   {
    "id": "luxor-temple-gate",
@@ -1737,7 +1780,8 @@
    "source_bytes": 733588,
    "frame_sha256": "2f5607a4c530611588c1b619bf85562850df252d9eca750da60fe8211f66d08b",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "caption_ar": "الأقصر، صورة عامة"
+   "caption_ar": "الأقصر، صورة عامة",
+   "category": "egypt"
   },
   {
    "id": "moscow-st-basil",
@@ -1777,7 +1821,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "caption_ar": "موسكو، صورة عامة",
    "general_view": true,
-   "wide_view": true
+   "wide_view": true,
+   "category": "europe"
   },
   {
    "id": "paris-eiffel",
@@ -1817,7 +1862,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "caption_ar": "باريس، صورة عامة",
    "general_view": true,
-   "wide_view": false
+   "wide_view": false,
+   "category": "europe"
   },
   {
    "id": "riyadh-kingdom-centre",
@@ -1858,7 +1904,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "الرياض، صورة عامة",
-   "wide_view": true
+   "wide_view": true,
+   "category": "arab"
   },
   {
    "id": "tehran-milad-night",
@@ -1899,7 +1946,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "طهران، صورة عامة",
-   "wide_view": false
+   "wide_view": false,
+   "category": "generic"
   },
   {
    "id": "washington-capitol",
@@ -1939,7 +1987,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "caption_ar": "واشنطن، صورة عامة",
    "general_view": true,
-   "wide_view": false
+   "wide_view": false,
+   "category": "usa"
   },
   {
    "id": "alexandria-harbour",
@@ -1980,7 +2029,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "الإسكندرية، صورة عامة",
-   "wide_view": true
+   "wide_view": true,
+   "category": "egypt"
   },
   {
    "id": "tel-aviv-coast",
@@ -2021,7 +2071,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "تل أبيب، صورة عامة",
-   "wide_view": true
+   "wide_view": true,
+   "category": "generic"
   },
   {
    "id": "sanaa-old-city",
@@ -2061,7 +2112,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "caption_ar": "صنعاء، صورة عامة",
    "general_view": true,
-   "wide_view": true
+   "wide_view": true,
+   "category": "arab"
   },
   {
    "id": "kabul-city",
@@ -2103,7 +2155,8 @@
    "wide_type": "skyline",
    "general_view": true,
    "caption_ar": "كابل، صورة عامة",
-   "wide_view": true
+   "wide_view": true,
+   "category": "asia"
   },
   {
    "id": "mogadishu-city",
@@ -2145,7 +2198,8 @@
    "wide_type": "skyline",
    "general_view": true,
    "caption_ar": "مقديشو، صورة عامة",
-   "wide_view": true
+   "wide_view": true,
+   "category": "arab"
   },
   {
    "id": "aleppo-city",
@@ -2187,7 +2241,8 @@
    "wide_type": "skyline",
    "general_view": true,
    "caption_ar": "حلب، صورة عامة",
-   "wide_view": true
+   "wide_view": true,
+   "category": "arab"
   },
   {
    "id": "baghdad-city",
@@ -2229,7 +2284,8 @@
    "wide_type": "skyline",
    "general_view": true,
    "caption_ar": "بغداد، صورة عامة",
-   "wide_view": true
+   "wide_view": true,
+   "category": "arab"
   },
   {
    "id": "beirut-downtown",
@@ -2270,7 +2326,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "caption_ar": "بيروت، صورة عامة",
    "general_view": true,
-   "wide_view": true
+   "wide_view": true,
+   "category": "arab"
   },
   {
    "id": "beirut-clock-square",
@@ -2311,7 +2368,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "caption_ar": "بيروت، صورة عامة",
    "general_view": true,
-   "wide_view": true
+   "wide_view": true,
+   "category": "arab"
   },
   {
    "id": "fayoum-lake",
@@ -2352,7 +2410,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "caption_ar": "الفيوم، صورة عامة",
    "general_view": true,
-   "wide_view": false
+   "wide_view": false,
+   "category": "egypt"
   },
   {
    "id": "ankara-view",
@@ -2394,7 +2453,8 @@
    "wide_type": "skyline",
    "general_view": true,
    "caption_ar": "أنقرة، صورة عامة",
-   "wide_view": true
+   "wide_view": true,
+   "category": "europe"
   },
   {
    "id": "medicine-pills",
@@ -2442,7 +2502,8 @@
     "كبسولات",
     "شرائط دواء",
     "عبوات دواء"
-   ]
+   ],
+   "category": "generic"
   },
   {
    "id": "laboratory-work",
@@ -2490,7 +2551,8 @@
     "مختبر",
     "فحص معملي"
    ],
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "generic"
   },
   {
    "id": "oil-refinery",
@@ -2536,7 +2598,8 @@
     "مصفاة",
     "معمل تكرير"
    ],
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "generic"
   },
   {
    "id": "gold-bars",
@@ -2580,7 +2643,8 @@
    "match_terms": [
     "سبائك",
     "ذهب"
-   ]
+   ],
+   "category": "generic"
   },
   {
    "id": "trading-screen",
@@ -2627,7 +2691,8 @@
     "بورصة",
     "أسهم",
     "تداول"
-   ]
+   ],
+   "category": "generic"
   },
   {
    "id": "portrait-trump",
@@ -2664,7 +2729,8 @@
    "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Donald_Trump_official_portrait.jpg/1920px-Donald_Trump_official_portrait.jpg",
    "source_sha256": "96d15376b987ab4e945bd8968cca84b082195285c5f54ecf80c513b108dd8fdb",
    "frame_sha256": "7212e5b7f966befbdb6053bf9dccea6e2732165136d52b0bef75e7f4e40a9602",
-   "treatment": "portrait fitted to 675px height on a blurred, darkened copy of itself (1200x675), JPEG q86"
+   "treatment": "portrait fitted to 675px height on a blurred, darkened copy of itself (1200x675), JPEG q86",
+   "category": "usa"
   },
   {
    "id": "portrait-netanyahu",
@@ -2702,7 +2768,8 @@
    "source_sha256": "b48bfc2a5de919a5f82fcc2307c3f9bf41f3b4cd0858517ef75693dc5b777d87",
    "frame_sha256": "7b9bb70fd01deb13656b0e6a771b8a9f7c8624a3ec850c88b1f7c80ce3cc6562",
    "treatment": "portrait fitted to 675px height on a blurred, darkened copy of itself (1200x675), JPEG q86",
-   "source_bytes": 181627
+   "source_bytes": 181627,
+   "category": "asia"
   },
   {
    "id": "portrait-erdogan",
@@ -2740,7 +2807,8 @@
    "source_sha256": "d153a84c7a5b333cf5a9ce3f1702d6dff686dd80bc874456d0045eb855cc9888",
    "frame_sha256": "dbbfcf7b34ad8bfcc26a9e6c04f7f72b225caa3f651d76d8b6581e11f312aed3",
    "treatment": "portrait fitted to 675px height on a blurred, darkened copy of itself (1200x675), JPEG q86",
-   "source_bytes": 190029
+   "source_bytes": 190029,
+   "category": "europe"
   },
   {
    "id": "portrait-putin",
@@ -2777,7 +2845,8 @@
    "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Vladimir_Putin_Defense.gov-080317-F-6655M-188.jpg",
    "source_sha256": "605583f115d714b748bc8fcac06eeb0e3064587cce7d35764e0492f4b2beef0a",
    "frame_sha256": "4d023c361935aba39a6e9a2554711d4d022df6aedff9b2c87954d484e936d064",
-   "treatment": "portrait fitted to 675px height on a blurred, darkened copy of itself (1200x675), JPEG q86"
+   "treatment": "portrait fitted to 675px height on a blurred, darkened copy of itself (1200x675), JPEG q86",
+   "category": "europe"
   },
   {
    "id": "portrait-macron",
@@ -2814,7 +2883,8 @@
    "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Emmanuel_Macron_May_2024.jpg/1920px-Emmanuel_Macron_May_2024.jpg",
    "source_sha256": "a90899deca2b142d96ac6d1a599d68f2a1b84c173786596079956a241503a0ee",
    "frame_sha256": "c28f4a4afe3ec2f1a12328a3ae0983addd0f9b944760a9975e8d8c57c889982d",
-   "treatment": "portrait fitted to 675px height on a blurred, darkened copy of itself (1200x675), JPEG q86"
+   "treatment": "portrait fitted to 675px height on a blurred, darkened copy of itself (1200x675), JPEG q86",
+   "category": "europe"
   },
   {
    "id": "portrait-musk",
@@ -2851,7 +2921,8 @@
    "file_url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Elon_Musk_Colorado_2022_%28cropped2%29.jpg",
    "source_sha256": "93dd9ca13428c076dbb8919cd46e39e8308d0f1521d927567b0cc73b1b7fc137",
    "frame_sha256": "02a1adcd54c36ade9e4ce3c56d64f7611f57c7b8c5edd3908c3d60b5849397ce",
-   "treatment": "portrait fitted to 675px height on a blurred, darkened copy of itself (1200x675), JPEG q86"
+   "treatment": "portrait fitted to 675px height on a blurred, darkened copy of itself (1200x675), JPEG q86",
+   "category": "usa"
   },
   {
    "id": "abu-simbel-temple",
@@ -2894,7 +2965,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "caption_ar": "أبو سمبل، صورة عامة",
    "general_view": true,
-   "wide_view": false
+   "wide_view": false,
+   "category": "egypt"
   },
   {
    "id": "saqqara-step-pyramid",
@@ -2938,7 +3010,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "caption_ar": "سقارة، صورة عامة",
    "general_view": true,
-   "wide_view": false
+   "wide_view": false,
+   "category": "egypt"
   },
   {
    "id": "siwa-oasis",
@@ -2982,7 +3055,8 @@
    "wide_type": "skyline",
    "general_view": true,
    "caption_ar": "سيوة، صورة عامة",
-   "wide_view": false
+   "wide_view": false,
+   "category": "egypt"
   },
   {
    "id": "cairo-khan-khalili",
@@ -3026,7 +3100,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "caption_ar": "القاهرة، صورة عامة",
    "general_view": true,
-   "wide_view": false
+   "wide_view": false,
+   "category": "egypt"
   },
   {
    "id": "alexandria-corniche",
@@ -3071,7 +3146,8 @@
    "wide_type": "skyline",
    "general_view": true,
    "caption_ar": "الإسكندرية، صورة عامة",
-   "wide_view": true
+   "wide_view": true,
+   "category": "egypt"
   },
   {
    "id": "sharm-el-maya",
@@ -3113,7 +3189,8 @@
    "wide_type": "skyline",
    "general_view": true,
    "caption_ar": "شرم الشيخ، صورة عامة",
-   "wide_view": false
+   "wide_view": false,
+   "category": "egypt"
   },
   {
    "id": "damascus-ablaq",
@@ -3154,7 +3231,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "caption_ar": "دمشق، صورة عامة",
    "general_view": true,
-   "wide_view": false
+   "wide_view": false,
+   "category": "arab"
   },
   {
    "id": "mosul-hadba",
@@ -3195,7 +3273,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "caption_ar": "الموصل، صورة عامة",
    "general_view": true,
-   "wide_view": false
+   "wide_view": false,
+   "category": "arab"
   },
   {
    "id": "suez-canal-ships",
@@ -3237,7 +3316,8 @@
    "wide_type": "skyline",
    "general_view": true,
    "caption_ar": "قناة السويس، صورة عامة",
-   "wide_view": true
+   "wide_view": true,
+   "category": "egypt"
   },
   {
    "id": "dendera-temple",
@@ -3280,7 +3360,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "caption_ar": "دندرة، صورة عامة",
    "general_view": true,
-   "wide_view": false
+   "wide_view": false,
+   "category": "egypt"
   },
   {
    "id": "edfu-temple",
@@ -3323,7 +3404,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "caption_ar": "إدفو، صورة عامة",
    "general_view": true,
-   "wide_view": false
+   "wide_view": false,
+   "category": "egypt"
   },
   {
    "id": "dahshur-bent-pyramid",
@@ -3365,7 +3447,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "caption_ar": "دهشور، صورة عامة",
    "general_view": true,
-   "wide_view": false
+   "wide_view": false,
+   "category": "egypt"
   },
   {
    "id": "hurghada-marina",
@@ -3407,7 +3490,8 @@
    "wide_type": "skyline",
    "general_view": true,
    "caption_ar": "الغردقة، صورة عامة",
-   "wide_view": false
+   "wide_view": false,
+   "category": "egypt"
   },
   {
    "id": "odesa-architecture",
@@ -3448,7 +3532,8 @@
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "caption_ar": "أوديسا، صورة عامة",
    "general_view": true,
-   "wide_view": false
+   "wide_view": false,
+   "category": "europe"
   },
   {
    "id": "data-center",
@@ -3493,7 +3578,8 @@
    "match_terms": [
     "مركز بيانات"
    ],
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "generic"
   },
   {
    "id": "wheat-harvest",
@@ -3540,7 +3626,8 @@
     "قمح",
     "حصاد"
    ],
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "generic"
   },
   {
    "id": "dam-reservoir",
@@ -3583,7 +3670,8 @@
    "frame_sha256": "83943946fb45ef66220623b9f9066d3bc414c5068378e43a5fc3313dbe775826",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "match_terms": [],
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "generic"
   },
   {
    "id": "metro-platform",
@@ -3628,7 +3716,8 @@
    "match_terms": [
     "مترو"
    ],
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "generic"
   },
   {
    "id": "airport-apron",
@@ -3671,7 +3760,8 @@
    "frame_sha256": "d5fc7b417baedf9ef03679516bb233569fef7c025082a791c989da17c797bc5e",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "match_terms": [],
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "generic"
   },
   {
    "id": "hospital-emergency",
@@ -3714,7 +3804,8 @@
    "frame_sha256": "736e02d8ae84ef0f4d9f50ac28124a908cacb827d90c9cfcee69d04248de2c44",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
    "match_terms": [],
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "generic"
   },
   {
    "id": "portrait-khamenei",
@@ -3751,7 +3842,8 @@
    "file_url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Syd_Ali_Khamenei_001.jpg",
    "source_sha256": "75aea44ce614a54fc62a33af01a5c09485a442c704376e87e762208e58192193",
    "frame_sha256": "46a1e12fd1b35ed91af02822799b9d29986550bfa3931cb7f110152cadc17d9c",
-   "treatment": "portrait fitted to 675px height on a blurred, darkened copy of itself (1200x675), JPEG q86"
+   "treatment": "portrait fitted to 675px height on a blurred, darkened copy of itself (1200x675), JPEG q86",
+   "category": "arab"
   },
   {
    "id": "solar-farm",
@@ -3794,7 +3886,8 @@
    "source_bytes": 726268,
    "frame_sha256": "0f9a67657b1b1caa64c3cc8f136ceca07f810db0f902c78a2e23a0bc7cd93e1b",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "generic"
   },
   {
    "id": "freight-trucks",
@@ -3837,7 +3930,8 @@
    "source_bytes": 483639,
    "frame_sha256": "11e9890773f5cba8277dc5f7518b233b87ccbced35c0aee5d0db42c236d14d81",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "generic"
   },
   {
    "id": "school-classroom",
@@ -3880,7 +3974,8 @@
    "source_bytes": 148190,
    "frame_sha256": "619c8a0f5b9b7ac359592b3300f01dfe823c4c8e6c1665dedbc58e663f6fa61c",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "generic"
   },
   {
    "id": "weather-rain",
@@ -3923,7 +4018,8 @@
    "source_bytes": 207268,
    "frame_sha256": "88cd1790d0a389ee00c6baec094efb5c4f76b0ce6165833764d354fed6dd330a",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "generic"
   },
   {
    "id": "weather-flood",
@@ -3966,7 +4062,8 @@
    "source_bytes": 284958,
    "frame_sha256": "c9c0bcfdaf2cbea8172b230b47aa347db3553579dacb29b4f77d4b6b43887937",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "generic"
   },
   {
    "id": "weather-dust",
@@ -4008,7 +4105,8 @@
    "source_sha256": "2f3e783aa3752353195565fd89d81c09389374162a8176f38fa72472a3fc2305",
    "source_bytes": 92276,
    "frame_sha256": "7f74a46c4f4d486a26263a2f67947c687f298a0e62cee63fba8590dede65f25e",
-   "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86"
+   "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
+   "category": "generic"
   },
   {
    "id": "weather-heat",
@@ -4050,7 +4148,8 @@
    "source_sha256": "e57df4705cc69cda954d2e8183b3c255cd19f01ec7a5f0b55d6337d3ec1a6aeb",
    "source_bytes": 37196,
    "frame_sha256": "8f184e3d76d95f0aab0adea7798fa5d75f18304f9c4cfbd95d08449dc99070ac",
-   "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86"
+   "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
+   "category": "generic"
   },
   {
    "id": "weather-drought",
@@ -4090,7 +4189,8 @@
    "source_sha256": "b7591719a4eab26ed2be884dac2566af1d728828ef24e2aa644381c9c590d1d0",
    "source_bytes": 488049,
    "frame_sha256": "148ea827da9112f6d95f3a96dd94534420f028a23a7fedf071b8747251c004d2",
-   "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86"
+   "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
+   "category": "generic"
   },
   {
    "id": "weather-snow",
@@ -4133,7 +4233,8 @@
    "source_bytes": 396871,
    "frame_sha256": "d4ca79298f5bceb30fda0e9fc73da89b24ca51905789be44dac670e9e19bccd3",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "generic"
   },
   {
    "id": "weather-lightning",
@@ -4175,7 +4276,8 @@
    "source_sha256": "f96ac10939502c84d1bd75e47835c0beea31c0d4df7bc5a415e14b2636cafafc",
    "source_bytes": 135180,
    "frame_sha256": "e1fd4a5429968c4f810407a78c1ad2213a9ca42dbb43d61b3dedef72a3641eb1",
-   "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86"
+   "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
+   "category": "generic"
   },
   {
    "id": "weather-sea",
@@ -4218,7 +4320,8 @@
    "source_bytes": 160062,
    "frame_sha256": "045748bc7f8dfb8677550589b6d1bb2e5e794ffa7e325eff89ede77da20d9673",
    "treatment": "16:9 crop (centre, 30% from the top on tall images), resized to 1200x675, JPEG q86",
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "generic"
   },
   {
    "id": "aden-port-yemen",
@@ -4257,7 +4360,8 @@
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "عدن، صورة عامة",
-   "wide_view": true
+   "wide_view": true,
+   "category": "generic"
   },
   {
    "id": "london",
@@ -4296,7 +4400,8 @@
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "لندن، صورة عامة",
-   "wide_view": true
+   "wide_view": true,
+   "category": "europe"
   },
   {
    "id": "xinjiang",
@@ -4335,7 +4440,8 @@
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "شينجيانغ، صورة عامة",
-   "wide_view": true
+   "wide_view": true,
+   "category": "generic"
   },
   {
    "id": "strait-of-hormuz",
@@ -4374,7 +4480,8 @@
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "هرمز، صورة عامة",
-   "wide_view": false
+   "wide_view": false,
+   "category": "generic"
   },
   {
    "id": "sellafield",
@@ -4413,7 +4520,8 @@
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "سيلافيلد، صورة عامة",
-   "wide_view": false
+   "wide_view": false,
+   "category": "generic"
   },
   {
    "id": "gaza-city",
@@ -4452,7 +4560,8 @@
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "غزة، صورة عامة",
-   "wide_view": true
+   "wide_view": true,
+   "category": "generic"
   },
   {
    "id": "galilee-israel",
@@ -4491,7 +4600,8 @@
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "الجليل، صورة عامة",
-   "wide_view": false
+   "wide_view": false,
+   "category": "generic"
   },
   {
    "id": "tripoli-libya",
@@ -4530,7 +4640,8 @@
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "طرابلس، صورة عامة",
-   "wide_view": true
+   "wide_view": true,
+   "category": "arab"
   },
   {
    "id": "beni-suef",
@@ -4569,7 +4680,8 @@
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "بني سويف، صورة عامة",
-   "wide_view": true
+   "wide_view": true,
+   "category": "generic"
   },
   {
    "id": "pyongyang",
@@ -4608,7 +4720,8 @@
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "بيونغ يانغ، صورة عامة",
-   "wide_view": true
+   "wide_view": true,
+   "category": "asia"
   },
   {
    "id": "kerem-shalom-crossing",
@@ -4647,7 +4760,8 @@
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "كرم أبو سالم، صورة عامة",
-   "wide_view": false
+   "wide_view": false,
+   "category": "generic"
   },
   {
    "id": "quneitra",
@@ -4686,7 +4800,8 @@
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "القنيطرة، صورة عامة",
-   "wide_view": true
+   "wide_view": true,
+   "category": "generic"
   },
   {
    "id": "electricity-pylon",
@@ -4724,7 +4839,8 @@
    "frame_sha256": "29bf03ac4b9860bdbf422a352769ea2fb339869afc7bd1b64459896417369034",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": false,
-   "caption_ar": null
+   "caption_ar": null,
+   "category": "generic"
   },
   {
    "id": "zamalek-sc",
@@ -4762,7 +4878,8 @@
    "frame_sha256": "387aa08bc1a533e8f99a390bade7ba3c69b29a55674e0b8294d1d25ca3b0607e",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "ملعب الزمالك، صورة عامة"
+   "caption_ar": "ملعب الزمالك، صورة عامة",
+   "category": "generic"
   },
   {
    "id": "baladi-bread",
@@ -4800,7 +4917,8 @@
    "frame_sha256": "a05a8256c16b2c98b79f4631f3cb8531866f24df3cfd8c3386d1e10864045387",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": false,
-   "caption_ar": null
+   "caption_ar": null,
+   "category": "egypt"
   },
   {
    "id": "jd-vance",
@@ -4838,7 +4956,8 @@
    "frame_sha256": "e277c0b1d95a4d22cc1e28be89d168791e20c76f871a6e3dcf8d58321f6c8865",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": false,
-   "caption_ar": null
+   "caption_ar": null,
+   "category": "generic"
   },
   {
    "id": "nile-cairo",
@@ -4877,7 +4996,8 @@
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "النيل، صورة عامة",
-   "wide_view": false
+   "wide_view": false,
+   "category": "egypt"
   },
   {
    "id": "gadi-eisenkot",
@@ -4915,7 +5035,8 @@
    "frame_sha256": "e3c5dae7de42d8a2d85cb38418f0dfbd062db9f62be1835c2502868ac2d4c63c",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": false,
-   "caption_ar": null
+   "caption_ar": null,
+   "category": "generic"
   },
   {
    "id": "parc-des-princes",
@@ -4953,7 +5074,8 @@
    "frame_sha256": "895109d98d87f3ddbaba5508dadaaeb0d43679f3f1bfbdb0a8c020f5645333b4",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
-   "caption_ar": "ملعب بارك دي برانس، صورة عامة"
+   "caption_ar": "ملعب بارك دي برانس، صورة عامة",
+   "category": "generic"
   },
   {
    "id": "european-central-bank",
@@ -4991,7 +5113,8 @@
    "frame_sha256": "93379b76d020644e550e4780ec2d9999fdb5b2270e771a405cb8e447a898835c",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": false,
-   "caption_ar": null
+   "caption_ar": null,
+   "category": "generic"
   },
   {
    "id": "wheelchair-ramp",
@@ -5029,7 +5152,8 @@
    "frame_sha256": "20feb701c92fd0695db5bef33f0ae9904c25d50def816766627ead2a34006100",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": false,
-   "caption_ar": null
+   "caption_ar": null,
+   "category": "generic"
   },
   {
    "id": "qalyubia",
@@ -5068,7 +5192,8 @@
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "القليوبية، صورة عامة",
-   "wide_view": true
+   "wide_view": true,
+   "category": "generic"
   },
   {
    "id": "western-desert-egypt",
@@ -5108,7 +5233,8 @@
    "general_view": true,
    "caption_ar": "سيوة، صورة عامة",
    "place_ar": "سيوة",
-   "wide_view": false
+   "wide_view": false,
+   "category": "egypt"
   },
   {
    "id": "milwaukee",
@@ -5147,7 +5273,8 @@
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "ميلووكي، صورة عامة",
-   "wide_view": true
+   "wide_view": true,
+   "category": "generic"
   },
   {
    "id": "minya",
@@ -5186,7 +5313,8 @@
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "المنيا، صورة عامة",
-   "wide_view": true
+   "wide_view": true,
+   "category": "generic"
   },
   {
    "id": "miami",
@@ -5225,7 +5353,8 @@
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "ميامي، صورة عامة",
-   "wide_view": true
+   "wide_view": true,
+   "category": "generic"
   },
   {
    "id": "ramallah",
@@ -5264,7 +5393,8 @@
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "رام الله، صورة عامة",
-   "wide_view": true
+   "wide_view": true,
+   "category": "generic"
   },
   {
    "id": "beijing",
@@ -5303,7 +5433,8 @@
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "بكين، صورة عامة",
-   "wide_view": true
+   "wide_view": true,
+   "category": "asia"
   },
   {
    "id": "taiz",
@@ -5342,7 +5473,8 @@
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "تعز، صورة عامة",
-   "wide_view": true
+   "wide_view": true,
+   "category": "generic"
   },
   {
    "id": "st-peters-basilica",
@@ -5381,7 +5513,8 @@
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "الفاتيكان، صورة عامة",
-   "wide_view": false
+   "wide_view": false,
+   "category": "europe"
   },
   {
    "id": "marsa-alam",
@@ -5420,7 +5553,8 @@
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "مرسى علم، صورة عامة",
-   "wide_view": false
+   "wide_view": false,
+   "category": "generic"
   },
   {
    "id": "electrocardiogram",
@@ -5458,7 +5592,8 @@
    "frame_sha256": "5a91a478dcca6ca04c5b3e79df244acf4adbbbbadf6df61f0c20ba466c462349",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": false,
-   "caption_ar": null
+   "caption_ar": null,
+   "category": "generic"
   },
   {
    "id": "mri-brain-scan",
@@ -5496,7 +5631,8 @@
    "frame_sha256": "d34f9ecf09264561865d36560f96e63c770ed5bdded14e4f547c0d0e1f364807",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": false,
-   "caption_ar": null
+   "caption_ar": null,
+   "category": "generic"
   },
   {
    "id": "qena",
@@ -5535,7 +5671,8 @@
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "قنا، صورة عامة",
-   "wide_view": true
+   "wide_view": true,
+   "category": "generic"
   },
   {
    "id": "parliament-of-egypt",
@@ -5573,7 +5710,8 @@
    "frame_sha256": "8bae282c65d2223cdfa7f7d8a30089e5e12c26209ce00b7ae67ff936340da8fc",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": false,
-   "caption_ar": null
+   "caption_ar": null,
+   "category": "egypt"
   },
   {
    "id": "united-states-state-department",
@@ -5612,7 +5750,8 @@
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "الخارجية الأميركية، صورة عامة",
-   "wide_view": false
+   "wide_view": false,
+   "category": "generic"
   },
   {
    "id": "havana",
@@ -5651,7 +5790,8 @@
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "هافانا، صورة عامة",
-   "wide_view": true
+   "wide_view": true,
+   "category": "generic"
   },
   {
    "id": "belgorod",
@@ -5690,7 +5830,8 @@
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "بيلجورود، صورة عامة",
-   "wide_view": true
+   "wide_view": true,
+   "category": "generic"
   },
   {
    "id": "pickles",
@@ -5728,7 +5869,8 @@
    "frame_sha256": "b7e81746f79293f2cbb15a71283693e557cf84794acb4de23fc13363d2fdb81c",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": false,
-   "caption_ar": null
+   "caption_ar": null,
+   "category": "generic"
   },
   {
    "id": "antiseptic",
@@ -5766,7 +5908,8 @@
    "frame_sha256": "481223bde59e164a82e1ab356d8f3dd2ddf4cc6d92c662b0c5b54d214ac30ae4",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": false,
-   "caption_ar": null
+   "caption_ar": null,
+   "category": "generic"
   },
   {
    "id": "darfur-el-fasher",
@@ -5805,7 +5948,8 @@
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "general_view": true,
    "caption_ar": "دارفور، صورة عامة",
-   "wide_view": true
+   "wide_view": true,
+   "category": "generic"
   },
   {
    "id": "qalyubia-2",
@@ -5844,7 +5988,8 @@
    "source_bytes": 164799,
    "frame_sha256": "ea905ecdc193880cf65a6a6e18b40870e468fe23dc8433341007cd7d9928d8c1",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
-   "wide_view": true
+   "wide_view": true,
+   "category": "generic"
   },
   {
    "id": "giza-street",
@@ -5887,7 +6032,8 @@
    "source_bytes": 1641246,
    "frame_sha256": "f3987561f548bbe80d4a330044c4226e1d1cde93fffd611c7d3124d80ed92b60",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
-   "credit_source": "commons-api"
+   "credit_source": "commons-api",
+   "category": "egypt"
   },
   {
    "id": "port-said-street",
@@ -5928,7 +6074,8 @@
    "source_sha256": "9d2d160d099a3624a9e24af8bf5d5b4b95efc2aa41a5329f99f6fb5ee6c22392",
    "source_bytes": 4697565,
    "frame_sha256": "aa0a92c895e8e320b7432a10f128ca0c8e67e90802f0ae778096dc7e0a495308",
-   "treatment": "16:9 crop, resized to 1200x675, JPEG q86"
+   "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
+   "category": "generic"
   },
   {
    "id": "dollar-note",
@@ -5973,7 +6120,8 @@
    "source_bytes": 124513,
    "frame_sha256": "23d2ae1b2224655f6fde77da365841664ad4089c7ea44c0cd6a1300828d3900b",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
-   "credit_source": "commons-api"
+   "credit_source": "commons-api",
+   "category": "generic"
   },
   {
    "id": "port-said-sea",
@@ -6015,7 +6163,8 @@
    "source_bytes": 5468388,
    "frame_sha256": "3e67c63288c35d561b5fc75c30d4964eb5fab1073b4afd77a100f21b64ed82d7",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
-   "credit_source": "commons-api"
+   "credit_source": "commons-api",
+   "category": "generic"
   },
   {
    "id": "mansoura-city",
@@ -6058,7 +6207,8 @@
    "source_bytes": 9844802,
    "frame_sha256": "e0bba1619461276beb3f037bbbb21fe081f80573c4366e4bfe0275e75312be29",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
-   "credit_source": "commons-api"
+   "credit_source": "commons-api",
+   "category": "egypt"
   },
   {
    "id": "zagazig-city",
@@ -6100,7 +6250,8 @@
    "source_bytes": 584559,
    "frame_sha256": "919d5bffc406122dea2cea6f8ea4a85090566d82f72285f1d22eb90c3e2c47fd",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
-   "credit_source": "commons-api"
+   "credit_source": "commons-api",
+   "category": "generic"
   },
   {
    "id": "damanhour-city",
@@ -6142,7 +6293,8 @@
    "source_bytes": 8585706,
    "frame_sha256": "270d3cc764157de9743f0201407970ff7492562f40a6bb289f8640672659ff27",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
-   "credit_source": "commons-api"
+   "credit_source": "commons-api",
+   "category": "generic"
   },
   {
    "id": "kuwait-city-day",
@@ -6184,7 +6336,8 @@
    "source_bytes": 4626652,
    "frame_sha256": "362ae5ee3dd64d80f083fd6e9e633d08446aedbc4461010d0f4682a1ad5d94e7",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
-   "credit_source": "commons-api"
+   "credit_source": "commons-api",
+   "category": "arab"
   },
   {
    "id": "kuwait-city-night",
@@ -6226,7 +6379,8 @@
    "source_bytes": 1499799,
    "frame_sha256": "ac4d79b432e4594a4e17b857da1e77dce022472fe5cc239796e825d732965e12",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
-   "credit_source": "commons-api"
+   "credit_source": "commons-api",
+   "category": "arab"
   },
   {
    "id": "jerusalem-walls",
@@ -6268,7 +6422,8 @@
    "source_bytes": 14377797,
    "frame_sha256": "4c0c39f878c7ac622192056116938b13fe925185cf8d3be284ab3346fdcff6f4",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
-   "credit_source": "commons-api"
+   "credit_source": "commons-api",
+   "category": "generic"
   },
   {
    "id": "coffee-cup",
@@ -6312,7 +6467,8 @@
    "source_bytes": 2738676,
    "frame_sha256": "eef01939fb950a62082354c8fc51dfa9aac2febeb7dbac7048a2eaed3d628570",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
-   "credit_source": "commons-api"
+   "credit_source": "commons-api",
+   "category": "generic"
   },
   {
    "id": "smartphone-hand",
@@ -6359,7 +6515,8 @@
    "source_bytes": 5274700,
    "frame_sha256": "bb1208f08cbb0dd08fe5c0695dd87224e18f9baa9ce7bf67a6a07f2a30d86926",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
-   "credit_source": "commons-api"
+   "credit_source": "commons-api",
+   "category": "generic"
   },
   {
    "id": "food-market",
@@ -6405,7 +6562,8 @@
    "frame_sha256": "af34700ec6eece52e2981a7395dfc02941b5f0e5c576596392dd485fbd608072",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "credit_source": "commons-api",
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "generic"
   },
   {
    "id": "museum-room",
@@ -6449,7 +6607,8 @@
    "source_bytes": 2842665,
    "frame_sha256": "5e9a6800778ba5a1b9c354f61732094ec0cbbfbe93ae6a4ea3f067187b51d0db",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
-   "credit_source": "commons-api"
+   "credit_source": "commons-api",
+   "category": "generic"
   },
   {
    "id": "concert-stage",
@@ -6494,7 +6653,8 @@
    "source_bytes": 3875087,
    "frame_sha256": "11fadce0b7ec88347576f015dff565f3bb693b570c963b6f11b8a1c5e4b024cf",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
-   "credit_source": "commons-api"
+   "credit_source": "commons-api",
+   "category": "generic"
   },
   {
    "id": "suez-city",
@@ -6534,7 +6694,8 @@
    "caption_ar": "السويس، صورة عامة",
    "source_sha256": "e627d3f5c7dcdbcec3123f793e0e506d6070e40a5301fd20553492be9a57430b",
    "frame_sha256": "96a65e67a2af514604a8978ae1eca5a21594ec2772a5271a64adfd99251b075d",
-   "file_url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/CITY_OF_SUEZ%2C_EGYPT.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/CITY_OF_SUEZ%2C_EGYPT.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled",
+   "category": "egypt"
   },
   {
    "id": "fuel-station",
@@ -6579,7 +6740,8 @@
    "source_sha256": "d080bcc9f86976a2b2c91d1f10b05072dd4df16c4916ce466787957a389cf3ca",
    "frame_sha256": "343346c0c25d2731b041d96d9a1afeec295891de571b2bf05fd8e239381cdf7a",
    "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Mobil_petrol_station%2C_New_Borg_El_Arab_City.jpg/3840px-Mobil_petrol_station%2C_New_Borg_El_Arab_City.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "egypt"
   },
   {
    "id": "ismailia-city",
@@ -6620,7 +6782,8 @@
    "caption_ar": "الإسماعيلية، صورة عامة",
    "source_sha256": "b494e99be86c3157a8711a7af06d61cc3c599d69b7b29801f79d293dffce9941",
    "frame_sha256": "eb8540449d3d6a60649bc7aed124db072b1c24b109fafc696bb1f5652dacf6d6",
-   "file_url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/IsmailiaEgypt_byDanielCsorfoly.JPG?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/IsmailiaEgypt_byDanielCsorfoly.JPG?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled",
+   "category": "egypt"
   },
   {
    "id": "sohag-corniche",
@@ -6660,7 +6823,8 @@
    "caption_ar": "سوهاج، صورة عامة",
    "source_sha256": "f2e8fc1ea66df8d5fe80eb3cf2a4fa0aea97855a5e08b39077b1bc70b2a09988",
    "frame_sha256": "a2389be95934b06e83f3439adbb36c384f910ee5eab74789a903b3ea98dfec4d",
-   "file_url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/SohagMidanCorniche.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/SohagMidanCorniche.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled",
+   "category": "egypt"
   },
   {
    "id": "suez-waterfront",
@@ -6700,7 +6864,8 @@
    "caption_ar": "السويس، صورة عامة",
    "source_sha256": "197f89789e81ba3a9339e6e536f8c7751b20dce8e87b69bf72543873c32b080e",
    "frame_sha256": "bf8203f594124755d67c5df071123b292b7c75016ba845d73150235731a4fadf",
-   "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Suez_Canal_Entrance_3.jpg/3840px-Suez_Canal_Entrance_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
+   "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Suez_Canal_Entrance_3.jpg/3840px-Suez_Canal_Entrance_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "category": "egypt"
   },
   {
    "id": "damietta-nile",
@@ -6740,7 +6905,8 @@
    "caption_ar": "دمياط، صورة عامة",
    "source_sha256": "cdeb6fb62dc7cf61be88b08eb555cc69c5bcc70baf283ea6262b7661dcf8cbc4",
    "frame_sha256": "68d2f1ec1347a6fb4810f176712a517f6e3bdc0fd7af31845a8e9bb8421e55ab",
-   "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Damietta_City_and_the_Nile.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Damietta_City_and_the_Nile.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled",
+   "category": "egypt"
   },
   {
    "id": "damietta-river",
@@ -6780,7 +6946,8 @@
    "caption_ar": "دمياط، صورة عامة",
    "source_sha256": "c7ea4000feae7080f0a02a85719c7fd50c2032b49ac208033b0d309c431d4c44",
    "frame_sha256": "3803ded2e59257ee72bc4d3dd169d3977ba9c39048e25c0af2a87ffcee109725",
-   "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/11/River_Nile_Damietta_Section.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/11/River_Nile_Damietta_Section.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled",
+   "category": "egypt"
   },
   {
    "id": "tanta-city",
@@ -6820,7 +6987,8 @@
    "caption_ar": "طنطا، صورة عامة",
    "source_sha256": "74038b21f0d4133357e58c7bdd1220be24d367bcfa55a9fa081d5cad87b125bc",
    "frame_sha256": "745e51ec00297265a18ae781101119ce488615c8e02047146005de8d17d7b960",
-   "file_url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Tanta-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Tanta-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled",
+   "category": "egypt"
   },
   {
    "id": "banha-nile",
@@ -6860,7 +7028,8 @@
    "caption_ar": "بنها، صورة عامة",
    "source_sha256": "c56e0542b28e06adf902ad81a13cc796a7cfc82c634533e0022f23ac3f552e04",
    "frame_sha256": "4aa823ebf8deb045922d6617a68dff2c6753cf2487b073ec18c862641de62d76",
-   "file_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Nile_river%2C_Banha.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Nile_river%2C_Banha.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled",
+   "category": "egypt"
   },
   {
    "id": "kafrelsheikh-nile",
@@ -6900,7 +7069,8 @@
    "caption_ar": "كفر الشيخ، صورة عامة",
    "source_sha256": "cb59cd9ab8d45d570fd425c95c0d44a116139c30fa986436aea841a56dcb55cd",
    "frame_sha256": "7aa5e9ec7099dfdb4fc17eb6664e26e8909d8472b5cefee9748a50e77b1c455e",
-   "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Qanater_Edfina_Park%2C_Metoubes%2C_Kafr_el_Sheikh%2C_Egypt.png/3840px-Qanater_Edfina_Park%2C_Metoubes%2C_Kafr_el_Sheikh%2C_Egypt.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
+   "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Qanater_Edfina_Park%2C_Metoubes%2C_Kafr_el_Sheikh%2C_Egypt.png/3840px-Qanater_Edfina_Park%2C_Metoubes%2C_Kafr_el_Sheikh%2C_Egypt.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "category": "egypt"
   },
   {
    "id": "matruh-city",
@@ -6941,7 +7111,8 @@
    "caption_ar": "مرسى مطروح، صورة عامة",
    "source_sha256": "9b08358d7a3e406bb4dd05eb9b436fb0def400717078cb895075b89b1d319040",
    "frame_sha256": "0657d68472606984ea344eb70940b5de7696bcb5808aedc01693fa41220b7cfe",
-   "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Marsa_Matrouh_Egypt.JPG?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Marsa_Matrouh_Egypt.JPG?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled",
+   "category": "egypt"
   },
   {
    "id": "medicine-boxes",
@@ -6987,7 +7158,8 @@
    "source_sha256": "8d4261f1eaa524b167832d35d78298f679a9c7556cc280ec1ffd220260cd1034",
    "frame_sha256": "0e48b5f158a0d40562e481a3d8e408e0417f617d51011005fd6807e6a4585a52",
    "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Generic_medicines_with_the_yellow_G_stripe_on_pharmacy_shelves%2C_S%C3%A3o_Paulo.jpg/3840px-Generic_medicines_with_the_yellow_G_stripe_on_pharmacy_shelves%2C_S%C3%A3o_Paulo.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
-   "foreign_place": true
+   "foreign_place": true,
+   "category": "generic"
   },
   {
    "id": "classroom-desks",
@@ -7034,7 +7206,8 @@
    "source_sha256": "f8fd0ad171f88ea6b307c45f85705b2d2211a8c3eabbe4fda7144649a57e636c",
    "frame_sha256": "ed0b6d2089be1a3be88aaeb9c1489d0accd41134000a1aad39dbec4474e78ae3",
    "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Students_at_a_classroom_at_the_CU.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled",
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "generic"
   },
   {
    "id": "hospital-corridor",
@@ -7081,7 +7254,8 @@
    "frame_sha256": "ee4aa2e92f52ea298d65ef0580ec261f28cea8f6642e6e62343c97e836dcf10a",
    "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/University_Medical_Center%2C_New_Orleans%2C_December_2023_-_Rolling_bed_in_corridor.jpg/1920px-University_Medical_Center%2C_New_Orleans%2C_December_2023_-_Rolling_bed_in_corridor.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
    "foreign_place": true,
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "generic"
   },
   {
    "id": "power-pylon",
@@ -7125,7 +7299,8 @@
    "caption_ar": null,
    "source_sha256": "01d384758c4f6ee4e6361cc20a19a52f9fb74113896ecb8abb38f8b9266f6ebc",
    "frame_sha256": "ce65116929422ee4e943ae845ff1e3d563613192160d68942c72ae3318f55945",
-   "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Anchor_pylon_of_high-voltage_overhead_power_line_750_kV.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Anchor_pylon_of_high-voltage_overhead_power_line_750_kV.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled",
+   "category": "generic"
   },
   {
    "id": "bread-loaves",
@@ -7169,7 +7344,8 @@
    "caption_ar": null,
    "source_sha256": "a3bcc7084fcc5bcd7bbd182e296b9551c01861e44efdd44055c5d38e206a3ae8",
    "frame_sha256": "02bb710d3fc795ba3902ce79476a09e31ea19fc80dddf15b89aabd80c55a419b",
-   "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Loaves_of_Bread_%28Unsplash%29.jpg/3840px-Loaves_of_Bread_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
+   "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Loaves_of_Bread_%28Unsplash%29.jpg/3840px-Loaves_of_Bread_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "category": "generic"
   },
   {
    "id": "police-car-egypt",
@@ -7214,7 +7390,8 @@
    "source_sha256": "8aa006da90fb88df13375188d76b5742d0caa7d7fb3719ad0097caba4dfa4cd6",
    "frame_sha256": "df100f0b4bba6f5b6dbb7af1bf221a4f9a886a1a53b8a3a5465cfa33c0d405cf",
    "file_url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Egypt_police_car_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled",
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "egypt"
   },
   {
    "id": "police-car-egypt-2",
@@ -7259,7 +7436,8 @@
    "source_sha256": "b7497df64478f2546b622de3367e1be496b04b2ae49bdbc4c505864cf66bc6a8",
    "frame_sha256": "cd37ff8fab0398fb781c425c440e2fdd959224e55b0668681ac9fe9ecbffb98b",
    "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Egypt_police_car_07.jpg/3840px-Egypt_police_car_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "egypt"
   },
   {
    "id": "pharmacy-interior",
@@ -7303,7 +7481,8 @@
    "frame_sha256": "9c99bd86a4f6e78ee32d59e1424823feace9fc0f43b78edb0b6e71e5f08c5c70",
    "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Castellon_pharmacy_New_Orleans_-_interior_Oct_2023.jpg/1920px-Castellon_pharmacy_New_Orleans_-_interior_Oct_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
    "foreign_place": true,
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "generic"
   },
   {
    "id": "pharmacy-egypt",
@@ -7346,7 +7525,8 @@
    "source_sha256": "e320cbe76d2b50b7215e3afafd3af0258d927d5db81e8f54ad28567f13c7b11f",
    "frame_sha256": "f931444c8980155a037347b8017c37beb611684923cbc85b9e876337d3a24470",
    "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Pharmacy_Anwar.jpg/3840px-Pharmacy_Anwar.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "egypt"
   },
   {
    "id": "lab-research",
@@ -7389,7 +7569,8 @@
    "wide": false,
    "general_view": false,
    "wide_view": false,
-   "caption_ar": null
+   "caption_ar": null,
+   "category": "generic"
   },
   {
    "id": "un-geneva",
@@ -7428,7 +7609,8 @@
    "wide": false,
    "general_view": false,
    "wide_view": false,
-   "caption_ar": null
+   "caption_ar": null,
+   "category": "generic"
   },
   {
    "id": "tuna-el-gebel",
@@ -7469,7 +7651,8 @@
    "wide": false,
    "general_view": true,
    "wide_view": false,
-   "caption_ar": "تونة الجبل بالمنيا، صورة عامة"
+   "caption_ar": "تونة الجبل بالمنيا، صورة عامة",
+   "category": "egypt"
   },
   {
    "id": "kyiv-panorama",
@@ -7507,7 +7690,8 @@
    "wide": false,
    "general_view": true,
    "wide_view": true,
-   "caption_ar": "كييف، صورة عامة"
+   "caption_ar": "كييف، صورة عامة",
+   "category": "europe"
   },
   {
    "id": "tokyo-skyline",
@@ -7548,7 +7732,8 @@
    "caption_ar": "طوكيو، صورة عامة",
    "source_sha256": "bb5ad69c3c0fe2850c168f2b5f233deea80b3576250170f76d49818873a9680d",
    "frame_sha256": "e212100d21cca56c467cceaa570bc6e234e2c657ca316d5903e9ecb71f983ef1",
-   "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Tokyo_-_Sunset_Skyline.jpg/3840px-Tokyo_-_Sunset_Skyline.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
+   "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Tokyo_-_Sunset_Skyline.jpg/3840px-Tokyo_-_Sunset_Skyline.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+   "category": "asia"
   },
   {
    "id": "minsk-city",
@@ -7590,7 +7775,8 @@
    "caption_ar": "مينسك، صورة عامة",
    "source_sha256": "4c5cd4e0373ecc75c882b2049ba814e67cacb1ec818dac938001a5721558ec7c",
    "frame_sha256": "0813289dbd5f78dff36e226e8ace8c24089f777fae1c183eb931418e21203da6",
-   "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Belarus-Minsk-City_Hall-3.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled"
+   "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Belarus-Minsk-City_Hall-3.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled",
+   "category": "europe"
   },
   {
    "id": "assiut-barrage",
@@ -7637,7 +7823,8 @@
    "frame_sha256": "f7e59874b4f3f1ea6e5c2f41c8cf34297d743378d60974c33bad40a43be1a299",
    "file_url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/%D8%AE%D8%B2%D8%A7%D9%86_%D8%A3%D8%B3%D9%8A%D9%88%D8%B7_-_%D9%85%D8%B5%D8%B1_-_Assiut_Dam_-_Egypt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "bytes_in_repo": 119732,
-   "place_ar": "أسيوط"
+   "place_ar": "أسيوط",
+   "category": "egypt"
   },
   {
    "id": "ambulance-egypt",
@@ -7683,7 +7870,8 @@
    "frame_sha256": "3efa3891238e82956bb8162a1ff5e488e0558e45f4eb6ea0f271f04e745cf64d",
    "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Ambulance_in_Egypt_01.jpg/1920px-Ambulance_in_Egypt_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "bytes_in_repo": 135878,
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "egypt"
   },
   {
    "id": "egypt-pound-note",
@@ -7731,7 +7919,8 @@
    "source_sha256": "1ae574e62467cf0841d84e566598b6fd43f27a03d4dd90ce1e98804286096aff",
    "frame_sha256": "82930c3dde3bbd043612aff0a5cf1b3e05a094db2ec36931ed64fe33eb360d09",
    "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Egypt_pound_banknote_1.jpg/1920px-Egypt_pound_banknote_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "bytes_in_repo": 193676
+   "bytes_in_repo": 193676,
+   "category": "egypt"
   },
   {
    "id": "microbus-alexandria",
@@ -7777,7 +7966,8 @@
    "frame_sha256": "44559f437401f19818e28cfa74b53b9813c6662803f3c2ed3b1b44d28e4c78af",
    "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Microbus_of_Alexandria.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "bytes_in_repo": 155001,
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "egypt"
   },
   {
    "id": "felucca-nile",
@@ -7823,7 +8013,8 @@
    "caption_ar": null,
    "source_sha256": "a3f49fbb53f4e8eaaef1ab04e8495eb9eac8dcaddcdd71afb8c4abba39cba4c1",
    "frame_sha256": "12104c9f2bc01adb9e91f5764aed93fba6408ad5657d9506765218f11898aae3",
-   "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/FELUCCA_NILE_TRIP_%282%29.jpg/1920px-FELUCCA_NILE_TRIP_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/FELUCCA_NILE_TRIP_%282%29.jpg/1920px-FELUCCA_NILE_TRIP_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "category": "egypt"
   },
   {
    "id": "street-market-egypt",
@@ -7872,7 +8063,8 @@
    "frame_sha256": "792dc37e4c8287afa0ba003fa59a61376a1d2cfb181614193bfddfc2d3b932e9",
    "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Street-veggie-market-1.jpg/1920px-Street-veggie-market-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "bytes_in_repo": 191167,
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "egypt"
   },
   {
    "id": "station-egypt",
@@ -7921,7 +8113,8 @@
    "frame_sha256": "72b9db549e0b9bbd6760c7ab816a417ae7a631bcd06b6ae2907ff6b9ad5bd2b5",
    "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Egyptian_Railways.jpg/1920px-Egyptian_Railways.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "bytes_in_repo": 183030,
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "egypt"
   },
   {
    "id": "aswan-station",
@@ -7968,7 +8161,8 @@
    "frame_sha256": "54ba6e6fa98fee89f080498f11db02b2efa151ee62a4cb6b7f2e4af2e1dcae28",
    "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Aswan_Railway_station_%28Egypt%29.jpg/1920px-Aswan_Railway_station_%28Egypt%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "bytes_in_repo": 143239,
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "egypt"
   },
   {
    "id": "hospital-egypt",
@@ -8014,7 +8208,8 @@
    "source_sha256": "fc43d1bb066df20219c78cc7dc160c158bf12d9df736be0cb3b71f29431d0c64",
    "frame_sha256": "f217e7ab29249bf4d5ea633e5d7ce31a1b792a39e201c320745a751eed630d3e",
    "file_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Ain_Shams_internal_medicine_hospital_3.jpg/1920px-Ain_Shams_internal_medicine_hospital_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "egypt"
   },
   {
    "id": "hospital-egypt-2",
@@ -8060,7 +8255,8 @@
    "source_sha256": "3814303fbd920f28bab4356fafa16117d40ce914fc78c38403c302337f5cfd24",
    "frame_sha256": "fcff06476cd3ef84c213000b83ab86b7920cccce05df608c37ee3320735cceb0",
    "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/ASUH3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "egypt"
   },
   {
    "id": "factory-egypt",
@@ -8110,7 +8306,8 @@
    "source_sha256": "38e4a8ad60c283b51d5370bf4a8bd365476786aba0ad9b1044270f1b4f0ab4cc",
    "frame_sha256": "29f3a7ea43b2da48a13347e3a1e438d5ad053b0a6beda6081bcd3a34d5d1d671",
    "file_url": "https://images.pexels.com/photos/37712169/pexels-photo-37712169.jpeg?auto=compress&cs=tinysrgb&w=1600",
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "egypt"
   },
   {
    "id": "factory-machine",
@@ -8159,7 +8356,8 @@
    "caption_ar": null,
    "source_sha256": "0be72a0cf9f2dde90d6e507e49da25486449c19c1abb52feeb6ec7881b5fe83d",
    "frame_sha256": "de3dc2f0fda2e6dbf6108829e24806317a3686d19e121a6f8f7a00094063bf99",
-   "file_url": "https://images.pexels.com/photos/37720316/pexels-photo-37720316.jpeg?auto=compress&cs=tinysrgb&w=1600"
+   "file_url": "https://images.pexels.com/photos/37720316/pexels-photo-37720316.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "category": "egypt"
   },
   {
    "id": "metro-cairo",
@@ -8207,7 +8405,8 @@
    "source_sha256": "581dce20b8ac1c29cf2fb3d0c69e2c7968838aef3808e45e4101cc9f5bd01926",
    "frame_sha256": "edc9945a1be5b37d6ab017f6bf324b3b638bc033ffc08c8fb1e7bb06d8c4381c",
    "file_url": "https://images.pexels.com/photos/10248753/pexels-photo-10248753.jpeg?auto=compress&cs=tinysrgb&w=1600",
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "egypt"
   },
   {
    "id": "zagazig-station",
@@ -8255,7 +8454,8 @@
    "source_sha256": "3f1785e696b92bd7d3dbbce736eccde67b1ffa2fc39f3f7930bed9a9d6bb4b99",
    "frame_sha256": "064f3f6c05897d70625b4b330c435299bcc8c7e99941a3298f45e339d28d0f1b",
    "file_url": "https://images.pexels.com/photos/36645539/pexels-photo-36645539.jpeg?auto=compress&cs=tinysrgb&w=1600",
-   "depicts_place": true
+   "depicts_place": true,
+   "category": "egypt"
   },
   {
    "id": "white-house-north",
@@ -8300,7 +8500,8 @@
    "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/North_Fa%C3%A7ade_White_House.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "source_sha256": "7b31083ac5c2dbf08242cfa70e775d7c8ce194fc465613abefeddbc5fa770027",
    "frame_sha256": "d7c5d9558e130331bc0de20c6e138a99b3525ab29c185b453b7d23d7718c7bce",
-   "treatment": "16:9 crop (centre; 30% from top on tall images), resized 1200x675, JPEG q88 (q lowered to keep under 200KB)"
+   "treatment": "16:9 crop (centre; 30% from top on tall images), resized 1200x675, JPEG q88 (q lowered to keep under 200KB)",
+   "category": "usa"
   },
   {
    "id": "supreme-court-us",
@@ -8347,7 +8548,8 @@
    "frame_sha256": "f117d67a627cd0ed3909241800e87a267e0fe3420a8347e074110a1856b99497",
    "treatment": "16:9 crop (centre; 30% from top on tall images), resized 1200x675, JPEG q88 (q lowered to keep under 200KB)",
    "licence_note": "https://creativecommons.org/licenses/by-sa/4.0",
-   "credit_ar": "الصورة: TgsVenom / ويكيميديا كومنز، CC BY-SA 4.0"
+   "credit_ar": "الصورة: TgsVenom / ويكيميديا كومنز، CC BY-SA 4.0",
+   "category": "usa"
   },
   {
    "id": "statue-of-liberty",
@@ -8392,7 +8594,8 @@
    "frame_sha256": "1b58c378a3338adc733c88b2116f8e7ebc9c18947cd0ceffd39a3a5464f51460",
    "treatment": "16:9 crop (centre; 30% from top on tall images), resized 1200x675, JPEG q88 (q lowered to keep under 200KB)",
    "licence_note": "https://creativecommons.org/licenses/by-sa/4.0",
-   "credit_ar": "الصورة: 銀河市長 / ويكيميديا كومنز، CC BY-SA 4.0"
+   "credit_ar": "الصورة: 銀河市長 / ويكيميديا كومنز، CC BY-SA 4.0",
+   "category": "usa"
   },
   {
    "id": "brooklyn-bridge",
@@ -8435,7 +8638,8 @@
    "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Brooklyn_Bridge_tower_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "source_sha256": "caa122ba64a29c17ee9db8663db2162084eb489685880219518170e7f960329b",
    "frame_sha256": "2386744f2f20a388e9075461f3bf29b634f926403a5b2f0fea1fa76fb2c0460d",
-   "treatment": "16:9 crop (centre; 30% from top on tall images), resized 1200x675, JPEG q88 (q lowered to keep under 200KB)"
+   "treatment": "16:9 crop (centre; 30% from top on tall images), resized 1200x675, JPEG q88 (q lowered to keep under 200KB)",
+   "category": "usa"
   },
   {
    "id": "us-flag",
@@ -8481,7 +8685,8 @@
    "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Flag_of_the_United_States_waving_in_Kent%2C_WA_%282025%29_-_0145.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "source_sha256": "db6e1b2106d987cddec7a0fd29b0075b5c053e6536f592ee589bc30f6afbfa36",
    "frame_sha256": "7ebe31b34b6cefca112be47f73546b4c03688ecf442e66b00c1ca56b5b3730b4",
-   "treatment": "16:9 crop (centre; 30% from top on tall images), resized 1200x675, JPEG q88 (q lowered to keep under 200KB)"
+   "treatment": "16:9 crop (centre; 30% from top on tall images), resized 1200x675, JPEG q88 (q lowered to keep under 200KB)",
+   "category": "usa"
   },
   {
    "id": "pentagon-aerial",
@@ -8528,7 +8733,8 @@
    "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/The_Pentagon_US_Department_of_Defense_building.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
    "source_sha256": "f99f4e32624c915bc7fa18dc454de580b2035f9c9ebcd6ea3a1c9dddecaca5e8",
    "frame_sha256": "be37f462177cf7a5d5b9493e646f0112d868ced0261f24446c2cd9e7313d8b17",
-   "treatment": "16:9 crop (centre; 30% from top on tall images), resized 1200x675, JPEG q88 (q lowered to keep under 200KB)"
+   "treatment": "16:9 crop (centre; 30% from top on tall images), resized 1200x675, JPEG q88 (q lowered to keep under 200KB)",
+   "category": "usa"
   },
   {
    "id": "los-angeles-skyline",
@@ -8571,7 +8777,8 @@
    "frame_sha256": "df3c599415ecf4f22ddbcfe0cfc43a92082596a80d55f5a90f1244ed03f780f6",
    "treatment": "16:9 crop (centre; 30% from top on tall images), resized 1200x675, JPEG q88 (q lowered to keep under 200KB)",
    "licence_note": "https://creativecommons.org/licenses/by-sa/4.0",
-   "credit_ar": "الصورة: Levi Clancy / ويكيميديا كومنز، CC BY-SA 4.0"
+   "credit_ar": "الصورة: Levi Clancy / ويكيميديا كومنز، CC BY-SA 4.0",
+   "category": "usa"
   },
   {
    "id": "golden-gate-bridge",
@@ -8617,7 +8824,8 @@
    "frame_sha256": "eb723f8ca5b7c19a6e7f887fc79dd568f970530a02623c2896f0bb97d196d0b5",
    "treatment": "16:9 crop (centre; 30% from top on tall images), resized 1200x675, JPEG q88 (q lowered to keep under 200KB)",
    "licence_note": "https://creativecommons.org/licenses/by-sa/4.0",
-   "credit_ar": "الصورة: Frank Schulenburg / ويكيميديا كومنز، CC BY-SA 4.0"
+   "credit_ar": "الصورة: Frank Schulenburg / ويكيميديا كومنز، CC BY-SA 4.0",
+   "category": "usa"
   },
   {
    "id": "houston-skyline",
@@ -8660,7 +8868,8 @@
    "frame_sha256": "573abbd37ec2220275f3b6d3da464c97cbcb7dccc0aea76fa7356bb766b24eeb",
    "treatment": "16:9 crop (centre; 30% from top on tall images), resized 1200x675, JPEG q88 (q lowered to keep under 200KB)",
    "licence_note": "https://creativecommons.org/licenses/by-sa/4.0",
-   "credit_ar": "الصورة: Jason Villanueva / ويكيميديا كومنز، CC BY-SA 4.0"
+   "credit_ar": "الصورة: Jason Villanueva / ويكيميديا كومنز، CC BY-SA 4.0",
+   "category": "usa"
   },
   {
    "id": "lincoln-memorial",
@@ -8706,7 +8915,8 @@
    "frame_sha256": "0b1c8d1c4555ae30f313a6be48702c473f74b7990d17bb56ecad21d775c4da06",
    "treatment": "16:9 crop (centre; 30% from top on tall images), resized 1200x675, JPEG q88 (q lowered to keep under 200KB)",
    "licence_note": "https://creativecommons.org/licenses/by/4.0",
-   "credit_ar": "الصورة: Martin Falbisoner / ويكيميديا كومنز، CC BY-SA 3.0"
+   "credit_ar": "الصورة: Martin Falbisoner / ويكيميديا كومنز، CC BY-SA 3.0",
+   "category": "usa"
   },
   {
    "id": "empire-state-view",
@@ -8753,7 +8963,8 @@
    "frame_sha256": "874e4aa55270678d68d70bc16d8f70e9445b26a7265eed59b62653a199247ab0",
    "treatment": "16:9 crop (centre; 30% from top on tall images), resized 1200x675, JPEG q88 (q lowered to keep under 200KB)",
    "licence_note": "https://creativecommons.org/licenses/by-sa/4.0",
-   "credit_ar": "الصورة: Dllu / ويكيميديا كومنز، CC BY-SA 4.0"
+   "credit_ar": "الصورة: Dllu / ويكيميديا كومنز، CC BY-SA 4.0",
+   "category": "usa"
   }
  ],
  "rejected_2026_12_13": {
