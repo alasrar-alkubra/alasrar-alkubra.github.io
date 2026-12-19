@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""صور المصادر: يجلب صورة كل خبر من مقاله الأصلي، ويحفظها محليًا، ويسجّل مصدرها.
+"""صور المصادر: صورة كل خبر من مقاله الأصلي، محفوظة محليًا، ومصدرها مسجّل.
 
 قرار أشرف (١٢ ديسمبر، مثبّت في الذاكرة): «عايز صور حقيقية للاخبار مش اى صوره وخلاص»،
 و«خده بدون دفع» عن صور الوكالات، ووافق على سطر كريدت صغير تحت الصورة.
@@ -9,7 +9,10 @@
 - العرض ≥ ١٢٠٠ والارتفاع ≥ ٦٧٥ قبل أي قص. ممنوع أي تكبير.
 - الملف النهائي ١٢٠٠×٦٧٥، جودة ٧٠، ≤ ١٨٠ ك.ب.
 - og:image الأول؛ ولو أصغر من ١٢٠٠ ندوّر على أكبر صورة في المتن؛ ولو لسه صغيرة نرفض.
-- الكريدت ظاهر: «الصورة: <المصدر>»، ولو الوكالة معروفة في رابط الصورة نكتبها هي.
+- ممنوع صورة عليها شريط جهة/موقع مطبوع (main 19/12 14:08).
+- الصورة لازم تتأكد من العنوان مش من القسم: alt الصورة أو تعليقها أو مسارها
+  لازم يشارك العنوان كلمة معنى، وإلا ترفض وترجع للمحايد (main 19/12 14:08).
+- الكريدت ظاهر «الصورة: <المصدر>»، ولو الوكالة معروفة في رابط الصورة نكتبها هي.
 - كل صورة ليها سطر في content/photo-sources.json وdocs/photo-source.log، وإلا مش موجودة.
 - مصدر بيمنع إعادة الاستخدام (robots: noimageindex، أو ٤٠١/٤٠٣) بيتخطّى.
 
@@ -27,7 +30,7 @@ import urllib.request
 
 try:
     from PIL import Image
-except Exception:  # pragma: no cover - البناء بيقول لو Pillow مش موجود
+except Exception:  # pragma: no cover
     Image = None
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -43,12 +46,23 @@ MAX_BYTES = 180 * 1024
 UA = ('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 '
       '(KHTML, like Gecko) Chrome/122.0 Safari/537.36')
 
-# وكالات بتتكرر في روابط الصور: الكريدت بيقولها هي، مش الموقع الناقل
 AGENCIES = (
     ('gettyimages', 'Getty Images'), ('reuters', 'رويترز'), ('apimages', 'أ ب'),
     ('afp.com', 'فرانس برس'), ('shutterstock', 'Shutterstock'), ('alamy', 'Alamy'),
     ('anadolu', 'الأناضول'), ('epa.eu', 'إ.ب.أ'),
 )
+SITES = {
+    'cairo24.com': 'القاهرة ٢٤', 'aawsat.com': 'الشرق الأوسط', 'elbalad.news': 'البلد',
+    'youm7.com': 'اليوم السابع', 'masrawy.com': 'مصراوي', 'alarabiya.net': 'العربية',
+    'skynewsarabia.com': 'سكاي نيوز عربية', 'bbc.com': 'بي بي سي', 'bbc.co.uk': 'بي بي سي',
+    'cnn.com': 'سي إن إن', 'aljazeera.net': 'الجزيرة', 'reuters.com': 'رويترز',
+    'apnews.com': 'أ ب', 'aa.com.tr': 'الأناضول', 'petra.gov.jo': 'بترا',
+    'spa.gov.sa': 'واس', 'wam.ae': 'وام', 'middleeasteye.net': 'ميدل إيست آي',
+    'theguardian.com': 'الغارديان', 'nytimes.com': 'نيويورك تايمز',
+}
+
+AR_DIAC = re.compile('[\u064B-\u0652\u0670]')
+STOP = set('في من على الى عن مع بعد قبل بين هذا هذه ذلك التي الذي كما لكن حتى او ثم كل بعض غير حول ضد منذ خلال دون عبر ضمن'.split())
 
 
 def get(url, timeout=10):
@@ -57,8 +71,15 @@ def get(url, timeout=10):
         return resp.status, resp.read()
 
 
+def norm(text):
+    t = AR_DIAC.sub('', str(text or ''))
+    t = (t.replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا')
+          .replace('ى', 'ي').replace('ة', 'ه'))
+    t = re.sub(r'[^\w\s]', ' ', t)
+    return [w for w in t.split() if len(w) >= 4 and w not in STOP]
+
+
 def page_image_candidates(html, base):
-    """og:image ثم twitter:image ثم أكبر صور المتن."""
     out = []
     for pat in (r'<meta[^>]+property=["\']og:image(?::url)?["\'][^>]+content=["\']([^"\']+)',
                 r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image',
@@ -87,15 +108,45 @@ def blocked(html):
     return ''
 
 
-SITES = {
-    'cairo24.com': 'القاهرة ٢٤', 'aawsat.com': 'الشرق الأوسط', 'elbalad.news': 'البلد',
-    'youm7.com': 'اليوم السابع', 'masrawy.com': 'مصراوي', 'alarabiya.net': 'العربية',
-    'skynewsarabia.com': 'سكاي نيوز عربية', 'bbc.com': 'بي بي سي', 'bbc.co.uk': 'بي بي سي',
-    'cnn.com': 'سي إن إن', 'aljazeera.net': 'الجزيرة', 'reuters.com': 'رويترز',
-    'apnews.com': 'أ ب', 'alarab.com': 'العرب', 'alghad.com': 'الغد', 'addustour.com': 'الدستور',
-    'assabeel.net': 'السبيل', 'petra.gov.jo': 'بترا', 'spa.gov.sa': 'واس', 'wam.ae': 'وام',
-    'middleeasteye.net': 'ميدل إيست آي', 'theguardian.com': 'الغارديان', 'nytimes.com': 'نيويورك تايمز',
-}
+def alt_for(html, img_url):
+    """نص الصورة من المصدر: alt ثم data-caption ثم figcaption."""
+    tail = img_url.split('/')[-1].split('?')[0]
+    best = ''
+    for m in re.finditer(r'<img[^>]+>', html, re.I):
+        tag = m.group(0)
+        if tail and tail not in tag:
+            continue
+        for attr in ('alt', 'title', 'data-caption'):
+            a = re.search(r'%s=["\']([^"\']*)' % attr, tag, re.I)
+            if a and a.group(1).strip():
+                best = a.group(1)
+                break
+        if best:
+            break
+    if not best:
+        m = re.search(r'<figcaption[^>]*>(.*?)</figcaption>', html, re.I | re.S)
+        if m:
+            best = re.sub(r'<[^>]+>', ' ', m.group(1))
+    return best.strip()
+
+
+def stamp_band(im):
+    """شريط جهة/موقع مطبوع أسفل الصورة: صف فاتح فيه حواف كتير (نص وأيقونات)."""
+    g = im.convert('L')
+    w, h = g.size
+    strip = g.crop((0, int(h * 0.90), w, h))
+    sw, sh = strip.size
+    data = list(strip.getdata())
+    if not data:
+        return False
+    mean = sum(data) / len(data)
+    edges = 0
+    for y in range(sh):
+        row = data[y * sw:(y + 1) * sw]
+        for x in range(1, sw):
+            if abs(row[x] - row[x - 1]) > 25:
+                edges += 1
+    return mean > 120 and (edges / max(1, sh)) > 100
 
 
 def credit_for(img_url, page_url):
@@ -119,6 +170,8 @@ def prepare(data):
     im = Image.open(io.BytesIO(data))
     w, h = im.size
     if w < MIN_W or h < MIN_H:
+        return None, w, h
+    if stamp_band(im):
         return None, w, h
     im = im.convert('RGB')
     target = OUT_W / OUT_H
@@ -170,7 +223,7 @@ def main():
         return 0
     cards = load_json(CARDS, {'note': '', 'cards': {}})
     cards.setdefault('cards', {})
-    prov = load_json(PROV, {'note': 'source photos: one line per story, owner decision 12 Dec', 'photos': {}})
+    prov = load_json(PROV, {'note': 'source photos, owner decision 12 Dec', 'photos': {}})
     prov.setdefault('photos', {})
     os.makedirs(NEWS_DIR, exist_ok=True)
     os.makedirs(os.path.dirname(LOG), exist_ok=True)
@@ -194,29 +247,37 @@ def main():
             reason = blocked(html)
             if reason:
                 raise ValueError(reason)
+            head = set(norm(row.get('title') or ''))
             for cand in page_image_candidates(html, url)[:6]:
                 try:
                     st, data = get(cand, timeout=12)
                 except Exception:
                     continue
                 out, w, h = prepare(data)
-                if out:
-                    picked = (cand, out, w, h)
-                    break
-                reason = 'too small: %dx%d' % (w, h)
+                if not out:
+                    reason = 'too small or stamped: %dx%d' % (w, h)
+                    continue
+                alt = alt_for(html, cand)
+                ev = set(norm(alt)) | set(norm(cand))
+                if not (head & ev):
+                    reason = 'no headline match: %s' % ((alt or 'no alt')[:40])
+                    continue
+                picked = (cand, out, w, h, alt)
+                break
         except Exception as exc:
             reason = reason or str(exc)[:80]
         if not picked:
             log_lines.append('%s | %s | - | - | - | - | rejected: %s' % (slug, url, reason or 'no image'))
             continue
-        cand, out, w, h = picked
+        cand, out, w, h, alt = picked
         with open(os.path.join(NEWS_DIR, slug + '.jpg'), 'wb') as fh:
             fh.write(out)
         rel = '/assets/news/' + slug + '.jpg'
         credit = 'الصورة: ' + credit_for(cand, url)
         cards['cards'][slug] = {'image': rel, 'thumb': rel, 'file': slug + '.jpg',
-                                'credit': credit, 'note': 'source photo, 19 Dec'}
-        prov['photos'][slug] = {'page': url, 'image': cand, 'fetched': __import__('datetime').date.today().isoformat(),
+                                'credit': credit, 'note': 'source photo'}
+        prov['photos'][slug] = {'page': url, 'image': cand, 'alt': alt,
+                                'fetched': __import__('datetime').date.today().isoformat(),
                                 'resolution': '%dx%d' % (w, h), 'credit': credit}
         log_lines.append('%s | %s | %s | %s | %s | %dx%d | %s' % (
             slug, url, cand, credit_for(cand, url), prov['photos'][slug]['fetched'], w, h, credit))
