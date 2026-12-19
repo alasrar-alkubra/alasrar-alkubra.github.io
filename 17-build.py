@@ -2208,10 +2208,11 @@ def apply_images(seq):
             continue
         frame = pick_fallback(it, used)
         if not frame:
-            _sf2 = generic_photo(used, it)
+            # الترتيب النهائي (main 19/12 13:03): صورة الخبر ← فريم بيدّعي موضوعًا أو
+            # مؤسسة أو شخصًا بمطابقة في العنوان ← فريم بمطابقة مكان ← محايد ← مفيش.
+            _sf2 = neutral_photo(used, it)
             if _sf2:
-                frame = {'id': _sf2['id'], 'file': '/assets/fallback/' + os.path.basename(_sf2['file']),
-                         'cap': 'صورة تعبيرية'}
+                frame = _sf2
                 _mark_frame(used, frame)
         if frame:
             _mark_frame(used, frame)
