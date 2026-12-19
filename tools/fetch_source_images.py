@@ -54,6 +54,9 @@ AGENCIES = (
 # Hosts that only ever served thumbnails (owner decision 19 Dec 14:24): stop trying them.
 SKIP_HOSTS = ('elbalad.news', 'news.google.com')
 
+# Stories whose source image is the wrong subject (owner decision 19 Dec 14:24: player is not Marmoush).
+SKIP_SLUGS = ('fabryzyw-rwmanw-ykshf-shrt-antqal-amr-mrmwsh-nhaeya-ala-twtn-9920',)
+
 SITES = {
     'cairo24.com': 'القاهرة ٢٤', 'aawsat.com': 'الشرق الأوسط', 'elbalad.news': 'البلد',
     'youm7.com': 'اليوم السابع', 'masrawy.com': 'مصراوي', 'alarabiya.net': 'العربية',
@@ -240,6 +243,9 @@ def main():
         if not slug or not url.startswith('http'):
             continue
         if slug in cards['cards'] and os.path.exists(os.path.join(NEWS_DIR, slug + '.jpg')):
+            continue
+        if slug in SKIP_SLUGS:
+            log_lines.append('%s | %s | - | - | - | - | skipped: blocked slug' % (slug, url))
             continue
         host0 = urllib.parse.urlparse(url).netloc.lower().replace('www.', '')
         if any(host0 == d or host0.endswith('.' + d) for d in SKIP_HOSTS):
