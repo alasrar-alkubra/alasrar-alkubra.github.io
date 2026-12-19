@@ -136,6 +136,10 @@ jobs:
           fi
       # البناء الناجح بياخد ٢–٦ دقايق (4188: دقيقتين، 4186: ٦ دقايق)، فالسقف
       # هنا ١٠ دقايق: يقطع البناء المعلّق من غير ما يقطع بناءً شغال.
+      - name: Fetch source photos for the newest stories
+        timeout-minutes: 6
+        continue-on-error: true
+        run: python3 tools/fetch_source_images.py --limit 20 || echo "source photos step failed, the build continues"
       - name: Build the wire from live sources
         timeout-minutes: 10
         run: python3 build.py
