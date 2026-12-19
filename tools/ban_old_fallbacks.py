@@ -28,10 +28,22 @@ def load_sets():
 
 def clean(html, sec, sets, default, union):
     used = {}
+    # القسم بيتغيّر مع الصفحة: على الرئيسية البلوكات ورا بعضها وكل بلوك له لينك قسم،
+    # فبنمشي على النص بالترتيب وكل كارت ياخد من مجموعة قسمه هو (main 19/12 19:55).
+    marks = [(m.start(), m.group(1)) for m in re.finditer(r'/section/([a-z-]+)/', html)]
+
+    def sec_at(pos):
+        cur = sec
+        for p, s in marks:
+            if p <= pos:
+                cur = s
+            else:
+                break
+        return cur or 'akhbar'
 
     def rep(m):
         name = m.group(1)
-        first = sets.get(sec) or default
+        first = sets.get(sec_at(m.start())) or default
         pool = list(first) + [f for f in union if f not in first]
         if name in first and used.get(name, 0) < 2:
             used[name] = used.get(name, 0) + 1
