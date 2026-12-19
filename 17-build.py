@@ -2002,12 +2002,17 @@ PHOTO_RIGHTS = {}  # slug -> {'licence': ..., 'source': ...} يُملأ فقط �
 # صور المصادر الحقيقية (قرار المالك 18 Dec 10:21): تُربط بالسلاج من خريطة الديسك،
 # لا يُخمَّن مسار من اسم السلاج. السجل الداخلي في content/photo-provenance.json.
 SOURCE_PHOTOS = {}
+SOURCE_CREDITS = {}
 try:
     _sp = json.load(open(os.path.join(ROOT, 'content/source-photos.json'), encoding='utf-8'))
     for _slug, _v in (_sp.get('cards') or {}).items():
         _img = (_v or {}).get('image') or ''
         if _slug and _img:
             SOURCE_PHOTOS[str(_slug).strip()] = _img
+            # كريدت صورة المصدر (قرار أشرف ١٢ ديسمبر): «الصورة: <المصدر>» ظاهر تحت الصورة.
+            _cr = str((_v or {}).get('credit') or '').strip()
+            if _cr:
+                SOURCE_CREDITS[str(_slug).strip()] = _cr
     print('source photos: %d mapped' % len(SOURCE_PHOTOS), file=sys.stderr)
 except (OSError, ValueError):
     SOURCE_PHOTOS = {}
@@ -2037,6 +2042,10 @@ def apply_source_photos(seq):
         _it['img_source_photo'] = True
         _it['img_library'] = True
         _it['img_none'] = False
+        _cr = SOURCE_CREDITS.get((_it.get('slug') or '').strip())
+        if _cr:
+            _it['img_credit'] = _cr
+            _it['img_credit_url'] = ''
         _cap = _PHOTO_CAPTIONS.get((_it.get('slug') or '').strip())
         if _cap:
             _it['img_caption'] = _cap
