@@ -745,6 +745,27 @@ finally:
                     pass
             _seccat = {'misr': 'egypt', 'arabi': 'arab', 'riyada': 'sport',
                        'teknologia': 'asia', 'sihha': 'health'}
+            # البديل المسموح: صور مؤسسية بس. مفيش معالم سياحية ولا أي صورة من المكتبة
+            # القديمة تظهر كصورة خبر (main 19/12 18:13 و18:44).
+            _INST = {
+                'misr': 'parliament-of-egypt.jpg', 'akhbar': 'giza-street.jpg',
+                'arabi': 'aleppo-city.jpg', 'alami': 'belgrade-city.jpg',
+                'siyasa': 'parliament-of-egypt.jpg', 'iqtisad': 'trading-screen.jpg',
+                'teknologia': 'data-center.jpg', 'riyada': 'sport-stadium-2.jpg',
+                'fan': 'street-market-egypt.jpg', 'hawadeth': 'police-car-egypt.jpg',
+                'sayarat': 'infra-road-2.jpg', 'sihha': 'hospital-egypt.jpg',
+                'taelim': 'school-classroom.jpg', 'tarikh': 'street-market-egypt.jpg',
+            }
+            _INST_ROT = ('parliament-of-egypt.jpg', 'giza-street.jpg', 'belgrade-city.jpg',
+                         'street-market-egypt.jpg', 'united-states-state-department.jpg')
+            _INST_SET = set(_INST.values()) | set(_INST_ROT) | {
+                'banha-nile.jpg', 'baghdad-city.jpg', 'us-flag.jpg', 'supreme-court-us.jpg',
+                'dollar-note.jpg', 'european-central-bank.jpg', 'laboratory-work.jpg',
+                'factory-machine.jpg', 'fb-sport-stadium-empty.jpg',
+                'fb-sport-athletics-stadium.jpg', 'police-car-egypt-2.jpg',
+                'hospital-emergency.jpg', 'lab-research.jpg', 'transport-train.jpg',
+                'airport-apron.jpg', 'classroom-desks.jpg', 'power-pylon.jpg', 'infra-port.jpg',
+            }
             _log = []
             for _root, _dirs, _files in _o4.walk('docs'):
                 for _fn in _files:
@@ -763,6 +784,20 @@ finally:
                     _want = _seccat.get(_sec, '')
                     _used = set()
                     _state = {'changed': False}
+
+                    def _ban(m, _sec=_sec):
+                        # أي صورة مكتبة مش مؤسسية بتتبدل ببديل القسم قبل النشر.
+                        _n = m.group(1)
+                        if _n in _INST_SET:
+                            return m.group(0)
+                        _f2 = _INST.get(_sec) or _INST_ROT[sum(map(ord, _n)) % len(_INST_ROT)]
+                        _state['changed'] = True
+                        return m.group(0).replace(_n, _f2)
+
+                    _t = _re4.sub(r"/assets/fallback/([^\"']+)", _ban, _t)
+                    _t = _re4.sub(r'(<img\b[^>]*?src="/assets/fallback/[^"]*"[^>]*?)alt="[^"]*"',
+                                  r'\1alt="صورة تعبيرية"', _t)
+
                     def _pick(used, want):
                         for _f in _fb:
                             if _f['file'] in used:
