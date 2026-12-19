@@ -20,6 +20,7 @@
     python3 tools/fetch_source_images.py            # أحدث ٢٠ خبر بلا صورة مصدر
     python3 tools/fetch_source_images.py --limit 40
 """
+import glob
 import io
 import json
 import os
@@ -34,6 +35,21 @@ except Exception:  # pragma: no cover
     Image = None
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def pending_edition_slugs():
+    """سلَغات الدفعات اللي لسه في الطريق: صورتها لازم تبقى جاهزة من أول بناء."""
+    out = set()
+    for path in glob.glob(os.path.join(ROOT, 'content', 'ed', '*.json')):
+        try:
+            data = json.load(open(path, encoding='utf-8'))
+        except Exception:
+            continue
+        for entry in data.get('entries') or []:
+            slug = str((entry or {}).get('slug') or '').strip()
+            if slug:
+                out.add(slug)
+    return out
 WIRE = os.path.join(ROOT, 'docs', 'wire-state.json')
 NEWS_DIR = os.path.join(ROOT, 'assets', 'news')
 CARDS = os.path.join(ROOT, 'content', 'source-photos.json')
@@ -233,6 +249,8 @@ def main():
     prov.setdefault('photos', {})
     os.makedirs(NEWS_DIR, exist_ok=True)
     os.makedirs(os.path.dirname(LOG), exist_ok=True)
+    PENDING = pending_edition_slugs()
+    print('pending edition slugs: %d' % len(PENDING))
     done = tried = 0
     log_lines = []
     for row in rows:
@@ -246,7 +264,8 @@ def main():
             continue
         # صور لسلَغات مش منشورة بتضيع: البناء بيرسم صفحات لمجموعة أصغر من الواير
         # (main 19/12 14:48: 20 صورة مقبولة وصفر منها على صفحة منشورة).
-        if not os.path.exists(os.path.join(ROOT, 'docs', 'news', slug, 'index.html')):
+        if (not os.path.exists(os.path.join(ROOT, 'docs', 'news', slug, 'index.html'))
+                and slug not in PENDING):
             log_lines.append('%s | %s | - | - | - | - | skipped: no published page' % (slug, url))
             continue
         if slug in SKIP_SLUGS:
