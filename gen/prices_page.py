@@ -298,10 +298,11 @@ def _ssr_fill(html, fb, now):
         xag = float(fb.get('xag') or 0)
         egp = float(fb.get('egp') or 0)
         if not (xau and egp):
-            html = html.replace(
-                '<span class="pr-stamp" id="pr-metal-stamp"><i></i><span>جارٍ التحديث…</span></span>',
-                '<span class="pr-stamp off" id="pr-metal-stamp"><i></i><span>'
-                'تعذر التحديث دلوقتي — الأرقام هتظهر أول ما المصدر يرد</span></span>')
+            for _sid in ('pr-metal-stamp', 'pr-silver-stamp', 'pr-cur-stamp'):
+                html = html.replace(
+                    '<span class="pr-stamp" id="%s"><i></i><span>جارٍ التحديث…</span></span>' % _sid,
+                    '<span class="pr-stamp off" id="%s"><i></i><span>' % _sid
+                    + 'تعذر التحديث دلوقتي — الأرقام هتظهر أول ما المصدر يرد</span></span>')
             return html
         g24 = xau / oz * egp
         vals = {
@@ -331,8 +332,11 @@ def _ssr_fill(html, fb, now):
             _ts_ar = ''
         _line = ('آخر تحديث: %s — الأرقام دي محسوبة وقت البناء والصفحة بتحدّثها لحظيًا' % _ts_ar
                  if _ts_ar else 'تعذر التحديث دلوقتي — الأرقام هتظهر أول ما المصدر يرد')
-        html = html.replace('<span class="pr-stamp" id="pr-metal-stamp"><i></i><span>جارٍ التحديث…</span></span>',
-                            '<span class="pr-stamp" id="pr-metal-stamp"><i></i><span>%s</span></span>' % _line)
+        # نفس الختم لكل بلوك: رقم مطبوع جنبه «جارٍ التحديث» بيبان تناقض (main 19/12 10:36)
+        for _sid in ('pr-metal-stamp', 'pr-silver-stamp', 'pr-cur-stamp'):
+            html = html.replace(
+                '<span class="pr-stamp" id="%s"><i></i><span>جارٍ التحديث…</span></span>' % _sid,
+                '<span class="pr-stamp" id="%s"><i></i><span>%s</span></span>' % (_sid, _line))
         return html
     except Exception:
         return html
