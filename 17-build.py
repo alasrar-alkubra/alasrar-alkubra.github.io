@@ -1875,11 +1875,21 @@ def generic_photo(used, it=None):
             return False
         if not str(f.get('file') or '').lower().endswith(('.jpg', '.jpeg', '.png', '.webp')):
             return False
-        return str(f.get('kind') or '') not in ('frame', 'drawing', 'icon')
+        if str(f.get('kind') or '') in ('frame', 'drawing', 'icon'):
+            return False
+        # الصورة العامة ما تدّعيش موضوعًا بعينه (main 19/12 12:28): مبنى بعينه أو
+        # شخص أو شيء محدد يخص خبره هو، ومش بديل عام لأي خبر. المحكمة العليا الأميركية
+        # كانت بتتحط على خبر احتجاجات فرنسا لأن قسمها politics.
+        if str(f.get('kind') or '') in ('org', 'object', 'portrait'):
+            return False
+        if f.get('subject_specific') or (f.get('match_terms') or []):
+            return False
+        return True
 
     if want:
+        # فريم القسم لازم يكون بلا بلد ولا مكان، زي section_frame بالظبط
         for f in frames:
-            if _ok(f) and f.get('section') in want:
+            if _ok(f) and f.get('section') in want and not f.get('country') and not f.get('place'):
                 return f
     for f in frames:
         if _ok(f):
