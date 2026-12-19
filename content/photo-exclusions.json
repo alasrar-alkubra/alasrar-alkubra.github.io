@@ -1,0 +1,44 @@
+{
+ "note": "قايمة استبعاد من ديسك الصور (main 19/12 20:40): السلَغات دي ميتجلبش لها صورة، ولو عندها صورة تتشال.",
+ "generated": "2026-12-19T20:41+02:00",
+ "reject": [
+  {
+   "slug": "alsytra-ala-hryq-fy-mkhbz-baswan-1c2a",
+   "reason": "لقطة قريبة جدًا لمعدن محروق، مفيش أي حاجة بتقول إنه مخبز — الصورة مش على الموضوع"
+  },
+  {
+   "slug": "aalan-jdawl-amthanat-nsf-alaam-lkafa-almrahl-altalymya-balas-62d0",
+   "reason": "صورة مسؤول بلبس رسمي جنب علمين، والعنوان مش بيسمّي أي شخص — الشخص مش موضوع الخبر"
+  },
+  {
+   "slug": "aaela-altyar-alardny-alksasba-tshyd-bjhwd-dmshq-fy-mlahqa-al-786b",
+   "reason": "حفل عسكري سوري عام، مالوش علاقة بعائلة الكساسبة"
+  },
+  {
+   "slug": "wzara-alkhzana-alamyrkya-trfa-alaqwbat-an-6-shrkat-w9-naqlat-8d30",
+   "reason": "العنوان عن شبكة ناقلات، والصورة أسطول قوارب صيد صغيرة — مش ناقلات"
+  },
+  {
+   "slug": "ma-akhttam-qma-g20-hjmat-rwsya-bawkranya-tsfr",
+   "reason": "صورة مسؤول أمام خلفية عليها شعار NATO OTAN — مش على الموضوع (ضربات روسية على أوكرانيا) والشعار مقروء"
+  },
+  {
+   "slug": "hakm-darfwr-yrbt-alhdna-alansanya-banshab-al-daeam",
+   "reason": "ملف الصورة نفسه 404 على السيرفر — الصورة مكسورة على الصفحة الحية"
+  }
+ ],
+ "needs_check": [
+  {
+   "slug": "asaba-11-shkhsa-athr-tsadm-myny-bas-wmykrwbas-btryq-alqahra-21e0",
+   "reason": "عربيات إسعاف، مش موقع الحادث — تنفع بس لو اتكتب عليها «صورة تعبيرية»"
+  },
+  {
+   "slug": "qlq-fy-lybya-aqb-talyq-amyrka-altaamlat-ma-almsrf-almrkzy-f2b0",
+   "reason": "مبنى مش متأكد إنه مصرف ليبيا المركزي — يتأكد وإلا تترفض"
+  },
+  {
+   "slug": "ghaz-almythan-yarql-jhwd-anqdh-57-aamla-dak",
+   "reason": "منشأة تعدين مهجورة، لازم يتأكد إنها نفس المنجم"
+  }
+ ]
+}
