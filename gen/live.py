@@ -420,10 +420,35 @@ def _is_live(st):
     return st in LIVE_ST
 
 
+def _effective(m, now):
+    """الحالة من الوقت الحقيقي مش من نص الملف (main 19/12 18:50): بدأ من أقل من
+    ١٢٠ دقيقة → جارٍ الآن، أكتر → انتهت، لسه → الميعاد."""
+    m = dict(m)
+    ko = _dt(m.get('kickoff'))
+    st = str(m.get('status') or 'scheduled').strip().lower()
+    if not ko:
+        return m
+    mins = (now - ko).total_seconds() / 60.0
+    if st in ('live', '1h', '2h', 'ht', 'et', 'pens'):
+        if mins >= 120:
+            m['status'] = 'ft'
+            if m.get('minute') in (None, ''):
+                m['minute'] = 90
+    elif st in ('', 'scheduled', 'upcoming'):
+        if 0 <= mins < 120:
+            m['status'] = 'live'
+            m['live'] = True
+            if m.get('minute') in (None, ''):
+                m['minute'] = int(mins)
+        elif mins >= 120:
+            m['status'] = 'ft'
+    return m
+
+
 def _state_label(m):
     st = _st(m)
     if _is_live(st):
-        return 'مباشر'
+        return 'جارٍ الآن'
     if st == 'ft':
         return 'انتهت'
     if st == 'postponed':
@@ -485,6 +510,8 @@ def _row(m, now, linked):
         if lab:
             _cls = 'lv-rc-live' if _is_live(st) else 'lv-rc-time'
             score = '<span class="%s">%s</span>' % (_cls, e(lab)) + score
+        if st == 'ft' and not score:
+            score = '<span class="lv-rc-time">النتيجة لسه</span>'
     venue = (m.get('venue') or '').strip()
     chan = (m.get('channel') or '').strip()
     _un = 'لم يُعلن'
@@ -508,9 +535,10 @@ def _row(m, now, linked):
     if linked:
         side += ('<span class="lv-rc-live">بث مباشر ←</span>' if _is_live(st)
                  else '<span class="lv-rc-time">التفاصيل ←</span>')
-        card = ('<a class="lv-row-card lv-row-live" href="/live/%s/">%s'
+        _cls2 = 'lv-row-card lv-row-live' if _is_live(st) else 'lv-row-card'
+        card = ('<a class="%s" href="/live/%s/">%s'
                 '<span class="lv-rc-side" data-mid="%s">%s</span></a>') % (
-            e(m.get('id') or ''), main, e(m.get('id') or ''), side)
+            _cls2, e(m.get('id') or ''), main, e(m.get('id') or ''), side)
     else:
         card = ('<div class="lv-row-card">%s<span class="lv-rc-side" data-mid="%s">%s</span></div>') % (
             main, e(m.get('id') or ''), side)
@@ -532,6 +560,11 @@ INDEX_REFRESH_JS = """
   function side(m){
     var st=String(m.status||'scheduled').toLowerCase(), sc=m.score||{}, out='';
     var isLIVE=LIVE.indexOf(st)>=0, isDONE=DONE.indexOf(st)>=0;
+    var ko0=new Date(m.kickoff||'');
+    if(!isNaN(ko0)){ var mins0=(Date.now()-ko0.getTime())/60000;
+      if(isLIVE && mins0>=120){ isLIVE=false; isDONE=true; st='ft'; }
+      else if(!isLIVE && !isDONE && mins0>=0 && mins0<120){ isLIVE=true; st='live'; m.live={minute:Math.floor(mins0)}; }
+    }
     if(isLIVE) out+='<span class="lv-rc-live">\u0645\u0628\u0627\u0634\u0631</span>';
     else if(st==='ft') out+='<span class="lv-rc-time">\u0627\u0646\u062a\u0647\u062a</span>';
     else if(st==='postponed') out+='<span class="lv-rc-time">\u0645\u0624\u062c\u0644\u0629</span>';
@@ -551,11 +584,7 @@ INDEX_REFRESH_JS = """
       var nt=document.querySelector('[data-note="'+m.id+'"]');
       if(nt){ var _t=String(m.note||'').replace(/^\s+|\s+$/g,''); nt.textContent=_t; nt.style.display=_t?'':'none'; }
     }
-    var st=document.querySelector('.lv-stamp');
-    if(st && doc && doc.updated){
-      var d=new Date(doc.updated);
-      if(!isNaN(d)) st.textContent='\u0622\u062e\u0631 \u062a\u062d\u062f\u064a\u062b '+ar(('0'+d.getHours()).slice(-2))+':'+ar(('0'+d.getMinutes()).slice(-2))+' \u00b7 \u0627\u0644\u062a\u0648\u0642\u064a\u062a \u0628\u062a\u0648\u0642\u064a\u062a \u0627\u0644\u0642\u0627\u0647\u0631\u0629';
-    }
+    /* الختم بيجي من وقت البناء في الصفحة نفسها؛ ملف البيانات مبيغيّروش (main 19/12 18:50) */
   }
   function tick(){
     fetch(RAW+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();})
@@ -614,8 +643,8 @@ def render_index(doc, now, base):
     live = [m for m in ms if _is_live(_st(m))]
     soon = [m for m in ms if _st(m) not in LIVE_ST and _st(m) not in DONE_ST]
     done = [m for m in ms if _st(m) in DONE_ST]
-    upd = _dt(doc.get('updated'))
-    stamp = ('آخر تحديث %s' % _clock(upd)) if upd else ''
+    # الختم = وقت البناء نفسه، مش وقت ملف البيانات (main 19/12 18:50)
+    stamp = 'آخر تحديث %s' % _clock(now)
 
     parts = ['<h1 class="lv-title">مواعيد الماتشات والنتايج</h1>']
     if stamp:
@@ -695,6 +724,7 @@ def render_all(root, dist, base, now=None):
     doc = load(os.path.join(root, 'content/live.json'))
     # المواعيد ١٧→٢٤: سحب fixtures.json تُضاف للعرض وحده (بلا صفحات ماتش جديدة)
     doc['matches'] = _merge_fixtures(root, doc.get('matches') or [], now)
+    doc['matches'] = [_effective(m, now) for m in doc['matches']]
     out = os.path.join(dist, 'live')
     os.makedirs(out, exist_ok=True)
     written = []
@@ -710,7 +740,7 @@ def render_all(root, dist, base, now=None):
             continue
         d = os.path.join(out, slug)
         os.makedirs(d, exist_ok=True)
-        page, payload = render_match(m, now, base, doc.get('updated') or '')
+        page, payload = render_match(m, now, base, now.isoformat())
         with open(os.path.join(d, 'index.html'), 'w', encoding='utf-8') as fh:
             fh.write(page)
         with open(os.path.join(d, 'live.json'), 'w', encoding='utf-8') as fh:
