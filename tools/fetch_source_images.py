@@ -348,11 +348,35 @@ def main():
     os.makedirs(os.path.dirname(LOG), exist_ok=True)
     PENDING = pending_edition_slugs()
     # القايمة بتتبني من الصفحة المبنية في نفس التشغيل — مفيش شغل على سلَغات مش معروضة
+    # روابط المصادر من الديسك (main 19/12 19:56): بتتقدّم على أي ترتيب تاني
+    EXTRA = {}
+    try:
+        _su = json.load(open(os.path.join(ROOT, 'content', 'source-urls.json'), encoding='utf-8'))
+        for _r in _su.get('rows') or []:
+            _s = str((_r or {}).get('slug') or '').strip()
+            _u = str((_r or {}).get('source_url') or '').strip()
+            if _s and _u.startswith('http'):
+                EXTRA[_s] = _u
+    except Exception:
+        EXTRA = {}
+    if EXTRA:
+        print('desk source urls: %d' % len(EXTRA))
     _order = build_priority()
     _idx = {}
-    for _i, _s in enumerate(_order):
-        _idx.setdefault(_s, _i)
+    _i0 = 0
+    for _s in EXTRA:
+        if _s not in _idx:
+            _idx[_s] = _i0
+            _i0 += 1
+    for _s in _order:
+        if _s not in _idx:
+            _idx[_s] = _i0
+            _i0 += 1
     PRIORITY = set(_idx)
+    _have = set(str((r or {}).get('slug') or '').strip() for r in rows)
+    for _s, _u in EXTRA.items():
+        if _s not in _have:
+            rows.append({'slug': _s, 'url': _u, 'title': ''})
     if PRIORITY:
         def _rank(r):
             slug = str((r or {}).get('slug') or '').strip()
@@ -377,7 +401,7 @@ def main():
             print('budget %ss reached after %d rows; rest next run' % (budget, tried))
             break
         slug = str(row.get('slug') or '').strip()
-        url = str(row.get('url') or '').strip()
+        url = str(row.get('url') or '').strip() or EXTRA.get(slug, '')
         if not slug:
             continue
         # كل سلَغ ليه سطر: ممنوع صمت (main 19/12 19:17)
@@ -428,7 +452,9 @@ def main():
                     continue
                 alt = alt_for(html, cand)
                 ev = set(norm(alt)) | set(norm(cand))
-                if not (head & ev):
+                # رابط جاي من الديسك لعنوان منشور: بنقبل أكبر صورة من غير شرط تطابق
+                # العنوان، لأن العنوان مش معانا في صف الواير (main 19/12 19:56).
+                if head and not (head & ev):
                     reason = 'no headline match: %s' % ((alt or 'no alt')[:40])
                     continue
                 picked = (cand, out, w, h, alt)
