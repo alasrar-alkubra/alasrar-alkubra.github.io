@@ -37,17 +37,15 @@ jobs:
           if [ "$FULL" = "true" ]; then LIMIT=300; BUDGET=3300; fi
           echo "limit=$LIMIT budget=$BUDGET"
           PYTHONIOENCODING=utf-8 timeout $((BUDGET + 120)) python3 tools/fetch_source_images.py --limit $LIMIT --budget $BUDGET
-      - name: Publish the source-photo logs
-        run: |
-          mkdir -p docs
-          cp content/photo-source.log docs/photo-source.log 2>/dev/null || true
-          cp content/photo-sources.json docs/photo-sources.json 2>/dev/null || true
+      # مفيش نسخ لـdocs هنا: البناء بينشر اللوج والملفات، والنسخ هنا كان بيعمل
+      # تعديل محلي في docs/photo-* فبيلاقي الـautostash تعارض (فشل #1 و#2 و#3).
       - name: Keep the new photos in the repo
         shell: bash
         run: |
           set -euo pipefail
           git config user.name 'alasrar-alkubra'
           git config user.email 'alasrar-alkubra@users.noreply.github.com'
+          git checkout -- docs 2>/dev/null || true
           # مزامنة قبل الكوميت: main بيتحرك كل ٥ دقايق بالبناء، والدفع من غير سحب
           # بيتصادم (main 19/12 16:58).
           git pull --rebase --autostash origin main || { git rebase --abort || true; exit 1; }
