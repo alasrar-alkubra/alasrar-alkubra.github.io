@@ -42,7 +42,55 @@ try:
             except Exception as _xe:
                 _sys.stderr.write('library extra failed (%s): %r\n' % (_xf, _xe))
 
-    _M0.Matcher.__init__ = _init_with_extra
+    def _scan_new_frames(self, base):
+        # فهرس المكتبة يُبنى من الملفات نفسها (main 19/12 04:33): أي صورة في
+        # assets/fallback مش لها صف تاخد صفًا تلقائيًا، فمفيش صورة تنسى ومفيش
+        # ملف فهرس كبير يتعدل بالإيد.
+        try:
+            _cats = ('sport', 'energy', 'health', 'egypt', 'usa', 'asia', 'arab', 'europe')
+            _known = set()
+            for _f in self.frames:
+                for _k in ('file', 'thumb'):
+                    if _f.get(_k):
+                        _known.add(_f[_k])
+            _names = sorted(_os.listdir(base))
+            _added = 0
+            for _n in _names:
+                if not _n.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')):
+                    continue
+                if _n in _known or '-thumb' in _n:
+                    continue
+                _stem = _n.rsplit('.', 1)[0]
+                _cat = ''
+                for _c in _cats:
+                    if _stem.startswith(_c + '-') or _stem.startswith('fb-' + _c + '-') or ('-' + _c + '-') in _stem:
+                        _cat = _c
+                        break
+                _thumb = _stem + '-thumb.jpg'
+                self.frames.append({
+                    'id': _stem, 'file': _n,
+                    'thumb': _thumb if _os.path.exists(_os.path.join(base, _thumb)) else _n,
+                    'kind': 'object', 'place': None, 'country': None,
+                    'depicts': '', 'people': [], 'event': None, 'subject_date': None,
+                    'section': _cat or 'any', 'subjects': [], 'aliases': [],
+                    'licence': None, 'licence_url': None, 'author': None,
+                    'verified': None, 'verified_how': 'auto-indexed from the file name',
+                    'wide': False, 'caption_ar': None, 'general_view': True,
+                    'category': _cat or 'generic', 'auto_indexed': True})
+                _known.add(_n)
+                _added += 1
+            if _added:
+                _sys.stderr.write('library auto-index: %d file(s) had no frame\n' % (_added,))
+        except Exception as _ae:
+            _sys.stderr.write('library auto-index failed: %r\n' % (_ae,))
+
+    _orig_init2 = _M0.Matcher.__init__
+
+    def _init_all(self, path):
+        _orig_init2(self, path)
+        _scan_new_frames(self, _os.path.dirname(path))
+
+    _M0.Matcher.__init__ = _init_all
 except Exception as _exc3:
     _sys.stderr.write('library extra patch skipped: %r\n' % (_exc3,))
 
