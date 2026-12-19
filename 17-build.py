@@ -3104,6 +3104,27 @@ def _pick_slug_copy(cur, new):
     return _rich
 
 
+AR_DIGITS = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+
+
+def _apply_arabic_digits(seq):
+    """نظام أرقام واحد للموقع (main 19/12 15:14): الأرقام الهندية في النص الظاهر فقط."""
+    _n = 0
+    for _it in seq or []:
+        for _k in ('headline', 'standfirst', 'img_caption', 'front_caption'):
+            _v = _it.get(_k)
+            if isinstance(_v, str) and _v:
+                _nv = _v.translate(AR_DIGITS)
+                if _nv != _v:
+                    _it[_k] = _nv
+                    _n += 1
+        _b = _it.get('body')
+        if isinstance(_b, list):
+            _it['body'] = [p.translate(AR_DIGITS) if isinstance(p, str) else p for p in _b]
+    if _n:
+        print('arabic digits applied: %d fields' % _n, file=sys.stderr)
+
+
 def _apply_section_overrides(seq):
     """أقسام مثبتة بالسلَغ (main 19/12 15:32): نقل قسم خبر من غير ما نلمس كلام الديسك."""
     try:
@@ -3140,6 +3161,7 @@ def main():
         print('image cache save failed', exc, file=sys.stderr)
     items = dedupe_items(merge_recent(items))
     _apply_section_overrides(items)
+    _apply_arabic_digits(items)
     # Thin-sweep guard: a sweep that did not read all its feeds must not replace a fuller wire.
     # It must not stop the build either: refusing to build freezes the public page, and a page
     # ten minutes behind is survivable while a page that stops rebuilding is not. On a thin
@@ -3158,6 +3180,7 @@ def main():
         save_recent(items)
     older = merge_archive(items)
     _apply_section_overrides(older)
+    _apply_arabic_digits(older)
     # صفحات نُشرت قبل كده وسقطت من الموجة والأرشيف: الفهرس الدائم بيقول إنها كانت
     # منشورة، فنرجّعها من سجل الأرشيف بدل ما تفضل 404. المسحوب والتحويل مستثنيان.
     try:
