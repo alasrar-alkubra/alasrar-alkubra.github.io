@@ -26,6 +26,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.parse
 import urllib.request
 
@@ -243,9 +244,12 @@ def save_json(path, data):
 
 def main():
     limit = 20
+    budget = 150
     for i, a in enumerate(sys.argv):
         if a == '--limit' and i + 1 < len(sys.argv):
             limit = int(sys.argv[i + 1])
+        if a == '--budget' and i + 1 < len(sys.argv):
+            budget = int(sys.argv[i + 1])
     if Image is None:
         print('no Pillow; source images skipped')
         return 0
@@ -273,8 +277,14 @@ def main():
     print('pending edition slugs: %d' % len(PENDING))
     done = tried = 0
     log_lines = []
+    _t0 = time.monotonic()
     for row in rows:
         if done >= limit:
+            break
+        # ميزانية زمنية: الخطوة دي كانت بتقعد ٥+ دقايق وتأخّر كل بناء (main 19/12 16:10).
+        # بنقف عند الحد وبنكمّل في الدورة اللي بعدها، واللي اتجرّب بيتسجل في اللوج.
+        if time.monotonic() - _t0 > budget:
+            print('budget %ss reached after %d rows; rest next run' % (budget, tried))
             break
         slug = str(row.get('slug') or '').strip()
         url = str(row.get('url') or '').strip()
@@ -299,15 +309,15 @@ def main():
         reason = ''
         picked = None
         try:
-            status, raw = get(url)
+            status, raw = get(url, timeout=8)
             html = raw.decode('utf-8', 'replace')
             reason = blocked(html)
             if reason:
                 raise ValueError(reason)
             head = set(norm(row.get('title') or ''))
-            for cand in page_image_candidates(html, url)[:6]:
+            for cand in page_image_candidates(html, url)[:4]:
                 try:
-                    st, data = get(cand, timeout=12)
+                    st, data = get(cand, timeout=8)
                 except Exception:
                     continue
                 out, w, h = prepare(data)
