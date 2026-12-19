@@ -21,7 +21,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          # fetch-depth: 0 كان بيخلي التشغيل ٥–٩ دقايق وهو بيحجز main-writer،
+          # فكل بناء ومرآة كانوا يستنوا دوره (main 19/12 16:53).
+          fetch-depth: 1
       - name: Apply every pending payload in one run
         run: |
           set -e
