@@ -244,6 +244,11 @@ def main():
             continue
         if slug in cards['cards'] and os.path.exists(os.path.join(NEWS_DIR, slug + '.jpg')):
             continue
+        # صور لسلَغات مش منشورة بتضيع: البناء بيرسم صفحات لمجموعة أصغر من الواير
+        # (main 19/12 14:48: 20 صورة مقبولة وصفر منها على صفحة منشورة).
+        if not os.path.exists(os.path.join(ROOT, 'docs', 'news', slug, 'index.html')):
+            log_lines.append('%s | %s | - | - | - | - | skipped: no published page' % (slug, url))
+            continue
         if slug in SKIP_SLUGS:
             log_lines.append('%s | %s | - | - | - | - | skipped: blocked slug' % (slug, url))
             continue
