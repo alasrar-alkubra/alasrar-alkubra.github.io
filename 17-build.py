@@ -3929,7 +3929,7 @@ def main():
             json.dump(idx, open(os.path.join(DIST, 'assets/search-index.json'), 'w', encoding='utf-8'),
                       ensure_ascii=False)
         state['index_backfilled'] = _idx_add
-    sbody = ('<div class="section-head"><div class="kicker">بحث</div><h1>ابحث في الوكالة</h1>'
+    sbody = ('<div class="section-head"><div class="kicker">بحث</div><h1>ابحث في الأسرار</h1>'
              '<p>ابحث في كل مادة منشورة بالعنوان. النتائج تحمل وقت النشر وقسم المادة.</p></div>'
              '<div class="search-in"><input id="q" type="search" placeholder="اكتب كلمة من العنوان" '
              'aria-label="ابحث في العناوين" autocomplete="off"></div>'
