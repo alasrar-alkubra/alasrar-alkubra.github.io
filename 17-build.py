@@ -1792,7 +1792,25 @@ def pick_fallback(it, used):
         _incident = any(w in (it.get('headline') or '') for w in INCIDENT_WORDS)
         if _f and _f.get('kind') == 'place' and _incident:
             return None
-        if _ok or (_f and _f.get('kind') == 'portrait'):
+        # إطار «شيء» مسموح بشرط واحد فقط: مصطلح من match_terms بيظهر حرفيًا في
+        # العنوان نفسه (main 19/12 12:20). مش في الوصف ولا القسم. ولو الإدخال
+        # subject_specific، ممنوع يتحط على خبر مالوش المصطلح في عنوانه.
+        _head = (it.get('headline') or '')
+        _terms = [str(t).strip() for t in (_f.get('match_terms') or []) if str(t).strip()] if _f else []
+        _hit = next((t for t in _terms if t in _head), None)
+        if _f and _f.get('subject_specific') and not _hit:
+            return None
+        _obj_ok = bool(_f and _f.get('kind') == 'object' and _hit)
+        if _obj_ok:
+            try:
+                _lg = os.path.join(ROOT, 'docs', 'photo-object.log')
+                os.makedirs(os.path.dirname(_lg), exist_ok=True)
+                with open(_lg, 'a', encoding='utf-8') as _fh:
+                    _fh.write('%s\t%s\t%s\t%s\n' % (it.get('slug') or '', _hit,
+                                                       _f.get('file') or '', _head))
+            except Exception:
+                pass
+        if _ok or _obj_ok or (_f and _f.get('kind') == 'portrait'):
             return {'id': res['id'], 'file': '/assets/fallback/' + os.path.basename(res['file']),
                     'cap': frame_caption(_f), 'kind': (_f.get('kind') or '')}
     return None
