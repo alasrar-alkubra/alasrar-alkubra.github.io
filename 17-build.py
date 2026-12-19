@@ -880,6 +880,10 @@ def merge_archive(items):
         if stamped is not None:
             stored_dates.setdefault(slug, stamped)
             it['dt'] = stamped
+            # خبر بيتحدّث بنفس السلَغ: ترتيبه في قسمه بوقت التحديث، وتاريخ نشره الأصلي يفضل زي ما هو.
+            if it.get('edited') and rec.get('slug') == slug:
+                it['dt'] = NOW
+                print('updated story ordered at update time: %s' % slug, file=sys.stderr)
         seen = list(rec.get('slugs_seen') or [])
         if slug not in seen:
             seen.append(slug)
