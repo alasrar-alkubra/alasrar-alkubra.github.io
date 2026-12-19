@@ -1836,7 +1836,7 @@ def demote_drawing_cards(seq):
         # مش بنعتمد على العلم لوحده: الرسمة بتتعرف من مسارها كمان (18/12 20:53)
         if not (it.get('img_illustrative') or _im0.startswith('/assets/explain/')):
             continue
-        _f = generic_photo(used, it)
+        _f = neutral_photo(used, it)
         if not _f:
             # آخر حل: أي صورة فوتوغرافية من المكتبة، وممنوع نرجع رسمة لكارت (main 18/12 20:53)
             try:
@@ -1895,6 +1895,30 @@ def generic_photo(used, it=None):
         if _ok(f):
             return f
     return None
+
+
+def neutral_photo(used, it=None):
+    """المحايد (main 19/12 13:03): خبر بلا مطابقة موضوع ولا مكان ياخد صورة من
+    pkg/neutral، مش مدينة من بلد تانية. الترتيب: صورة الخبر ← فريم بيدّعي موضوعًا
+    أو مؤسسة أو شخصًا بمطابقة في العنوان ← فريم بمطابقة مكان ← محايد ← مفيش."""
+    try:
+        _d = os.path.join(ROOT, 'pkg', 'neutral')
+        _files = sorted(_f for _f in os.listdir(_d)
+                        if _f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')))
+    except OSError:
+        return None
+    if not _files:
+        return None
+    _slug = str((it or {}).get('slug') or '')
+    _h = int(hashlib.md5(_slug.encode('utf-8')).hexdigest(), 16) if _slug else 0
+    for _i in range(len(_files)):
+        _name = _files[(_h + _i) % len(_files)]
+        _p = '/pkg/neutral/' + _name
+        if _p not in used:
+            return {'id': 'neutral:' + _name, 'file': _p, 'cap': 'صورة تعبيرية', 'kind': 'neutral'}
+    _name = _files[_h % len(_files)]
+    return {'id': 'neutral:' + _name, 'file': '/pkg/neutral/' + _name,
+            'cap': 'صورة تعبيرية', 'kind': 'neutral'}
 
 
 def section_frame(it, used):
@@ -2084,12 +2108,12 @@ def set_lead_image(it):
         return
     frame = pick_fallback(it, _BUILD_USED)
     if not frame:
-        # مفيش كارت من غير صورة خالص (قرار المالك 18/12 20:25 و20:28): أقرب صورة
-        # فوتوغرافية عامة من المكتبة، مش إطار ولا رسم، والكابشن «صورة تعبيرية».
-        _sf = generic_photo(_BUILD_USED, it)
+        # الترتيب النهائي (main 19/12 13:03): صورة الخبر ← فريم بيدّعي موضوعًا أو مؤسسة
+        # أو شخصًا بمطابقة في العنوان ← فريم بمطابقة مكان ← محايد من pkg/neutral ← مفيش.
+        # مدينة من بلد تانية مش بديل: المحايد أصدق.
+        _sf = neutral_photo(_BUILD_USED, it)
         if _sf:
-            frame = {'id': _sf['id'], 'file': '/assets/fallback/' + os.path.basename(_sf['file']),
-                     'cap': 'صورة تعبيرية'}
+            frame = _sf
             _mark_frame(_BUILD_USED, frame)
     if frame:
         _mark_frame(_BUILD_USED, frame)
