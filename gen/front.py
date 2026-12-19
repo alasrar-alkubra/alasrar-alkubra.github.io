@@ -405,15 +405,22 @@ def _neutral_list():
     return out
 
 
-# بديل مؤسسي محايد لكل قسم — مفيش معالم سياحية ولا معابد (main 19/12 18:13)
+# بديل مؤسسي محايد لكل قسم — مفيش معالم سياحية ولا معابد، ومفيش «أي صورة في القسم» (main 19/12 18:13)
 SECTION_PHOTO = {
-    'misr': 'parliament-of-egypt.jpg', 'akhbar': 'giza-street.jpg',
-    'arabi': 'aleppo-city.jpg', 'alami': 'belgrade-city.jpg',
-    'siyasa': 'parliament-of-egypt.jpg', 'iqtisad': 'trading-screen.jpg',
-    'teknologia': 'data-center.jpg', 'riyada': 'sport-stadium-2.jpg',
-    'fan': 'street-market-egypt.jpg', 'hawadeth': 'police-car-egypt.jpg',
-    'sayarat': 'infra-road-2.jpg', 'sihha': 'hospital-egypt.jpg',
-    'taelim': 'school-classroom.jpg', 'tarikh': 'street-market-egypt.jpg',
+    'misr': ('parliament-of-egypt.jpg', 'giza-street.jpg', 'banha-nile.jpg'),
+    'akhbar': ('giza-street.jpg', 'street-market-egypt.jpg', 'parliament-of-egypt.jpg'),
+    'arabi': ('aleppo-city.jpg', 'baghdad-city.jpg', 'street-market-egypt.jpg'),
+    'alami': ('belgrade-city.jpg', 'united-states-state-department.jpg', 'us-flag.jpg'),
+    'siyasa': ('parliament-of-egypt.jpg', 'united-states-state-department.jpg', 'supreme-court-us.jpg'),
+    'iqtisad': ('trading-screen.jpg', 'dollar-note.jpg', 'european-central-bank.jpg'),
+    'teknologia': ('data-center.jpg', 'laboratory-work.jpg', 'factory-machine.jpg'),
+    'riyada': ('sport-stadium-2.jpg', 'fb-sport-stadium-empty.jpg', 'fb-sport-athletics-stadium.jpg'),
+    'fan': ('street-market-egypt.jpg', 'giza-street.jpg', 'belgrade-city.jpg'),
+    'hawadeth': ('police-car-egypt.jpg', 'police-car-egypt-2.jpg', 'hospital-emergency.jpg'),
+    'sayarat': ('infra-road-2.jpg', 'transport-train.jpg', 'airport-apron.jpg'),
+    'sihha': ('hospital-egypt.jpg', 'hospital-emergency.jpg', 'lab-research.jpg'),
+    'taelim': ('school-classroom.jpg', 'classroom-desks.jpg', 'laboratory-work.jpg'),
+    'tarikh': ('street-market-egypt.jpg', 'aleppo-city.jpg', 'baghdad-city.jpg'),
 }
 
 # أي صورة معلم سياحي أو معبد تتشال من البدائل خالص: أسوأ من مفيش صورة (main 19/12 18:13)
@@ -424,9 +431,14 @@ LANDMARK = ('abu-simbel', 'pyramid', 'sphinx', 'karnak', 'luxor', 'temple',
 _USED_GENERIC = {}
 
 
+def _section_photos(it):
+    return SECTION_PHOTO.get(str(it.get('section') or ''),
+                             ('giza-street.jpg', 'parliament-of-egypt.jpg', 'street-market-egypt.jpg'))
+
+
 def _section_photo(it):
     """بديل مناسب للقسم مش ملف واحد للكل (main 19/12 16:30)."""
-    return '/assets/fallback/' + SECTION_PHOTO.get(str(it.get('section') or ''), 'city-traffic.jpg')
+    return '/assets/fallback/' + _section_photos(it)[0]
 
 
 _FB_CACHE = {}
@@ -458,23 +470,16 @@ def _generic_for(it):
     key = str(it.get('slug') or it.get('headline') or it.get('url') or '')
     h = int(hashlib.md5(key.encode('utf-8')).hexdigest(), 16)
     # بديل القسم الأول (main 19/12 17:55): صورة فوتوغرافية مناسبة للقسم، بحد مرتين.
-    _sec = _section_photo(it)
-    if _USED_GENERIC.get(_sec, 0) < 2:
-        _USED_GENERIC[_sec] = _USED_GENERIC.get(_sec, 0) + 1
-        return _sec
-    # بعد كده المكتبة كلها مش ١٢ صورة: assets/fallback فيها ~٢٤٠ صورة، فحد «مرتين للملف»
-    # بيبقى ممكن على صفحة فيها ٧٦ كارت بديل (main 19/12 16:30).
-    pool = _fallback_pool() or _neutral_list() or [('/assets/fallback/' + g) for g in GENERIC]
-    n = max(1, len(pool))
-    # حد أقصى مرتين لنفس الملف، والعدّاد بيتصفّر كل دورة كاملة عشان يفضل لكل صفحة.
-    if sum(_USED_GENERIC.values()) >= 2 * n:
-        _USED_GENERIC.clear()
+    # مفيش سحب من المكتبة العشوائية خلاص: البديل من مجموعة القسم المؤسسية بس،
+    # عشان مايطلعش سد أو كوبري أو بحر مضطرب لخبر مالوش علاقة (main 19/12 18:13).
+    _opts = ['/assets/fallback/' + _f for _f in _section_photos(it)]
+    n = max(1, len(_opts))
     for k in range(n):
-        p = pool[(h + k) % n]
+        p = _opts[(h + k) % n]
         if _USED_GENERIC.get(p, 0) < 2:
             _USED_GENERIC[p] = _USED_GENERIC.get(p, 0) + 1
             return p
-    p = pool[h % n]
+    p = _opts[h % n]
     _USED_GENERIC[p] = _USED_GENERIC.get(p, 0) + 1
     return p
 
