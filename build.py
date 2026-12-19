@@ -129,6 +129,7 @@ _FILL_CODE = """    _gused = set()
         'health': ('صحة', 'مرض', 'مستشفى', 'لقاح', 'إيبولا', 'وباء', 'فيروس', 'وبائيات'),
     }
     _GEO_COUNTRIES = {
+        # 'usa' is the library's name for the same category the story side calls 'america'
         'egypt': ('Egypt',),
         'america': ('United States',),
         'arab': ('Saudi Arabia', 'UAE', 'Qatar', 'Kuwait', 'Yemen', 'Syria', 'Lebanon', 'Iraq', 'Jordan', 'Libya', 'Algeria', 'Morocco', 'Tunisia', 'Sudan', 'Oman', 'Bahrain', 'Somalia', 'Palestine'),
@@ -160,6 +161,9 @@ _FILL_CODE = """    _gused = set()
         return ''
 
     def _cat_photo_of(f):
+        _dc = str(f.get('category') or '').strip().lower()
+        if _dc and _dc != 'generic':
+            return 'usa' if _dc == 'america' else _dc
         sec = str(f.get('section') or '')
         subs = ' '.join(str(x or '') for x in (f.get('subjects') or [])).lower()
         for _c, keys in _SUBJ_PHOTO.items():
@@ -168,7 +172,7 @@ _FILL_CODE = """    _gused = set()
         ctry = str(f.get('country') or '')
         for _c, cs in _GEO_COUNTRIES.items():
             if ctry in cs:
-                return _c
+                return 'usa' if _c == 'america' else _c
         _plc = str(f.get('place') or '').lower()
         _ASIA_PLACES = ('hong kong', 'shanghai', 'seoul', 'singapore', 'taipei', 'kuala lumpur', 'osaka', 'mumbai', 'new delhi', 'hanoi', 'beijing', 'tokyo', 'pyongyang', 'kabul')
         if any(_p in _plc for _p in _ASIA_PLACES):
@@ -183,6 +187,8 @@ _FILL_CODE = """    _gused = set()
 
     def _cat_photo(used, it):
         cat = _cat_of(it)
+        if cat == 'america':
+            cat = 'usa'
         if cat:
             _pool_c = _gcat.get(cat) or []
             if _pool_c:
