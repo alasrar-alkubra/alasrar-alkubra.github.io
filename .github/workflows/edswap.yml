@@ -18,15 +18,31 @@ concurrency:
   cancel-in-progress: false
 jobs:
   swap:
-    # نفس مجموعة الكتابة على main: يستنى البناء بدل ما يصطدم به
+    # مجموعة خاصة: المشاركة في main-writer كانت بتخلي edswap ياخد الخانة
+    # المعلّقة الوحيدة، فيتلغى التشغيل المعلّق بتاع refresh (4197 اتلغى
+    # ثانيتين بعد ما edswap 1313 دخل المجموعة — main 19/12 10:23).
+    # الانتظار بقى بالكود: edswap بيستنى لحد ما مفيش بناء شغال قبل ما يدفع.
     concurrency:
-      group: main-writer
+      group: edswap-writer
       cancel-in-progress: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: wait until no build is running
+        timeout-minutes: 18
+        run: |
+          for i in $(seq 1 34); do
+            n=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow=refresh.yml --status=in_progress --limit 5 --json databaseId --jq 'length' 2>/dev/null)
+            case "$n" in ''|*[!0-9]*) echo "could not read the run list; waiting"; sleep 30; continue;; esac
+            echo "in-progress refresh runs: $n"
+            if [ "$n" = "0" ]; then exit 0; fi
+            sleep 30
+          done
+          echo "a build is still running after 17 minutes; merging anyway"
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: merge every pending edition and delete what went in
         id: merge
         run: |
