@@ -142,15 +142,8 @@ jobs:
           fi
       # البناء الناجح بياخد ٢–٦ دقايق (4188: دقيقتين، 4186: ٦ دقايق)، فالسقف
       # هنا ١٠ دقايق: يقطع البناء المعلّق من غير ما يقطع بناءً شغال.
-      # جلب الصور في photos.yml، ودي شبكة أمان بس: سقف صارم ٨٠ ثانية، ومبتفشّلش البناء.
-      # السبب: مفيش صور في الريبو غير اللي الخطوة دي بتجيبه، ولما اتشالت الرئيسية بقيت
-      # بلا صورة خبر واحدة (19/12 16:35).
-      - name: Fetch source photos (bounded safety net)
-        timeout-minutes: 3
-        continue-on-error: true
-        run: |
-          timeout 60 python3 -m pip install --quiet --disable-pip-version-check pillow || echo "no pillow"
-          PYTHONIOENCODING=utf-8 timeout 80 python3 tools/fetch_source_images.py --limit 12 --budget 60
+      # صور المصادر بقت في الريبو: photos.yml بيجلبها ويكوميتها في assets/news،
+      # والبناء بيقراها من الشيك أوت. مفيش شبكة ولا جلب في مسار النشر (main 19/12 16:58).
       - name: Build the wire from live sources
         timeout-minutes: 10
         run: python3 build.py
