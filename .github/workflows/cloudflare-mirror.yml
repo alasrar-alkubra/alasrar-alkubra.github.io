@@ -92,6 +92,12 @@ jobs:
             git ls-tree -r --name-only "$previous" -- docs/news | grep '/index.html$' | LC_ALL=C sort > "$prev_paths"
             git ls-tree -r --name-only HEAD -- docs/news | grep '/index.html$' | LC_ALL=C sort > "$next_paths"
             missing=$(LC_ALL=C comm -23 "$prev_paths" "$next_paths")
+            # الصفحة اللي بتتسحب من الموقع (unpublish/redirect) لازم تخرج من المرآة كمان،
+            # وإلا الحارس بيرفض كل نشر للأبد (main 19/12 16:55). السحب المقصود يتكتب
+            # في content/mirror-retired.txt بسطر لكل مسار كامل.
+            if [[ -n "$missing" && -f content/mirror-retired.txt ]]; then
+              missing=$(printf '%s\n' "$missing" | grep -v -x -F -f content/mirror-retired.txt || true)
+            fi
             if [[ -n "$missing" ]]; then
               echo 'Refusing to deploy: snapshot drops previously mirrored article paths.' >&2
               printf '%s\n' "$missing" | sed -n '1,20p' >&2
