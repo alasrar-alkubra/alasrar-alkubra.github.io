@@ -93,7 +93,7 @@ SITE = {
     'name': 'الأسرار',
     'agency': 'الأسرار',
     'base': 'https://alasrar-alkubra.surge.sh',
-    'desc': 'وكالة أنباء عربية مستقلة: موجز أخبار على مدار اليوم، كل مادة بوقتها.',
+    'desc': 'موقع إخباري عربي مستقل: موجز أخبار على مدار اليوم، كل مادة بوقتها.',
     'lockup': False,
 }
 
@@ -107,7 +107,7 @@ SECNAME = dict(NAV)
 # حتى لا يسقط البناء بـKeyError قبل أن تصل للناڤبار.
 SECNAME.update({'taelim': 'تعليم', 'sayarat': 'سيارات'})
 _WARNED_SECS = set()
-FOOT = [('/about/', 'عن الوكالة'), ('/standards/', 'المعايير التحريرية'),
+FOOT = [('/about/', 'عن الأسرار'), ('/standards/', 'المعايير التحريرية'),
         ('/corrections/', 'التصحيحات'), ('/contact/', 'تواصل'), ('/privacy/', 'الخصوصية'),
         ('/feed.xml', 'RSS')]
 
@@ -171,7 +171,7 @@ def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets
 <header class="mast mast-bar">
   <div class="wrap pmast">
     <a class="pmast-logo" href="/"><img src="/assets/10-al-asrar-logo-phone-3x.png" alt="الأسرار" width="250" height="67"></a>
-    <div class="pmast-side"><span class="pmast-k">وكالة أنباء عربية</span><span class="pmast-t">السر في الخبر</span></div>
+    <div class="pmast-side"><span class="pmast-k">موقع إخباري عربي</span><span class="pmast-t">السر في الخبر</span></div>
     {p_house()}
   </div>
   <div class="wrap bar">
@@ -266,7 +266,7 @@ def meta_line(it, now, fresh=False):
     if it['kind'] == 'video':
         bits.append('<span class="chip video">فيديو</span>')
     if it.get('own'):
-        bits.append('<span class="chip own">من إنتاج الوكالة</span>')
+        bits.append('<span class="chip own">من إنتاج الأسرار</span>')
     if age < datetime.timedelta(hours=1):
         bits.append(f'<span class="dot">·</span><span>{rel(it["dt"], now)}</span>')
     bits.append(f'<span class="dot">·</span><span>{e(secname(it))}</span>')
@@ -293,7 +293,7 @@ def item_li(it, now, fresh=False):
         thumb = (f'<span class="row-thumb"><img src="https://i.ytimg.com/vi/{it["video_id"]}/hqdefault.jpg" '
                  f'alt="" loading="lazy" width="200" height="112" referrerpolicy="no-referrer"></span>')
     fresh_chip = ''
-    own = ' · من إنتاج الوكالة' if it.get('own') else ''
+    own = ' · من إنتاج الأسرار' if it.get('own') else ''
     pill = '' if it['section'] == 'akhbar' else f'<span class="pill">{e(sec)}</span>'
     return (f'<li class="row"><a href="/news/{it["slug"]}/">{thumb}'
             f'<span class="row-txt">{pill}{fresh_chip}'
@@ -585,7 +585,7 @@ def aside(sections, counts, now, most='', vids=''):
     return f'''<aside class="aside" aria-label="أقسام وروابط">
 <h2>الأقسام</h2><ul>{lis}</ul>
 {ad_slot('home-sidebar', 'ad-slot--box')}
-<div class="box"><p>وكالة أنباء عربية: كل مادة بوقتها، والأرقام بسنتها. الفيديو إضافة، والنص هو الأصل.</p><a href="/about/">عن الوكالة</a></div>
+<div class="box"><p>موقع إخباري عربي: كل مادة بوقتها، والأرقام بسنتها. الفيديو إضافة، والنص هو الأصل.</p><a href="/about/">عن الأسرار</a></div>
 {most}{vids}<h2>الالتزام</h2><ul>
 <li><a href="/standards/">المعايير التحريرية</a></li>
 <li><a href="/corrections/">سجل التصحيحات</a></li>
@@ -746,7 +746,7 @@ def p_house():
                 '<span class="phouse-t">%s</span></a>'
                 % (it['slug'], e(HOUSE.get('kicker') or 'خاص بالأسرار'), e(it['headline'])))
     return ('<a class="phouse" href="/about/"><span class="phouse-k">الأسرار</span>'
-            '<span class="phouse-t">وكالة أنباء عربية: كل مادة بوقتها، والأرقام بسنتها.</span></a>')
+            '<span class="phouse-t">موقع إخباري عربي: كل مادة بوقتها، والأرقام بسنتها.</span></a>')
 
 
 def _svg(key):
