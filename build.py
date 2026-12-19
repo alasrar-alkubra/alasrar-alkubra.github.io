@@ -501,6 +501,9 @@ finally:
                     def _rep(m, _used=_used, _want=_want, _state=_state, _rel=_rel, _log=_log):
                         _s = m.group(1)
                         _local = _s.split('?')[0]
+                        for _ent, _ch in (('&#x27;', "'"), ('&#39;', "'"),
+                                          ('&amp;', '&'), ('&quot;', '"')):
+                            _local = _local.replace(_ent, _ch)
                         if not _local.startswith('/assets/'):
                             return m.group(0)
                         _disk = _local.lstrip('/')
