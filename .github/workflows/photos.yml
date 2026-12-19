@@ -13,6 +13,7 @@ on:
         default: false
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: photos-writer
   cancel-in-progress: false
@@ -103,3 +104,11 @@ jobs:
             sleep 5
             git pull --rebase --autostash origin main || { git rebase --abort || true; exit 1; }
           done
+      # نبضة بناء (main 19/12 21:54): جدولة refresh مخنوقة عند جيت هاب، وphotos بيلعب في ميعاده.
+      # كل تشغيل صور بينادي refresh بنفسه، فتبقى أرضية بناء مضمونة كل ٣٠ دقيقة على الأقل.
+      - name: Pulse the build
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run refresh.yml --ref main && echo 'refresh dispatched'
