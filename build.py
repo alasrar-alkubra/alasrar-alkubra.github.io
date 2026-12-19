@@ -432,6 +432,28 @@ if _DEDUP_OLD in _src:
     _sys.stderr.write('one-section patch: applied\n')
 else:
     _sys.stderr.write('one-section patch: anchor missing, skipped\n')
+# وصف الميتا يتقصّ عند حد كلمة مش في نصّها (main 19/12 06:25)
+def _trimdesc(s):
+    s = (s or '').strip()
+    if len(s) <= 155:
+        return s
+    _c = s[:155]
+    _i = _c.rfind(' ')
+    if _i >= 120:
+        _c = _c[:_i]
+    return _c.rstrip('،,.؛: ') + '…'
+
+
+_DESC_N = 0
+for _da, _db in (("(it['standfirst'] or it['headline'])[:155]", "_trimdesc(it['standfirst'] or it['headline'])"),
+                 ("(_it3['standfirst'] or _it3['headline'])[:155]", "_trimdesc(_it3['standfirst'] or _it3['headline'])"),
+                 ("p['lede'][:155]", "_trimdesc(p['lede'])"),
+                 ("c['lede'][:155]", "_trimdesc(c['lede'])")):
+    if _da in _src:
+        _src = _src.replace(_da, _db)
+        _DESC_N += 1
+_sys.stderr.write('meta description trim: %d site(s)\n' % (_DESC_N,))
+
 try:
     exec(compile(_src, '17-build.py', 'exec'))
 finally:
