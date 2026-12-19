@@ -381,6 +381,76 @@ finally:
                 _line = 'Sitemap: ' + _BASE + '/sitemap_index.xml\n'
                 _t = _t.replace('\nSitemap:', '\n' + _line + 'Sitemap:')
                 open(_r, 'w', encoding='utf-8').write(_t)
+    # بوابة الصور (main 19/12 03:50): ممنوع أي صفحة تتنشر بمسار صورة مش موجود.
+    try:
+        import re as _re4, json as _j4, os as _o4
+        if _o4.path.isdir('docs'):
+            _fb = []
+            _fbdir = _o4.path.join('assets', 'fallback')
+            for _extra in ('index.json', 'index-extra.json', 'index-extra-2.json'):
+                try:
+                    _lib = _j4.load(open(_o4.path.join(_fbdir, _extra), encoding='utf-8'))
+                    for _f in _lib.get('frames', []):
+                        if _f.get('file') and _o4.path.exists(_o4.path.join(_fbdir, _f['file'])):
+                            _fb.append(_f)
+                except Exception:
+                    pass
+            _seccat = {'misr': 'egypt', 'arabi': 'arab', 'riyada': 'sport',
+                       'teknologia': 'asia', 'sihha': 'health'}
+            _log = []
+            for _root, _dirs, _files in _o4.walk('docs'):
+                for _fn in _files:
+                    if not _fn.endswith('.html'):
+                        continue
+                    _p = _o4.path.join(_root, _fn)
+                    try:
+                        _t = open(_p, encoding='utf-8').read()
+                    except Exception:
+                        continue
+                    if '/assets/' not in _t:
+                        continue
+                    _rel = _p[len('docs') + 1:].replace(_o4.sep, '/')
+                    _parts = _rel.split('/')
+                    _sec = _parts[1] if len(_parts) > 2 and _parts[0] == 'section' else ''
+                    _want = _seccat.get(_sec, '')
+                    _used = set()
+                    _state = {'changed': False}
+                    def _pick(used, want):
+                        for _f in _fb:
+                            if _f['file'] in used:
+                                continue
+                            if want and (_f.get('category') or '') == want:
+                                return _f
+                        for _f in _fb:
+                            if _f['file'] not in used:
+                                return _f
+                        return None
+                    def _rep(m, _used=_used, _want=_want, _state=_state, _rel=_rel, _log=_log):
+                        _s = m.group(1)
+                        _local = _s.split('?')[0]
+                        if not _local.startswith('/assets/'):
+                            return m.group(0)
+                        _disk = _local.lstrip('/')
+                        if _o4.path.exists(_disk) or _o4.path.exists(_o4.path.join('docs', _disk)):
+                            _used.add(_disk.split('/')[-1])
+                            return m.group(0)
+                        _f = _pick(_used, _want)
+                        if not _f:
+                            return m.group(0)
+                        _used.add(_f['file'])
+                        _state['changed'] = True
+                        _log.append('missing image: %s -> /assets/fallback/%s on /%s' % (_local, _f['file'], _rel))
+                        return m.group(0).replace(_s, '/assets/fallback/' + _f['file'])
+                    _t2 = _re4.sub(r'src="([^"]+)"', _rep, _t)
+                    if _state['changed']:
+                        open(_p, 'w', encoding='utf-8').write(_t2)
+            if _log:
+                open(_o4.path.join('docs', 'missing-images.log'), 'w', encoding='utf-8').write('\n'.join(_log) + '\n')
+                _sys.stderr.write('image gate: replaced %d missing image paths\n' % (len(_log),))
+            else:
+                _sys.stderr.write('image gate: no missing images\n')
+    except Exception as _ige:
+        _sys.stderr.write('image gate failed: %r\n' % (_ige,))
     # حالة الرقعة: تُكتب بعد البناء (تنظيف docs في أوله يمحو أي ملف قبله)
     try:
         import json as _j3, os as _o3
