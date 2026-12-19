@@ -11,6 +11,8 @@ on:
       # دفاتر الديسك تطلق بناء فورًا: هي الحساسة زمنيًا وبتوصل كل ١٠–٢٠ دقيقة،
       # فمش بتعمل زحمة (main 19/12 18:11). باقي content/ وdocs/ كرون بس.
       - 'content/ed/**'
+      # install-files بيدفع content/payloads/** كل ١٥ دقيقة ومثبت إنه شغال، والكرون مخنوق.
+      - 'content/payloads/**'
       - '17-build.py'
       - 'build.py'
       - 'gen/**'
