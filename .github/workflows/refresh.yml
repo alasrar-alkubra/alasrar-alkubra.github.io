@@ -139,10 +139,19 @@ jobs:
       - name: Fetch source photos for the newest stories
         timeout-minutes: 6
         continue-on-error: true
-        run: python3 tools/fetch_source_images.py --limit 20 || echo "source photos step failed, the build continues"
+        run: |
+          timeout 120 python3 -m pip install --quiet --disable-pip-version-check pillow || echo "no pillow"
+          python3 tools/fetch_source_images.py --limit 20
       - name: Build the wire from live sources
         timeout-minutes: 10
         run: python3 build.py
+
+      - name: Publish the source-photo logs
+        run: |
+          mkdir -p docs
+          cp content/photo-source.log docs/photo-source.log 2>/dev/null || true
+          cp content/photo-sources.json docs/photo-sources.json 2>/dev/null || true
+          if [ -f docs/photo-source.log ]; then echo "photo-source.log lines: $(wc -l < docs/photo-source.log)"; else echo "no photo-source.log written"; fi
       - name: Stamp the real build time into edition.json
         run: |
           python3 - <<'PYSTAMP'
