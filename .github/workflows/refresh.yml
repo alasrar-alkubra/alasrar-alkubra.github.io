@@ -154,6 +154,10 @@ jobs:
       - name: Build the wire from live sources
         timeout-minutes: 10
         run: python3 build.py
+      - name: One numeral system in page text (Arabic-Indic)
+        # التحويل في build.py بيتم قبل ما كلام الديسك يترّكب، فالعنوان الظاهر كان بيرجع
+        # أرقام غربية. الخطوة دي على HTML النهائي: نص ظاهر بس (main 19/12 16:31).
+        run: python3 tools/arabic_digits.py docs
 
       - name: Publish the source-photo logs
         run: |
