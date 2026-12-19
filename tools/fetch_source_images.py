@@ -101,6 +101,16 @@ def norm(text):
     return [w for w in t.split() if len(w) >= 4 and w not in STOP]
 
 
+def upgrade_url(u):
+    """أكبر نسخة من نفس الصورة: قاهرة ٢٤ بتخزّن /WxHo/ وووردبريس بيلزق -WxH قبل الامتداد."""
+    m = re.search(r'/(\d{2,4})x(\d{2,4})o?/', u)
+    if m and int(m.group(1)) < 1200:
+        return re.sub(r'/\d{2,4}x\d{2,4}o?/', '/1200x675o/', u)
+    if re.search(r'-\d{2,4}x\d{2,4}\.(?:jpe?g|png|webp)$', u, re.I):
+        return re.sub(r'-\d{2,4}x\d{2,4}(\.(?:jpe?g|png|webp))$', r'\1', u, flags=re.I)
+    return u
+
+
 def page_image_candidates(html, base):
     out = []
     for pat in (r'<meta[^>]+property=["\']og:image(?::url)?["\'][^>]+content=["\']([^"\']+)',
@@ -111,7 +121,8 @@ def page_image_candidates(html, base):
     for m in re.finditer(r'<img[^>]+(?:data-src|data-lazy-src|src)=["\']([^"\']+\.(?:jpe?g|png|webp)[^"\']*)', html, re.I):
         out.append(m.group(1))
     seen, clean = set(), []
-    for u in out:
+    upgraded = [upgrade_url(u) for u in out]
+    for u in upgraded + out:
         u = u.strip().replace('&amp;', '&')
         if u.startswith('//'):
             u = 'https:' + u
