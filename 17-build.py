@@ -2291,7 +2291,12 @@ def apply_images(seq):
                 frame = _sf2
                 _mark_frame(used, frame)
         if frame:
+            _bn2 = os.path.basename(str(frame.get('file') or ''))
+            if _bn2 and _bn2 in _USED_FILES:
+                frame = None
+        if frame:
             _mark_frame(used, frame)
+            _USED_FILES.add(os.path.basename(str(frame.get('file') or '')))
             it['image'] = frame['file']
             it['img_local'] = True
             # فريم البديل مش صورة الحدث نفسه أبدًا: ياخد «صورة تعبيرية» زي أي فريم مختار.
