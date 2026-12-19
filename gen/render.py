@@ -352,7 +352,7 @@ def article_figure(it, now=None):
     """صورة الخبر نفسها أعلى صفحة المادة، مع سطر الإسناد إلى الجهة التي نشرتها."""
     if _no_photo(it) or not (it.get('page_image') or it.get('image')):
         return ''
-    _alt = 'رسم توضيحي' if it.get('img_illustrative') else (it.get('img_caption') or '')
+    _alt = 'رسم توضيحي' if it.get('img_illustrative') else (it.get('img_alt') or it.get('img_caption') or '')
     return ('<figure class="lead-fig art-fig" style="margin:0 0 16px"><img src="%s" alt="%s" width="800" height="450" loading="eager" '
             'referrerpolicy="no-referrer">%s</figure>' % (e(it.get('page_image') or it['image']), e(_alt), caption(it)))
 
