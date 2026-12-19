@@ -1684,6 +1684,41 @@ def _place_allowed(fid, it):
     return _ar_find(stand, label) or _ar_find(stand, country)
 
 
+def story_country(it):
+    """بلد الخبر (main 19/12 13:16): القسم ثم ذكر البلد في العنوان، ومش القسم لوحده.
+    خبر «الحد الأدنى للأجور» في قسم اقتصاد بلدُه مصر لأن العنوان مصري بالكامل.
+    صورة من بلد تانية على خبر بلده معروف ممنوعة، مش «أقل أولوية»."""
+    _sec = str((it or {}).get('section') or '')
+    if _sec == 'misr':
+        return 'Egypt'
+    _head = (it or {}).get('headline') or ''
+    try:
+        for _ar, _en in COUNTRY_AR.items():
+            if _ar and _ar in _head:
+                return _en
+    except Exception:
+        pass
+    for _w in ('جنيه', 'مدبولي', 'مجلس الأجور', 'البنك المركزي المصري'):
+        if _w in _head:
+            return 'Egypt'
+    return None
+
+
+def _frame_country_ok(fid, it):
+    """الإطار لازم يكون من بلد الخبر، أو بلا بلد. بلد تالت = مرفوض."""
+    _c = story_country(it)
+    if not _c:
+        return True
+    try:
+        _f = next((f for f in fb_matcher().frames if f.get('id') == fid), None)
+    except Exception:
+        return True
+    if not _f:
+        return True
+    _fc = str(_f.get('country') or '').strip()
+    return (not _fc) or _fc == _c
+
+
 def photo_pick_for(it, used=None):
     """صورة حقيقية من المكتبة المحلية للخبر نفسه، أو لا صورة."""
     if PHOTO_PICK is None:
@@ -1716,6 +1751,10 @@ def photo_pick_for(it, used=None):
     # صورة المكان لا تُنشر إلا إذا كان المكان نفسه مذكورًا في العنوان أو المقدمة،
     # أو كان الخبر عن البلد كله. مكان آخر يبقى بطاقة مصممة.
     if res.get('kind') == 'place' and not _place_allowed(res.get('id'), it):
+        return None
+    # بلد الخبر معروف؟ يبقى صورة بلد تانية ممنوعة (main 19/12 13:16).
+    if not _frame_country_ok(res.get('id'), it):
+        print('photo rejected (wrong country): %s' % (res.get('id'),), file=sys.stderr)
         return None
     # إطار بيدّعي موضوعًا أو مؤسسة أو شخصًا: لازم مصطلحه في العنوان نفسه
     # (main 19/12 13:13). كوبري على خبر بيانات وإعلانات = نفس غلطة التنس،
@@ -1823,6 +1862,8 @@ def pick_fallback(it, used):
                                                        _f.get('file') or '', _head))
             except Exception:
                 pass
+        if not _frame_country_ok(res.get('id'), it):
+            return None
         if _ok or _obj_ok or (_f and _f.get('kind') == 'portrait'):
             return {'id': res['id'], 'file': '/assets/fallback/' + os.path.basename(res['file']),
                     'cap': frame_caption(_f), 'kind': (_f.get('kind') or '')}
@@ -1896,6 +1937,10 @@ def generic_photo(used, it=None):
         if str(f.get('kind') or '') in ('org', 'object', 'portrait'):
             return False
         if f.get('subject_specific') or (f.get('match_terms') or []):
+            return False
+        # بلد الخبر معروف؟ الفريم لازم يكون منه أو بلا بلد (main 19/12 13:16)
+        _sc = story_country(it or {})
+        if _sc and str(f.get('country') or '').strip() and str(f.get('country')).strip() != _sc:
             return False
         return True
 
