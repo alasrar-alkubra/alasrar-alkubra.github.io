@@ -639,6 +639,89 @@ finally:
                 _sys.stderr.write('image gate: no missing images\n')
     except Exception as _ige:
         _sys.stderr.write('image gate failed: %r\n' % (_ige,))
+    # صورة إلزامية + كابشن موحّد (main 19/12 07:50): أي صفحة خبر لازم فيها figure واحدة
+    # على الأقل؛ ولو مفيش، البناء يحط صورة عامة ويكتب سطر في اللوج. وأي صورة من المكتبة
+    # (مش صورة الخبر نفسها) كابشنها «صورة تعبيرية»، إلا صفحات قليلة بيفيد فيها اسم المكان.
+    try:
+        import re as _re5, os as _o5, json as _j5
+        _CAP_KEEP = ('byrwt-ala-sfyh-sakhn-ansar-hzb-allh-ysadwn-alahtjajat-wyghlq-9dac',)
+        _fb5 = []
+        _dir5 = _o5.path.join('assets', 'fallback')
+        for _x5 in ('index.json', 'index-extra.json', 'index-extra-2.json', 'index-extra-3.json'):
+            try:
+                _d5 = _j5.load(open(_o5.path.join(_dir5, _x5), encoding='utf-8'))
+                for _f5 in _d5.get('frames', []):
+                    if _f5.get('file') and _o5.path.exists(_o5.path.join(_dir5, _f5['file'])):
+                        _fb5.append(_f5)
+            except Exception:
+                pass
+        _lines5 = []
+        _nofig5 = 0
+        _recap5 = 0
+        for _root5, _dirs5, _files5 in _o5.walk(_o5.path.join('docs', 'news')):
+            if 'index.html' not in _files5:
+                continue
+            _p5 = _o5.path.join(_root5, 'index.html')
+            _slug5 = _o5.path.basename(_root5)
+            try:
+                _t5 = open(_p5, encoding='utf-8').read()
+            except Exception:
+                continue
+            _ch5 = False
+            if '<figure' not in _t5 and 'class="pbyline"' in _t5 and _fb5:
+                _sec5 = ''
+                _msec5 = _re5.search(r'href="/section/([a-z]+)/"', _t5)
+                if _msec5:
+                    _sec5 = _msec5.group(1)
+                _cat5 = {'misr': 'egypt', 'arabi': 'arab', 'riyada': 'sport',
+                         'teknologia': 'asia', 'sihha': 'health'}.get(_sec5, '')
+                _f5 = None
+                if _cat5:
+                    for _cand5 in _fb5:
+                        if (_cand5.get('category') or '') == _cat5:
+                            _f5 = _cand5
+                            break
+                if _f5 is None:
+                    _f5 = _fb5[0]
+                _fig5 = ('<figure class="pfig"><img src="/assets/fallback/%s" alt="صورة تعبيرية"'
+                         ' width="728" height="410" loading="eager" referrerpolicy="no-referrer">'
+                         '<figcaption class="pfig-cap">صورة تعبيرية</figcaption></figure>'
+                         % _f5['file'])
+                _t5 = _t5.replace('<div class="pbyline">', _fig5 + '<div class="pbyline">', 1)
+                _ch5 = True
+                _nofig5 += 1
+                _lines5.append('no photo: added /assets/fallback/%s to /news/%s/' % (_f5['file'], _slug5))
+            if _slug5 not in _CAP_KEEP and '/assets/fallback/' in _t5:
+                def _fix5(_m5):
+                    _blk5 = _m5.group(0)
+                    if '/assets/fallback/' not in _blk5:
+                        return _blk5
+                    def _cap5(_mm5):
+                        _pre5 = _mm5.group(1)
+                        _mid5 = _mm5.group(2) or ''
+                        _rest5 = _mm5.group(3) or ''
+                        _lic5 = ''
+                        if '·' in _mid5:
+                            _lic5 = ' · ' + _mid5.split('·', 1)[1].strip()
+                        return _pre5 + 'صورة تعبيرية' + _lic5 + _rest5 + '</figcaption>'
+                    _nb5, _n5 = _re5.subn(
+                        r'(<figcaption class="pfig-cap">(?:<span class="pfig-cat">[^<]*</span>)?)([^<]*)([\s\S]*?)</figcaption>',
+                        _cap5, _blk5)
+                    return _nb5
+                _t5b, _k5 = _re5.subn(r'<figure class="pfig">[\s\S]*?</figure>', _fix5, _t5)
+                if _t5b != _t5:
+                    _t5 = _t5b
+                    _ch5 = True
+                    _recap5 += 1
+            if _ch5:
+                open(_p5, 'w', encoding='utf-8').write(_t5)
+        if _lines5:
+            with open(_o5.path.join('docs', 'missing-images.log'), 'a', encoding='utf-8') as _lh5:
+                _lh5.write('\n'.join(_lines5) + '\n')
+        _sys.stderr.write('photo guard: %d page(s) got a generic photo, %d caption(s) unified\n'
+                          % (_nofig5, _recap5))
+    except Exception as _pg5:
+        _sys.stderr.write('photo guard failed: %r\n' % (_pg5,))
     # حالة الرقعة: تُكتب بعد البناء (تنظيف docs في أوله يمحو أي ملف قبله)
     try:
         import json as _j3, os as _o3
