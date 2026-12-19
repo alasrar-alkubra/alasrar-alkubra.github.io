@@ -1,9 +1,7 @@
 name: cloudflare-mirror
 on:
-  workflow_run:
-    workflows: [refresh]
-    branches: [main]
-    types: [completed]
+  # بلا workflow_run: كل بناء كان بيعمل تشغيل مرآة بيستنى دوره ورا install-files
+  # (main 19/12 16:53). جدول ساعة واحدة كفاية — البوابة ٩٠ دقيقة أصلاً.
   schedule:
     - cron: '17 * * * *'
   workflow_dispatch:
