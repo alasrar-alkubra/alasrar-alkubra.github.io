@@ -48,7 +48,9 @@ jobs:
           set -euo pipefail
           git config user.name 'alasrar-alkubra'
           git config user.email 'alasrar-alkubra@users.noreply.github.com'
-          git add -- assets/news content/source-photos.json content/photo-sources.json content/photo-source.log docs/photo-source.log docs/photo-sources.json
+          # docs/photo-* بيتكتبوا من البناء نفسه، فلو دفعناهم هنا بيحصل تعارض add/add
+          # في الريبيس (فشل تشغيل 16:37). البناء بينشرهم من content/ لوحده.
+          git add -- assets/news content/source-photos.json content/photo-sources.json content/photo-source.log
           if git diff --cached --quiet; then echo 'no new photos'; exit 0; fi
           git commit -m 'photos: source photos for new stories'
           for attempt in 1 2 3; do
