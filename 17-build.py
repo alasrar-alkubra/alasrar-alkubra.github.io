@@ -1717,6 +1717,19 @@ def photo_pick_for(it, used=None):
     # أو كان الخبر عن البلد كله. مكان آخر يبقى بطاقة مصممة.
     if res.get('kind') == 'place' and not _place_allowed(res.get('id'), it):
         return None
+    # إطار بيدّعي موضوعًا أو مؤسسة أو شخصًا: لازم مصطلحه في العنوان نفسه
+    # (main 19/12 13:13). كوبري على خبر بيانات وإعلانات = نفس غلطة التنس،
+    # والمصدر هنا منتقي الديسك لا البديل العام، فالحارس على كل مسار بيختار صورة.
+    if (res.get('kind') or '') in ('object', 'org', 'portrait', 'person'):
+        try:
+            _fr = next((f for f in fb_matcher().frames if f.get('id') == res.get('id')), None)
+        except Exception:
+            _fr = None
+        _terms = [str(t).strip() for t in ((_fr or {}).get('match_terms') or []) if str(t).strip()]
+        _head = it.get('headline') or ''
+        if not any(t in _head for t in _terms):
+            print('photo rejected (no term in headline): %s' % (res.get('id'),), file=sys.stderr)
+            return None
     _cap = (res.get('caption_ar') or '').strip()
     if not _cap and res.get('kind') == 'place':
         _cap = _place_caption(res.get('id'))
@@ -2804,6 +2817,10 @@ def apply_editorial(items, older):
             if _bp:
                 it['ed_body'] = _bp
             it['ed_slots'] = sorted(set(it.get('ed_slots') or []) | {slot})
+            # علامة front من الطبعة تتصدّر الشريط الأول (main 19/12 13:13): الخانة
+            # واحدة، والأحدث وقتًا يفوز، والبقية ترجع لخاناتها العادية.
+            if e.get('front'):
+                it['ed_slots'] = sorted(set(it['ed_slots']) | {'front'})
             report.append({'slot': slot, 'slug': slug,
                            'status': 'created' if _created_row else 'applied',
                            'reason': ('no matching item: item created from the row' if _created_row else '')})
