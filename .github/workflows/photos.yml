@@ -26,15 +26,29 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      # نبضة بناء (main 20/12 00:10): في أول التشغيل مش آخره — البناء يبدأ مع بداية جلب الصور.
-      # continue-on-error: فشل النبضة (rate limit مثلًا) مبيوقفش جلب الصور أبدًا.
+      # نبضة بناء (main 20/12 00:37): ٣ محاولات على API بـcurl، نAccept ٢٠٤ بس، والنتيجة تتكتب
+      # في content/pulse.log وتتكوميت — عشان النجاح يبقى قابل للتحقق من الريبو مش من اللوج.
+      # من غير continue-on-error: الخطوة منفصلة، ففشلها بيبان ولا بيوقف الجلب.
       - name: Pulse the build
-        continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh workflow run refresh.yml -R alasrar-alkubra/alasrar-alkubra.github.io --ref main \
-            && echo "pulse: refresh dispatched at $(date -u +%H:%M:%SZ) from photos run $GITHUB_RUN_ID"
+          set -u
+          url='https://api.github.com/repos/alasrar-alkubra/alasrar-alkubra.github.io/actions/workflows/refresh.yml/dispatches'
+          code=000
+          for i in 1 2 3; do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H 'Accept: application/vnd.github+json' \
+              -H 'X-GitHub-Api-Version: 2022-11-28' \
+              -d '{"ref":"main"}' "$url") || code=000
+            echo "pulse attempt $i -> $code"
+            [ "$code" = '204' ] && break
+            sleep 20
+          done
+          printf '%s | run %s | http %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$GITHUB_RUN_ID" "$code" >> content/pulse.log
+          tail -n 50 content/pulse.log > content/pulse.log.tmp && mv content/pulse.log.tmp content/pulse.log
+          [ "$code" = '204' ] || exit 1
       # مزامنة على شجرة نضيفة قبل الجلب: السحب بعد الجلب بيتصادم مع ملفات
       # assets/news غير المتتبَّعة اللي بتيجي في نفس الكوميت (فشل #5).
       - name: Sync main before fetching
@@ -104,7 +118,7 @@ jobs:
           git checkout -- docs 2>/dev/null || true
           # docs/photo-* بيتكتبوا من البناء نفسه، فلو دفعناهم هنا بيحصل تعارض add/add
           # في الريبيس (فشل تشغيل 16:37). البناء بينشرهم من content/ لوحده.
-          git add -- assets/news content/source-photos.json content/photo-sources.json content/photo-source.log content/priority-slugs.json
+          git add -- assets/news content/source-photos.json content/photo-sources.json content/photo-source.log content/priority-slugs.json content/pulse.log
           if git diff --cached --quiet; then echo 'no new photos'; exit 0; fi
           git commit -m 'photos: source photos for new stories'
           for attempt in 1 2 3; do
