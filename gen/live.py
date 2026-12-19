@@ -467,6 +467,10 @@ def _group_by_day(ms, now):
     return buckets
 
 
+def _has_page(m):
+    return bool(m.get('live') or m.get('page'))
+
+
 def _row(m, now, linked):
     st = _st(m)
     ko = _dt(m.get('kickoff'))
@@ -485,7 +489,7 @@ def _row(m, now, linked):
     chan = (m.get('channel') or '').strip()
     _un = 'لم يُعلن'
     _v = '' if (not venue or _un in venue) else e(venue)
-    _c = '' if (not chan or _un in chan) else e(chan)
+    _c = e(chan) if chan else ''
     if _v and _c:
         tail = '%s · %s' % (_v, _c)
     elif _v:
@@ -619,7 +623,14 @@ def render_index(doc, now, base):
 
     if live:
         parts.append('<h2 class="lv-h2">شغال دلوقتي</h2>')
-        parts += [_row(m, now, bool(m.get('live'))) for m in live]
+        parts += [_row(m, now, _has_page(m)) for m in live]
+
+    feat = [m for m in soon if m.get('feature')]
+    if feat:
+        fm = feat[0]
+        soon = [m for m in soon if m is not fm]
+        parts.append('<h2 class="lv-h2">أهم ماتش النهاردة</h2>')
+        parts.append(_row(fm, now, _has_page(fm)))
 
     if soon:
         parts.append('<h2 class="lv-h2">المواعيد</h2>')
@@ -634,12 +645,12 @@ def render_index(doc, now, base):
             for key, ko, day_group in _group_by_day(group, now):
                 label = _day_badge(ko, now) if ko else 'لم يُعلن'
                 parts.append('<div class="lv-daylabel">%s</div>' % e(label))
-                parts += [_row(m, now, bool(m.get('live'))) for m in day_group]
+                parts += [_row(m, now, _has_page(m)) for m in day_group]
 
     if done:
         parts.append('<h2 class="lv-h2">نتايج</h2>')
         for m in sorted(done, key=lambda x: (_dt(x.get('kickoff')) or now), reverse=True):
-            parts.append(_row(m, now, bool(m.get('live'))))
+            parts.append(_row(m, now, _has_page(m)))
 
     if not ms:
         parts.append('<div class="lv-empty">مفيش ماتشات مضافة دلوقتي.</div>')
@@ -692,7 +703,7 @@ def render_all(root, dist, base, now=None):
         fh.write(render_index(doc, now, base))
     written.append(idx)
     for m in doc.get('matches') or []:
-        if not m.get('live'):
+        if not _has_page(m):
             continue
         slug = m.get('id') or m.get('slug') or ''
         if not slug:
