@@ -4635,6 +4635,9 @@ def main():
     state['written_count'] = len(WRITTEN)
     _pub_keep = save_published_index(WRITTEN)
     save_first_seen(WRITTEN, NOW)
+    # لوج المفاتيح الميتة بيتكتب في الآخر: البناء بيمسح docs في النص (rmtree) فكتابته
+    # بدري كانت بتضيع (main 20/12 16:35).
+    _report_dead_overrides(items, older)
     write_deleted_list()
     state['published_index'] = len(_pub_keep)
     # قاعدة دائمة: صفحة نُشرت تبقى. الطبعة تحدّد الواجهة والأقسام، والأرشيف يحدّد ما يوجد.
