@@ -75,7 +75,9 @@ AGENCIES = (
 SKIP_HOSTS = ('news.google.com',)  # elbalad.news كان هنا بالغلط: بيحجب، مش ميت (main 19/12 20:00)
 
 # Stories whose source image is the wrong subject (owner decision 19 Dec 14:24: player is not Marmoush).
-SKIP_SLUGS = ('fabryzyw-rwmanw-ykshf-shrt-antqal-amr-mrmwsh-nhaeya-ala-twtn-9920',)
+SKIP_SLUGS = ('fabryzyw-rwmanw-ykshf-shrt-antqal-amr-mrmwsh-nhaeya-ala-twtn-9920',
+              # صورة فيها جثة ملفوفة على الأرض (main 20/12 13:41): ممنوعة نهائيًا
+              'msyra-lljysh-alswdany-tqtl-mdnya-fy-mlab-kra-qdm-93a3')
 
 # صورة بديلة عامة على الموقع، مش صورة الخبر: البلد بتحط /images/onerror/Large600x338.jpg
 # كصورة احتياطية لنفس كل خبر (main 20/12 12:33: ٨ قبول من ١٢ كانوا نفس الملف ده).
@@ -413,6 +415,50 @@ def stamp_band(im):
     return mean > 120 and (edges / max(1, sh)) > 100
 
 
+def flat_logo(im):
+    """خلفية فاتحة جدًا + ألوان قليلة = لوجو أو جرافيك، مش صورة خبر (main 20/12 13:41).
+    عيّنة من السايت: اللوجو اللي اتقبل غلط كان 95.9% فاتح و865 لون، وأعلى صورة حقيقية 32.7%."""
+    try:
+        g = im.convert('RGB').resize((80, 45))
+    except Exception:
+        return False
+    px = list(g.getdata())
+    n = len(px) or 1
+    light = 0
+    for r, gg, b in px:
+        mx, mn = max(r, gg, b), min(r, gg, b)
+        if mx / 255.0 > 0.75 and (0 if mx == 0 else (mx - mn) / float(mx)) < 0.12:
+            light += 1
+    return (100.0 * light / n) >= 85 and len(set(px)) < 1500
+
+
+def purge_bad_saved(cards, prov):
+    """صور اتقبلت قبل القواعد الجديدة (بديل عام أو لوجو مسطح) تتشال من الكروت والسجل
+    ويتحذف ملفها، عشان تتجاب تاني بالقواعد الجديدة (main 20/12 13:41)."""
+    gone = []
+    for slug in list(cards.get('cards') or {}):
+        path = os.path.join(NEWS_DIR, slug + '.jpg')
+        if not os.path.exists(path):
+            continue
+        src = str(((prov.get('photos') or {}).get(slug) or {}).get('image') or '')
+        bad = is_placeholder(src) or (slug in SKIP_SLUGS)
+        if not bad:
+            try:
+                bad = flat_logo(Image.open(path))
+            except Exception:
+                bad = False
+        if not bad:
+            continue
+        cards['cards'].pop(slug, None)
+        (prov.get('photos') or {}).pop(slug, None)
+        try:
+            os.remove(path)
+        except OSError:
+            pass
+        gone.append(slug)
+    return gone
+
+
 def looks_like_logo(im):
     """لوجو أو جرافيك مسطح، مش صورة: لوجو على كارت خبر أسوأ من صورة تعبيرية لأنه بيوحي
     بمصداقية مش موجودة (main 20/12 04:18). العتبات متعيّرة على ٧٠ صورة منشورة: أعلى
@@ -601,6 +647,11 @@ def main():
     cards.setdefault('cards', {})
     prov = load_json(PROV, {'note': 'source photos, owner decision 12 Dec', 'photos': {}})
     prov.setdefault('photos', {})
+    _gone = purge_bad_saved(cards, prov)
+    if _gone:
+        print('purged %d saved photo(s) that break the new rules' % len(_gone))
+        save_json(CARDS, cards)
+        save_json(PROV, prov)
     os.makedirs(NEWS_DIR, exist_ok=True)
     os.makedirs(os.path.dirname(LOG), exist_ok=True)
     PENDING = pending_edition_slugs()
@@ -765,6 +816,9 @@ def main():
                         continue
                     if looks_like_logo(Image.open(io.BytesIO(out))):
                         reason = 'logo or flat graphic'
+                        continue
+                    if flat_logo(Image.open(io.BytesIO(out))):
+                        reason = 'flat logo (light background)'
                         continue
                     if looks_watermarked(Image.open(io.BytesIO(out))):
                         reason = 'watermark in corner'
