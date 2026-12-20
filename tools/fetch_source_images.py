@@ -586,6 +586,7 @@ def main():
     done = tried = 0
     log_lines = []
     _HOST403 = {}
+    _SMALL = {}
     _t0 = time.monotonic()
     for row in rows:
         if done >= limit:
@@ -624,6 +625,9 @@ def main():
             continue
         if any(host0 == d or host0.endswith('.' + d) for d in SKIP_HOSTS):
             log_lines.append('%s | %s | - | - | - | - | skipped: dead source (%s)' % (slug, url, host0))
+            continue
+        if _SMALL.get(host0, 0) >= 3:
+            log_lines.append('%s | %s | - | - | - | - | skipped: host served only small images (%s)' % (slug, url, host0))
             continue
         if _HOST403.get(host0, 0) >= 2:
             log_lines.append('%s | %s | - | - | - | - | skipped: host refused twice (%s)' % (slug, url, host0))
@@ -682,6 +686,10 @@ def main():
             reason = reason or str(exc)[:80]
         if not picked:
             log_lines.append('%s | %s | - | - | - | - | rejected: %s' % (slug, url, reason or 'no image'))
+            # مصدر بيعرض صور صغيرة بس: تلات مرات في التشغيل ونتخطاه لباقيه
+            # (main 20/12 09:04 — نفس قاعدة الـ403)
+            if str(reason or '').startswith('too small'):
+                _SMALL[host0] = _SMALL.get(host0, 0) + 1
             continue
         cand, out, w, h, alt, cand_src = picked
         with open(os.path.join(NEWS_DIR, slug + '.jpg'), 'wb') as fh:
