@@ -2050,6 +2050,30 @@ def fb_map():
     return _FB_MAP
 
 
+_FB_INDEX = None
+
+
+def _fb_index():
+    """ميتاداتا كادرات المكتبة بالاسم (بلد/مكان/نوع) من assets/fallback/index.json."""
+    global _FB_INDEX
+    if _FB_INDEX is None:
+        _FB_INDEX = {}
+        try:
+            with open(os.path.join(ROOT, 'assets', 'fallback', 'index.json'), encoding='utf-8') as _fh:
+                _d = json.load(_fh)
+            _rows = _d.get('frames') if isinstance(_d, dict) else _d
+            for _r in (_rows or []):
+                _n = os.path.basename(str((_r or {}).get('file') or '')).replace('.jpg', '')
+                if _n.startswith('neutral-'):
+                    _n = _n[len('neutral-'):]
+                _FB_INDEX[str((_r or {}).get('id') or _n)] = _r or {}
+                if _n:
+                    _FB_INDEX.setdefault(_n, _r or {})
+        except Exception as _exc:
+            print('fallback index missing: %r' % (_exc,), file=sys.stderr)
+    return _FB_INDEX
+
+
 def _fb_usage():
     """عدّاد اليوم: كادر -> كم مرة اتحط. بيتكتب في آخر البناء وبيتكوميت مع docs."""
     global _FB_USAGE
@@ -2091,6 +2115,7 @@ def fb_map_pick(it, used):
         return None
     _u = _fb_usage()['counts']
     _eg_ok = story_is_eg(it or {})
+    _sc = story_country(it or {})
     for _name in _list:
         _fid = 'map:' + _name
         if _fid in used:
@@ -2100,6 +2125,11 @@ def fb_map_pick(it, used):
         if _name.startswith('eg-') and not _eg_ok:
             continue
         if not os.path.exists(os.path.join(ROOT, 'assets', 'fallback', 'neutral-%s.jpg' % _name)):
+            continue
+        # بلد الخبر معروف؟ كادر بلد تاني مش بديل (main 20/12 20:59): سماء أوروبية
+        # على خبر أميركي كذب بصري، حتى لو القسم صح.
+        _fco = str((_fb_index().get(_name) or {}).get('country') or '').strip()
+        if _sc and _fco and _fco != _sc:
             continue
         _u[_name] = int(_u.get(_name, 0) or 0) + 1
         return {'id': _fid, 'file': '/assets/fallback/neutral-%s.jpg' % _name,
