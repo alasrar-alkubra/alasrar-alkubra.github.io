@@ -541,13 +541,13 @@ def credit_for(img_url, page_url):
 def prepare(data):
     """يقصّ لـ١٦:٩ ويحفظ ١٢٠٠×٦٧٥ ≤ ١٨٠ ك.ب. يرجّع (bytes, w, h) أو (None, w, h)."""
     if Image is None:
-        return None, 0, 0
+        return None, 0, 0, 'no-pillow'
     im = Image.open(io.BytesIO(data))
     w, h = im.size
     if w < CARD_W or h < CARD_H:
-        return None, w, h
+        return None, w, h, 'small'
     if stamp_band(im):
-        return None, w, h
+        return None, w, h, 'stamped'
     # ١٢٠٠ للصفحة لو متاح، وإلا ٨٠٠ كفاية للكارت — الشريط/الووترمارك يفضل مرفوض
     # الكارت بيتحفظ ٨٠٠×٤٥٠ دايمًا، والخبر الرئيسي/الصفحة ١٢٠٠×٦٧٥ لما المصدر يكفي (main 19/12 20:54)
     out_w, out_h = (OUT_W, OUT_H) if w >= MIN_W else (800, 450)
@@ -567,8 +567,8 @@ def prepare(data):
         buf = io.BytesIO()
         im.save(buf, 'JPEG', quality=q, optimize=True, progressive=True)
         if buf.tell() <= MAX_BYTES:
-            return buf.getvalue(), w, h
-    return None, w, h
+            return buf.getvalue(), w, h, ''
+    return None, w, h, 'heavy'
 
 
 def load_json(path, default):
@@ -714,6 +714,10 @@ def main():
         limit = max(limit, 60)
         print('priority slugs: %d (limit %d)' % (len(PRIORITY), limit))
     print('pending edition slugs: %d' % len(PENDING))
+    _need = sum(1 for _r in rows
+                if str((_r or {}).get('slug') or '').strip()
+                and not (os.path.exists(os.path.join(NEWS_DIR, str(_r.get('slug')).strip() + '.jpg'))))
+    print('slugs still without a photo: %d of %d rows' % (_need, len(rows)))
     done = tried = 0
     _unpub = 0
     log_lines = []
@@ -766,7 +770,7 @@ def main():
         if any(host0 == d or host0.endswith('.' + d) for d in SKIP_HOSTS):
             log_lines.append('%s | %s | - | - | - | - | skipped: dead source (%s)' % (slug, url, host0))
             continue
-        if _SMALL.get(host0, 0) >= 3:
+        if _SMALL.get(host0, 0) >= 12:
             log_lines.append('%s | %s | - | - | - | - | skipped: host served only small images (%s)' % (slug, url, host0))
             continue
         if _HOST403.get(host0, 0) >= 2:
@@ -810,9 +814,11 @@ def main():
                         st, data = get(cand, timeout=8)
                     except Exception:
                         continue
-                    out, w, h = prepare(data)
+                    out, w, h, _why = prepare(data)
                     if not out:
-                        reason = 'too small or stamped: %dx%d' % (w, h)
+                        reason = ('too small: %dx%d' % (w, h)) if _why == 'small' else \
+                                 ('stamped band: %dx%d' % (w, h) if _why == 'stamped' else
+                                  'too heavy: %dx%d' % (w, h))
                         continue
                     if looks_like_logo(Image.open(io.BytesIO(out))):
                         reason = 'logo or flat graphic'
@@ -873,8 +879,9 @@ def main():
                 break
         if not picked:
             log_lines.append('%s | %s | - | - | - | - | rejected: %s' % (slug, _url0, reason or 'no image'))
-            # مصدر بيعرض صور صغيرة بس: تلات مرات في التشغيل ونتخطاه لباقيه
-            # (main 20/12 09:04 — نفس قاعدة الـ403)
+            # مصدر بيعرض صور صغيرة بس: بعد ١٢ حالة (مش ٣) ونتخطاه لباقي التشغيل.
+            # العتبة ٣ كانت بتحرم مواقع كبيرة (البلد ٣٠ صف، قاهرة ٢٤ ١٦، سكاي ١٥، الأناضول ١٥)
+            # من المحاولة خالص (main 20/12 14:46). الصورة المطبوعة عليها شريط مش «صغيرة».
             if str(reason or '').startswith('too small'):
                 _SMALL[host0] = _SMALL.get(host0, 0) + 1
             continue
