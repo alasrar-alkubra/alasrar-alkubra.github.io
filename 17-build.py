@@ -5243,10 +5243,14 @@ def main():
         write(path.strip('/') + '/index.html',
               R.page(p['title'] + ' | ' + R.SITE['agency'], p['lede'][:155], path, pb, NOW, sections, '', org_jsonld() if key == 'about' else ''))
     c = pages['corrections']
-    logs = ''.join(
-        f'<article><div class="when">{e(i["when"])}</div><h3>{e(i["title"])}</h3><p>{e(i["body"])}</p>'
-        f'<a href="{e(i["link"])}" rel="noopener" target="_blank">{e(i["linkLabel"])}</a></article>'
-        for i in c['items'])
+    def _corr(i):
+        # رابط فاضي تحت التصحيح بيبان كأنه عطل — السطر بلا رابط ما بيرسمش سطر رابط (main 20/12 23:51)
+        lnk = str(i.get('link') or '').strip()
+        lab = str(i.get('linkLabel') or '').strip()
+        tail = ('<a href="%s" rel="noopener" target="_blank">%s</a>' % (e(lnk), e(lab or lnk))) if lnk else ''
+        return ('<article><div class="when">%s</div><h3>%s</h3><p>%s</p>%s</article>'
+                % (e(i['when']), e(i['title']), e(i['body']), tail))
+    logs = ''.join(_corr(i) for i in c['items'])
     cb = (f'<div class="page"><div class="kicker">{e(c["kicker"])}</div><h1>{e(c["title"])}</h1>'
           f'<p class="lede-p">{e(c["lede"])}</p><div class="callout">{c["policy"]}</div>'
           f'<div class="log">{logs}</div></div>')
