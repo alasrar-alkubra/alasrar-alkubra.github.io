@@ -22,6 +22,27 @@ def clock(dt):
         h = 12
     return '%s:%s %s' % (ar(h), ar('%02d' % dt.minute), 'ص' if dt.hour < 12 else 'م')
 
+def when(dt, now=None):
+    """وقت الخبر كما يقرأه القارئ (main 20/12 02:39): خبر النهاردة وقته وحده، وخبر من يوم
+    سابق تاريخه «14 ديسمبر»، وخبر من سنة سابقة «14 ديسمبر 2025». قارئ بيشوف «6:32 م» على
+    خبر من 14 ديسمبر بيفتكره النهاردة."""
+    if not dt:
+        return ''
+    if getattr(dt, 'tzinfo', None) is None:
+        dt = dt.replace(tzinfo=TZ)
+    if now is None:
+        now = datetime.datetime.now(TZ)
+    if getattr(now, 'tzinfo', None) is None:
+        now = now.replace(tzinfo=TZ)
+    d = dt.astimezone(TZ)
+    n = now.astimezone(TZ)
+    if d.date() == n.date():
+        return clock(dt)
+    if d.year == n.year:
+        return '%d %s' % (d.day, MONTHS[d.month - 1])
+    return '%d %s %d' % (d.day, MONTHS[d.month - 1], d.year)
+
+
 def pub_dt(s, now=None):
     """وقت النشر: مصدر واحد لكل توقيت في الموقع.
     بعض المصادر تكتب توقيت القاهرة وتسمّيه GMT، فيتقدم الخبر ساعتين ويظهر
