@@ -213,7 +213,7 @@ else:
     _sys.stderr.write('section page counter: anchor missing, skipped\n')
 _SM_OK = "    urls += [('/section/%s/' % s, NOW, 'hourly', '0.8') for s in sections]\n" in _src
 if _SM_OK:
-    _src = _src.replace("    urls += [('/section/%s/' % s, NOW, 'hourly', '0.8') for s in sections]\n", "    urls += [('/section/%s/' % s, NOW, 'hourly', '0.8') for s in sections]\n    for _ss, _sn in (globals().get('SEC_PAGES') or {}).items():\n        for _pn in range(2, _sn + 1):\n            urls.append(('/section/%s/page/%d/' % (_ss, _pn), NOW, 'daily', '0.5'))\n", 1)
+    _src = _src.replace("    urls += [('/section/%s/' % s, NOW, 'hourly', '0.8') for s in sections]\n", "    urls += [('/section/%s/' % s, NOW, 'hourly', '0.8') for s in sections]\n    for _ss, _sn in (globals().get('SEC_PAGES') or {}).items():\n        _ssl = sections.get(_ss) or []\n        for _pn in range(2, _sn + 1):\n            _pgd = [x.get('dt') for x in _ssl[(_pn - 1) * PER:_pn * PER] if x.get('dt')]\n            urls.append(('/section/%s/page/%d/' % (_ss, _pn), max(_pgd) if _pgd else NOW, 'daily', '0.5'))\n", 1)
     _sys.stderr.write('sitemap pagination: applied\n')
 else:
     _sys.stderr.write('sitemap pagination: anchor missing, skipped\n')
