@@ -43,7 +43,7 @@ def _is_photo(src):
 # فريم مصري على خبر مش مصري ممنوع (main 20/12 06:46): الرئيسية بتتبني من هنا،
 # و١٧-build بيبني الصفحات، فالقاعدة لازم تكون في الاتنين.
 _EG_HINTS = ('neutral-eg-', 'egypt', 'giza', 'alexandria', 'cairo', 'nile',
-             'suez', 'banha', 'aswan', 'luxor', 'parliament-of-egypt')
+             'suez', 'banha', 'aswan', 'luxor', 'parliament-of-egypt', 'city-traffic')
 
 
 def _is_eg_img(p):
