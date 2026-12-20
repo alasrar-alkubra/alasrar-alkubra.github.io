@@ -417,6 +417,12 @@ DONE_ST = ('ft', 'postponed', 'cancelled', 'awarded')
 # وماتش بدأ من أكتر من ٤ ساعات ولسه بلا نتيجة مؤكدة يتشال من العرض.
 STALE_MIN = 45
 DROP_AFTER_MIN = 240
+SRC_MIN_LEN = 3
+
+
+def _src_ok(m):
+    """السكور من غير مصدر مكتوب = مش سكور (main 20/12 20:22)."""
+    return len(str(m.get('source') or '').strip()) >= SRC_MIN_LEN
 
 
 def _guard(ms, doc_updated, now):
@@ -430,6 +436,9 @@ def _guard(ms, doc_updated, now):
         st = str(m.get('status') or 'scheduled').strip().lower()
         mins = ((now - ko).total_seconds() / 60.0) if ko else None
         if mins is not None and mins > DROP_AFTER_MIN and st not in DONE_ST:
+            continue
+        sc0 = m.get('score') or {}
+        if sc0.get('home') is not None and sc0.get('away') is not None and not _src_ok(m):
             continue
         if stale and (st in LIVE_ST or st == 'started'):
             m['status'] = 'unavailable'
@@ -606,7 +615,8 @@ INDEX_REFRESH_JS = """
     else if(st==='ft') out+='<span class="lv-rc-time">\u0627\u0646\u062a\u0647\u062a</span>';
     else if(st==='postponed') out+='<span class="lv-rc-time">\u0645\u0624\u062c\u0644\u0629</span>';
     else if(st==='unavailable') out+='<span class="lv-rc-time">غير متاح</span>';
-    if((isLIVE||isDONE) && sc.home!=null && sc.away!=null)
+    var _src=String(m.source||'').replace(/^\s+|\s+$/g,'');
+    if((isLIVE||isDONE) && sc.home!=null && sc.away!=null && _src.length>=3)
       out+='<span class="lv-sc">'+ar(sc.home)+' \u2013 '+ar(sc.away)+'</span>';
     if(m.live && m.live.minute!=null && isLIVE) out+='<span class="lv-rc-time">'+ar(m.live.minute)+'</span>';
     if(m.kickoff && (isLIVE||isDONE)) out+='<span class="lv-rc-time">'+clk(m.kickoff)+'</span>';
@@ -803,6 +813,8 @@ def merge_scores(doc, timeout=8):
         if sc.get('home') is not None and sc.get('away') is not None and m.get('score') != sc:
             m['score'] = sc
             n += 1
+        if r.get('source') and not m.get('source'):
+            m['source'] = r.get('source')
         if r.get('status') and r.get('status') != m.get('status'):
             m['status'] = r.get('status')
         if r.get('updated') and not m.get('updated'):
