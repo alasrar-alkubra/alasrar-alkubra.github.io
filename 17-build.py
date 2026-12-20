@@ -226,23 +226,50 @@ for _sec, _pat in D.KEY:
 FOREIGN_OP = D._rx('ضربة|ضربات|غارة|غارات|هجوم|هجمات|قصف|إسقاط|أسقطت|مسيّرة|مسيرات|'
                    'صاروخ|صواريخ|سفينة|قارب|ناقلة|مدمّرة|فرقاطة|قوات|جيش|بحرية|'
                    'عملية عسكرية|اغتيال|اشتباك|اشتباكات|غواصة|طوربيد')
+# فاعل أو مكان أجنبي بصيغة الصفة والمدينة: D.FOREIGN مكتوب بصيغة البلد («أمريكا»)
+# فمش بيلاقي «الأميركية» ولا «الكاريبي» ولا «بيلجورود». البادئة هنا مسموحة بدون
+# شرط نهاية الكلمة، لأن «أميرك» جزء من «الأميركية».
+FOREIGN_ACTOR = re.compile(
+    '(?<![\w])(?:ال|وال|بال|لل)?(?:أميرك|اميرك|إسرائيل|اسرائيل|روسي|أوكران|اوكران|صيني|تركي|'
+    'إيراني|فرنسي|بريطاني|ألماني|هندي|باكستاني|ياباني|كوري|كاريبي|أوروبي|الناتو|'
+    'بيلجورود|كييف|موسكو|غزة|تل أبيب|بيروت|دمشق|بغداد|طهران|أنقرة|إسطنبول|'
+    'صنعاء|الخرطوم|بنغازي|كابول|إسلام آباد|دلهي|بكين|تايبيه|سيول|طوكيو|'
+    'برلين|باريس|لندن|مدريد|روما|بروكسل|وارسو|فيينا|بوخارست|بلغراد|أثينا|'
+    'واشنطن|نيويورك|لوس أنجلوس|شيكاغو|ميامي|أوتاوا|مكسيكو|بوغوتا|كراكاس|هافانا)'
+    '(?:ة|ية|يون|ين|ان|ات|ي)?(?![\w])')
+# خبر جوهره مصري: مصري متورط أو بين الضحايا، أو جهة مصرية — يفضل في مكانه
+EG_CORE = re.compile('(?:^|[\s،:.\-])(?:مصر|مصري|مصرية|المصري|المصرية|مصريون|مصريين|'
+                     'المصريون|المصريين|السيسي|مدبولي|الأزهر)(?:[\s،:.\-]|$)')
 _LOCAL_SECS = ('hawadeth', 'mohafazat', 'misr', 'akhbar', 'sihha', 'riyada', 'fan',
                'tarikh', 'teknologia', 'iqtisad', 'taelim', 'sayarat')
+
+
+def eg_core(title):
+    """الخبر جوهره مصري: مصري متورط أو بين الضحايا، أو جهة مصرية، أو مكان مصري."""
+    t = str(title or '')
+    if not t:
+        return False
+    if EG_CORE.search(t):
+        return True
+    try:
+        if D.egypt_subject(t):
+            return True
+        if D.GEO_EG.search(t):
+            return True
+    except Exception:
+        return False
+    return False
 
 
 def foreign_op(title):
     """فعل عسكري/أمني في مكان أجنبي: مكانه عالمي. خبر مصري يفضل زي ما هو."""
     t = str(title or '')
-    if not t or not D.FOREIGN.search(t) or not FOREIGN_OP.search(t):
+    if not t or not FOREIGN_OP.search(t):
         return False
-    try:
-        if D.egypt_subject(t):
-            return False
-        if D.GEO_EG.search(t):
-            return False
-    except Exception:
-        pass
-    return True
+    if eg_core(t):
+        return False
+    # فاعل أو مكان أجنبي صريح: بيمنع «قوات الأمن تغلق طريقًا» من إنها تروح عالمي
+    return bool(D.FOREIGN.search(t) or FOREIGN_ACTOR.search(t))
 
 
 def section_ok(sec, title):
@@ -405,7 +432,7 @@ def live_wire(now):
             if sec in _LOCAL_SECS and foreign_op(en['title']):
                 sec = 'alami'
             # الخارجي الذي لم ينتمِ لقسم آخر يذهب إلى عالمي، لا إلى الأخبار العامة
-            if sec == 'akhbar' and D.FOREIGN.search(en['title'] or ''):
+            if sec == 'akhbar' and D.FOREIGN.search(en['title'] or '') and not eg_core(en['title']):
                 sec = 'alami'
             # عنوان فيه كلمة فن حقيقية لا يبقى في «أخبار» العامة (main 17 Dec 01:46)
             if sec == 'akhbar' and SEC_TERM.get('fan') is not None and SEC_TERM['fan'].search(en['title'] or ''):
