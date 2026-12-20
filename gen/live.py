@@ -557,13 +557,13 @@ def _row(m, now, linked):
     if st in ('ft', 'postponed', 'cancelled', 'awarded', 'started') or _is_live(st):
         if sc.get('home') is not None and sc.get('away') is not None:
             score = '<span class="lv-sc">%s – %s</span>' % (ar_num(sc['home']), ar_num(sc['away']))
+        _has_num = sc.get('home') is not None and sc.get('away') is not None
+        if st == 'ft' and not _has_num:
+            # «انتهت» ادّعاء لماتش مفيش له نتيجة مسجّلة — نقول الحقيقة (main 21/12 00:34)
+            lab = 'لسه بلا نتيجة'
         if lab:
             _cls = 'lv-rc-live' if _is_live(st) else 'lv-rc-time'
             score = '<span class="%s">%s</span>' % (_cls, e(lab)) + score
-        _has_num = sc.get('home') is not None and sc.get('away') is not None
-        if st == 'ft' and not _has_num:
-            # النتيجة مش معلومة وقت البناء: بنقول للزائر إنها بتتحدّث، مش بنسيب خانة فاضية (main 20/12 13:48)
-            score += '<span class="lv-rc-time">النتيجة تُحدّث</span>'
         if st == 'started' and not sc.get('home'):
             pass
     venue = (m.get('venue') or '').strip()
