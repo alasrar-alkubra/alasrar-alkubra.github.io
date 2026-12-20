@@ -1059,3 +1059,45 @@ finally:
                           % (len(_rows9), len(_done9), len(_log9) - len(_done9)))
     except Exception as _e9:
         _sys.stderr.write('duplicate pass skipped: %r\n' % (_e9,))
+
+
+# ===== حارس الفريم المصري على الواجهة (main 20/12 06:46) =====
+# التمريرات جوه 17-build بتشتغل على صفوف البيانات، لكن كارت الرئيسية ممكن ياخد
+# صورته من مسار تاني بعدها (front_image / الهيرو). الفحص هنا على HTML المنشور
+# نفسه: العنوان والقسم معانا، فأي فريم مصري على خبر مش مصري بيتبدل بصورة غير مصرية.
+try:
+    import re as _re2
+    _home2 = _os.path.join('docs', 'index.html')
+    _txt2 = open(_home2, encoding='utf-8').read()
+    _egre = _re2.compile(r'/assets/fallback/neutral-eg-[A-Za-z0-9_.-]+\.(?:jpg|jpeg|png|webp)')
+    _pool2 = []
+    try:
+        _fbdir = _os.path.join('assets', 'fallback')
+        _bad2 = ('neutral-eg-', 'egypt', 'cairo', 'giza', 'alexandria', 'nile', 'suez', 'banha', 'aswan', 'luxor')
+        _pool2 = ['/assets/fallback/' + _n for _n in sorted(_os.listdir(_fbdir))
+                  if _n.lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))
+                  and not any(_b in _n.lower() for _b in _bad2)]
+    except OSError:
+        _pool2 = []
+    _fixed2 = 0
+    if _pool2:
+        _arts2 = _re2.findall(r'<article\b.*?</article>', _txt2, _re2.S)
+        for _a2 in _arts2:
+            if not _egre.search(_a2):
+                continue
+            _flat2 = _re2.sub(r'<[^>]+>', ' ', _a2)
+            if any(_w2 in _flat2 for _w2 in ('مصر', 'القاهرة', 'الإسكندرية', 'الجيزة', 'المصري')):
+                continue
+            _new2 = _egre.sub(_pool2[_fixed2 % len(_pool2)], _a2)
+            _txt2 = _txt2.replace(_a2, _new2, 1)
+            _fixed2 += 1
+        if _fixed2:
+            open(_home2, 'w', encoding='utf-8').write(_txt2)
+    _sys.stderr.write('front egyptian-frame fix: %d card(s), pool %d\n' % (_fixed2, len(_pool2)))
+    try:
+        with open(_os.path.join('docs', 'eg-frames.log'), 'a', encoding='utf-8') as _fh2:
+            _fh2.write('front-pass fixed=%d pool=%d\n' % (_fixed2, len(_pool2)))
+    except OSError:
+        pass
+except Exception as _e2b:
+    _sys.stderr.write('front egyptian-frame fix skipped: %r\n' % (_e2b,))
