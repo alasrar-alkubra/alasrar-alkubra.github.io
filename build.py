@@ -727,9 +727,13 @@ finally:
         _r = _os.path.join('docs', 'robots.txt')
         if _os.path.exists(_r):
             _t = open(_r, encoding='utf-8').read()
-            if 'sitemap_index.xml' not in _t:
-                _line = 'Sitemap: ' + _BASE + '/sitemap_index.xml\n'
-                _t = _t.replace('\nSitemap:', '\n' + _line + 'Sitemap:')
+            # سطر خريطة واحد بس في robots (main 20/12 18:03): الإعلان عن خريطتين مع بعض
+            # بيلخبط Search Console. بنستبدل سطر /sitemap.xml بسطر الـindex — الملفين
+            # الاتنين بيفضلوا موجودين ومخدومين، بس اللي بيتعلن واحد.
+            _idx = 'Sitemap: ' + _BASE + '/sitemap_index.xml'
+            _old = 'Sitemap: ' + _BASE + '/sitemap.xml'
+            if _idx not in _t:
+                _t = _t.replace(_old, _idx)
                 open(_r, 'w', encoding='utf-8').write(_t)
     # بوابة الصور (main 19/12 03:50): ممنوع أي صفحة تتنشر بمسار صورة مش موجود.
     try:
