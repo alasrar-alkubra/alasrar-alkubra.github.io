@@ -1,0 +1,60 @@
+name: indexnow
+# بينج IndexNow (main 20/12 18:00): بيبلّغ Bing/Yandex بالروابط اللي اتغيّرت بعد كل بناء
+# ناجح، بدل ما نستنى جدولهم. المفتاح علني ومكانه docs/<key>.txt وبيتحفظ من حلقة
+# الاستعادة في refresh.yml (البناء بيمسح docs/ كل مرة).
+on:
+  workflow_run:
+    workflows: ["refresh"]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+jobs:
+  ping:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Build the URL list from the sitemap
+        run: |
+          set -euo pipefail
+          KEY=59fdde46684610cef654b47dc2504f19
+          test -f "docs/$KEY.txt" || { echo "::error::key file docs/$KEY.txt missing"; exit 1; }
+          KEY="$KEY" python3 - <<'PY' > urls.json
+          import json, os, re, datetime
+          key = os.environ['KEY']
+          txt = open('docs/sitemap.xml', encoding='utf-8').read()
+          pairs = re.findall(r'<loc>(.*?)</loc><lastmod>(.*?)</lastmod>', txt)
+          now = datetime.datetime.now(datetime.timezone.utc)
+          urls = []
+          for loc, lm in pairs:
+              try:
+                  d = datetime.datetime.fromisoformat(lm)
+              except ValueError:
+                  continue
+              if d.tzinfo is None:
+                  d = d.replace(tzinfo=datetime.timezone.utc)
+              if (now - d).total_seconds() <= 6 * 3600:
+                  urls.append(loc)
+          urls = urls[:200]
+          print(json.dumps({'host': 'alasrar-alkubra.github.io', 'key': key,
+                            'keyLocation': 'https://alasrar-alkubra.github.io/%s.txt' % key,
+                            'urlList': urls}, ensure_ascii=False))
+          PY
+          count=$(python3 -c "import json;print(len(json.load(open('urls.json'))['urlList']))")
+          echo "urls: $count"
+      - name: Ping IndexNow
+        run: |
+          set -euo pipefail
+          count=$(python3 -c "import json;print(len(json.load(open('urls.json'))['urlList']))")
+          if [ "$count" = "0" ]; then echo "no URLs changed in the last 6h; nothing to ping"; exit 0; fi
+          code=$(curl -sS -m 30 -o resp.txt -w '%{http_code}' -X POST             -H 'Content-Type: application/json; charset=utf-8'             --data-binary @urls.json https://api.indexnow.org/indexnow) || code=000
+          echo "indexnow http $code for $count urls"
+          head -c 500 resp.txt || true
+          case "$code" in 200|202) ;; *) echo "::error::IndexNow rejected the submission (http $code)"; exit 1 ;; esac
