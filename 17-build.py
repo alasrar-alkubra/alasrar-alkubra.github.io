@@ -1920,6 +1920,36 @@ SEC_FRAME_SEC = {'riyada': ['sport'], 'siyasa': ['politics'], 'arabi': ['politic
                  'tarikh': ['heritage', 'religion'], 'sihha': ['cities'], 'akhbar': ['cities']}
 
 
+def fix_eg_frames(seq):
+    """آخر تمريرة على كل صف: أي فريم مصري على خبر مش مصري يتبدل بفريم غير مصري
+    (main 20/12 06:46). الحراسة في الاختيار مش كفاية — فيه أكتر من مسار بيحط صورة،
+    والتمريرة دي بتقفل الطريق على كلهم."""
+    try:
+        _pool = [f for f in fb_matcher().frames
+                 if not frame_is_eg(f)
+                 and str(f.get('file') or '').lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))
+                 and str(f.get('kind') or '') not in ('frame', 'drawing', 'icon')]
+    except Exception:
+        _pool = []
+    if not _pool:
+        return
+    n = 0
+    for it in seq:
+        try:
+            if story_is_eg(it):
+                continue
+            _im = str(it.get('image') or '')
+            if not _im.startswith('/assets/fallback/') or not frame_is_eg({'file': _im}):
+                continue
+            _pick = _pool[n % len(_pool)]
+            it['image'] = '/assets/fallback/' + os.path.basename(str(_pick.get('file') or ''))
+            it['img_caption'] = 'صورة تعبيرية'
+            n += 1
+        except Exception:
+            continue
+    print('egyptian frames moved off non-egyptian stories: %d' % n, file=sys.stderr)
+
+
 def demote_drawing_cards(seq):
     """الرسمة التوضيحية تفضل صورة الصفحة، مش صورة الكارت (قرار المالك 18/12 20:28).
 
@@ -3380,6 +3410,7 @@ def main():
     print('hidden (no real photo): %d of %d rows' % (len(_nophoto), len(items)), file=sys.stderr)
     apply_source_photos(items + older)
     demote_drawing_cards(items + older)
+    fix_eg_frames(items + older)
     _linked = [it for it in items if it.get('edited') and _has_page(it) and _real_photo(it)]
     shown = _linked or [it for it in items if it.get('edited') and _real_photo(it)] \
         or [it for it in items if _real_photo(it)] or list(items)
