@@ -379,6 +379,22 @@ jobs:
           python3 "$validate"
           git config user.name 'alasrar-alkubra'
           git config user.email 'alasrar-alkubra@users.noreply.github.com'
+          # استرجاع ملفات docs اللي البناء شايفها محذوفة (main 20/12 16:28): بناء بدأ قبل
+          # ما ملف جديد يتضاف بيكوميت حذفه، لأن git add بيسجّل الحذف كمان. بنرجّع كل حاجة
+          # ما عدا اللي مسجّلة في docs/_deleted.txt (حذف مقصود) — والقائمة بيكتبها البناء.
+          : > docs/_restored.log
+          git ls-files --deleted -z -- docs | while IFS= read -r -d '' f; do
+            rel="${f#docs/}"
+            case "$rel" in _restored.log|_deleted.txt) continue ;; esac
+            if [ -f docs/_deleted.txt ] && grep -qF -- "$rel |" docs/_deleted.txt; then
+              echo "kept deleted: $f"
+              continue
+            fi
+            if git checkout -- "$f"; then
+              printf '%s | restored\n' "$f" >> docs/_restored.log
+              echo "restored: $f"
+            fi
+          done || true
           git add -- docs content/published-index.json content/page-first-seen.json
           if git diff --cached --quiet -- docs; then
             echo 'docs unchanged'
