@@ -15,7 +15,9 @@ try:
     _orig_pub_html = _R.pub_time_html
 
     def _pub_html_fixed(it, svg):
-        _pub = it.get('published_at')
+        # أول ظهور فعلي أولًا (main 20/12 17:52): صف التوقيع كان بيطبع وقت المصدر،
+        # وده يخالف القاعدة إن المعروض = أول ظهور. وقت المصدر بيتكتب في جسم الصفحة.
+        _pub = it.get('first_seen') or it.get('published_at')
         _d = None
         if _pub:
             try:
