@@ -723,6 +723,7 @@ def main():
     log_lines = []
     _HOST403 = {}
     _SMALL = {}
+    _OK = {}
     # صورة اتقبلت قبل كده لخبر تاني = مش صورة الخبر ده (main 20/12 12:33)
     _USED = {}
     for _s, _p in (prov.get('photos') or {}).items():
@@ -770,7 +771,7 @@ def main():
         if any(host0 == d or host0.endswith('.' + d) for d in SKIP_HOSTS):
             log_lines.append('%s | %s | - | - | - | - | skipped: dead source (%s)' % (slug, url, host0))
             continue
-        if _SMALL.get(host0, 0) >= 12:
+        if _SMALL.get(host0, 0) >= 20 and not _OK.get(host0):
             log_lines.append('%s | %s | - | - | - | - | skipped: host served only small images (%s)' % (slug, url, host0))
             continue
         if _HOST403.get(host0, 0) >= 2:
@@ -891,6 +892,7 @@ def main():
         rel = '/assets/news/' + slug + '.jpg'
         credit = 'الصورة: ' + credit_for(cand, url)
         _USED[cand] = slug
+        _OK[host0] = _OK.get(host0, 0) + 1
         cards['cards'][slug] = {'image': rel, 'thumb': rel, 'file': slug + '.jpg',
                                 'credit': credit, 'note': 'source photo'}
         prov['photos'][slug] = {'page': url, 'image': cand, 'alt': alt,
