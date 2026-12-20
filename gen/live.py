@@ -435,7 +435,8 @@ def _guard(ms, doc_updated, now):
     out = []
     for m in ms:
         m = dict(m)
-        ko = _dt(m.get('kickoff'))
+        # صف من غير وقت انطلاق: نستعمل التاريخ المكتوب في الصف عشان نافذة الـ٤٨ ساعة تشتغل عليه (main 20/12 20:25)
+        ko = _dt(m.get('kickoff')) or _dt(m.get('date'))
         st = str(m.get('status') or 'scheduled').strip().lower()
         mins = ((now - ko).total_seconds() / 60.0) if ko else None
         if mins is not None and mins > MAX_AGE_MIN:
