@@ -60,7 +60,7 @@ PROV = os.path.join(ROOT, 'content', 'photo-sources.json')
 LOG = os.path.join(ROOT, 'content', 'photo-source.log')
 
 MIN_W, MIN_H = 1200, 675      # صفحة الخبر والخبر الرئيسي
-CARD_W, CARD_H = 600, 338      # كارت: أقل عرض مقبول ٦٠٠ (main 19/12 20:54 — elbalad سقفه ٦٠٠)
+CARD_W, CARD_H = 800, 450      # كارت: أرضية ٨٠٠×٤٥٠ (main 20/12 06:46). أقل من كده مرفوض
 OUT_W, OUT_H = 1200, 675
 MAX_BYTES = 180 * 1024
 UA = ('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 '
