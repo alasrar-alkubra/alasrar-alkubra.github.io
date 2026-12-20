@@ -496,6 +496,11 @@ def build_priority(root=None):
     return order
 
 
+def _inv(s):
+    """ترتيب تنازلي بالوقت مع نص فاضي في الآخر."""
+    return tuple(-ord(ch) for ch in str(s or '')) if s else (0,)
+
+
 def main():
     limit = 20
     budget = 150
@@ -534,6 +539,16 @@ def main():
     if EXTRA:
         print('desk source urls: %d' % len(EXTRA))
     _order = build_priority()
+    # فلتر النشر قبل الجلب (main 20/12 09:03): ٦٢٪ من المحاولات كانت على سلَغات مش منشورة.
+    # المجموعة بتتبني مرة واحدة من صفحات الموقع المنشورة، والشرط بيسبق أي طلب شبكة.
+    _PUB = set()
+    _nd = os.path.join(ROOT, 'docs', 'news')
+    try:
+        _PUB = set(_d for _d in os.listdir(_nd)
+                   if os.path.exists(os.path.join(_nd, _d, 'index.html')))
+    except OSError:
+        _PUB = set()
+    print('published slugs on disk: %d' % len(_PUB))
     _idx = {}
     _i0 = 0
     for _s in EXTRA:
@@ -550,10 +565,17 @@ def main():
         if _s not in _have:
             rows.append({'slug': _s, 'url': _u, 'title': ''})
     if PRIORITY:
+        def _when(r):
+            for k in ('dt', 'published_at', 'time', 'date'):
+                v = str((r or {}).get(k) or '')
+                if len(v) >= 10:
+                    return v[:19]
+            return ''
         def _rank(r):
             slug = str((r or {}).get('slug') or '').strip()
             have = bool(cards['cards'].get(slug)) and os.path.exists(os.path.join(NEWS_DIR, slug + '.jpg'))
-            return (0 if slug in PRIORITY else 1, 0 if not have else 1, _idx.get(slug, 10 ** 6))
+            # الأحدث أولًا (main 20/12 09:03)، وبعدين المنشور، وبعدين اللي لسه بلا صورة
+            return (0 if slug in _PUB else 1, 0 if not have else 1, _inv(_when(r)), _idx.get(slug, 10 ** 6))
         try:
             rows = sorted(rows, key=_rank)
         except Exception:
@@ -563,6 +585,7 @@ def main():
     print('pending edition slugs: %d' % len(PENDING))
     done = tried = 0
     log_lines = []
+    _HOST403 = {}
     _t0 = time.monotonic()
     for row in rows:
         if done >= limit:
@@ -587,8 +610,7 @@ def main():
             continue
         # صور لسلَغات مش منشورة بتضيع: البناء بيرسم صفحات لمجموعة أصغر من الواير
         # (main 19/12 14:48: 20 صورة مقبولة وصفر منها على صفحة منشورة).
-        if (not os.path.exists(os.path.join(ROOT, 'docs', 'news', slug, 'index.html'))
-                and slug not in PENDING and slug not in PRIORITY):
+        if slug not in _PUB and slug not in PENDING and slug not in PRIORITY:
             log_lines.append('%s | %s | - | - | - | - | skipped: no published page' % (slug, url))
             continue
         if slug in SKIP_SLUGS:
@@ -602,6 +624,9 @@ def main():
             continue
         if any(host0 == d or host0.endswith('.' + d) for d in SKIP_HOSTS):
             log_lines.append('%s | %s | - | - | - | - | skipped: dead source (%s)' % (slug, url, host0))
+            continue
+        if _HOST403.get(host0, 0) >= 2:
+            log_lines.append('%s | %s | - | - | - | - | skipped: host refused twice (%s)' % (slug, url, host0))
             continue
         tried += 1
         reason = ''
@@ -651,6 +676,8 @@ def main():
         except urllib.error.HTTPError as exc:
             # 403/429 = حجب، مش مصدر ميت (main 19/12 20:00)
             reason = ('blocked: %s' % exc.code) if exc.code in (403, 429, 503) else ('http %s' % exc.code)
+            if exc.code == 403:
+                _HOST403[host0] = _HOST403.get(host0, 0) + 1
         except Exception as exc:
             reason = reason or str(exc)[:80]
         if not picked:
@@ -672,6 +699,34 @@ def main():
             slug, url, cand, credit_for(cand, url), prov['photos'][slug]['fetched'], w, h, credit,
             cand_src, ' [caption-match]' if cap_hit else ''))
         done += 1
+    # صور جاهزة على الديسك ومش موصولة بالكارت (main 20/12 09:03): التصدير بيتكتب
+    # من الملفات الموجودة فعلًا، والسلَغ المنشور بس، والكريدت من السجل أو اسم الموقع.
+    _wired = 0
+    try:
+        _files = sorted(os.listdir(NEWS_DIR))
+    except OSError:
+        _files = []
+    for _fn in _files:
+        if not _fn.lower().endswith('.jpg'):
+            continue
+        _s = _fn[:-4]
+        if _s in cards['cards'] or _s not in _PUB:
+            continue
+        _rel = '/assets/news/' + _fn
+        _p = prov['photos'].get(_s) or {}
+        _credit = str(_p.get('credit') or '')
+        if not _credit:
+            _u = str(_p.get('page') or '')
+            _h = urllib.parse.urlparse(_u).netloc.lower().replace('www.', '') if _u else ''
+            _nm = SITES.get(_h) or next((v for k, v in SITES.items() if _h and _h.endswith(k)), '')
+            _credit = ('الصورة: ' + _nm) if _nm else 'صورة تعبيرية'
+        cards['cards'][_s] = {'image': _rel, 'thumb': _rel, 'file': _fn,
+                              'credit': _credit, 'note': 'wired from disk'}
+        _wired += 1
+    if _wired:
+        print('wired %d ready files from disk' % _wired)
+        log_lines.append('- | - | - | - | - | - | wired: %d ready files' % _wired)
+
     # مدخلات كاذبة: صورة مسجّلة والملف مش موجود — تتشال (main 19/12 19:17)
     _dropped = []
     for _slug in list(cards['cards'].keys()):
