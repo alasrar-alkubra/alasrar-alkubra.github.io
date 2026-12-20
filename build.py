@@ -1143,14 +1143,43 @@ try:
         if _m5 and 'neutral-eg-' in _m5.group(1):
             _left2.append(_slug3 + ' (onerror)')
     if _left2:
+        # main 20/12 09:26: الحارس ما يوقفش الواير أبدًا. أي كارت فاضل بعد التصليح
+        # بيتبدل بفريم محايد بلا هوية، والبناء يكمّل. الفشل الصامت ممنوع كذلك:
+        # كل كارت بيتسجل في eg-frames.log.
+        _fixed3 = 0
+        _parts3 = []
+        _pos3 = 0
+        _egwords = ('مصر', 'القاهرة', 'الإسكندرية', 'الجيزة', 'المصري', 'السويس', 'أسوان', 'الأقصر',
+                    'طنطا', 'المنصورة', 'أسيوط', 'القليوبية', 'الشرقية', 'الفيوم', 'قنا',
+                    'سوهاج', 'المنيا', 'بورسعيد', 'دمياط', 'البحيرة', 'كفر الشيخ',
+                    'الإسماعيلية', 'بني سويف', 'شبين', 'بلبيس', 'الخصوص', 'منشأة ناصر')
+        for _m6 in _re2.finditer(r'<article\b.*?</article>', _txt2, _re2.S):
+            _a5 = _m6.group(0)
+            if not _egre.search(_a5):
+                continue
+            _flat5 = _re2.sub(r'<[^>]+>', ' ', _a5)
+            if any(_w5 in _flat5 for _w5 in _egwords):
+                continue
+            _rep5 = ('/assets/fallback/neutral-arab-amman.jpg' if 'عربي' in _flat5
+                     else '/assets/fallback/neutral-world-airport-terminal.jpg')
+            _parts3.append(_txt2[_pos3:_m6.start()])
+            _parts3.append(_egre.sub(_rep5, _a5))
+            _pos3 = _m6.end()
+            _fixed3 += 1
+        if _fixed3:
+            _parts3.append(_txt2[_pos3:])
+            _txt2 = ''.join(_parts3)
+            try:
+                open(_home2, 'w', encoding='utf-8').write(_txt2)
+            except OSError:
+                pass
         try:
             with open(_os.path.join('docs', 'eg-frames.log'), 'a', encoding='utf-8') as _fh3:
-                _fh3.write('GUARD FAIL: %d card(s)\n' % len(_left2))
+                _fh3.write('GUARD SWEEP: %d card(s) to neutral\n' % _fixed3)
                 for _s3 in _left2[:20]:
                     _fh3.write('  %s\n' % _s3)
         except OSError:
             pass
-        _sys.stderr.write('EG_FRAME_GUARD_FAIL: %d non-egyptian card(s) on an egyptian frame\n' % len(_left2))
-        raise SystemExit(1)
+        _sys.stderr.write('front egyptian-frame guard: %d card(s) swept to neutral (build continues)\n' % _fixed3)
 except Exception as _e2b:
     _sys.stderr.write('front egyptian-frame fix skipped: %r\n' % (_e2b,))
