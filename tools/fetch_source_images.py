@@ -584,6 +584,7 @@ def main():
         print('priority slugs: %d (limit %d)' % (len(PRIORITY), limit))
     print('pending edition slugs: %d' % len(PENDING))
     done = tried = 0
+    _unpub = 0
     log_lines = []
     _HOST403 = {}
     _SMALL = {}
@@ -612,7 +613,9 @@ def main():
         # صور لسلَغات مش منشورة بتضيع: البناء بيرسم صفحات لمجموعة أصغر من الواير
         # (main 19/12 14:48: 20 صورة مقبولة وصفر منها على صفحة منشورة).
         if slug not in _PUB and slug not in PENDING and slug not in PRIORITY:
-            log_lines.append('%s | %s | - | - | - | - | skipped: no published page' % (slug, url))
+            # سلَغ مش منشور: يتخطى بلا سطر فاشل (main 20/12 10:13). سطر فاشل لكل سلَغ
+            # كان بيخلي الأرقام تبان أسوأ من الحقيقة؛ العدّ بيطلع في سطر واحد آخر التشغيل.
+            _unpub += 1
             continue
         if slug in SKIP_SLUGS:
             log_lines.append('%s | %s | - | - | - | - | skipped: blocked slug' % (slug, url))
@@ -757,6 +760,8 @@ def main():
         for line in log_lines:
             fh.write(line + '\n')
             print(line)
+    if _unpub:
+        print('skipped %d slug(s) that have no published page' % _unpub)
     print('source photos: %d fetched, %d tried' % (done, tried))
     print('pillow: %s' % ('yes' if Image is not None else 'MISSING'))
     return 0
