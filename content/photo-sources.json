@@ -699,11 +699,13 @@
   },
   "aljryda-alrsmya-tnshr-qrar-zyada-ras-mal-alshrka-alaama-llbt-de48": {
    "page": "https://www.cairo24.com/2548731",
-   "image": "https://cdn.cairo24.com/UploadCache/libfiles/194/4/1200x675o/897.webp",
-   "alt": "الجريدة الرسمية",
-   "fetched": "2026-12-19",
-   "resolution": "1200x675",
-   "credit": "الصورة: القاهرة ٢٤"
+   "image": "https://www.cairo24.com/sl.png",
+   "alt": "cairo snake and ladder",
+   "fetched": "2026-12-20",
+   "resolution": "640x360",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "img",
+   "match": "alt/title"
   },
   "albrlman-alawrwby-yoyd-trshyh-alasbany-dy-kws-lreasa-albnk-a-89c4": {
    "page": "https://aawsat.com/node/5352993",
@@ -4692,6 +4694,446 @@
    "credit": "الصورة: البلد",
    "from": "jsonld",
    "match": "caption"
+  },
+  "zaym-kwrya-alshmalya-yhdd-twjhat-bladh-alsyasya-khlal-ajtmaa-30d2": {
+   "page": "https://aawsat.com/node/5354744",
+   "image": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1918707.jpeg.webp?VersionId=W7NkWmmwXaKFdgodtIvtuw9OajlbRgEp",
+   "alt": "كيم جونغ أون خلال الاجتماع العام الموسع الثالث للجنة المركزية التاسعة لحزب العمال الكوري الحاكم (ا.ف.ب)",
+   "fetched": "2026-12-20",
+   "resolution": "1200x1333",
+   "credit": "الصورة: الشرق الأوسط",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "rwbyw-tqdm-fy-msaay-alslam-byn-asraeyl-wlbnan-waltnfydh-yhta-8410": {
+   "page": "https://www.elbalad.news/7223776",
+   "image": "https://media.elbalad.news/2026/12/large/8351016650636202612091131273127.jpg",
+   "alt": "روبيو",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "asaar-srf-alamlat-alarbya-walajnbya-amam-aljnyh-alywm-alahd-e569": {
+   "page": "https://www.cairo24.com/2550515",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/190/6/800x450o/243.webp",
+   "alt": "العملات العربية والأجنبية",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "altdkhm-albrytany-ystqr-and-3-6-fy-nwfmbr-khlafa-lltwqaat-aee8": {
+   "page": "https://aawsat.com/node/5353264",
+   "image": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1914384.jpeg.webp?VersionId=kuNAi664afueRgEoKkM70bYq8H_.AgWq",
+   "alt": "امرأة تحمل مشترياتها أمام كشك لبيع الفاكهة والخضراوات في لندن (رويترز)",
+   "fetched": "2026-12-20",
+   "resolution": "1080x720",
+   "credit": "الصورة: الشرق الأوسط",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "aljryda-alrsmya-wzara-alastthmar-tfrd-rsm-sadr-10-alaf-jnyh-b354": {
+   "page": "https://www.cairo24.com/2548737",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/198/5/800x450o/973.webp",
+   "alt": "وزير الاستثمار محمد",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "5-ayam-aml-wtzlm-alshtb-khlal-60-ywma-alastthmar-tadl-qwaad-a129": {
+   "page": "https://www.cairo24.com/2548741",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/191/4/800x450o/661.webp",
+   "alt": "وزير الاستثمار محمد",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "wzyr-alnql-yhdd-hmwlat-wabaad-alshahnat-ala-altrq-alaama-ths-0961": {
+   "page": "https://www.cairo24.com/2548776",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/197/4/800x450o/502.webp",
+   "alt": "وزير النقل",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "alnmsa-thsl-ala-tmwyl-awrwby-b400-mlywn-ywrw-lansha-16-mhta-30e4": {
+   "page": "https://www.elbalad.news/7219616",
+   "image": "https://media.elbalad.news/2026/12/large/835101665063620261216121805185.jpg",
+   "alt": "النمسا تحصل على تمويل أوروبي بـ400 مليون يورو لإنشاء 16 محطة لطاقة الرياح",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "tbato-mfaje-lnmw-alqtaa-alkhas-albrytany-qbyl-qrar-bnk-anjlt-03c0": {
+   "page": "https://www.elbalad.news/7219720",
+   "image": "https://www.elbalad.news/images/onerror/Large600x338.jpg",
+   "alt": "تباطؤ مفاجئ لنمو القطاع الخاص البريطاني قبيل قرار بنك إنجلترا المرتقب بشأن الفائدة",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: البلد",
+   "from": "img",
+   "match": "caption"
+  },
+  "knda-walbrazyl-talnan-bd-mfawdat-labram-atfaqya-tjara-thnaey-d1a1": {
+   "page": "https://www.elbalad.news/7219721",
+   "image": "https://media.elbalad.news/2026/12/large/835101665063620261216014205425.jpg",
+   "alt": "كندا والبرازيل تعلنان بدء مفاوضات لإبرام اتفاقية تجارة ثنائية لتعزيز التبادل التجاري والاستثمارات",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "aldam-alnqdy-alslay-yqtrb-mn-alttbyq-altmwyn-tkshf-tqsym-alm-342b": {
+   "page": "https://www.elbalad.news/7219370",
+   "image": "https://media.elbalad.news/2026/12/large/1809754358455202612151040584058.jpg",
+   "alt": "التموين: لن يقل ما يحصل عليه المواطن حاليا في منظومة السلع التموينية عند التحول للدعم النقدي",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "img",
+   "match": "caption"
+  },
+  "almrkzy-alandwnysy-yrfa-asaar-alfaeda-llshhr-althany-ala-alt-ec95": {
+   "page": "https://www.elbalad.news/7219775",
+   "image": "https://media.elbalad.news/2026/12/large/8351016650636202612160221182118.jpg",
+   "alt": "المركزي الإندونيسي يرفع أسعار الفائدة للشهر الثاني على التوالي دفاعا عن الروبية",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "washntn-tjdd-dam-alarjntyn-b20-mlyar-dwlar-walnqd-aldwly-ysr-56b2": {
+   "page": "https://aawsat.com/node/5353206",
+   "image": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1914294.jpeg.webp?VersionId=JHAmHWadUjKMEXrRejcpXQfOVbj83kd0",
+   "alt": "وزير الخارجية الأرجنتيني بابلو كيرنو يتحدث إلى الرئيس الأرجنتيني خافيير ميلي، خلال مشاركتهما في الجلسة العامة الثانية ضمن قمة قادة مجموعة العشرين (أ.ف.ب)",
+   "fetched": "2026-12-20",
+   "resolution": "1200x800",
+   "credit": "الصورة: الشرق الأوسط",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "mqatlat-wmsyrat-mttwra-aytalya-tkhtt-lshra-aslha-bakthr-mn-4-5d1f": {
+   "page": "https://www.cairo24.com/2548350",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/144/3/800x450o/379.webp",
+   "alt": "جورجيا ميلوني رئيسة",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "rwsya-thzr-ala-ghyr-almntjyn-tsdyr-ghaz-alnft-almsal-9e49": {
+   "page": "https://www.aa.com.tr/ar/%D8%AF%D9%88%D9%84%D9%8A/%D8%B1%D9%88%D8%B3%D9%8A%D8%A7-%D8%AA%D8%AD%D8%B8%D8%B1-%D8%B9%D9%84%D9%89-%D8%BA%D9%8A%D8%B1-%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D9%8A%D9%86-%D8%AA%D8%B5%D8%AF%D9%8A%D8%B1-%D8%BA%D8%A7%D8%B2-%D8%A7%D9%84%D9%86%D9%81%D8%B7-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%84/4159795",
+   "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/15/thumbs_b_c_8d916cf1fd301d559e8847d05bfa0457.jpg",
+   "alt": "Content media",
+   "fetched": "2026-12-20",
+   "resolution": "864x486",
+   "credit": "الصورة: الأناضول",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "aqtsad-alsyn-yfqd-alzkhm-tzamna-ma-lqa-shy-wtrmb-c5a6": {
+   "page": "https://aawsat.com/node/5352918",
+   "image": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1913317.jpeg.webp?VersionId=8Y0Kigm6gDj6wgpUB5ertLKOt4Gf2rmW",
+   "alt": "رجل يلعب بطيارة ورقية في العاصمة الصينية بكين (إ.ب.أ)",
+   "fetched": "2026-12-20",
+   "resolution": "1200x800",
+   "credit": "الصورة: الشرق الأوسط",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "albnk-aldwly-120-mlyar-dwlar-tnfq-snwya-lshra-almyah-mn-alba-ddc7": {
+   "page": "https://www.cairo24.com/2548179",
+   "image": "https://www.cairo24.com/sl.png",
+   "alt": "cairo snake and ladder",
+   "fetched": "2026-12-20",
+   "resolution": "640x360",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "img",
+   "match": "alt/title"
+  },
+  "andwnysya-tdrs-rfa-asaar-alwqwd-ma-tdkhm-fatwra-aldam-lakthr-0452": {
+   "page": "https://www.elbalad.news/7218206",
+   "image": "https://media.elbalad.news/2026/12/large/8351016650636202612151116211621.jpg",
+   "alt": "إندونيسيا تدرس رفع أسعار الوقود مع تضخم فاتورة الدعم لأكثر من 25 مليار دولار",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "tmwyl-bfaeda-14-tfasyl-mbadra-shms-alsnaaa-ltrkyb-mhtat-taqa-d795": {
+   "page": "https://www.cairo24.com/2548141",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/198/8/800x450o/271.webp",
+   "alt": "خلال اللقاء",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "altdkhm-alsawdy-ystqr-and-1-7-khlal-nwfmbr-06e9": {
+   "page": "https://aawsat.com/node/5352800",
+   "image": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1913170.jpeg.webp?VersionId=kl9dAW9axfWRyAJhs0L7W8rWYnd77W38",
+   "alt": "زوار يتصفحون الكتب في معرض الرياض الدولي للكتاب المقام في جامعة الملك سعود تحت شعار «الرياض تقرأ» (أ.ف.ب)",
+   "fetched": "2026-12-20",
+   "resolution": "1200x800",
+   "credit": "الصورة: الشرق الأوسط",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "alnft-ytraja-rghm-astmrar-almkhatr-ala-alamdadat-3a37": {
+   "page": "https://aawsat.com/node/5352765",
+   "image": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1913104.jpeg.webp?VersionId=hlFwPL8lYeZlnZQf3jL54.x095Sm4ekv",
+   "alt": "سفن في مضيق هرمز بالقرب من شاطئ بندر عباس في إيران (رويترز)",
+   "fetched": "2026-12-20",
+   "resolution": "1200x800",
+   "credit": "الصورة: الشرق الأوسط",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "albhrya-alayranya-andlaa-hryq-fy-naqla-nft-sadsa-shrq-mdyq-h-ded3": {
+   "page": "https://www.elbalad.news/7217556",
+   "image": "https://media.elbalad.news/2026/12/large/1828634639819202612140745204520.jpg",
+   "alt": "مضيق هرمز",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "asaar-alnft-tqtrb-mn-adna-mstwyatha-fy-4-ashhr-rghm-alartfaa-5bab": {
+   "page": "https://www.cairo24.com/2548073",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/184/3/800x450o/350.webp",
+   "alt": "النفط",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "tsrb-fy-kht-alanabyb-ywqf-sadrat-nft-krkwk-ala-jyhan-altrky-1a1b": {
+   "page": "https://www.elbalad.news/7217633",
+   "image": "https://media.elbalad.news/2026/12/large/1828634639819202612140844224422.jpg",
+   "alt": "شركة نفط كركوك شمال العراق",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "qrar-jdyd-lwzyr-altmwyn-btadyl-tklfa-tsnya-alkhbz-almdam-bal-f589": {
+   "page": "https://www.elbalad.news/7217602",
+   "image": "https://media.elbalad.news/2026/12/large/825993932275202612060338463846.jpg",
+   "alt": "الخبز",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "tarq-mtwly-tthbyt-asaar-alfaeda-alsynaryw-alaqrb-fy-ajtmaa-a-06e4": {
+   "page": "https://www.elbalad.news/7217526",
+   "image": "https://media.elbalad.news/2026/12/large/18311402968494202612130322582258.jpg",
+   "alt": "البنك المركزي المصري",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "traja-asaar-aldhhb-aalmya-ma-sawd-aldwlar-walawqya-tsjl-3666-4df5": {
+   "page": "https://www.cairo24.com/2547895",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/93/7/800x450o/591.webp",
+   "alt": "الذهب عالميا",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "shryf-farwq-trh-alskr-altmwyny-llmwatnyn-basaar-tql-bakthr-m-fb31": {
+   "page": "https://www.elbalad.news/7217245",
+   "image": "https://media.elbalad.news/2026/12/large/664428680582202612140351125112.jpg",
+   "alt": "وزير التموين خلال اجتماع زراعة النواب",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "akbr-bnk-fy-zymbabwy-yatzm-altwsa-aqlymya-aatbara-mn-2027-28b7": {
+   "page": "https://www.elbalad.news/7217167",
+   "image": "https://media.elbalad.news/2026/12/large/18241058786985202612140248304830.jpg",
+   "alt": "أكبر بنك في زيمبابوي",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "bsbb-mzahrat-ansar-hzb-allh-hakm-msrf-lbnan-yhdhr-mn-tathyr-1667": {
+   "page": "https://www.elbalad.news/7217072",
+   "image": "https://www.elbalad.news/images/onerror/Large600x338.jpg",
+   "alt": "مصرف لبنان",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: البلد",
+   "from": "img",
+   "match": "caption"
+  },
+  "ahmd-kjwk-nsthdf-mdaafa-alhyz-almaly-l4-8-trylywn-jnyh-bhlwl-56a1": {
+   "page": "https://www.elbalad.news/7216944",
+   "image": "https://media.elbalad.news/2026/12/large/7251109170172202612141153115311.jpg",
+   "alt": "وزير المالية",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "fytnam-taln-sfqat-tyran-bakthr-mn-26-mlyar-dwlar-qbyl-atfaq-c3b4": {
+   "page": "https://aawsat.com/node/5352389",
+   "image": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1912083.jpeg.webp?VersionId=WYTdqOjkPoUOCapjqZGK5hZpfdDNx9Y3",
+   "alt": "طائرة من طراز «بوينغ 777 إكس» خلال استعراض جوي في معرض دبي للطيران (رويترز)",
+   "fetched": "2026-12-20",
+   "resolution": "1200x800",
+   "credit": "الصورة: الشرق الأوسط",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "alnft-yrtd-mn-adna-mstwa-fy-4-ashhr-wst-tsaad-almkhatr-ala-a-483a": {
+   "page": "https://aawsat.com/node/5352379",
+   "image": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1912068.jpeg.webp?VersionId=fKamNFeOMt30yMAGdVXiY4l88chpRpBx",
+   "alt": "أسعار الوقود معروضة في محطة وقود في سيول، كوريا الجنوبية (إ.ب.أ)",
+   "fetched": "2026-12-20",
+   "resolution": "1200x800",
+   "credit": "الصورة: الشرق الأوسط",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "astadadat-mkthfa-lsrf-msaadat-tkafl-wkrama-an-shhr-dysmbr-bq-545b": {
+   "page": "https://www.elbalad.news/7216321",
+   "image": "https://media.elbalad.news/2026/12/large/6402101893998202612120553325332.jpg",
+   "alt": "موعد صرف معاش تكافل وكرامة ديسمبر 2026",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "img",
+   "match": "caption"
+  },
+  "almalya-artfaa-msrwfat-aldam-ala-174-1-mlyar-jnyh-fy-3-shhwr-ad71": {
+   "page": "https://www.elbalad.news/7215066",
+   "image": "https://media.elbalad.news/2024/10/large/971/6/522.jpg",
+   "alt": "وزارة المالية",
+   "fetched": "2026-12-20",
+   "resolution": "740x416",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "hsam-almndwh-ykshf-mfajat-malya-fy-alzmalk-672-mlywn-jnyh-aj-ce35": {
+   "page": "https://www.cairo24.com/2545804",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/170/8/800x450o/740.webp",
+   "alt": "حسام المندوه",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "alkhbz-almdam-thabt-walsla-altmwynya-dwn-tghyyr-rsael-tmana-30d4": {
+   "page": "https://www.elbalad.news/7215461",
+   "image": "https://www.elbalad.news/images/onerror/Large600x338.jpg",
+   "alt": "السلع التموينية",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: البلد",
+   "from": "img",
+   "match": "caption"
+  },
+  "albwrsa-ttraja-fy-msthl-taamlat-alahd-wras-almal-alswqy-ykhs-ef59": {
+   "page": "https://www.cairo24.com/2545869",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/193/0/800x450o/958.webp",
+   "alt": "البورصة المصرية",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "albwrsa-twqf-altdawl-ala-ashm-krstmark-lhyn-alafsah-an-msadr-1177": {
+   "page": "https://www.cairo24.com/2545874",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/196/8/800x450o/903.webp",
+   "alt": "أعمال المقاولات -",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "ttwrat-fy-khryta-altaqa-alaalmya-antaj-alsyn-mn-alnft-alskhr-48ba": {
+   "page": "https://www.cairo24.com/2545850",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/33/2/800x450o/766.webp",
+   "alt": "النفط الصخري",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "alrghyf-almdam-b20-qrsha-dwn-zyada-waltmwyn-tkshf-mwqf-alkhb-dd40": {
+   "page": "https://www.elbalad.news/7215472",
+   "image": "https://media.elbalad.news/2026/10/large/640210189399820261010070434434.jpg",
+   "alt": "الخبز",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "altmwyn-tqrr-zyada-mnafdh-mbadra-tkhfyd-alasaar-ala-600-mnfd-f69f": {
+   "page": "https://www.cairo24.com/2545966",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/192/9/800x450o/230.webp",
+   "alt": "وزير التموين",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "athamat-drybya-jdyda-tlahq-manshstr-syty-thqyq-ykshf-ahtmal-78d1": {
+   "page": "https://www.elbalad.news/7215796",
+   "image": "https://media.elbalad.news/2026/11/large/7051757668595202611211115401540.jpg",
+   "alt": "مانشستر سيتي",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "alardn-walyaban-ywqaan-atfaqya-mnha-bqyma-933-alf-dwlar-llhd-0857": {
+   "page": "https://www.elbalad.news/7216532",
+   "image": "https://media.elbalad.news/2026/12/large/18241058786985202612131130363036.jpg",
+   "alt": "اتفاقية منحة",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "alt/title"
   }
  }
 }
