@@ -560,14 +560,12 @@
    "venue": "ستاد القاهرة الدولي",
    "channel": "لم يُعلن",
    "status": "ft",
-   "score": {
-    "home": 3,
-    "away": 1
-   },
+   "score": {"home": 3, "away": 1},
+   "source": "القاهرة ٢٤ — https://www.cairo24.com/2551075",
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T20:02:00+02:00",
+   "updated": "2026-12-20T20:32:00+02:00",
    "page": true,
    "feature": true,
    "minute": 90,
@@ -582,15 +580,13 @@
    "kickoff": "2026-12-19T18:00:00+02:00",
    "venue": "الملعب الأولمبي حمادي العقربي",
    "channel": "لم يُعلن",
-   "status": "live",
-   "score": {
-    "home": 0,
-    "away": 1
-   },
+   "status": "ft",
+   "score": {"home": 0, "away": 1},
+   "source": "سكاي نيوز عربية — https://www.skynewsarabia.com/sport/1912381",
    "live": true,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T20:02:00+02:00",
+   "updated": "2026-12-20T20:32:00+02:00",
    "minute": 76
   },
   {
@@ -1060,12 +1056,13 @@
    "kickoff": "2026-12-20T16:00:00+02:00",
    "venue": "ملعب بييرلويجي بينزو",
    "channel": "لم يُعلن",
-   "status": "scheduled",
-   "score": null,
+   "status": "ft",
+   "score": {"home": 1, "away": 2},
+   "source": "الشرق الأوسط — https://aawsat.com/node/5354927",
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-20T20:32:00+02:00"
   },
   {
    "id": "m-8f0d571adf",
@@ -1092,12 +1089,13 @@
    "kickoff": "2026-12-20T16:00:00+02:00",
    "venue": "ملعب النور",
    "channel": "لم يُعلن",
-   "status": "scheduled",
-   "score": null,
+   "status": "ft",
+   "score": {"home": 2, "away": 2},
+   "source": "البلد — https://www.elbalad.news/7224567",
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-20T20:32:00+02:00"
   },
   {
    "id": "m-755fdd30c8",
@@ -1108,12 +1106,13 @@
    "kickoff": "2026-12-20T16:00:00+02:00",
    "venue": "سيتي جراوند",
    "channel": "لم يُعلن",
-   "status": "scheduled",
-   "score": null,
+   "status": "ft",
+   "score": {"home": 2, "away": 1},
+   "source": "البلد — https://www.elbalad.news/7224560",
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-20T20:32:00+02:00"
   },
   {
    "id": "m-98169282f3",
@@ -1124,12 +1123,13 @@
    "kickoff": "2026-12-20T16:00:00+02:00",
    "venue": " أمريكان إكسبريس",
    "channel": "لم يُعلن",
-   "status": "scheduled",
-   "score": null,
+   "status": "ft",
+   "score": {"home": 4, "away": 0},
+   "source": "البلد — https://www.elbalad.news/7224568",
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-20T20:32:00+02:00"
   },
   {
    "id": "m-8be3e99abe",
@@ -1140,12 +1140,13 @@
    "kickoff": "2026-12-20T16:30:00+02:00",
    "venue": "ملعب أوروبا بارك",
    "channel": "لم يُعلن",
-   "status": "scheduled",
-   "score": null,
+   "status": "ft",
+   "score": {"home": 2, "away": 1},
+   "source": "البلد — https://www.elbalad.news/7224715",
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-20T20:32:00+02:00"
   },
   {
    "id": "m-f908425409",
@@ -1156,12 +1157,13 @@
    "kickoff": "2026-12-20T17:15:00+02:00",
    "venue": "ستاد أبانكا-بالايدوس",
    "channel": "لم يُعلن",
-   "status": "scheduled",
-   "score": null,
+   "status": "ft",
+   "score": {"home": 0, "away": 2},
+   "source": "البلد — https://www.elbalad.news/7224650",
    "live": false,
    "video": null,
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-20T20:32:00+02:00"
   },
   {
    "id": "m-8403097fb1",
@@ -1954,6 +1956,61 @@
    "updates": [],
    "updated": "2026-12-19T20:02:00+02:00",
    "minute": 90
+  },
+  {
+   "id": "m-3f9d21ac07",
+   "comp": "",
+   "round": "",
+   "home": "نيميغن",
+   "away": "أدو دين هاغ",
+   "kickoff": null,
+   "venue": "لم يُعلن",
+   "channel": "لم يُعلن",
+   "status": "ft",
+   "score": {"home": 3, "away": 0},
+   "live": false,
+   "video": null,
+   "source": "الشرق الأوسط — https://aawsat.com/node/5354872",
+   "updates": [],
+   "updated": "2026-12-20T20:32:00+02:00",
+   "page": false
+  },
+  {
+   "id": "m-5c7e40d913",
+   "comp": "مونديال الأندية للكرة الطائرة",
+   "round": "تحديد المركز الثالث",
+   "home": "الأهلي",
+   "away": "فولاد سيرجان",
+   "kickoff": null,
+   "venue": "لم يُعلن",
+   "channel": "لم يُعلن",
+   "status": "ft",
+   "score": {"home": 2, "away": 3},
+   "live": false,
+   "video": null,
+   "source": "VolleyWeek — https://volleyweek.bg/en/article/29011-Iranians-won-bronze-at-the-Club-World-Championship-Cesare-said-ciao-to-refereeing",
+   "updates": [],
+   "updated": "2026-12-20T20:32:00+02:00",
+   "page": false
+  },
+  {
+   "id": "m-8b1d63f2a0",
+   "comp": "كأس كولومبيا",
+   "round": "النهائي",
+   "home": "أونس كالداس",
+   "away": "أمريكا دي كالي",
+   "kickoff": null,
+   "venue": "لم يُعلن",
+   "channel": "لم يُعلن",
+   "status": "ft",
+   "score": {"home": 1, "away": 0},
+   "note": "وترجيح ٤–٣",
+   "live": false,
+   "video": null,
+   "source": "إل تيمبو — https://www.eltiempo.com/deportes/futbol-colombiano/once-caldas-campeon-de-la-copa-betplay-sorprendio-al-america-lo-vencio-1-0-y-lo-derroto-en-los-lanzamientos-desde-el-punto-penalti-video-3610689",
+   "updates": [],
+   "updated": "2026-12-20T20:32:00+02:00",
+   "page": false
   }
  ]
 }
