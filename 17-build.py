@@ -4804,16 +4804,6 @@ def main():
     # sitemap + robots
     # lastmod حقيقي مش وقت البناء (main 20/12 11:14): ٦٣ رابط كانوا بيقولوا لجوجل
     # «اتغيرنا» كل بناء، فحصة الزحف بتتصرف على صفحات ترقيم مالهاش قيمة.
-    def _file_dt(_rel):
-        try:
-            import subprocess as _sp
-            _o = _sp.run(['git', 'log', '-1', '--format=%cI', '--', _rel],
-                         capture_output=True, text=True, timeout=10).stdout.strip()
-            if _o:
-                return datetime.datetime.fromisoformat(_o)
-        except Exception:
-            pass
-        return None
     _all_dt = [_it.get('dt') for _it in (items + older) if _it.get('dt')]
     _newest_all = max(_all_dt) if _all_dt else NOW
     _sec_newest = {}
@@ -4832,16 +4822,24 @@ def main():
     except Exception:
         pass
     urls += [('/section/%s/' % s, _sec_newest.get(s, _newest_all), 'hourly', '0.8') for s in sections]
+    # صفحات الترقيم: آخر تعديل حقيقي = أحدث خبر على الصفحة نفسها (main 20/12 11:14).
+    for _ss, _sn in (globals().get('SEC_PAGES') or {}).items():
+        _ssl = sections.get(_ss) or []
+        for _pn in range(2, int(_sn) + 1):
+            _pgd = [x.get('dt') for x in _ssl[(_pn - 1) * PER:_pn * PER] if x.get('dt')]
+            urls.append(('/section/%s/page/%d/' % (_ss, _pn), max(_pgd) if _pgd else _newest_all, 'daily', '0.5'))
     _su = {}
     for _it in items + older:
         if (_it.get('edited') or _it.get('kind') == 'video') and _it['slug'] not in _su:
             _su[_it['slug']] = _it
     urls += [('/news/%s/' % _it['slug'], _it['dt'], 'daily', '0.7')
              for _it in _su.values() if _it['slug'] not in _redir_slugs]
-    urls += [('/about/', _file_dt('docs/about/index.html') or _newest_all, 'monthly', '0.5'),
-             ('/standards/', _file_dt('docs/standards/index.html') or _newest_all, 'monthly', '0.5'),
-             ('/corrections/', _file_dt('docs/corrections/index.html') or _newest_all, 'weekly', '0.5'),
-             ('/contact/', _file_dt('docs/contact/index.html') or _newest_all, 'monthly', '0.4')]
+    # الصفحات الثابتة: تاريخ ثابت يتحدّث لما نصّها يتغيّر، مش وقت البناء.
+    # (docs بيتكتب كل بناء، فتاريخ الكوميت بتاعه = وقت البناء عمليًا.)
+    _static_dt = datetime.datetime(2026, 12, 16, tzinfo=D.TZ)
+    urls += [('/about/', _static_dt, 'monthly', '0.5'),
+             ('/standards/', _static_dt, 'monthly', '0.5'),
+             ('/corrections/', _static_dt, 'weekly', '0.5'), ('/contact/', _static_dt, 'monthly', '0.4')]
     def _lastmod(dt):
         # lastmod with the time, not just the date: Google uses it for crawl scheduling
         if dt.tzinfo is None:
