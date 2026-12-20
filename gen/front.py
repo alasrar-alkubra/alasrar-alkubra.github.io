@@ -40,6 +40,24 @@ def _is_photo(src):
     return s.lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))
 
 
+# فريم مصري على خبر مش مصري ممنوع (main 20/12 06:46): الرئيسية بتتبني من هنا،
+# و١٧-build بيبني الصفحات، فالقاعدة لازم تكون في الاتنين.
+_EG_HINTS = ('neutral-eg-', 'egypt', 'giza', 'alexandria', 'cairo', 'nile',
+             'suez', 'banha', 'aswan', 'luxor', 'parliament-of-egypt')
+
+
+def _is_eg_img(p):
+    _n = str(p or '').rsplit('/', 1)[-1].lower()
+    return any(_h in _n for _h in _EG_HINTS)
+
+
+def _story_eg(it):
+    if str((it or {}).get('section') or '') == 'misr':
+        return True
+    _head = str((it or {}).get('headline') or '')
+    return any(_w in _head for _w in ('مصر', 'القاهرة', 'الإسكندرية', 'الجيزة', 'المصري'))
+
+
 class _Used(object):
     """صور مستخدمة على الصفحة: ممنوع نفس الصورة على كارتين لخبرين مختلفين."""
 
@@ -47,15 +65,20 @@ class _Used(object):
         self.imgs = set()
 
     def pick(self, it):
+        _eg_ok = _story_eg(it)
         for k in ('image', 'front_image', 'thumb'):
             v = str(it.get(k) or '')
             if _is_photo(v) and v not in self.imgs:
+                if not _eg_ok and _is_eg_img(v):
+                    continue
                 self.imgs.add(v)
                 return v, False
         slug = str(it.get('slug') or '')
         h = int(hashlib.md5(slug.encode('utf-8')).hexdigest(), 16)
         for n in range(len(GENERIC)):
             f = '/assets/fallback/' + GENERIC[(h + n) % len(GENERIC)]
+            if not _eg_ok and _is_eg_img(f):
+                continue
             if f not in self.imgs:
                 self.imgs.add(f)
                 return f, True
