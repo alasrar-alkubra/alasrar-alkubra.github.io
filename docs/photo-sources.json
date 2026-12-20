@@ -5447,6 +5447,46 @@
    "credit": "الصورة: الجزيرة",
    "from": "srcset",
    "match": "caption"
+  },
+  "alqyada-aljnwbya-alamrykya-qtla-fy-qsf-asthdf-mhrby-mkhdrat-332e": {
+   "page": "https://www.elbalad.news/7223793",
+   "image": "https://www.elbalad.news/images/onerror/Large600x338.jpg",
+   "alt": "الجيش الأمريكي",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: البلد",
+   "from": "img",
+   "match": "alt/title"
+  },
+  "bytry-alghrbya-thsyn-alf-ras-mashya-dd-alhma-alqlaaya-whma-a-3656": {
+   "page": "https://www.elbalad.news/7223800",
+   "image": "https://media.elbalad.news/2024/10/large/1080/7/3.jpg",
+   "alt": "صورة أرشيفية",
+   "fetched": "2026-12-20",
+   "resolution": "1079x607",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "alktaeb-alaraqya-tghadr-mqra-qrb-swrya-fe09": {
+   "page": "https://aawsat.com/node/5354757",
+   "image": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1918730_0.jpeg.webp?VersionId=acw4cjT3BPZTfTv2J9w76xskUnbRRwNx",
+   "alt": "محافظ الأنبار العراقية عمر مشعان خلال وصوله أمس السبت مدينة عكاشات تمهيداً لدخول النازحين (إعلام حكومي)",
+   "fetched": "2026-12-20",
+   "resolution": "1200x800",
+   "credit": "الصورة: الشرق الأوسط",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "rhla-tyran-dwlya-tsl-mtar-alghrdqa-alywm-antaasha-syahya-war-4deb": {
+   "page": "https://www.cairo24.com/2550807",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/144/5/800x450o/915.webp",
+   "alt": "مطار الغردقة الدولي",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "caption"
   }
  }
 }
