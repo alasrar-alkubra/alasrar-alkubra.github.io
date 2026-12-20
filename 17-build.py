@@ -2050,6 +2050,28 @@ def fb_map():
     return _FB_MAP
 
 
+_FRAME_CLAIM = {
+    'world-un-geneva': 'Switzerland',
+    'world-city-skyline-eu': 'Europe',
+    'arab-amman': 'Jordan',
+    'arab-beirut-street': 'Lebanon', 'arab-beirut-minarets': 'Lebanon',
+    'arab-casablanca-street': 'Morocco',
+    'arab-doha-skyline': 'Qatar',
+    'arab-riyadh-skyline': 'Saudi Arabia', 'arab-riyadh-plaza': 'Saudi Arabia',
+    'arab-kuwait-towers': 'Kuwait',
+    'arab-dubai-towers': 'UAE',
+    'arab-tunis-rooftops': 'Tunisia', 'arab-tunis-clocktower': 'Tunisia',
+}
+
+
+def _frame_claim(name):
+    """البلد اللي الكادر بيدّعيه من اسمه. فاضي = كادر عام مش بيدّعي مكانًا."""
+    _n = str(name or '').strip()
+    if _n.startswith('eg-'):
+        return 'Egypt'
+    return _FRAME_CLAIM.get(_n, '')
+
+
 _FB_INDEX = None
 
 
@@ -2126,9 +2148,11 @@ def fb_map_pick(it, used):
             continue
         if not os.path.exists(os.path.join(ROOT, 'assets', 'fallback', 'neutral-%s.jpg' % _name)):
             continue
-        # بلد الخبر معروف؟ كادر بلد تاني مش بديل (main 20/12 20:59): سماء أوروبية
-        # على خبر أميركي كذب بصري، حتى لو القسم صح.
-        _fco = str((_fb_index().get(_name) or {}).get('country') or '').strip()
+        # بلد الخبر معروف؟ كادر بيدّعي بلد تاني مش بديل (main 20/12 20:59): سماء
+        # أوروبية على خبر أميركي كذب بصري، حتى لو القسم صح. الخريطة مش معاها بلد
+        # لكل كادر، فالادّعاء بيتقرا من الاسم — والأسماء العامة (world-globe،
+        # world-airport-terminal، econ-*، health-*، sport-*) مش بتدّعي مكان.
+        _fco = _frame_claim(_name)
         if _sc and _fco and _fco != _sc:
             continue
         _u[_name] = int(_u.get(_name, 0) or 0) + 1
