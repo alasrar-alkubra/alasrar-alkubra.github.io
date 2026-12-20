@@ -2840,7 +2840,7 @@ def apply_editorial(items, older):
                     # ما دام القسم موجودًا على الموقع، الخبر يُنشر في قسم الصف ويُغيَّر قسم الواير.
                     it['section'] = want
                     report.append({'slot': slot, 'slug': slug, 'status': 're_sectioned',
-                                   'reason': 'wire said %s, row says %s' % (_have_sec, want)})
+                                   'reason': 'row section %s wins over wire %s' % (want, _have_sec)})
                 # آخر صف تحريري يسمّي القسم هو صاحب الصدارة فيه (main 18/12 13:31):
                 # المحرر يقرر مقدمة القسم، لا ترتيب الواير الزمني.
                 SECTION_LEAD[want] = it
@@ -4760,6 +4760,7 @@ def main():
         _age = int((NOW - _gdt).total_seconds() // 60) if _gdt is not None else None
         _slots = list(EDIT_STATE.get('slots') or [])
         _noeffect = [r for r in _slots if str(r.get('status')) not in ('applied', 'created')]
+        _resec = [r for r in _slots if str(r.get('status')) == 're_sectioned']
         _inst_times = [v for v in (ED_INST or {}).values() if v]
         _rep = {
             'built_at': iso(NOW),
@@ -4775,6 +4776,8 @@ def main():
             'applied': len(EDIT_STATE.get('applied') or []),
             'rows_without_effect_count': len(_noeffect),
             'rows_without_effect': _noeffect[:60],
+            'sections_overridden_count': len(_resec),
+            'sections_overridden': _resec[:80],
             'items': len(items),
         }
         _rp = os.path.join(DIST, 'edition-report.json')
