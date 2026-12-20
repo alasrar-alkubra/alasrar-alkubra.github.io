@@ -1728,7 +1728,7 @@ def story_country(it):
 
 
 EG_FRAME_HINTS = ('neutral-eg-', 'egypt', 'giza', 'alexandria', 'cairo', 'nile',
-                  'suez', 'banha', 'aswan', 'luxor', 'parliament-of-egypt')
+                  'suez', 'banha', 'aswan', 'luxor', 'parliament-of-egypt', 'city-traffic')
 
 
 def frame_is_eg(f):
