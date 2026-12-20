@@ -538,6 +538,38 @@ def credit_for(img_url, page_url):
     return host
 
 
+_HOME_OG = {}
+
+
+def _urlkey(u):
+    """مفتاح مقارنة للرابط: من غير كويري ولا فراجمنت ولا سلاش آخري."""
+    u = str(u or '').strip().split('#')[0].split('?')[0]
+    return u.rstrip('/').lower()
+
+
+def host_default_og(host):
+    """og:image بتاع الصفحة الرئيسية = بانر السوشيال الافتراضي. بيتجاب مرة واحدة لكل مضيف."""
+    if host in _HOME_OG:
+        return _HOME_OG[host]
+    val = ''
+    for _u in ('https://' + host + '/', 'https://www.' + host + '/'):
+        try:
+            _st, _raw = get(_u, timeout=8)
+            _h = _raw.decode('utf-8', 'replace')
+            for _pat in (r'<meta[^>]+property=["\']og:image(?::url)?["\'][^>]+content=["\']([^"\']+)',
+                         r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image'):
+                _m = re.search(_pat, _h, re.I)
+                if _m:
+                    val = _urlkey(_m.group(1))
+                    break
+        except Exception:
+            pass
+        if val:
+            break
+    _HOME_OG[host] = val
+    return val
+
+
 def prepare(data):
     """يقصّ لـ١٦:٩ ويحفظ ١٢٠٠×٦٧٥ ≤ ١٨٠ ك.ب. يرجّع (bytes, w, h) أو (None, w, h)."""
     if Image is None:
@@ -843,6 +875,7 @@ def main():
         # لو المصدر الأول رجّع بديل عام أو صورة مرفوضة: جرّب مصادر الخبر التانية
         # (alt_urls من الواير — نفس الواقعة من مصدر تاني)، بسقف ٣ مصادر (main 20/12 12:38)
         _url0 = url
+        _bypass = False
         _src_q = [url] + [u for u in (row.get('alt_urls') or [])
                           if isinstance(u, str) and u.startswith('http') and u != url][:2]
         for _src in _src_q:
@@ -900,10 +933,21 @@ def main():
                     #   خبر جانبي في نفس الصفحة (ده كان مصدر «صورة الخبر الغلط»).
                     _alt_ok = alt_binds(head, head3, alt)
                     _canon = cand_src in ('jsonld', 'og', 'twitter')
+                    # og:image مربوط بالمقال بحكم إننا سحبنا صفحة المقال نفسها (main 20/12 16:31):
+                    # بنقبله من غير مطابقة عنوان، بشرط ما يكونش بانر الموقع الافتراضي.
+                    _og_plain = (cand_src == 'og')
+                    _og_default = False
+                    if _og_plain:
+                        _def_og = host_default_og(host0)
+                        if _def_og and _urlkey(cand) == _def_og:
+                            _og_default = True
                     _gap = date_gap_days(_sdate, cand)
                     _rel = in_related_block(html, cand)
                     # صورة أرشيف قديمة من ٢٠٢٤ على خبر النهاردة: بنرفضها إلا لو تعليقها بيرتبط
                     # بالعنوان (ساعتها دي صورة الموقع الرسمية للخبر مش صورة افتراضية)
+                    if _og_default:
+                        reason = 'default site banner (home og:image)'
+                        continue
                     if _canon and _gap is not None and _gap > 120 and not _alt_ok:
                         reason = 'stale archive image (%d days)' % _gap
                         continue
@@ -913,9 +957,10 @@ def main():
                     # - صورة في متن المقال من نفس يوم الخبر (مساره فيه تاريخ النهاردة)
                     #   ومش بعد بلوك «اقرأ أيضا»: دي صورة الخبر نفسه (البلد: ArticleUpload).
                     _body_ok = (_t_ok and _gap is not None and 0 <= _gap <= 3 and not _rel)
-                    if head and not (_alt_ok or (_t_ok and _canon) or _body_ok):
+                    if head and not (_alt_ok or (_t_ok and _canon) or _body_ok or _og_plain):
                         reason = 'no headline match: %s [%s]' % ((alt or 'no alt')[:40], cand_src)
                         continue
+                    _bypass = bool(_og_plain and not (_alt_ok or _t_ok))
                     picked = (cand, out, w, h, alt, cand_src)
                     cap_hit = bool(_cap_ok)
                     break
@@ -950,9 +995,10 @@ def main():
                                 'resolution': '%dx%d' % (w, h), 'credit': credit}
         prov['photos'][slug]['from'] = cand_src
         prov['photos'][slug]['match'] = 'caption' if cap_hit else 'alt/title'
-        log_lines.append('%s | %s | %s | %s | %s | %dx%d | %s [%s]%s' % (
+        log_lines.append('%s | %s | %s | %s | %s | %dx%d | %s [%s]%s%s' % (
             slug, url, cand, credit_for(cand, url), prov['photos'][slug]['fetched'], w, h, credit,
-            cand_src, ' [caption-match]' if cap_hit else ''))
+            cand_src, ' [caption-match]' if cap_hit else '',
+            ' [og-no-title]' if _bypass else ''))
         done += 1
     # صور جاهزة على الديسك ومش موصولة بالكارت (main 20/12 09:03): التصدير بيتكتب
     # من الملفات الموجودة فعلًا، والسلَغ المنشور بس، والكريدت من السجل أو اسم الموقع.
