@@ -58,7 +58,7 @@ EG_WORDS = ('مصر', 'القاهرة', 'الإسكندرية', 'الجيزة', 
             'قنا', 'سوهاج', 'المنيا', 'بورسعيد', 'دمياط', 'البحيرة', 'كفر الشيخ',
             'الإسماعيلية', 'بني سويف', 'شبين', 'بلبيس', 'الخصوص', 'منشأة ناصر')
 EG_FILE = ('neutral-eg-', 'egypt', 'giza', 'cairo', 'alexandria', 'nile', 'suez',
-           'banha', 'aswan', 'luxor')
+           'banha', 'aswan', 'luxor', 'city-traffic')
 
 
 def is_eg_name(name):
