@@ -5392,6 +5392,15 @@ def main():
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=D.TZ)
         return dt.astimezone(D.TZ).isoformat(timespec='seconds')
+    # كل <loc> لازم يكون له ملف فعلي على القرص (main 21/12 00:45) — 404 ما يبقاش في السايت ماب
+    def _has_file(_p):
+        _rel = str(_p or '').strip('/')
+        _f = os.path.join(DIST, _rel, 'index.html') if _rel else os.path.join(DIST, 'index.html')
+        return os.path.exists(_f)
+    _before_n = len(urls)
+    urls = [(_p, _d, _c, _pr) for (_p, _d, _c, _pr) in urls if _has_file(_p)]
+    if len(urls) != _before_n:
+        print('sitemap: dropped %d url(s) with no file' % (_before_n - len(urls)), file=sys.stderr)
     sm = ''.join(f'<url><loc>{BASE}{p}</loc><lastmod>{_lastmod(d)}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>'
                  for p, d, c, pr in urls)
     write('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
