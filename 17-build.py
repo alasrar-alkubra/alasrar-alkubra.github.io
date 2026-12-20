@@ -245,6 +245,7 @@ def foreign_op(title):
     return True
 
 
+def section_ok(sec, title):
     """هل يحمل العنوان كلمة القسم؟ وعالمي لا يقبل إلا فعلًا خارجيًا."""
     if sec == 'akhbar':
         return True
