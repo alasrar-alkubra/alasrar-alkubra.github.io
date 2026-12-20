@@ -2590,12 +2590,93 @@ def _ev_dup(a, b):
     return inter >= 3 and inter / float(min(len(wa), len(wb))) >= 0.6
 
 
+# ---- تكرار بالمضمون: نفس الواقعة = صف واحد (main 20/12 12:38) ----
+# العنوان بيتغير بين المصادر («٩ قتلى في غارات» / «مقتل ٤ فلسطينيين بقصف»)، فتطابق الكلمات
+# لوحده مبيلمسهمش. البصمة: (المكان + نوع الحادث) + كلمتين مشتركتين على الأقل، في نافذة ٦ ساعات.
+EV_PLACE = re.compile(
+    '(?<![\w])(?:ال|وال|بال|لل)?(?:أميرك|اميرك|إسرائيل|اسرائيل|روسي|أوكران|اوكران|صيني|تركي|سوداني|ليبي|'
+    'يمني|سوري|عراقي|فلسطيني|لبناني|إيراني|فرنسي|بريطاني|ألماني|هندي|باكستاني|ياباني|كوري|كاريبي|'
+    'أوروبي|الناتو|بيلجورود|كييف|موسكو|غزة|تل أبيب|بيروت|دمشق|بغداد|طهران|أنقرة|إسطنبول|'
+    'صنعاء|الخرطوم|بنغازي|كابول|إسلام آباد|دلهي|بكين|تايبيه|سيول|طوكيو|'
+    'برلين|باريس|لندن|مدريد|روما|بروكسل|وارسو|فيينا|بوخارست|بلغراد|أثينا|'
+    'واشنطن|نيويورك|لوس أنجلوس|شيكاغو|ميامي|أوتاوا|مكسيكو|بوغوتا|كراكاس|هافانا|'
+    'السودان|ليبيا|اليمن|سوريا|العراق|فلسطين|لبنان|الهند|الصين|روسيا|تركيا|أوكرانيا|إيران)'
+    '(?:ة|ية|يون|ين|ان|ات|ي)?(?![\w])')
+EV_NOUNS = ('انفجار', 'تفجير', 'هجوم', 'هجمات', 'قتل', 'مقتل', 'قتلى', 'حريق', 'زلزال', 'غرق',
+            'تحطم', 'اشتباك', 'اشتباكات', 'إطلاق', 'اطلاق', 'قصف', 'غارة', 'غارات', 'ضربة', 'ضربات',
+            'انهيار', 'احتجاجات', 'مظاهرات', 'اعتقال', 'استقالة', 'اتفاق', 'توقيع', 'انتخابات',
+            'انقلاب', 'اصطدام', 'سقوط', 'إجلاء', 'انقاذ', 'إنقاذ', 'ضحايا')
+
+
+def _ev_norm_set(title):
+    out = set()
+    for w in re.sub(r'[^\w\s]', ' ', title or '').split():
+        if len(w) < 3:
+            continue
+        for pre in ('وال', 'بال', 'لل', 'ال', 'و', 'ب', 'ل'):
+            if w.startswith(pre) and len(w) > len(pre) + 2:
+                w = w[len(pre):]
+                break
+        if w.endswith('ة') or w.endswith('ه'):
+            w = w[:-1]
+        out.add(w)
+    return out
+
+
+def _ev_sig(title):
+    t = title or ''
+    m = EV_PLACE.search(t)
+    if not m:
+        return None
+    place = _ev_norm_set(m.group(0))
+    if not place:
+        return None
+    for e in EV_NOUNS:
+        if e in t:
+            return (sorted(place)[0], e)
+    return None
+
+
+def _ev_dt(it):
+    for k in ('dt', 'published_at'):
+        v = str((it or {}).get(k) or '')
+        if len(v) >= 16:
+            try:
+                return datetime.datetime.fromisoformat(v[:16])
+            except ValueError:
+                continue
+    return None
+
+
+def _ev_same_event(a, b):
+    """نفس الواقعة؟ بصمة (مكان + نوع حادث) متطابقة، وكلمتين مشتركتين، في حدود ٦ ساعات.
+    البصمة والكلمات محسوبة مرة واحدة للصف (في dedupe_items) عشان المقارنة تبقى رخيصة."""
+    try:
+        sa = a.get('_evsig')
+        if not sa or sa != b.get('_evsig'):
+            return False
+        da, db = a.get('_evdt'), b.get('_evdt')
+        if not da or not db:
+            return False
+        if abs((da - db).total_seconds()) > 6 * 3600:
+            return False
+        wa = a.get('_evw2') or set()
+        wb = b.get('_evw2') or set()
+        return len(wa & wb) >= 2
+    except Exception:
+        return False
+
+
 def dedupe_items(items):
     """خبر واحد = صف واحد: نفس العنوان أو نفس الحدث في نافذة قصيرة يبقى مرة واحدة،
     وفي القسم الأصح (السياسة/العالم/مصر قبل فن، وفن قبل أخبار عامة)."""
     out = []
     for it in sorted(items, key=lambda x: x.get('dt') or NOW, reverse=True):
         w = _ev_words(it.get('headline') or it.get('title') or '')
+        _t = it.get('headline') or it.get('title') or ''
+        it['_evsig'] = _ev_sig(_t)
+        it['_evw2'] = _ev_norm_set(_t)
+        it['_evdt'] = _ev_dt(it)
         url = (it.get('source_url') or '').strip()
         hit = None
         for k in out:
@@ -2605,16 +2686,34 @@ def dedupe_items(items):
             if _ev_dup(w, k.get('_evw') or []):
                 hit = k
                 break
+            if _ev_same_event(it, k):
+                hit = k
+                break
         if hit is None:
             it['_evw'] = w
             out.append(it)
             continue
         # الصف الأصح: القسم الأدق، وعند التساوي الأحدث
+        # رابط المصدر التاني محفوظ للصور: لو الأول رجع بديل عام، الصور تجرّب اللي بعده
+        _u2 = (it.get('source_url') or '').strip()
+        if _u2 and _u2 != (hit.get('source_url') or '').strip():
+            _alts = hit.setdefault('alt_urls', [])
+            if _u2 not in _alts and len(_alts) < 3:
+                _alts.append(_u2)
         if _SEC_RANK.get(it.get('section'), 9) < _SEC_RANK.get(hit.get('section'), 9):
             it['_evw'] = w
+            _keep_alts = hit.get('alt_urls') or []
+            if _keep_alts:
+                _mine = it.setdefault('alt_urls', [])
+                for _a in _keep_alts:
+                    if _a not in _mine and len(_mine) < 3:
+                        _mine.append(_a)
             out[out.index(hit)] = it
     for it in out:
         it.pop('_evw', None)
+        it.pop('_evsig', None)
+        it.pop('_evw2', None)
+        it.pop('_evdt', None)
     if len(out) != len(items):
         print('wire dedupe: %d duplicate row(s) dropped' % (len(items) - len(out)), file=sys.stderr)
     return out
@@ -3681,7 +3780,8 @@ def main():
              'wire': [{'slug': i.get('slug'), 'section': i.get('section'),
                        **_wire_publication_fields(i),
                        'title': i.get('headline') or '',
-                       'url': i.get('source_url') or ''} for i in items],
+                       'url': i.get('source_url') or '',
+                       **({'alt_urls': i['alt_urls']} if i.get('alt_urls') else {})} for i in items],
              'editorial_not_applied': [{'slot': r.get('slot'), 'slug': r.get('slug'),
                                        'status': r.get('status'), 'reason': r.get('reason') or ''}
                                       for r in EDIT_STATE['slots']
