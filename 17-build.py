@@ -4802,25 +4802,46 @@ def main():
 <atom:link href="{BASE}/feed.xml" rel="self" type="application/rss+xml"/>{ents}</channel></rss>''')
 
     # sitemap + robots
-    urls = [('/', NOW, 'hourly', '1.0'), ('/urgent/', NOW, 'hourly', '0.9')]
-    urls += [('/live/', NOW, 'hourly', '0.7')]
+    # lastmod حقيقي مش وقت البناء (main 20/12 11:14): ٦٣ رابط كانوا بيقولوا لجوجل
+    # «اتغيرنا» كل بناء، فحصة الزحف بتتصرف على صفحات ترقيم مالهاش قيمة.
+    def _file_dt(_rel):
+        try:
+            import subprocess as _sp
+            _o = _sp.run(['git', 'log', '-1', '--format=%cI', '--', _rel],
+                         capture_output=True, text=True, timeout=10).stdout.strip()
+            if _o:
+                return datetime.datetime.fromisoformat(_o)
+        except Exception:
+            pass
+        return None
+    _all_dt = [_it.get('dt') for _it in (items + older) if _it.get('dt')]
+    _newest_all = max(_all_dt) if _all_dt else NOW
+    _sec_newest = {}
+    for _it in (items + older):
+        _sx = _it.get('section')
+        _dx = _it.get('dt')
+        if _sx and _dx and (_sx not in _sec_newest or _dx > _sec_newest[_sx]):
+            _sec_newest[_sx] = _dx
+    urls = [('/', _newest_all, 'hourly', '1.0'), ('/urgent/', _newest_all, 'hourly', '0.9')]
+    urls += [('/live/', _newest_all, 'hourly', '0.7')]
     try:
         import json as _j
         _lv = _j.load(open(os.path.join(ROOT, 'content/live.json'), encoding='utf-8'))
-        urls += [('/live/%s/' % _m['id'], NOW, 'hourly', '0.6')
+        urls += [('/live/%s/' % _m['id'], _newest_all, 'hourly', '0.6')
                  for _m in (_lv.get('matches') or []) if _m.get('live') and _m.get('id')]
     except Exception:
         pass
-    urls += [('/section/%s/' % s, NOW, 'hourly', '0.8') for s in sections]
+    urls += [('/section/%s/' % s, _sec_newest.get(s, _newest_all), 'hourly', '0.8') for s in sections]
     _su = {}
     for _it in items + older:
         if (_it.get('edited') or _it.get('kind') == 'video') and _it['slug'] not in _su:
             _su[_it['slug']] = _it
     urls += [('/news/%s/' % _it['slug'], _it['dt'], 'daily', '0.7')
              for _it in _su.values() if _it['slug'] not in _redir_slugs]
-    urls += [('/about/', NOW, 'monthly', '0.5'),
-             ('/standards/', NOW, 'monthly', '0.5'),
-             ('/corrections/', NOW, 'weekly', '0.5'), ('/contact/', NOW, 'monthly', '0.4')]
+    urls += [('/about/', _file_dt('docs/about/index.html') or _newest_all, 'monthly', '0.5'),
+             ('/standards/', _file_dt('docs/standards/index.html') or _newest_all, 'monthly', '0.5'),
+             ('/corrections/', _file_dt('docs/corrections/index.html') or _newest_all, 'weekly', '0.5'),
+             ('/contact/', _file_dt('docs/contact/index.html') or _newest_all, 'monthly', '0.4')]
     def _lastmod(dt):
         # lastmod with the time, not just the date: Google uses it for crawl scheduling
         if dt.tzinfo is None:
