@@ -2027,6 +2027,86 @@ SEC_FRAME_SEC = {'riyada': ['sport'], 'siyasa': ['politics'], 'arabi': ['politic
                  'tarikh': ['heritage', 'religion'], 'sihha': ['cities'], 'akhbar': ['cities']}
 
 
+# خريطة كادر الفالباك من الديسك (main 20/12 20:52): كادرات مرتبة لكل قسم،
+# حد ٣ مرات في اليوم لنفس الكادر، وممنوع eg-* على خبر مش مصري.
+FB_MAP_PATH = os.path.join(ROOT, 'content', 'fallback-map.json')
+FB_USAGE_PATH = os.path.join(ROOT, 'content', 'fallback-usage.json')
+_FB_MAP = None
+_FB_USAGE = None
+
+
+def fb_map():
+    """{اسم القسم بالعربي: [كادرات بالترتيب]} من content/fallback-map.json."""
+    global _FB_MAP
+    if _FB_MAP is None:
+        try:
+            with open(FB_MAP_PATH, encoding='utf-8') as _fh:
+                _d = json.load(_fh)
+            _FB_MAP = {str(_k): [str(_x) for _x in ((_v or {}).get('frames') or [])]
+                       for _k, _v in ((_d.get('sections') or {}).items())}
+        except Exception as _exc:
+            print('fallback map missing: %r' % (_exc,), file=sys.stderr)
+            _FB_MAP = {}
+    return _FB_MAP
+
+
+def _fb_usage():
+    """عدّاد اليوم: كادر -> كم مرة اتحط. بيتكتب في آخر البناء وبيتكوميت مع docs."""
+    global _FB_USAGE
+    if _FB_USAGE is None:
+        _today = datetime.date.today().isoformat()
+        try:
+            with open(FB_USAGE_PATH, encoding='utf-8') as _fh:
+                _u = json.load(_fh)
+        except Exception:
+            _u = {}
+        if str(_u.get('date') or '') != _today:
+            _u = {'date': _today, 'counts': {}}
+        _u.setdefault('counts', {})
+        _FB_USAGE = _u
+    return _FB_USAGE
+
+
+def fb_usage_flush():
+    if _FB_USAGE is None:
+        return
+    try:
+        os.makedirs(os.path.dirname(FB_USAGE_PATH), exist_ok=True)
+        with open(FB_USAGE_PATH, 'w', encoding='utf-8') as _fh:
+            json.dump(_FB_USAGE, _fh, ensure_ascii=False, indent=1, sort_keys=True)
+            _fh.write('\n')
+    except Exception as _exc:
+        print('fallback usage not saved: %r' % (_exc,), file=sys.stderr)
+
+
+def fb_map_pick(it, used):
+    """كادر القسم من خريطة الديسك: بالترتيب، بلا تكرار في البناء، وبحد ٣ في اليوم."""
+    _m = fb_map()
+    if not _m:
+        return None
+    _sec = str((it or {}).get('section') or '')
+    _ar = next((_a for _a, _s in SEC_SLUG.items() if _s == _sec), '')
+    _list = _m.get(_ar) or []
+    if not _list:
+        return None
+    _u = _fb_usage()['counts']
+    _eg_ok = story_is_eg(it or {})
+    for _name in _list:
+        _fid = 'map:' + _name
+        if _fid in used:
+            continue
+        if int(_u.get(_name, 0) or 0) >= 3:
+            continue
+        if _name.startswith('eg-') and not _eg_ok:
+            continue
+        if not os.path.exists(os.path.join(ROOT, 'assets', 'fallback', 'neutral-%s.jpg' % _name)):
+            continue
+        _u[_name] = int(_u.get(_name, 0) or 0) + 1
+        return {'id': _fid, 'file': '/assets/fallback/neutral-%s.jpg' % _name,
+                'cap': 'صورة تعبيرية', 'kind': 'neutral'}
+    return None
+
+
 def fix_eg_frames(seq):
     """آخر تمريرة على كل صف: أي فريم مصري على خبر مش مصري يتبدل بفريم غير مصري
     (main 20/12 06:46). الحراسة في الاختيار مش كفاية — فيه أكتر من مسار بيحط صورة،
@@ -2117,6 +2197,9 @@ def generic_photo(used, it=None):
         frames = fb_matcher().frames
     except Exception:
         return None
+    _mp = fb_map_pick(it, used)
+    if _mp:
+        return _mp
     want = SEC_FRAME_SEC.get((it or {}).get('section') or '', [])
 
     def _ok(f):
@@ -2385,9 +2468,16 @@ def set_lead_image(it):
             it['img_caption'] = 'رسم توضيحي'
             it['img_credit'] = ''
         else:
-            it['image'] = None
-            it['img_caption'] = ''
-            it['img_credit'] = ''
+            _mp = fb_map_pick(it, _BUILD_USED)
+            if _mp:
+                it['image'] = _mp['file']
+                it['img_local'] = True
+                it['img_caption'] = 'صورة تعبيرية'
+                it['img_credit'] = ''
+            else:
+                it['image'] = None
+                it['img_caption'] = ''
+                it['img_credit'] = ''
         return
     frame = pick_fallback(it, _BUILD_USED)
     if not frame:
@@ -5409,3 +5499,4 @@ if __name__ == '__main__':
         merge_content_from_main()
     else:
         main()
+    fb_usage_flush()
