@@ -4988,6 +4988,21 @@ def main():
                        if x not in _arch_slugs
                        and not os.path.exists(os.path.join(DIST, 'news', x, 'index.html'))]
         state['editorial_rows'] = len(_ed_slugs)
+        # ممنوع يفضل صامت: أي صف طبعة مالهوش صفحة يتكتب باسمه (main 20/12 14:21)
+        if _ed_missing:
+            _heads = {}
+            for _e in _ed_rows:
+                _s = str((_e or {}).get('slug') or '').strip()
+                if _s and _s not in _heads:
+                    _heads[_s] = str((_e or {}).get('headline') or (_e or {}).get('title') or '')[:70]
+            try:
+                with open(os.path.join(DIST, 'ed-missing.log'), 'a', encoding='utf-8') as _mf:
+                    for _x in _ed_missing:
+                        _mf.write('%s | %s | %s\n' % (iso(NOW), _x, _heads.get(_x, '')))
+                print('ED MISSING PAGES (%d): %s' % (len(_ed_missing), ', '.join(_ed_missing[:8])),
+                      file=sys.stderr)
+            except Exception as _mex:
+                print('ed-missing log failed: %r' % (_mex,), file=sys.stderr)
         state['editorial_pages'] = len(_ed_slugs) - len(_ed_missing)
         state['editorial_state'] = EDIT_STATE.get('state')
         state['editorial_age_min'] = round((NOW - _edf_dt).total_seconds() / 60.0, 1) if _edf_dt else None
