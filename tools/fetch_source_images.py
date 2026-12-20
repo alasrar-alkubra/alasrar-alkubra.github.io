@@ -20,6 +20,7 @@
     python3 tools/fetch_source_images.py            # أحدث ٢٠ خبر بلا صورة مصدر
     python3 tools/fetch_source_images.py --limit 40
 """
+from collections import Counter
 import glob
 import io
 import json
@@ -147,17 +148,29 @@ def norm(text):
     return [w for w in t.split() if len(w) >= 4 and w not in STOP]
 
 
+def norm3(text):
+    """زي norm بس بتقبل كلمة ٣ حروف: «تعز» اسم مكان ومهم ومش ممكن يتشال (main 20/12 04:18)."""
+    t = AR_DIAC.sub('', str(text or ''))
+    t = (t.replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا')
+          .replace('ى', 'ي').replace('ة', 'ه'))
+    t = re.sub(r'[^\w\s]', ' ', t)
+    return [w for w in t.split() if len(w) >= 3 and w not in STOP]
+
+
 # كلمات بتتكرر في التعليقات والعناوين ومش دليل على تطابق (main 20/12 04:15)
 CAP_STOP = set('قال وقال قالت وقالت وسط اضاف اضافت'.split())
 
 
 def _stem(tokens):
-    """شيل «ال» التعريف: «الحرب» و«حرب» يبقوا كلمة واحدة (main 20/12 04:15)."""
+    """توحيد آخر الكلمة: «ال» التعريف تتشال (الحرب = حرب)، و«ة/ه» و«ى/ي»
+    في الآخر تتشال كمان (حوثية = حوثي) (main 20/12 04:15 و 04:18)."""
     out = set()
     for w in tokens:
         out.add(w)
         if w.startswith('ال') and len(w) >= 5:
             out.add(w[2:])
+        if len(w) >= 5 and w[-1] in ('ه', 'ي'):
+            out.add(w[:-1])
     return out
 
 
@@ -318,6 +331,31 @@ def stamp_band(im):
             if abs(row[x] - row[x - 1]) > 25:
                 edges += 1
     return mean > 120 and (edges / max(1, sh)) > 100
+
+
+def looks_like_logo(im):
+    """لوجو أو جرافيك مسطح، مش صورة: لوجو على كارت خبر أسوأ من صورة تعبيرية لأنه بيوحي
+    بمصداقية مش موجودة (main 20/12 04:18). العتبات متعيّرة على ٧٠ صورة منشورة: أعلى
+    «تسطّح» في صورة حقيقية 0.76، واللوجوهات 0.90+، وأقل عدد ألوان في صورة 94."""
+    try:
+        g = im.convert('RGB').resize((160, 90))
+        px = list(g.getdata())
+    except Exception:
+        return False
+    total = len(px) or 1
+    q = [(r >> 4, gg >> 4, b >> 4) for r, gg, b in px]
+    c = Counter(q)
+    top3 = sum(n for _, n in c.most_common(3)) / total
+    distinct = len(c)
+    bw = sum(1 for r, gg, b in px
+             if (r > 240 and gg > 240 and b > 240) or (r < 15 and gg < 15 and b < 15)) / total
+    if distinct <= 40:
+        return True
+    if top3 >= 0.85 and distinct <= 80:
+        return True
+    if bw >= 0.80 and top3 >= 0.70:
+        return True
+    return False
 
 
 def credit_for(img_url, page_url):
@@ -535,6 +573,7 @@ def main():
             if reason:
                 raise ValueError(reason)
             head = set(norm(row.get('title') or ''))
+            head3 = set(norm3(row.get('title') or ''))
             # عنوان صفحة المصدر دليل كافٍ: cairo24 بتحط alt="live" على صورها، فكانت صور
             # كويسة بترفض بحجة «no headline match» (main 20/12 03:08).
             _pt = norm(page_title(html))
@@ -549,12 +588,15 @@ def main():
                 if not out:
                     reason = 'too small or stamped: %dx%d' % (w, h)
                     continue
+                if looks_like_logo(Image.open(io.BytesIO(out))):
+                    reason = 'logo or flat graphic'
+                    continue
                 alt = alt_for(html, cand)
                 ev = set(norm(alt)) | set(norm(cand))
                 # تعليق الصورة دليل تاني: كلمتين دلاليتين من العنوان موجودين في التعليق
                 # كفاية، والتعليقات العامة («معرض الصور»، «أهم الأخبار») بتفضل مرفوضة
                 # لأنها مش بتشارك كلمتين (main 20/12 04:15).
-                _cap_ok = caption_match(head, norm(alt))
+                _cap_ok = caption_match(head3, set(norm3(alt)))
                 # رابط جاي من الديسك لعنوان منشور: بنقبل أكبر صورة من غير شرط تطابق
                 # العنوان، لأن العنوان مش معانا في صف الواير (main 19/12 19:56).
                 if head and not ((head & ev) or _t_ok or _cap_ok):
