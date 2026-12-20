@@ -14,6 +14,15 @@ _PW_NAMES = [('Fajr', 'الفجر'), ('Sunrise', 'الشروق'), ('Dhuhr', 'ا�
              ('Asr', 'العصر'), ('Maghrib', 'المغرب'), ('Isha', 'العشاء')]
 
 
+def _pw_now():
+    """توقيت القاهرة: سيرفر البناء بيشتغل بـUTC، فالحساب لازم يكون بتوقيت المدينة (main 20/12 13:09)."""
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.datetime.now(ZoneInfo('Africa/Cairo'))
+    except Exception:
+        return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2)))
+
+
 def _pw_ar(v):
     return str(v).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
 
@@ -60,7 +69,7 @@ def _pw_refresh():
     if _PW['tried']:
         return _PW['state']
     _PW['tried'] = True
-    now = datetime.datetime.now()
+    now = _pw_now()
     fresh = _pw_fetch(now)
     last = {}
     try:
@@ -120,7 +129,7 @@ def _pw_bar():
     w = st.get('weather') or {}
     if not p and not w:
         return ''
-    now = datetime.datetime.now()
+    now = _pw_now()
     css = ('<style>.pwb{border-top:1px solid #e6e6e6;border-bottom:1px solid #e6e6e6;'
            'background:#fafafa;font-size:13px;line-height:1.9;color:#333}'
            '.pwb-in{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;'
