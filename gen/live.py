@@ -564,7 +564,7 @@ def _row(m, now, linked):
     meta = ' · '.join(x for x in (e(comp_round), tail) if x)
     main = ('<span class="lv-rc-main"><span class="lv-team">%s × %s</span>'
             '<span class="lv-meta">%s</span></span>') % (e(m.get('home') or ''), e(m.get('away') or ''), meta)
-    if score and ko:
+    if score and ko and not (st == 'started' and lab):
         side = score + '<span class="lv-rc-time">%s</span>' % e(when)
     else:
         side = score or '<span class="lv-rc-time">%s</span>' % e(when)
@@ -756,9 +756,11 @@ def band(doc, now):
     slug = m.get('id') or m.get('slug') or ''
     ko = _dt(m.get('kickoff'))
     if str(m.get('status')) == 'live':
-        line = 'مباشر الآن · %s' % _status_line(m)
+        line = _status_line(m)
+        pref = 'بث مباشر:'
     else:
         line = 'النهاردة %s' % (_clock(ko) if ko else '')
+        pref = 'ماتش النهاردة:'
     sc = m.get('score') or {}
     score = ''
     if sc.get('home') is not None and sc.get('away') is not None:
@@ -767,9 +769,9 @@ def band(doc, now):
         '<a class="lv-band" href="/live/%s/" style="display:flex;gap:10px;align-items:center;'
         'justify-content:space-between;border:1px solid #e6e0d4;border-radius:10px;'
         'padding:10px 14px;margin:0 0 14px;text-decoration:none;background:#fffdf8">'
-        '<span style="font-weight:800">بث مباشر: %s × %s%s</span>'
+        '<span style="font-weight:800">%s %s × %s%s</span>'
         '<span style="font-size:13px;color:#b3261e;font-weight:700">%s</span></a>'
-    ) % (e(slug), e(m.get('home') or ''), e(m.get('away') or ''), e(score), e(line))
+    ) % (e(slug), e(pref), e(m.get('home') or ''), e(m.get('away') or ''), e(score), e(line))
 
 
 LIVE_DATA_URL = ('https://raw.githubusercontent.com/alasrar-alkubra/alasrar-alkubra.github.io'
