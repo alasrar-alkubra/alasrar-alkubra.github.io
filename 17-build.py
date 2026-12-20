@@ -3356,6 +3356,33 @@ def main():
     _linked = [it for it in items if it.get('edited') and _has_page(it) and _real_photo(it)]
     shown = _linked or [it for it in items if it.get('edited') and _real_photo(it)] \
         or [it for it in items if _real_photo(it)] or list(items)
+    # صفوف تحريرية حديثة (main 20/12 03:02): الخبر اللي المحرر بيكتبه من الصفر مش في الموجة،
+    # فكان بيطلع له صفحة وبلا كارت على الرئيسية ولا في قسمه (زلزال وان، إعدامات الأردن،
+    # ترامب/آيزنكت). الصفوف الحديثة (٢٤ ساعة) تدخل القوائم بحد أقصى ٢٤ صفًا، مرتبة بوقت
+    # الطبعة (sort_dt)، والصورة تجيها من حارس البديل بعد البناء.
+    try:
+        _recent_ed = []
+        for _it in items:
+            if not _it.get('ed_slots'):
+                continue
+            _d = _it.get('sort_dt') or _it.get('dt')
+            if _d is None:
+                continue
+            _mins = (NOW - _d).total_seconds() / 60.0
+            if 0 <= _mins <= 24 * 60:
+                _recent_ed.append(_it)
+        _recent_ed.sort(key=lambda x: (x.get('sort_dt') or x.get('dt')), reverse=True)
+        _recent_ed = _recent_ed[:24]
+        if _recent_ed:
+            _have = {(x.get('slug') or '') for x in shown}
+            _add = [x for x in _recent_ed if (x.get('slug') or '') not in _have]
+            if _add:
+                shown = shown + _add
+                shown.sort(key=lambda x: (x.get('sort_dt') or x.get('dt') or NOW), reverse=True)
+                print('recent editorial rows added to the front lists: %d' % len(_add),
+                      file=sys.stderr)
+    except Exception as _reexc:
+        print('recent editorial rows skipped: %r' % (_reexc,), file=sys.stderr)
     # بطاقات سحبها الديسك من الواجهة (main 18/12 19:35): الصفحة تبقى، الكارت يخرج.
     FRONT_HIDE = set()
     try:
