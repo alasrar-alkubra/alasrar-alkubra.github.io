@@ -147,6 +147,31 @@ def norm(text):
     return [w for w in t.split() if len(w) >= 4 and w not in STOP]
 
 
+# كلمات بتتكرر في التعليقات والعناوين ومش دليل على تطابق (main 20/12 04:15)
+CAP_STOP = set('قال وقال قالت وقالت وسط اضاف اضافت'.split())
+
+
+def _stem(tokens):
+    """شيل «ال» التعريف: «الحرب» و«حرب» يبقوا كلمة واحدة (main 20/12 04:15)."""
+    out = set()
+    for w in tokens:
+        out.add(w)
+        if w.startswith('ال') and len(w) >= 5:
+            out.add(w[2:])
+    return out
+
+
+def caption_match(head, caption):
+    """تطابق حقيقي بين تعليق الصورة والعنوان: كلمتين دلاليتين مشتركتين على الأقل بعد
+    التطبيع وشيل «ال» وكلمات الحشو. مسار القبول ده بيتسجل في اللوج [caption-match]
+    عشان الديسك يراجعه بعينه لو الرقم طلع غريب (main 20/12 04:15)."""
+    if not head or not caption:
+        return False
+    h = _stem(set(head) - CAP_STOP)
+    c = _stem(set(caption) - CAP_STOP)
+    return len(h & c) >= 2
+
+
 def upgrade_url(u):
     """أكبر نسخة من نفس الصورة: قاهرة ٢٤ بتخزّن /WxHo/ وووردبريس بيلزق -WxH قبل الامتداد."""
     m = re.search(r'/(\d{2,4})x(\d{2,4})o?/', u)
@@ -514,6 +539,7 @@ def main():
             # كويسة بترفض بحجة «no headline match» (main 20/12 03:08).
             _pt = norm(page_title(html))
             _t_ok = bool(head) and bool(_pt) and len(head & set(_pt)) >= 0.5 * len(head)
+            cap_hit = False
             for cand, cand_src in page_image_candidates(html, url)[:8]:
                 try:
                     st, data = get(cand, timeout=8)
@@ -525,12 +551,17 @@ def main():
                     continue
                 alt = alt_for(html, cand)
                 ev = set(norm(alt)) | set(norm(cand))
+                # تعليق الصورة دليل تاني: كلمتين دلاليتين من العنوان موجودين في التعليق
+                # كفاية، والتعليقات العامة («معرض الصور»، «أهم الأخبار») بتفضل مرفوضة
+                # لأنها مش بتشارك كلمتين (main 20/12 04:15).
+                _cap_ok = caption_match(head, norm(alt))
                 # رابط جاي من الديسك لعنوان منشور: بنقبل أكبر صورة من غير شرط تطابق
                 # العنوان، لأن العنوان مش معانا في صف الواير (main 19/12 19:56).
-                if head and not ((head & ev) or _t_ok):
+                if head and not ((head & ev) or _t_ok or _cap_ok):
                     reason = 'no headline match: %s' % ((alt or 'no alt')[:40])
                     continue
                 picked = (cand, out, w, h, alt, cand_src)
+                cap_hit = bool(_cap_ok)
                 break
         except urllib.error.HTTPError as exc:
             # 403/429 = حجب، مش مصدر ميت (main 19/12 20:00)
@@ -551,8 +582,10 @@ def main():
                                 'fetched': __import__('datetime').date.today().isoformat(),
                                 'resolution': '%dx%d' % (w, h), 'credit': credit}
         prov['photos'][slug]['from'] = cand_src
-        log_lines.append('%s | %s | %s | %s | %s | %dx%d | %s [%s]' % (
-            slug, url, cand, credit_for(cand, url), prov['photos'][slug]['fetched'], w, h, credit, cand_src))
+        prov['photos'][slug]['match'] = 'caption' if cap_hit else 'alt/title'
+        log_lines.append('%s | %s | %s | %s | %s | %dx%d | %s [%s]%s' % (
+            slug, url, cand, credit_for(cand, url), prov['photos'][slug]['fetched'], w, h, credit,
+            cand_src, ' [caption-match]' if cap_hit else ''))
         done += 1
     # مدخلات كاذبة: صورة مسجّلة والملف مش موجود — تتشال (main 19/12 19:17)
     _dropped = []
