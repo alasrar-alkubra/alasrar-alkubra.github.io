@@ -3451,6 +3451,42 @@ def _apply_section_overrides(seq):
         print('section unify: %d row(s) re-routed by keyword' % _n2, file=sys.stderr)
 
 
+def _report_dead_overrides(items, older):
+    """مفتاح تثبيت مالوش سلَغ = تثبيت ميت (main 20/12 16:01). مبيوقفش البناء، بيطلع في اللوج
+    وفي docs/dead-overrides.log عشان يبان على الموقع نفسه."""
+    try:
+        _so = json.load(open(os.path.join(ROOT, 'content', 'section-overrides.json'), encoding='utf-8'))
+    except Exception:
+        return
+    if not isinstance(_so, dict):
+        return
+    _have = set()
+    for _it in list(items or []) + list(older or []):
+        _s = str((_it or {}).get('slug') or '').strip()
+        if _s:
+            _have.add(_s)
+    _nd = os.path.join(DIST, 'news')
+    try:
+        for _d in os.listdir(_nd):
+            if os.path.exists(os.path.join(_nd, _d, 'index.html')):
+                _have.add(_d)
+    except OSError:
+        pass
+    _dead = [str(k) for k in _so if str(k).strip() and str(k).strip() != 'note' and str(k).strip() not in _have]
+    _out = os.path.join(DIST, 'dead-overrides.log')
+    try:
+        with open(_out, 'w', encoding='utf-8') as _fh:
+            _fh.write('# تثبيتات أقسام مفاتيحها مش لاقية سلَغ — آخر بناء %s\n' % NOW.isoformat(timespec='minutes'))
+            for _k in _dead:
+                _fh.write('%s | %s\n' % (_k, _so.get(_k)))
+    except OSError:
+        pass
+    if _dead:
+        print('dead section overrides: %d key(s) match no slug' % len(_dead), file=sys.stderr)
+        for _k in _dead[:20]:
+            print('  dead override: %s' % _k, file=sys.stderr)
+
+
 def main():
     _guard_state_files()
     check = '--check' in sys.argv
@@ -3488,6 +3524,7 @@ def main():
         save_recent(items)
     older = merge_archive(items)
     _apply_section_overrides(older)
+    _report_dead_overrides(items, older)
     _apply_arabic_digits(older)
     # صفحات نُشرت قبل كده وسقطت من الموجة والأرشيف: الفهرس الدائم بيقول إنها كانت
     # منشورة، فنرجّعها من سجل الأرشيف بدل ما تفضل 404. المسحوب والتحويل مستثنيان.
