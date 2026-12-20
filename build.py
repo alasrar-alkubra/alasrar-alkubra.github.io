@@ -1099,5 +1099,58 @@ try:
             _fh2.write('front-pass fixed=%d pool=%d\n' % (_fixed2, len(_pool2)))
     except OSError:
         pass
+
+    # ===== فحص إجباري (main 20/12 09:05 و09:08) =====
+    # كارت غير مصري بفريم مصري — معروض أو في onerror — يفشل البناء. الـonerror
+    # كان بيحوّل خبر هرمز لصورة إسكندرية أول ما صورة المصدر تفشل.
+    _onerr = _re2.compile(r"onerror=\"[^\"]*?this\.src='([^']+)'")
+    _on_fixed = 0
+    for _a4 in _re2.findall(r'<article\b.*?</article>', _txt2, _re2.S):
+        _m4 = _onerr.search(_a4)
+        if not _m4 or 'neutral-eg-' not in _m4.group(1):
+            continue
+        _flat4 = _re2.sub(r'<[^>]+>', ' ', _a4)
+        if any(_w4 in _flat4 for _w4 in ('مصر', 'القاهرة', 'الإسكندرية', 'الجيزة', 'المصري', 'السويس', 'أسوان', 'الأقصر',
+                                         'طنطا', 'المنصورة', 'أسيوط', 'القليوبية', 'الشرقية', 'الفيوم', 'قنا',
+                                         'سوهاج', 'المنيا', 'بورسعيد', 'دمياط', 'البحيرة', 'كفر الشيخ',
+                                         'الإسماعيلية', 'بني سويف', 'شبين', 'بلبيس', 'الخصوص', 'منشأة ناصر')):
+            continue
+        _rep4 = ('/assets/fallback/neutral-arab-amman.jpg' if 'عربي' in _flat4
+                 else '/assets/fallback/neutral-world-airport-terminal.jpg')
+        _a4b = _a4.replace(_m4.group(1), _rep4)
+        _txt2 = _txt2.replace(_a4, _a4b, 1)
+        _on_fixed += 1
+    if _on_fixed:
+        try:
+            open(_home2, 'w', encoding='utf-8').write(_txt2)
+        except OSError:
+            pass
+        _sys.stderr.write('front onerror fallback fixed: %d card(s)\n' % _on_fixed)
+
+    _left2 = []
+    for _a3 in _re2.findall(r'<article\b.*?</article>', _txt2, _re2.S):
+        _flat3 = _re2.sub(r'<[^>]+>', ' ', _a3)
+        if any(_w3 in _flat3 for _w3 in ('مصر', 'القاهرة', 'الإسكندرية', 'الجيزة', 'المصري', 'السويس', 'أسوان', 'الأقصر',
+                                         'طنطا', 'المنصورة', 'أسيوط', 'القليوبية', 'الشرقية', 'الفيوم', 'قنا',
+                                         'سوهاج', 'المنيا', 'بورسعيد', 'دمياط', 'البحيرة', 'كفر الشيخ',
+                                         'الإسماعيلية', 'بني سويف', 'شبين', 'بلبيس', 'الخصوص', 'منشأة ناصر')):
+            continue
+        _sm3 = _re2.search(r'href="/news/([^/"]+)/"', _a3)
+        _slug3 = _sm3.group(1) if _sm3 else '?'
+        if _egre.search(_a3):
+            _left2.append(_slug3)
+        _m5 = _onerr.search(_a3)
+        if _m5 and 'neutral-eg-' in _m5.group(1):
+            _left2.append(_slug3 + ' (onerror)')
+    if _left2:
+        try:
+            with open(_os.path.join('docs', 'eg-frames.log'), 'a', encoding='utf-8') as _fh3:
+                _fh3.write('GUARD FAIL: %d card(s)\n' % len(_left2))
+                for _s3 in _left2[:20]:
+                    _fh3.write('  %s\n' % _s3)
+        except OSError:
+            pass
+        _sys.stderr.write('EG_FRAME_GUARD_FAIL: %d non-egyptian card(s) on an egyptian frame\n' % len(_left2))
+        raise SystemExit(1)
 except Exception as _e2b:
     _sys.stderr.write('front egyptian-frame fix skipped: %r\n' % (_e2b,))
