@@ -1508,7 +1508,10 @@ def load_editorial():
                                   'published_at': str(e.get('published_at') or '').strip(),
                                   'updated_at': str(e.get('updated_at') or '').strip(),
                                   'event_date': str(e.get('event_date') or '').strip(),
-                                  'section': str(e.get('section') or '').strip()})
+                                  'section': str(e.get('section') or '').strip(),
+                                  # الرابط كان بيتشال هنا: الصف بيتعاد تركيبه بحقول محددة،
+                                  # وsource_url مكانش في القائمة (main 20/12 17:03).
+                                  'source_url': str(e.get('source_url') or e.get('url') or e.get('source') or '').strip()})
         except Exception:
             continue
     out = []
