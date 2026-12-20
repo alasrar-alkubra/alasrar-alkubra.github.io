@@ -259,6 +259,23 @@ def alt_for(html, img_url):
     return best.strip()
 
 
+def page_title(html):
+    """عنوان صفحة المصدر: <title> ثم og:title ثم twitter:title ثم h1.
+    دليل على إن الصفحة هي الخبر نفسه لما الـalt يبقى عديم الفايدة (main 20/12 03:08)."""
+    out = []
+    m = re.search(r'<title[^>]*>(.*?)</title>', html, re.I | re.S)
+    if m:
+        out.append(re.sub(r'<[^>]+>', ' ', m.group(1)))
+    for pat in (r'<meta[^>]+property=["\']og:title["\'][^>]+content=["\']([^"\']*)',
+                r'<meta[^>]+content=["\']([^"\']*)["\'][^>]+property=["\']og:title',
+                r'<meta[^>]+name=["\']twitter:title["\'][^>]+content=["\']([^"\']*)',
+                r'<h1[^>]*>(.*?)</h1>'):
+        m = re.search(pat, html, re.I | re.S)
+        if m:
+            out.append(re.sub(r'<[^>]+>', ' ', m.group(1)))
+    return ' '.join(out).strip()
+
+
 def stamp_band(im):
     """شريط جهة/موقع مطبوع أسفل الصورة: صف فاتح فيه حواف كتير (نص وأيقونات)."""
     g = im.convert('L')
@@ -493,6 +510,10 @@ def main():
             if reason:
                 raise ValueError(reason)
             head = set(norm(row.get('title') or ''))
+            # عنوان صفحة المصدر دليل كافٍ: cairo24 بتحط alt="live" على صورها، فكانت صور
+            # كويسة بترفض بحجة «no headline match» (main 20/12 03:08).
+            _pt = norm(page_title(html))
+            _t_ok = bool(head) and bool(_pt) and len(head & set(_pt)) >= 0.5 * len(head)
             for cand, cand_src in page_image_candidates(html, url)[:8]:
                 try:
                     st, data = get(cand, timeout=8)
@@ -506,7 +527,7 @@ def main():
                 ev = set(norm(alt)) | set(norm(cand))
                 # رابط جاي من الديسك لعنوان منشور: بنقبل أكبر صورة من غير شرط تطابق
                 # العنوان، لأن العنوان مش معانا في صف الواير (main 19/12 19:56).
-                if head and not (head & ev):
+                if head and not ((head & ev) or _t_ok):
                     reason = 'no headline match: %s' % ((alt or 'no alt')[:40])
                     continue
                 picked = (cand, out, w, h, alt, cand_src)
