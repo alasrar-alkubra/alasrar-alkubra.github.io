@@ -809,6 +809,9 @@ def merge_scores(doc, timeout=8):
     n = 0
     for m in (doc.get('matches') or []):
         mid = str(m.get('id') or m.get('slug') or '')
+        if m.get('source') and (m.get('score') or {}).get('home') is not None:
+            # نتيجة مؤكدة بمصدر من الديسك: ملف live-data البعيد مايغلبهاش (main 20/12 20:33)
+            continue
         r = by_id.get(mid)
         if not r:
             continue
