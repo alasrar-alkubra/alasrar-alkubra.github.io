@@ -220,7 +220,31 @@ for _sec, _pat in D.KEY:
     SEC_TERM.setdefault(_sec, D._rx(_pat))
 
 
-def section_ok(sec, title):
+# عمل عسكري أو أمني خارج مصر = عالمي، مش حوادث (main 20/12 09:23).
+# «مصرع ٤ أشخاص بضربة أمريكية لقارب في الكاريبي» وصل في قسم حوادث لأن خلاصة
+# القاهرة ٢٤ مفروضة على حوادث والعنوان فيه «مصرع». القسم هنا معناه حوادث محلية.
+FOREIGN_OP = D._rx('ضربة|ضربات|غارة|غارات|هجوم|هجمات|قصف|إسقاط|أسقطت|مسيّرة|مسيرات|'
+                   'صاروخ|صواريخ|سفينة|قارب|ناقلة|مدمّرة|فرقاطة|قوات|جيش|بحرية|'
+                   'عملية عسكرية|اغتيال|اشتباك|اشتباكات|غواصة|طوربيد')
+_LOCAL_SECS = ('hawadeth', 'mohafazat', 'misr', 'akhbar', 'sihha', 'riyada', 'fan',
+               'tarikh', 'teknologia', 'iqtisad', 'taelim', 'sayarat')
+
+
+def foreign_op(title):
+    """فعل عسكري/أمني في مكان أجنبي: مكانه عالمي. خبر مصري يفضل زي ما هو."""
+    t = str(title or '')
+    if not t or not D.FOREIGN.search(t) or not FOREIGN_OP.search(t):
+        return False
+    try:
+        if D.egypt_subject(t):
+            return False
+        if D.GEO_EG.search(t):
+            return False
+    except Exception:
+        pass
+    return True
+
+
     """هل يحمل العنوان كلمة القسم؟ وعالمي لا يقبل إلا فعلًا خارجيًا."""
     if sec == 'akhbar':
         return True
@@ -376,6 +400,9 @@ def live_wire(now):
             sec = force or D.classify(en['title'], en['desc'], en['cat'])
             if force is None and not section_ok(sec, en['title']):
                 sec = 'akhbar'
+            # عمل عسكري خارجي في قسم محلي = عالمي (main 20/12 09:23)
+            if sec in _LOCAL_SECS and foreign_op(en['title']):
+                sec = 'alami'
             # الخارجي الذي لم ينتمِ لقسم آخر يذهب إلى عالمي، لا إلى الأخبار العامة
             if sec == 'akhbar' and D.FOREIGN.search(en['title'] or ''):
                 sec = 'alami'
