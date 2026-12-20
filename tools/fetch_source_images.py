@@ -60,7 +60,15 @@ PROV = os.path.join(ROOT, 'content', 'photo-sources.json')
 LOG = os.path.join(ROOT, 'content', 'photo-source.log')
 
 MIN_W, MIN_H = 1200, 675      # صفحة الخبر والخبر الرئيسي
-CARD_W, CARD_H = 800, 450      # كارت: أرضية ٨٠٠×٤٥٠ (main 20/12 06:46). أقل من كده مرفوض
+CARD_W, CARD_H = 600, 338      # كارت: أرضية ٦٠٠×٣٣٨ (main 20/12 20:48). أقل من كده مرفوض
+#   التغيير من ٨٠٠ لـ٦٠٠: البلد نفسها مبتنشرش أكبر من ٦٠٠×٣٣٨، والأناضول ٧٢٩، وأرضية ٨٠٠
+#   كانت بترفض أغلب الواير. على كارت ٤٠٠ بكسل الصورة ٦٠٠ لسه حادة.
+# أرضية قابلة للتغيير من غير تعديل كود: SOURCE_MIN_W=600 python3 tools/fetch_source_images.py
+try:
+    CARD_W = int(os.environ.get('SOURCE_MIN_W') or CARD_W)
+    CARD_H = int(os.environ.get('SOURCE_MIN_H') or CARD_H)
+except ValueError:
+    pass
 OUT_W, OUT_H = 1200, 675
 MAX_BYTES = 180 * 1024
 UA = ('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 '
@@ -253,6 +261,12 @@ def page_image_candidates(html, base):
 
     def add(u, source):
         if not u:
+            return
+        # بلايسهولدر وأيقونات تتبع: البلد بتحط images/onerror/Large600x338.jpg (لوجو البلد)
+        # والمواقع بتحط 1x1 أو spacer. مكانش لازم توصل لمرحلة التحميل (main 20/12 20:43).
+        _low = u.lower()
+        if any(k in _low for k in ('/onerror/', 'placeholder', 'noimage', 'no-image',
+                                   'blank.gif', 'spacer.', 'pixel.gif', '1x1.')):
             return
         u = u.strip().replace('&amp;', '&').replace('\\', '/')
         # مسارات فيها حروف عربية أو مسافة (البلد بتحط اسم الملف عربي): لازم تتحول
@@ -862,6 +876,8 @@ def main():
         tried += 1
         reason = ''
         picked = None
+        _tried_cands = 0
+        _cand_reasons = []
         # تاريخ الخبر: بيستخدم في رفض صورة أرشيف قديمة وقبول صورة من نفس اليوم
         _sdate = None
         for _k in ('published_at', 'dt', 'time', 'date'):
@@ -893,7 +909,10 @@ def main():
                 _pt = norm(page_title(html))
                 _t_ok = bool(head) and bool(_pt) and len(head & set(_pt)) >= 0.5 * len(head)
                 cap_hit = False
-                for cand, cand_src in page_image_candidates(html, url)[:8]:
+                # ١٥ مرشح بدل ٨ (main 20/12 20:43): صفحات البلد وسكاي بتحط أيقونات
+                # ٩٠×٢٣ قبل الصورة الحقيقية، فالقص عند ٨ كان بيخلي الصورة الحقيقية برة المدى.
+                for cand, cand_src in page_image_candidates(html, url)[:15]:
+                    _tried_cands += 1
                     try:
                         st, data = get(cand, timeout=8)
                     except Exception:
@@ -903,6 +922,7 @@ def main():
                         reason = ('too small: %dx%d' % (w, h)) if _why == 'small' else \
                                  ('stamped band: %dx%d' % (w, h) if _why == 'stamped' else
                                   'too heavy: %dx%d' % (w, h))
+                        _cand_reasons.append(reason)
                         continue
                     if looks_like_logo(Image.open(io.BytesIO(out))):
                         reason = 'logo or flat graphic'
@@ -1001,7 +1021,16 @@ def main():
                         picked = (_og_u, _o2, _w2, _h2, '', 'og')
                         reason = ''
         if not picked:
-            log_lines.append('%s | %s | - | - | - | - | rejected: %s' % (slug, _url0, reason or 'no image'))
+            # سبب الرفض لازم يقول أحسن حاجة اتلقت، مش آخر مرشح اتجرب:
+            # «too small: 90x23» كانت بتخفي إن فيه صورة ١٢٠٠×٦٧٥ عليها ووترمارك (main 20/12 20:43).
+            _why_final = reason or 'no image'
+            _strong = [r for r in _cand_reasons if not str(r).startswith('too small')]
+            if _strong:
+                _why_final = _strong[0]
+            elif _cand_reasons:
+                _why_final = _cand_reasons[-1]
+            log_lines.append('%s | %s | - | - | - | - | rejected: %s (tried %d candidates)'
+                             % (slug, _url0, _why_final, _tried_cands))
             # مصدر بيعرض صور صغيرة بس: بعد ١٢ حالة (مش ٣) ونتخطاه لباقي التشغيل.
             # العتبة ٣ كانت بتحرم مواقع كبيرة (البلد ٣٠ صف، قاهرة ٢٤ ١٦، سكاي ١٥، الأناضول ١٥)
             # من المحاولة خالص (main 20/12 14:46). الصورة المطبوعة عليها شريط مش «صغيرة».
