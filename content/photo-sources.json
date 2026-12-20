@@ -2735,7 +2735,8 @@
    "fetched": "2026-12-20",
    "resolution": "600x338",
    "credit": "الصورة: البلد",
-   "from": "jsonld"
+   "from": "jsonld",
+   "match": "alt/title"
   },
   "alkharjya-alhndya-asaba-3-bhara-wfqdan-2-akhryn-athr-hjwm-al-5871": {
    "page": "https://www.elbalad.news/7217968",
@@ -2753,7 +2754,8 @@
    "fetched": "2026-12-20",
    "resolution": "600x338",
    "credit": "الصورة: البلد",
-   "from": "img"
+   "from": "img",
+   "match": "alt/title"
   },
   "qbl-nhaya-dysmbr-alhkwma-tkshf-mwad-aalan-ntaej-bhth-aldkhl-697b": {
    "page": "https://www.elbalad.news/7223613",
@@ -2798,7 +2800,8 @@
    "fetched": "2026-12-20",
    "resolution": "600x338",
    "credit": "الصورة: البلد",
-   "from": "jsonld"
+   "from": "jsonld",
+   "match": "caption"
   },
   "alsjn-almobd-lmthm-qtl-shaba-wasab-athnyn-akhryn-bsbb-khlafa-d070": {
    "page": "https://www.elbalad.news/7219346",
@@ -5323,6 +5326,126 @@
    "resolution": "600x338",
    "credit": "الصورة: البلد",
    "from": "jsonld",
+   "match": "caption"
+  },
+  "wzyr-alkharjya-alamryky-tqdmna-nhw-atfaq-slam-byn-asraeyl-wl-d563": {
+   "page": "https://www.masrawy.com/news/news_publicaffairs/details/2026/12/20/3096552/%D9%88%D8%B2%D9%8A%D8%B1-%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9-%D8%A7%D9%84%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A-%D8%AA%D9%82%D8%AF%D9%85%D9%86%D8%A7-%D9%86%D8%AD%D9%88-%D8%A7%D8%AA%D9%81%D8%A7%D9%82-%D8%B3%D9%84%D8%A7%D9%85-%D8%A8%D9%8A%D9%86-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84-%D9%88%D9%84%D8%A8%D9%86%D8%A7%D9%86-%D9%88%D9%85%D8%B6%D9%8A%D9%82-%D9%87%D8%B1%D9%85%D8%B2-%D9%8A%D8%B3%D8%AA%D8%B9%D9%8A%D8%AF-%D8%B9%D8%A7%D9%81%D9%8A%D8%AA%D9%87",
+   "image": "https://media.gemini.media/img/large/2026/7/23/2026_7_23_20_17_47_89.webp",
+   "alt": "ماركو روبيو وزير الخارجية الأمريكي",
+   "fetched": "2026-12-20",
+   "resolution": "768x432",
+   "credit": "الصورة: مصراوي",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "rwbyw-tramb-yltqy-ayznkwt-khlal-ayam-wmdyq-hrmz-astaad-aafyt-a3a3": {
+   "page": "https://www.elbalad.news/7223787",
+   "image": "https://media.elbalad.news/2026/12/large/8351016650636202612091131273127.jpg",
+   "alt": "روبيو",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "algha-arwd-fylm-dune-fy-alsyn-bsbb-tsryhat-msmma-alazya-an-a-d290": {
+   "page": "https://www.cairo24.com/2550543",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/199/1/800x450o/673.webp",
+   "alt": "من فيلم Dune 3",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "alsawdya-qnslya-alswdan-twdh-ajraat-altrhyl-altway-llmwatnyn-1096": {
+   "page": "https://arabic.cnn.com/middle-east/article/2026/12/20/sudan-consulate-jeddah-deportation-requirements",
+   "image": "https://media.cnn.com/api/v1/images/stellar/prod/cnnarabic-2025-12-24-images-318639.jpg?c=16x9",
+   "alt": "شبكة CNN تتحدث إلى رئيس وزراء السودان وسط جهود التوصل إلى وقف إطلاق النار",
+   "fetched": "2026-12-20",
+   "resolution": "2499x1406",
+   "credit": "الصورة: سي إن إن",
+   "from": "img",
+   "match": "caption"
+  },
+  "asaar-alkhdrwat-walfakha-alywm-alahd-dysmbr-albsla-b-jnyha-w-3088": {
+   "page": "https://www.cairo24.com/2550487",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/193/4/800x450o/568.webp",
+   "alt": "أسعار الخضروات والفاكهة",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "aghtyal-msaad-aldyf-bghara-asraeylya-wst-ghza-6920": {
+   "page": "https://www.elbalad.news/7217259",
+   "image": "https://media.elbalad.news/2026/12/large/182863463981920261214040718718.jpg",
+   "alt": "قصف إسرائيلي على غزة، صورة أرشيفية",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "mn-aljlyl-ala-jnwb-lbnan-mnawra-asraeylya-wasaa-tthyr-mkhawf-a02a": {
+   "page": "https://www.elbalad.news/7215514",
+   "image": "https://media.elbalad.news/2026/12/large/8601205650064202612130921342134.jpg",
+   "alt": "أرشيفية",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "alaraq-wbrytanya-ybhthan-tnfydh-tfahmat-lmkafha-alarhab-walj-c3f2": {
+   "page": "https://www.aa.com.tr/ar/%D8%A7%D9%84%D8%AF%D9%88%D9%84-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82-%D9%88%D8%A8%D8%B1%D9%8A%D8%B7%D8%A7%D9%86%D9%8A%D8%A7-%D9%8A%D8%A8%D8%AD%D8%AB%D8%A7%D9%86-%D8%AA%D9%86%D9%81%D9%8A%D8%B0-%D8%AA%D9%81%D8%A7%D9%87%D9%85%D8%A7%D8%AA-%D9%84%D9%85%D9%83%D8%A7%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%A5%D8%B1%D9%87%D8%A7%D8%A8-%D9%88%D8%A7%D9%84%D8%AC%D8%B1%D9%8A%D9%85%D8%A9-%D8%A7%D9%84%D9%85%D9%86%D8%B8%D9%85%D8%A9/4157217",
+   "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/13/thumbs_b_c_d4088be646f3cda09752641f06999288.jpg",
+   "alt": "Content media",
+   "fetched": "2026-12-20",
+   "resolution": "864x486",
+   "credit": "الصورة: الأناضول",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "mn-bynhm-mka-walmdyna-amtar-radya-tdrb-ajza-mtadda-mn-alsawd-a868": {
+   "page": "https://www.elbalad.news/7215588",
+   "image": "https://media.elbalad.news/2026/12/large/6402101893998202612110348524852.jpg",
+   "alt": "شبورة كثيفة وأمطار على عدة مناطق.. تفاصيل حالة الطقس اليوم السبت ودرجات الحرارة",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "img",
+   "match": "caption"
+  },
+  "alshabak-yaln-tfkyk-shbka-lthryb-alaslha-mn-swrya-wykshf-twr-e31c": {
+   "page": "https://www.elbalad.news/7215771",
+   "image": "https://media.elbalad.news/2026/12/large/18291357323880202612131249494949.jpg",
+   "alt": "جهاز الشاباك",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "alswdan-nzwh-1350-shkhsa-bwlaya-alnyl-alabyd-e40a": {
+   "page": "https://www.aa.com.tr/ar/%D8%A7%D9%84%D8%AF%D9%88%D9%84-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86-%D9%86%D8%B2%D9%88%D8%AD-1350-%D8%B4%D8%AE%D8%B5%D8%A7%D9%8B-%D8%A8%D9%88%D9%84%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D9%86%D9%8A%D9%84-%D8%A7%D9%84%D8%A3%D8%A8%D9%8A%D8%B6/4157672",
+   "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/13/thumbs_b_c_621f3ab8d40e04e7912d1f75d5b1236e.jpg",
+   "alt": "Content media",
+   "fetched": "2026-12-20",
+   "resolution": "864x486",
+   "credit": "الصورة: الأناضول",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "alswdan-mbawth-ammy-ytrq-bab-alahzab-alsyasya-waljfaf-yhjr-a-73c6": {
+   "page": "https://www.aljazeera.net/news/2026/12/14/%d8%a7%d9%84%d8%b3%d9%88%d8%af%d8%a7%d9%86-%d9%85%d8%a8%d8%b9%d9%88%d8%ab-%d8%a3%d9%85%d9%85%d9%8a-%d9%8a%d8%b7%d8%b1%d9%82-%d8%a8%d8%a7%d8%a8?traffic_source=rss",
+   "image": "https://www.aljazeera.net/wp-content/uploads/2026/12/cabfly-krty-1797200630.png?resize=960%2C1280&quality=65",
+   "alt": "****داخلية*** مبعوث الأممم الامم للمتحدة للسودان بيكا فيستو يجري مشاورات مع الامين العام للحركة الاسلامية علي كرتي المصدر:الجزيرة-",
+   "fetched": "2026-12-20",
+   "resolution": "960x1280",
+   "credit": "الصورة: الجزيرة",
+   "from": "srcset",
    "match": "caption"
   }
  }
