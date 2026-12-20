@@ -1,0 +1,139 @@
+{
+ "note": "Fallback map for the site desk. Pick the section frame list, rotate in order, and never use the same frame more than 3 times in one day. Path on the site: /assets/fallback/neutral-<name>.jpg",
+ "rule_egypt": "Never place an eg-* frame on a non-Egyptian story, not even as a fallback.",
+ "path_template": "/assets/fallback/neutral-{frame}.jpg",
+ "sections": {
+  "عالمي": {
+   "library": "world",
+   "frames": [
+    "world-globe",
+    "world-flags-row",
+    "world-city-skyline-eu",
+    "world-map-ar",
+    "world-bridge-city",
+    "world-skyline-night",
+    "world-mountains",
+    "world-railway-station",
+    "world-government-night",
+    "world-parliament-dome",
+    "world-un-geneva",
+    "world-port-cranes",
+    "world-airport-terminal"
+   ]
+  },
+  "سياسة": {
+   "library": "world",
+   "frames": [
+    "world-government-night",
+    "world-parliament-dome",
+    "world-un-geneva",
+    "world-flags-row",
+    "world-map-ar",
+    "world-city-skyline-eu",
+    "world-globe"
+   ]
+  },
+  "عربي": {
+   "library": "arab",
+   "frames": [
+    "arab-amman",
+    "arab-casablanca-street",
+    "arab-tunis-rooftops",
+    "arab-beirut-street",
+    "arab-doha-skyline",
+    "arab-riyadh-skyline",
+    "arab-kuwait-towers",
+    "arab-dubai-towers",
+    "arab-beirut-minarets",
+    "arab-tunis-clocktower",
+    "arab-riyadh-plaza"
+   ]
+  },
+  "مصر": {
+   "library": "egypt",
+   "frames": [
+    "eg-cairo-street",
+    "eg-nile-bridge",
+    "eg-cairo-square",
+    "eg-alexandria-street",
+    "eg-metro-clock",
+    "eg-cairo-rooftops",
+    "eg-government-building",
+    "eg-alexandria-corniche",
+    "eg-cairo-market",
+    "eg-nile-feluccas"
+   ]
+  },
+  "اقتصاد": {
+   "library": "economy",
+   "frames": [
+    "econ-numbers-screen",
+    "econ-stock-board",
+    "econ-factory-plant",
+    "world-port-cranes",
+    "world-railway-station"
+   ]
+  },
+  "رياضة": {
+   "library": "sport",
+   "frames": [
+    "sport-pitch-empty",
+    "sport-indoor-hall",
+    "sport-ball-grass"
+   ]
+  },
+  "تعليم": {
+   "library": "world",
+   "frames": [
+    "world-globe",
+    "world-map-ar",
+    "world-city-skyline-eu",
+    "world-railway-station"
+   ]
+  },
+  "صحة": {
+   "library": "health",
+   "frames": [
+    "health-hospital-exterior",
+    "health-lab-bench",
+    "health-ambulance"
+   ]
+  },
+  "حوادث": {
+   "library": "health",
+   "frames": [
+    "health-ambulance",
+    "eg-cairo-street",
+    "eg-alexandria-street",
+    "world-bridge-city"
+   ]
+  },
+  "أحدث الأخبار": {
+   "library": "mixed",
+   "frames": [
+    "world-globe",
+    "eg-cairo-street",
+    "arab-amman",
+    "econ-numbers-screen",
+    "health-ambulance",
+    "world-flags-row"
+   ]
+  },
+  "فن": {
+   "library": "world",
+   "frames": [
+    "world-city-skyline-eu",
+    "world-globe",
+    "world-map-ar"
+   ]
+  },
+  "تكنولوجيا": {
+   "library": "world",
+   "frames": [
+    "world-globe",
+    "world-city-skyline-eu",
+    "econ-numbers-screen"
+   ]
+  }
+ }
+}
