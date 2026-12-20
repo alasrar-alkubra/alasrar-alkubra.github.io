@@ -2847,6 +2847,35 @@ def _ev_same_event(a, b):
         return False
 
 
+def _dedupe_by_slug(items):
+    """صف واحد لكل سلَغ — الأحدث يفوز (main 21/12 00:44).
+
+    التكرار بالسلَغ بيعمل حاجتين وحشين: نفس الخبر يطلع مرتين على الرئيسية،
+    ومستحيل ننقل خبر من قسم لقسم لأن الصف الجديد بمفتاح slot+slug بيفضل جانبه.
+    """
+    def _k(it):
+        _v = it.get('dt') or it.get('updated_at') or it.get('updated') or NOW
+        return _v.isoformat() if hasattr(_v, 'isoformat') else str(_v or '')
+
+    best = {}
+    order = []
+    for it in items:
+        _sl = str(it.get('slug') or '').strip()
+        if not _sl:
+            order.append(it)
+            continue
+        cur = best.get(_sl)
+        if cur is None:
+            best[_sl] = it
+            order.append(_sl)
+            continue
+        if _k(it) > _k(cur):
+            best[_sl] = it
+        elif _k(it) == _k(cur) and it.get('section') and not cur.get('section'):
+            best[_sl] = it
+    return [best[x] if isinstance(x, str) else x for x in order]
+
+
 def dedupe_items(items):
     """خبر واحد = صف واحد: نفس العنوان أو نفس الحدث في نافذة قصيرة يبقى مرة واحدة،
     وفي القسم الأصح (السياسة/العالم/مصر قبل فن، وفن قبل أخبار عامة)."""
@@ -3729,6 +3758,7 @@ def main():
     except Exception as exc:
         print('image cache save failed', exc, file=sys.stderr)
     items = dedupe_items(merge_recent(items))
+    items = _dedupe_by_slug(items)  # صف واحد لكل سلَغ (main 21/12 00:44)
     _apply_section_overrides(items)
     _apply_arabic_digits(items)
     # Thin-sweep guard: a sweep that did not read all its feeds must not replace a fuller wire.
