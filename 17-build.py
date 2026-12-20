@@ -5128,6 +5128,40 @@ def main():
 <language>ar</language><lastBuildDate>{rfc(NOW)}</lastBuildDate>
 <atom:link href="{BASE}/feed.xml" rel="self" type="application/rss+xml"/>{ents}</channel></rss>''')
 
+    # فيد لكل قسم (main 20/12 18:15): الرئيسية ليها فيد والأقسام لأ، والمُجمِّعات والمواقع
+    # اللي بتتابع مجال واحد محتاجة فيد للقسم. نفس القالب، بمواد القسم اللي ليها صفحة بس
+    # (عشان ما نبعتش لينك بيوصل ٤٠٤)، وبحد ٤٠ مادة زي الرئيسية.
+    def _feed_ok(x):
+        if not x.get('slug'):
+            return False
+        if not EDITORIAL_ONLY:
+            return True
+        if x.get('edited') or x.get('kind') == 'video':
+            return True
+        return (x.get('slug') or '') in PUBLISHED_SLUGS
+
+    _feeds = 0
+    for _fsec, _flist in sections.items():
+        _fi = [x for x in _flist if _feed_ok(x)][:40]
+        if not _fi:
+            continue
+        _fents = ''.join(
+            f'<item><title>{e(i["headline"])}</title><link>{BASE}/news/{i["slug"]}/</link>'
+            f'<guid isPermaLink="true">{BASE}/news/{i["slug"]}/</guid>'
+            + (f'<pubDate>{rfc(i["dt"])}</pubDate>' if i.get('time_real') else '')
+            + f'<category>{e(SEC_NAME.get(i["section"]) or i["section"])}</category>'
+            f'<description>{e(i["standfirst"])}</description></item>'
+            for i in _fi)
+        write('section/%s/feed.xml' % _fsec, f'''<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>{e(R.SITE["agency"])} — {e(SEC_NAME.get(_fsec) or _fsec)}</title><link>{BASE}/section/{_fsec}/</link>
+<description>{e(R.SITE["desc"])}</description>
+<language>ar</language><lastBuildDate>{rfc(NOW)}</lastBuildDate>
+<atom:link href="{BASE}/section/{_fsec}/feed.xml" rel="self" type="application/rss+xml"/>{_fents}</channel></rss>''')
+        _feeds += 1
+    if _feeds:
+        print('section feeds: %d' % _feeds, file=sys.stderr)
+
     # sitemap + robots
     # lastmod حقيقي مش وقت البناء (main 20/12 11:14): ٦٣ رابط كانوا بيقولوا لجوجل
     # «اتغيرنا» كل بناء، فحصة الزحف بتتصرف على صفحات ترقيم مالهاش قيمة.
