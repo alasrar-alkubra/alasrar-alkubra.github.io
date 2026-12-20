@@ -49,7 +49,9 @@ def _dt(s):
 
 
 def _clock(d):
-    return ar_num('%d:%02d' % (d.hour, d.minute))
+    # ١٢ ساعة زي باقي الموقع (main 21/12 00:44): الموقع كله بيكتب «٩:٣٢ م»
+    _h = d.hour % 12 or 12
+    return '%s:%s %s' % (ar_num(_h), ar_num('%02d' % d.minute), 'ص' if d.hour < 12 else 'م')
 
 
 def _day_label(d, now):
@@ -209,6 +211,8 @@ KIND_AR = {'corner': 'ركنية', 'var': 'فيديو', 'goal': 'هدف', 'ht': 
 def _updates_html(m):
     ups = m.get('updates') or []
     if not ups:
+        if _st(m) in DONE_ST:
+            return '<div class="lv-empty">مفيش تحديثات نصية مسجّلة لهذا الماتش.</div>'
         return '<div class="lv-empty">المتابعة النصية هتبدأ مع صافرة البداية.</div>'
     rows = []
     for u in ups:
@@ -303,7 +307,7 @@ def render_match(m, now, base, doc_updated=''):
         if _pa.get('coach'):
             _pre_rows.append(('المدرب — %s' % (m.get('away') or ''), _pa['coach']))
     _pre = ''
-    if _pre_rows or (ko and st == 'scheduled'):
+    if st == 'scheduled' and (_pre_rows or ko):  # «قبل الماتش» مش على ماتش انتهى (main 21/12 00:44)
         rows = ''.join('<div class="lv-pre-row"><span class="lv-pre-k">%s</span>'
                        '<span class="lv-pre-v">%s</span></div>' % (e(k), e(v)) for k, v in _pre_rows)
         cd = ('<div class="lv-pre-row"><span class="lv-pre-k">البداية</span>'
@@ -570,7 +574,7 @@ def _row(m, now, linked):
     chan = (m.get('channel') or '').strip()
     _un = 'لم يُعلن'
     _v = '' if (not venue or _un in venue) else e(venue)
-    _c = e(chan) if chan else ''
+    _c = e(chan) if (chan and _un not in chan) else ''  # «لم يُعلن» مكررة = ضوضاء (main 21/12 00:44)
     if _v and _c:
         tail = '%s · %s' % (_v, _c)
     elif _v:
@@ -787,13 +791,16 @@ def band(doc, now):
     score = ''
     if sc.get('home') is not None and sc.get('away') is not None:
         score = ' %s – %s' % (ar_num(sc['home']), ar_num(sc['away']))
-    return (
-        '<a class="lv-band" href="/live/%s/" style="display:flex;gap:10px;align-items:center;'
-        'justify-content:space-between;border:1px solid #e6e0d4;border-radius:10px;'
-        'padding:10px 14px;margin:0 0 14px;text-decoration:none;background:#fffdf8">'
-        '<span style="font-weight:800">%s %s × %s%s</span>'
-        '<span style="font-size:13px;color:#b3261e;font-weight:700">%s</span></a>'
-    ) % (e(slug), e(pref), e(m.get('home') or ''), e(m.get('away') or ''), e(score), e(line))
+    _inner = ('<span style="font-weight:800">%s %s × %s%s</span>'
+              '<span style="font-size:13px;color:#b3261e;font-weight:700">%s</span>') % (
+        e(pref), e(m.get('home') or ''), e(m.get('away') or ''), e(score), e(line))
+    _style = ('display:flex;gap:10px;align-items:center;justify-content:space-between;'
+              'border:1px solid #e6e0d4;border-radius:10px;padding:10px 14px;margin:0 0 14px;'
+              'text-decoration:none;background:#fffdf8')
+    # الشريط كان بيربط دايمًا، فماتش بلا صفحة = ٤٠٤ من الرئيسية (main 21/12 00:44)
+    if _has_page(m):
+        return '<a class="lv-band" href="/live/%s/" style="%s">%s</a>' % (e(slug), _style, _inner)
+    return '<div class="lv-band" style="%s">%s</div>' % (_style, _inner)
 
 
 def render_all(root, dist, base, now=None):
