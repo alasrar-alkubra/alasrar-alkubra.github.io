@@ -416,6 +416,9 @@ DONE_ST = ('ft', 'postponed', 'cancelled', 'awarded')
 # على ماتشات خلصت من ٢٤ ساعة. القواعد: مفيش «مباشر» ولا سكور من ملف أقدم من ٤٥ دقيقة،
 # وماتش بدأ من أكتر من ٤ ساعات ولسه بلا نتيجة مؤكدة يتشال من العرض.
 STALE_MIN = 45
+# التحذير الظاهر على الصفحة لساعة واحدة بس: الملف أقدم من ٦ ساعات (main 20/12 23:08).
+# قبل كده سطر معلومات عادي بوقت آخر تحديث — التحذير اللي بيظهر دايمًا بيبقى ضوضاء.
+WARN_MIN = 360
 DROP_AFTER_MIN = 240
 SRC_MIN_LEN = 3
 MAX_AGE_MIN = 2880  # صفحة البث بتعرض آخر ٤٨ ساعة بس (main 20/12 20:25)
@@ -709,13 +712,16 @@ def render_index(doc, now, base, stale=False):
     live = [m for m in ms if _is_live(_st(m))]
     soon = [m for m in ms if _st(m) not in LIVE_ST and _st(m) not in DONE_ST]
     done = [m for m in ms if _st(m) in DONE_ST]
-    # الختم = وقت البناء نفسه، مش وقت ملف البيانات (main 19/12 18:50)
-    stamp = 'آخر تحديث %s' % _clock(now)
+    # سطر معلومات عادي بوقت ملف النتايج، والتحذير لملف أقدم من ٦ ساعات بس (main 20/12 23:08)
+    _upd = _dt(doc.get('updated')) or now
+    _age = (now - _upd).total_seconds() / 60.0
+    _warn = _age > WARN_MIN or _age < -5
+    stamp = 'آخر تحديث للنتايج: %s' % _clock(_upd)
 
     parts = ['<h1 class="lv-title">مواعيد الماتشات والنتايج</h1>']
-    if stale:
+    if _warn:
         parts.append('<div class="lv-stale">النتايج مش متحدّثة — آخر تحديث لملف النتايج '
-                     'عدّى ٤٥ دقيقة. الماتشات اللي كانت شغالة بتظهر «غير متاح» لحد ما '
+                     'عدّى ٦ ساعات. الماتشات اللي كانت شغالة بتظهر «غير متاح» لحد ما '
                      'النتيجة تتأكد من مصدر.</div>')
     if stamp:
         parts.append('<div class="lv-meta lv-stamp">%s · التوقيت بتوقيت القاهرة</div>' % e(stamp))
