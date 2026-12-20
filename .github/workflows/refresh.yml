@@ -359,6 +359,11 @@ jobs:
               sys.exit(1)
           print('Publication guard passed: no Git conflict markers or unmerged paths.')
           PYGUARD
+      # رؤوس الكاش لـCloudflare Pages (main 20/12 09:44): HTML عمره قصير، الصور طويلة.
+      # الملف ساكن في الريبو، والبناء بيمسح docs/ فبننسخه قبل النشر.
+      - name: Copy the cache headers into the build output
+        run: |
+          if [ -f _headers ]; then cp _headers docs/_headers; fi
       - name: Keep the built site in the repo
         shell: bash
         run: |
