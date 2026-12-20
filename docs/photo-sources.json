@@ -2520,12 +2520,13 @@
   },
   "alathad-alawrwby-yghrm-tyk-twk-1-9-mlyar-ywrw-bsbb-myzath-al-37b1": {
    "page": "https://www.bbc.com/arabic/articles/c6evrrppy9kdo?at_medium=RSS&at_campaign=rss",
-   "image": "https://static.files.bbci.co.uk/ws/simorgh-assets/public/arabic/images/metadata/poster-1024x576.png",
-   "alt": "",
+   "image": "https://ichef.bbci.co.uk/news/1024/branded_arabic/6f75/live/294b4ed0-fa8d-11f1-bcc1-a7cb12f72d56.jpg",
+   "alt": "لقطة تُظهر إصبعاً فوق أيقونة تطبيق تيك توك على شاشة هاتف محمول.",
    "fetched": "2026-12-20",
    "resolution": "1024x576",
    "credit": "الصورة: بي بي سي",
-   "from": "jsonld"
+   "from": "jsonld",
+   "match": "caption"
   },
   "mqtl-njl-alreys-alsabq-lljbha-altrkmanya-alaraqya-fy-krkwk-c13c": {
    "page": "https://www.aa.com.tr/ar/%D8%A7%D9%84%D8%AF%D9%88%D9%84-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/%D9%85%D9%82%D8%AA%D9%84-%D9%86%D8%AC%D9%84-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D8%B3%D8%A7%D8%A8%D9%82-%D9%84%D9%84%D8%AC%D8%A8%D9%87%D8%A9-%D8%A7%D9%84%D8%AA%D8%B1%D9%83%D9%85%D8%A7%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%D8%A9-%D9%81%D9%8A-%D9%83%D8%B1%D9%83%D9%88%D9%83/4164267",
@@ -4101,6 +4102,596 @@
    "resolution": "600x338",
    "credit": "الصورة: البلد",
    "from": "jsonld"
+  },
+  "ayznkwt-snbqa-fy-qtaa-ghza-twyla-6ca1": {
+   "page": "https://aawsat.com/node/5354414",
+   "image": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1917712_0.jpeg.webp?VersionId=6rVuIRdh5bIqrDtg_CioKycd7sPwrmZK",
+   "alt": "فلسطينيون نازحون ينتظرون للحصول على وجبة طعام ساخنة يوزعها مطبخ خيري في مخيم النصيرات للاجئين وسط قطاع غزة الخميس (أ.ف.ب)",
+   "fetched": "2026-12-20",
+   "resolution": "1200x800",
+   "credit": "الصورة: الشرق الأوسط",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "hjmat-hwthya-anyfa-tstdm-bsmwd-jbhat-taz-c393": {
+   "page": "https://aawsat.com/node/5354023",
+   "image": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1916636_0.jpeg.webp?VersionId=os5tuR4kyXKETwUQ6h81hs1SKYR1wUhI",
+   "alt": "سكان في تعز يشعلون إطارات السيارات احتجاجاً على الحصار الحوثي المستمر (رويترز)",
+   "fetched": "2026-12-20",
+   "resolution": "1200x800",
+   "credit": "الصورة: الشرق الأوسط",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "hmas-mltzmwn-bwqf-atlaq-alnar-wala-alwsta-alzam-alahtlal-btn-1386": {
+   "page": "https://www.elbalad.news/7216779",
+   "image": "https://media.elbalad.news/2025/11/large/75912903726220251120090359359.jpg",
+   "alt": "حماس",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "wlyd-khlyl-takhr-tnfydh-mshrwa-ghzl-almhla-alastthmary-tsbb-7e7c": {
+   "page": "https://www.elbalad.news/7216729",
+   "image": "https://media.elbalad.news/2026/12/large/709893077924202612091151145114.jpg",
+   "alt": "غزل المحله",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "dwabt-qanwnya-ltbadl-almalwmat-aldrybya-dwn-aladrar-balasrar-4818": {
+   "page": "https://www.elbalad.news/7216733",
+   "image": "https://www.elbalad.news/images/onerror/Large600x338.jpg",
+   "alt": "تعبيرية",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: البلد",
+   "from": "img",
+   "match": "alt/title"
+  },
+  "alkharjya-alkwytya-tdyn-bshda-tkrar-alaatdaat-alayranya-ala-dab7": {
+   "page": "https://www.elbalad.news/7216706",
+   "image": "https://media.elbalad.news/2026/11/large/8351016650636202611051248434843.jpg",
+   "alt": "الكويت",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "atl-tqny-ydrb-fysbwk-wwatsab-wanstjram-bshkl-mfaje-64f3": {
+   "page": "https://www.cairo24.com/2546474",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/111/7/800x450o/316.webp",
+   "alt": "فيسبوك وانستجرام",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "akhbar-alwady-aljdyd-antlaq-mbadra-shbabna-shrka-altnmya-ltk-1a7b": {
+   "page": "https://www.elbalad.news/7216652",
+   "image": "https://media.elbalad.news/2026/12/large/7011395793464202612140214331433.jpg",
+   "alt": "ديوان محافظة الوادي الجديد",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "ashghalat-fnadq-mrsa-alm-walghrdqa-tqtrb-mn-altaqa-alkamla-r-aad0": {
+   "page": "https://www.elbalad.news/7216439",
+   "image": "https://media.elbalad.news/2026/12/large/1816212694550420261213100429429.jpg",
+   "alt": "رامي فايز",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "ahtjajat-tam-40-mdyna-almanya-llmtalba-bhzr-hzb-albdyl-d893": {
+   "page": "https://www.dw.com/ar/احتجاجات-تعم-40-مدينة-ألمانية-للمطالبة-بحظر-حزب-البديل/a-80210448?maca=ara-rss-ar-all-1125-xml-mrss",
+   "image": "https://static.dw.com/image/80210324_804.jpg",
+   "alt": "يتمثل المطلب الرئيسي للمحتجين في الشروع بدراسة إمكانية تقديم طلب لحظر حزب البديل المناهض للهجرة أمام المحكمة الدستورية الاتحادية صورة من: Christian Ditsch/epd",
+   "fetched": "2026-12-20",
+   "resolution": "767x767",
+   "credit": "الصورة: dw.com",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "alsyaha-thdhr-alfnadq-mn-aqama-khyam-aw-hflat-ras-alsna-dwn-a211": {
+   "page": "https://www.elbalad.news/7216371",
+   "image": "https://media.elbalad.news/2026/12/large/674255947712202612130913561356.jpg",
+   "alt": "حفلات رأس السنة",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "altaawn-alkhlyjy-hsar-taz-jryma-ansanya-5b86": {
+   "page": "https://aawsat.com/node/5352363",
+   "image": "https://aawsat.com/s3/files/styles/310xauto/public/2026-12/1918692.jpeg.webp",
+   "alt": "صورة الغلاف",
+   "fetched": "2026-12-20",
+   "resolution": "620x905",
+   "credit": "الصورة: الشرق الأوسط",
+   "from": "img",
+   "match": "alt/title"
+  },
+  "hyea-flstynya-ljna-asraeylya-tbhth-28-mkhtta-astytanya-alarb-d564": {
+   "page": "https://www.aa.com.tr/ar/%D8%A7%D9%84%D8%AF%D9%88%D9%84-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/%D9%87%D9%8A%D8%A6%D8%A9-%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86%D9%8A%D8%A9-%D9%84%D8%AC%D9%86%D8%A9-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84%D9%8A%D8%A9-%D8%AA%D8%A8%D8%AD%D8%AB-28-%D9%85%D8%AE%D8%B7%D8%B7%D8%A7-%D8%A7%D8%B3%D8%AA%D9%8A%D8%B7%D8%A7%D9%86%D9%8A%D8%A7-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1/4157700",
+   "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/13/thumbs_b_c_a86c40cffd876bae7768a8b19193223d.jpg",
+   "alt": "Content media",
+   "fetched": "2026-12-20",
+   "resolution": "864x486",
+   "credit": "الصورة: الأناضول",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "alywm-antlaq-amthanat-albrmja-waldhka-alastnaay-ltlab-awla-t-2ec9": {
+   "page": "https://www.cairo24.com/2546406",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/120/3/800x450o/235.webp",
+   "alt": "امتحان البرمجة -",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "wfaa-aazf-frqa-journey-dyn-kastrwnwfw-an-amr-nahz-62-aama-c83c": {
+   "page": "https://www.cairo24.com/2546399",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/198/6/800x450o/238.webp",
+   "alt": "الموسيقي الأمريكي",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "anfjarat-waatrad-msyrat-maadya-aljysh-alkwyty-yaln-altsdy-lh-2006": {
+   "page": "https://www.elbalad.news/7216675",
+   "image": "https://media.elbalad.news/2026/12/large/8601205650064202612140420422042.jpg",
+   "alt": "أرشيفية",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "thsba-ldrba-amrykya-kwba-taln-rfa-hala-alastadad-wtda-aldfaa-cfc7": {
+   "page": "https://www.elbalad.news/7215452",
+   "image": "https://media.elbalad.news/2026/11/large/87357421798020261116093002302.jpg",
+   "alt": "ترامب: سأذهب إلى أوكرانيا بمجرد تحقيق السلام مع روسيا.. ولا أفكر في ضرب «كوبا» الآن",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "img",
+   "match": "alt/title"
+  },
+  "hjwm-awkrany-balmsyrat-ala-byljwrwd-alrwsya-asaba-16-shkhsa-d164": {
+   "page": "https://www.elbalad.news/7215493",
+   "image": "https://media.elbalad.news/2026/12/large/86012056500642026121309050555.jpg",
+   "alt": "أرشيفية",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "wfaa-amrw-bdwy-alreys-altnfydhy-alasbq-ljhaz-tnzym-alatsalat-4a2a": {
+   "page": "https://www.cairo24.com/2545833",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/198/5/800x450o/535.webp",
+   "alt": "",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "aldraeb-31-dysmbr-aljary-akhr-mwad-lastqbal-altlbat-aljdyda-a381": {
+   "page": "https://www.cairo24.com/2545856",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/175/4/800x450o/837.webp",
+   "alt": "رشا عبد العال",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "mrtbat-dysmbr-mwad-srf-akhr-rwatb-2026-llaamlyn-baldwla-fdef": {
+   "page": "https://www.elbalad.news/7215621",
+   "image": "https://media.elbalad.news/2026/7/large/6402101893998202607130823372337.jpg",
+   "alt": "مرتبات ديسمبر",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "qwat-alahtlal-alasraeyly-tatql-ma-la-yql-an-58-flstynya-mn-m-034a": {
+   "page": "https://www.elbalad.news/7215802",
+   "image": "https://media.elbalad.news/2026/12/large/835101665063620261213013101311.jpg",
+   "alt": "قوات الاحتلال الإسرائيلي تعتقل ما لا يقل عن 58 فلسطينيا من محافظات الضفة الغربية",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "ghramat-balmlayyn-walhbs-5-snwat-lmhtkry-alsla-hmaya-almsthl-ed12": {
+   "page": "https://www.elbalad.news/7215550",
+   "image": "https://media.elbalad.news/2026/12/large/716257971529202612120843434343.jpg",
+   "alt": "حماية المستهلك بالشرقية: ضبط 15 طن مواد غذائية مجهولة المصدر وفحص 1868 شكوى",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "img",
+   "match": "caption"
+  },
+  "slama-alghdha-thrr-72-mhdra-khlal-hmlat-ala-80-mnshaa-ltsnya-e9e4": {
+   "page": "https://www.cairo24.com/2545987",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/198/5/800x450o/726.webp",
+   "alt": "الحملة على مصانع",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "astnfar-balmhafzat-lmwajha-alamtar-mnal-awd-twjh-bantshar-fr-413e": {
+   "page": "https://www.elbalad.news/7215876",
+   "image": "https://media.elbalad.news/2026/11/large/7191752550888202611300940574057.jpg",
+   "alt": "وزيرة التنمية المحلية والبيئة",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "aqtsadya-alnwab-twafq-ala-mnha-synya-lltaawn-alaqtsady-walfn-6209": {
+   "page": "https://www.elbalad.news/7215880",
+   "image": "https://media.elbalad.news/2026/12/large/631858567186202612130236533653.jpg",
+   "alt": "لجنة الشؤون الاقتصادية بمجلس النواب",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "twthyq-858-anthaka-hwthya-fy-taz-khlal-asbwa-15ec": {
+   "page": "https://aawsat.com/node/5352198",
+   "image": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1911337_0.jpeg.webp?VersionId=9WLt9uO2a9ga9T_97ewKT0B9SHEvWRY0",
+   "alt": "منظر عام لأحد جوانب مدينة تعز اليمنية المحاصَرة من الحوثيين (أ.ف.ب)",
+   "fetched": "2026-12-20",
+   "resolution": "1200x800",
+   "credit": "الصورة: الشرق الأوسط",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "llmra-alawla-mndh-twlyh-baba-alfatykan-yayn-7-kradla-jdd-fy-215c": {
+   "page": "https://www.elbalad.news/7215865",
+   "image": "https://media.elbalad.news/2026/12/large/18291357323880202612130223122312.jpg",
+   "alt": "البابا ليو",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "zylynsky-yhdhr-hlfa-kyyf-mn-tjahl-tsaad-alhjmat-alrwsya-wst-047e": {
+   "page": "https://www.elbalad.news/7215938",
+   "image": "https://media.elbalad.news/2026/12/large/18241058786985202612121135323532.jpg",
+   "alt": "الرئيس الأوكراني فولوديمير زيلينسكي",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "thdyd-80-wrqa-malya-mn-moshr-egx100-msmwh-baqradha-astadada-b3b5": {
+   "page": "https://www.elbalad.news/7215980",
+   "image": "https://www.elbalad.news/images/onerror/Large600x338.jpg",
+   "alt": "هيئة الرقابة المالية",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: البلد",
+   "from": "img",
+   "match": "alt/title"
+  },
+  "almalya-thdhr-mn-alnsb-basmha-tfasyl-5218": {
+   "page": "https://www.elbalad.news/7215994",
+   "image": "https://media.elbalad.news/2026/12/large/725110917017220261213040319319.jpg",
+   "alt": "وزارة المالية",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "jnyna-alhywan-baljyza-tstqbl-aljmhwr-tjrybya-fy-rbya-2027-wa-6c50": {
+   "page": "https://www.cairo24.com/2546164",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/198/5/800x450o/953.webp",
+   "alt": "جنينة الحيوان بالجيزة",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "alhyea-alaama-llaatmad-walrqaba-alshya-qrarat-aatmad-wtjdyd-3815": {
+   "page": "https://www.cairo24.com/2546244",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/198/6/800x450o/48.webp",
+   "alt": "جهار",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "wjba-frakh-mshwya-tnhy-hyaa-rba-mnzl-wtsmm-zwjha-wabnha-fy-a-d033": {
+   "page": "https://www.cairo24.com/2546291",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/198/6/800x450o/100.webp",
+   "alt": "سيارة إسعاف ـ تعبيرية",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "alamtar-tsl-alqahra-walsayd-thdhyr-shdyd-mn-alarsad-bshan-ha-4514": {
+   "page": "https://www.almasryalyoum.com/news/details/4439382",
+   "image": "https://mediaaws-live.almasryalyoum.com/almasryalyoum/uploads/images/2026/12/16/2171954.webp",
+   "alt": "تحذير من الأرصاد بشأن حالة الطقس الساعات القادمة- صورة أرشيفية",
+   "fetched": "2026-12-20",
+   "resolution": "674x485",
+   "credit": "الصورة: almasryalyoum.com",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "sndwq-alnqd-aldwly-mstadwn-ldam-alqahra-adha-wajht-sawbat-fy-2664": {
+   "page": "https://www.cairo24.com/2548564",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/187/1/800x450o/436.webp",
+   "alt": "صندوق النقد الدولي",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "trkya-wmsr-twqaan-kharta-tryq-lltaawn-aldfaay-9602": {
+   "page": "https://www.aa.com.tr/ar/%D8%AA%D8%B1%D9%83%D9%8A%D8%A7/%D8%AA%D8%B1%D9%83%D9%8A%D8%A7-%D9%88%D9%85%D8%B5%D8%B1-%D8%AA%D9%88%D9%82%D8%B9%D8%A7%D9%86-%D8%AE%D8%A7%D8%B1%D8%B7%D8%A9-%D8%B7%D8%B1%D9%8A%D9%82-%D9%84%D9%84%D8%AA%D8%B9%D8%A7%D9%88%D9%86-%D8%A7%D9%84%D8%AF%D9%81%D8%A7%D8%B9%D9%8A/4159929",
+   "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/15/thumbs_b_c_498ed8cc319ae32c205c2bb13bb435b3.jpg",
+   "alt": "Content media",
+   "fetched": "2026-12-20",
+   "resolution": "864x486",
+   "credit": "الصورة: الأناضول",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "wzyr-albtrwl-ybhth-ma-alreys-altnfydhy-l-shl-alaalmya-tazyz-c3e4": {
+   "page": "https://www.elbalad.news/7218472",
+   "image": "https://media.elbalad.news/2026/12/large/72484319449720261215022909299.jpg",
+   "alt": "وزير البترول يبحث مع الرئيس التنفيذي لشركة شل العالمية تعزيز الاستثمارات وتسريع تنمية وإنتاج الغاز الطبيعي في مصر",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "bad-mwafqa-sndwq-alnqd-ala-2-3-mlyar-dwlar-mta-yshar-almwatn-2de9": {
+   "page": "https://www.elbalad.news/7215070",
+   "image": "https://media.elbalad.news/2026/12/large/18311402968494202612120826232623.jpg",
+   "alt": "صندوق النقد",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "taqa-alnwab-202-mlywn-ywrw-mn-albnk-alawrwby-laaada-alaamar-88ec": {
+   "page": "https://www.elbalad.news/7218372",
+   "image": "https://media.elbalad.news/2026/5/large/63185856718620260505051206126.jpg",
+   "alt": "مجلس النواب",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "bad-mwafqa-alnwab-nhaeya-5-mzaya-lmalmy-alazhr-bmshrwa-alqan-574d": {
+   "page": "https://www.elbalad.news/7217053",
+   "image": "https://media.elbalad.news/2026/5/large/63185856718620260505051206126.jpg",
+   "alt": "مجلس النواب",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "alwhyda-fy-shmal-afryqya-msr-dmn-akbr-5-dwl-msdra-llmwz-balq-5b69": {
+   "page": "https://www.elbalad.news/7217976",
+   "image": "https://media.elbalad.news/2025/11/large/698207356121320251107084201421.jpg",
+   "alt": "موز",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "msr-tdyn-alhjmat-baltaerat-almsyra-ala-alahya-alsknya-fy-ala-52a6": {
+   "page": "https://www.elbalad.news/7217849",
+   "image": "https://media.elbalad.news/2024/10/large/1078/2/826.jpg",
+   "alt": "علم مصر",
+   "fetched": "2026-12-20",
+   "resolution": "641x360",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "mrwna-fy-tshghyl-alrhlat-msr-wswrya-twsaan-atfaqya-alnql-alj-aed9": {
+   "page": "https://www.elbalad.news/7217716",
+   "image": "https://media.elbalad.news/2026/12/large/72159331928620261214094003403.jpg",
+   "alt": "مصر وسوريا",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "alreys-alsysy-amam-qma-al20-msr-ttbna-roya-mtkamla-llaslah-a-c735": {
+   "page": "https://www.elbalad.news/7217617",
+   "image": "https://media.elbalad.news/2026/12/large/634347832143202612140830383038.jpg",
+   "alt": "السيسي",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "bastthmarat-50-mlywn-dwlar-shrka-hndya-tkhtar-msr-lansha-awl-ed8b": {
+   "page": "https://www.cairo24.com/2546793",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/198/6/800x450o/758.webp",
+   "alt": "جانب من التوقيع",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "13-shrka-synya-ttrq-abwab-alswq-almsrya-wwzyr-alsnaaa-nrhb-b-3916": {
+   "page": "https://www.elbalad.news/7216898",
+   "image": "https://media.elbalad.news/2026/12/large/8201067256780202612141123422342.jpg",
+   "alt": "وزير الصناعة في لقاء مع وفد صيني",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "bny-swyf-tsthwdh-ala-600-mlywn-dwlar-mn-sadrat-alnbatat-altb-da67": {
+   "page": "https://www.elbalad.news/7215693",
+   "image": "https://media.elbalad.news/2024/10/large/771/0/825.jpg",
+   "alt": "النباتات",
+   "fetched": "2026-12-20",
+   "resolution": "1600x1200",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "amtar-ghzyra-wryah-barda-5-ayam-mwad-wswl-nwa-alfyda-alsghra-72b5": {
+   "page": "https://www.elbalad.news/7215669",
+   "image": "https://media.elbalad.news/2026/12/large/8071662940197202612131114211421.jpg",
+   "alt": "نوات الاسكندرية",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "asaar-tdhakr-atwbysat-alnql-alaam-balqahra-bad-tajyl-alzyada-3ff1": {
+   "page": "https://www.elbalad.news/7215998",
+   "image": "https://media.elbalad.news/2026/12/large/82599393227520261213040938938.jpg",
+   "alt": "أسعار تذاكر أتوبيسات النقل العام بالقاهرة بعد تأجيل الزيادة الجديدة.. اعرف التعريفة الحالية",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "reys-mwzmbyq-ndaw-alreys-alsysy-llmsharka-fy-alnskha-althany-d5fd": {
+   "page": "https://www.elbalad.news/7216004",
+   "image": "https://www.elbalad.news/images/onerror/Large600x338.jpg",
+   "alt": "رئيس موزمبيق",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: البلد",
+   "from": "img",
+   "match": "alt/title"
+  },
+  "bhdwr-wzyr-alatsalat-40-jamaa-msrya-w150-fryqa-ytnafswn-fy-k-2ea9": {
+   "page": "https://www.cairo24.com/2546407",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/198/6/1200x675o/177.webp",
+   "alt": "محافظات  \r\nختام المسابقة الأفريقية العربية للبرمجة 2026 في الأقصر",
+   "fetched": "2026-12-20",
+   "resolution": "1200x675",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "img",
+   "match": "caption"
+  },
+  "alywm-albnk-almrkzy-almsry-ytrh-sndat-khzana-bqyma-22-mlyar-f6d2": {
+   "page": "https://www.cairo24.com/2546450",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/186/7/800x450o/533.webp",
+   "alt": "البنك المركزي المصري",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "mhafz-alaskndrya-rfa-hala-altware-bad-htwl-amtar-ghzyra-e928": {
+   "page": "https://www.elbalad.news/7216593",
+   "image": "https://media.elbalad.news/2026/12/large/18241058786985202612141221402140.jpg",
+   "alt": "أمطار غزيرة",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "almghny-albrytany-smyr-yswr-awl-klybath-fy-msr-ma-khald-brjw-148f": {
+   "page": "https://www.elbalad.news/7216650",
+   "image": "https://media.elbalad.news/2026/12/large/870447685046202612140210431043.jpg",
+   "alt": "المغني البريطاني سمير يصور أول كليباته  في مصر مع خالد برجونا بعد محمد رمضان",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "msr-tstdyf-alajtmaa-al33-lljna-almshtrka-aldaema-lshbka-alsh-799d": {
+   "page": "https://www.elbalad.news/7216558",
+   "image": "https://media.elbalad.news/2026/12/large/18241058786985202612131149524952.jpg",
+   "alt": "الاجتماع الـ33 للجنة المشتركة",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "khbyr-slama-jwya-adwya-msr-bmnzma-alaykaw-tazz-mkantha-aldwl-e336": {
+   "page": "https://www.elbalad.news/7216626",
+   "image": "https://media.elbalad.news/2026/12/large/7171768593896202612141255305530.jpg",
+   "alt": "الملاحة الجوية المصرية",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "by-by-tayd-rsm-astratyjytha-tqlys-astthmarat-altaqa-alnzyfa-306d": {
+   "page": "https://www.elbalad.news/7219378",
+   "image": "https://media.elbalad.news/2026/12/large/835101665063620261216090434434.jpg",
+   "alt": "&quot;بي بي&quot; تعيد رسم استراتيجيتها.. تقليص استثمارات الطاقة النظيفة وتعزيز الإنفاق على النفط والغاز حتى 2035",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "alhnd-walathad-alawrwby-yftthan-fsla-astratyjya-jdyda-batfaq-e720": {
+   "page": "https://www.elbalad.news/7219424",
+   "image": "https://media.elbalad.news/2026/12/large/8351016650636202612160933103310.jpg",
+   "alt": "الهند والاتحاد الأوروبي يفتتحان فصلا استراتيجيا جديدا باتفاقية للتجارة الحرة",
+   "fetched": "2026-12-20",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
   }
  }
 }
