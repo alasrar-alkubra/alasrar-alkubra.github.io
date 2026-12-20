@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""حماية دائمة (main 19/12 18:13، 18:44، 19:08): صور البدائل مؤسسية بس،
-ومفيش ملف بيتكرر أكتر من مرتين على الصفحة الواحدة.
-المجموعات في content/fallback-sets.json — مصدر واحد للموقع وللحماية."""
+"""حماية دائمة (main 19/12 18:13، 18:44، 19:08 — و20/12 03:08):
+صور البدائل مؤسسية بس، ومفيش كارتين متجاورين بنفس الصورة، وسقف التكرار ٢ لما مجموعة
+القسم تكفي، و٤ لما ما تكفيش. المجموعات في content/fallback-sets.json — مصدر واحد
+للموقع وللحماية."""
 import json
 import os
 import re
@@ -13,6 +14,10 @@ ROOT = os.path.dirname(HERE)
 SETS_FILE = os.path.join(ROOT, 'content', 'fallback-sets.json')
 DEFAULT = ['giza-street.jpg', 'parliament-of-egypt.jpg', 'city-traffic.jpg',
            'nile-cairo.jpg', 'belgrade-city.jpg']
+
+# سقفان: ضيّق لما المجموعة تكفي الكروت، وواسع لما ما تكفيش (main 20/12 03:08)
+CAP_TIGHT = 2
+CAP_WIDE = 4
 
 
 def load_sets():
@@ -46,26 +51,49 @@ def _segments(html):
 IMG_RE = re.compile(r'<img\b[^>]*src="/assets/fallback/([^"]+)"[^>]*>', re.I)
 
 
-def _clean_part(html, sec, sets, default, union, used):
+class Picker(object):
+    """موزّع صور القسم: مؤشر بيلف على مجموعة القسم بالترتيب، وما يكررش آخر صورة،
+    وما يتجاوزش السقف. العدّاد على مستوى الصفحة، والمؤشر على مستوى القسم."""
+
+    def __init__(self, pool, used):
+        self.pool = list(pool)
+        self.used = used
+        self.pos = 0
+        self.last = None
+
+    def take(self):
+        n = len(self.pool)
+        if not n:
+            return None
+        for cap in (CAP_TIGHT, CAP_WIDE):
+            for k in range(n):
+                cand = self.pool[(self.pos + k) % n]
+                if cand == self.last:
+                    continue
+                if self.used.get(cand, 0) < cap:
+                    self.pos = (self.pos + k + 1) % n
+                    self.last = cand
+                    self.used[cand] = self.used.get(cand, 0) + 1
+                    return cand
+        # كل الصور استُنفدت: الكارت يتنشر بلا صورة (main 19/12 20:14)
+        return None
+
+
+def _clean_part(html, sec, sets, default, union, used, pickers):
     first = sets.get(sec) or default
     # ممنوع سحب صورة من مجموعة قسم تاني (main 19/12 20:40):
     # صورة مصرية على خبر صيني أسوأ من كارت بلا صورة. بعد ما مجموعة القسم تخلص،
     # بنكمل بالمجموعة المحايدة بس، وبعد كده الكارت يفضل بلا صورة.
     pool = list(first) + [f for f in default if f not in first]
-
-    def take(name):
-        if name in first and used.get(name, 0) < 4:
-            used[name] = used.get(name, 0) + 1
-            return name
-        for f in pool:
-            if used.get(f, 0) < 4:
-                used[f] = used.get(f, 0) + 1
-                return f
-        return None
+    key = sec or '_'
+    if key not in pickers:
+        pickers[key] = Picker(pool, used)
+    picker = pickers[key]
+    picker.pool = pool
 
     def img(m):
         block = m.group(0)
-        pick = take(m.group(1))
+        pick = picker.take()
         if pick is None:
             # مفيش صورة من غير تكرار: الكارت يتنشر بلا صورة (main 19/12 20:14)
             return '\x00'
@@ -78,18 +106,19 @@ def _clean_part(html, sec, sets, default, union, used):
         name = m.group(1)
         return m.group(0) if name in first else m.group(0).replace(name, first[0])
     html = re.sub(r"/assets/fallback/([^\"'\s>)]+)", _one, html)
-    # 2) صور الكروت: مرتين كتير على الملف في الصفحة، وبعد كده الكارت يتنشر بلا صورة
+    # 2) صور الكروت: توزيع بالدور، ممنوع التكرار المتجاور، وبعد استنفاد المجموعة الكارت بلا صورة
     html = IMG_RE.sub(img, html)
     html = re.sub(r'\x00(?:\s*<span class="pimg-cap">.*?</span>)?(?:\s*<figcaption[^>]*>.*?</figcaption>)?', '', html, flags=re.S)
     return html
 
 
 def clean(html, sec, sets, default, union):
-    # العدّاد على مستوى الصفحة كلها، مش البلوك (main 19/12 20:14: حد مرتين للملف في الصفحة)
+    # العدّاد على مستوى الصفحة كلها، مش البلوك (main 19/12 20:14)
     used = {}
+    pickers = {}
     out = []
     for part, psec in _segments(html):
-        out.append(_clean_part(part, psec or sec, sets, default, union, used))
+        out.append(_clean_part(part, psec or sec, sets, default, union, used, pickers))
     return ''.join(out)
 
 
