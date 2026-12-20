@@ -325,7 +325,7 @@ def render_match(m, now, base, doc_updated=''):
 (function(){
   var el=document.getElementById('lv-tl'); if(!el) return;
   var MID=%s, cur=%s;
-  var RAW='https://raw.githubusercontent.com/alasrar-alkubra/alasrar-alkubra.github.io/live-data/content/live.json';
+  var RAW='https://raw.githubusercontent.com/alasrar-alkubra/alasrar-alkubra.github.io/main/content/live.json';
   function ar(n){var A='\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';return String(n).replace(/[0-9]/g,function(d){return A[+d];});}
   function draw(d){
     if(!d||!d.updates||!d.updates.length) return;
@@ -601,7 +601,7 @@ def _row(m, now, linked):
 INDEX_REFRESH_JS = """
 <script>
 (function(){
-  var RAW='https://raw.githubusercontent.com/alasrar-alkubra/alasrar-alkubra.github.io/live-data/content/live.json';
+  var RAW='https://raw.githubusercontent.com/alasrar-alkubra/alasrar-alkubra.github.io/main/content/live.json';
   var LIVE=['live','1h','2h','ht','et','pens'], DONE=['ft','postponed','cancelled','awarded'];
   var STALE=false;
   function ar(n){var A='\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';return String(n).replace(/[0-9]/g,function(d){return A[+d];});}
@@ -789,54 +789,10 @@ def band(doc, now):
     ) % (e(slug), e(pref), e(m.get('home') or ''), e(m.get('away') or ''), e(score), e(line))
 
 
-LIVE_DATA_URL = ('https://raw.githubusercontent.com/alasrar-alkubra/alasrar-alkubra.github.io'
-                 '/live-data/content/live.json')
-
-
-def merge_scores(doc, timeout=8):
-    """السكور يتحقن في HTML وقت البناء من live-data (main 20/12 13:48).
-    الجافاسكريبت بيفضل يحدّث بعده. لو المصدر مش متاح: الحالة اللي في content/live.json
-    تفضل زي ما هي، والصف بيقول «النتيجة تُحدّث» مش خانة فاضية."""
-    try:
-        req = urllib.request.Request(LIVE_DATA_URL, headers={'User-Agent': 'alasrar-build'})
-        remote = json.loads(urllib.request.urlopen(req, timeout=timeout).read().decode('utf-8'))
-    except Exception as exc:
-        print('live scores unavailable at build: %r' % (exc,))
-        return 0
-    by_id = {}
-    for m in (remote.get('matches') or []):
-        mid = (m or {}).get('id') or (m or {}).get('slug')
-        if mid:
-            by_id[str(mid)] = m
-    n = 0
-    for m in (doc.get('matches') or []):
-        mid = str(m.get('id') or m.get('slug') or '')
-        if m.get('source') and (m.get('score') or {}).get('home') is not None:
-            # نتيجة مؤكدة بمصدر من الديسك: ملف live-data البعيد مايغلبهاش (main 20/12 20:33)
-            continue
-        r = by_id.get(mid)
-        if not r:
-            continue
-        sc = r.get('score') or {}
-        if sc.get('home') is not None and sc.get('away') is not None and m.get('score') != sc:
-            m['score'] = sc
-            n += 1
-        if r.get('source') and not m.get('source'):
-            m['source'] = r.get('source')
-        if r.get('status') and r.get('status') != m.get('status'):
-            m['status'] = r.get('status')
-        if r.get('updated') and not m.get('updated'):
-            m['updated'] = r.get('updated')
-    return n
-
-
 def render_all(root, dist, base, now=None):
     """يكتب /live/ و/live/<id>/ و/live/<id>/live.json تحت مجلد البناء."""
     now = now or datetime.datetime.now(TZ)
     doc = load(os.path.join(root, 'content/live.json'))
-    _sc = merge_scores(doc)
-    if _sc:
-        print('live: %d score(s) injected at build time' % _sc)
     # المواعيد ١٧→٢٤: سحب fixtures.json تُضاف للعرض وحده (بلا صفحات ماتش جديدة)
     doc['matches'] = _merge_fixtures(root, doc.get('matches') or [], now)
     doc['matches'], _stale = _guard(doc['matches'], doc.get('updated'), now)
