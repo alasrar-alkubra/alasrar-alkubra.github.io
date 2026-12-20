@@ -111,7 +111,7 @@ def _card(it, used, cls='f2-card'):
             '<time datetime="%s">%s</time></div></a></article>'
             % (cls, it['slug'], _img(src, '', 800, 450),
                _R.e(it['headline']), caph,
-               _R.e(_R.secname(it)), _R.iso(it['dt']), _R.clock(it['dt'])))
+               _R.e(_R.secname(it)), _R.iso(it['dt']), _R.when(it['dt'])))
 
 
 def _prices():
@@ -187,7 +187,7 @@ def _ticker(items):
     _brk = any((_D['now'] - i['dt']).total_seconds() <= 90 * 60 for i in items)
     lab = 'عاجل' if _brk else 'آخر الأخبار'
     row = ''.join('<a href="/news/%s/"><time>%s</time>%s</a><span class="f2-dot">•</span>'
-                  % (i['slug'], _R.clock(i['dt']), _R.e(i['headline'])) for i in items[:5])
+                  % (i['slug'], _R.when(i['dt']), _R.e(i['headline'])) for i in items[:5])
     return ('<div class="f2-ticker" aria-label="%s"><span class="f2-tag">%s</span>'
             '<div class="f2-tk"><div class="f2-tk-in">%s%s</div></div>'
             '<a class="f2-tk-all" href="/urgent/">كل العاجل</a></div>'
@@ -220,7 +220,7 @@ def _six(items, used):
                    '<span class="f2-chip">%s</span><h3>%s</h3>'
                    '<time datetime="%s">%s</time></span></a></li>'
                    % (it['slug'], _thumb(it, used), _R.e(_R.secname(it)),
-                      _R.e(it['headline']), _R.iso(it['dt']), _R.clock(it['dt'])))
+                      _R.e(it['headline']), _R.iso(it['dt']), _R.when(it['dt'])))
     return '<ul class="f2-six">%s</ul>' % ''.join(lis)
 
 
@@ -241,7 +241,7 @@ def _section(slug, title, items, used):
             '<div class="f2-meta"><time datetime="%s">%s</time></div></a></article>'
             '<ul class="f2-titles">%s</ul></div></section>'
             % (slug, _R.e(title), slug, lead['slug'], _img(src, '', 800, 450),
-               _R.e(lead['headline']), caph, _R.iso(lead['dt']), _R.clock(lead['dt']), titles))
+               _R.e(lead['headline']), caph, _R.iso(lead['dt']), _R.when(lead['dt']), titles))
 
 
 def _vids(vids, used):
@@ -319,7 +319,7 @@ def build(now):
             side.append('<div class="f2-side-c f2-side-c--gold"><h2>حصاد اللحظة</h2>'
                         '<ul class="f2-harvest">'
                         + ''.join('<li><a href="/news/%s/"><time>%s</time>%s</a></li>'
-                                  % (i['slug'], _R.clock(i['dt']), _R.e(i['headline']))
+                                  % (i['slug'], _R.when(i['dt']), _R.e(i['headline']))
                                   for i in harvest) + '</ul></div>')
         out.append('<div class="f2-body"><div class="f2-main">%s</div>'
                    '<aside class="f2-side">%s</aside></div>'
