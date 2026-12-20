@@ -14,6 +14,7 @@ import json
 import os
 import re
 import datetime
+import urllib.request
 
 TZ = datetime.timezone(datetime.timedelta(hours=2))
 BRAND = 'الأسرار'
@@ -513,8 +514,10 @@ def _row(m, now, linked):
         if lab:
             _cls = 'lv-rc-live' if _is_live(st) else 'lv-rc-time'
             score = '<span class="%s">%s</span>' % (_cls, e(lab)) + score
-        if st == 'ft' and not score:
-            score = '<span class="lv-rc-time">النتيجة لسه</span>'
+        _has_num = sc.get('home') is not None and sc.get('away') is not None
+        if st == 'ft' and not _has_num:
+            # النتيجة مش معلومة وقت البناء: بنقول للزائر إنها بتتحدّث، مش بنسيب خانة فاضية (main 20/12 13:48)
+            score += '<span class="lv-rc-time">النتيجة تُحدّث</span>'
         if st == 'started' and not sc.get('home'):
             pass
     venue = (m.get('venue') or '').strip()
@@ -722,10 +725,49 @@ def band(doc, now):
     ) % (e(slug), e(m.get('home') or ''), e(m.get('away') or ''), e(score), e(line))
 
 
+LIVE_DATA_URL = ('https://raw.githubusercontent.com/alasrar-alkubra/alasrar-alkubra.github.io'
+                 '/live-data/content/live.json')
+
+
+def merge_scores(doc, timeout=8):
+    """السكور يتحقن في HTML وقت البناء من live-data (main 20/12 13:48).
+    الجافاسكريبت بيفضل يحدّث بعده. لو المصدر مش متاح: الحالة اللي في content/live.json
+    تفضل زي ما هي، والصف بيقول «النتيجة تُحدّث» مش خانة فاضية."""
+    try:
+        req = urllib.request.Request(LIVE_DATA_URL, headers={'User-Agent': 'alasrar-build'})
+        remote = json.loads(urllib.request.urlopen(req, timeout=timeout).read().decode('utf-8'))
+    except Exception as exc:
+        print('live scores unavailable at build: %r' % (exc,))
+        return 0
+    by_id = {}
+    for m in (remote.get('matches') or []):
+        mid = (m or {}).get('id') or (m or {}).get('slug')
+        if mid:
+            by_id[str(mid)] = m
+    n = 0
+    for m in (doc.get('matches') or []):
+        mid = str(m.get('id') or m.get('slug') or '')
+        r = by_id.get(mid)
+        if not r:
+            continue
+        sc = r.get('score') or {}
+        if sc.get('home') is not None and sc.get('away') is not None and m.get('score') != sc:
+            m['score'] = sc
+            n += 1
+        if r.get('status') and r.get('status') != m.get('status'):
+            m['status'] = r.get('status')
+        if r.get('updated') and not m.get('updated'):
+            m['updated'] = r.get('updated')
+    return n
+
+
 def render_all(root, dist, base, now=None):
     """يكتب /live/ و/live/<id>/ و/live/<id>/live.json تحت مجلد البناء."""
     now = now or datetime.datetime.now(TZ)
     doc = load(os.path.join(root, 'content/live.json'))
+    _sc = merge_scores(doc)
+    if _sc:
+        print('live: %d score(s) injected at build time' % _sc)
     # المواعيد ١٧→٢٤: سحب fixtures.json تُضاف للعرض وحده (بلا صفحات ماتش جديدة)
     doc['matches'] = _merge_fixtures(root, doc.get('matches') or [], now)
     doc['matches'] = [_effective(m, now) for m in doc['matches']]
