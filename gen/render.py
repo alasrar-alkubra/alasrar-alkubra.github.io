@@ -601,6 +601,32 @@ def page(title, desc, path, body, now, sections, active, jsonld='', og_type='web
 # ===== طبقة تكافؤ القاهرة 24: أشرطة وكروت وأنماط بلوك =====
 # تُبنى من نفس بيانات الموقع؛ لا صور ولا نصوص من القاهرة 24.
 
+# فالباك الـonerror (main 20/12 09:08): ما يروحش على كادر مصري إلا لخبر مصري.
+# صورة فشلت كانت بتحوّل خبر هرمز لصورة إسكندرية، وده تضليل مش زينة. الفالباك من
+# نفس عائلة القسم، ولو مفيش، فريم القسم المصمم. والملف لازم يكون موجود في البناء.
+_FB_ARAB = '/assets/fallback/neutral-arab-amman.jpg'
+_FB_WORLD = '/assets/fallback/neutral-world-airport-terminal.jpg'
+_SEC_ARAB = ('arabi',)
+_SEC_WORLD = ('alami', 'siyasa', 'iqtisad', 'teknologia')
+
+
+def _fb_photo(it):
+    sec = str((it or {}).get('section') or 'akhbar')
+    if sec in _SEC_ARAB:
+        cand = _FB_ARAB
+    elif sec in _SEC_WORLD:
+        cand = _FB_WORLD
+    else:
+        return _sec_frame(sec)
+    base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    name = cand.rsplit('/', 1)[-1]
+    for p in (os.path.join(base, 'docs', 'assets', 'fallback', name),
+              os.path.join(base, 'assets', 'fallback', name)):
+        if os.path.exists(p):
+            return cand
+    return _sec_frame(sec)
+
+
 def p_media(it, kind='16x9'):
     """صورة العنصر: صورة الخبر، أو إطار يوتيوب للفيديو، أو مربع هادئ بلا صورة."""
     cls = {'16x9': 'pimg pimg--16x9', 'sq': 'pimg pimg--sq', '43': 'pimg pimg--43'}[kind]
@@ -624,7 +650,7 @@ def p_media(it, kind='16x9'):
             _cap = '<span class="pimg-cap">%s</span>' % e(plain(it.get('img_caption')))
         # أي صورة تفشل في التحميل تسقط على فريم القسم، فلا يظهر كارت بلا صورة أبدًا
         # (main 18 Dec 10:21: «مفيش خبر من غير صورة»). onerror مرة واحدة ثم يُلغى.
-        _fb = _sec_frame(it.get('section') or 'akhbar')
+        _fb = _fb_photo(it)
         return ('<span class="%s"><img src="%s" alt="" loading="lazy" width="800" height="450" '
                 'referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=\'%s\'"></span>%s'
                 % (cls, e(src), _fb, _cap))
