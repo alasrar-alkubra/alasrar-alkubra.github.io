@@ -5787,6 +5787,36 @@
    "credit": "الصورة: البلد",
    "from": "img",
    "match": "caption"
+  },
+  "alkwnghrs-yqr-aslahat-alryada-aljamaya-wyhylha-ala-trmb-1624": {
+   "page": "https://aawsat.com/node/5354806",
+   "image": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1918787.jpeg.webp?VersionId=hLglVDCDprs68V1GhemU50RzA9f4hx8n",
+   "alt": "دونالد ترمب (د.ب.أ)",
+   "fetched": "2026-12-20",
+   "resolution": "1200x799",
+   "credit": "الصورة: الشرق الأوسط",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "alrqaba-almalya-aydaa-ard-shra-ajbary-mn-afryka-jlwbal-llast-2cd6": {
+   "page": "https://www.cairo24.com/2550886",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/197/4/800x450o/373.webp",
+   "alt": "الرقابة المالية",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "altalym-zyada-msrwfat-almdars-alkhasa-waldwlya-almsmwh-bha-m-1028": {
+   "page": "https://www.elbalad.news/7224003",
+   "image": "https://www.elbalad.news/images/onerror/Large600x338.jpg",
+   "alt": "وزير التربية والتعليم",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: البلد",
+   "from": "img",
+   "match": "alt/title"
   }
  }
 }
