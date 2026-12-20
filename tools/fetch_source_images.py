@@ -77,6 +77,19 @@ SKIP_HOSTS = ('news.google.com',)  # elbalad.news كان هنا بالغلط: ب
 # Stories whose source image is the wrong subject (owner decision 19 Dec 14:24: player is not Marmoush).
 SKIP_SLUGS = ('fabryzyw-rwmanw-ykshf-shrt-antqal-amr-mrmwsh-nhaeya-ala-twtn-9920',)
 
+# صورة بديلة عامة على الموقع، مش صورة الخبر: البلد بتحط /images/onerror/Large600x338.jpg
+# كصورة احتياطية لنفس كل خبر (main 20/12 12:33: ٨ قبول من ١٢ كانوا نفس الملف ده).
+PLACEHOLDER_PAT = re.compile(
+    r'/onerror/|placeholder|/noimage|no-image|/blank\.|Large600x338|/default[-_]', re.I)
+
+# أول علامة على بلوك «اقرأ أيضا / أخبار ذات صلة»: الصور اللي بعده مش صور الخبر.
+RELATED_MARK = re.compile(
+    r'(اقرا\s*ايضا|اقرأ\s*أيضا|اخبار\s*ذات\s*صله|أخبار\s*ذات\s*صلة|قد\s*يعجبك|related|'
+    r'most[-\s]?read|شاهد\s*ايضا|المزيد\s*من)', re.I)
+
+# تعليقات عامة بتتكرر على أي خبر ومش دليل على تطابق
+GENERIC_ALT = set('صورة صوره الصوره خبر اخبار الاخبار معرض معرض الصور الرئيسيه الصفحه الرئيسيه وكالات ارشيف'.split())
+
 SITES = {
     'cairo24.com': 'القاهرة ٢٤', 'aawsat.com': 'الشرق الأوسط', 'elbalad.news': 'البلد',
     'youm7.com': 'اليوم السابع', 'masrawy.com': 'مصراوي', 'alarabiya.net': 'العربية',
@@ -198,6 +211,38 @@ def upgrade_url(u):
     return u
 
 
+def url_date(u):
+    """تاريخ مكتوب في مسار الصورة: /2026/12/20/ أو /2026/12/ أو 20261220."""
+    s = u or ''
+    m = re.search(r'/(20\d{2})/(\d{1,2})/(\d{1,2})/', s)
+    if m:
+        try:
+            return __import__('datetime').date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        except ValueError:
+            return None
+    m = re.search(r'/(20\d{2})/(\d{1,2})/', s)
+    if m:
+        try:
+            return __import__('datetime').date(int(m.group(1)), int(m.group(2)), 15)
+        except ValueError:
+            return None
+    m = re.search(r'/(20\d{2})(\d{2})(\d{2})', s)
+    if m:
+        try:
+            return __import__('datetime').date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        except ValueError:
+            return None
+    return None
+
+
+def date_gap_days(story_date, u):
+    """فرق الأيام بين تاريخ الخبر وتاريخ في مسار الصورة (None لو مفيش تاريخ)."""
+    d = url_date(u)
+    if not d or not story_date:
+        return None
+    return (story_date - d).days
+
+
 def page_image_candidates(html, base):
     """يرجّع [(url, source)] بترتيب الأولوية (main 19/12 20:53):
     JSON-LD → og:image بعد upgrade_url → أكبر srcset → twitter:image → أكبر <img>.
@@ -207,7 +252,13 @@ def page_image_candidates(html, base):
     def add(u, source):
         if not u:
             return
-        u = u.strip().replace('&amp;', '&')
+        u = u.strip().replace('&amp;', '&').replace('\\', '/')
+        # مسارات فيها حروف عربية أو مسافة (البلد بتحط اسم الملف عربي): لازم تتحول
+        # لـpercent-encoding وإلا الطلب بيفشل (main 20/12 12:35)
+        if re.search(r'[^\x00-\x7f\s]', u) or ' ' in u:
+            _p = urllib.parse.urlsplit(u)
+            u = urllib.parse.urlunsplit((
+                _p.scheme, _p.netloc, urllib.parse.quote(_p.path, safe='/%'), _p.query, _p.fragment))
         if u.startswith('//'):
             u = 'https:' + u
         elif u.startswith('/'):
@@ -273,6 +324,35 @@ def blocked(html):
     if re.search(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noimageindex', html, re.I):
         return 'robots noimageindex'
     return ''
+
+
+def is_placeholder(u):
+    """صورة بديلة عامة (onerror / placeholder) مش صورة الخبر."""
+    return bool(PLACEHOLDER_PAT.search(u or ''))
+
+
+def alt_binds(head, head3, alt):
+    """الصورة مربوطة بعنوان الخبر؟ كلمة دلالية واحدة من العنوان في الـalt كفاية
+    لو الـalt مش عام، أو تعليق بيشارك كلمتين (caption_match).
+    مسار الصورة نفسه مبقاش دليل: كل صور البلد كانت بتتقبل بسببه (main 20/12 12:33)."""
+    if not head:
+        return False
+    a5 = set(norm(alt)) - GENERIC_ALT
+    if head & a5:
+        return True
+    return caption_match(head3, set(norm3(alt)) - GENERIC_ALT)
+
+
+def in_related_block(html, u):
+    """الصورة جاية بعد أول بلوك «اقرأ أيضا» في الصفحة: دي صورة خبر تاني."""
+    tail = (u or '').split('/')[-1].split('?')[0]
+    if not tail:
+        return False
+    i = html.find(tail)
+    if i < 0:
+        return False
+    m = RELATED_MARK.search(html)
+    return bool(m and m.start() < i)
 
 
 def alt_for(html, img_url):
@@ -588,6 +668,12 @@ def main():
     log_lines = []
     _HOST403 = {}
     _SMALL = {}
+    # صورة اتقبلت قبل كده لخبر تاني = مش صورة الخبر ده (main 20/12 12:33)
+    _USED = {}
+    for _s, _p in (prov.get('photos') or {}).items():
+        _u = str((_p or {}).get('image') or '')
+        if _u:
+            _USED[_u] = _s
     _t0 = time.monotonic()
     for row in rows:
         if done >= limit:
@@ -638,6 +724,16 @@ def main():
         tried += 1
         reason = ''
         picked = None
+        # تاريخ الخبر: بيستخدم في رفض صورة أرشيف قديمة وقبول صورة من نفس اليوم
+        _sdate = None
+        for _k in ('published_at', 'dt', 'time', 'date'):
+            _v = str(row.get(_k) or '')
+            if len(_v) >= 10:
+                try:
+                    _sdate = __import__('datetime').date.fromisoformat(_v[:10])
+                except ValueError:
+                    _sdate = None
+                break
         try:
             status, raw = get(url, timeout=8)
             html = raw.decode('utf-8', 'replace')
@@ -666,16 +762,41 @@ def main():
                 if looks_watermarked(Image.open(io.BytesIO(out))):
                     reason = 'watermark in corner'
                     continue
+                # صورة بديلة عامة أو صورة اتقبلت قبل كده لخبر تاني: مش صورة الخبر ده
+                if is_placeholder(cand):
+                    reason = 'placeholder image'
+                    continue
+                if _USED.get(cand, slug) != slug:
+                    reason = 'image used by another story: %s' % _USED[cand][:36]
+                    continue
                 alt = alt_for(html, cand)
-                ev = set(norm(alt)) | set(norm(cand))
                 # تعليق الصورة دليل تاني: كلمتين دلاليتين من العنوان موجودين في التعليق
                 # كفاية، والتعليقات العامة («معرض الصور»، «أهم الأخبار») بتفضل مرفوضة
                 # لأنها مش بتشارك كلمتين (main 20/12 04:15).
                 _cap_ok = caption_match(head3, set(norm3(alt)))
+                # الصورة مربوطة بالعنوان؟ (main 20/12 12:33)
+                # - alt/تعليق فيه كلمة من العنوان: دليل كافٍ لأي صورة.
+                # - صورة الميتا (jsonld/og/twitter) + عنوان الصفحة مطابق: دليل كافٍ،
+                #   لأنها الصورة الرسمية للخبر نفسه.
+                # - صورة <img>/srcset من غير ربط بالعنوان: مرفوضة، لأنها غالبًا صورة
+                #   خبر جانبي في نفس الصفحة (ده كان مصدر «صورة الخبر الغلط»).
+                _alt_ok = alt_binds(head, head3, alt)
+                _canon = cand_src in ('jsonld', 'og', 'twitter')
+                _gap = date_gap_days(_sdate, cand)
+                _rel = in_related_block(html, cand)
+                # صورة أرشيف قديمة من ٢٠٢٤ على خبر النهاردة: بنرفضها إلا لو تعليقها بيرتبط
+                # بالعنوان (ساعتها دي صورة الموقع الرسمية للخبر مش صورة افتراضية)
+                if _canon and _gap is not None and _gap > 120 and not _alt_ok:
+                    reason = 'stale archive image (%d days)' % _gap
+                    continue
                 # رابط جاي من الديسك لعنوان منشور: بنقبل أكبر صورة من غير شرط تطابق
                 # العنوان، لأن العنوان مش معانا في صف الواير (main 19/12 19:56).
-                if head and not ((head & ev) or _t_ok or _cap_ok):
-                    reason = 'no headline match: %s' % ((alt or 'no alt')[:40])
+                # - صورة الميتا (jsonld/og/twitter) + عنوان الصفحة مطابق: دليل كافٍ.
+                # - صورة في متن المقال من نفس يوم الخبر (مساره فيه تاريخ النهاردة)
+                #   ومش بعد بلوك «اقرأ أيضا»: دي صورة الخبر نفسه (البلد: ArticleUpload).
+                _body_ok = (_t_ok and _gap is not None and 0 <= _gap <= 3 and not _rel)
+                if head and not (_alt_ok or (_t_ok and _canon) or _body_ok):
+                    reason = 'no headline match: %s [%s]' % ((alt or 'no alt')[:40], cand_src)
                     continue
                 picked = (cand, out, w, h, alt, cand_src)
                 cap_hit = bool(_cap_ok)
@@ -699,6 +820,7 @@ def main():
             fh.write(out)
         rel = '/assets/news/' + slug + '.jpg'
         credit = 'الصورة: ' + credit_for(cand, url)
+        _USED[cand] = slug
         cards['cards'][slug] = {'image': rel, 'thumb': rel, 'file': slug + '.jpg',
                                 'credit': credit, 'note': 'source photo'}
         prov['photos'][slug] = {'page': url, 'image': cand, 'alt': alt,
