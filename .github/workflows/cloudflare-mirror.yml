@@ -1,9 +1,10 @@
 name: cloudflare-mirror
 on:
   # بلا workflow_run: كل بناء كان بيعمل تشغيل مرآة بيستنى دوره ورا install-files
-  # (main 19/12 16:53). جدول ساعة واحدة كفاية — البوابة ٩٠ دقيقة أصلاً.
+  # (main 19/12 16:53). جدول نصف ساعة + أرضية ٧٥ دقيقة (main 20/12 06:53):
+  # ١٦ نشر/يوم = ٥٠٠ في الشهر، وأقصى تأخير ٩٠ دقيقة بدل ساعتين ونص.
   schedule:
-    - cron: '17 * * * *'
+    - cron: '*/30 * * * *'
   workflow_dispatch:
     inputs:
       bootstrap:
@@ -61,8 +62,8 @@ jobs:
             fi
             now=$(date +%s)
             last=$(git show -s --format=%ct "$previous")
-            if (( now - last < 5400 )); then
-              echo "90-minute publication limit; retry after $((5400 - now + last))s."
+            if (( now - last < 4500 )); then
+              echo "75-minute publication limit; retry after $((4500 - now + last))s."
               exit 0
             fi
             docs_tree=$(git rev-parse 'HEAD:docs')
