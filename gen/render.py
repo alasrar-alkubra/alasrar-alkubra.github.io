@@ -285,7 +285,7 @@ FOOT = [('/about/', 'عن الأسرار'), ('/standards/', 'المعايير ا
         ('/feed.xml', 'RSS')]
 
 
-def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets/og/default.png?v=2', noindex=False, og_w=None, og_h=None):
+def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets/og/default.png?v=2', noindex=False, og_w=None, og_h=None, feed_href=None, feed_title=None):
     # بطاقة المشاركة: صورة الشعار الداكنة، وهي الصورة الوحيدة التي صُمم بها الشعار ليُرى
     og_abs = og_image if og_image.startswith('http') else SITE['base'] + og_image
     if og_w is None and og_image.split('?')[0].endswith('.png') and '/assets/og/' in og_image:
@@ -329,7 +329,7 @@ def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets
 <meta name="twitter:title" content="{e(title)}">
 <meta name="twitter:description" content="{e(desc)}">
 <meta name="twitter:image" content="{og_abs}">
-<link rel="alternate" type="application/rss+xml" title="{e(SITE['agency'])}" href="{SITE['base']}/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="{e(feed_title or SITE['agency'])}" href="{feed_href or (SITE['base'] + '/feed.xml')}">
 <link rel="preload" href="/assets/fonts/plex400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/kufi700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css?v={CSS_V}">
@@ -768,7 +768,16 @@ def aside(sections, counts, now, most='', vids=''):
 
 
 def page(title, desc, path, body, now, sections, active, jsonld='', og_type='website', og_image='/assets/og/default.png?v=2', noindex=False, og_w=None, og_h=None):
-    return (head(title, desc, path, now, jsonld, og_type, og_image, noindex, og_w, og_h)
+    # المُجمِّع يلاقي الفيد بنفسه (main 20/12 18:23): صفحة القسم بتعلن فيدها، وباقي
+    # الصفحات بتعلن فيد الرئيسية. العنوان بالعربي زي باقي الفيدات.
+    _fsec = str(active or '')
+    if _fsec in SECNAME:
+        _fhref = '%s/section/%s/feed.xml' % (SITE['base'], _fsec)
+        _ftitle = '%s — %s' % (SITE['agency'], SECNAME[_fsec])
+    else:
+        _fhref = None
+        _ftitle = None
+    return (head(title, desc, path, now, jsonld, og_type, og_image, noindex, og_w, og_h, _fhref, _ftitle)
             + nav(active, sections) + '<main id="main" class="wrap">' + body + '</main>' + foot(now))
 
 
