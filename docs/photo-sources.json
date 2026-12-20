@@ -5687,6 +5687,66 @@
    "credit": "الصورة: سي إن إن",
    "from": "jsonld",
    "match": "alt/title"
+  },
+  "qyady-dymqraty-amryky-yaard-sfqa-aslha-lasraeyl-b-mlyarat-dw-fdbc": {
+   "page": "https://www.elbalad.news/7223883",
+   "image": "https://www.elbalad.news/images/onerror/Large600x338.jpg",
+   "alt": "أرشيفية",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: البلد",
+   "from": "img",
+   "match": "alt/title"
+  },
+  "wzyr-aldakhlya-aladhn-l-mwatna-balhswl-ala-jnsyat-ajnbya-25d7": {
+   "page": "https://www.elbalad.news/7223881",
+   "image": "https://www.elbalad.news/images/onerror/Large600x338.jpg",
+   "alt": "وزير الداخلية",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: البلد",
+   "from": "img",
+   "match": "caption"
+  },
+  "alreys-alayrany-nsmm-msarat-bdyla-ltsdyr-alnft-2f61": {
+   "page": "https://www.cairo24.com/2550838",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/177/8/800x450o/834.webp",
+   "alt": "الرئيس الإيراني",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "byrw-zahra-al-nynyw-qd-tstmr-hta-mars-bshda-astthnaeya-wst-t-e7f2": {
+   "page": "https://www.elbalad.news/7223874",
+   "image": "https://www.elbalad.news/images/onerror/Large600x338.jpg",
+   "alt": "بيرو: ظاهرة إل نينيو قد تستمر حتى مارس 2027 بشدة استثنائية وسط تحذيرات من أمطار غزيرة وفيضانات",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: البلد",
+   "from": "img",
+   "match": "caption"
+  },
+  "sar-aldwlar-fy-albnwk-alywm-alahd-bad-qrar-albnk-almrkzy-btt-beef": {
+   "page": "https://www.cairo24.com/2550817",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/197/1/800x450o/232.webp",
+   "alt": "الدولار",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "hl-yshkl-alghaz-almsyl-lldmwa-khtra-khasa-ala-sha-alnsa-e6d7": {
+   "page": "https://www.dw.com/ar/هل-يشكل-الغاز-المسيل-للدموع-خطرا-خاصا-على-صحة-النساء؟/a-80177445?maca=ara-rss-ar-all-1125-xml-mrss",
+   "image": "https://static.dw.com/image/80133041_6.jpg",
+   "alt": "أظهرت نتائج استطلاع للرأي أن تسعًا من كل عشر نساء عانين من مشكلات صحية بعد تعرضهن للغاز المسيل للدموع. صورة من: Muhammed Said Tako/Anadolu/picture alliance",
+   "fetched": "2026-12-20",
+   "resolution": "940x529",
+   "credit": "الصورة: dw.com",
+   "from": "og",
+   "match": "caption"
   }
  }
 }
