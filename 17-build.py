@@ -3122,7 +3122,25 @@ def redirect_page(target):
             '<body><h1>انتقلت هذه المادة</h1>'
             '<p>الرابط الذي فتحته لم يبق على حاله. تجد ما نشرناه في هذا الشأن هنا.</p>'
             '<p><a href="%s">%s</a></p></body></html>'
-            % (target, target, target, target))
+
+
+# السحب مش حذف (main 20/12 09:25): الحذف كان بيسيب نسخة قديمة عالقة على كاش الحافة
+# سبعة أيام، فالخبر المسحوب يفضل مخدوم بعنوانه. مكان الصفحة دلوقتي صفحة صغيرة
+# noindex تقول إن الخبر اتشال، فالملف بيتغيّر والكاش بيتجدد.
+_RETIRED_HTML = None
+
+
+def retired_page():
+    global _RETIRED_HTML
+    if _RETIRED_HTML is None:
+        try:
+            _RETIRED_HTML = open(os.path.join(ROOT, 'content', 'retired.html'), encoding='utf-8').read()
+        except Exception:
+            _RETIRED_HTML = ('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+                             '<meta name="robots" content="noindex,follow">'
+                             '<title>الخبر ده اتشال — الأسرار</title></head>'
+                             '<body><h1>الخبر ده اتشال</h1><p><a href="/">الصفحة الرئيسية</a></p></body></html>')
+    return _RETIRED_HTML
 
 
 # كل صفحة تحويل نكتبها في هذا البناء: سلاگ قديم -> الصفحة الحالية.
@@ -4580,17 +4598,21 @@ def main():
         if not _us.startswith('news/'):
             continue
         _f = os.path.join(DIST, _us, 'index.html')
-        if os.path.exists(_f):
-            try:
-                os.remove(_f)
-                _up_del += 1
-            except Exception:
-                pass
         _t = UNPUBLISH_TARGETS.get(_u) or UNPUBLISH_TARGETS.get('/' + _us + '/')
         if _t:
+            if os.path.exists(_f):
+                try:
+                    os.remove(_f)
+                    _up_del += 1
+                except Exception:
+                    pass
             _tu = _t if _t.startswith('http') else BASE + (_t if _t.startswith('/') else '/' + _t)
             write('%s/index.html' % _us, redirect_page(_tu))
         else:
+            # سحب بلا تحويل: مكان الصفحة صفحة «اتشال» noindex، مش ملف ممسوح
+            if os.path.exists(_f):
+                _up_del += 1
+            write('%s/index.html' % _us, retired_page())
             _up_404.append(_us)
     if _up_del:
         print('unpublish: removed %d stale page file(s) from docs' % _up_del)
@@ -4802,7 +4824,22 @@ def main():
     sm = ''.join(f'<url><loc>{BASE}{p}</loc><lastmod>{_lastmod(d)}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>'
                  for p, d, c, pr in urls)
     write('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
-    write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /wire-state.json\nDisallow: /wire-version.json\nDisallow: /assets/search-index.json\n\nSitemap: {BASE}/sitemap.xml\n')
+    # كاش الحافة (main 20/12 09:25): HTML عمره قصير، الصور طويلة. بلا ده الصفحة
+    # المسحوبة فضلت مخدومة ٧ أيام بعد سحبها.
+    write('_headers', '/*\n'
+                      '  cache-control: public, max-age=0, s-maxage=120, stale-while-revalidate=600\n'
+                      '\n'
+                      '/assets/*\n'
+                      '  cache-control: public, max-age=604800, s-maxage=604800\n')
+    # توثيق Search Console لـpages.dev (main 18/12 01:40): ملف تحقق في الجذر
+    write('googlef9f3ecbd3e398a5f.html', 'google-site-verification: googlef9f3ecbd3e398a5f.html\n')
+    # حالة طوابير التثبيت: حِمل فشل ثلاث تشغيلات يظهر في التقرير كسطر واضح (قرار المالك 16/12)
+    try:
+        _rep = json.load(open(os.path.join(ROOT, 'content/install-report.json'), encoding='utf-8'))
+        _st = _rep.get('stale') or []
+        if _st:
+            state['install_stale'] = _st
+            print('INSTALL STALE: %d payload(s) stopped retrying and waiting for a decision: %s'
     # توثيق Search Console لـpages.dev (main 18/12 01:40): ملف تحقق في الجذر
     write('googlef9f3ecbd3e398a5f.html', 'google-site-verification: googlef9f3ecbd3e398a5f.html\n')
     # حالة طوابير التثبيت: حِمل فشل ثلاث تشغيلات يظهر في التقرير كسطر واضح (قرار المالك 16/12)
