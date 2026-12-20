@@ -973,6 +973,33 @@ def main():
                 reason = reason or str(exc)[:80]
             if picked:
                 break
+
+        # أفضل مرشّح في المتن أيقونة (٩٠×٢٣ مثلاً) → جرّب og:image بتاع نفس المقال قبل الرفض
+        # (main 20/12 19:04). og على صفحة المقال بيتاع المقال نفسه، فبيتقبل من غير مطابقة
+        # عنوان — نفس قاعدة تخفيف 16:31 — مع حارس البانر الافتراضي وحارس الشعار.
+        if not picked and str(reason or '').startswith('too small'):
+            _og_u = ''
+            for _pat in (r'<meta[^>]+property=["\']og:image(?::url)?["\'][^>]+content=["\']([^"\']+)',
+                         r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image'):
+                _mm = re.search(_pat, html or '', re.I)
+                if _mm:
+                    _og_u = upgrade_url(_mm.group(1))
+                    break
+            if _og_u:
+                try:
+                    _st2, _d2 = get(_og_u, timeout=10)
+                    _o2, _w2, _h2, _why2 = prepare(_d2)
+                except Exception:
+                    _o2 = None
+                if _o2 and _w2 >= 200:
+                    _def2 = host_default_og(host0)
+                    if _def2 and _urlkey(_og_u) == _def2:
+                        reason = 'default site banner (home og:image)'
+                    elif looks_like_logo(Image.open(io.BytesIO(_o2))):
+                        reason = 'logo or flat graphic'
+                    else:
+                        picked = (_og_u, _o2, _w2, _h2, '', 'og')
+                        reason = ''
         if not picked:
             log_lines.append('%s | %s | - | - | - | - | rejected: %s' % (slug, _url0, reason or 'no image'))
             # مصدر بيعرض صور صغيرة بس: بعد ١٢ حالة (مش ٣) ونتخطاه لباقي التشغيل.
