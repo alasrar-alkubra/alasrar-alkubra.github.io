@@ -4665,7 +4665,7 @@ def main():
             _pub = (f'نُشرت هذه المادة في {day(_fs)} الساعة {clock(_fs)} بتوقيت القاهرة. '
                     if isinstance(_fs, datetime.datetime) else 'وقت النشر: غير معلوم. ')
             _src_dt = it.get('dt_src') or it['dt']
-            _note = (f'<p class="pnote">{_pub}وقت الخبر عند المصدر {day(_src_dt)} الساعة {clock(_src_dt)} بتوقيت القاهرة. '
+            _note = (f'<p class="pnote">{_pub}وقت النشر {day(_src_dt)} الساعة {clock(_src_dt)} بتوقيت القاهرة. '
                      f'آخر تحديث للصفحة {day(NOW)}، {clock(NOW)}. تجد سياسة التصحيح في '
                      '<a href="/corrections/">سجل التصحيحات</a>.</p>')
         # نصّنا وحده على الصفحة: لا نص جهة أخرى، ولا إسناد لها، ولا قائمة مصادر
@@ -5341,8 +5341,16 @@ def main():
     for _it in items + older:
         if (_it.get('edited') or _it.get('kind') == 'video') and _it['slug'] not in _su:
             _su[_it['slug']] = _it
+    def _is_redir_stub(_sl):
+        # أي صفحة تحويلة (meta-refresh + noindex) ما تبقاش في السايت ماب (main 21/12 00:44)
+        try:
+            with open(os.path.join(DIST, 'news', _sl, 'index.html'), encoding='utf-8') as _fh:
+                return 'http-equiv="refresh"' in _fh.read(800)
+        except Exception:
+            return False
     urls += [('/news/%s/' % _it['slug'], _it['dt'], 'daily', '0.7')
-             for _it in _su.values() if _it['slug'] not in _redir_slugs]
+             for _it in _su.values()
+             if _it['slug'] not in _redir_slugs and not _is_redir_stub(_it['slug'])]
     # الصفحات الثابتة: تاريخ ثابت يتحدّث لما نصّها يتغيّر، مش وقت البناء.
     # (docs بيتكتب كل بناء، فتاريخ الكوميت بتاعه = وقت البناء عمليًا.)
     _static_dt = datetime.datetime(2026, 12, 16, tzinfo=D.TZ)
