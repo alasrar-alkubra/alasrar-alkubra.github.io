@@ -418,6 +418,7 @@ DONE_ST = ('ft', 'postponed', 'cancelled', 'awarded')
 STALE_MIN = 45
 DROP_AFTER_MIN = 240
 SRC_MIN_LEN = 3
+MAX_AGE_MIN = 2880  # صفحة البث بتعرض آخر ٤٨ ساعة بس (main 20/12 20:25)
 
 
 def _src_ok(m):
@@ -435,6 +436,8 @@ def _guard(ms, doc_updated, now):
         ko = _dt(m.get('kickoff'))
         st = str(m.get('status') or 'scheduled').strip().lower()
         mins = ((now - ko).total_seconds() / 60.0) if ko else None
+        if mins is not None and mins > MAX_AGE_MIN:
+            continue
         if mins is not None and mins > DROP_AFTER_MIN and st not in DONE_ST:
             continue
         sc0 = m.get('score') or {}
