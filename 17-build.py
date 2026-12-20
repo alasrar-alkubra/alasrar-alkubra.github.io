@@ -3487,6 +3487,29 @@ def _report_dead_overrides(items, older):
             print('  dead override: %s' % _k, file=sys.stderr)
 
 
+def _apply_pins_final(items, older):
+    """تثبيت المحرر يتطبّق آخر حاجة قبل الكتابة (main 20/12 16:24): مفيش قاعدة آلية
+    ولا مسار إحياء من الأرشيف بيغلب تثبيت المحرر. وبنطبع كل صف مثبّت وقسمه النهائي."""
+    try:
+        _so = json.load(open(os.path.join(ROOT, 'content', 'section-overrides.json'), encoding='utf-8'))
+    except Exception:
+        return
+    if not isinstance(_so, dict):
+        return
+    _n = 0
+    for _it in list(items or []) + list(older or []):
+        _sl = str((_it or {}).get('slug') or '').strip()
+        _s = str(_so.get(_sl) or '').strip()
+        if not _s:
+            continue
+        if _it.get('section') != _s:
+            _it['section'] = _s
+            _n += 1
+        print('pin wins: %s -> %s' % (_sl, _s), file=sys.stderr)
+    if _n:
+        print('final pins applied: %d row(s) re-sectioned after all rules' % _n, file=sys.stderr)
+
+
 def main():
     _guard_state_files()
     check = '--check' in sys.argv
@@ -3545,6 +3568,7 @@ def main():
         older = [i for i in older if (i.get('slug') or '') not in _gone]
     load_rules()
     apply_editorial(items, older)
+    _apply_pins_final(items, older)
     for it in items + older:
         _pubtime = _publication_time(it)
         it['published_at'] = iso(_pubtime) if _pubtime is not None else None
