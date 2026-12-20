@@ -103,6 +103,8 @@ jobs:
         continue-on-error: true
         env:
           FULL: ${{ inputs.full }}
+          SOURCE_MIN_W: '600'
+          SOURCE_MIN_H: '338'
         run: |
           timeout 120 python3 -m pip install --quiet --disable-pip-version-check pillow || echo "no pillow"
           LIMIT=25
