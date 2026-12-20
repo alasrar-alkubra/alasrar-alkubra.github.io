@@ -50,6 +50,31 @@ def _segments(html):
 
 IMG_RE = re.compile(r'<img\b[^>]*src="/assets/fallback/([^"]+)"[^>]*>', re.I)
 
+# فريم مصري على خبر مش مصري ممنوع (main 20/12 06:46). الأداة دي بتشتغل بعد البناء
+# على HTML المنشور، وهي آخر من بيحط الصور — فالحارس لازم يكون هنا كمان. الخبر
+# بيتعرف من نص الكارت نفسه (العنوان والوسم) اللي حوالين الصورة.
+EG_WORDS = ('مصر', 'القاهرة', 'الإسكندرية', 'الجيزة', 'المصري', 'السويس', 'أسوان',
+            'الأقصر', 'طنطا', 'المنصورة', 'أسيوط', 'القليوبية', 'الشرقية', 'الفيوم',
+            'قنا', 'سوهاج', 'المنيا', 'بورسعيد', 'دمياط', 'البحيرة', 'كفر الشيخ',
+            'الإسماعيلية', 'بني سويف', 'شبين', 'بلبيس', 'الخصوص', 'منشأة ناصر')
+EG_FILE = ('neutral-eg-', 'egypt', 'giza', 'cairo', 'alexandria', 'nile', 'suez',
+           'banha', 'aswan', 'luxor')
+
+
+def is_eg_name(name):
+    n = str(name or '').lower()
+    return any(h in n for h in EG_FILE)
+
+
+def ctx_is_eg(html, pos):
+    """الخبر اللي حوالين الصورة: مصري ولا لأ. بلا سياق واضح نعتبره غير مصري،
+    لأن فريم مصري على خبر مش مصري هو الغلط اللي بنمنعه."""
+    a = html.rfind('<article', 0, pos)
+    b = html.find('</article>', pos)
+    ctx = html[a:b] if (a != -1 and b != -1) else html[max(0, pos - 500):pos + 500]
+    flat = re.sub(r'<[^>]+>', ' ', ctx)
+    return any(w in flat for w in EG_WORDS)
+
 
 class Picker(object):
     """موزّع صور القسم: مؤشر بيلف على مجموعة القسم بالترتيب، وما يكررش آخر صورة،
@@ -85,14 +110,20 @@ def _clean_part(html, sec, sets, default, union, used, pickers):
     # صورة مصرية على خبر صيني أسوأ من كارت بلا صورة. بعد ما مجموعة القسم تخلص،
     # بنكمل بالمجموعة المحايدة بس، وبعد كده الكارت يفضل بلا صورة.
     pool = list(first) + [f for f in default if f not in first]
+    pool_intl = [f for f in pool if not is_eg_name(f)] or [f for f in default if not is_eg_name(f)]
     key = sec or '_'
-    if key not in pickers:
-        pickers[key] = Picker(pool, used)
-    picker = pickers[key]
-    picker.pool = pool
+
+    def _picker(eg_ok):
+        k = (key, eg_ok)
+        if k not in pickers:
+            pickers[k] = Picker(pool if eg_ok else pool_intl, used)
+        p = pickers[k]
+        p.pool = pool if eg_ok else pool_intl
+        return p
 
     def img(m):
         block = m.group(0)
+        picker = _picker(ctx_is_eg(html, m.start()))
         pick = picker.take()
         if pick is None:
             # مفيش صورة من غير تكرار: الكارت يتنشر بلا صورة (main 19/12 20:14)
@@ -102,9 +133,16 @@ def _clean_part(html, sec, sets, default, union, used, pickers):
         return block
 
     # 1) مسارات الـonerror الأول (مالهاش عدّاد) — قبل الصور عشان ما تلمسش src اتعدّ
+    _first_intl = [f for f in first if not is_eg_name(f)] or \
+        [f for f in default if not is_eg_name(f)] or list(first)
+
     def _one(m):
         name = m.group(1)
-        return m.group(0) if name in first else m.group(0).replace(name, first[0])
+        _ok = ctx_is_eg(html, m.start())
+        _base = first if _ok else _first_intl
+        if name in _base:
+            return m.group(0)
+        return m.group(0).replace(name, _base[0])
     html = re.sub(r"/assets/fallback/([^\"'\s>)]+)", _one, html)
     # 2) صور الكروت: توزيع بالدور، ممنوع التكرار المتجاور، وبعد استنفاد المجموعة الكارت بلا صورة
     html = IMG_RE.sub(img, html)
