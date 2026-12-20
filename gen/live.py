@@ -391,7 +391,7 @@ def render_match(m, now, base, doc_updated=''):
     # السكربت لازم ينزل آخر الصفحة: في الـhead كان بيلاقي #lv-tl لسه مش موجود
     # فيرجّع من أول سطر وما بيجدولش أي تحديث (اتأكد 16/12 18:09: الصفحة ما بتتحدثش).
     extra = '<script>%s</script>' % js
-    page = _shell('%s — بث مباشر | %s' % (title, BRAND), base + '/live/%s/' % slug, body + extra, '')
+    page = _shell('%s — نتايج وماتشات | %s' % (title, BRAND), base + '/live/%s/' % slug, body + extra, '')
     return page, json.dumps(match_payload(m), ensure_ascii=False, indent=1)
 
 
@@ -429,7 +429,9 @@ def _src_ok(m):
 def _guard(ms, doc_updated, now):
     """يرجّع (ماتشات محروسة، هل الملف قديم). الملف بلا وقت تحديث = قديم."""
     upd = _dt(doc_updated)
-    stale = True if upd is None else ((now - upd).total_seconds() / 60.0) > STALE_MIN
+    _upd_age = None if upd is None else (now - upd).total_seconds() / 60.0
+    # ختم في المستقبل (أكتر من ٥ دقايق) = مش موثوق، نعتبره قديم (main 20/12 20:37)
+    stale = True if _upd_age is None else (_upd_age > STALE_MIN or _upd_age < -5)
     out = []
     for m in ms:
         m = dict(m)
