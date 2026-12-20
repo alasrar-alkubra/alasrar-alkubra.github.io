@@ -1,7 +1,7 @@
 """طبقة العرض: توليد صفحات HTML ثابتة، بلا أي مكتبة واجهة."""
 import html, datetime, re, json, os, sys
 from urllib.parse import quote as _q
-from data import ar, clock, day, rel, iso, YT_URL
+from data import ar, clock, day, rel, iso, when, YT_URL
 
 e = html.escape
 
@@ -262,7 +262,7 @@ def foot(now):
 
 def meta_line(it, now, fresh=False):
     age = now - it['dt']
-    bits = [f'<time datetime="{iso(it["dt"])}">{clock(it["dt"])}</time>']
+    bits = [f'<time datetime="{iso(it["dt"])}">{when(it["dt"], now)}</time>']
     if it['kind'] == 'video':
         bits.append('<span class="chip video">فيديو</span>')
     if it.get('own'):
@@ -298,7 +298,7 @@ def item_li(it, now, fresh=False):
     return (f'<li class="row"><a href="/news/{it["slug"]}/">{thumb}'
             f'<span class="row-txt">{pill}{fresh_chip}'
             f'<h2>{e(it["headline"])}</h2>'
-            f'<time datetime="{iso(it["dt"])}">{clock(it["dt"])}{own}</time></span></a></li>')
+            f'<time datetime="{iso(it["dt"])}">{when(it["dt"], now)}{own}</time></span></a></li>')
 
 
 def video_figure(it):
@@ -392,7 +392,7 @@ def video_block(it, now):
 def urgent_strip(items, now):
     if not items:
         return ''
-    rows = ''.join(f'<a href="/news/{i["slug"]}/"><time>{clock(i["dt"])}</time>{e(i["headline"])}</a><span class="tk-sep">•</span>' for i in items)
+    rows = ''.join(f'<a href="/news/{i["slug"]}/"><time>{when(i["dt"], now)}</time>{e(i["headline"])}</a><span class="tk-sep">•</span>' for i in items)
     # «عاجل» لا تُكتب إلا إذا كان في الشريط مادة عمرها ساعة ونصف أو أقل؛
     # وإلا فالشريط آخر الأخبار، ويقول ذلك في تسميته.
     _brk = any((now - i['dt']).total_seconds() <= 90 * 60 for i in items)
@@ -437,10 +437,10 @@ def hero(items, now):
             if sf:
                 stand = f'<p class="hero-stand">{e(sf)}</p>'
             meta = (f'<div class="hero-meta hero-meta-lead"><span class="chip sec">{e(secname(it))}</span>'
-                    f'<time datetime="{iso(it["dt"])}">{clock(it["dt"])}</time>'
+                    f'<time datetime="{iso(it["dt"])}">{when(it["dt"], now)}</time>'
                     + (f'<span class="chip upd">آخر تحديث {clock(upd_time(it))}</span>' if upd_time(it) else '')
                     + f'<span class="dot">·</span><span>{reading(it)}</span></div>')
-        tail = meta if n == 0 else (f'<div class="hero-meta"><time datetime="{iso(it["dt"])}">{clock(it["dt"])}</time></div>')
+        tail = meta if n == 0 else (f'<div class="hero-meta"><time datetime="{iso(it["dt"])}">{when(it["dt"], now)}</time></div>')
         slides.append(f'<article class="hero-slide"><a class="hero-media" href="/news/{it["slug"]}/">{media}{chip}</a>{caption(it)}'
                       f'<h2><a href="/news/{it["slug"]}/">{e(it["headline"])}</a></h2>{stand}{tail}</article>')
     on = ' class="on"'
@@ -481,13 +481,13 @@ TC_SECTION = {'akhbar': 'news', 'misr': 'news', 'alami': 'world', 'arabi': 'worl
 TC_MARK = '/assets/10-al-asrar-logo-phone-3x.png'
 
 
-def card_time(it):
-    """وقت النشر الحقيقي وحده: أرقام غربية ومساء عربي، ولا وقت بديل حين لا وقت للخبر."""
+def card_time(it, now=None):
+    """وقت النشر الحقيقي وحده: أرقام غربية ومساء عربي، ولا وقت بديل حين لا وقت للخبر.
+    خبر من يوم سابق ياخد تاريخه بدل الوقت (main 20/12 02:39)."""
     dt = it.get('dt')
     if not dt or not it.get('time_real', True):
         return ''
-    h = dt.hour % 12 or 12
-    return '<span class="tc__time">%d:%02d %s</span>' % (h, dt.minute, '\u0635' if dt.hour < 12 else '\u0645')
+    return '<span class="tc__time">%s</span>' % when(dt, now)
 
 
 def tab(it):
@@ -520,7 +520,7 @@ def card(it, now):
            f'width="800" height="450" loading="lazy" referrerpolicy="no-referrer"></a>{caption(it)}')
     chip = '' if it['section'] == 'akhbar' else f'<span class="chip sec">{e(secname(it))}</span>'
     return (f'<article class="card">{img}<div class="card-k">{chip}'
-            f'<time datetime="{iso(it["dt"])}">{clock(it["dt"])}</time></div>'
+            f'<time datetime="{iso(it["dt"])}">{when(it["dt"], now)}</time></div>'
             f'<h3><a href="/news/{it["slug"]}/">{e(it["headline"])}</a></h3></article>')
 
 
@@ -542,7 +542,7 @@ def grid(items, now):
             top = f'<span class="chip sec">{e(secname(i))}</span>'
         out.append(f'<li><a class="cell" href="/news/{i["slug"]}/">{thumb}'
                    f'<span class="cell-body"><span class="cell-top">{top}'
-                   f'<time datetime="{iso(i["dt"])}">{clock(i["dt"])}</time></span>'
+                   f'<time datetime="{iso(i["dt"])}">{when(i["dt"], now)}</time></span>'
                    f'<span class="cell-h">{e(i["headline"])}</span>'
                    + (f'<span class="cell-s">{e(i["standfirst"])}</span>' if i.get('standfirst') else '')
                    + '</span></a></li>')
@@ -556,7 +556,7 @@ def mobile_videos(items, limit=3):
     cards = ''.join(
         f'<li><a href="/news/{i["slug"]}/"><img src="https://i.ytimg.com/vi/{i["video_id"]}/hqdefault.jpg" alt="" '
         f'loading="lazy" width="480" height="270" referrerpolicy="no-referrer"><span class="vh">{e(i["headline"])}</span>'
-        f'<time datetime="{iso(i["dt"])}">{clock(i["dt"])} · {e(SECNAME.get(i["section"]) or i["section"])}</time></a></li>' for i in vids)
+        f'<time datetime="{iso(i["dt"])}">{when(i["dt"])} · {e(SECNAME.get(i["section"]) or i["section"])}</time></a></li>' for i in vids)
     return f'<section class="mvids"><h2>أحدث الفيديوهات</h2><ul class="vids">{cards}</ul></section>'
 
 
@@ -576,7 +576,7 @@ def latest_videos(items, limit=3):
     cards = ''.join(
         f'<li><a href="/news/{i["slug"]}/"><img src="https://i.ytimg.com/vi/{i["video_id"]}/hqdefault.jpg" alt="" '
         f'loading="lazy" width="480" height="270" referrerpolicy="no-referrer"><span class="vh">{e(i["headline"])}</span>'
-        f'<time datetime="{iso(i["dt"])}">{clock(i["dt"])} · {e(SECNAME.get(i["section"]) or i["section"])}</time></a></li>' for i in vids)
+        f'<time datetime="{iso(i["dt"])}">{when(i["dt"])} · {e(SECNAME.get(i["section"]) or i["section"])}</time></a></li>' for i in vids)
     return f'<h2>أحدث الفيديوهات</h2><ul class="vids">{cards}</ul>'
 
 
@@ -640,7 +640,7 @@ def p_media(it, kind='16x9'):
 
 def p_meta(it):
     return ('<div class="pmeta"><span class="pchip">%s</span>'
-            '<time datetime="%s">%s</time></div>' % (e(secname(it)), iso(it['dt']), clock(it['dt'])))
+            '<time datetime="%s">%s</time></div>' % (e(secname(it)), iso(it['dt']), when(it['dt'])))
 
 
 def p_card(it):
@@ -703,7 +703,7 @@ def p_video_band(vids, limit=6):
         '<span class="pv-th"><img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" alt="" width="480" '
         'height="360" loading="lazy" referrerpolicy="no-referrer"><span class="pv-play" aria-hidden="true"></span></span>'
         '<span class="pv-h">%s</span><time datetime="%s">%s</time></a></li>'
-        % (v['slug'], v['video_id'], e(v['headline']), iso(v['dt']), clock(v['dt'])) for v in vids)
+        % (v['slug'], v['video_id'], e(v['headline']), iso(v['dt']), when(v['dt'])) for v in vids)
     return ('<section class="pband pband--plain pvband"><div class="pwrap"><div class="pblock">'
             '<div class="pblock-t"><h2><a href="%s" rel="noopener">فيديو · قناة الأسرار</a></h2></div>'
             '<ul class="pvrow">%s</ul>'
