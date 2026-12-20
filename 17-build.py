@@ -1163,6 +1163,8 @@ def _saved_editorial():
 
 
 ED_MERGED = {}
+# وقت تركيب كل سلَغ: أحدث ملف طبعة فيه (main 20/12 02:35) — لترتيب الأقسام فقط
+ED_INST = {}
 
 
 SECTION_SLOTS = set(SEC_SLUG.values()) | {'akhbar'}
@@ -1181,6 +1183,7 @@ def _slot_key(slot):
 def _merge_edition_parts(raw):
     """طبعات مقسّمة: كل إصدار ملف صغير في content/ed/ بيتدمج بالترتيب على الأساس.
     الكوميت بيبقى صغير (بضعة كيلوبايت) بدل ما الملف كله يكبر لحد ما يفشل الرفع."""
+    global ED_MERGED, ED_INST
     d = os.path.join(ROOT, 'content/ed')
     if not isinstance(raw, dict) or not os.path.isdir(d):
         return raw
@@ -1223,9 +1226,13 @@ def _merge_edition_parts(raw):
         return out
 
     base = {}
+    _base_gen = str(raw.get('generated_at') or '')
     for e in _remap(raw.get('entries') or []):
         if e.get('slot') and e.get('slug'):
             base[(_slot_key(e.get('slot')), e.get('slug'))] = e
+            _es = str(e.get('slug') or '')
+            if _es and _base_gen > ED_INST.get(_es, ''):
+                ED_INST[_es] = _base_gen
     newest = str(raw.get('generated_at') or '')
     for pgen, n, pd in _loaded:
         if pgen > newest:
@@ -1235,6 +1242,9 @@ def _merge_edition_parts(raw):
             if not (e.get('slot') and e.get('slug')):
                 continue
             _key = (_slot_key(e.get('slot')), e.get('slug'))
+            _es = str(e.get('slug') or '')
+            if _es and pgen and pgen > ED_INST.get(_es, ''):
+                ED_INST[_es] = pgen
             _cur = base.get(_key)
             # صفّ أحدث بلا متن لا يمحو متنًا مؤلَّفًا موجود: المتن هو الصفحة
             if (_cur is not None and not (e.get('body') or [])
@@ -3215,6 +3225,28 @@ def main():
         it['time_real'] = _pubtime is not None
         if _pubtime is not None:
             it['dt'] = _pubtime
+    # خبر تحدّث بنفس السلَغ (main 19/12): ترتيبه في قسمه بوقت التحديث، وتاريخ نشره
+    # الأصلي يفضل زي ما هو على الكارت وفي صفحته. المفتاح منفصل (sort_dt) عشان الكارت
+    # ما يعرضش وقت التحديث كأنه وقت النشر.
+    # خبر بيتحدّث بيقعد على تاريخ مصدره القديم فبينزل لصفحة القسم التالتة (تشيناكوري ١٤/١٢).
+    try:
+        _so = 0
+        for it in items + older:
+            _sl = str(it.get('slug') or '')
+            if not _sl or not it.get('ed_slots'):
+                continue
+            _inst = _parse_publication_time(ED_INST.get(_sl))
+            if _inst is None:
+                continue
+            _pub = _parse_publication_time(it.get('published_at'))
+            if _pub is not None and _inst <= _pub:
+                continue
+            it['sort_dt'] = _inst
+            _so += 1
+        if _so:
+            print('section order: %d story(ies) ordered at their edition time' % _so, file=sys.stderr)
+    except Exception as _soexc:
+        print('section order skipped: %r' % (_soexc,), file=sys.stderr)
     # سحب المالك: الصفحة لا تُبنى ولا تُعرض ولا يُكتب لها تحويل. بعد الطبقة التحريرية،
     # فلا تعود الصفحة من صف تحريري محفوظ ولا من إصدار من الأرشيف.
     if UNPUBLISH:
