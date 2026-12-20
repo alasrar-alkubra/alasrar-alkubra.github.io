@@ -4759,7 +4759,8 @@ def main():
         _gdt = _parse_publication_time(_gen)
         _age = int((NOW - _gdt).total_seconds() // 60) if _gdt is not None else None
         _slots = list(EDIT_STATE.get('slots') or [])
-        _noeffect = [r for r in _slots if str(r.get('status')) not in ('applied', 'created')]
+        _noeffect = [r for r in _slots if str(r.get('status')) not in
+                     ('applied', 'created', 're_sectioned', 'applied_from_page', 'archive_emitted')]
         _resec = [r for r in _slots if str(r.get('status')) == 're_sectioned']
         _inst_times = [v for v in (ED_INST or {}).values() if v]
         _rep = {
