@@ -4201,6 +4201,23 @@ def main():
     R.HOUSE['kicker'] = excl_title
     _vids = [i for i in items if i['kind'] == 'video' and i.get('video_id')
              and (i.get('slug') or '') not in FRONT_HIDE][:6]
+    # الوقت المعروض = أول ظهور فعلي للصفحة (main 19/12 08:22 و20/12 10:06): القارئ يشوف
+    # امتى إحنا نشرنا، مش وقت المصدر ولا وقت البناء. وقت المصدر يفضل في dt_src ويتطبع
+    # في جسم الصفحة كسياق. الخريطة بتتكتب مرة لكل سلَغ وما بتتحركش لقدام أبدًا.
+    _FS_DISP = load_first_seen()
+    _disp_changed = 0
+    for _it in items + older:
+        _it['dt_src'] = _it.get('dt')
+        _fs_raw = _FS_DISP.get(_it.get('slug') or '')
+        if not (isinstance(_fs_raw, str) and _fs_raw.strip()):
+            continue
+        try:
+            _fs_disp = datetime.datetime.fromisoformat(_fs_raw.strip())
+        except ValueError:
+            continue
+        _it['dt'] = _fs_disp
+        _disp_changed += 1
+    print('display time = first seen: %d row(s)' % _disp_changed, file=sys.stderr)
     body = R.urgent_strip(ticker, NOW)
     # مساحة إعلانية أولى: أسفل شريط العاجل، ومفيش HTML لو مفيش حملة
     body += R.ad_slot('home-billboard', 'ad-slot--billboard')
@@ -4503,7 +4520,8 @@ def main():
                     _fs = None
             _pub = (f'نُشرت هذه المادة في {day(_fs)} الساعة {clock(_fs)} بتوقيت القاهرة. '
                     if isinstance(_fs, datetime.datetime) else 'وقت النشر: غير معلوم. ')
-            _note = (f'<p class="pnote">{_pub}وقت الخبر عند المصدر {day(it["dt"])} الساعة {clock(it["dt"])} بتوقيت القاهرة. '
+            _src_dt = it.get('dt_src') or it['dt']
+            _note = (f'<p class="pnote">{_pub}وقت الخبر عند المصدر {day(_src_dt)} الساعة {clock(_src_dt)} بتوقيت القاهرة. '
                      f'آخر تحديث للصفحة {day(NOW)}، {clock(NOW)}. تجد سياسة التصحيح في '
                      '<a href="/corrections/">سجل التصحيحات</a>.</p>')
         # نصّنا وحده على الصفحة: لا نص جهة أخرى، ولا إسناد لها، ولا قائمة مصادر
