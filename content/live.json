@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-20T21:32:00+02:00",
- "generated_at_cairo": "2026-12-20 21:32",
+ "updated": "2026-12-20T22:04:00+02:00",
+ "generated_at_cairo": "2026-12-20 22:04",
  "note": "مواعيد ونتايج الماتشات. «لم يُعلن» تفضل زي ما هي.",
  "matches": [
   {
@@ -1337,12 +1337,14 @@
    "kickoff": "2026-12-20T19:00:00+02:00",
    "venue": "ملعب لويجي فيراريس",
    "channel": "لم يُعلن",
-   "status": "scheduled",
-   "score": null,
+   "status": "ft",
+   "score": {"home": 0, "away": 2},
    "live": false,
    "video": null,
+   "date": "2026-12-20",
+   "source": "البلد — https://www.elbalad.news/7224869",
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-20T22:04:00+02:00"
   },
   {
    "id": "m-7d23045902",
@@ -1369,12 +1371,14 @@
    "kickoff": "2026-12-20T19:30:00+02:00",
    "venue": "ميندزوروتزا",
    "channel": "لم يُعلن",
-   "status": "scheduled",
-   "score": null,
+   "status": "ft",
+   "score": {"home": 2, "away": 0},
    "live": false,
    "video": null,
+   "date": "2026-12-20",
+   "source": "البلد — https://www.elbalad.news/7224833",
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-20T22:04:00+02:00"
   },
   {
    "id": "m-caa2f77848",
