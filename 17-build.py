@@ -1303,6 +1303,8 @@ def _merge_edition_parts(raw):
             if not isinstance(e, dict):
                 continue
             _e = dict(e)
+            # خانة المصدر في مخطط صف الطبعة (main 20/12 17:02): نقبل الأسماء الثلاثة
+            _e['source_url'] = str(e.get('source_url') or e.get('url') or e.get('source') or '').strip()
             _s = str(_e.get('slug') or '').strip()
             if _s in _al:
                 _e['slug'] = _al[_s]
@@ -1350,6 +1352,8 @@ def _merge_edition_parts(raw):
                  'entries': [{'slot': e.get('slot') or '', 'slug': e.get('slug') or '',
                               'section': str(e.get('slot') or '').replace('section:', ''),
                               'headline': e.get('headline') or '',
+                              'source_url': str(e.get('source_url') or '').strip(),
+                              'authored': bool(e.get('authored')),
                               'dt': str(e.get('dt') or '')} for e in raw['entries']]}
     return raw
 
@@ -3534,6 +3538,30 @@ def write_deleted_list():
         print('deleted list write failed: %r' % (_exc,), file=sys.stderr)
 
 
+def write_ed_source_log():
+    """صفوف الطبعة: مين معاه رابط مصدر ومين لأ (main 20/12 17:02). مبيوقفش البناء."""
+    _rows = (ED_MERGED or {}).get('entries') or []
+    if not _rows:
+        return
+    _with = [r for r in _rows if str(r.get('source_url') or '').strip()]
+    _without = [r for r in _rows if not str(r.get('source_url') or '').strip()]
+    _auth = [r for r in _without if r.get('authored')]
+    _out = os.path.join(DIST, 'ed-no-source.log')
+    try:
+        with open(_out, 'w', encoding='utf-8') as _fh:
+            _fh.write('# صفوف الطبعة ومصدرها — آخر بناء %s\n' % NOW.isoformat(timespec='minutes'))
+            _fh.write('# بإجمالي %d صف · برابط مصدر %d · بلا مصدر %d (منهم مكتوب عندنا %d)\n'
+                      % (len(_rows), len(_with), len(_without), len(_auth)))
+            for _r in _without:
+                _fh.write('%s | %s | %s | %s\n' % (_r.get('slug'), _r.get('slot'),
+                                                    'authored' if _r.get('authored') else 'wire',
+                                                    str(_r.get('headline'))[:80]))
+    except OSError as _exc:
+        print('ed source log failed: %r' % (_exc,), file=sys.stderr)
+    print('edition rows: %d with source_url, %d without (%d authored)'
+          % (len(_with), len(_without), len(_auth)), file=sys.stderr)
+
+
 def main():
     _guard_state_files()
     check = '--check' in sys.argv
@@ -4638,6 +4666,7 @@ def main():
     # لوج المفاتيح الميتة بيتكتب في الآخر: البناء بيمسح docs في النص (rmtree) فكتابته
     # بدري كانت بتضيع (main 20/12 16:35).
     _report_dead_overrides(items, older)
+    write_ed_source_log()
     write_deleted_list()
     state['published_index'] = len(_pub_keep)
     # قاعدة دائمة: صفحة نُشرت تبقى. الطبعة تحدّد الواجهة والأقسام، والأرشيف يحدّد ما يوجد.
