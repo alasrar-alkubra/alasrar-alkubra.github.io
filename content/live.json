@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-21T00:06:00+02:00",
- "generated_at_cairo": "2026-12-21 00:06",
+ "updated": "2026-12-21T00:23:00+02:00",
+ "generated_at_cairo": "2026-12-21 00:23",
  "note": "مواعيد ونتايج الماتشات. «لم يُعلن» تفضل زي ما هي.",
  "matches": [
   {
@@ -1217,12 +1217,14 @@
    "kickoff": "2026-12-20T18:00:00+02:00",
    "venue": "ملعب 11 نوفمبرو",
    "channel": "لم يُعلن",
-   "status": "scheduled",
-   "score": null,
+   "status": "ft",
+   "score": {"home": 1, "away": 0},
    "live": false,
    "video": null,
+   "date": "2026-12-20",
+   "source": "الكاف — https://www.cafonline.com/caf-champions-league/news/pirates-sink-colombe-as-wiliete-snatch-dramatic-late-win-in-totalenergies-caf-champions-league/",
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-21T00:23:00+02:00"
   },
   {
    "id": "m-c188ed5d3f",
