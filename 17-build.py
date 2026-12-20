@@ -1796,6 +1796,12 @@ def photo_pick_for(it, used=None):
     if not _frame_country_ok(res.get('id'), it):
         print('photo rejected (wrong country): %s' % (res.get('id'),), file=sys.stderr)
         return None
+    # فريم مصري على خبر مش مصري ممنوع (main 20/12 06:46). الحارس هنا كمان لأن
+    # set_lead_image بيختار صور الهيرو بعد تمريرة fix_eg_frames، فالفريم المصري
+    # كان بيرجع لكروت الرئيسية من الباب ده.
+    if frame_is_eg(_frame(res.get('id')) or {'file': res.get('file')}) and not story_is_eg(it):
+        print('photo rejected (egyptian frame): %s' % (res.get('id'),), file=sys.stderr)
+        return None
     # إطار بيدّعي موضوعًا أو مؤسسة أو شخصًا: لازم مصطلحه في العنوان نفسه
     # (main 19/12 13:13). كوبري على خبر بيانات وإعلانات = نفس غلطة التنس،
     # والمصدر هنا منتقي الديسك لا البديل العام، فالحارس على كل مسار بيختار صورة.
@@ -1877,6 +1883,10 @@ def pick_fallback(it, used):
         except TypeError:
             pass
         _f = next((f for f in fb_matcher().frames if f['id'] == res['id']), None)
+        # فريم مصري على خبر مش مصري ممنوع (main 20/12 06:46). البلد المجهول كان
+        # بيمرّ من _frame_country_ok، فالفريم المصري كان يقع على خبر هرمز.
+        if _f and frame_is_eg(_f) and not story_is_eg(it):
+            return None
         _sf = story_fields(it)
         # الصورة لا بد أن تُظهر ما يسمّيه الخبر: مكان مطابق بالاسم.
         # لا إطار عام ولا موضوعي ولا من بلد آخر. بلا مطابقة: لا صورة.
@@ -3840,6 +3850,10 @@ def main():
     front_images(_excl_seq, _front_used)
     front_swap(_excl_seq, True)
     front_seq = front_seq + _excl_seq
+    # تمريرة أخيرة على كروت الرئيسية بعد set_lead_image وfront_images (main 20/12 06:46):
+    # الاتنين بيحطوا الصورة بعد تمريرة fix_eg_frames الأولى، فالفريم المصري كان
+    # بيرجع لكروت الهيرو والأقسام على الواجهة.
+    fix_eg_frames(front_seq)
     # خانة الترويسة البيتية: أحدث مادة خاصة، وإلا تعريف بالوكالة
     R.HOUSE['lead'] = excl[0] if excl else None
     R.HOUSE['kicker'] = excl_title
