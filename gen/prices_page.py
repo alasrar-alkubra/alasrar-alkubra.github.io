@@ -330,8 +330,11 @@ def _ssr_fill(html, fb, now):
                                               'ص' if _d.hour < 12 else 'م')
         except Exception:
             _ts_ar = ''
-        _line = ('آخر تحديث: %s — الأرقام دي محسوبة وقت البناء والصفحة بتحدّثها لحظيًا' % _ts_ar
-                 if _ts_ar else 'تعذر التحديث دلوقتي — الأرقام هتظهر أول ما المصدر يرد')
+        _stale = bool(fb.get('stale'))
+        _line = ('آخر قراءة محفوظة: %s — الأرقام دي من آخر تحديث ناجح، والصفحة بتحدّثها لحظيًا' % _ts_ar
+                 if (_ts_ar and _stale) else
+                 ('آخر تحديث: %s — الأرقام دي محسوبة وقت البناء والصفحة بتحدّثها لحظيًا' % _ts_ar
+                  if _ts_ar else 'تعذر التحديث دلوقتي — الأرقام هتظهر أول ما المصدر يرد'))
         # نفس الختم لكل بلوك: رقم مطبوع جنبه «جارٍ التحديث» بيبان تناقض (main 19/12 10:36)
         for _sid in ('pr-metal-stamp', 'pr-silver-stamp', 'pr-cur-stamp'):
             html = html.replace(
@@ -345,8 +348,11 @@ def _ssr_fill(html, fb, now):
 def write_prices(write, R, NOW, ROOT, sections):
     fb = _fetch_live(NOW)
     if not fb:
-        # الجلب فشل: الصفحة تعرض «تعذر التحديث» بدل أرقام قديمة (main 19/12 09:50)
-        fb = {}
+        # الجلب فشل وقت البناء: نكتب آخر قراءة محفوظة بوقتها (main 20/12 10:18).
+        # صفحة أسعار مفيهاش أرقام بتضرب فهرستها، والزائر بيشوف شرطات.
+        fb = _load_fallback(ROOT)
+        if fb:
+            fb['stale'] = True
     body = (CSS + BODY.replace('__DISCLAIMER__', DISCLAIMER)
             .replace('__BUILD_TABLES__', build_tables(ROOT))
             .replace('__METALS_EVERY__', str(METALS_EVERY))
