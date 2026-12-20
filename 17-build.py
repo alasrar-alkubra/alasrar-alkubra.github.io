@@ -1934,30 +1934,45 @@ def fix_eg_frames(seq):
     """آخر تمريرة على كل صف: أي فريم مصري على خبر مش مصري يتبدل بفريم غير مصري
     (main 20/12 06:46). الحراسة في الاختيار مش كفاية — فيه أكتر من مسار بيحط صورة،
     والتمريرة دي بتقفل الطريق على كلهم."""
+    _dir = os.path.join(ROOT, 'assets', 'fallback')
     try:
-        _pool = [f for f in fb_matcher().frames
-                 if not frame_is_eg(f)
-                 and str(f.get('file') or '').lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))
-                 and str(f.get('kind') or '') not in ('frame', 'drawing', 'icon')]
-    except Exception:
-        _pool = []
-    if not _pool:
+        _files = sorted(_f for _f in os.listdir(_dir)
+                        if _f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))
+                        and not any(_h in _f.lower() for _h in EG_FRAME_HINTS))
+    except OSError:
+        _files = []
+    if not _files:
+        print('egyptian frame sweep: no non-egyptian frame on disk', file=sys.stderr)
         return
     n = 0
+    _moved = []
     for it in seq:
         try:
             if story_is_eg(it):
                 continue
-            _im = str(it.get('image') or '')
-            if not _im.startswith('/assets/fallback/') or not frame_is_eg({'file': _im}):
-                continue
-            _pick = _pool[n % len(_pool)]
-            it['image'] = '/assets/fallback/' + os.path.basename(str(_pick.get('file') or ''))
-            it['img_caption'] = 'صورة تعبيرية'
-            n += 1
+            _changed = False
+            for _key in ('image', 'front_image'):
+                _im = str(it.get(_key) or '')
+                if not _im.startswith('/assets/fallback/') or not frame_is_eg({'file': _im}):
+                    continue
+                it[_key] = '/assets/fallback/' + _files[n % len(_files)]
+                _changed = True
+            if _changed:
+                it['img_caption'] = 'صورة تعبيرية'
+                _moved.append(str(it.get('slug') or ''))
+                n += 1
         except Exception:
             continue
     print('egyptian frames moved off non-egyptian stories: %d' % n, file=sys.stderr)
+    # تشخيص مؤقت مقروء على الهوست: كام فريم في القائمة وكام واحد اتحرك
+    try:
+        os.makedirs(DIST, exist_ok=True)
+        with open(os.path.join(DIST, 'eg-frames.log'), 'w', encoding='utf-8') as _fh:
+            _fh.write('pool=%d moved=%d\n' % (len(_files), n))
+            for _s in _moved[:12]:
+                _fh.write('%s\n' % _s)
+    except Exception:
+        pass
 
 
 def demote_drawing_cards(seq):
