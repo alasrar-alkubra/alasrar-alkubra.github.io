@@ -289,6 +289,31 @@ def section_ok(sec, title):
         return True
     return sec == 'misr' and bool(D.egypt_subject(title or ''))
 
+# توحيد الأقسام (main 20/12 12:32): التعليم كله في «تعليم»، وبيانات وزارة الخارجية في «سياسة».
+# الشرط على العنوان وحده، وممنوع يلمس صف كتبه المحرر أو خبر فيه قتال/ضحايا.
+_EDU_RX = re.compile(r'(?:^|[\s«"(\-])(?:التعليم|المدارس|المدرسة|الجامعات|الطلاب|الطالبات|'
+                     r'الثانوية|الإعدادية|الابتدائية|امتحانات|الامتحانات|امتحان|كنترول|'
+                     r'الفصل الدراسي|المعلمين|المدرسين|هيئة التدريس|التعليم العالي|'
+                     r'التربية والتعليم|المناهج|المنهج الدراسي|مصروفات|جامعة)')
+_WAR_RX = re.compile(r'(الحوثي|غارة|غارات|قصف|هجوم|مقتل|قتلى|اشتباكات|إرهابي|انفجار|'
+                     r'ضحايا|معارك|جيش|مليشيا)')
+_FM_RX = re.compile(r'(?:^|[\s«"])(?:وزار[ةه]|وزير|المتحدث\s+باسم|بيان)\s+(?:ال)?خارجية'
+                    r'|^الخارجية(?:[\s:،»]|$)')
+
+
+def sec_unify(sec, title):
+    """قسم واحد ثابت للتعليم وبيانات الخارجية. بيرجّع القسم الصح، ومبيلمسش حاجة تانية."""
+    _t = str(title or '')
+    _s = str(sec or '')
+    if not _t:
+        return _s
+    if _s != 'taelim' and _EDU_RX.search(_t) and not _WAR_RX.search(_t):
+        return 'taelim'
+    if _s != 'siyasa' and _FM_RX.search(_t):
+        return 'siyasa'
+    return _s
+
+
 # عناوين صفحات الأقسام نفسها التي تصل من جوجل كلقطة خبر: ليست أخبارًا
 DROP_TITLES = {'حوادث', 'حوادثومخالفات', 'أخبارالحوادثوالقضاء', 'فن', 'فنون', 'محافظات',
                'أخبارالمحافظات', 'ثقافة', 'أخبارفنية'}
@@ -443,6 +468,7 @@ def live_wire(now):
             # عنوان فيه كلمة فن حقيقية لا يبقى في «أخبار» العامة (main 17 Dec 01:46)
             if sec == 'akhbar' and SEC_TERM.get('fan') is not None and SEC_TERM['fan'].search(en['title'] or ''):
                 sec = 'fan'
+            sec = sec_unify(sec, en['title'])
             full = en.get('body') or ''
             if len(full) < 250:
                 full = en['desc'] if len(en['desc']) > len(full) else full
@@ -3406,13 +3432,23 @@ def _apply_section_overrides(seq):
     if not isinstance(_so, dict):
         return
     _n = 0
+    _n2 = 0
     for _it in seq or []:
         _s = str(_so.get((_it.get('slug') or '').strip()) or '').strip()
         if _s:
             _it['section'] = _s
             _n += 1
+            continue
+        if _it.get('edited'):
+            continue
+        _s1 = sec_unify(_it.get('section') or '', _it.get('headline') or '')
+        if _s1 != (_it.get('section') or ''):
+            _it['section'] = _s1
+            _n2 += 1
     if _n:
         print('section overrides applied: %d' % _n, file=sys.stderr)
+    if _n2:
+        print('section unify: %d row(s) re-routed by keyword' % _n2, file=sys.stderr)
 
 
 def main():
