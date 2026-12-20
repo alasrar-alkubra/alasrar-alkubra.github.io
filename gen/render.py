@@ -3,6 +3,170 @@ import html, datetime, re, json, os, sys
 from urllib.parse import quote as _q
 from data import ar, clock, day, rel, iso, when, YT_URL
 
+# ===== شريط مواقيت الصلاة والطقس (main 20/12 13:02) =====
+# القيم بتتحقن في HTML وقت البناء؛ الجافاسكريبت بيصحّحها بعد التحميل.
+# لو الجلب فشل: آخر قراءة محفوظة بوقتها، مش شرطة.
+_PW = {'state': {}, 'tried': False}
+_PW_DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        'docs', 'prayer-weather.json')
+_PW_CITY = {'name': 'القاهرة', 'lat': 30.0444, 'lon': 31.2357}
+_PW_NAMES = [('Fajr', 'الفجر'), ('Sunrise', 'الشروق'), ('Dhuhr', 'الظهر'),
+             ('Asr', 'العصر'), ('Maghrib', 'المغرب'), ('Isha', 'العشاء')]
+
+
+def _pw_ar(v):
+    return str(v).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
+
+
+def _pw_get(url, timeout=8):
+    import urllib.request
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (alasrar-build)'})
+    return json.loads(urllib.request.urlopen(req, timeout=timeout).read().decode('utf-8'))
+
+
+def _pw_fetch(now):
+    out = {'city': _PW_CITY['name'], 'date': now.date().isoformat(),
+           'fetched_at': now.strftime('%Y-%m-%dT%H:%M'), 'prayers': {}, 'weather': {}}
+    try:
+        a = _pw_get('https://api.aladhan.com/v1/timings/%s?latitude=%s&longitude=%s&method=5'
+                    % (now.strftime('%d-%m-%Y'), _PW_CITY['lat'], _PW_CITY['lon']))
+        t = (a.get('data') or {}).get('timings') or {}
+        for key, name in _PW_NAMES:
+            v = str(t.get(key) or '')[:5]
+            if v:
+                out['prayers'][key] = {'name': name, 'time': v}
+    except Exception as exc:
+        out['prayer_error'] = str(exc)[:80]
+    try:
+        w = _pw_get('https://api.open-meteo.com/v1/forecast?latitude=%s&longitude=%s'
+                    '&current=temperature_2m&daily=temperature_2m_max,temperature_2m_min'
+                    '&timezone=Africa%%2FCairo&forecast_days=1'
+                    % (_PW_CITY['lat'], _PW_CITY['lon']))
+        cur = (w.get('current') or {}).get('temperature_2m')
+        d = w.get('daily') or {}
+        if cur is not None:
+            hi = (d.get('temperature_2m_max') or [None])[0]
+            lo = (d.get('temperature_2m_min') or [None])[0]
+            out['weather'] = {'now': round(float(cur)),
+                              'high': round(float(hi)) if hi is not None else None,
+                              'low': round(float(lo)) if lo is not None else None}
+    except Exception as exc:
+        out['weather_error'] = str(exc)[:80]
+    return out
+
+
+def _pw_refresh():
+    """مرة واحدة في أول صفحة: جلب، ولو فشل نكمّل من آخر قراءة محفوظة."""
+    if _PW['tried']:
+        return _PW['state']
+    _PW['tried'] = True
+    now = datetime.datetime.now()
+    fresh = _pw_fetch(now)
+    last = {}
+    try:
+        last = json.load(open(_PW_DATA, encoding='utf-8'))
+    except Exception:
+        last = {}
+    for k in ('prayers', 'weather'):
+        if not fresh.get(k) and last.get(k):
+            fresh[k] = last[k]
+            fresh[k + '_from'] = last.get('fetched_at') or ''
+            if not fresh.get('fetched_at'):
+                fresh['fetched_at'] = last.get('fetched_at') or ''
+    _PW['state'] = fresh
+    if fresh.get('prayers') and fresh.get('weather'):
+        try:
+            os.makedirs(os.path.dirname(_PW_DATA), exist_ok=True)
+            with open(_PW_DATA + '.tmp', 'w', encoding='utf-8') as fh:
+                fh.write(json.dumps(fresh, ensure_ascii=False))
+            os.replace(_PW_DATA + '.tmp', _PW_DATA)
+        except Exception as exc:
+            print('prayer/weather save failed: %r' % (exc,), file=sys.stderr)
+    return fresh
+
+
+def _pw_next(now):
+    best = None
+    for key, name in _PW_NAMES:
+        if key == 'Sunrise':
+            continue
+        t = ((_PW['state'].get('prayers') or {}).get(key) or {}).get('time') or ''
+        if ':' not in t:
+            continue
+        try:
+            hh, mm = [int(x) for x in t.split(':')[:2]]
+        except ValueError:
+            continue
+        when = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
+        if when <= now:
+            when += datetime.timedelta(days=1)
+        if best is None or when < best[1]:
+            best = (name, when)
+    if not best:
+        return ''
+    left = int((best[1] - now).total_seconds() // 60)
+    h, m = left // 60, left % 60
+    span = ('بعد %d س %d د' % (h, m)) if h else ('بعد %d د' % m)
+    return '<span class="pwb-next">%s %s</span>' % (best[0], _pw_ar(span))
+
+
+def _pw_bar():
+    """شريط نصي بحدود بس، من غير صور."""
+    try:
+        st = _pw_refresh()
+    except Exception:
+        return ''
+    p = st.get('prayers') or {}
+    w = st.get('weather') or {}
+    if not p and not w:
+        return ''
+    now = datetime.datetime.now()
+    css = ('<style>.pwb{border-top:1px solid #e6e6e6;border-bottom:1px solid #e6e6e6;'
+           'background:#fafafa;font-size:13px;line-height:1.9;color:#333}'
+           '.pwb-in{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;'
+           'padding:6px 0;justify-content:center}.pwb-grp{font-weight:700;color:#111}'
+           '.pwb-i{white-space:nowrap}.pwb-i b{font-weight:700}'
+           '.pwb-next{background:#101a24;color:#fff;border-radius:10px;padding:1px 8px;white-space:nowrap}'
+           '.pwb-w .pwb-mm{font-weight:400;color:#555;margin-inline-start:6px}'
+           '.pwb-t{color:#777;font-size:12px}'
+           '@media(max-width:640px){.pwb{font-size:12px;line-height:1.7}'
+           '.pwb-in{gap:2px 10px;padding:5px 0}.pwb-t{display:none}}</style>')
+    out = [css, '<div class="pwb"><div class="wrap pwb-in">']
+    if p:
+        items = ''.join('<span class="pwb-i" data-k="%s"><b>%s</b> %s</span>'
+                        % (k, p[k]['name'], _pw_ar(p[k]['time']))
+                        for k, _ in _PW_NAMES if k in p)
+        out.append('<span class="pwb-grp">مواقيت الصلاة · %s</span>%s%s'
+                   % (st.get('city') or _PW_CITY['name'], items, _pw_next(now)))
+    if w:
+        hi = (' %s°' % _pw_ar(w['high'])) if w.get('high') is not None else ''
+        lo = (' %s°' % _pw_ar(w['low'])) if w.get('low') is not None else ''
+        out.append('<span class="pwb-grp pwb-w">الطقس · %s <span class="pwb-now">%s°</span>'
+                   '<span class="pwb-mm">عظمى%s صغرى%s</span></span>'
+                   % (st.get('city') or _PW_CITY['name'], _pw_ar(w['now']), hi, lo))
+    stamp = st.get('fetched_at') or ''
+    if stamp and (st.get('prayers_from') or st.get('weather_from')):
+        out.append('<span class="pwb-t">آخر قراءة محفوظة %s</span>'
+                   % _pw_ar(stamp.replace('T', ' ')))
+    out.append('</div></div>')
+    out.append(
+        '<script>(function(){try{'
+        'var AR=function(v){return String(v).replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d];});};'
+        'fetch("https://api.open-meteo.com/v1/forecast?latitude=%s&longitude=%s'
+        '&current=temperature_2m&daily=temperature_2m_max,temperature_2m_min'
+        '&timezone=Africa%%2FCairo&forecast_days=1").then(function(r){return r.json();})'
+        '.then(function(j){var w=document.querySelector(".pwb-w");if(!w||!j.current)return;'
+        'var n=w.querySelector(".pwb-now");'
+        'if(n)n.textContent=AR(Math.round(j.current.temperature_2m))+"°";'
+        'var mm=w.querySelector(".pwb-mm");'
+        'if(mm&&j.daily)mm.textContent="عظمى "+AR(Math.round(j.daily.temperature_2m_max[0]))'
+        '+"° صغرى "+AR(Math.round(j.daily.temperature_2m_min[0]))+"°";'
+        '}).catch(function(){});}catch(e){}})();</script>'
+        % (_PW_CITY['lat'], _PW_CITY['lon']))
+    return ''.join(out)
+# ===== نهاية شريط المواقيت والطقس =====
+
+
 e = html.escape
 
 
@@ -182,6 +346,7 @@ def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets
   </div>
   <div class="wrap bar-tag">السر في الخبر</div>
 </header>
+{_pw_bar()}
 '''
 
 
