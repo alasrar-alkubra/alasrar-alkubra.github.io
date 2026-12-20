@@ -1,15 +1,15 @@
 name: tick
-# نبضة بناء (main 19/12 21:54، معدّلة 22:31): جيت هاب بيخنق جدولة refresh (*/5 بقت كل ٣٠–٤٥ دقيقة).
-# المحاولة الأولى كتبت ملف في content/ed/ ودفعته، بس **البوش بـGITHUB_TOKEN مش بيطلق ووركفلو تاني**
-# (قاعدة جيت هاب)، فالتشغيل #1 نجح والبناء ما اشتغلش.
-# الحل: الـtick بينادي workflow_dispatch لـrefresh مباشرة بالـAPI — من غير بوش ومن غير كوميت.
+# نبضة بناء (main 19/12 21:54، معدّلة 20/12 02:35): جيت هاب بيخنق جدولة refresh.
+# المحاولة الأولى كتبت ملف ودفعته — البوش بـGITHUB_TOKEN مش بيطلق ووركفلو تاني.
+# المحاولة التانية نادت `gh workflow run` — كل تشغيلات tick فشلت في الخطوة دي.
+# المحاولة الحالية بتستخدم نفس curl اللي أثبت نجاحه في photos.yml (204 = تم).
 on:
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch:
 permissions:
+  contents: write
   actions: write
-  contents: read
 concurrency:
   group: tick-dispatch
   cancel-in-progress: false
@@ -18,9 +18,43 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
       - name: Dispatch refresh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -u
-          gh workflow run refresh.yml --ref main && echo 'refresh dispatched'
+          url='https://api.github.com/repos/alasrar-alkubra/alasrar-alkubra.github.io/actions/workflows/refresh.yml/dispatches'
+          code=000
+          for i in 1 2 3; do
+            code=$(curl -sS -o /tmp/dispatch.json -w '%{http_code}' -X POST \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H 'Accept: application/vnd.github+json' \
+              -H 'X-GitHub-Api-Version: 2022-11-28' \
+              -d '{"ref":"main"}' "$url") || code=000
+            echo "tick attempt $i -> $code"
+            [ "$code" = '204' ] && break
+            sleep 20
+          done
+          {
+            echo "### tick dispatch"
+            echo "- run $GITHUB_RUN_ID at $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "- http $code"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$code" != '204' ]; then
+            echo "tick dispatch failed with http $code"
+            head -c 500 /tmp/dispatch.json || true
+            exit 1
+          fi
+      # الفشل يتكتب في الريبو، لأن اللوج محتاج صلاحيات مالك ومش مقروء من برّه.
+      - name: Record dispatch failure
+        if: failure()
+        run: |
+          set -u
+          printf '%s | tick run %s | dispatch failed\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$GITHUB_RUN_ID" >> content/pulse.log
+          git config user.name 'alasrar-tick'
+          git config user.email 'tick@users.noreply.github.com'
+          git add content/pulse.log
+          git commit -m 'tick: dispatch failed' || exit 0
+          git pull --rebase --autostash origin main || true
+          git push || true
