@@ -5979,6 +5979,16 @@
    "credit": "الصورة: القاهرة ٢٤",
    "from": "og",
    "match": "alt/title"
+  },
+  "nbyl-fhmy-lwfd-albrlman-alawrwby-mwqf-alhkwma-alasraeylya-al-e58d": {
+   "page": "https://www.cairo24.com/2551116",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/199/2/800x450o/440.webp",
+   "alt": "أمين عام الجامعة",
+   "fetched": "2026-12-20",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "caption"
   }
  }
 }
