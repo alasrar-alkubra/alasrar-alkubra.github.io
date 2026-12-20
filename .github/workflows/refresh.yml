@@ -282,11 +282,18 @@ jobs:
               s = s.strip("/")
               if not s or "/" in s:
                   continue
+              if isinstance(x, dict) and str(x.get("redirect_to") or "").strip():
+                  continue
               p = os.path.join("docs", "news", s)
               if os.path.isdir(p):
                   shutil.rmtree(p)
+              try:
+                  os.makedirs(p, exist_ok=True)
+                  shutil.copyfile("content/retired.html", os.path.join(p, "index.html"))
                   n += 1
-          print("unpublished pages removed: %d" % n)
+              except Exception:
+                  pass
+          print("unpublished pages replaced with a retired page: %d" % n)
           PYDEL
 
       # شريط الأقسام في صفحة الخبر (tile on) بيتحسب وقت بناء الصفحة من السجل،
