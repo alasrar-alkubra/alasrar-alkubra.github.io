@@ -412,6 +412,32 @@ def _day_badge(d, now):
 LIVE_ST = ('live', '1h', '2h', 'ht', 'et', 'pens')
 DONE_ST = ('ft', 'postponed', 'cancelled', 'awarded')
 
+# حارس العرض (main 20/12 20:07): الملف اليدوي وقف يوم كامل، فالصفحة كانت بتقول «مباشر»
+# على ماتشات خلصت من ٢٤ ساعة. القواعد: مفيش «مباشر» ولا سكور من ملف أقدم من ٤٥ دقيقة،
+# وماتش بدأ من أكتر من ٤ ساعات ولسه بلا نتيجة مؤكدة يتشال من العرض.
+STALE_MIN = 45
+DROP_AFTER_MIN = 240
+
+
+def _guard(ms, doc_updated, now):
+    """يرجّع (ماتشات محروسة، هل الملف قديم). الملف بلا وقت تحديث = قديم."""
+    upd = _dt(doc_updated)
+    stale = True if upd is None else ((now - upd).total_seconds() / 60.0) > STALE_MIN
+    out = []
+    for m in ms:
+        m = dict(m)
+        ko = _dt(m.get('kickoff'))
+        st = str(m.get('status') or 'scheduled').strip().lower()
+        mins = ((now - ko).total_seconds() / 60.0) if ko else None
+        if mins is not None and mins > DROP_AFTER_MIN and st not in DONE_ST:
+            continue
+        if stale and (st in LIVE_ST or st == 'started'):
+            m['status'] = 'unavailable'
+            m['score'] = {}
+            m['minute'] = None
+        out.append(m)
+    return out, stale
+
 
 def _st(m):
     return str(m.get('status') or 'scheduled').strip().lower()
@@ -459,6 +485,8 @@ def _state_label(m):
         return 'مؤجلة'
     if st in ('cancelled', 'awarded'):
         return 'ملغاة'
+    if st == 'unavailable':
+        return 'غير متاح'
     return ''
 
 
@@ -561,20 +589,23 @@ INDEX_REFRESH_JS = """
 (function(){
   var RAW='https://raw.githubusercontent.com/alasrar-alkubra/alasrar-alkubra.github.io/live-data/content/live.json';
   var LIVE=['live','1h','2h','ht','et','pens'], DONE=['ft','postponed','cancelled','awarded'];
+  var STALE=false;
   function ar(n){var A='\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669';return String(n).replace(/[0-9]/g,function(d){return A[+d];});}
   function clk(iso){var d=new Date(iso); if(isNaN(d)) return '';
     var h=d.getHours(), m=d.getMinutes();
     return ar(('0'+h).slice(-2))+':'+ar(('0'+m).slice(-2));}
   function side(m){
     var st=String(m.status||'scheduled').toLowerCase(), sc=m.score||{}, out='';
+    if(st==='unavailable'){return '<span class="lv-rc-time">غير متاح</span>';}
     var isLIVE=LIVE.indexOf(st)>=0, isDONE=DONE.indexOf(st)>=0;
     var ko0=new Date(m.kickoff||'');
     if(!isNaN(ko0)){ var mins0=(Date.now()-ko0.getTime())/60000;
-      if(isLIVE && mins0>=120){ isLIVE=false; isDONE=true; st='ft'; }
+      if(isLIVE && (STALE || mins0>=120)){ isLIVE=false; isDONE=false; st='unavailable'; }
     }
     if(isLIVE) out+='<span class="lv-rc-live">\u0645\u0628\u0627\u0634\u0631</span>';
     else if(st==='ft') out+='<span class="lv-rc-time">\u0627\u0646\u062a\u0647\u062a</span>';
     else if(st==='postponed') out+='<span class="lv-rc-time">\u0645\u0624\u062c\u0644\u0629</span>';
+    else if(st==='unavailable') out+='<span class="lv-rc-time">غير متاح</span>';
     if((isLIVE||isDONE) && sc.home!=null && sc.away!=null)
       out+='<span class="lv-sc">'+ar(sc.home)+' \u2013 '+ar(sc.away)+'</span>';
     if(m.live && m.live.minute!=null && isLIVE) out+='<span class="lv-rc-time">'+ar(m.live.minute)+'</span>';
@@ -585,6 +616,18 @@ INDEX_REFRESH_JS = """
   }
   function draw(doc){
     var ms=(doc&&doc.matches)||[];
+    var _u=(doc&&doc.updated)?new Date(doc.updated):null;
+    STALE=(!_u)||isNaN(_u)||((Date.now()-_u.getTime())/60000>45);
+    var _seen={};
+    for(var _k=0;_k<ms.length;_k++){ if(ms[_k]&&ms[_k].id) _seen[ms[_k].id]=1; }
+    var _all=document.querySelectorAll('[data-mid]');
+    for(var _q=0;_q<_all.length;_q++){
+      var _mid=_all[_q].getAttribute('data-mid');
+      if(_mid && !_seen[_mid]){
+        var _row=_all[_q].closest?_all[_q].closest('.lv-row-card'):null;
+        if(_row) _row.style.display='none';
+      }
+    }
     for(var i=0;i<ms.length;i++){
       var m=ms[i], el=document.querySelector('[data-mid="'+m.id+'"]');
       if(el) el.innerHTML=side(m);
@@ -645,7 +688,7 @@ def _merge_fixtures(root, ms, now, days=7):
     return ms
 
 
-def render_index(doc, now, base):
+def render_index(doc, now, base, stale=False):
     ms = doc.get('matches') or []
     live = [m for m in ms if _is_live(_st(m))]
     soon = [m for m in ms if _st(m) not in LIVE_ST and _st(m) not in DONE_ST]
@@ -654,6 +697,10 @@ def render_index(doc, now, base):
     stamp = 'آخر تحديث %s' % _clock(now)
 
     parts = ['<h1 class="lv-title">مواعيد الماتشات والنتايج</h1>']
+    if stale:
+        parts.append('<div class="lv-stale">النتايج مش متحدّثة — آخر تحديث لملف النتايج '
+                     'عدّى ٤٥ دقيقة. الماتشات اللي كانت شغالة بتظهر «غير متاح» لحد ما '
+                     'النتيجة تتأكد من مصدر.</div>')
     if stamp:
         parts.append('<div class="lv-meta lv-stamp">%s · التوقيت بتوقيت القاهرة</div>' % e(stamp))
 
@@ -770,13 +817,14 @@ def render_all(root, dist, base, now=None):
         print('live: %d score(s) injected at build time' % _sc)
     # المواعيد ١٧→٢٤: سحب fixtures.json تُضاف للعرض وحده (بلا صفحات ماتش جديدة)
     doc['matches'] = _merge_fixtures(root, doc.get('matches') or [], now)
+    doc['matches'], _stale = _guard(doc['matches'], doc.get('updated'), now)
     doc['matches'] = [_effective(m, now) for m in doc['matches']]
     out = os.path.join(dist, 'live')
     os.makedirs(out, exist_ok=True)
     written = []
     idx = os.path.join(out, 'index.html')
     with open(idx, 'w', encoding='utf-8') as fh:
-        fh.write(render_index(doc, now, base))
+        fh.write(render_index(doc, now, base, stale=_stale))
     written.append(idx)
     for m in doc.get('matches') or []:
         if not _has_page(m):
