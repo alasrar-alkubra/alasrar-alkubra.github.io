@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-20T21:26:00+02:00",
- "generated_at_cairo": "2026-12-20 21:26",
+ "updated": "2026-12-20T21:32:00+02:00",
+ "generated_at_cairo": "2026-12-20 21:32",
  "note": "مواعيد ونتايج الماتشات. «لم يُعلن» تفضل زي ما هي.",
  "matches": [
   {
@@ -142,16 +142,17 @@
    "round": "الجولة",
    "home": "بايرن ميونخ",
    "away": "فيردر بريمن",
-   "kickoff": "2026-12-18T21:30:00+02:00",
+   "kickoff": "2026-12-19T21:30:00+02:00",
    "venue": "أليانز أرينا",
    "channel": "لم يُعلن",
    "status": "ft",
    "score": {"home": 2, "away": 0},
    "live": false,
    "video": null,
+   "date": "2026-12-19",
    "source": "البلد — https://www.elbalad.news/7224789",
    "updates": [],
-   "updated": "2026-12-20T21:26:00+02:00"
+   "updated": "2026-12-20T21:32:00+02:00"
   },
   {
    "id": "m-50454d4fff",
@@ -562,8 +563,9 @@
    "source": "القاهرة ٢٤ — https://www.cairo24.com/2551075",
    "live": false,
    "video": null,
+   "date": "2026-12-19",
    "updates": [],
-   "updated": "2026-12-20T20:32:00+02:00",
+   "updated": "2026-12-20T21:32:00+02:00",
    "page": true,
    "feature": true,
    "minute": 90,
@@ -583,8 +585,9 @@
    "source": "سكاي نيوز عربية — https://www.skynewsarabia.com/sport/1912381",
    "live": true,
    "video": null,
+   "date": "2026-12-19",
    "updates": [],
-   "updated": "2026-12-20T20:32:00+02:00",
+   "updated": "2026-12-20T21:32:00+02:00",
    "minute": 76
   },
   {
@@ -894,12 +897,14 @@
    "kickoff": "2026-12-19T22:00:00+02:00",
    "venue": "سبوتفاي كامب نو",
    "channel": "لم يُعلن",
-   "status": "scheduled",
-   "score": null,
+   "status": "ft",
+   "score": {"home": 3, "away": 0},
    "live": false,
    "video": null,
+   "source": "AP — https://apnews.com/article/raphinha-barcelona-real-sociedad-laliga",
+   "date": "2026-12-20",
    "updates": [],
-   "updated": "2026-12-19T20:02:00+02:00"
+   "updated": "2026-12-20T21:32:00+02:00"
   },
   {
    "id": "m-d00e77c8ba",
@@ -1059,8 +1064,9 @@
    "source": "الشرق الأوسط — https://aawsat.com/node/5354927",
    "live": false,
    "video": null,
+   "date": "2026-12-20",
    "updates": [],
-   "updated": "2026-12-20T20:32:00+02:00"
+   "updated": "2026-12-20T21:32:00+02:00"
   },
   {
    "id": "m-8f0d571adf",
@@ -1075,9 +1081,10 @@
    "score": {"home": 1, "away": 0},
    "live": false,
    "video": null,
+   "date": "2026-12-20",
    "source": "البلد — https://www.elbalad.news/7224787",
    "updates": [],
-   "updated": "2026-12-20T21:26:00+02:00"
+   "updated": "2026-12-20T21:32:00+02:00"
   },
   {
    "id": "m-12ea16e704",
@@ -1093,8 +1100,9 @@
    "source": "البلد — https://www.elbalad.news/7224567",
    "live": false,
    "video": null,
+   "date": "2026-12-20",
    "updates": [],
-   "updated": "2026-12-20T20:32:00+02:00"
+   "updated": "2026-12-20T21:32:00+02:00"
   },
   {
    "id": "m-755fdd30c8",
@@ -1110,8 +1118,9 @@
    "source": "البلد — https://www.elbalad.news/7224560",
    "live": false,
    "video": null,
+   "date": "2026-12-20",
    "updates": [],
-   "updated": "2026-12-20T20:32:00+02:00"
+   "updated": "2026-12-20T21:32:00+02:00"
   },
   {
    "id": "m-98169282f3",
@@ -1127,8 +1136,9 @@
    "source": "البلد — https://www.elbalad.news/7224568",
    "live": false,
    "video": null,
+   "date": "2026-12-20",
    "updates": [],
-   "updated": "2026-12-20T20:32:00+02:00"
+   "updated": "2026-12-20T21:32:00+02:00"
   },
   {
    "id": "m-8be3e99abe",
@@ -1144,8 +1154,9 @@
    "source": "البلد — https://www.elbalad.news/7224715",
    "live": false,
    "video": null,
+   "date": "2026-12-20",
    "updates": [],
-   "updated": "2026-12-20T20:32:00+02:00"
+   "updated": "2026-12-20T21:32:00+02:00"
   },
   {
    "id": "m-f908425409",
@@ -1161,8 +1172,9 @@
    "source": "البلد — https://www.elbalad.news/7224650",
    "live": false,
    "video": null,
+   "date": "2026-12-20",
    "updates": [],
-   "updated": "2026-12-20T20:32:00+02:00"
+   "updated": "2026-12-20T21:32:00+02:00"
   },
   {
    "id": "m-8403097fb1",
@@ -1241,9 +1253,10 @@
    "score": {"home": 3, "away": 1},
    "live": false,
    "video": null,
+   "date": "2026-12-20",
    "source": "اليوم السابع — https://www.youm7.com/story/2026/12/20/7662537",
    "updates": [],
-   "updated": "2026-12-20T20:24:00+02:00",
+   "updated": "2026-12-20T21:32:00+02:00",
    "page": true
   },
   {
@@ -1259,9 +1272,10 @@
    "score": {"home": 2, "away": 0},
    "live": false,
    "video": null,
+   "date": "2026-12-20",
    "source": "CNN بالعربية — https://arabic.cnn.com/sport/article/2026/12/20/al-nassr-al-ahly-saudi-super-cup-final",
    "updates": [],
-   "updated": "2026-12-20T20:26:00+02:00",
+   "updated": "2026-12-20T21:32:00+02:00",
    "page": false
   },
   {
@@ -1277,9 +1291,10 @@
    "score": {"home": 3, "away": 1},
    "live": false,
    "video": null,
+   "date": "2026-12-20",
    "source": "ESPN — https://www.espn.com/soccer/scoreboard",
    "updates": [],
-   "updated": "2026-12-20T20:47:00+02:00"
+   "updated": "2026-12-20T21:32:00+02:00"
   },
   {
    "id": "m-0e8a8a413f",
@@ -1970,9 +1985,10 @@
    "score": {"home": 3, "away": 0},
    "live": false,
    "video": null,
+   "date": "2026-12-20",
    "source": "الشرق الأوسط — https://aawsat.com/node/5354872",
    "updates": [],
-   "updated": "2026-12-20T20:32:00+02:00",
+   "updated": "2026-12-20T21:32:00+02:00",
    "page": false
   },
   {
@@ -1988,9 +2004,10 @@
    "score": {"home": 2, "away": 3},
    "live": false,
    "video": null,
+   "date": "2026-12-20",
    "source": "VolleyWeek — https://volleyweek.bg/en/article/29011-Iranians-won-bronze-at-the-Club-World-Championship-Cesare-said-ciao-to-refereeing",
    "updates": [],
-   "updated": "2026-12-20T20:32:00+02:00",
+   "updated": "2026-12-20T21:32:00+02:00",
    "page": false
   },
   {
@@ -2007,9 +2024,10 @@
    "note": "وترجيح ٤–٣",
    "live": false,
    "video": null,
+   "date": "2026-12-19",
    "source": "إل تيمبو — https://www.eltiempo.com/deportes/futbol-colombiano/once-caldas-campeon-de-la-copa-betplay-sorprendio-al-america-lo-vencio-1-0-y-lo-derroto-en-los-lanzamientos-desde-el-punto-penalti-video-3610689",
    "updates": [],
-   "updated": "2026-12-20T20:32:00+02:00",
+   "updated": "2026-12-20T21:32:00+02:00",
    "page": false
   },
   {
@@ -2025,9 +2043,10 @@
    "score": {"home": 2, "away": 1},
    "live": false,
    "video": null,
+   "date": "2026-12-20",
    "source": "سكاي نيوز عربية — https://www.skynewsarabia.com/sport/1912495",
    "updates": [],
-   "updated": "2026-12-20T21:03:00+02:00",
+   "updated": "2026-12-20T21:32:00+02:00",
    "page": false
   }
  ]
