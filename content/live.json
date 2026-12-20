@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-20T23:46:00+02:00",
- "generated_at_cairo": "2026-12-20 23:46",
+ "updated": "2026-12-21T00:06:00+02:00",
+ "generated_at_cairo": "2026-12-21 00:06",
  "note": "مواعيد ونتايج الماتشات. «لم يُعلن» تفضل زي ما هي.",
  "matches": [
   {
@@ -1437,12 +1437,14 @@
    "kickoff": "2026-12-20T21:45:00+02:00",
    "venue": "New Balance Arena",
    "channel": "لم يُعلن",
-   "status": "scheduled",
-   "score": null,
+   "status": "ft",
+   "score": {"home": 2, "away": 2},
    "live": false,
    "video": null,
+   "date": "2026-12-20",
+   "source": "أتالانتا — https://en.atalanta.it/news/atalanta-battle-back-twice-against-napoli-the-2026-christmas-match-ends-2-2",
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-21T00:06:00+02:00"
   },
   {
    "id": "m-f0a2b20a6c",
@@ -1454,13 +1456,13 @@
    "venue": "ملعب أبانكا ريازور",
    "channel": "لم يُعلن",
    "status": "ft",
-   "score": {"home": 0, "away": 2},
+   "score": {"home": 0, "away": 3},
    "live": false,
    "video": null,
    "date": "2026-12-20",
-   "source": "ESPN — https://www.espn.com/soccer/scoreboard",
+   "source": "كادينا سير — https://cadenaser.com/nacional/2026/12/20/deportivo-de-a-coruna-0-3-real-madrid-resumen-resultado-y-goles-del-partido-de-la-jornada-17-de-laliga-ea-sports-cadena-ser/",
    "updates": [],
-   "updated": "2026-12-20T23:46:00+02:00"
+   "updated": "2026-12-21T00:06:00+02:00"
   },
   {
    "id": "m-0da700d120",
