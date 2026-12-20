@@ -358,6 +358,46 @@ def looks_like_logo(im):
     return False
 
 
+def looks_watermarked(im):
+    """علامة قناة مطبوعة في ركن الصورة (زي BBC NEWS عربي): نص فاتح على خلفية داكنة أو
+    العكس، في آخر ١٥٪ من العرض والارتفاع. اسم مصدر مطبوع على صورة عندنا ممنوع
+    (main 20/12 04:45). العتبات متعيّرة على ٧٦ صورة: صفر إنذار كاذب."""
+    try:
+        g = im.convert('L')
+        w, h = g.size
+    except Exception:
+        return False
+    boxes = [(0, int(h * 0.85), int(w * 0.15), h),
+             (int(w * 0.85), int(h * 0.85), w, h),
+             (0, 0, int(w * 0.15), int(h * 0.15)),
+             (int(w * 0.85), 0, w, int(h * 0.15))]
+    for box in boxes:
+        c = g.crop(box).resize((80, 45))
+        px = list(c.getdata())
+        n = len(px) or 1
+        white = sum(1 for x in px if x >= 200) / n
+        dark = sum(1 for x in px if x <= 60) / n
+        wpx = max(1, sum(1 for x in px if x >= 200))
+        ew = 0
+        for y in range(45):
+            row = px[y * 80:(y + 1) * 80]
+            for x in range(1, 80):
+                a, b = row[x], row[x - 1]
+                if (a >= 200 and b <= 60) or (b >= 200 and a <= 60):
+                    ew += 1
+        for x in range(80):
+            for y in range(1, 45):
+                a, b = px[y * 80 + x], px[(y - 1) * 80 + x]
+                if (a >= 200 and b <= 60) or (b >= 200 and a <= 60):
+                    ew += 1
+        ratio = ew / wpx
+        if dark >= 0.45 and 0.05 <= white <= 0.40 and ratio >= 0.06:
+            return True
+        if white >= 0.50 and 0.03 <= dark <= 0.30 and ratio >= 0.06:
+            return True
+    return False
+
+
 def credit_for(img_url, page_url):
     low = img_url.lower()
     for key, name in AGENCIES:
@@ -590,6 +630,9 @@ def main():
                     continue
                 if looks_like_logo(Image.open(io.BytesIO(out))):
                     reason = 'logo or flat graphic'
+                    continue
+                if looks_watermarked(Image.open(io.BytesIO(out))):
+                    reason = 'watermark in corner'
                     continue
                 alt = alt_for(html, cand)
                 ev = set(norm(alt)) | set(norm(cand))
