@@ -2100,6 +2100,17 @@ try:
     for _slug, _v in (_sp.get('cards') or {}).items():
         _img = (_v or {}).get('image') or ''
         if _slug and _img:
+            # HEAD قبل الكارت (main 20/12 06:46): أي /assets/news/ مش موجود أو فاضي
+            # على القرص بيطلع صورة مكسورة على الهوست. الفحص محلي قبل النشر،
+            # والمدخل يسقط فالكارت ياخد صورة محايدة بدل المكسورة.
+            if str(_img).startswith('/assets/news/'):
+                try:
+                    _sz = os.path.getsize(os.path.join(ROOT, 'docs', str(_img).lstrip('/')))
+                except OSError:
+                    _sz = 0
+                if _sz < 2000:
+                    print('source photo missing on disk, card falls back: %s' % (_slug,), file=sys.stderr)
+                    continue
             SOURCE_PHOTOS[str(_slug).strip()] = _img
             # كريدت صورة المصدر (قرار أشرف ١٢ ديسمبر): «الصورة: <المصدر>» ظاهر تحت الصورة.
             _cr = str((_v or {}).get('credit') or '').strip()
