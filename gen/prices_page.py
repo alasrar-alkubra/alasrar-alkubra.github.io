@@ -222,7 +222,11 @@ def _fetch_live(now, timeout=8):
                 out[_k] = float(_d.get('price') or 0)
         with _u.urlopen('https://open.er-api.com/v6/latest/USD', timeout=timeout) as _r:
             _d = json.load(_r)
-            out['egp'] = float((_d.get('rates') or {}).get('EGP') or 0)
+            _rates = _d.get('rates') or {}
+            out['egp'] = float(_rates.get('EGP') or 0)
+            # جدول العملات كامل (main 20/12 10:21): من غيره الصفحة بتفضل فيها شرطات
+            # لكل عملة غير الدولار لما الجلب يفشل.
+            out['rates'] = dict((c, float(_rates.get(c) or 0)) for c in CCY_CODES)
     except Exception:
         return {}
     if not (out.get('xau') and out.get('xag') and out.get('egp')):
@@ -233,11 +237,21 @@ def _fetch_live(now, timeout=8):
 
 
 def _load_fallback(ROOT):
-    try:
-        with open(os.path.join(ROOT, 'content/prices-fallback.json'), encoding='utf-8') as fh:
-            return json.load(fh)
-    except Exception:
-        return {}
+    # آخر قراءة ناجحة من البناء السابق أولًا (بتتكتب في docs وتتكومّت مع الموقع)،
+    # وبعدها الملف الثابت في content.
+    for _p in (os.path.join(ROOT, 'docs/prices-last.json'),
+               os.path.join(ROOT, 'content/prices-fallback.json')):
+        try:
+            with open(_p, encoding='utf-8') as fh:
+                _d = json.load(fh)
+            if _d:
+                return _d
+        except Exception:
+            continue
+    return {}
+
+
+CCY_CODES = ('USD', 'EUR', 'GBP', 'SAR', 'AED', 'KWD', 'QAR', 'BHD', 'OMR', 'JOD', 'TRY', 'CNY')
 
 
 def _ar_num(v, d=0):
@@ -314,7 +328,16 @@ def _ssr_fill(html, fb, now):
         }
         for _id, _v in vals.items():
             html = html.replace('id="%s">—<' % _id, 'id="%s">%s<' % (_id, _v))
-        html = html.replace('data-c="USD">—<', 'data-c="USD">%s<' % _ar_num(egp, 2))
+        _rates = fb.get('rates') or {}
+        for _c in CCY_CODES:
+            _r = float(_rates.get(_c) or 0)
+            if _c == 'USD':
+                _v = egp
+            elif _r:
+                _v = egp / _r
+            else:
+                continue
+            html = html.replace('data-c="%s">—<' % _c, 'data-c="%s">%s<' % (_c, _ar_num(_v, 2)))
         _tr = lambda s: str(s).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
         _ts_ar = ''
         try:
@@ -347,6 +370,12 @@ def _ssr_fill(html, fb, now):
 
 def write_prices(write, R, NOW, ROOT, sections):
     fb = _fetch_live(NOW)
+    if fb and not fb.get('stale'):
+        try:
+            # آخر قراءة ناجحة تتحفظ مع الموقع نفسه، فالبناء الجاي يلاقيها لو الجلب فشل
+            write('prices-last.json', json.dumps(fb, ensure_ascii=False))
+        except Exception:
+            pass
     if not fb:
         # الجلب فشل وقت البناء: نكتب آخر قراءة محفوظة بوقتها (main 20/12 10:18).
         # صفحة أسعار مفيهاش أرقام بتضرب فهرستها، والزائر بيشوف شرطات.
