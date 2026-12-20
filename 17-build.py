@@ -4724,6 +4724,45 @@ def main():
         os.replace(_ep + '.tmp', _ep)
         print('edition.json written: %d rows' % ED_MERGED.get('count', 0))
 
+    # تقرير الطبعة (main 20/12 02:50): مفيش صمت. كل ملف طبعة وكل صف — صفحة أو سبب مكتوب،
+    # وعلامة لو الطبعة قديمة. الحادثة: دفعات المحرر بعد ٢٠:٥٠ ما وصلتش للريبو ومحدش عرف.
+    try:
+        _parts = list(ED_MERGED.get('parts') or [])
+        _gen = str(ED_MERGED.get('generated_at') or '')
+        _gdt = _parse_publication_time(_gen)
+        _age = int((NOW - _gdt).total_seconds() // 60) if _gdt is not None else None
+        _slots = list(EDIT_STATE.get('slots') or [])
+        _noeffect = [r for r in _slots if str(r.get('status')) not in ('applied', 'created')]
+        _inst_times = [v for v in (ED_INST or {}).values() if v]
+        _rep = {
+            'built_at': iso(NOW),
+            'edition_generated_at': _gen,
+            'edition_age_minutes': _age,
+            'edition_stale': bool(_age is not None and _age > 120),
+            'build_ignores_after_minutes': int(EDITORIAL_STALE_AFTER // 60),
+            'state': EDIT_STATE.get('state') or '',
+            'newest_part_at': max(_inst_times) if _inst_times else '',
+            'part_count': len(_parts),
+            'parts': _parts,
+            'rows': ED_MERGED.get('count', 0),
+            'applied': len(EDIT_STATE.get('applied') or []),
+            'rows_without_effect_count': len(_noeffect),
+            'rows_without_effect': _noeffect[:60],
+            'items': len(items),
+        }
+        _rp = os.path.join(DIST, 'edition-report.json')
+        with open(_rp + '.tmp', 'w', encoding='utf-8') as _fh:
+            _fh.write(json.dumps(_rep, ensure_ascii=False))
+        os.replace(_rp + '.tmp', _rp)
+        print('edition report: %d parts, %d rows, %d without effect, stale=%s'
+              % (len(_parts), ED_MERGED.get('count', 0), len(_noeffect), _rep['edition_stale']),
+              file=sys.stderr)
+        if _rep['edition_stale']:
+            print('EDITION STALE: newest edition %s is %s minutes old' % (_gen, _age),
+                  file=sys.stderr)
+    except Exception as _rex:
+        print('edition report skipped: %r' % (_rex,), file=sys.stderr)
+
     if not _rows:
         print('STATE GUARD FAILED: the published wire has no rows - refusing to publish',
               file=sys.stderr)
