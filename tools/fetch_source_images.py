@@ -720,6 +720,50 @@ def main():
     print('slugs still without a photo: %d of %d rows' % (_need, len(rows)))
     done = tried = 0
     _unpub = 0
+    # نافذة ٤٨ ساعة (main 20/12 15:48): الطابور بيتصرف على الأخبار الجديدة بس.
+    # الأقدم من كده بيتخطى بلا سطر فاشل وبلا وقت ضايع، وعددهم بيطلع في سطر واحد.
+    _dtm = __import__('datetime')
+    _FSMAP = {}
+    try:
+        _fsj = json.load(open(os.path.join(ROOT, 'content', 'page-first-seen.json'), encoding='utf-8'))
+        _fsr = _fsj.get('slugs') if isinstance(_fsj, dict) else _fsj
+        _FSMAP = {str(k): str(v) for k, v in (_fsr or {}).items() if k and v}
+    except (OSError, ValueError):
+        _FSMAP = {}
+    _NOWDT = _dtm.datetime.now(_dtm.timezone.utc)
+    _old = 0
+    _prio_old = 0
+
+    def _ptime(v):
+        """وقت من نص ISO. ممنوع قص النص: dt في الواير شكله 2026-12-20T15:33+02:00
+        وقصّه على ١٩ حرف يقطع الـ offset فيصير غير مقروء وكل الأخبار تبان قديمة."""
+        _v = str(v or '').strip()
+        if len(_v) < 10:
+            return None
+        for _c in (_v, _v[:19], _v[:16], _v[:10]):
+            try:
+                return _dtm.datetime.fromisoformat(_c)
+            except ValueError:
+                pass
+        return None
+
+    def _fresh(row):
+        """جديد = وقت المصدر أو أول ظهور ليه على موقعنا داخل آخر ٤٨ ساعة."""
+        _ts = []
+        for _k in ('dt', 'published_at', 'time', 'date'):
+            _t0 = _ptime((row or {}).get(_k))
+            if _t0 is not None:
+                _ts.append(_t0)
+                break
+        _fs = _ptime(_FSMAP.get(str((row or {}).get('slug') or '').strip()))
+        if _fs is not None:
+            _ts.append(_fs)
+        for _t in _ts:
+            if _t.tzinfo is None:
+                _t = _t.replace(tzinfo=_dtm.timezone(_dtm.timedelta(hours=2)))
+            if (_NOWDT - _t).total_seconds() <= 48 * 3600:
+                return True
+        return False
     log_lines = []
     _HOST403 = {}
     _SMALL = {}
@@ -758,6 +802,12 @@ def main():
             # سلَغ مش منشور: يتخطى بلا سطر فاشل (main 20/12 10:13). سطر فاشل لكل سلَغ
             # كان بيخلي الأرقام تبان أسوأ من الحقيقة؛ العدّ بيطلع في سطر واحد آخر التشغيل.
             _unpub += 1
+            continue
+        # الرئيسية والأقسام هي تعريف «الجديد» عند main: اللي بيظهر دلوقتي بيتجرّب حتى لو ماله وقت
+        if not _fresh(row) and slug not in PRIORITY:
+            _old += 1
+            if slug in PRIORITY:
+                _prio_old += 1
             continue
         if slug in SKIP_SLUGS:
             log_lines.append('%s | %s | - | - | - | - | skipped: blocked slug' % (slug, url))
@@ -956,6 +1006,8 @@ def main():
             print(line)
     if _unpub:
         print('skipped %d slug(s) that have no published page' % _unpub)
+    if _old:
+        print('skipped %d slug(s) older than 48h with no photo (%d of them on the front)' % (_old, _prio_old))
     print('source photos: %d fetched, %d tried' % (done, tried))
     print('pillow: %s' % ('yes' if Image is not None else 'MISSING'))
     return 0
