@@ -1442,7 +1442,10 @@ def load_editorial():
                          'published_at': str(e.get('published_at') or '').strip(),
                          'updated_at': str(e.get('updated_at') or '').strip(),
                          'event_date': str(e.get('event_date') or '').strip(),
-                         'section': str(e.get('section') or '').strip()})
+                         'section': str(e.get('section') or '').strip(),
+                         # صف الطبعة الوارد لازم يحمل رابطه (main 20/12 17:03):
+                         # ده المسار اللي الصفوف الجديدة بتدخل منه، وبدونه الرابط بيضيع.
+                         'source_url': str(e.get('source_url') or e.get('url') or e.get('source') or '').strip()})
         except Exception:
             continue
     # الدمج بالخانة: خانة يذكرها الملف الوارد تُستبدل بصفوفها كلها، وخانة لا يذكرها
