@@ -1727,6 +1727,23 @@ def story_country(it):
     return None
 
 
+EG_FRAME_HINTS = ('neutral-eg-', 'egypt', 'giza', 'alexandria', 'cairo', 'nile',
+                  'suez', 'banha', 'aswan', 'luxor', 'parliament-of-egypt')
+
+
+def frame_is_eg(f):
+    """فريم مصري، بالاسم أو بالبلد. مصر بس (main 20/12 06:46): صور الإسكندرية
+    والقاهرة كانت بتتحط على خبر هرمز وفيلم Dune في الصين."""
+    _n = os.path.basename(str((f or {}).get('file') or '')).lower()
+    if any(_h in _n for _h in EG_FRAME_HINTS):
+        return True
+    return str((f or {}).get('country') or '').strip().lower() in ('egypt', 'eg', 'مصر')
+
+
+def story_is_eg(it):
+    return str(story_country(it) or '').strip().lower() in ('egypt', 'eg', 'مصر')
+
+
 def _frame_country_ok(fid, it):
     """الإطار لازم يكون من بلد الخبر، أو بلا بلد. بلد تالت = مرفوض."""
     _c = story_country(it)
@@ -1968,6 +1985,9 @@ def generic_photo(used, it=None):
         _sc = story_country(it or {})
         if _sc and str(f.get('country') or '').strip() and str(f.get('country')).strip() != _sc:
             return False
+        # فريم مصري على خبر مش مصري ممنوع، حتى لو الفهرس مالوش بلد (main 20/12 06:46)
+        if frame_is_eg(f) and not story_is_eg(it or {}):
+            return False
         return True
 
     if want:
@@ -1993,6 +2013,10 @@ def neutral_photo(used, it=None):
         return None
     if not _files:
         return None
+    if not story_is_eg(it or {}):
+        _files = [f for f in _files if not any(h in f.lower() for h in EG_FRAME_HINTS)]
+        if not _files:
+            return None
     _slug = str((it or {}).get('slug') or '')
     _h = int(hashlib.md5(_slug.encode('utf-8')).hexdigest(), 16) if _slug else 0
     for _i in range(len(_files)):
@@ -2012,8 +2036,11 @@ def section_frame(it, used):
     except Exception:
         return None
     want = SEC_FRAME_SEC.get(it.get('section') or '', [])
+    _eg_ok = story_is_eg(it)
     for f in frames:
         if f['id'] in used or f.get('country') or f.get('place'):
+            continue
+        if not _eg_ok and frame_is_eg(f):
             continue
         if want and f.get('section') not in want:
             continue
