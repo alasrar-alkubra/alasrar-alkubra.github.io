@@ -734,82 +734,91 @@ def main():
                 except ValueError:
                     _sdate = None
                 break
-        try:
-            status, raw = get(url, timeout=8)
-            html = raw.decode('utf-8', 'replace')
-            reason = blocked(html)
-            if reason:
-                raise ValueError(reason)
-            head = set(norm(row.get('title') or ''))
-            head3 = set(norm3(row.get('title') or ''))
-            # عنوان صفحة المصدر دليل كافٍ: cairo24 بتحط alt="live" على صورها، فكانت صور
-            # كويسة بترفض بحجة «no headline match» (main 20/12 03:08).
-            _pt = norm(page_title(html))
-            _t_ok = bool(head) and bool(_pt) and len(head & set(_pt)) >= 0.5 * len(head)
-            cap_hit = False
-            for cand, cand_src in page_image_candidates(html, url)[:8]:
-                try:
-                    st, data = get(cand, timeout=8)
-                except Exception:
-                    continue
-                out, w, h = prepare(data)
-                if not out:
-                    reason = 'too small or stamped: %dx%d' % (w, h)
-                    continue
-                if looks_like_logo(Image.open(io.BytesIO(out))):
-                    reason = 'logo or flat graphic'
-                    continue
-                if looks_watermarked(Image.open(io.BytesIO(out))):
-                    reason = 'watermark in corner'
-                    continue
-                # صورة بديلة عامة أو صورة اتقبلت قبل كده لخبر تاني: مش صورة الخبر ده
-                if is_placeholder(cand):
-                    reason = 'placeholder image'
-                    continue
-                if _USED.get(cand, slug) != slug:
-                    reason = 'image used by another story: %s' % _USED[cand][:36]
-                    continue
-                alt = alt_for(html, cand)
-                # تعليق الصورة دليل تاني: كلمتين دلاليتين من العنوان موجودين في التعليق
-                # كفاية، والتعليقات العامة («معرض الصور»، «أهم الأخبار») بتفضل مرفوضة
-                # لأنها مش بتشارك كلمتين (main 20/12 04:15).
-                _cap_ok = caption_match(head3, set(norm3(alt)))
-                # الصورة مربوطة بالعنوان؟ (main 20/12 12:33)
-                # - alt/تعليق فيه كلمة من العنوان: دليل كافٍ لأي صورة.
-                # - صورة الميتا (jsonld/og/twitter) + عنوان الصفحة مطابق: دليل كافٍ،
-                #   لأنها الصورة الرسمية للخبر نفسه.
-                # - صورة <img>/srcset من غير ربط بالعنوان: مرفوضة، لأنها غالبًا صورة
-                #   خبر جانبي في نفس الصفحة (ده كان مصدر «صورة الخبر الغلط»).
-                _alt_ok = alt_binds(head, head3, alt)
-                _canon = cand_src in ('jsonld', 'og', 'twitter')
-                _gap = date_gap_days(_sdate, cand)
-                _rel = in_related_block(html, cand)
-                # صورة أرشيف قديمة من ٢٠٢٤ على خبر النهاردة: بنرفضها إلا لو تعليقها بيرتبط
-                # بالعنوان (ساعتها دي صورة الموقع الرسمية للخبر مش صورة افتراضية)
-                if _canon and _gap is not None and _gap > 120 and not _alt_ok:
-                    reason = 'stale archive image (%d days)' % _gap
-                    continue
-                # رابط جاي من الديسك لعنوان منشور: بنقبل أكبر صورة من غير شرط تطابق
-                # العنوان، لأن العنوان مش معانا في صف الواير (main 19/12 19:56).
-                # - صورة الميتا (jsonld/og/twitter) + عنوان الصفحة مطابق: دليل كافٍ.
-                # - صورة في متن المقال من نفس يوم الخبر (مساره فيه تاريخ النهاردة)
-                #   ومش بعد بلوك «اقرأ أيضا»: دي صورة الخبر نفسه (البلد: ArticleUpload).
-                _body_ok = (_t_ok and _gap is not None and 0 <= _gap <= 3 and not _rel)
-                if head and not (_alt_ok or (_t_ok and _canon) or _body_ok):
-                    reason = 'no headline match: %s [%s]' % ((alt or 'no alt')[:40], cand_src)
-                    continue
-                picked = (cand, out, w, h, alt, cand_src)
-                cap_hit = bool(_cap_ok)
+        # لو المصدر الأول رجّع بديل عام أو صورة مرفوضة: جرّب مصادر الخبر التانية
+        # (alt_urls من الواير — نفس الواقعة من مصدر تاني)، بسقف ٣ مصادر (main 20/12 12:38)
+        _url0 = url
+        _src_q = [url] + [u for u in (row.get('alt_urls') or [])
+                          if isinstance(u, str) and u.startswith('http') and u != url][:2]
+        for _src in _src_q:
+            url = _src
+            try:
+                status, raw = get(url, timeout=8)
+                html = raw.decode('utf-8', 'replace')
+                reason = blocked(html)
+                if reason:
+                    raise ValueError(reason)
+                head = set(norm(row.get('title') or ''))
+                head3 = set(norm3(row.get('title') or ''))
+                # عنوان صفحة المصدر دليل كافٍ: cairo24 بتحط alt="live" على صورها، فكانت صور
+                # كويسة بترفض بحجة «no headline match» (main 20/12 03:08).
+                _pt = norm(page_title(html))
+                _t_ok = bool(head) and bool(_pt) and len(head & set(_pt)) >= 0.5 * len(head)
+                cap_hit = False
+                for cand, cand_src in page_image_candidates(html, url)[:8]:
+                    try:
+                        st, data = get(cand, timeout=8)
+                    except Exception:
+                        continue
+                    out, w, h = prepare(data)
+                    if not out:
+                        reason = 'too small or stamped: %dx%d' % (w, h)
+                        continue
+                    if looks_like_logo(Image.open(io.BytesIO(out))):
+                        reason = 'logo or flat graphic'
+                        continue
+                    if looks_watermarked(Image.open(io.BytesIO(out))):
+                        reason = 'watermark in corner'
+                        continue
+                    # صورة بديلة عامة أو صورة اتقبلت قبل كده لخبر تاني: مش صورة الخبر ده
+                    if is_placeholder(cand):
+                        reason = 'placeholder image'
+                        continue
+                    if _USED.get(cand, slug) != slug:
+                        reason = 'image used by another story: %s' % _USED[cand][:36]
+                        continue
+                    alt = alt_for(html, cand)
+                    # تعليق الصورة دليل تاني: كلمتين دلاليتين من العنوان موجودين في التعليق
+                    # كفاية، والتعليقات العامة («معرض الصور»، «أهم الأخبار») بتفضل مرفوضة
+                    # لأنها مش بتشارك كلمتين (main 20/12 04:15).
+                    _cap_ok = caption_match(head3, set(norm3(alt)))
+                    # الصورة مربوطة بالعنوان؟ (main 20/12 12:33)
+                    # - alt/تعليق فيه كلمة من العنوان: دليل كافٍ لأي صورة.
+                    # - صورة الميتا (jsonld/og/twitter) + عنوان الصفحة مطابق: دليل كافٍ،
+                    #   لأنها الصورة الرسمية للخبر نفسه.
+                    # - صورة <img>/srcset من غير ربط بالعنوان: مرفوضة، لأنها غالبًا صورة
+                    #   خبر جانبي في نفس الصفحة (ده كان مصدر «صورة الخبر الغلط»).
+                    _alt_ok = alt_binds(head, head3, alt)
+                    _canon = cand_src in ('jsonld', 'og', 'twitter')
+                    _gap = date_gap_days(_sdate, cand)
+                    _rel = in_related_block(html, cand)
+                    # صورة أرشيف قديمة من ٢٠٢٤ على خبر النهاردة: بنرفضها إلا لو تعليقها بيرتبط
+                    # بالعنوان (ساعتها دي صورة الموقع الرسمية للخبر مش صورة افتراضية)
+                    if _canon and _gap is not None and _gap > 120 and not _alt_ok:
+                        reason = 'stale archive image (%d days)' % _gap
+                        continue
+                    # رابط جاي من الديسك لعنوان منشور: بنقبل أكبر صورة من غير شرط تطابق
+                    # العنوان، لأن العنوان مش معانا في صف الواير (main 19/12 19:56).
+                    # - صورة الميتا (jsonld/og/twitter) + عنوان الصفحة مطابق: دليل كافٍ.
+                    # - صورة في متن المقال من نفس يوم الخبر (مساره فيه تاريخ النهاردة)
+                    #   ومش بعد بلوك «اقرأ أيضا»: دي صورة الخبر نفسه (البلد: ArticleUpload).
+                    _body_ok = (_t_ok and _gap is not None and 0 <= _gap <= 3 and not _rel)
+                    if head and not (_alt_ok or (_t_ok and _canon) or _body_ok):
+                        reason = 'no headline match: %s [%s]' % ((alt or 'no alt')[:40], cand_src)
+                        continue
+                    picked = (cand, out, w, h, alt, cand_src)
+                    cap_hit = bool(_cap_ok)
+                    break
+            except urllib.error.HTTPError as exc:
+                # 403/429 = حجب، مش مصدر ميت (main 19/12 20:00)
+                reason = ('blocked: %s' % exc.code) if exc.code in (403, 429, 503) else ('http %s' % exc.code)
+                if exc.code == 403:
+                    _HOST403[host0] = _HOST403.get(host0, 0) + 1
+            except Exception as exc:
+                reason = reason or str(exc)[:80]
+            if picked:
                 break
-        except urllib.error.HTTPError as exc:
-            # 403/429 = حجب، مش مصدر ميت (main 19/12 20:00)
-            reason = ('blocked: %s' % exc.code) if exc.code in (403, 429, 503) else ('http %s' % exc.code)
-            if exc.code == 403:
-                _HOST403[host0] = _HOST403.get(host0, 0) + 1
-        except Exception as exc:
-            reason = reason or str(exc)[:80]
         if not picked:
-            log_lines.append('%s | %s | - | - | - | - | rejected: %s' % (slug, url, reason or 'no image'))
+            log_lines.append('%s | %s | - | - | - | - | rejected: %s' % (slug, _url0, reason or 'no image'))
             # مصدر بيعرض صور صغيرة بس: تلات مرات في التشغيل ونتخطاه لباقيه
             # (main 20/12 09:04 — نفس قاعدة الـ403)
             if str(reason or '').startswith('too small'):
