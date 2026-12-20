@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-20T21:03:00+02:00",
- "generated_at_cairo": "2026-12-20 21:03",
+ "updated": "2026-12-20T21:26:00+02:00",
+ "generated_at_cairo": "2026-12-20 21:26",
  "note": "مواعيد ونتايج الماتشات. «لم يُعلن» تفضل زي ما هي.",
  "matches": [
   {
@@ -146,14 +146,12 @@
    "venue": "أليانز أرينا",
    "channel": "لم يُعلن",
    "status": "ft",
-   "score": {
-    "home": 2,
-    "away": 0
-   },
+   "score": {"home": 2, "away": 0},
    "live": false,
    "video": null,
+   "source": "البلد — https://www.elbalad.news/7224789",
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-20T21:26:00+02:00"
   },
   {
    "id": "m-50454d4fff",
@@ -1073,12 +1071,13 @@
    "kickoff": "2026-12-20T16:00:00+02:00",
    "venue": "ملعب تورينو الأولمبي",
    "channel": "لم يُعلن",
-   "status": "scheduled",
-   "score": null,
+   "status": "ft",
+   "score": {"home": 1, "away": 0},
    "live": false,
    "video": null,
+   "source": "البلد — https://www.elbalad.news/7224787",
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-20T21:26:00+02:00"
   },
   {
    "id": "m-12ea16e704",
