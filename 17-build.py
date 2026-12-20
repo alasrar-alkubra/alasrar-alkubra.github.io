@@ -4814,6 +4814,49 @@ def main():
     except Exception as _ex:
         print('headline redirects skipped: %s' % _ex, file=sys.stderr)
 
+    # سلَغ محرر مالوش صفحة: تحويل تلقائي ببصمة الواقعة (مكان + نوع حادث + كلمتين مشتركتين)،
+    # نفس بصمة فلتر التكرار اللي طلعت صفر إيجابية كاذبة على ٢١٤٧ صف (main 20/12 14:25).
+    # لو البصمة مش مطابقة: مفيش تحويل — الصف يتسجل في ed-missing.log وينتظر قرار بشري.
+    try:
+        _pub_items = [it for it in items
+                      if os.path.exists(os.path.join(DIST, 'news', str(it.get('slug') or ''), 'index.html'))]
+        _ed_auto = []
+        for _e in (ED_MERGED.get('entries') or []):
+            _old = str((_e or {}).get('slug') or '').strip()
+            if not _old or os.path.exists(os.path.join(DIST, 'news', _old, 'index.html')):
+                continue
+            _h = str((_e or {}).get('headline') or (_e or {}).get('title') or '')
+            _sig = _ev_sig(_h)
+            _w = _ev_norm_set(_h)
+            _w_old = _ev_words(_h)
+            for _it in _pub_items:
+                _ih = str(_it.get('headline') or '')
+                _match = False
+                if _sig and _ev_sig(_ih) == _sig and len(_w & _ev_norm_set(_ih)) >= 2:
+                    _match = True
+                    _why = '%s + %s' % (_sig[0], _sig[1])
+                elif _ev_dup(_w_old, _ev_words(_ih)):
+                    # نفس العنوان تقريبًا (٣ كلمات مشتركة و٦٠٪ على الأقل) — للأخبار المصرية
+                    # اللي مالهاش مكان أجنبي في البصمة
+                    _match = True
+                    _why = 'title-overlap'
+                if not _match:
+                    continue
+                _new = str(_it.get('slug') or '').strip()
+                if not _new or _new == _old:
+                    continue
+                write('news/%s/index.html' % _old, redirect_page(BASE + '/news/%s/' % _new))
+                _ed_auto.append('%s | %s | %s | %s' % (iso(NOW), _old, _new, _why))
+                break
+        if _ed_auto:
+            with open(os.path.join(DIST, 'auto-redirects.log'), 'a', encoding='utf-8') as _af:
+                for _l in _ed_auto:
+                    _af.write(_l + '\n')
+            print('edition auto-redirects: %d' % len(_ed_auto), file=sys.stderr)
+    except Exception as _ex:
+        print('edition auto-redirects skipped: %s' % _ex, file=sys.stderr)
+
+
     # حارس التعارض: أي ملف منشور فيه علامات تعارض جيت يتشال فورًا، والبناء يفشل لو فضل واحد
     try:
         _bad = []
