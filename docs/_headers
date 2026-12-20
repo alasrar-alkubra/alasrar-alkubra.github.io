@@ -1,0 +1,5 @@
+/*
+  cache-control: public, max-age=0, s-maxage=120, stale-while-revalidate=600
+
+/assets/*
+  cache-control: public, max-age=604800, s-maxage=604800
