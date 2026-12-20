@@ -3510,6 +3510,30 @@ def _apply_pins_final(items, older):
         print('final pins applied: %d row(s) re-sectioned after all rules' % _n, file=sys.stderr)
 
 
+# صفحات اتحذفت بقصد (main 20/12 16:30): أي مسح مقصود بيتسجل هنا عشان سطر الاسترجاع في
+# خطوة النشر مايرجّعوش. البناء دلوقتي مش بيمسح صفحات بقصد، فالملف بيطلع فاضي — وده الصح.
+_DELETED_PAGES = []
+
+
+def record_deleted(path, reason=''):
+    """أي كود بيمسح صفحة من docs لازم ينادي الدالة دي في نفس التشغيل."""
+    _p = str(path or '').strip().lstrip('/')
+    if _p:
+        _DELETED_PAGES.append('%s | %s' % (_p, reason or 'deleted'))
+
+
+def write_deleted_list():
+    """يكتب docs/_deleted.txt: صفحات اتحذفت بقصد، سطر لكل واحدة."""
+    _out = os.path.join(DIST, '_deleted.txt')
+    try:
+        with open(_out, 'w', encoding='utf-8') as _fh:
+            _fh.write('# صفحات اتحذفت بقصد — المسار | السبب (آخر بناء %s)\n' % NOW.isoformat(timespec='minutes'))
+            for _row in sorted(set(_DELETED_PAGES)):
+                _fh.write(_row + '\n')
+    except OSError as _exc:
+        print('deleted list write failed: %r' % (_exc,), file=sys.stderr)
+
+
 def main():
     _guard_state_files()
     check = '--check' in sys.argv
@@ -4611,6 +4635,7 @@ def main():
     state['written_count'] = len(WRITTEN)
     _pub_keep = save_published_index(WRITTEN)
     save_first_seen(WRITTEN, NOW)
+    write_deleted_list()
     state['published_index'] = len(_pub_keep)
     # قاعدة دائمة: صفحة نُشرت تبقى. الطبعة تحدّد الواجهة والأقسام، والأرشيف يحدّد ما يوجد.
     try:
