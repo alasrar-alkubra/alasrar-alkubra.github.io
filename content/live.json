@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-20T20:24:00+02:00",
- "generated_at_cairo": "2026-12-20 20:24",
+ "updated": "2026-12-20T20:47:00+02:00",
+ "generated_at_cairo": "2026-12-20 20:47",
  "note": "مواعيد ونتايج الماتشات. «لم يُعلن» تفضل زي ما هي.",
  "matches": [
   {
@@ -1268,18 +1268,19 @@
   {
    "id": "m-23f020edbd",
    "comp": "الدوري الإنجليزي",
-   "round": "الجولة",
+   "round": "الجولة ١٦",
    "home": "أرسنال",
    "away": "مانشستر يونايتد",
    "kickoff": "2026-12-20T18:30:00+02:00",
    "venue": "الامارات",
    "channel": "لم يُعلن",
-   "status": "scheduled",
-   "score": null,
+   "status": "ft",
+   "score": {"home": 3, "away": 1},
    "live": false,
    "video": null,
+   "source": "ESPN — https://www.espn.com/soccer/scoreboard",
    "updates": [],
-   "updated": "2026-12-19T09:29:32+02:00"
+   "updated": "2026-12-20T20:47:00+02:00"
   },
   {
    "id": "m-0e8a8a413f",
