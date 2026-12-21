@@ -238,7 +238,7 @@ def match_payload(m):
     }
 
 
-def render_match(m, now, base, doc_updated=''):
+def render_match(m, now, base, doc_updated='', canon=None):
     slug = m.get('id') or m.get('slug') or ''
     title = '%s × %s' % (m.get('home') or '', m.get('away') or '')
     comp = ' · '.join(x for x in (m.get('comp') or '', ar_num(m.get('round') or '')) if x)
@@ -395,7 +395,7 @@ def render_match(m, now, base, doc_updated=''):
     # السكربت لازم ينزل آخر الصفحة: في الـhead كان بيلاقي #lv-tl لسه مش موجود
     # فيرجّع من أول سطر وما بيجدولش أي تحديث (اتأكد 16/12 18:09: الصفحة ما بتتحدثش).
     extra = '<script>%s</script>' % js
-    page = _shell('%s — نتايج وماتشات | %s' % (title, BRAND), base + '/live/%s/' % slug, body + extra, '')
+    page = _shell('%s — نتايج وماتشات | %s' % (title, BRAND), canon or (base + '/live/%s/' % slug), body + extra, '')
     return page, json.dumps(match_payload(m), ensure_ascii=False, indent=1)
 
 
@@ -550,6 +550,28 @@ def _has_page(m):
     return bool(m.get('live') or m.get('page'))
 
 
+# صفحات الماتشات الكبيرة (main 21/12 13:58): /match/<id>/ لكل ماتش منتهي كبير،
+# تتبني وقت البناء من نفس live.json — من غير جافاسكريبت عشان تتفهرس.
+BIG_IDS = set()
+
+
+def _big(m):
+    if str(m.get('status') or '').lower() != 'ft':
+        return False
+    sc = m.get('score') or {}
+    if sc.get('home') is None or sc.get('away') is None:
+        return False
+    t = (m.get('home') or '') + ' ' + (m.get('away') or '')
+    comp = m.get('comp') or ''
+    return ('الأهلي' in t or 'الزمالك' in t or 'المنتخب' in t or 'نهائي' in comp)
+
+
+def pick_big(ms, n=10):
+    cands = [m for m in (ms or []) if _big(m) and m.get('id')]
+    cands.sort(key=lambda m: str(m.get('kickoff') or ''), reverse=True)
+    return cands[:n]
+
+
 def _row(m, now, linked):
     st = _st(m)
     ko = _dt(m.get('kickoff'))
@@ -590,13 +612,17 @@ def _row(m, now, linked):
         side = score + '<span class="lv-rc-time">%s</span>' % e(when)
     else:
         side = score or '<span class="lv-rc-time">%s</span>' % e(when)
+    _mid = str(m.get('id') or '')
+    if _mid and _mid in BIG_IDS:
+        linked = True
     if linked:
         side += ('<span class="lv-rc-live">بث مباشر ←</span>' if _is_live(st)
                  else '<span class="lv-rc-time">التفاصيل ←</span>')
         _cls2 = 'lv-row-card lv-row-live' if _is_live(st) else 'lv-row-card'
-        card = ('<a class="%s" href="/live/%s/">%s'
+        _href = ('/match/%s/' % e(_mid)) if (_mid in BIG_IDS) else ('/live/%s/' % e(_mid))
+        card = ('<a class="%s" href="%s">%s'
                 '<span class="lv-rc-side" data-mid="%s">%s</span></a>') % (
-            _cls2, e(m.get('id') or ''), main, e(m.get('id') or ''), side)
+            _cls2, _href, main, e(m.get('id') or ''), side)
     else:
         card = ('<div class="lv-row-card">%s<span class="lv-rc-side" data-mid="%s">%s</span></div>') % (
             main, e(m.get('id') or ''), side)
@@ -811,6 +837,8 @@ def render_all(root, dist, base, now=None):
     doc['matches'] = _merge_fixtures(root, doc.get('matches') or [], now)
     doc['matches'], _stale = _guard(doc['matches'], doc.get('updated'), now)
     doc['matches'] = [_effective(m, now) for m in doc['matches']]
+    global BIG_IDS
+    BIG_IDS = {m.get('id') for m in pick_big(doc['matches'], 10) if m.get('id')}
     out = os.path.join(dist, 'live')
     os.makedirs(out, exist_ok=True)
     written = []
@@ -832,4 +860,15 @@ def render_all(root, dist, base, now=None):
         with open(os.path.join(d, 'live.json'), 'w', encoding='utf-8') as fh:
             fh.write(payload)
         written += [os.path.join(d, 'index.html'), os.path.join(d, 'live.json')]
+    # صفحات /match/<id>/ للماتشات الكبيرة المنتهية (main 21/12 13:58): HTML ثابت بلا جافاسكريبت
+    for m in doc.get('matches') or []:
+        _mid = str(m.get('id') or '')
+        if _mid not in BIG_IDS:
+            continue
+        md = os.path.join(dist, 'match', _mid)
+        os.makedirs(md, exist_ok=True)
+        _page, _ = render_match(m, now, base, now.isoformat(), canon=base + '/match/%s/' % _mid)
+        with open(os.path.join(md, 'index.html'), 'w', encoding='utf-8') as fh:
+            fh.write(_page)
+        written.append(os.path.join(md, 'index.html'))
     return written, band(doc, now)
