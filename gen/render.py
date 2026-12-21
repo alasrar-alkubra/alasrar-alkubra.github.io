@@ -963,6 +963,10 @@ def p_media(it, kind='16x9'):
             # كابشن الصورة الحقيقية يظهر تحت الكارت نفسه (main 18 Dec 20:07):
             # سطر صغير رمادي، وفقط حين يوجد كابشن فعلي.
             _cap = '<span class="pimg-cap">%s</span>' % e(plain(it.get('img_caption')))
+        elif plain(it.get('img_credit')):
+            # صورة المصدر بلا كابشن: كريدتها يظهر صغيرًا تحت الكارت (main 21/12 11:52).
+            # رخصة CC BY-SA تُلزم ذكر المؤلف على أي عرض للصورة، لا في المقال وحده.
+            _cap = '<span class="pimg-cap">%s</span>' % e(plain(it.get('img_credit')))
         # أي صورة تفشل في التحميل تسقط على فريم القسم، فلا يظهر كارت بلا صورة أبدًا
         # (main 18 Dec 10:21: «مفيش خبر من غير صورة»). onerror مرة واحدة ثم يُلغى.
         _fb = _fb_photo(it)
