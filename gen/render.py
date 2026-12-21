@@ -887,12 +887,42 @@ def fb_for(section, slug, day_key):
     return pick
 
 
+_FB_ASSIGN_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                                'content', 'fallback-assign.json')
+
+
+def _fb_assign():
+    """توزيع main المعتمد (21/12 06:57): سلَغ → مسار البديل، محسوب على سكشن الخبر."""
+    if _FB.get('assign') is None:
+        try:
+            with open(_FB_ASSIGN_FILE, encoding='utf-8') as _fh:
+                _FB['assign'] = (json.load(_fh) or {}).get('items') or {}
+        except Exception:
+            _FB['assign'] = {}
+    return _FB['assign']
+
+
 def _fb_photo(it):
     it = it or {}
     sec = str(it.get('section') or 'akhbar')
     day = str(it.get('date') or it.get('published') or it.get('ts') or '')[:10] \
         or datetime.date.today().isoformat()
-    name = fb_for(sec, it.get('slug') or it.get('id') or it.get('url'), day)
+    slug = it.get('slug') or it.get('id') or it.get('url')
+    # توزيع main الأول، والكود بيفرض القاعدتين عليه: سقف ٣ في اليوم، ومفيش eg- على
+    # خبر مش مصري. اللي بيتجاوز القاعدة بينزل على التناوب من خريطة السكشن.
+    _a = _fb_assign().get(str(slug or ''))
+    if _a:
+        _p = str(_a.get('onerror') or '')
+        _d = str(_a.get('date') or day)
+        _eg_ok = sec in ('misr', 'mohafazat')
+        if _p.startswith('/assets/fallback/neutral-') and (_eg_ok or '/neutral-eg-' not in _p):
+            _nm = _p.rsplit('neutral-', 1)[-1][:-4]
+            if _FB['used'].get((_d, _nm), 0) < _FB_CAP:
+                _FB['used'][(_d, _nm)] = _FB['used'].get((_d, _nm), 0) + 1
+                _FB['used'][(_d, _p)] = _FB['used'].get((_d, _p), 0) + 1
+                _FB['by_slug'][str(slug or '')] = _nm
+                return _p
+    name = fb_for(sec, slug, day)
     if name:
         return '/assets/fallback/neutral-%s.jpg' % name
     # مفيش خريطة أو ملفات: السلوك القديم، وبلا 404.
