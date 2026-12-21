@@ -2125,11 +2125,23 @@ def fb_usage_flush():
         print('fallback usage not saved: %r' % (_exc,), file=sys.stderr)
 
 
+_FB_BY_SLUG = {}
+
+
 def fb_map_pick(it, used):
-    """كادر القسم من خريطة الديسك: بالترتيب، بلا تكرار في البناء، وبحد ٣ في اليوم."""
+    """كادر القسم من خريطة الديسك: بالترتيب، بلا تكرار في البناء، وبحد ٣ في اليوم.
+
+    العدّاد بيتحسب لكل خبر مرة واحدة (main 21/12 07:06): نفس الخبر بيتعرض في
+    الرئيسية والقسم وصفحته، فكان بيتحسب ٣ مرات ويستهلك الكادر لوحده — وبعد شوية
+    كل الكادرات توصل ٣ والباقي كله يقع على صورة واحدة.
+    """
     _m = fb_map()
     if not _m:
         return None
+    _slug0 = str((it or {}).get('slug') or '')
+    if _slug0 and _slug0 in _FB_BY_SLUG:
+        _hit0 = _FB_BY_SLUG[_slug0]
+        return dict(_hit0) if _hit0 else None
     _sec = str((it or {}).get('section') or '')
     _ar = next((_a for _a, _s in SEC_SLUG.items() if _s == _sec), '')
     _list = _m.get(_ar) or []
@@ -2156,8 +2168,30 @@ def fb_map_pick(it, used):
         if _sc and _fco and _fco != _sc:
             continue
         _u[_name] = int(_u.get(_name, 0) or 0) + 1
-        return {'id': _fid, 'file': '/assets/fallback/neutral-%s.jpg' % _name,
+        _res = {'id': _fid, 'file': '/assets/fallback/neutral-%s.jpg' % _name,
                 'cap': 'صورة تعبيرية', 'kind': 'neutral'}
+        if _slug0:
+            _FB_BY_SLUG[_slug0] = _res
+        return _res
+    # كل كادرات القسم وصلت السقف: التوزيع على الأقل استخدامًا بدل ما الكل يقع
+    # على صورة واحدة (main 21/12 06:54).
+    _best = None
+    for _name in _list:
+        if _name.startswith('eg-') and not _eg_ok:
+            continue
+        if not os.path.exists(os.path.join(ROOT, 'assets', 'fallback', 'neutral-%s.jpg' % _name)):
+            continue
+        _c = int(_u.get(_name, 0) or 0)
+        if _best is None or _c < _best[0]:
+            _best = (_c, _name)
+    if _best:
+        _name = _best[1]
+        _u[_name] = int(_u.get(_name, 0) or 0) + 1
+        _res = {'id': 'map:' + _name, 'file': '/assets/fallback/neutral-%s.jpg' % _name,
+                'cap': 'صورة تعبيرية', 'kind': 'neutral'}
+        if _slug0:
+            _FB_BY_SLUG[_slug0] = _res
+        return _res
     return None
 
 
