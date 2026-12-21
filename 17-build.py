@@ -1549,6 +1549,7 @@ def load_editorial():
                          'position': str(e.get('position') or '').strip(),
                          'body': [str(x).strip() for x in _body if str(x).strip()][:40],
                          'authored': bool(e.get('authored')),
+                         'section_lead': bool(e.get('section_lead')),  # صدارة قسم مثبتة صريحة (main 21/12 12:01)
                          'published_at': str(e.get('published_at') or '').strip(),
                          'updated_at': str(e.get('updated_at') or '').strip(),
                          'event_date': str(e.get('event_date') or '').strip(),
@@ -5619,6 +5620,27 @@ def main():
         _feeds += 1
     if _feeds:
         print('section feeds: %d' % _feeds, file=sys.stderr)
+
+    # رخصة CC تُعرض لاتينية كما تُكتب (main 21/12 12:01): «CC BY-SA 3.0» مش ٣.٠.
+    try:
+        _ar2lat = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+        _lic_n = 0
+        for _lp in glob.glob(os.path.join(DIST, '**', '*.html'), recursive=True):
+            try:
+                _lt = open(_lp, encoding='utf-8').read()
+            except OSError:
+                continue
+            if 'CC' not in _lt:
+                continue
+            _lt2 = re.sub(r'(CC[ -]BY[ -]SA?)\s*([٠-٩][٠-٩.]*)',
+                          lambda m: m.group(1) + ' ' + m.group(2).translate(_ar2lat), _lt)
+            if _lt2 != _lt:
+                open(_lp, 'w', encoding='utf-8').write(_lt2)
+                _lic_n += 1
+        if _lic_n:
+            print('license digits latin: %d page(s)' % _lic_n, file=sys.stderr)
+    except Exception as _lex:
+        print('license digits pass skipped: %r' % (_lex,), file=sys.stderr)
 
     # sitemap + robots
     # lastmod حقيقي مش وقت البناء (main 20/12 11:14): ٦٣ رابط كانوا بيقولوا لجوجل
