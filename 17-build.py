@@ -1367,6 +1367,8 @@ def guard_probe(items, published=None):
     return out
 SECOND_SLOT = set()
 FRONT_SEQ = [0]   # ترقيم تركيب صفوف الواجهة: آخر صف طلب الخانة الأولى يكسب (main 19/12 13:13)
+# صلاحية تثبيت خانة الواجهة بالساعات (main 22/12 00:34): التثبيت مايخلّصش أبد.
+PIN_TTL_H = 12
 WIRE_FALLBACK = []
 # بناء بلا صفوف في نافذة الواير ليس نتيجة: نحتفظ بالملف السابق ونعلّمه قديمًا
 WIRE_RECENT_STALE = []
@@ -4586,8 +4588,35 @@ def main():
     # أي صف «front» جديد يحلّ محل القديم (main 18/12 03:15): الأحدث وقتًا يتصدّر،
     # لا أول صف نصادفه في القائمة. بدونه ظل الصف المخزّن في الطبعة يمنع صف الطبعة
     # الجديدة من الوصول إلى الهيرو.
-    _fronts = [i for i in list(items) + list(older)
-               if 'front' in (i.get('ed_slots') or []) and not i.get('own')]
+    # صلاحية التثبيت (main 22/12 00:34): خانة «front» مايفضلش فيها خبر للأبد. الصلاحية
+    # ١٢ ساعة من آخر طبعة لمست الصف (ED_INST)؛ بعدها الصف يقع والخبر يرجع للترتيب
+    # الزمني العادي، فالأحدث ياخد الشريط الأول زي أي يوم. صف بلا وقت معروف = منتهي.
+    def _pin_age_h(_slug):
+        _t = str(ED_INST.get(str(_slug or '').strip()) or '')
+        if not _t:
+            return None
+        try:
+            _d = _parse_publication_time(_t)
+        except Exception:
+            _d = None
+        if _d is None:
+            return None
+        try:
+            return (NOW - _d).total_seconds() / 3600.0
+        except Exception:
+            return None
+
+    _fronts = []
+    for _i in list(items) + list(older):
+        if 'front' not in (_i.get('ed_slots') or []) or _i.get('own'):
+            continue
+        _age = _pin_age_h(_i.get('slug'))
+        if _age is None or _age > PIN_TTL_H:
+            print('front pin expired: %s (%s)' % (_i.get('slug'),
+                                                  'no pin time' if _age is None else '%.1fh' % _age),
+                  file=sys.stderr)
+            continue
+        _fronts.append(_i)
     _explicit_fronts = [i for i in _fronts if i.get('front_explicit')]
     _front = max(_explicit_fronts or _fronts, key=lambda x: ((x.get('front_seq') or 0), x['dt'])) if _fronts else None
     if _front is not None:
