@@ -11,8 +11,9 @@ on:
       # دفاتر الديسك تطلق بناء فورًا: هي الحساسة زمنيًا وبتوصل كل ١٠–٢٠ دقيقة،
       # فمش بتعمل زحمة (main 19/12 18:11). باقي content/ وdocs/ كرون بس.
       - 'content/ed/**'
-      # install-files بيدفع content/payloads/** كل ١٥ دقيقة ومثبت إنه شغال، والكرون مخنوق.
-      - 'content/payloads/**'
+      # content/payloads/** اتشال من هنا (21/12 06:20): كل payload كان بيعمل تشغيلة،
+      # والطابور بيلغي المعلّق لما يجي أحدث منه — فالتشغيلات كانت بتتلغي قبل النشر.
+      # الكرون كل ٥ دقايق بيركّب البايلودات، والتأخير دقايق مش ساعات.
       - 'content/fallback-sets.json'
       - 'content/neutral-images.json'
       - '17-build.py'
@@ -498,21 +499,62 @@ jobs:
       - name: Validate the final Pages artifact after repository writes
         shell: bash
         run: python3 "$RUNNER_TEMP/asrar-validate-publish.py"
-      - name: Deploy only when the wire changed
+      # بوابة النشر (main 21/12 06:15): المقارنة بقت على بصمة كاملة لـdocs/
+      # مقابل الموقع الحي (github.io) — مش هاش الوير مقابل المرآة.
+      # السبب: المرآة بتتأخر لحد ٩٠ دقيقة، وهاش الوير مايتغيرش لما دفتر يضيف صفحات،
+      # فالبوابة كانت بتقول «مفيش تغيير» والصفحات الجديدة بتفضل ٤٠٤ دورة كاملة.
+      # دلوقتي أي فرق حقيقي في الملفات = نشر، والملف المقروء مش موجود = نشر (fail-open).
+      - name: Deploy when the built site differs from what is live
         id: diff
         run: |
-          new=""
-          if [ -s docs/wire-state.json ]; then
-            new=$(python3 -c "import json;print(json.load(open('docs/wire-state.json')).get('hash',''))" 2>/dev/null || true)
-          fi
-          old=$(curl -fsS --max-time 20 https://alasrar-alkubra.pages.dev/wire-state.json 2>/dev/null | python3 -c "import sys,json;print(json.load(sys.stdin).get('hash',''))" 2>/dev/null || true)
-          echo "built=${new:-<unreadable>} live=${old:-<unreadable>}"
-          if [ -n "$new" ] && [ "$new" = "$old" ]; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-            if [ -z "$new" ]; then echo "::warning::wire-state hash unreadable in docs/; publishing anyway (fail-open)"; fi
-          fi
+          python3 - "$GITHUB_OUTPUT" <<'PY'
+          import hashlib, os, subprocess, sys
+
+          LIVE = "https://alasrar-alkubra.github.io"
+
+          def fingerprint(root="docs"):
+              h = hashlib.md5()
+              for dirpath, dirnames, filenames in os.walk(root):
+                  dirnames.sort()
+                  for f in sorted(filenames):
+                      p = os.path.join(dirpath, f)
+                      rel = os.path.relpath(p, root)
+                      if rel == "build-fingerprint.txt":
+                          continue
+                      try:
+                          h.update(rel.encode())
+                          h.update(str(os.path.getsize(p)).encode())
+                          with open(p, "rb") as fh:
+                              h.update(hashlib.md5(fh.read()).digest())
+                      except OSError:
+                          continue
+              return h.hexdigest()
+
+          def live_fp():
+              try:
+                  r = subprocess.run(
+                      ["curl", "-fsS", "--max-time", "25", LIVE + "/build-fingerprint.txt"],
+                      capture_output=True, text=True, timeout=40)
+                  if r.returncode == 0:
+                      return r.stdout.strip()
+              except Exception:
+                  pass
+              return ""
+
+          new = fingerprint()
+          with open("docs/build-fingerprint.txt", "w") as fh:
+              fh.write(new + "\n")
+          old = live_fp()
+          print("built=" + new + " live=" + (old or "<unreadable>"))
+          if old and old == new:
+              changed = "false"
+          else:
+              changed = "true"
+              if not old:
+                  print("::warning::live fingerprint unreadable; publishing anyway (fail-open)")
+          with open(sys.argv[1], "a") as fh:
+              fh.write("changed=" + changed + "\n")
+          PY
       - uses: actions/configure-pages@v5
         if: steps.diff.outputs.changed == 'true'
       - uses: actions/upload-pages-artifact@v3
