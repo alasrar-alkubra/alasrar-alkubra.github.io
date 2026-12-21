@@ -2587,8 +2587,8 @@ def apply_source_photos(seq):
     """خريطة صور المصدر تُطبَّق عند نقطة الاستخدام: صفوف الطبعة تُنشأ بعد خطوة
     الصور، فكانت تخرج بلا صورة وتسقط على فريم القسم (18/12 18:43)."""
     _n = 0
-    _MOUNIR_IDX[0] = 0
-    _MOUNIR_PREV[0] = None
+    # العدّاد مايتصفّرش مع كل نداء (main 21/12 12:15): apply_source_photos بتتنادى على
+    # قوائم مختلفة في البناء، ولو صفّرنا كل مرة أول خبر منير في كل قائمة ياخد نفس الصورة.
     for _it in seq:
         _p = SOURCE_PHOTOS.get((_it.get('slug') or '').strip())
         # قاعدة منير (main 21/12 12:11): أي خبر فيه «منير» في العنوان أو الوصف بياخد
@@ -2631,6 +2631,15 @@ def apply_source_photos(seq):
         _cap = _PHOTO_CAPTIONS.get((_it.get('slug') or '').strip())
         _it['img_caption'] = _cap or ''
         _it['img_alt'] = (_cap or _it.get('headline') or '')
+    try:
+        _dbg = [{'slug': (_d.get('slug') or ''), 'credit': (_d.get('img_credit') or ''),
+                 'image': (_d.get('image') or '')}
+                for _d in seq if 'منير' in ((_d.get('headline') or '') + (_d.get('standfirst') or ''))]
+        if _dbg:
+            with open(os.path.join(DIST, 'credit-debug.json'), 'w', encoding='utf-8') as _fh:
+                _fh.write(json.dumps(_dbg[:40], ensure_ascii=False))
+    except Exception:
+        pass
     if _n:
         print('source photos applied at point of use: %d rows' % _n, file=sys.stderr)
 
