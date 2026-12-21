@@ -853,6 +853,12 @@ def render_all(root, dist, base, now=None):
     doc['matches'] = [_effective(m, now) for m in doc['matches']]
     global BIG_IDS
     BIG_IDS = {m.get('id') for m in pick_big(doc['matches'], 10) if m.get('id')}
+    # السايت ماب بيقرا القائمة دي بدل ما يحسبها تاني (live.json بيتغير في نص البناء)
+    try:
+        with open(os.path.join(dist, 'live-big.json'), 'w', encoding='utf-8') as _bf:
+            json.dump({'ids': sorted(BIG_IDS)}, _bf)
+    except Exception:
+        pass
     out = os.path.join(dist, 'live')
     os.makedirs(out, exist_ok=True)
     written = []
