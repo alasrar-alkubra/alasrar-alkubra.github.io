@@ -1276,17 +1276,20 @@ try:
                 _t7 = open(_p7, encoding='utf-8').read()
             except Exception:
                 continue
-            _seen7 = set()
+            # التجاور بس ممنوع (main 21/12 09:55): الكارت العادي ياخد صورة مقاله حتى لو
+            # اتكررت بعيد، والسقف اليومي بيتحكم فيه حارس البدائل. منع التكرار على
+            # الصفحة كلها كان بيسيب كروت نص بس رغم إن مقالها فيه صورة.
+            _prev7 = ['']
 
             def _strip7(_m7):
                 _tag = _m7.group(0)
                 _src = _m7.group(1).split('?')[0].strip()
                 if not _src or any(_k in _src for _k in _KEEP7):
                     return _tag
-                if _src in _seen7:
+                if _src == _prev7[0]:
                     _cnt7['n'] += 1
                     return ''
-                _seen7.add(_src)
+                _prev7[0] = _src
                 return _tag
 
             _t7b = _re7.sub(r'<img\b[^>]*?src="([^"]+)"[^>]*>', _strip7, _t7)
