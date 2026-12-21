@@ -31,7 +31,8 @@
     "world-map-ar",
     "world-city-skyline-eu",
     "world-globe"
-   ]
+   ],
+   "note": "world-un-geneva للأمم المتحدة والمنظمات الدولية بس."
   },
   "عربي": {
    "library": "arab",
@@ -97,43 +98,55 @@
     "health-hospital-exterior",
     "health-lab-bench",
     "health-ambulance"
-   ]
+   ],
+   "note": "الإسعاف للأوبئة والحوادث الصحية بس؛ الدراسات ← health-lab-bench، المستشفيات ← health-hospital-exterior."
   },
   "حوادث": {
    "library": "health",
    "frames": [
-    "health-ambulance",
     "eg-cairo-street",
     "eg-alexandria-street",
-    "world-bridge-city"
-   ]
+    "eg-government-building",
+    "infra-road-2"
+   ],
+   "note": "الإسعاف ممنوع هنا إلا لو العنوان فيه حريق/تصادم/مصرع/وفاة/إصابة/انفجار (ديسك الصور 21/12)."
   },
   "أحدث الأخبار": {
    "library": "mixed",
    "frames": [
-    "world-globe",
-    "eg-cairo-street",
-    "arab-amman",
-    "econ-numbers-screen",
-    "health-ambulance",
-    "world-flags-row"
-   ]
+    "world-city-skyline-eu",
+    "world-government-night",
+    "world-flags-row",
+    "eg-cairo-street"
+   ],
+   "note": "قائمة الديسك 21/12: الأحدث أولًا، ومفيش إسعاف ولا أرقام اقتصادية ولا عمّان على الأخبار العامة."
   },
   "فن": {
    "library": "world",
    "frames": [
     "world-city-skyline-eu",
-    "world-globe",
-    "world-map-ar"
+    "al-azhar",
+    "eg-cairo-square"
    ]
   },
   "تكنولوجيا": {
    "library": "world",
    "frames": [
+    "econ-numbers-screen",
     "world-globe",
+    "world-city-skyline-eu"
+   ],
+   "note": "مفيش إطار تكنولوجيا في المكتبة؛ econ-numbers-screen مؤقتًا لحد ما الديسك يبعت إطارات سيرفرات/داتا سنتر."
+  },
+  "تاريخ وجغرافيا": {
+   "frames": [
+    "al-azhar",
+    "eg-cairo-square",
     "world-city-skyline-eu",
-    "econ-numbers-screen"
-   ]
+    "world-mountains",
+    "world-map-ar"
+   ],
+   "note": "خبر مصري أثري ← إطار مصري (al-azhar / eg-cairo-square)، والأرشيف غير المصري ياخد من عالمي (ديسك الصور 21/12)."
   }
  }
 }
