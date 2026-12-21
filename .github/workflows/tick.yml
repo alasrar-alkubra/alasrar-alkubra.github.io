@@ -80,7 +80,7 @@ jobs:
         id: diff
         run: |
           python3 - "$GITHUB_OUTPUT" <<'PY'
-          import json, re, subprocess, sys
+          import datetime, json, re, subprocess, sys
 
           LIVE = "https://alasrar-alkubra.github.io"
 
@@ -111,8 +111,17 @@ jobs:
           except Exception:
               bp = 0
           lp = pages(get("/sitemap.xml"))
+          # سقف تعفّن ١٠ دقايق: تغييرات المحتوى (صور، نصوص) مش بتغيّر هاش الوير ولا
+          # عدد الصفحات، فلو اكتفينا بالمقارنة دي الصور الجديدة تفضل مستنية. أي بناء
+          # حي أقدم من ١٠ دقايق = ننشر (main 21/12 07:25).
+          stale = True
+          try:
+              _t = datetime.datetime.strptime(live.get("built_at", ""), "%Y-%m-%dT%H:%M%z")
+              stale = (datetime.datetime.now(datetime.timezone.utc) - _t).total_seconds() > 600
+          except Exception:
+              stale = True
           same = (built.get("hash") and built.get("hash") == live.get("hash")
-                  and built.get("items") == live.get("items") and bp == lp)
+                  and built.get("items") == live.get("items") and bp == lp and not stale)
           print("repo hash=%s items=%s pages=%s | live hash=%s items=%s pages=%s"
                 % (built.get("hash"), built.get("items"), bp,
                    live.get("hash"), live.get("items"), lp))
