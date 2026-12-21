@@ -21,6 +21,9 @@ DEFAULT = ['giza-street.jpg', 'parliament-of-egypt.jpg', 'city-traffic.jpg',
 CAP_FRONT = 1
 CAP_TIGHT = 2
 CAP_WIDE = 4
+# الرئيسية: أقصى عدد كروت بلا صورة، وبعد كده نسمح بإعادة استخدام بعيدة (main 21/12 05:07):
+# مش متجاورة ومش جوه نفس البلوك.
+FRONT_TEXT_ONLY_MAX = 10
 
 
 def load_sets():
@@ -90,16 +93,28 @@ class Picker(object):
         self.last = None
         self.caps = caps
 
-    def take(self):
+    def take(self, block_used=None, allow_reuse=True):
         n = len(self.pool)
         if not n:
             return None
+        block_used = block_used or set()
         for cap in self.caps:
             for k in range(n):
                 cand = self.pool[(self.pos + k) % n]
-                if cand == self.last:
+                if cand == self.last or cand in block_used:
                     continue
                 if self.used.get(cand, 0) < cap:
+                    self.pos = (self.pos + k + 1) % n
+                    self.last = cand
+                    self.used[cand] = self.used.get(cand, 0) + 1
+                    return cand
+        if allow_reuse:
+            _cap = max(self.caps) + 1
+            for k in range(n):
+                cand = self.pool[(self.pos + k) % n]
+                if cand == self.last or cand in block_used:
+                    continue
+                if self.used.get(cand, 0) < _cap:
                     self.pos = (self.pos + k + 1) % n
                     self.last = cand
                     self.used[cand] = self.used.get(cand, 0) + 1
@@ -108,7 +123,7 @@ class Picker(object):
         return None
 
 
-def _clean_part(html, sec, sets, default, union, used, pickers, caps=(CAP_TIGHT, CAP_WIDE)):
+def _clean_part(html, sec, sets, default, union, used, pickers, caps=(CAP_TIGHT, CAP_WIDE), st=None):
     first = sets.get(sec) or default
     # ممنوع سحب صورة من مجموعة قسم تاني (main 19/12 20:40):
     # صورة مصرية على خبر صيني أسوأ من كارت بلا صورة. بعد ما مجموعة القسم تخلص،
@@ -125,13 +140,20 @@ def _clean_part(html, sec, sets, default, union, used, pickers, caps=(CAP_TIGHT,
         p.pool = pool if eg_ok else pool_intl
         return p
 
+    _block_used = set()
+
     def img(m):
         block = m.group(0)
         picker = _picker(ctx_is_eg(html, m.start()))
-        pick = picker.take()
+        _max = (st or {}).get('max')
+        _allow = True if _max is None else ((st or {}).get('empty', 0) >= _max)
+        pick = picker.take(_block_used, _allow)
         if pick is None:
             # مفيش صورة من غير تكرار: الكارت يتنشر بلا صورة (main 19/12 20:14)
+            if st is not None and _max is not None and st.get('empty', 0) < _max:
+                st['empty'] = st.get('empty', 0) + 1
             return '\x00'
+        _block_used.add(pick)
         block = block.replace(m.group(1), pick)
         block = re.sub(r'(<img\b[^>]*?)alt="[^"]*"', r'\1alt="صورة تعبيرية"', block, count=1)
         return block
@@ -154,13 +176,13 @@ def _clean_part(html, sec, sets, default, union, used, pickers, caps=(CAP_TIGHT,
     return html
 
 
-def clean(html, sec, sets, default, union, caps=(CAP_TIGHT, CAP_WIDE)):
+def clean(html, sec, sets, default, union, caps=(CAP_TIGHT, CAP_WIDE), st=None):
     # العدّاد على مستوى الصفحة كلها، مش البلوك (main 19/12 20:14)
     used = {}
     pickers = {}
     out = []
     for part, psec in _segments(html):
-        out.append(_clean_part(part, psec or sec, sets, default, union, used, pickers, caps))
+        out.append(_clean_part(part, psec or sec, sets, default, union, used, pickers, caps, st))
     return ''.join(out)
 
 
@@ -187,8 +209,11 @@ def main(root='docs'):
                 continue
             if '/assets/fallback/' not in t:
                 continue
-            _caps = (CAP_FRONT, CAP_FRONT) if rel == ['index.html'] else (CAP_TIGHT, CAP_WIDE)
-            t2 = clean(t, sec, sets, default, union, _caps)
+            if rel == ['index.html']:
+                _caps, _st = (CAP_FRONT, CAP_FRONT), {'empty': 0, 'max': FRONT_TEXT_ONLY_MAX}
+            else:
+                _caps, _st = (CAP_TIGHT, CAP_WIDE), None
+            t2 = clean(t, sec, sets, default, union, _caps, _st)
             if t2 != t:
                 open(p, 'w', encoding='utf-8').write(t2)
                 changed += 1
