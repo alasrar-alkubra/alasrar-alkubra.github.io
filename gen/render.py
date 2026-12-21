@@ -970,9 +970,11 @@ def p_media(it, kind='16x9'):
             # الرابط يبقى في صفحة الخبر وحدها (figcaption خارج أي رابط).
             _cap = ('<span class="pimg-cap">%s · %s</span>' % (_lab, e(_short))) if _short \
                 else '<span class="pimg-cap">%s</span>' % _lab
-        elif plain(it.get('img_caption')):
+        elif plain(it.get('img_caption')) and not (
+                str(src).startswith('/assets/news/')
+                and plain(it.get('img_caption')) in ('صورة تعبيرية', 'رسم توضيحي', 'صورة أرشيفية')):
             # كابشن الصورة الحقيقية يظهر تحت الكارت نفسه (main 18 Dec 20:07):
-            # سطر صغير رمادي، وفقط حين يوجد كابشن فعلي.
+            # سطر صغير رمادي، وفقط حين يوجد كابشن فعلي — ومش «صورة تعبيرية» على صورة حقيقية.
             _cap = '<span class="pimg-cap">%s</span>' % e(plain(it.get('img_caption')))
         elif plain(it.get('img_credit')):
             # صورة المصدر بلا كابشن: كريدتها يظهر صغيرًا تحت الكارت (main 21/12 11:52).
@@ -1141,6 +1143,11 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
         out.append('<p class="pdek">%s</p>' % e(it['standfirst']))
     if (it.get('page_image') or it.get('image')) and not _no_photo(it):
         cap = plain(it.get('img_caption'))
+        # «صورة تعبيرية» تخص الفريمات البديلة وحدها (main 21/12 13:47): أي صورة حقيقية
+        # من assets/news سطرها الكريدت بس، مش كابشن وصفي.
+        if (str(it.get('page_image') or it.get('image') or '').startswith('/assets/news/')
+                and cap in ('صورة تعبيرية', 'رسم توضيحي', 'صورة أرشيفية')):
+            cap = ''
         cred = _lic_latin(plain(it.get('img_credit')))
         curl = str(it.get('img_credit_url') or '').strip()
         if cred and curl.startswith('https://'):
