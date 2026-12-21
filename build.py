@@ -931,7 +931,14 @@ finally:
                 if (_egok5 and _o5.path.exists(_o5.path.join('assets', 'fallback', 'neutral-%s.jpg' % _an5))
                         and (_day5 not in _CAPDAYS5 or _USED5.get((_day5, _an5), 0) < 3)):
                     _USED5[(_day5, _an5)] = _USED5.get((_day5, _an5), 0) + 1
-                    if _ap5 not in _t5:
+                    # المقارنة على صورة المقال نفسها مش على الصفحة كلها: الصورة المطلوبة
+                    # ممكن تكون ظاهرة في كارت جانبي، فالguard القديم كان بيتخطى الصفحة.
+                    _figc5 = _re5.search(r'<figure class="pfig">[\s\S]*?</figure>', _t5)
+                    _cur5 = ''
+                    if _figc5:
+                        _mi5c = _re5.search(r'<img\b[^>]*?src="([^"]+)"', _figc5.group(0))
+                        _cur5 = _mi5c.group(1) if _mi5c else ''
+                    if _cur5 != _ap5:
                         _figm5 = _re5.search(r'<figure class="pfig">[\s\S]*?</figure>', _t5)
                         if _figm5:
                             _blk5 = _figm5.group(0)
