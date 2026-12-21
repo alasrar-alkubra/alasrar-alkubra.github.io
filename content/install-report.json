@@ -1,5 +1,23 @@
 {
- "applied": [],
+ "applied": [
+  {
+   "payload": "front33-photos-2.json",
+   "files": [
+    "assets/news/alqwat-almsslha-alymnya-tnfy-astshdaf-altaash-almdnyyn-fy-ankba-btaz.jpg"
+   ],
+   "already": [],
+   "frames": 0
+  },
+  {
+   "payload": "front33-photos-3.json",
+   "files": [
+    "assets/news/alsyn-twkl-3-halat-mrs-fy-awrwmtsy-wwfaa-wahda.jpg",
+    "assets/news/alsysy-yatlaq-alastratygya-alwtnya-althanya-lhqwq-alansan-2027-2031.jpg"
+   ],
+   "already": [],
+   "frames": 0
+  }
+ ],
  "failed": [],
  "pruned": [],
  "pending_after": [],
