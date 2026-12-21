@@ -16,7 +16,46 @@ TAG = re.compile(r'<[^>]*>')
 SPLIT = re.compile(r'(<(?:script|style|pre|code)\b[^>]*>.*?</(?:script|style|pre|code)\s*>|<[^>]*>)', re.S | re.I)
 
 
+# معرّف الرخصة لازم يفضل لاتيني (main 21/12 12:45): «CC BY-SA 3.0» مش ٣.٠.
+# الرخصة نفسها بتلزم كتابة الرقم لاتيني، فالتحويل العام بيكسرها.
+LIC = re.compile(r'(CC[ -]BY[ -]SA?)\s*([0-9٠-٩][0-9٠-٩.]*)')
+LAT = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+# أي عنصر معلّم بكده مايتحوّلش أصلاً (main 21/12 12:45)
+NO_LOC = re.compile(r'<span[^>]*class="[^"]*no-num-localize[^"]*"[^>]*>.*?</span>', re.S | re.I)
+
+
+def _convert_text(part):
+    """نحوّل النص مع استثناء معرّف الرخصة."""
+    out = []
+    n = 0
+    pos = 0
+    for m in LIC.finditer(part):
+        seg = part[pos:m.start()]
+        if seg:
+            conv = seg.translate(TR)
+            if conv != seg:
+                n += 1
+            out.append(conv)
+        out.append(m.group(1) + ' ' + m.group(2).translate(LAT))
+        pos = m.end()
+    tail = part[pos:]
+    if tail:
+        conv = tail.translate(TR)
+        if conv != tail:
+            n += 1
+        out.append(conv)
+    return ''.join(out), n
+
+
 def convert(html):
+    # العناصر المستثناة تُخزَّن مؤقتًا وترجع كما هي
+    keep = []
+
+    def _stash(m):
+        keep.append(m.group(0))
+        return '\x00%d\x00' % (len(keep) - 1)
+
+    html = NO_LOC.sub(_stash, html)
     out = []
     n = 0
     for part in SPLIT.split(html):
@@ -25,11 +64,13 @@ def convert(html):
         if part.startswith('<'):
             out.append(part)
             continue
-        new = part.translate(TR)
-        if new != part:
-            n += 1
+        new, k = _convert_text(part)
+        n += k
         out.append(new)
-    return ''.join(out), n
+    res = ''.join(out)
+    for i, v in enumerate(keep):
+        res = res.replace('\x00%d\x00' % i, v)
+    return res, n
 
 
 def main(argv):
