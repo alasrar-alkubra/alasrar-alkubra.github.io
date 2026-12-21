@@ -3210,7 +3210,14 @@ def save_recent(items):
     rows = sorted(keep.values(), key=lambda r: r.get('dt') or '', reverse=True)[:1500]
     if not rows:
         # صفر صفوف مش نتيجة صحيحة، دي فشل قراءة: نُبقي الملف السابق ونعلّمه قديمًا
-        print('WIRE RECENT GUARD: no rows in this build - keeping the previous content/wire-recent.json',
+        _n_all = len(items)
+        _n_noslug = sum(1 for _i in items if not _i.get('slug'))
+        _n_old = sum(1 for _i in items if _i.get('slug') and _i.get('dt') is not None
+                     and (NOW - _i['dt']).total_seconds() > RECENT_MIN * 60)
+        _n_notreal = sum(1 for _i in items if _i.get('slug') and _i.get('time_real') is False)
+        print('WIRE RECENT GUARD: no rows in this build - keeping the previous content/wire-recent.json'
+              ' (items=%d, no-slug=%d, older-than-%dmin=%d, time_real-false=%d)'
+              % (_n_all, _n_noslug, RECENT_MIN, _n_old, _n_notreal),
               file=sys.stderr)
         WIRE_RECENT_STALE.append(True)
         return
