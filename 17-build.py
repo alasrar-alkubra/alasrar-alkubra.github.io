@@ -3227,29 +3227,34 @@ def save_recent(items):
                 _r['title'] = _r.get('headline') or ''
             if not _r.get('url'):
                 _r['url'] = _r.get('source_url') or ''
-        # فك إعادة توجيه جوجل نيوز على الملف اللي الديسك بيقرا منه (main 21/12 09:20):
-        # الصفوف القديمة والجديدة كلها بتعدّي من هنا، فالرابط النهائي بيتخزن في الواير
-        # نفسه، واللي مش قابل للاستخراج بيتعلّم gn_unresolved بدل ما يفضل redirect.
-        _gnu = [str(_r.get('source_url') or '') for _r in rows]
-        _gnu = [u for u in _gnu if 'news.google.com/rss/articles' in u]
-        if _gnu:
-            _gnm = gn_resolve(_gnu)
-            _gnfix = 0
-            for _r in rows:
-                _u = str(_r.get('source_url') or '')
-                _f = _gnm.get(_u) or ''
-                if _f:
-                    _r['source_url'] = _f
-                    _r['url'] = _f
-                    _r['url_resolved'] = True
-                    _r['gn_unresolved'] = False
-                    _gnfix += 1
-                elif 'news.google.com/rss/articles' in _u:
-                    _r['gn_unresolved'] = True
-            print('wire-recent google links: %d resolved, %d still redirect' % (
-                _gnfix, sum(1 for _r in rows
-                            if 'news.google.com/rss/articles' in str(_r.get('source_url') or ''))),
-                file=sys.stderr)
+        # شبكة أمان (main 21/12 10:40): أي عطل في فك روابط جوجل ما يمنعش كتابة الملف —
+        # الملف اتجمّد عند ١٠:٠٨ لأن الاستثناء كان بيوقف الحفظ كله.
+        try:
+            # فك إعادة توجيه جوجل نيوز على الملف اللي الديسك بيقرا منه (main 21/12 09:20):
+            # الصفوف القديمة والجديدة كلها بتعدّي من هنا، فالرابط النهائي بيتخزن في الواير
+            # نفسه، واللي مش قابل للاستخراج بيتعلّم gn_unresolved بدل ما يفضل redirect.
+            _gnu = [str(_r.get('source_url') or '') for _r in rows]
+            _gnu = [u for u in _gnu if 'news.google.com/rss/articles' in u]
+            if _gnu:
+                _gnm = gn_resolve(_gnu)
+                _gnfix = 0
+                for _r in rows:
+                    _u = str(_r.get('source_url') or '')
+                    _f = _gnm.get(_u) or ''
+                    if _f:
+                        _r['source_url'] = _f
+                        _r['url'] = _f
+                        _r['url_resolved'] = True
+                        _r['gn_unresolved'] = False
+                        _gnfix += 1
+                    elif 'news.google.com/rss/articles' in _u:
+                        _r['gn_unresolved'] = True
+                print('wire-recent google links: %d resolved, %d still redirect' % (
+                    _gnfix, sum(1 for _r in rows
+                                if 'news.google.com/rss/articles' in str(_r.get('source_url') or ''))),
+                    file=sys.stderr)
+        except Exception as _gnx:
+            print('wire-recent google resolve skipped: %r' % (_gnx,), file=sys.stderr)
         json.dump({'generated_at': iso(NOW), 'minutes': RECENT_MIN, 'items': rows},
                   open(WIRE_RECENT, 'w', encoding='utf-8'), ensure_ascii=False)
     except Exception as exc:
