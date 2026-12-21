@@ -5715,8 +5715,15 @@ def main():
             if _gdir2 not in sys.path:
                 sys.path.insert(0, _gdir2)
             import live as _LIVEX
-            urls += [('/match/%s/' % _m['id'], _newest_all, 'daily', '0.6')
-                     for _m in _LIVEX.pick_big(_lv.get('matches') or [], 10) if _m.get('id')]
+            _bids = []
+            try:
+                with open(os.path.join(DIST, 'live-big.json'), encoding='utf-8') as _bf:
+                    _bids = [str(_x) for _x in (json.load(_bf).get('ids') or [])]
+            except Exception:
+                _bids = []
+            if not _bids:
+                _bids = [str(_m['id']) for _m in _LIVEX.pick_big(_lv.get('matches') or [], 10) if _m.get('id')]
+            urls += [('/match/%s/' % _bid, _newest_all, 'daily', '0.6') for _bid in _bids]
         except Exception as _exc2:
             print('match sitemap failed: %r' % (_exc2,), file=sys.stderr)
     except Exception:
