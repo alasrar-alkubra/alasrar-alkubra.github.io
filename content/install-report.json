@@ -1,8 +1,26 @@
 {
- "applied": [],
- "failed": [],
+ "applied": [
+  {
+   "payload": "today4-2-2026-12-21.json",
+   "files": [
+    "assets/news/ystmr-ywma-w-saaa-alywm-bdaya-fsl-alshta-flkya-fy-msr-8d54.jpg"
+   ],
+   "already": [],
+   "frames": 0
+  }
+ ],
+ "failed": [
+  {
+   "payload": "today4-1-2026-12-21.json",
+   "error": "older payload refused for: assets/news/md-altqdym-bmbadra-alsmaaat-altbya-llatfal-fy-qna-hta-dysmbr-5b7e.jpg",
+   "fails": 1,
+   "stale": false
+  }
+ ],
  "pruned": [],
- "pending_after": [],
+ "pending_after": [
+  "today4-1-2026-12-21.json"
+ ],
  "stale": [
   "payload-redirects-and-ed0940.json",
   "payload-refresh-deploy-guard.json"
