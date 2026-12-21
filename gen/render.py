@@ -792,9 +792,110 @@ _FB_WORLD = '/assets/fallback/neutral-world-airport-terminal.jpg'
 _SEC_ARAB = ('arabi',)
 _SEC_WORLD = ('alami', 'siyasa', 'iqtisad', 'teknologia')
 
+# ===== خريطة الـfallback المعتمدة (main 21/12 06:54) =====
+# البديل بيتختار من فريمات القسم في content/fallback-map.json، وممنوع نفس الصورة
+# البديلة أكتر من ٣ أخبار في اليوم. قبل كده كل الأقسام العالمية كانت بتقع على
+# صورة واحدة (world-airport-terminal) فبقى ٣٧ خبر في ١٢٠ على نفس الصورة.
+# وقاعدة الهوية: فريم eg- ممنوع على خبر مش مصري، ولا حتى كبديل.
+_FB_MAP_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                            'content', 'fallback-map.json')
+_FB_CAP = 3
+_FB_SEC = {
+    'alami': 'عالمي', 'siyasa': 'سياسة', 'arabi': 'عربي', 'misr': 'مصر',
+    'mohafazat': 'مصر', 'iqtisad': 'اقتصاد', 'riyada': 'رياضة', 'taleem': 'تعليم',
+    'seha': 'صحة', 'hawadeth': 'حوادث', 'akhbar': 'أحدث الأخبار', 'fan': 'فن',
+    'teknologia': 'تكنولوجيا', 'sayarat': 'أحدث الأخبار',
+}
+_FB = {'map': None, 'pool': None, 'used': {}, 'by_slug': {}}
+
+
+def _fb_frames():
+    """خريطة الأقسام، ومكتبة موحّدة للطوارئ (لو قسم استنفد سقفه اليومي)."""
+    if _FB['map'] is None:
+        try:
+            with open(_FB_MAP_FILE, encoding='utf-8') as _fh:
+                _m = (json.load(_fh) or {}).get('sections') or {}
+        except Exception:
+            _m = {}
+        _pool = []
+        for _s in _m.values():
+            for _f in (_s.get('frames') or []):
+                if _f not in _pool:
+                    _pool.append(_f)
+        _FB['map'] = _m
+        _FB['pool'] = _pool
+    return _FB['map']
+
+
+def _fb_exists(name):
+    base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    fn = 'neutral-%s.jpg' % name
+    for p in (os.path.join(base, 'docs', 'assets', 'fallback', fn),
+              os.path.join(base, 'assets', 'fallback', fn)):
+        if os.path.exists(p):
+            return True
+    return False
+
+
+def fb_for(section, slug, day_key):
+    """صورة البديل لخبر: فريم من خريطة قسمه، الأقل استخدامًا في اليوم (حد ٣)."""
+    sec = str(section or 'akhbar')
+    key = str(slug or '') or ('%s|%s' % (sec, day_key))
+    if key in _FB['by_slug']:
+        return _FB['by_slug'][key]
+    m = _fb_frames()
+    frames = list(((m.get(_FB_SEC.get(sec, 'أحدث الأخبار')) or {}).get('frames')) or [])
+    eg_ok = sec in ('misr', 'mohafazat')
+    if not eg_ok:
+        frames = [f for f in frames if not f.startswith('eg-')]
+    frames = [f for f in frames if _fb_exists(f)]
+    day = str(day_key or '')
+    used = _FB['used']
+
+    def _n(f):
+        return used.get((day, f), 0)
+
+    pick = None
+    for f in frames:
+        if _n(f) < _FB_CAP:
+            pick = f
+            break
+    if pick is None:
+        # القسم استنفد سقفه اليومي: التوسيع جوه مكتبة القسم نفسها الأول (عالمي→world،
+        # عربي→arab...) وبعدها فريمات محايدة بلا هوية — مش مدينة في بلد تاني.
+        _lib = str(((m.get(_FB_SEC.get(sec, 'أحدث الأخبار')) or {}).get('library')) or '')
+        pool = []
+        for _s2 in (m.values() if _lib else []):
+            if str(_s2.get('library') or '') != _lib:
+                continue
+            for _f in (_s2.get('frames') or []):
+                if _f not in pool and _fb_exists(_f) and (eg_ok or not _f.startswith('eg-')):
+                    pool.append(_f)
+        if not pool:
+            pool = [f for f in (_FB['pool'] or [])
+                    if _fb_exists(f) and (eg_ok or not f.startswith('eg-'))]
+        _order = {f: i for i, f in enumerate(pool)}
+        pool.sort(key=lambda f: (_n(f), _order[f]))
+        if pool:
+            pick = pool[0]
+        elif frames:
+            pick = frames[0]
+        else:
+            return None
+    used[(day, pick)] = _n(pick) + 1
+    _FB['by_slug'][key] = pick
+    return pick
+
 
 def _fb_photo(it):
-    sec = str((it or {}).get('section') or 'akhbar')
+    it = it or {}
+    sec = str(it.get('section') or 'akhbar')
+    day = str(it.get('date') or it.get('published') or it.get('ts') or '')[:10] \
+        or datetime.date.today().isoformat()
+    name = fb_for(sec, it.get('slug') or it.get('id') or it.get('url'), day)
+    if name:
+        return '/assets/fallback/neutral-%s.jpg' % name
+    # مفيش خريطة أو ملفات: السلوك القديم، وبلا 404.
     if sec in _SEC_ARAB:
         cand = _FB_ARAB
     elif sec in _SEC_WORLD:
@@ -802,9 +903,8 @@ def _fb_photo(it):
     else:
         return _sec_frame(sec)
     base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    name = cand.rsplit('/', 1)[-1]
-    for p in (os.path.join(base, 'docs', 'assets', 'fallback', name),
-              os.path.join(base, 'assets', 'fallback', name)):
+    for p in (os.path.join(base, 'docs', 'assets', 'fallback', cand.rsplit('/', 1)[-1]),
+              os.path.join(base, 'assets', 'fallback', cand.rsplit('/', 1)[-1])):
         if os.path.exists(p):
             return cand
     return _sec_frame(sec)
