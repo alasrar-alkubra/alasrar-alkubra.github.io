@@ -5084,7 +5084,8 @@ def main():
         write('news/%s/index.html' % it['slug'],
               R.page(it['headline'] + ' | ' + R.SITE['agency'], (it['standfirst'] or it['headline'])[:155],
                      '/news/%s/' % it['slug'], b, NOW, sections, it['section'],
-                     article_jsonld(it), 'article', img, noindex=thin_single, og_w=og_w, og_h=og_h))
+                     article_jsonld(it), 'article', img, noindex=thin_single, og_w=og_w, og_h=og_h,
+                     source_url=(it.get('source_url') or '')))
         WRITTEN.add(it['slug'])
         WRITTEN_ITEMS.append(it)
 
@@ -5327,7 +5328,8 @@ def main():
                 write('news/%s/index.html' % _s, R.page(_it3['headline'] + ' | ' + R.SITE['agency'],
                       (_it3['standfirst'] or _it3['headline'])[:155], '/news/%s/' % _s, _b3, NOW,
                       sections, _it3['section'], article_jsonld(_it3), 'article',
-                      _it3.get('image') or og_card(_it3), noindex=False))
+                      _it3.get('image') or og_card(_it3), noindex=False,
+                      source_url=(_it3.get('source_url') or '')))
                 WRITTEN.add(_s)
                 _revived.append(_s)
             except Exception as _ex:
