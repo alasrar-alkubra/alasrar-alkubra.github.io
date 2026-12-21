@@ -5799,6 +5799,39 @@ def main():
     with open(_tmp, 'w', encoding='utf-8') as _fh:
         _fh.write(json.dumps(state, ensure_ascii=False))
     os.replace(_tmp, os.path.join(DIST, 'wire-state.json'))
+    # نسخة الواير الحديث على مسار النشر، مشتقة من الواير المنشور نفسه (main 21/12 10:45)
+    try:
+        _cut = NOW - datetime.timedelta(minutes=RECENT_MIN)
+        _rec = []
+        for _r in (state.get('wire') or []):
+            _d = D.pub_dt(_r.get('dt'))
+            if _d is None or _d < _cut:
+                continue
+            _ttl = _r.get('title') or ''
+            _url = _r.get('url') or _r.get('source_url') or ''
+            _rec.append({'slug': _r.get('slug'), 'section': _r.get('section'),
+                         'headline': _ttl, 'title': _ttl,
+                         'standfirst': _r.get('standfirst') or '',
+                         'dt': _r.get('dt'),
+                         'source_name': _r.get('source_name') or '',
+                         'source_url': _url, 'url': _url,
+                         'body': [], 'body_chars': 0,
+                         'image': _r.get('image') if str(_r.get('image') or '').startswith('http') else ''})
+        _rec.sort(key=lambda r: r.get('dt') or '', reverse=True)
+        _payload2 = {'generated_at': iso(NOW), 'minutes': RECENT_MIN,
+                     'items': _rec, 'source': 'wire-state'}
+        _blob = json.dumps(_payload2, ensure_ascii=False)
+        for _dst in (os.path.join(DIST, 'wire-recent.json'), WIRE_RECENT):
+            try:
+                with open(_dst + '.tmp', 'w', encoding='utf-8') as _fh:
+                    _fh.write(_blob)
+                os.replace(_dst + '.tmp', _dst)
+            except Exception as _w2:
+                print('wire-recent write failed (%s): %r' % (_dst, _w2), file=sys.stderr)
+        print('wire-recent published: %d rows from wire-state at %s' % (len(_rec), iso(NOW)),
+              file=sys.stderr)
+    except Exception as _wrx:
+        print('wire-recent publish skipped: %r' % (_wrx,), file=sys.stderr)
     if EMPTY_BODY:
         print('EMPTY BODY REFUSED (%d): %s' % (len(EMPTY_BODY), ', '.join(EMPTY_BODY)), file=sys.stderr)
     # بصمة صغيرة تقرأها الصفحة كل دقيقة: تغيّر البناء يعرف من هنا، لا من تحميل الحالة كلها
