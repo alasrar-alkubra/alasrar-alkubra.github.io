@@ -176,14 +176,34 @@ def _clean_part(html, sec, sets, default, union, used, pickers, caps=(CAP_TIGHT,
     return html
 
 
-def clean(html, sec, sets, default, union, caps=(CAP_TIGHT, CAP_WIDE), st=None):
+def clean(html, sec, sets, default, union, caps=(CAP_TIGHT, CAP_WIDE), st=None, article=False):
     # العدّاد على مستوى الصفحة كلها، مش البلوك (main 19/12 20:14)
     used = {}
     pickers = {}
+    # صفحة المقال (main 21/12 08:05): فيجور الخبر نفسه بيتحمّى من إعادة التوزيع.
+    # الحارس كان بياخد مجموعة «الافتراضي» لأن قسم صفحة الخبر مش معروف، فبيعيد
+    # توزيع الصورة الوحيدة في الصفحة على أول عنصر في القائمة — كل خبر بيقع على
+    # نفس الصورة، وتوزيع build.py بيتمسح. هنا الحارس بيطبّق قاعدة الفريم المصري
+    # بس على فيجور المقال، وباقي صور الصفحة (السايدبار) زي ما هي.
+    _fig = None
+    _fig_eg = True
+    if article:
+        _fm = re.search(r'<figure class="pfig">[\s\S]*?</figure>', html)
+        if _fm:
+            _fig = _fm.group(0)
+            _fig_eg = ctx_is_eg(html, _fm.start())
+            html = html[:_fm.start()] + '\x01PFIG\x01' + html[_fm.end():]
     out = []
     for part, psec in _segments(html):
         out.append(_clean_part(part, psec or sec, sets, default, union, used, pickers, caps, st))
-    return ''.join(out)
+    res = ''.join(out)
+    if _fig is not None:
+        _fimg = IMG_RE.search(_fig)
+        if _fimg and is_eg_name(_fimg.group(1)) and not _fig_eg:
+            _intl = [f for f in default if not is_eg_name(f)] or list(default)
+            _fig = _fig.replace(_fimg.group(1), _intl[0], 1)
+        res = res.replace('\x01PFIG\x01', _fig, 1)
+    return res
 
 
 def main(root='docs'):
@@ -213,7 +233,7 @@ def main(root='docs'):
                 _caps, _st = (CAP_FRONT, CAP_FRONT), {'empty': 0, 'max': FRONT_TEXT_ONLY_MAX}
             else:
                 _caps, _st = (CAP_TIGHT, CAP_WIDE), None
-            t2 = clean(t, sec, sets, default, union, _caps, _st)
+            t2 = clean(t, sec, sets, default, union, _caps, _st, article=(rel[0] == 'news' if rel else False))
             if t2 != t:
                 open(p, 'w', encoding='utf-8').write(t2)
                 changed += 1
