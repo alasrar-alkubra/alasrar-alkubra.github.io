@@ -4,8 +4,8 @@
   {
    "payload": "today4r-5-2026-12-21.json",
    "error": "older payload refused for: assets/news/md-altqdym-bmbadra-alsmaaat-altbya-llatfal-fy-qna-hta-dysmbr-5b7e.jpg",
-   "fails": 2,
-   "stale": false
+   "fails": 3,
+   "stale": true
   }
  ],
  "pruned": [],
@@ -16,6 +16,7 @@
  "stale": [
   "payload-redirects-and-ed0940.json",
   "payload-refresh-deploy-guard.json",
-  "today4-1-2026-12-21.json"
+  "today4-1-2026-12-21.json",
+  "today4r-5-2026-12-21.json"
  ]
 }
