@@ -1053,6 +1053,87 @@ finally:
                           % (_nofig5, _recap5))
     except Exception as _pg5:
         _sys.stderr.write('photo guard failed: %r\n' % (_pg5,))
+    # alt الكروت = عنوان الخبر (main 22/12 00:21): «صورة تعبيرية» تخص الفريمات وحدها،
+    # والصورة الحقيقية لازم alt بالعنوان — alt الفاضي أسوأ من الغلط لقارئ الشاشة وجودل.
+    # تمريرة أخيرة على HTML المنشور، بعد كل اللي بيلمس الصور، عشان مفيش خطوة بعدها ترجّعه.
+    try:
+        import re as _re6, os as _o6, html as _h6
+        _GEN6 = ('صورة تعبيرية', 'رسم توضيحي', 'صورة أرشيفية', 'صورة عامة')
+        _FRAME6 = ('/assets/fallback/', '/pkg/neutral/', '/assets/lib/', '/assets/frames/')
+        _H6 = r'<h[1-4][^>]*>([\s\S]*?)</h[1-4]>'
+
+        def _txt6(_s):
+            _s = _re6.sub(r'<[^>]+>', ' ', _s or '')
+            return _re6.sub(r'\s+', ' ', _s).strip()
+
+        def _head6(_t, _a, _b):
+            # 1) العنوان اللي جوه نفس الكارت (الرابط اللي حوالين الصورة)
+            _ai = _t.rfind('<a ', 0, _a)
+            if _ai >= 0:
+                _ae = _t.find('</a>', _b)
+                if _ae > _b:
+                    _m = _re6.search(_H6, _t[_ai:_ae + 4])
+                    if _m and _txt6(_m.group(1)):
+                        return _txt6(_m.group(1))[:110]
+            # 2) فيجور الخبر: العنوان اللي قبله (h1)
+            _fi = _t.rfind('<figure', 0, _a)
+            if _fi >= 0 and _t.find('</figure>', _b) > _b:
+                _seg = _t[max(0, _fi - 800):_fi]
+                _m = None
+                for _m in _re6.finditer(_H6, _seg):
+                    pass
+                if _m and _txt6(_m.group(1)):
+                    return _txt6(_m.group(1))[:110]
+            # 3) عنوان بعد الصورة مباشرة (كروت بلا رابط حوالين الصورة)
+            _m2 = _re6.search(_H6, _t[_b:_b + 400])
+            return _txt6(_m2.group(1))[:110] if _m2 else ''
+
+        _n6 = 0
+        for _r6, _d6, _f6 in _o6.walk('docs'):
+            for _fn6 in _f6:
+                if not _fn6.endswith('.html'):
+                    continue
+                _p6 = _o6.path.join(_r6, _fn6)
+                try:
+                    _t6 = open(_p6, encoding='utf-8').read()
+                except OSError:
+                    continue
+                _st6 = {'ch': False}
+
+                def _fix6(_m):
+                    _tag = _m.group(0)
+                    _ms = _re6.search(r'src="([^"]+)"', _tag)
+                    if not _ms:
+                        return _tag
+                    _src = _ms.group(1)
+                    if (_src.endswith('.svg') or 'ytimg' in _src or '/assets/10-' in _src
+                            or _src.startswith('data:')):
+                        return _tag
+                    _ma = _re6.search(r'alt="([^"]*)"', _tag)
+                    _cur = _ma.group(1) if _ma else ''
+                    if any(_src.startswith(_f) for _f in _FRAME6):
+                        _new = 'صورة تعبيرية'
+                    else:
+                        _new = _head6(_t6, _m.start(), _m.end())
+                    if not _new or _new == _cur:
+                        return _tag
+                    _st6['ch'] = True
+                    _new = _h6.escape(_new, quote=True)
+                    if _ma:
+                        return _tag[:_ma.start(1)] + _new + _tag[_ma.end(1):]
+                    return _tag.replace('<img', '<img alt="%s"' % _new, 1)
+
+                _t6b = _re6.sub(r'<img\b[^>]*>', _fix6, _t6)
+                if _st6['ch'] and _t6b != _t6:
+                    try:
+                        open(_p6, 'w', encoding='utf-8').write(_t6b)
+                        _n6 += 1
+                    except OSError:
+                        pass
+        if _n6:
+            _sys.stderr.write('card alt: %d page(s) fixed\n' % _n6)
+    except Exception as _ae6:
+        _sys.stderr.write('card alt failed: %r\n' % (_ae6,))
     # حالة الرقعة: تُكتب بعد البناء (تنظيف docs في أوله يمحو أي ملف قبله)
     try:
         import json as _j3, os as _o3
