@@ -1004,7 +1004,7 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
         # alt لصورة الخبر = عنوان الخبر (main 21/12 05:35): «رسم توضيحي» على صورة حقيقية
         # غلط للسيو والوصول. الكريدت بيفضل في الكابشن.
         _alt = plain(it.get('img_alt')) or ''
-        if not _alt or _alt == 'رسم توضيحي':
+        if not _alt or _alt in ('رسم توضيحي', 'صورة تعبيرية'):
             _hl = plain(it.get('headline')) or ''
             _alt = (_hl[:110].rstrip() if _hl else '')
         if not _alt:
