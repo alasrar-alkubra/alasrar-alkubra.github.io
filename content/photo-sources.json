@@ -7199,6 +7199,36 @@
    "credit": "الصورة: الشرق الأوسط",
    "from": "img",
    "match": "alt/title"
+  },
+  "alamm-almthda-tghlq-bakhtyar-kathryn-bwlard-bdyla-moqta-lghw-ee7d": {
+   "page": "https://aawsat.com/node/5355319",
+   "image": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1920263.jpeg.webp?VersionId=HQBQpXB9QgOOnAEI3Y0A_aI3I8KOsZZc",
+   "alt": "وكيلة الأمين العام لشؤون استراتيجية الإدارة والسياسات والامتثال كاثرين بولارد تضع إكليلاً من الزهور خلال مناسبة خاصة في ذكرى تفجير مقر المنظمة الدولية ببغداد (الأمم المتحدة)",
+   "fetched": "2026-12-21",
+   "resolution": "1200x800",
+   "credit": "الصورة: الشرق الأوسط",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "bhrya-aljysh-alayrany-naqltan-ashtalta-balgham-shrq-hrmz-6eb4": {
+   "page": "https://aawsat.com/node/5355285",
+   "image": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1920229.jpeg.webp?VersionId=pO1bWKJzXUZfp_4Tjj6ZEvJJm2cZhMq.",
+   "alt": "المدمرة الأميركية «كارل إم ليفين» في بحر العرب ضمن عمليات فرض الحصار على إيران (سنتكوم)",
+   "fetched": "2026-12-21",
+   "resolution": "1200x756",
+   "credit": "الصورة: الشرق الأوسط",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "jayzt-adm-hnyn-lfn-alnht-54-mtsabqa-ytahlwn-lltsfyat-alnhayya-ldwrt-2027-3d1f": {
+   "page": "https://elghad.news/316060/",
+   "image": "https://elghad.news/wp-content/uploads/2026/12/sculptprize-16dec.jpg",
+   "alt": "زائرة تتأمل لوحات في صالة عرض",
+   "fetched": "2026-12-21",
+   "resolution": "960x500",
+   "credit": "الصورة: elghad.news",
+   "from": "og",
+   "match": "alt/title"
   }
  }
 }
