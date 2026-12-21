@@ -2573,7 +2573,7 @@ except (OSError, ValueError):
 # صور محمد منير الثلاث (main 21/12 12:15): كل واحدة بكريدتها بالحرف. القاعدة بتدوّر
 # عليهم بالتبادل عشان مفيش كارتين متجاورين بنفس الصورة، وأي صورة أصلية على assets/news
 # بتغلب القاعدة.
-_MOUNIR_IDX = [0]
+_MOUNIR_IDX = [1]  # نبدأ من الصورة التانية: الأولى محفوظة للخبر الأول (main 21/12 12:45)
 _MOUNIR_PREV = [None]
 _MOUNIR_IMGS = [
     ("/assets/news/rhyl-mhmd-mnyr-wzara-althqafa-tna-alkynj-bad-msyra-ghyrt-alaghnya-almsrya.jpg",
