@@ -704,15 +704,20 @@ def main():
     # القايمة بتتبني من الصفحة المبنية في نفس التشغيل — مفيش شغل على سلَغات مش معروضة
     # روابط المصادر من الديسك (main 19/12 19:56): بتتقدّم على أي ترتيب تاني
     EXTRA = {}
-    try:
-        _su = json.load(open(os.path.join(ROOT, 'content', 'source-urls.json'), encoding='utf-8'))
-        for _r in _su.get('rows') or []:
-            _s = str((_r or {}).get('slug') or '').strip()
-            _u = str((_r or {}).get('source_url') or '').strip()
-            if _s and _u.startswith('http'):
-                EXTRA[_s] = _u
-    except Exception:
-        EXTRA = {}
+    # ملفين (main 21/12 20:58): الأوتو اللي البناء بيكتبه من صفوف الطبعة كل بناء،
+    # وبعده ملف الديسك اليدوي بيكمّل اللي ناقص — اليدوي ما يكتبش فوق الأوتو.
+    for _fn in ('source-urls-auto.json', 'source-urls.json'):
+        try:
+            _su = json.load(open(os.path.join(ROOT, 'content', _fn), encoding='utf-8'))
+            _n0 = len(EXTRA)
+            for _r in _su.get('rows') or []:
+                _s = str((_r or {}).get('slug') or '').strip()
+                _u = str((_r or {}).get('source_url') or '').strip()
+                if _s and _u.startswith('http') and _s not in EXTRA:
+                    EXTRA[_s] = _u
+            print('%s: +%d' % (_fn, len(EXTRA) - _n0))
+        except Exception as _exc:
+            print('%s unreadable (%r)' % (_fn, _exc))
     if EXTRA:
         print('desk source urls: %d' % len(EXTRA))
     _order = build_priority()
