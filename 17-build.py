@@ -5634,7 +5634,9 @@ def main():
     try:
         _ar2lat = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
         _lic_n = 0
+        _lic_scan = 0
         for _lp in glob.glob(os.path.join(DIST, '**', '*.html'), recursive=True):
+            _lic_scan += 1
             try:
                 _lt = open(_lp, encoding='utf-8').read()
             except OSError:
@@ -5646,6 +5648,11 @@ def main():
             if _lt2 != _lt:
                 open(_lp, 'w', encoding='utf-8').write(_lt2)
                 _lic_n += 1
+        try:
+            with open(os.path.join(DIST, 'license-pass.json'), 'w', encoding='utf-8') as _lf:
+                _lf.write(json.dumps({'scanned': _lic_scan, 'fixed': _lic_n}, ensure_ascii=False))
+        except OSError:
+            pass
         if _lic_n:
             print('license digits latin: %d page(s)' % _lic_n, file=sys.stderr)
     except Exception as _lex:
