@@ -1,19 +1,10 @@
 {
- "applied": [
-  {
-   "payload": "today4r-6-2026-12-21.json",
-   "files": [],
-   "already": [
-    "assets/news/ayznkwt-ytwad-bad-mzahrat-damya-ddh-e390.jpg"
-   ],
-   "frames": 0
-  }
- ],
+ "applied": [],
  "failed": [
   {
    "payload": "today4r-5-2026-12-21.json",
    "error": "older payload refused for: assets/news/md-altqdym-bmbadra-alsmaaat-altbya-llatfal-fy-qna-hta-dysmbr-5b7e.jpg",
-   "fails": 1,
+   "fails": 2,
    "stale": false
   }
  ],
