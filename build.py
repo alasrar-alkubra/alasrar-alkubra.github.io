@@ -886,11 +886,13 @@ finally:
         except Exception:
             _ASSIGN5 = {}
         # صور الديسك الحقيقية بتغلب التوزيع (main 21/12 21:58): الصف اللي ليه صورة في
-        # content/source-photos.json ممنوع التوزيع يستبدلها بفريم — كان بيشيل ٣٦ صورة حقيقية.
+        # content/source-photos.json بصورة حقيقية (/assets/news/) ممنوع التوزيع يستبدلها بفريم —
+        # كان بيشيل ٣٦ صورة حقيقية. فريم الخريطة (/assets/fallback) مش صورة مصدر، بيمشي بالتوزيع.
         _DESK5 = set()
         try:
             _dk5 = _j5.load(open('content/source-photos.json', encoding='utf-8')).get('cards') or {}
-            _DESK5 = set(str(_k5s).strip() for _k5s, _v5s in _dk5.items() if (_v5s or {}).get('image'))
+            _DESK5 = set(str(_k5s).strip() for _k5s, _v5s in _dk5.items()
+                          if str((_v5s or {}).get('image') or '').startswith('/assets/news/'))
         except Exception:
             _DESK5 = set()
         _USED5 = {}
