@@ -318,7 +318,8 @@ def render_match(m, now, base, doc_updated='', canon=None):
         head += '<div class="lv-meta lv-stamp" id="lv-stamp">آخر تحديث %s · التوقيت بتوقيت القاهرة</div>' % _clock(_u)
     # بلوك المتابعة يختفي خالص لو مفيش تحديثات (main 21/12 14:18): صفحة فاضية أسوأ من بلوك ناقص
     _tl = _updates_html(m)
-    _tl_txt = re.sub(r'<[^>]+>', '', _tl).strip()
+    # lv-empty = بلوك «مفيش تحديثات» الفاضي، فمالوش لازمة يتعرض خالص
+    _tl_txt = '' if 'lv-empty' in _tl else re.sub(r'<[^>]+>', '', _tl).strip()
     # مكان تقرير الماتش (٣-٤ أسطر من ديسك الرياضة) — بيتعرض لما يوصل في live.json
     _rep = str(m.get('report') or '').strip()
     repblock = ''.join('<p>%s</p>' % e(_l.strip()) for _l in _rep.split('\n') if _l.strip())
