@@ -516,7 +516,7 @@ jobs:
             git config user.email "actions@users.noreply.github.com"
             git rm --cached -q --ignore-unmatch content/6-archive.json || true
             git add -- content/archive content/images.json content/editorial-state.json content/wire-recent.json
-            git commit -m "archive: keep story pages [skip ci]" -- content/archive content/images.json content/editorial-state.json content/wire-recent.json || true
+            git commit -m "archive: keep story pages" -- content/archive content/images.json content/editorial-state.json content/wire-recent.json || true
             ok=0
             for i in 1 2 3; do
               if git push; then ok=1; break; fi
@@ -529,7 +529,7 @@ jobs:
               git rm --cached -q --ignore-unmatch content/6-archive.json || true
             git add -- content/archive content/images.json content/editorial-state.json content/wire-recent.json
               if git diff --cached --quiet; then ok=1; break; fi
-              git commit -m "archive: keep story pages [skip ci]" -- content/archive content/images.json content/editorial-state.json content/wire-recent.json || true
+              git commit -m "archive: keep story pages" -- content/archive content/images.json content/editorial-state.json content/wire-recent.json || true
               sleep 3
             done
             test "$ok" = 1
