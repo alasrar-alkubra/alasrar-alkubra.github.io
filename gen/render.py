@@ -217,6 +217,15 @@ def ad_slot(slot, cls=''):
     return ''
 
 
+def _lic_latin(s):
+    """رخصة CC تُعرض لاتينية كما تُكتب (main 21/12 12:01): «CC BY-SA 3.0» مش ٣.٠.
+    الأرقام الهندية في معرّف الرخصة تخالف نص الرخصة نفسها."""
+    import re as _re
+    _AR2LAT = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+    return _re.sub(r'((?:CC|cc)[ -](?:BY|by)[ -](?:SA|sa)?)\s*([٠-٩0-9.]+)',
+                   lambda m: m.group(1) + ' ' + m.group(2).translate(_AR2LAT), str(s or ''))
+
+
 def plain(s):
     """نصّ صافٍ من سلسلة قد تحمل وسوم HTML (سطر حقوق الإطار)."""
     return re.sub(r'<[^>]+>', '', html.unescape(str(s or ''))).strip()
@@ -496,7 +505,7 @@ def _no_photo(it):
 def caption(it):
     """تعليق صادق أسفل الصورة، وسطر الحقوق تحته حين تشترطه الرخصة."""
     cap = plain(it.get('img_caption'))
-    cred = plain(it.get('img_credit'))
+    cred = _lic_latin(plain(it.get('img_credit')))
     curl = str(it.get('img_credit_url') or '').strip()
     if not cap and not cred:
         return ''
@@ -966,7 +975,7 @@ def p_media(it, kind='16x9'):
         elif plain(it.get('img_credit')):
             # صورة المصدر بلا كابشن: كريدتها يظهر صغيرًا تحت الكارت (main 21/12 11:52).
             # رخصة CC BY-SA تُلزم ذكر المؤلف على أي عرض للصورة، لا في المقال وحده.
-            _cap = '<span class="pimg-cap">%s</span>' % e(plain(it.get('img_credit')))
+            _cap = '<span class="pimg-cap">%s</span>' % e(_lic_latin(plain(it.get('img_credit'))))
         # أي صورة تفشل في التحميل تسقط على فريم القسم، فلا يظهر كارت بلا صورة أبدًا
         # (main 18 Dec 10:21: «مفيش خبر من غير صورة»). onerror مرة واحدة ثم يُلغى.
         _fb = _fb_photo(it)
@@ -1130,7 +1139,7 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
         out.append('<p class="pdek">%s</p>' % e(it['standfirst']))
     if (it.get('page_image') or it.get('image')) and not _no_photo(it):
         cap = plain(it.get('img_caption'))
-        cred = plain(it.get('img_credit'))
+        cred = _lic_latin(plain(it.get('img_credit')))
         curl = str(it.get('img_credit_url') or '').strip()
         if cred and curl.startswith('https://'):
             cred = ('<a href="%s" rel="license noopener" target="_blank">%s</a>' % (e(curl), e(cred)))
