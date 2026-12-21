@@ -437,12 +437,12 @@ jobs:
               echo "restored: $f"
             fi
           done || true
-          git add -- docs content/published-index.json content/page-first-seen.json content/fallback-usage.json
+          git add -- docs content/published-index.json content/page-first-seen.json content/fallback-usage.json content/source-urls.json
           if git diff --cached --quiet -- docs; then
             echo 'docs unchanged'
             exit 0
           fi
-          git commit -m 'docs: keep the built site in the repo' -- docs content/published-index.json content/page-first-seen.json content/fallback-usage.json
+          git commit -m 'docs: keep the built site in the repo' -- docs content/published-index.json content/page-first-seen.json content/fallback-usage.json content/source-urls.json
           push_log=$(mktemp)
           for attempt in 1 2 3; do
             python3 "$validate"
