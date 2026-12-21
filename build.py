@@ -898,6 +898,14 @@ finally:
         _USED5 = {}
         _CAPDAYS5 = ('2026-12-18', '2026-12-19', '2026-12-20', '2026-12-21')
 
+        def _fbexists5(_n5):
+            # الفريمات المحايدة بتتولد في docs/assets/fallback وقت البناء، مش في
+            # assets/fallback — والفحص القديم كان بيرجّع False دايمًا فكل التوزيع بيتخطى.
+            for _d5x in ('docs', ''):
+                if _o5.path.exists(_o5.path.join(_d5x, 'assets', 'fallback', 'neutral-%s.jpg' % _n5)):
+                    return True
+            return False
+
         _lines5 = []
         _nofig5 = 0
         _recap5 = 0
@@ -928,8 +936,29 @@ finally:
                 _md5 = _re5.search(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})', _t5)
                 _day5 = _md5.group(1) if _md5 else ''
                 _egok5 = (_sec5 == 'misr') or (not _an5.startswith('eg-'))
-                if (_egok5 and _o5.path.exists(_o5.path.join('assets', 'fallback', 'neutral-%s.jpg' % _an5))
-                        and (_day5 not in _CAPDAYS5 or _USED5.get((_day5, _an5), 0) < 3)):
+                _okcap5 = (_egok5 and _fbexists5(_an5)
+                           and (_day5 not in _CAPDAYS5 or _USED5.get((_day5, _an5), 0) < 3))
+                if not _okcap5 and _day5 in _CAPDAYS5:
+                    # السقف اتملى على الصورة المخصصة: نختار الأقل استخدامًا من خريطة
+                    # القسم بدل ما الصفحة تفضل على صورة البناء الافتراضية (main 21/12 07:53).
+                    try:
+                        _mp5 = _j5.load(open('content/fallback-map.json', encoding='utf-8')).get('sections') or {}
+                    except Exception:
+                        _mp5 = {}
+                    _ar5 = {'misr': 'مصر', 'mohafazat': 'مصر', 'akhbar': 'أحدث الأخبار', 'alami': 'عالمي',
+                            'siyasa': 'سياسة', 'arabi': 'عربي', 'iqtisad': 'اقتصاد', 'riyada': 'رياضة',
+                            'taleem': 'تعليم', 'seha': 'صحة', 'hawadeth': 'حوادث', 'fan': 'فن',
+                            'teknologia': 'تكنولوجيا', 'sayarat': 'أحدث الأخبار'}.get(_sec5, 'أحدث الأخبار')
+                    _fr5 = [f for f in (_mp5.get(_ar5) or {}).get('frames', [])
+                            if (_sec5 == 'misr' or not f.startswith('eg-'))
+                            and _fbexists5(f)]
+                    if _fr5:
+                        _bn5 = min(_fr5, key=lambda f: (_USED5.get((_day5, f), 0), _fr5.index(f)))
+                        _an5 = _bn5
+                        _ap5 = '/assets/fallback/neutral-%s.jpg' % _bn5
+                        _USED5[(_day5, _bn5)] = _USED5.get((_day5, _bn5), 0) + 1
+                        _okcap5 = True
+                if _okcap5:
                     _USED5[(_day5, _an5)] = _USED5.get((_day5, _an5), 0) + 1
                     # المقارنة على صورة المقال نفسها مش على الصفحة كلها: الصورة المطلوبة
                     # ممكن تكون ظاهرة في كارت جانبي، فالguard القديم كان بيتخطى الصفحة.
