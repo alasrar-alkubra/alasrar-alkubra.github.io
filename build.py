@@ -927,8 +927,16 @@ finally:
             for _fx5 in _fb5:
                 _by5[(_fx5.get('file') or '')] = _fx5
             # 1) صورة البديل من التوزيع المعتمد
-            _an5 = _ASSIGN5.get(_slug5)
-            if not _an5:
+            _fcur5 = _re5.search(r'<figure class="pfig">[\s\S]*?</figure>', _t5)
+            _fcur5s = ''
+            if _fcur5:
+                _mf5 = _re5.search(r'<img\b[^>]*?src="([^"]+)"', _fcur5.group(0))
+                _fcur5s = _mf5.group(1) if _mf5 else ''
+            # صورة حقيقية بكريدت بتغلب أي بديل (main 21/12 07:07): لو فيجور الصفحة
+            # صورة مصدر مش صورة بديل، التوزيع بيتخطاها خالص.
+            _real5 = bool(_fcur5s) and '/assets/fallback/' not in _fcur5s
+            _an5 = None if _real5 else _ASSIGN5.get(_slug5)
+            if not _an5 and not _real5:
                 # سلَغ جديد لسه مش في ملف التوزيع (main 21/12 08:05): ياخد الأقل استخدامًا
                 # من خريطة قسمه بدل ما يقع هو وكل خبر جديد على صورة البناء الافتراضية.
                 try:
