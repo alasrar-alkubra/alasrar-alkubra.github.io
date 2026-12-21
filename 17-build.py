@@ -1264,12 +1264,12 @@ def save_source_urls():
                 rows.append({'slug': _s, 'source_url': _u})
         if not rows:
             return
-        _p = os.path.join(ROOT, 'content/source-urls.json')
+        _p = os.path.join(ROOT, 'content/source-urls-auto.json')
         with open(_p + '.tmp', 'w', encoding='utf-8') as fh:
             json.dump({'generated_at': iso(NOW), 'count': len(rows), 'rows': rows},
                       fh, ensure_ascii=False)
         os.replace(_p + '.tmp', _p)
-        print('source urls: %d row(s) for the photo fetcher' % len(rows), file=sys.stderr)
+        print('source urls auto: %d row(s) for the photo fetcher' % len(rows), file=sys.stderr)
     except Exception as exc:
         print('source urls save failed: %r' % (exc,), file=sys.stderr)
 
