@@ -3723,7 +3723,8 @@ def _unpublish_sweep():
             continue
         if os.path.isdir(_dir):
             _sh.rmtree(_dir, ignore_errors=True)
-            record_deleted('news/%s' % _us, 'unpublish')
+            # الصيغة اللي خطوة الاسترجاع في refresh.yml بتقارن بيها: news/<slug>/index.html (main 21/12 02:26)
+            record_deleted('news/%s/index.html' % _us, 'unpublish')
 
 
 def write_deleted_list():
