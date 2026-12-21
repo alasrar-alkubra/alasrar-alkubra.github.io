@@ -58,11 +58,36 @@ def _story_eg(it):
     return any(_w in _head for _w in ('مصر', 'القاهرة', 'الإسكندرية', 'الجيزة', 'المصري'))
 
 
+
 class _Used(object):
     """صور مستخدمة على الصفحة: ممنوع نفس الصورة على كارتين لخبرين مختلفين."""
 
     def __init__(self):
         self.imgs = set()
+        self.count = {}
+
+    def _take(self, f):
+        self.imgs.add(f)
+        self.count[f] = self.count.get(f, 0) + 1
+        return f
+
+    def _pool(self, it):
+        # الأولوية: صور القسم الفوتوغرافية، بعدها بقية مكتبة الأقسام، وأخيرًا البدائل العامة.
+        # (main 21/12 03:18: الخبر يجيب صورته، والبديل العام آخر حل — ومينفعش نفس الصورة ٢٠ مرة)
+        cands = ['/assets/fallback/' + f for f in _section_photos(it)]
+        seen = set(cands)
+        for _sec in SECTION_PHOTO:
+            for _f in SECTION_PHOTO[_sec]:
+                p = '/assets/fallback/' + _f
+                if p not in seen:
+                    seen.add(p)
+                    cands.append(p)
+        for _f in GENERIC:
+            p = '/assets/fallback/' + _f
+            if p not in seen:
+                seen.add(p)
+                cands.append(p)
+        return cands
 
     def pick(self, it):
         _eg_ok = _story_eg(it)
@@ -71,19 +96,17 @@ class _Used(object):
             if _is_photo(v) and v not in self.imgs:
                 if not _eg_ok and _is_eg_img(v):
                     continue
-                self.imgs.add(v)
-                return v, False
-        slug = str(it.get('slug') or '')
-        h = int(hashlib.md5(slug.encode('utf-8')).hexdigest(), 16)
-        for n in range(len(GENERIC)):
-            f = '/assets/fallback/' + GENERIC[(h + n) % len(GENERIC)]
-            if not _eg_ok and _is_eg_img(f):
-                continue
-            if f not in self.imgs:
-                self.imgs.add(f)
-                return f, True
-        f = '/assets/fallback/' + GENERIC[0]
-        return f, True
+                return self._take(v), False
+        cands = [c for c in self._pool(it) if (_eg_ok or not _is_eg_img(c))]
+        for c in cands:
+            if c not in self.imgs:
+                return self._take(c), True
+        # كل المكتبة مستخدمة: الأقل استخدامًا، مش نفس الصورة كل مرة
+        if cands:
+            c = min(cands, key=lambda x: (self.count.get(x, 0), x))
+        else:
+            c = '/assets/fallback/' + GENERIC[0]
+        return self._take(c), True
 
 
 def _plain(s):
@@ -377,7 +400,7 @@ def build(now):
                           '<a href="/section/%s/">%s</a></h2>'
                           '<a class="f2-more" href="/section/%s/">المزيد</a></div>'
                           '<div class="f2-grid4">%s</div></section>'
-                          % (_sec, _R.e(secname(_take[0])), _sec,
+                          % (_sec, _R.e(_R.secname(_take[0])), _sec,
                              ''.join(_card(i, used) for i in _take)))
             _have += len(_take)
         if _extra:
