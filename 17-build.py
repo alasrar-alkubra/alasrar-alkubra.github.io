@@ -2569,12 +2569,31 @@ except (OSError, ValueError):
     _PHOTO_CAPTIONS = {}
 
 
+_MOUNIR_IMG = "/assets/news/rhyl-mhmd-mnyr-wzara-althqafa-tna-alkynj-bad-msyra-ghyrt-alaghnya-almsrya.jpg"
+_MOUNIR_CREDIT = "الصورة: Issam Barhoumi / ويكيميديا كومنز — CC BY-SA 3.0"
+
+
 def apply_source_photos(seq):
     """خريطة صور المصدر تُطبَّق عند نقطة الاستخدام: صفوف الطبعة تُنشأ بعد خطوة
     الصور، فكانت تخرج بلا صورة وتسقط على فريم القسم (18/12 18:43)."""
     _n = 0
     for _it in seq:
         _p = SOURCE_PHOTOS.get((_it.get('slug') or '').strip())
+        # قاعدة منير (main 21/12 12:11): أي خبر فيه «منير» في العنوان أو الوصف بياخد
+        # صورة محمد منير نفسها بنفس الكريدت، بدل ما نصلّح خبر خبر. صورة الخبر الأصلية
+        # (assets/news) بتغلب القاعدة، فمافيش استبدال لصورة حقيقية موجودة.
+        if not _p:
+            _txt = (_it.get('headline') or '') + ' ' + (_it.get('standfirst') or '')
+            if 'منير' in _txt and not str(_it.get('image') or '').startswith('/assets/news/'):
+                _it['image'] = _MOUNIR_IMG
+                _it['thumb'] = _MOUNIR_IMG
+                _it['img_local'] = True
+                _it['img_source_photo'] = True
+                _it['img_none'] = False
+                _it['img_credit'] = _MOUNIR_CREDIT
+                _it['img_credit_url'] = ''
+                _it['img_alt'] = _it.get('headline') or ''
+                continue
         if not _p:
             continue
         if _it.get('image') != _p:
