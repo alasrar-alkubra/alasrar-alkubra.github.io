@@ -15,7 +15,10 @@ SETS_FILE = os.path.join(ROOT, 'content', 'fallback-sets.json')
 DEFAULT = ['giza-street.jpg', 'parliament-of-egypt.jpg', 'city-traffic.jpg',
            'nile-cairo.jpg', 'belgrade-city.jpg']
 
-# سقفان: ضيّق لما المجموعة تكفي الكروت، وواسع لما ما تكفيش (main 20/12 03:08)
+# الرئيسية: كل صورة مرة واحدة في الصفحة، ولو المجموعة خلصت الكارت يطلع بلا صورة
+# (main 21/12 03:29 — «ممنوع نفس الصورة تتكرر جوه نفس البلوك أو في كرتين متجاورين»).
+# باقي الصفحات: سقفان زي ما كانوا، ومعاهم منع التكرار المتجاور.
+CAP_FRONT = 1
 CAP_TIGHT = 2
 CAP_WIDE = 4
 
@@ -80,17 +83,18 @@ class Picker(object):
     """موزّع صور القسم: مؤشر بيلف على مجموعة القسم بالترتيب، وما يكررش آخر صورة،
     وما يتجاوزش السقف. العدّاد على مستوى الصفحة، والمؤشر على مستوى القسم."""
 
-    def __init__(self, pool, used):
+    def __init__(self, pool, used, caps=(CAP_TIGHT, CAP_WIDE)):
         self.pool = list(pool)
         self.used = used
         self.pos = 0
         self.last = None
+        self.caps = caps
 
     def take(self):
         n = len(self.pool)
         if not n:
             return None
-        for cap in (CAP_TIGHT, CAP_WIDE):
+        for cap in self.caps:
             for k in range(n):
                 cand = self.pool[(self.pos + k) % n]
                 if cand == self.last:
@@ -104,7 +108,7 @@ class Picker(object):
         return None
 
 
-def _clean_part(html, sec, sets, default, union, used, pickers):
+def _clean_part(html, sec, sets, default, union, used, pickers, caps=(CAP_TIGHT, CAP_WIDE)):
     first = sets.get(sec) or default
     # ممنوع سحب صورة من مجموعة قسم تاني (main 19/12 20:40):
     # صورة مصرية على خبر صيني أسوأ من كارت بلا صورة. بعد ما مجموعة القسم تخلص،
@@ -116,7 +120,7 @@ def _clean_part(html, sec, sets, default, union, used, pickers):
     def _picker(eg_ok):
         k = (key, eg_ok)
         if k not in pickers:
-            pickers[k] = Picker(pool if eg_ok else pool_intl, used)
+            pickers[k] = Picker(pool if eg_ok else pool_intl, used, caps)
         p = pickers[k]
         p.pool = pool if eg_ok else pool_intl
         return p
@@ -150,13 +154,13 @@ def _clean_part(html, sec, sets, default, union, used, pickers):
     return html
 
 
-def clean(html, sec, sets, default, union):
+def clean(html, sec, sets, default, union, caps=(CAP_TIGHT, CAP_WIDE)):
     # العدّاد على مستوى الصفحة كلها، مش البلوك (main 19/12 20:14)
     used = {}
     pickers = {}
     out = []
     for part, psec in _segments(html):
-        out.append(_clean_part(part, psec or sec, sets, default, union, used, pickers))
+        out.append(_clean_part(part, psec or sec, sets, default, union, used, pickers, caps))
     return ''.join(out)
 
 
@@ -183,7 +187,8 @@ def main(root='docs'):
                 continue
             if '/assets/fallback/' not in t:
                 continue
-            t2 = clean(t, sec, sets, default, union)
+            _caps = (CAP_FRONT, CAP_FRONT) if rel == ['index.html'] else (CAP_TIGHT, CAP_WIDE)
+            t2 = clean(t, sec, sets, default, union, _caps)
             if t2 != t:
                 open(p, 'w', encoding='utf-8').write(t2)
                 changed += 1
