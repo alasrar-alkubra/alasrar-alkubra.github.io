@@ -88,6 +88,7 @@ jobs:
     timeout-minutes: 20
     outputs:
       changed: ${{ steps.diff.outputs.changed }}
+      force_deploy: ${{ steps.sitemap.outputs.force }}
     steps:
       # البناء يبدأ من main الحالية، لا من SHA التشغيل. تشغيل كان مستنيًا في الطابور
       # (أو مجدول اتأخر) كان يفتح نسخة قديمة، والبوش بعدها يترفض بـnon-fast-forward
@@ -515,7 +516,7 @@ jobs:
             git config user.name "alasrar-wire-bot"
             git config user.email "actions@users.noreply.github.com"
             git rm --cached -q --ignore-unmatch content/6-archive.json || true
-            git add -- content/archive content/images.json content/editorial-state.json content/wire-recent.json
+            git add -- content/archive content/images.json content/editorial-state.json content/wire-recent.json content/site-404.json
             git commit -m "archive: keep story pages" -- content/archive content/images.json content/editorial-state.json content/wire-recent.json || true
             ok=0
             for i in 1 2 3; do
@@ -527,7 +528,7 @@ jobs:
               # وgit بيرفض: fatal: Cannot do a soft reset in the middle of a merge (exit 128).
               # بنعمل commit للدمج ونعيد المحاولة في البوش بدل كده.
               git rm --cached -q --ignore-unmatch content/6-archive.json || true
-            git add -- content/archive content/images.json content/editorial-state.json content/wire-recent.json
+            git add -- content/archive content/images.json content/editorial-state.json content/wire-recent.json content/site-404.json
               if git diff --cached --quiet; then ok=1; break; fi
               git commit -m "archive: keep story pages" -- content/archive content/images.json content/editorial-state.json content/wire-recent.json || true
               sleep 3
@@ -599,6 +600,60 @@ jobs:
           with open(sys.argv[1], "a") as fh:
               fh.write("changed=" + changed + "\n")
           PY
+      # حارس الصفحات الناقصة (main 21/12 10:08): صفحة بتتكتب في docs وتتكومّيت لكن
+      # النشر بيتخطى (البوابة بتقارن الواير مش الموقع) فتفضل ٤٠٤. عيّنة ٢٥ رابط من
+      # السايت ماب: أي واحد مش ٢٠٠ = نشر قسري في نفس التشغيلة + سطر في content/site-404.json.
+      - name: Sample the sitemap for missing pages
+        id: sitemap
+        continue-on-error: true
+        run: |
+          python3 - <<'PYSAMPLE'
+          import datetime, json, os, random, re, subprocess
+          out = os.environ['GITHUB_OUTPUT']
+          try:
+              sm = open('docs/sitemap.xml', encoding='utf-8').read()
+          except Exception as exc:
+              print('sitemap unreadable: %r' % (exc,))
+              raise SystemExit(0)
+          locs = re.findall(r'<loc>([^<]+)</loc>', sm)
+          if not locs:
+              print('sitemap empty')
+              raise SystemExit(0)
+          random.seed()
+          sample = random.sample(locs, min(25, len(locs)))
+          missing = []
+          for u in sample:
+              try:
+                  code = subprocess.run(['curl', '-s', '-o', '/dev/null', '-w', '%{http_code}',
+                                         '--max-time', '15', u],
+                                        capture_output=True, text=True, timeout=25).stdout.strip()
+              except Exception:
+                  code = '000'
+              if code != '200':
+                  missing.append(u)
+          print('sitemap sample: %d links, %d not 200' % (len(sample), len(missing)))
+          for u in missing[:10]:
+              print('  MISSING %s' % u)
+          day = datetime.datetime.now(
+              datetime.timezone(datetime.timedelta(hours=2))).strftime('%Y-%m-%d')
+          try:
+              hist = json.load(open('content/site-404.json', encoding='utf-8'))
+          except Exception:
+              hist = {}
+          rec = hist.get(day) or {'runs': 0, 'runs_with_404': 0, 'missing': []}
+          rec['runs'] = rec.get('runs', 0) + 1
+          if missing:
+              rec['runs_with_404'] = rec.get('runs_with_404', 0) + 1
+              rec['missing'] = sorted(set((rec.get('missing') or []) + missing))[:50]
+          hist[day] = rec
+          try:
+              json.dump(hist, open('content/site-404.json', 'w', encoding='utf-8'), ensure_ascii=False)
+          except Exception as exc:
+              print('site-404 log not saved: %r' % (exc,))
+          with open(out, 'a') as fh:
+              fh.write('force=%s\n' % ('true' if missing else 'false'))
+          PYSAMPLE
+
       - uses: actions/configure-pages@v5
         if: steps.diff.outputs.changed == 'true'
       - uses: actions/upload-pages-artifact@v3
@@ -607,7 +662,7 @@ jobs:
           path: docs
   deploy:
     needs: build
-    if: needs.build.outputs.changed == 'true'
+    if: needs.build.outputs.changed == 'true' || needs.build.outputs.force_deploy == 'true'
     runs-on: ubuntu-latest
     # Only deploys serialize. A stuck deploy blocks the next deploy, never a build.
     concurrency:
