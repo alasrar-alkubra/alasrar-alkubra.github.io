@@ -349,6 +349,100 @@ def first_sentence(text, limit=210):
     return cut.strip()
 
 
+# ===== فك إعادة توجيه جوجل نيوز (main 21/12 09:20) =====
+# ١٠٠ من ٢٩٢ صف على الواير كان رابطها news.google.com/rss/... — مش صفحة ناشرة،
+# فالصف مش قابل للفتح وصورته مش قابلة للسحب. هنا بنفك الرابط وقت السحب ونخزّن
+# الرابط النهائي في الواير نفسه؛ ولو مش قابل للاستخراج نعلّم الصف unresolved.
+GN_CACHE = os.path.join(ROOT, 'content/url-resolve.json')
+
+
+def _gn_cache():
+    try:
+        with open(GN_CACHE, encoding='utf-8') as fh:
+            d = json.load(fh)
+        return d if isinstance(d, dict) else {}
+    except Exception:
+        return {}
+
+
+def _gn_save_cache(cache):
+    try:
+        tmp = GN_CACHE + '.tmp'
+        with open(tmp, 'w', encoding='utf-8') as fh:
+            json.dump(cache, fh, ensure_ascii=False)
+        os.replace(tmp, GN_CACHE)
+    except Exception as exc:
+        print('url-resolve cache not saved: %r' % (exc,), file=sys.stderr)
+
+
+def _gn_resolve_one(url):
+    import urllib.request as _u
+    ua = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+          '(KHTML, like Gecko) Chrome/120.0 Safari/537.36')
+
+    def _get(u, data=None, extra=None):
+        h = {'User-Agent': ua, 'Accept-Language': 'en-US,en;q=0.9'}
+        if extra:
+            h.update(extra)
+        return _u.urlopen(_u.Request(u, data=data, headers=h), timeout=20).read().decode('utf-8', 'replace')
+
+    m = re.search(r'/articles/([^?]+)', url)
+    if not m:
+        return None
+    aid = m.group(1)
+    page = _get(url)
+    ts = re.search(r'data-n-a-ts="(\d+)"', page)
+    sg = re.search(r'data-n-a-sg="([^"]+)"', page)
+    if not (ts and sg):
+        return None
+    inner = ["garturlreq",
+             [["X", "X", ["X", "X"], None, None, 1, 1, "US:en", None, 1,
+               None, None, None, None, None, 0, 1],
+              "X", "X", 1, [1, 1, 1], 1, 1, None, 0, 0, None, 0],
+             aid, int(ts.group(1)), sg.group(1)]
+    freq = [[["Fbv4je", json.dumps(inner)]]]
+    body = _get('https://news.google.com/_/DotsSplashUi/data/batchexecute',
+                data=('f.req=' + urllib.parse.quote(json.dumps(freq, separators=(',', ':')))).encode(),
+                extra={'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'})
+    try:
+        for row in json.loads(body.split('\n\n', 1)[-1]):
+            if isinstance(row, list) and len(row) > 2 and row[1] == 'Fbv4je':
+                payload = json.loads(row[2])
+                if isinstance(payload, list) and len(payload) > 1 and str(payload[1]).startswith('http'):
+                    return payload[1]
+    except Exception:
+        pass
+    for u2 in re.findall(r'https?://[^\s"\\\]]+', body):
+        if 'google' not in u2 and 'gstatic' not in u2:
+            return u2
+    return None
+
+
+def gn_resolve(links, budget=45):
+    """يفك روابط جوجل نيوز دفعة واحدة. يرجع {google_url: final_url or ''}."""
+    cache = _gn_cache()
+    uniq = list(dict.fromkeys([u for u in links if u and 'news.google.com/rss/articles' in u]))
+    out = {u: cache[u] for u in uniq if u in cache}
+    todo = [u for u in uniq if u not in cache]
+    if todo:
+        deadline = time.time() + budget
+        with ThreadPoolExecutor(max_workers=8) as ex:
+            futs = {ex.submit(_gn_resolve_one, u): u for u in todo[:200]}
+            for f in as_completed(futs):
+                u = futs[f]
+                if time.time() > deadline:
+                    continue
+                try:
+                    out[u] = f.result() or ''
+                except Exception:
+                    out[u] = ''
+                cache[u] = out[u]
+        _gn_save_cache(cache)
+    print('google-news links resolved: %d of %d (cache %d)' % (
+        sum(1 for v in out.values() if v), len(out), len(cache)), file=sys.stderr)
+    return out
+
+
 def wait_for_older_harvest():
     """Two harvests must never run at once: wait for any older refresh run to finish."""
     import urllib.request as _u
@@ -485,6 +579,19 @@ def live_wire(now):
                           'source_name': name, 'source_url': en['link'], 'dt': en['dt'],
                           'body': paras[:40], 'body_chars': len(full), 'sources': [],
                           'video_id': None, 'image': en.get('img') or ''})
+    _gn_links = [it['source_url'] for it in items if it.get('gn_unresolved')]
+    if _gn_links:
+        _gn_map = gn_resolve(_gn_links)
+        for _it in items:
+            if not _it.get('gn_unresolved'):
+                continue
+            _fin = _gn_map.get(_it['source_url']) or ''
+            if _fin:
+                _it['source_url'] = _fin
+                _it['gn_unresolved'] = False
+                _it['url_resolved'] = True
+        _left = sum(1 for _it in items if _it.get('gn_unresolved'))
+        print('google-news rows: %d unresolved of %d pulled' % (_left, len(_gn_links)), file=sys.stderr)
     print('feed contribution:', ', '.join('%s=%d' % kv for kv in sorted(contrib.items(), key=lambda kv: -kv[1])), file=sys.stderr)
     if FEED_FAILURES:
         print('feeds failed (will retry next run):',
