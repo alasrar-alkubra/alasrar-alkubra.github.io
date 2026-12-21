@@ -555,6 +555,11 @@ def _has_page(m):
 BIG_IDS = set()
 
 
+BIG_CLUBS = ('الأهلي', 'الزمالك', 'بيراميدز', 'المصري', 'الإسماعيلي', 'المنتخب',
+             'ريال مدريد', 'برشلونة', 'أرسنال', 'مانشستر سيتي', 'مانشستر يونايتد',
+             'ليفربول', 'بايرن', 'إنتر', 'ميلان')
+
+
 def _big(m):
     if str(m.get('status') or '').lower() != 'ft':
         return False
@@ -563,7 +568,7 @@ def _big(m):
         return False
     t = (m.get('home') or '') + ' ' + (m.get('away') or '')
     comp = m.get('comp') or ''
-    return ('الأهلي' in t or 'الزمالك' in t or 'المنتخب' in t or 'نهائي' in comp)
+    return any(c in t for c in BIG_CLUBS) or 'نهائي' in comp
 
 
 def pick_big(ms, n=10):
