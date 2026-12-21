@@ -5208,6 +5208,7 @@ def main():
     state['empty_body_refused'] = list(EMPTY_BODY)
     state['written_count'] = len(WRITTEN)
     _pub_keep = save_published_index(WRITTEN)
+    save_source_urls()
     save_first_seen(WRITTEN, NOW)
     # لوج المفاتيح الميتة بيتكتب في الآخر: البناء بيمسح docs في النص (rmtree) فكتابته
     # بدري كانت بتضيع (main 20/12 16:35).
