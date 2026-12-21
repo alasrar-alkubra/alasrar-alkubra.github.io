@@ -873,6 +873,28 @@ def render_all(root, dist, base, now=None):
     """يكتب /live/ و/live/<id>/ و/live/<id>/live.json تحت مجلد البناء."""
     now = now or datetime.datetime.now(TZ)
     doc = load(os.path.join(root, 'content/live.json'))
+    # تقارير الماتشات من ديسك الرياضة في ملف مستقل (main 21/12 14:20):
+    # live.json بيتولّد من الفيد، فأي حقل تحريري لازم يبقى بره الملف ده.
+    try:
+        _reps = load(os.path.join(root, 'content/match-reports.json'))
+        _rl = _reps.get('reports') if isinstance(_reps, dict) else _reps
+        _rmap = {}
+        for _r in (_rl or []):
+            _mid = str((_r or {}).get('match_id') or '').strip()
+            if _mid:
+                _rmap[_mid] = _r
+        for _m in (doc.get('matches') or []):
+            _r = _rmap.get(str(_m.get('id') or ''))
+            if not _r:
+                continue
+            if not str(_m.get('report') or '').strip():
+                _m['report'] = str(_r.get('report') or '').strip()
+            if not str(_m.get('story') or '').strip() and str(_r.get('story') or '').strip():
+                _m['story'] = str(_r.get('story') or '').strip()
+            if not (_m.get('scorers') or []) and (_r.get('scorers') or []):
+                _m['scorers'] = _r.get('scorers')
+    except Exception:
+        pass
     # المواعيد ١٧→٢٤: سحب fixtures.json تُضاف للعرض وحده (بلا صفحات ماتش جديدة)
     doc['matches'] = _merge_fixtures(root, doc.get('matches') or [], now)
     doc['matches'], _stale = _guard(doc['matches'], doc.get('updated'), now)
