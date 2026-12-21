@@ -717,10 +717,13 @@ finally:
             # سطر خريطة واحد بس في robots (main 20/12 18:03): الإعلان عن خريطتين مع بعض
             # بيلخبط Search Console. بنستبدل سطر /sitemap.xml بسطر الـindex — الملفين
             # الاتنين بيفضلوا موجودين ومخدومين، بس اللي بيتعلن واحد.
+            # خريطة واحدة بس في robots (main 21/12 10:33): سايت ماب واحد كبير
+            # (/sitemap.xml، ١٦٢٣ رابط) — الإعلان عن فهرس خرائط مع خريطة بيلخبط
+            # Search Console وبيخليها «تعذّر الجلب». الفهرس يفضل مخدوم لكن مش معلن.
+            _want = 'Sitemap: ' + _BASE + '/sitemap.xml'
             _idx = 'Sitemap: ' + _BASE + '/sitemap_index.xml'
-            _old = 'Sitemap: ' + _BASE + '/sitemap.xml'
-            if _idx not in _t:
-                _t = _t.replace(_old, _idx)
+            if _want not in _t:
+                _t = _t.replace(_idx, _want)
                 open(_r, 'w', encoding='utf-8').write(_t)
     # بوابة الصور (main 19/12 03:50): ممنوع أي صفحة تتنشر بمسار صورة مش موجود.
     try:
