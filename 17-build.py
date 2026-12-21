@@ -2569,14 +2569,25 @@ except (OSError, ValueError):
     _PHOTO_CAPTIONS = {}
 
 
-_MOUNIR_IMG = "/assets/news/rhyl-mhmd-mnyr-wzara-althqafa-tna-alkynj-bad-msyra-ghyrt-alaghnya-almsrya.jpg"
-_MOUNIR_CREDIT = "الصورة: Issam Barhoumi / ويكيميديا كومنز — CC BY-SA 3.0"
+# صور محمد منير الثلاث (main 21/12 12:15): كل واحدة بكريدتها بالحرف. القاعدة بتدوّر
+# عليهم بالتبادل عشان مفيش كارتين متجاورين بنفس الصورة، وأي صورة أصلية على assets/news
+# بتغلب القاعدة.
+_MOUNIR_IDX = [0]
+_MOUNIR_PREV = [None]
+_MOUNIR_IMGS = [
+    ("/assets/news/rhyl-mhmd-mnyr-wzara-althqafa-tna-alkynj-bad-msyra-ghyrt-alaghnya-almsrya.jpg",
+     "الصورة: Issam Barhoumi / ويكيميديا كومنز — CC BY-SA 3.0"),
+    ("/assets/news/mounir-2-euku.jpg", "الصورة: Euku / ويكيميديا كومنز — CC BY-SA 3.0"),
+    ("/assets/news/mounir-3-euku.jpg", "الصورة: Euku / ويكيميديا كومنز — CC BY-SA 3.0"),
+]
 
 
 def apply_source_photos(seq):
     """خريطة صور المصدر تُطبَّق عند نقطة الاستخدام: صفوف الطبعة تُنشأ بعد خطوة
     الصور، فكانت تخرج بلا صورة وتسقط على فريم القسم (18/12 18:43)."""
     _n = 0
+    _MOUNIR_IDX[0] = 0
+    _MOUNIR_PREV[0] = None
     for _it in seq:
         _p = SOURCE_PHOTOS.get((_it.get('slug') or '').strip())
         # قاعدة منير (main 21/12 12:11): أي خبر فيه «منير» في العنوان أو الوصف بياخد
@@ -2585,12 +2596,20 @@ def apply_source_photos(seq):
         if not _p:
             _txt = (_it.get('headline') or '') + ' ' + (_it.get('standfirst') or '')
             if 'منير' in _txt and not str(_it.get('image') or '').startswith('/assets/news/'):
-                _it['image'] = _MOUNIR_IMG
-                _it['thumb'] = _MOUNIR_IMG
+                _pick = _MOUNIR_IMGS[_MOUNIR_IDX[0] % len(_MOUNIR_IMGS)]
+                for _k in range(len(_MOUNIR_IMGS)):
+                    _c = _MOUNIR_IMGS[(_MOUNIR_IDX[0] + _k) % len(_MOUNIR_IMGS)]
+                    if _c[0] != _MOUNIR_PREV[0]:
+                        _pick = _c
+                        break
+                _MOUNIR_IDX[0] += 1
+                _MOUNIR_PREV[0] = _pick[0]
+                _it['image'] = _pick[0]
+                _it['thumb'] = _pick[0]
                 _it['img_local'] = True
                 _it['img_source_photo'] = True
                 _it['img_none'] = False
-                _it['img_credit'] = _MOUNIR_CREDIT
+                _it['img_credit'] = _pick[1]
                 _it['img_credit_url'] = ''
                 _it['img_alt'] = _it.get('headline') or ''
                 continue
