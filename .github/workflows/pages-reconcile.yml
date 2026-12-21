@@ -29,48 +29,54 @@ jobs:
         id: diff
         run: |
           python3 - "$GITHUB_OUTPUT" <<'PY'
-          import hashlib, os, subprocess, sys
+          import datetime, json, re, subprocess, sys
 
           LIVE = "https://alasrar-alkubra.github.io"
 
-          def fingerprint(root="docs"):
-              h = hashlib.md5()
-              for dirpath, dirnames, filenames in os.walk(root):
-                  dirnames.sort()
-                  for f in sorted(filenames):
-                      p = os.path.join(dirpath, f)
-                      rel = os.path.relpath(p, root)
-                      if rel == "build-fingerprint.txt":
-                          continue
-                      try:
-                          h.update(rel.encode())
-                          h.update(str(os.path.getsize(p)).encode())
-                          with open(p, "rb") as fh:
-                              h.update(hashlib.md5(fh.read()).digest())
-                      except OSError:
-                          continue
-              return h.hexdigest()
-
-          def live_fp():
+          def get(path):
               try:
-                  r = subprocess.run(
-                      ["curl", "-fsS", "--max-time", "25", LIVE + "/build-fingerprint.txt"],
-                      capture_output=True, text=True, timeout=40)
-                  if r.returncode == 0:
-                      return r.stdout.strip()
+                  r = subprocess.run(["curl", "-fsS", "--max-time", "25", LIVE + path],
+                                     capture_output=True, text=True, timeout=40)
+                  return r.stdout if r.returncode == 0 else ""
               except Exception:
-                  pass
-              return ""
+                  return ""
 
-          new = fingerprint()
-          with open("docs/build-fingerprint.txt", "w") as fh:
-              fh.write(new + "\n")
-          old = live_fp()
-          print("repo=" + new + " live=" + (old or "<unreadable>"))
-          if old and old == new:
-              changed = "false"
-          else:
-              changed = "true"
+          def pages(html):
+              return len(re.findall(r"<loc>", html))
+
+          def load(text):
+              try:
+                  return json.loads(text)
+              except Exception:
+                  return {}
+
+          try:
+              built = load(open("docs/wire-state.json", encoding="utf-8").read())
+          except Exception:
+              built = {}
+          live = load(get("/wire-state.json"))
+          try:
+              bp = pages(open("docs/sitemap.xml", encoding="utf-8").read())
+          except Exception:
+              bp = 0
+          lp = pages(get("/sitemap.xml"))
+          STALE = False
+          stale = False
+          if STALE:
+              try:
+                  t = datetime.datetime.strptime(live.get("built_at", ""), "%Y-%m-%dT%H:%M%z")
+                  age = (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds()
+                  stale = age > 1800
+              except Exception:
+                  stale = True
+          same = (built.get("hash") and built.get("hash") == live.get("hash")
+                  and built.get("items") == live.get("items") and bp == lp and not stale)
+          print("built hash=%s items=%s pages=%s | live hash=%s items=%s pages=%s stale=%s"
+                % (built.get("hash"), built.get("items"), bp,
+                   live.get("hash"), live.get("items"), lp, stale))
+          changed = "false" if same else "true"
+          if not live:
+              print("::warning::live state unreadable; publishing anyway (fail-open)")
           with open(sys.argv[1], "a") as fh:
               fh.write("changed=" + changed + "\n")
           PY
