@@ -1,30 +1,6 @@
 {
- "applied": [
-  {
-   "payload": "today4-3-2026-12-21.json",
-   "files": [
-    "assets/news/atfaq-byn-bghdad-warbyl-ala-tamyn-alhdwd-db5c.jpg"
-   ],
-   "already": [],
-   "frames": 0
-  },
-  {
-   "payload": "today4-4-2026-12-21.json",
-   "files": [
-    "assets/news/ayznkwt-ytwad-bad-mzahrat-damya-ddh-e390.jpg"
-   ],
-   "already": [],
-   "frames": 0
-  }
- ],
- "failed": [
-  {
-   "payload": "today4-1-2026-12-21.json",
-   "error": "older payload refused for: assets/news/md-altqdym-bmbadra-alsmaaat-altbya-llatfal-fy-qna-hta-dysmbr-5b7e.jpg",
-   "fails": 3,
-   "stale": true
-  }
- ],
+ "applied": [],
+ "failed": [],
  "pruned": [],
  "pending_after": [
   "today4-1-2026-12-21.json"
