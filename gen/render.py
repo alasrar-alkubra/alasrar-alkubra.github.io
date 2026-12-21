@@ -1001,9 +1001,17 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
         else:
             cred = e(cred) if cred else ''
         capt = ' · '.join(x for x in ((e(cap) if cap else ''), cred) if x)
+        # alt لصورة الخبر = عنوان الخبر (main 21/12 05:35): «رسم توضيحي» على صورة حقيقية
+        # غلط للسيو والوصول. الكريدت بيفضل في الكابشن.
+        _alt = plain(it.get('img_alt')) or ''
+        if not _alt or _alt == 'رسم توضيحي':
+            _hl = plain(it.get('headline')) or ''
+            _alt = (_hl[:110].rstrip() if _hl else '')
+        if not _alt:
+            _alt = plain(it.get('img_caption')) or 'صورة الخبر'
         out.append('<figure class="pfig"><img src="%s" alt="%s" width="728" height="410" loading="eager" '
                    'referrerpolicy="no-referrer"><figcaption class="pfig-cap"><span class="pfig-cat">%s</span>'
-                   '%s</figcaption></figure>' % (e(it.get('page_image') or it['image']), e(cap or 'رسم توضيحي'), e(sec), capt))
+                   '%s</figcaption></figure>' % (e(it.get('page_image') or it['image']), e(_alt), e(sec), capt))
     out.append('<div class="pbyline">'
                '<span class="pby-a">%sهيئة تحرير الأسرار</span>'
                '<span class="pby-d">%s</span>'
