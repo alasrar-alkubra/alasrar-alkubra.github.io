@@ -32,7 +32,7 @@
     "world-city-skyline-eu",
     "world-globe"
    ],
-   "note": "world-un-geneva للأمم المتحدة والمنظمات الدولية بس."
+   "note": "world-un-geneva للأمم المتحدة والمنظمات الدولية بس؛ ومفيش مدينة أجنبية على خبر مصري."
   },
   "عربي": {
    "library": "arab",
@@ -48,7 +48,8 @@
     "arab-beirut-minarets",
     "arab-tunis-clocktower",
     "arab-riyadh-plaza"
-   ]
+   ],
+   "note": "إطار المدينة لازم يطابق بلد الخبر. اليمن/سوريا/العراق/فلسطين ← world-map-ar أو world-flags-row، مش مدينة عربية تانية (ديسك الصور 21/12)."
   },
   "مصر": {
    "library": "egypt",
@@ -132,11 +133,12 @@
   "تكنولوجيا": {
    "library": "world",
    "frames": [
-    "econ-numbers-screen",
-    "world-globe",
-    "world-city-skyline-eu"
+    "tech-code",
+    "tech-servers",
+    "tech-circuitboard",
+    "tech-hardware"
    ],
-   "note": "مفيش إطار تكنولوجيا في المكتبة؛ econ-numbers-screen مؤقتًا لحد ما الديسك يبعت إطارات سيرفرات/داتا سنتر."
+   "note": "إطارات صامتة بدون كريدت بالترتيب (main 21/12 13:57). ممنوع tech-rack-1/tech-rack-2 لأن ترخيصهم يلزم كريدت."
   },
   "تاريخ وجغرافيا": {
    "frames": [
