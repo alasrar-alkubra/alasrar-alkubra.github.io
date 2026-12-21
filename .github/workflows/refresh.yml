@@ -27,6 +27,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  actions: read
 # تشغيل واحد للـworkflow كله في المرة: كوميتات من أكتر من مصدر على نفس الملفات
 # هي اللي عملت تعارض جيت في wire-state.json (16/12). التصفيح هنا يمنع التكرار.
 concurrency:
@@ -35,7 +36,46 @@ concurrency:
 # Concurrency lives on the deploy job, not the whole workflow: a slow or wedged
 # Pages deploy must not hold up builds or swallow scheduled fires.
 jobs:
+  # طابور البناء (main 21/12 09:00): كرون كل ٥ دقايق وبناء ٤–٥ دقايق = طابور بيكبر،
+  # والتشغيلة القديمة كانت بتستنى وتنفّذ بعد ٧٠ دقيقة فتنشر حالة قديمة. القاعدة:
+  # لو فيه تشغيلة أحدث منها، دي تتخطى فورًا — الطابور ما يعدّيش تشغيلة معلّقة واحدة.
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      skip: ${{ steps.g.outputs.skip }}
+    steps:
+      - id: g
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PYGATE'
+          import json, os, urllib.request
+          repo = os.environ['GITHUB_REPOSITORY']
+          me = int(os.environ['GITHUB_RUN_ID'])
+          out = os.environ['GITHUB_OUTPUT']
+          skip = 'false'
+          try:
+              req = urllib.request.Request(
+                  'https://api.github.com/repos/%s/actions/workflows/refresh.yml/runs?per_page=20' % repo,
+                  headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+                           'Accept': 'application/vnd.github+json'})
+              data = json.load(urllib.request.urlopen(req, timeout=20))
+              ids = [int(r['id']) for r in (data.get('workflow_runs') or [])]
+              newer = [i for i in ids if i > me]
+              if newer:
+                  skip = 'true'
+                  print('gate: newer run %d exists; run %d skips without building' % (max(newer), me))
+              else:
+                  print('gate: newest run, building')
+          except Exception as exc:
+              print('gate: API unreadable (%r); building anyway' % (exc,))
+          with open(out, 'a') as fh:
+              fh.write('skip=%s\n' % skip)
+          PYGATE
   build:
+    needs: gate
+    if: needs.gate.outputs.skip != 'true'
     # مجموعة واحدة لكل من يكتب على main: البناء هنا، وedswap، وinstall-files، والمرآة.
     # التصفيح على مستوى الـjob مش الـworkflow، عشان الجدولة ما تتلغاش لما الطابور يمتلئ.
     concurrency:
