@@ -2573,7 +2573,7 @@ except (OSError, ValueError):
 # صور محمد منير الثلاث (main 21/12 12:15): كل واحدة بكريدتها بالحرف. القاعدة بتدوّر
 # عليهم بالتبادل عشان مفيش كارتين متجاورين بنفس الصورة، وأي صورة أصلية على assets/news
 # بتغلب القاعدة.
-_MOUNIR_IDX = [1]  # نبدأ من الصورة التانية: الأولى محفوظة للخبر الأول (main 21/12 12:45)
+_MOUNIR_IDX = [0]
 _MOUNIR_PREV = [None]
 _MOUNIR_IMGS = [
     ("/assets/news/rhyl-mhmd-mnyr-wzara-althqafa-tna-alkynj-bad-msyra-ghyrt-alaghnya-almsrya.jpg",
@@ -4321,6 +4321,16 @@ def main():
             R.NAV = list(R.NAV) + [(_s, R.SECNAME.get(_s, _s))]
             _nav_slugs.add(_s)
             print('section added to the nav: %s' % _s, file=sys.stderr)
+    # قسم الفيديو (main 21/12 12:35): فيديوهات قناتنا من ملف واحد بسيط، مش من API وقت البناء.
+    try:
+        _vd = json.load(open(os.path.join(ROOT, 'content/videos.json'), encoding='utf-8'))
+        VIDEOS = [v for v in (_vd.get('videos') or []) if isinstance(v, dict) and v.get('id')]
+    except Exception as _ve:
+        VIDEOS = []
+        print('videos.json unreadable: %r' % (_ve,), file=sys.stderr)
+    if VIDEOS:
+        sections['video'] = VIDEOS
+
     _nav_drop = [s for s, _n in R.NAV if not sections.get(s)]
     if _nav_drop:
         R.NAV = [(s, n) for (s, n) in R.NAV if sections.get(s)]
@@ -4768,6 +4778,23 @@ def main():
     # الأقسام
     PER = 40
     for slug, name in R.NAV:
+        if slug == 'video':
+            _vh = ('<div class="section-head"><h1>فيديو</h1>'
+                   '<p class="sec-desc">فيديوهات الأسرار: تغطيات وشورتس من قناتنا على يوتيوب.</p></div>'
+                   '<div class="vgrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px">')
+            for _v in VIDEOS:
+                _vt = R.e(_v.get('title') or '')
+                _vu = 'https://www.youtube.com/watch?v=%s' % _v.get('id')
+                _vh += ('<article class="vcard" style="background:#fff;border:1px solid #e6e6e6;border-radius:10px;overflow:hidden">'
+                        '<a href="%s" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" alt="%s" width="480" height="360" loading="lazy" style="width:100%%;height:auto;display:block"></a>'
+                        '<div style="padding:10px 12px"><h3 style="margin:0 0 6px;font-size:15px;line-height:1.6"><a href="%s" target="_blank" rel="noopener">%s</a></h3>'
+                        '<time style="color:#777;font-size:12px">%s</time></div></article>'
+                        % (_vu, _v.get('id'), _vt, _vu, _vt, R.e(_v.get('published') or '')))
+            _vh += '</div>'
+            write('section/video/index.html',
+                  R.page('فيديو — ' + R.SITE['agency'], 'فيديوهات الأسرار على يوتيوب.',
+                         '/section/video/', _vh, NOW, sections, 'video'))
+            continue
         lst = egypt_items(shown) if slug == 'misr' else sections.get(slug, [])
         _ed = SECTION_LEAD_X.get(slug) or SECTION_LEAD.get(slug)
         if _ed is None:
