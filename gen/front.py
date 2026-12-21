@@ -241,20 +241,26 @@ def _ticker(items):
 
 
 def _lead(it, used):
+    dek = _dek(it)
+    dekh = ('<p class="f2-dek">%s</p>' % _R.e(dek)) if dek else ''
+    _txt = ('<div class="f2-big-t"><span class="f2-chip f2-chip--red">%s</span>'
+            '<h1><a href="/news/%s/">%s</a></h1>%s'
+            '<div class="f2-meta"><time datetime="%s">%s</time><span class="f2-dot">·</span>'
+            '<span>%s</span></div></div>'
+            % (_R.e(_R.secname(it)), it['slug'], _R.e(it['headline']), dekh,
+               _R.iso(it['dt']), _R.clock(it['dt']), _R.e(_R.day(it['dt']))))
+    # الهيرو خبر عنده صورة مصدر أصلية بس (main 21/12 08:09): الخبر اللي ملهوش صورة
+    # ياخد الكارت الكبير نصّي — عنوان وتعريف وساعة — مش صورة قسم بديلة في وش الصفحة.
+    _own = any(str(it.get(k) or '').startswith('/assets/news/')
+               for k in ('image', 'front_image', 'thumb'))
+    if not _own:
+        return '<article class="f2-big f2-big--text">%s</article>' % _txt
     src, gen = used.pick(it)
     cap = _cap(it, gen)
     caph = ('<figcaption class="f2-cap">%s</figcaption>' % _R.e(cap)) if cap else ''
-    dek = _dek(it)
-    dekh = ('<p class="f2-dek">%s</p>' % _R.e(dek)) if dek else ''
     return ('<article class="f2-big"><a class="f2-big-m" href="/news/%s/">'
-            '<figure>%s%s</figure></a>'
-            '<div class="f2-big-t"><span class="f2-chip f2-chip--red">%s</span>'
-            '<h1><a href="/news/%s/">%s</a></h1>%s'
-            '<div class="f2-meta"><time datetime="%s">%s</time><span class="f2-dot">·</span>'
-            '<span>%s</span></div></div></article>'
-            % (it['slug'], _img(src, '', 960, 540, eager=True), caph,
-               _R.e(_R.secname(it)), it['slug'], _R.e(it['headline']), dekh,
-               _R.iso(it['dt']), _R.clock(it['dt']), _R.e(_R.day(it['dt']))))
+            '<figure>%s%s</figure></a>%s</article>'
+            % (it['slug'], _img(src, '', 960, 540, eager=True), caph, _txt))
 
 
 def _six(items, used):
