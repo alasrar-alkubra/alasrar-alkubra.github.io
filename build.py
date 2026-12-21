@@ -378,11 +378,12 @@ _KEEP_NEW = ("    _cur0 = str(it.get('image') or '')\n"
              "    _keep = (_cur0.startswith('/assets/news/') or\n"
              "             (_cur0.startswith('/assets/fallback/') and _cur0.lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))))\n"
              "    if PHOTO_PICK is not None:\n        _exp = explain_for(it)\n        if _exp and not _keep:\n")
-_KEEP2_OLD = "        else:\n            it['image'] = None\n            it['img_caption'] = ''\n            it['img_credit'] = ''\n"
-_KEEP2_NEW = "        else:\n            if not _keep:\n                it['image'] = None\n                it['img_caption'] = ''\n                it['img_credit'] = ''\n"
-_KEEP_OK = _KEEP_OLD in _src and _KEEP2_OLD in _src
+# كل أنكور بيتطبق لوحده (main 21/12 09:00): الأنكور الميت كان بيمنع التاني إنه يشتغل
+# لأن الشرط كان «الاتنين موجودين». _KEEP2 اتشال — النص اللي كان بيستهدفه مش موجود
+# في 17-build.py الحالي، والحماية الباقية (_KEEP_OLD) شغالة لوحدها.
+_KEEP_OK = _KEEP_OLD in _src
 if _KEEP_OK:
-    _src = _src.replace(_KEEP_OLD, _KEEP_NEW, 1).replace(_KEEP2_OLD, _KEEP2_NEW, 1)
+    _src = _src.replace(_KEEP_OLD, _KEEP_NEW, 1)
     _sys.stderr.write('keep-photo patch: applied\n')
 else:
     _sys.stderr.write('keep-photo patch: anchor missing, skipped\n')
@@ -595,23 +596,8 @@ try:
 except Exception as _fe:
     _sys.stderr.write('front assignment read failed: %r\n' % (_fe,))
 
-# الواجهة: تعيين الطبعة الأحدث يغلب الأحدث-وقتًا (main 19/12 08:00)
-_FRONT_SEL_OLD = """    _fronts = [i for i in list(items) + list(older)
-               if 'front' in (i.get('ed_slots') or []) and not i.get('own')]
-    _front = max(_fronts, key=lambda x: x['dt']) if _fronts else None"""
-_FRONT_SEL_NEW = """    _fronts = [i for i in list(items) + list(older)
-               if 'front' in (i.get('ed_slots') or []) and not i.get('own')]
-    _front = max(_fronts, key=lambda x: x['dt']) if _fronts else None
-    _asg = globals().get('FRONT_ASSIGNED') or ''
-    if _asg:
-        _hit = [i for i in _fronts if (i.get('slug') or '') == _asg]
-        if _hit:
-            _front = _hit[0]"""
-if _FRONT_SEL_OLD in _src:
-    _src = _src.replace(_FRONT_SEL_OLD, _FRONT_SEL_NEW, 1)
-    _sys.stderr.write('front assignment patch: applied\n')
-else:
-    _sys.stderr.write('front assignment patch: anchor missing\n')
+# اختيار الفرونت بقى في 17-build.py نفسه: الصف بـfront_explicit يغلب، وبعده front_seq
+# (main 19/12 08:00). الباتش القديم (_FRONT_SEL) كان أنكوره ميت واتشال (main 21/12 09:00).
 
 # وقت النشر ما يتقدّمش أبدًا (main 19/12 08:23): الوقت المعروض = أول ظهور فعلي.
 # 1) خزّن أقدم وقت لكل سلاج مش أول واحد نصادفه.
