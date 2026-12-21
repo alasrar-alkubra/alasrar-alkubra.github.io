@@ -928,6 +928,23 @@ finally:
                 _by5[(_fx5.get('file') or '')] = _fx5
             # 1) صورة البديل من التوزيع المعتمد
             _an5 = _ASSIGN5.get(_slug5)
+            if not _an5:
+                # سلَغ جديد لسه مش في ملف التوزيع (main 21/12 08:05): ياخد الأقل استخدامًا
+                # من خريطة قسمه بدل ما يقع هو وكل خبر جديد على صورة البناء الافتراضية.
+                try:
+                    _mp5n = _j5.load(open('content/fallback-map.json', encoding='utf-8')).get('sections') or {}
+                except Exception:
+                    _mp5n = {}
+                _ar5n = {'misr': 'مصر', 'mohafazat': 'مصر', 'akhbar': 'أحدث الأخبار', 'alami': 'عالمي',
+                         'siyasa': 'سياسة', 'arabi': 'عربي', 'iqtisad': 'اقتصاد', 'riyada': 'رياضة',
+                         'taleem': 'تعليم', 'seha': 'صحة', 'hawadeth': 'حوادث', 'fan': 'فن',
+                         'teknologia': 'تكنولوجيا', 'sayarat': 'أحدث الأخبار'}.get(_sec5, 'أحدث الأخبار')
+                _fr5n = [f for f in (_mp5n.get(_ar5n) or {}).get('frames', [])
+                         if (_sec5 == 'misr' or not f.startswith('eg-')) and _fbexists5(f)]
+                if _fr5n:
+                    _md5n = _re5.search(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})', _t5)
+                    _day5n = _md5n.group(1) if _md5n else ''
+                    _an5 = min(_fr5n, key=lambda f: (_USED5.get((_day5n, f), 0), _fr5n.index(f)))
             if _an5:
                 _an5 = str(_an5)
                 if _an5.startswith('/'):
