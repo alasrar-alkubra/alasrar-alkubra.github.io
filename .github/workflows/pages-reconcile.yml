@@ -1,0 +1,98 @@
+name: pages-reconcile
+# ضمانة النشر (main 21/12 06:15: «النشر مايتخطاش أبدًا»).
+# لو البناء اتخطى (كوميت [skip ci]) أو تشغيلة اتلغت قبل الـdeploy، الموقع الحي
+# بيفضل على حالة قديمة — وصفحات منشورة بترجع ٤٠٤. الووركفلو ده مستقل تمامًا عن
+# البناء: كل ١٠ دقايق بياخد docs/ اللي على main وينشرها زي ما هي لو بصمتها
+# مختلفة عن اللي على الموقع الحي. مش بيبني حاجة، ومش بيتأثر بأي [skip ci].
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+# نفس مجموعة النشر بتاعة refresh: النشران بيتصافحوا، مايتزاحموش.
+concurrency:
+  group: refresh-pages-deploy
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment:
+      name: github-pages
+      url: ${{ steps.retry.outputs.page_url || steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare the repo build with the live site
+        id: diff
+        run: |
+          python3 - "$GITHUB_OUTPUT" <<'PY'
+          import hashlib, os, subprocess, sys
+
+          LIVE = "https://alasrar-alkubra.github.io"
+
+          def fingerprint(root="docs"):
+              h = hashlib.md5()
+              for dirpath, dirnames, filenames in os.walk(root):
+                  dirnames.sort()
+                  for f in sorted(filenames):
+                      p = os.path.join(dirpath, f)
+                      rel = os.path.relpath(p, root)
+                      if rel == "build-fingerprint.txt":
+                          continue
+                      try:
+                          h.update(rel.encode())
+                          h.update(str(os.path.getsize(p)).encode())
+                          with open(p, "rb") as fh:
+                              h.update(hashlib.md5(fh.read()).digest())
+                      except OSError:
+                          continue
+              return h.hexdigest()
+
+          def live_fp():
+              try:
+                  r = subprocess.run(
+                      ["curl", "-fsS", "--max-time", "25", LIVE + "/build-fingerprint.txt"],
+                      capture_output=True, text=True, timeout=40)
+                  if r.returncode == 0:
+                      return r.stdout.strip()
+              except Exception:
+                  pass
+              return ""
+
+          new = fingerprint()
+          with open("docs/build-fingerprint.txt", "w") as fh:
+              fh.write(new + "\n")
+          old = live_fp()
+          print("repo=" + new + " live=" + (old or "<unreadable>"))
+          if old and old == new:
+              changed = "false"
+          else:
+              changed = "true"
+          with open(sys.argv[1], "a") as fh:
+              fh.write("changed=" + changed + "\n")
+          PY
+      - uses: actions/configure-pages@v5
+        if: steps.diff.outputs.changed == 'true'
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.diff.outputs.changed == 'true'
+        with:
+          path: docs
+      - id: deployment
+        if: steps.diff.outputs.changed == 'true'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          timeout: 300000
+          error_count: 10
+      - name: Pause before retrying a refused Pages deploy
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 90
+      - id: retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        with:
+          timeout: 300000
+          error_count: 10
