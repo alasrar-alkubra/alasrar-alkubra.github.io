@@ -1106,6 +1106,14 @@ try:
     except OSError:
         pass
 
+    # البديل هنا برضه من خريطة السكشن (main 21/12 06:54): ممنوع صورة واحدة لكل الكروت.
+    def _fb_alt(_flat, _key):
+        try:
+            _sec = 'arabi' if 'عربي' in _flat else 'akhbar'
+            return _R.fb_for(_sec, 'egfix-' + str(_key), '') or 'world-globe'
+        except Exception:
+            return 'world-globe'
+
     # ===== فحص إجباري (main 20/12 09:05 و09:08) =====
     # كارت غير مصري بفريم مصري — معروض أو في onerror — يفشل البناء. الـonerror
     # كان بيحوّل خبر هرمز لصورة إسكندرية أول ما صورة المصدر تفشل.
@@ -1121,8 +1129,7 @@ try:
                                          'سوهاج', 'المنيا', 'بورسعيد', 'دمياط', 'البحيرة', 'كفر الشيخ',
                                          'الإسماعيلية', 'بني سويف', 'شبين', 'بلبيس', 'الخصوص', 'منشأة ناصر')):
             continue
-        _rep4 = ('/assets/fallback/neutral-arab-amman.jpg' if 'عربي' in _flat4
-                 else '/assets/fallback/neutral-world-airport-terminal.jpg')
+        _rep4 = '/assets/fallback/neutral-%s.jpg' % _fb_alt(_flat4, 'x%d' % _on_fixed)
         _a4b = _a4.replace(_m4.group(1), _rep4)
         _txt2 = _txt2.replace(_a4, _a4b, 1)
         _on_fixed += 1
@@ -1166,8 +1173,7 @@ try:
             _flat5 = _re2.sub(r'<[^>]+>', ' ', _a5)
             if any(_w5 in _flat5 for _w5 in _egwords):
                 continue
-            _rep5 = ('/assets/fallback/neutral-arab-amman.jpg' if 'عربي' in _flat5
-                     else '/assets/fallback/neutral-world-airport-terminal.jpg')
+            _rep5 = '/assets/fallback/neutral-%s.jpg' % _fb_alt(_flat5, 'y%d' % _fixed3)
             _parts3.append(_txt2[_pos3:_m6.start()])
             _parts3.append(_egre.sub(_rep5, _a5))
             _pos3 = _m6.end()
