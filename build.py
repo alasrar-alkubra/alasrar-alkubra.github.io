@@ -885,6 +885,14 @@ finally:
             _ASSIGN5 = _ad5.get('items') or {}
         except Exception:
             _ASSIGN5 = {}
+        # صور الديسك الحقيقية بتغلب التوزيع (main 21/12 21:58): الصف اللي ليه صورة في
+        # content/source-photos.json ممنوع التوزيع يستبدلها بفريم — كان بيشيل ٣٦ صورة حقيقية.
+        _DESK5 = set()
+        try:
+            _dk5 = _j5.load(open('content/source-photos.json', encoding='utf-8')).get('cards') or {}
+            _DESK5 = set(str(_k5s).strip() for _k5s, _v5s in _dk5.items() if (_v5s or {}).get('image'))
+        except Exception:
+            _DESK5 = set()
         _USED5 = {}
         _CAPDAYS5 = ('2026-12-18', '2026-12-19', '2026-12-20', '2026-12-21')
 
@@ -918,7 +926,7 @@ finally:
                 _by5[(_fx5.get('file') or '')] = _fx5
             # 1) صورة البديل من التوزيع المعتمد
             _an5 = _ASSIGN5.get(_slug5)
-            if _an5:
+            if _an5 and _slug5 not in _DESK5:
                 _an5 = str(_an5)
                 if _an5.startswith('/'):
                     _an5 = _an5.rsplit('neutral-', 1)[-1].rsplit('.', 1)[0]
@@ -995,7 +1003,7 @@ finally:
                 _ch5 = True
                 _nofig5 += 1
                 _lines5.append('no photo: added %s to /news/%s/' % (_src5, _slug5))
-            elif _f5 is not None and not _an5:
+            elif _f5 is not None and not _an5 and _slug5 not in _DESK5:
                 # لو الخبر له صورة من التوزيع المعتمد، السطر ده مايغيّرهاش.
                 _src5 = _f5.get('_src') or ('/assets/fallback/' + _f5['file'])
                 _old5 = None
