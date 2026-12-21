@@ -4890,7 +4890,6 @@ def main():
     # بدري كانت بتضيع (main 20/12 16:35).
     _report_dead_overrides(items, older)
     write_ed_source_log()
-    _unpublish_sweep()
     write_deleted_list()
     state['published_index'] = len(_pub_keep)
     # قاعدة دائمة: صفحة نُشرت تبقى. الطبعة تحدّد الواجهة والأقسام، والأرشيف يحدّد ما يوجد.
@@ -5418,6 +5417,9 @@ def main():
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=D.TZ)
         return dt.astimezone(D.TZ).isoformat(timespec='seconds')
+    # السحب في الآخر خالص: صفحات التحويلة بتتكتب بعده في مكان تاني من البناء،
+    # فالحذف بدري كان بيرجع الملف تاني (main 21/12 02:12)
+    _unpublish_sweep()
     # كل <loc> لازم يكون له ملف فعلي على القرص (main 21/12 00:45) — 404 ما يبقاش في السايت ماب
     def _has_file(_p):
         _rel = str(_p or '').strip('/')
