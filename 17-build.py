@@ -3705,6 +3705,27 @@ def record_deleted(path, reason=''):
         _DELETED_PAGES.append('%s | %s' % (_p, reason or 'deleted'))
 
 
+def _unpublish_sweep():
+    """السحب كان بيخفي الصف من القوائم بس ويسيب الصفحة حية (main 21/12 00:57).
+    بعد كتابة كل الصفحات: صفحة كل سلَغ مسحوب تتحذف من docs، أو تتحول لو الهدف مكتوب."""
+    import shutil as _sh
+    for _us in sorted(UNPUBLISH):
+        _dir = os.path.join(DIST, 'news', _us)
+        _tgt = str(UNPUBLISH_TARGETS.get(_us) or '').strip()
+        if _tgt:
+            _url = _tgt if _tgt.startswith('http') else BASE + '/' + _tgt.strip('/') + '/'
+            try:
+                os.makedirs(_dir, exist_ok=True)
+                with open(os.path.join(_dir, 'index.html'), 'w', encoding='utf-8') as _fh:
+                    _fh.write(redirect_page(_url))
+            except OSError as _exc:
+                print('unpublish redirect failed %s: %r' % (_us, _exc), file=sys.stderr)
+            continue
+        if os.path.isdir(_dir):
+            _sh.rmtree(_dir, ignore_errors=True)
+            record_deleted('news/%s' % _us, 'unpublish')
+
+
 def write_deleted_list():
     """يكتب docs/_deleted.txt: صفحات اتحذفت بقصد، سطر لكل واحدة."""
     _out = os.path.join(DIST, '_deleted.txt')
@@ -3801,6 +3822,10 @@ def main():
     load_rules()
     apply_editorial(items, older)
     _apply_pins_final(items, older)
+    # صف واحد لكل سلَغ بعد التحرير والتثبيت: الطبعة بتحط نفس السلَغ في خانة الواجهة
+    # وخانة القسم، فيطلع الخبر مرتين على الرئيسية (main 21/12 00:44)
+    items = _dedupe_by_slug(items)
+    older = _dedupe_by_slug(older)
     for it in items + older:
         _pubtime = _publication_time(it)
         it['published_at'] = iso(_pubtime) if _pubtime is not None else None
@@ -4865,6 +4890,7 @@ def main():
     # بدري كانت بتضيع (main 20/12 16:35).
     _report_dead_overrides(items, older)
     write_ed_source_log()
+    _unpublish_sweep()
     write_deleted_list()
     state['published_index'] = len(_pub_keep)
     # قاعدة دائمة: صفحة نُشرت تبقى. الطبعة تحدّد الواجهة والأقسام، والأرشيف يحدّد ما يوجد.
