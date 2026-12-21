@@ -5711,10 +5711,14 @@ def main():
                  for _m in (_lv.get('matches') or []) if _m.get('live') and _m.get('id')]
         # صفحات الماتشات الكبيرة /match/<id>/ في السايت ماب (main 21/12 13:58)
         try:
+            _gdir2 = os.path.join(ROOT, 'gen')
+            if _gdir2 not in sys.path:
+                sys.path.insert(0, _gdir2)
+            import live as _LIVEX
             urls += [('/match/%s/' % _m['id'], _newest_all, 'daily', '0.6')
-                     for _m in _LIVE.pick_big(_lv.get('matches') or [], 10) if _m.get('id')]
-        except Exception:
-            pass
+                     for _m in _LIVEX.pick_big(_lv.get('matches') or [], 10) if _m.get('id')]
+        except Exception as _exc2:
+            print('match sitemap failed: %r' % (_exc2,), file=sys.stderr)
     except Exception:
         pass
     urls += [('/section/%s/' % s, _sec_newest.get(s, _newest_all), 'hourly', '0.8') for s in sections]
