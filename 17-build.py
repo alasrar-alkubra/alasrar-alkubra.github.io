@@ -5709,6 +5709,12 @@ def main():
         _lv = _j.load(open(os.path.join(ROOT, 'content/live.json'), encoding='utf-8'))
         urls += [('/live/%s/' % _m['id'], _newest_all, 'hourly', '0.6')
                  for _m in (_lv.get('matches') or []) if _m.get('live') and _m.get('id')]
+        # صفحات الماتشات الكبيرة /match/<id>/ في السايت ماب (main 21/12 13:58)
+        try:
+            urls += [('/match/%s/' % _m['id'], _newest_all, 'daily', '0.6')
+                     for _m in _LIVE.pick_big(_lv.get('matches') or [], 10) if _m.get('id')]
+        except Exception:
+            pass
     except Exception:
         pass
     urls += [('/section/%s/' % s, _sec_newest.get(s, _newest_all), 'hourly', '0.8') for s in sections]
