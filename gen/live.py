@@ -340,16 +340,31 @@ def render_match(m, now, base, doc_updated='', canon=None):
             _rows.append('<li>%s</li>' % e(_t.strip()))
     if _rows:
         scblock = '<h2 class="lv-h2">الهدافين</h2><ul class="lv-scorers">%s</ul>' % ''.join(_rows)
+    # الملخص الرسمي: تحت التقرير، عنوان واضح، لودينج ليزي، ومتجاوب ١٠٠٪ (main 21/12 14:39)
+    _emb = m.get('embed') or {}
+    _vid = str((_emb or {}).get('video_id') or '').strip() if isinstance(_emb, dict) else ''
+    eblock = ''
+    if _vid:
+        _et = str(_emb.get('title') or 'الملخص الرسمي').strip()
+        _ch = str(_emb.get('channel') or '').strip()
+        eblock = ('<h2 class="lv-h2">الملخص الرسمي</h2>'
+                  '<div class="lv-video"><iframe src="https://www.youtube.com/embed/%s" title="%s" '
+                  'loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; '
+                  'encrypted-media; gyroscope; picture-in-picture; web-share" '
+                  'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'
+                  '<div class="lv-note">الملخص الرسمي من قناة %s.</div>') % (
+            e(_vid), e(_et), e(_ch or 'صاحب الحق'))
     # لينك خبر الماتش لو موجود على الموقع
     _slug = str(m.get('story') or m.get('news_slug') or '').strip()
     stblock = ('<a class="lv-tag" href="/news/%s/">الخبر الكامل عن الماتش</a>' % e(_slug)) if _slug else ''
     body = (
         '<a class="lv-tag" href="/live/">كل الماتشات</a>'
         + head + _pre + repblock + scblock
+        + eblock
         + ((('<h2 class="lv-title" style="font-size:17px">المتابعة النصية</h2>'
              '<div id="lv-tl">%s</div>') % _tl) if _tl_txt else '')
         # الملخص الرسمي تحت التايم لاين (main 22:50): النتيجة والتايم لاين أهم من الفيديو
-        + vblock + stblock
+        + ('' if eblock else vblock) + stblock
     )
     # التحديث الذاتي: الملف الصغير بيتقرا كل 20 ثانية، ولو الـupdated اتغير بنعيد الرسم
     js = """
@@ -894,6 +909,21 @@ def render_all(root, dist, base, now=None):
                 _m['story'] = str(_r.get('story') or '').strip()
             if not (_m.get('scorers') or []) and (_r.get('scorers') or []):
                 _m['scorers'] = _r.get('scorers')
+    except Exception:
+        pass
+    # الملخصات الرسمية القابلة للتضمين (main 21/12 14:39) — ملف مستقل برضه
+    try:
+        _embf = load(os.path.join(root, 'content/match-embeds.json'))
+        _el = _embf.get('embeds') if isinstance(_embf, dict) else _embf
+        _emap = {}
+        for _x in (_el or []):
+            _mid = str((_x or {}).get('match_id') or '').strip()
+            if _mid and str((_x or {}).get('video_id') or '').strip():
+                _emap[_mid] = _x
+        for _m in (doc.get('matches') or []):
+            _x = _emap.get(str(_m.get('id') or ''))
+            if _x and not _m.get('embed'):
+                _m['embed'] = _x
     except Exception:
         pass
     # المواعيد ١٧→٢٤: سحب fixtures.json تُضاف للعرض وحده (بلا صفحات ماتش جديدة)
