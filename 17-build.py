@@ -3255,8 +3255,18 @@ def save_recent(items):
                     file=sys.stderr)
         except Exception as _gnx:
             print('wire-recent google resolve skipped: %r' % (_gnx,), file=sys.stderr)
-        json.dump({'generated_at': iso(NOW), 'minutes': RECENT_MIN, 'items': rows},
-                  open(WIRE_RECENT, 'w', encoding='utf-8'), ensure_ascii=False)
+        _payload = {'generated_at': iso(NOW), 'minutes': RECENT_MIN, 'items': rows}
+        json.dump(_payload, open(WIRE_RECENT, 'w', encoding='utf-8'), ensure_ascii=False)
+        # نسخة على مسار النشر كمان (main 21/12 10:45): ملف الواير كان بيتجمّد لما كوميت
+        # الأرشيف يفشل. الكتابة في docs معناها إن الملف بيتنشر مع الموقع من غير ما
+        # يعتمد على أي كوميت — ومتاح على /wire-recent.json من نفس النطاق.
+        try:
+            _dw = os.path.join(ROOT, 'docs', 'wire-recent.json')
+            os.makedirs(os.path.dirname(_dw), exist_ok=True)
+            json.dump(_payload, open(_dw, 'w', encoding='utf-8'), ensure_ascii=False)
+        except Exception as _dwx:
+            print('wire-recent docs copy failed: %r' % (_dwx,), file=sys.stderr)
+        print('wire-recent wrote %d rows at %s' % (len(rows), iso(NOW)), file=sys.stderr)
     except Exception as exc:
         print('recent window save failed', exc, file=sys.stderr)
     return len(rows)
