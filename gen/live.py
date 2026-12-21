@@ -316,13 +316,39 @@ def render_match(m, now, base, doc_updated='', canon=None):
     _u = _dt(m.get('updated') or doc_updated)
     if _u:
         head += '<div class="lv-meta lv-stamp" id="lv-stamp">آخر تحديث %s · التوقيت بتوقيت القاهرة</div>' % _clock(_u)
+    # بلوك المتابعة يختفي خالص لو مفيش تحديثات (main 21/12 14:18): صفحة فاضية أسوأ من بلوك ناقص
+    _tl = _updates_html(m)
+    _tl_txt = re.sub(r'<[^>]+>', '', _tl).strip()
+    # مكان تقرير الماتش (٣-٤ أسطر من ديسك الرياضة) — بيتعرض لما يوصل في live.json
+    _rep = str(m.get('report') or '').strip()
+    repblock = ''.join('<p>%s</p>' % e(_l.strip()) for _l in _rep.split('\n') if _l.strip())
+    if repblock:
+        repblock = '<div class="lv-report">%s</div>' % repblock
+    # هدّافي الماتش لو متاحين
+    scblock = ''
+    _rows = []
+    for _s in (m.get('scorers') or []):
+        if isinstance(_s, dict):
+            _who = str(_s.get('player') or _s.get('name') or '').strip()
+            _min = str(_s.get('minute') or '').strip()
+            _tm = str(_s.get('team') or '').strip()
+            _t = (_tm + ': ' if _tm else '') + _who + (' ' + _min if _min else '')
+        else:
+            _t = str(_s)
+        if _t.strip():
+            _rows.append('<li>%s</li>' % e(_t.strip()))
+    if _rows:
+        scblock = '<h2 class="lv-h2">الهدافين</h2><ul class="lv-scorers">%s</ul>' % ''.join(_rows)
+    # لينك خبر الماتش لو موجود على الموقع
+    _slug = str(m.get('story') or m.get('news_slug') or '').strip()
+    stblock = ('<a class="lv-tag" href="/news/%s/">الخبر الكامل عن الماتش</a>' % e(_slug)) if _slug else ''
     body = (
         '<a class="lv-tag" href="/live/">كل الماتشات</a>'
-        + head + _pre
-        + '<h2 class="lv-title" style="font-size:17px">المتابعة النصية</h2>'
-        + '<div id="lv-tl">%s</div>' % _updates_html(m)
+        + head + _pre + repblock + scblock
+        + ((('<h2 class="lv-title" style="font-size:17px">المتابعة النصية</h2>'
+             '<div id="lv-tl">%s</div>') % _tl) if _tl_txt else '')
         # الملخص الرسمي تحت التايم لاين (main 22:50): النتيجة والتايم لاين أهم من الفيديو
-        + vblock
+        + vblock + stblock
     )
     # التحديث الذاتي: الملف الصغير بيتقرا كل 20 ثانية، ولو الـupdated اتغير بنعيد الرسم
     js = """
