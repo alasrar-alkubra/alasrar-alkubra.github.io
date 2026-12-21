@@ -4785,11 +4785,17 @@ def main():
             for _v in VIDEOS:
                 _vt = R.e(_v.get('title') or '')
                 _vu = 'https://www.youtube.com/watch?v=%s' % _v.get('id')
+                _vdate = str(_v.get('published') or '')
+                try:
+                    _vdd = datetime.date.fromisoformat(_vdate)
+                    _vdate = '%d %s' % (_vdd.day, D.MONTHS[_vdd.month - 1])
+                except Exception:
+                    pass
                 _vh += ('<article class="vcard" style="background:#fff;border:1px solid #e6e6e6;border-radius:10px;overflow:hidden">'
                         '<a href="%s" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" alt="%s" width="480" height="360" loading="lazy" style="width:100%%;height:auto;display:block"></a>'
                         '<div style="padding:10px 12px"><h3 style="margin:0 0 6px;font-size:15px;line-height:1.6"><a href="%s" target="_blank" rel="noopener">%s</a></h3>'
                         '<time style="color:#777;font-size:12px">%s</time></div></article>'
-                        % (_vu, _v.get('id'), _vt, _vu, _vt, R.e(_v.get('published') or '')))
+                        % (_vu, _v.get('id'), _vt, _vu, _vt, _vdate))
             _vh += '</div>'
             write('section/video/index.html',
                   R.page('فيديو — ' + R.SITE['agency'], 'فيديوهات الأسرار على يوتيوب.',
