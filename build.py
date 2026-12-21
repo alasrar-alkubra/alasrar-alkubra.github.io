@@ -898,6 +898,62 @@ finally:
         _USED5 = {}
         _CAPDAYS5 = ('2026-12-18', '2026-12-19', '2026-12-20', '2026-12-21')
 
+        # توزيع main المعتمد (21/12 07:00) + سقف ٣ في اليوم لأي صورة بديل.
+        _ASSIGN5 = {}
+        try:
+            _ad5 = _j5.load(open('content/fallback-assign.json', encoding='utf-8'))
+            _ASSIGN5 = _ad5.get('items') or {}
+        except Exception:
+            _ASSIGN5 = {}
+        _USED5 = {}
+        _CAPDAYS5 = ('2026-12-18', '2026-12-19', '2026-12-20', '2026-12-21')
+        _FORCE5 = {}
+        try:
+            _poolN5 = sorted(_f for _f in _o5.listdir(_o5.path.join('assets', 'fallback'))
+                             if _f.startswith('neutral-') and _f.endswith('.jpg'))
+        except OSError:
+            _poolN5 = []
+        _pre5 = []
+        for _r5, _d5, _fs5 in _o5.walk(_o5.path.join('docs', 'news')):
+            if 'index.html' not in _fs5:
+                continue
+            try:
+                _tt5 = open(_o5.path.join(_r5, 'index.html'), encoding='utf-8').read()
+            except OSError:
+                continue
+            _md5p = _re5.search(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})', _tt5)
+            _day5p = _md5p.group(1) if _md5p else ''
+            _fg5p = _re5.search(r'<figure class="pfig">[\s\S]*?</figure>', _tt5)
+            _src5p = ''
+            if _fg5p:
+                _mi5p = _re5.search(r'<img\b[^>]*?src="(/assets/fallback/[^"]+)"', _fg5p.group(0))
+                _src5p = _mi5p.group(1) if _mi5p else ''
+            _ms5p = _re5.search(r'class="pmore pmore--sec" href="/section/([a-z]+)/"', _tt5)
+            _pre5.append((_o5.path.basename(_r5), _day5p, _src5p, _ms5p.group(1) if _ms5p else ''))
+        _cnt5 = {}
+        for _x5a in _pre5:
+            if _x5a[2]:
+                _cnt5[(_x5a[1], _x5a[2])] = _cnt5.get((_x5a[1], _x5a[2]), 0) + 1
+        _seen5 = {}
+        for _x5a in _pre5:
+            _sl5, _dy5, _sr5, _sec5p = _x5a
+            if not _sr5 or _sl5 in _ASSIGN5 or _dy5 not in _CAPDAYS5:
+                continue
+            _seen5[(_dy5, _sr5)] = _seen5.get((_dy5, _sr5), 0) + 1
+            if _seen5[(_dy5, _sr5)] <= 3:
+                continue
+            _best5 = None
+            for _fn5p in _poolN5:
+                if _fn5p.startswith('neutral-eg-') and _sec5p != 'misr':
+                    continue
+                _p5p = '/assets/fallback/' + _fn5p
+                _c5p = _cnt5.get((_dy5, _p5p), 0)
+                if _best5 is None or _c5p < _best5[0]:
+                    _best5 = (_c5p, _p5p)
+            if _best5:
+                _FORCE5[_sl5] = _best5[1]
+                _cnt5[(_dy5, _best5[1])] = _cnt5.get((_dy5, _best5[1]), 0) + 1
+
         _lines5 = []
         _nofig5 = 0
         _recap5 = 0
@@ -918,19 +974,25 @@ finally:
             _by5 = {}
             for _fx5 in _fb5:
                 _by5[(_fx5.get('file') or '')] = _fx5
-            # 1) صورة البديل من التوزيع المعتمد
+            # 1) صورة البديل: التوزيع المعتمد، أو نقل الزائد عن السقف
             _an5 = _ASSIGN5.get(_slug5)
+            _ap5 = None
             if _an5:
                 _an5 = str(_an5)
                 if _an5.startswith('/'):
                     _an5 = _an5.rsplit('neutral-', 1)[-1].rsplit('.', 1)[0]
-                _ap5 = '/assets/fallback/neutral-%s.jpg' % _an5
+                _cand5 = '/assets/fallback/neutral-%s.jpg' % _an5
                 _md5 = _re5.search(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})', _t5)
                 _day5 = _md5.group(1) if _md5 else ''
                 _egok5 = (_sec5 == 'misr') or (not _an5.startswith('eg-'))
                 if (_egok5 and _o5.path.exists(_o5.path.join('assets', 'fallback', 'neutral-%s.jpg' % _an5))
                         and (_day5 not in _CAPDAYS5 or _USED5.get((_day5, _an5), 0) < 3)):
                     _USED5[(_day5, _an5)] = _USED5.get((_day5, _an5), 0) + 1
+                    _ap5 = _cand5
+            if _ap5 is None:
+                _ap5 = _FORCE5.get(_slug5)
+            if _ap5:
+                if True:
                     if _ap5 not in _t5:
                         _figm5 = _re5.search(r'<figure class="pfig">[\s\S]*?</figure>', _t5)
                         if _figm5:
