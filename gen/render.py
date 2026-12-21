@@ -911,9 +911,11 @@ def _fb_photo(it):
     # توزيع main الأول، والكود بيفرض القاعدتين عليه: سقف ٣ في اليوم، ومفيش eg- على
     # خبر مش مصري. اللي بيتجاوز القاعدة بينزل على التناوب من خريطة السكشن.
     _a = _fb_assign().get(str(slug or ''))
+    if isinstance(_a, dict):
+        _a = _a.get('onerror') or ''
     if _a:
-        _p = str(_a.get('onerror') or '')
-        _d = str(_a.get('date') or day)
+        _p = str(_a) if str(_a).startswith('/') else '/assets/fallback/neutral-%s.jpg' % str(_a)
+        _d = day
         _eg_ok = sec in ('misr', 'mohafazat')
         if _p.startswith('/assets/fallback/neutral-') and (_eg_ok or '/neutral-eg-' not in _p):
             _nm = _p.rsplit('neutral-', 1)[-1][:-4]
