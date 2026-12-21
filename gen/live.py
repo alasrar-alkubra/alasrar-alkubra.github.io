@@ -344,6 +344,14 @@ def render_match(m, now, base, doc_updated='', canon=None):
     _emb = m.get('embed') or {}
     _vid = str((_emb or {}).get('video_id') or '').strip() if isinstance(_emb, dict) else ''
     eblock = ''
+    if _vid and _emb.get('link_only'):
+        # صاحب الحق بيمنع التضمين على النطاق ده، فبنحط لينك للفيديو الرسمي بدل مشغل مكسور
+        _ch = str(_emb.get('channel') or '').strip()
+        _wu = str(_emb.get('watch_url') or '').strip()
+        eblock = ('<h2 class="lv-h2">الملخص الرسمي</h2>'
+                  '<p class="lv-link"><a href="%s" target="_blank" rel="noopener">شاهد الملخص الرسمي على يوتيوب</a>%s</p>') % (
+            e(_wu), (' — قناة ' + e(_ch)) if _ch else '')
+        _vid = ''
     if _vid:
         _et = str(_emb.get('title') or 'الملخص الرسمي').strip()
         _ch = str(_emb.get('channel') or '').strip()
