@@ -187,11 +187,20 @@ def clean(html, sec, sets, default, union, caps=(CAP_TIGHT, CAP_WIDE), st=None, 
     # بس على فيجور المقال، وباقي صور الصفحة (السايدبار) زي ما هي.
     _fig = None
     _fig_eg = True
+    _fig_sec = ''
     if article:
         _fm = re.search(r'<figure class="pfig">[\s\S]*?</figure>', html)
         if _fm:
             _fig = _fm.group(0)
-            _fig_eg = ctx_is_eg(html, _fm.start())
+            # القسم هو الحكم مش النص (main 21/12 10:23): خبر لبنان/فورد كان بياخد فريم
+            # مصري لأن كلمة «مصر» وردت في سياق الصفحة. قسم مش «مصر» ⇒ ممنوع فريم مصري.
+            _ms = re.search(r'class="pmore pmore--sec" href="/section/([a-z]+)/"', html)
+            _fig_sec = _ms.group(1) if _ms else ''
+            # العنوان هو الفيصل مش نص الصفحة كلها: «قنا» في عنوان خبر مصري في «أخبار»
+            # معناها الفريم المصري صح، وكلمة «مصر» في سايدبار خبر لبناني مش معناها حاجة.
+            _mh = re.search(r'<h1[^>]*>([\s\S]{0,300}?)</h1>', html)
+            _htxt = re.sub(r'<[^>]+>', ' ', _mh.group(1)) if _mh else ''
+            _fig_eg = (_fig_sec == 'misr') or any(w in _htxt for w in EG_WORDS)
             html = html[:_fm.start()] + '\x01PFIG\x01' + html[_fm.end():]
     out = []
     for part, psec in _segments(html):
@@ -200,8 +209,12 @@ def clean(html, sec, sets, default, union, caps=(CAP_TIGHT, CAP_WIDE), st=None, 
     if _fig is not None:
         _fimg = IMG_RE.search(_fig)
         if _fimg and is_eg_name(_fimg.group(1)) and not _fig_eg:
-            _intl = [f for f in default if not is_eg_name(f)] or list(default)
-            _fig = _fig.replace(_fimg.group(1), _intl[0], 1)
+            _pool = [f for f in (sets.get(_fig_sec) or default) if not is_eg_name(f)]
+            if not _pool:
+                _pool = [f for f in default if not is_eg_name(f)]
+            if not _pool:
+                _pool = list(default)
+            _fig = _fig.replace(_fimg.group(1), _pool[0], 1)
         res = res.replace('\x01PFIG\x01', _fig, 1)
     return res
 
