@@ -3705,28 +3705,6 @@ def record_deleted(path, reason=''):
         _DELETED_PAGES.append('%s | %s' % (_p, reason or 'deleted'))
 
 
-def _unpublish_sweep():
-    """السحب كان بيخفي الصف من القوائم بس ويسيب الصفحة حية (main 21/12 00:57).
-    بعد كتابة كل الصفحات: صفحة كل سلَغ مسحوب تتحذف من docs، أو تتحول لو الهدف مكتوب."""
-    import shutil as _sh
-    for _us in sorted(UNPUBLISH):
-        _dir = os.path.join(DIST, 'news', _us)
-        _tgt = str(UNPUBLISH_TARGETS.get(_us) or '').strip()
-        if _tgt:
-            _url = _tgt if _tgt.startswith('http') else BASE + '/' + _tgt.strip('/') + '/'
-            try:
-                os.makedirs(_dir, exist_ok=True)
-                with open(os.path.join(_dir, 'index.html'), 'w', encoding='utf-8') as _fh:
-                    _fh.write(redirect_page(_url))
-            except OSError as _exc:
-                print('unpublish redirect failed %s: %r' % (_us, _exc), file=sys.stderr)
-            continue
-        if os.path.isdir(_dir):
-            _sh.rmtree(_dir, ignore_errors=True)
-            # الصيغة اللي خطوة الاسترجاع في refresh.yml بتقارن بيها: news/<slug>/index.html (main 21/12 02:26)
-            record_deleted('news/%s/index.html' % _us, 'unpublish')
-
-
 def write_deleted_list():
     """يكتب docs/_deleted.txt: صفحات اتحذفت بقصد، سطر لكل واحدة."""
     _out = os.path.join(DIST, '_deleted.txt')
@@ -5418,9 +5396,22 @@ def main():
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=D.TZ)
         return dt.astimezone(D.TZ).isoformat(timespec='seconds')
-    # السحب في الآخر خالص: صفحات التحويلة بتتكتب بعده في مكان تاني من البناء،
-    # فالحذف بدري كان بيرجع الملف تاني (main 21/12 02:12)
-    _unpublish_sweep()
+    # السحب في الآخر خالص، والحذف نفسه بقى خطوة الووركفلو بس (main 21/12 02:33).
+    # اللي بيفضل هنا حاجتين الووركفلو مش بيعملهم: صفحات التحويل (الووركفلو بيتخطى
+    # أي صف فيه redirect_to)، وسطر السجل اللي خطوة الاسترجاع الأخيرة بتقارن بيه.
+    for _us in sorted(UNPUBLISH):
+        _tgt = str(UNPUBLISH_TARGETS.get(_us) or '').strip()
+        if _tgt:
+            _url = _tgt if _tgt.startswith('http') else BASE + '/' + _tgt.strip('/') + '/'
+            try:
+                _udir = os.path.join(DIST, 'news', _us)
+                os.makedirs(_udir, exist_ok=True)
+                with open(os.path.join(_udir, 'index.html'), 'w', encoding='utf-8') as _fh:
+                    _fh.write(redirect_page(_url))
+            except OSError as _exc:
+                print('unpublish redirect failed %s: %r' % (_us, _exc), file=sys.stderr)
+        else:
+            record_deleted('news/%s/index.html' % _us, 'unpublish')
     write_deleted_list()  # بعد الحذف: خطوة الاسترجاع في النشر بتحترم _deleted.txt (main 21/12 02:24)
     # كل <loc> لازم يكون له ملف فعلي على القرص (main 21/12 00:45) — 404 ما يبقاش في السايت ماب
     def _has_file(_p):
