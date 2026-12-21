@@ -886,6 +886,18 @@ finally:
                         _fb5.append(_f5)
             except Exception:
                 pass
+        # توزيع main المعتمد (21/12 07:00): كل سلَغ له صورة بديل محددة على سكشن الخبر.
+        # التمريرة دي بتفرضه على صفحة المقال المنشورة، بسقف ٣ في اليوم لـ١٨–٢١ ديسمبر،
+        # وممنوع فريم eg- على خبر مش مصري. الأرشيف (قبل ١٨) بالتناوب من غير سقف.
+        _ASSIGN5 = {}
+        try:
+            _ad5 = _j5.load(open('content/fallback-assign.json', encoding='utf-8'))
+            _ASSIGN5 = _ad5.get('items') or {}
+        except Exception:
+            _ASSIGN5 = {}
+        _USED5 = {}
+        _CAPDAYS5 = ('2026-12-18', '2026-12-19', '2026-12-20', '2026-12-21')
+
         _lines5 = []
         _nofig5 = 0
         _recap5 = 0
@@ -906,6 +918,35 @@ finally:
             _by5 = {}
             for _fx5 in _fb5:
                 _by5[(_fx5.get('file') or '')] = _fx5
+            # 1) صورة البديل من التوزيع المعتمد
+            _an5 = _ASSIGN5.get(_slug5)
+            if _an5:
+                _an5 = str(_an5)
+                if _an5.startswith('/'):
+                    _an5 = _an5.rsplit('neutral-', 1)[-1].rsplit('.', 1)[0]
+                _ap5 = '/assets/fallback/neutral-%s.jpg' % _an5
+                _md5 = _re5.search(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})', _t5)
+                _day5 = _md5.group(1) if _md5 else ''
+                _egok5 = (_sec5 == 'misr') or (not _an5.startswith('eg-'))
+                if (_egok5 and _o5.path.exists(_o5.path.join('assets', 'fallback', 'neutral-%s.jpg' % _an5))
+                        and (_day5 not in _CAPDAYS5 or _USED5.get((_day5, _an5), 0) < 3)):
+                    _USED5[(_day5, _an5)] = _USED5.get((_day5, _an5), 0) + 1
+                    if _ap5 not in _t5:
+                        _figm5 = _re5.search(r'<figure class="pfig">[\s\S]*?</figure>', _t5)
+                        if _figm5:
+                            _blk5 = _figm5.group(0)
+                            _blk5n = _re5.sub(r'(<img\b[^>]*?src=")[^"]*(")',
+                                              lambda _m5b: _m5b.group(1) + _ap5 + _m5b.group(2),
+                                              _blk5, count=1)
+                            _t5 = _t5.replace(_blk5, _blk5n, 1)
+                        elif 'class="pbyline"' in _t5:
+                            _t5 = _t5.replace('<div class="pbyline">',
+                                              '<figure class="pfig"><img src="%s" alt="صورة تعبيرية"'
+                                              ' width="728" height="410" loading="eager" referrerpolicy="no-referrer">'
+                                              '<figcaption class="pfig-cap">صورة تعبيرية</figcaption></figure>'
+                                              '<div class="pbyline">' % _ap5, 1)
+                        _ch5 = True
+                        _lines5.append('assign: %s on /news/%s/' % (_ap5, _slug5))
             if _sec5 == 'misr':
                 _pool5 = [c for c in _fb5 if (c.get('category') or '') == 'egypt']
             elif _sec5 == 'riyada':
@@ -918,7 +959,7 @@ finally:
             if _pool5:
                 _seed5 = sum(ord(_cx5) for _cx5 in _slug5)
                 _f5 = _pool5[_seed5 % len(_pool5)]
-            if _f5 is not None and '<figure' not in _t5 and 'class="pbyline"' in _t5:
+            if _f5 is not None and not _an5 and '<figure' not in _t5 and 'class="pbyline"' in _t5:
                 _src5 = _f5.get('_src') or ('/assets/fallback/' + _f5['file'])
                 _fig5 = ('<figure class="pfig"><img src="%s" alt="صورة تعبيرية"'
                          ' width="728" height="410" loading="eager" referrerpolicy="no-referrer">'
@@ -928,7 +969,8 @@ finally:
                 _ch5 = True
                 _nofig5 += 1
                 _lines5.append('no photo: added %s to /news/%s/' % (_src5, _slug5))
-            elif _f5 is not None:
+            elif _f5 is not None and not _an5:
+                # لو الخبر له صورة من التوزيع المعتمد، السطر ده مايغيّرهاش.
                 _src5 = _f5.get('_src') or ('/assets/fallback/' + _f5['file'])
                 _old5 = None
                 _old5src = ''
