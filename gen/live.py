@@ -555,26 +555,35 @@ def _has_page(m):
 BIG_IDS = set()
 
 
-BIG_CLUBS = ('الأهلي', 'الزمالك', 'بيراميدز', 'المصري', 'الإسماعيلي', 'المنتخب',
-             'ريال مدريد', 'برشلونة', 'أرسنال', 'مانشستر سيتي', 'مانشستر يونايتد',
-             'ليفربول', 'بايرن', 'إنتر', 'ميلان')
+BIG_EG = ('الأهلي', 'الزمالك', 'بيراميدز', 'المصري', 'الإسماعيلي', 'المنتخب')
+BIG_EU = ('ريال مدريد', 'برشلونة', 'أرسنال', 'مانشستر سيتي', 'مانشستر يونايتد',
+          'ليفربول', 'بايرن', 'إنتر', 'ميلان')
 
 
-def _big(m):
+def _big_tier(m):
+    # ترتيب الأهمية: ١ أندية مصرية، ٢ نهائي/سوبر، ٣ أندية أوروبا الكبيرة
     if str(m.get('status') or '').lower() != 'ft':
-        return False
+        return 0
     sc = m.get('score') or {}
     if sc.get('home') is None or sc.get('away') is None:
-        return False
+        return 0
     t = (m.get('home') or '') + ' ' + (m.get('away') or '')
     comp = m.get('comp') or ''
-    return any(c in t for c in BIG_CLUBS) or 'نهائي' in comp
+    if any(c in t for c in BIG_EG):
+        return 1
+    if 'نهائي' in comp or 'السوبر' in comp:
+        return 2
+    if any(c in t for c in BIG_EU):
+        return 3
+    return 0
 
 
 def pick_big(ms, n=10):
-    cands = [m for m in (ms or []) if _big(m) and m.get('id')]
-    cands.sort(key=lambda m: str(m.get('kickoff') or ''), reverse=True)
-    return cands[:n]
+    c = [(_big_tier(m), m) for m in (ms or [])]
+    c = [(t, m) for (t, m) in c if t and m.get('id')]
+    c.sort(key=lambda x: str(x[1].get('kickoff') or ''), reverse=True)
+    c.sort(key=lambda x: x[0])
+    return [m for (_, m) in c[:n]]
 
 
 def _row(m, now, linked):
