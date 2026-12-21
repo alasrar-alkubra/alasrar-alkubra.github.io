@@ -1250,6 +1250,30 @@ def _redirect_slugs():
     return out
 
 
+def save_source_urls():
+    """روابط المصادر لكل سلاج من صفوف الطبعة (main 21/12 20:50): tools/fetch_source_images.py
+    بيقرا content/source-urls.json، فبنكتبه هنا في كل بناء من غير ما نلمس سكربت الصور نفسه."""
+    try:
+        rows = []
+        seen = set()
+        for _e in (ED_MERGED.get('entries') or []):
+            _s = str(_e.get('slug') or '').strip()
+            _u = str(_e.get('source_url') or '').strip()
+            if _s and _u.startswith('http') and _s not in seen:
+                seen.add(_s)
+                rows.append({'slug': _s, 'source_url': _u})
+        if not rows:
+            return
+        _p = os.path.join(ROOT, 'content/source-urls.json')
+        with open(_p + '.tmp', 'w', encoding='utf-8') as fh:
+            json.dump({'generated_at': iso(NOW), 'count': len(rows), 'rows': rows},
+                      fh, ensure_ascii=False)
+        os.replace(_p + '.tmp', _p)
+        print('source urls: %d row(s) for the photo fetcher' % len(rows), file=sys.stderr)
+    except Exception as exc:
+        print('source urls save failed: %r' % (exc,), file=sys.stderr)
+
+
 def save_published_index(written):
     """نضيف ما كُتب في هذا البناء ونحتفظ بكل ما نُشر قبلًا، ونستثني المسحوب والتحويل."""
     try:
