@@ -1189,3 +1189,47 @@ try:
         _sys.stderr.write('front egyptian-frame guard: %d card(s) swept to neutral (build continues)\n' % _fixed3)
 except Exception as _e2b:
     _sys.stderr.write('front egyptian-frame fix skipped: %r\n' % (_e2b,))
+
+# main 21/12 03:29: ممنوع نفس الصورة تتكرر في صفحة واحدة. التكرار التاني بيتشال خالص
+# والكارت يطلع نص بس — أنضف من صورتين زي بعض على كروت متجاورة.
+try:
+    import re as _re7, os as _os7
+    _KEEP7 = ('logo', 'icon', 'avatar', '/assets/10-', 'ytimg', 'youtube')
+    _cnt7 = {'n': 0, 'cards': 0}
+    # الرئيسية بس: صفحات الأقسام بتحط صورة القسم نفسها على كل كروتها، فالتطبيق عليها
+    # بيسيب ٣٠-٣٨ كارت من ٤٠ بلا صورة — ده تخريب مش تنضيف.
+    for _root7, _dirs7, _files7 in [('docs', [], ['index.html'])]:
+        for _fn7 in sorted(_files7):
+            _p7 = _os7.path.join(_root7, _fn7)
+            try:
+                _t7 = open(_p7, encoding='utf-8').read()
+            except Exception:
+                continue
+            _seen7 = set()
+
+            def _strip7(_m7):
+                _tag = _m7.group(0)
+                _src = _m7.group(1).split('?')[0].strip()
+                if not _src or any(_k in _src for _k in _KEEP7):
+                    return _tag
+                if _src in _seen7:
+                    _cnt7['n'] += 1
+                    return ''
+                _seen7.add(_src)
+                return _tag
+
+            _t7b = _re7.sub(r'<img\b[^>]*?src="([^"]+)"[^>]*>', _strip7, _t7)
+            if _t7b != _t7:
+                _before7 = _t7b
+                _t7b = _re7.sub(r'<span class="(?:f2-card-m|f2-th|f2-vth|cell-thumb[^"]*)">\s*</span>', '', _t7b)
+                _t7b = _re7.sub(r'<figure class="pfig">(?:(?!</figure>)[\s\S])*?</figure>', '', _t7b)
+                if _t7b != _before7:
+                    _cnt7['cards'] += 1
+                try:
+                    open(_p7, 'w', encoding='utf-8').write(_t7b)
+                except OSError:
+                    pass
+    _sys.stderr.write('dup image pass: %d repeated image(s) removed, %d card(s) became text-only\n'
+                      % (_cnt7['n'], _cnt7['cards']))
+except Exception as _e7:
+    _sys.stderr.write('dup image pass skipped: %r\n' % (_e7,))
