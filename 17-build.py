@@ -1965,8 +1965,49 @@ def _mark_frame(used, frame):
         used.add(fid)
 
 
+FB_ASSIGN_PATH = os.path.join(ROOT, 'content', 'fallback-assign.json')
+_FB_ASSIGN = {'m': None}
+
+
+def _fb_assign_map():
+    if _FB_ASSIGN['m'] is None:
+        try:
+            with open(FB_ASSIGN_PATH, encoding='utf-8') as _fh:
+                _FB_ASSIGN['m'] = (json.load(_fh) or {}).get('items') or {}
+        except Exception:
+            _FB_ASSIGN['m'] = {}
+    return _FB_ASSIGN['m']
+
+
+def assign_pick(it):
+    """توزيع main المعتمد (21/12 07:00): صورة البديل لكل سلَغ من خريطة السكشن."""
+    _slug = str((it or {}).get('slug') or '')
+    if not _slug:
+        return None
+    _m = _fb_assign_map()
+    _name = _m.get(_slug)
+    if not _name:
+        return None
+    _name = str(_name)
+    if _name.startswith('/'):
+        _name = _name.rsplit('neutral-', 1)[-1].rsplit('.', 1)[0]
+    if _name.startswith('eg-') and not story_is_eg(it or {}):
+        return None
+    _u = _fb_usage()['counts']
+    if int(_u.get(_name, 0) or 0) >= 3:
+        return None
+    if not os.path.exists(os.path.join(ROOT, 'assets', 'fallback', 'neutral-%s.jpg' % _name)):
+        return None
+    _u[_name] = int(_u.get(_name, 0) or 0) + 1
+    return {'id': 'assign:%s:%s' % (_name, _slug), 'file': '/assets/fallback/neutral-%s.jpg' % _name,
+            'cap': 'صورة تعبيرية', 'kind': 'neutral'}
+
+
 def pick_fallback(it, used):
-    """إطار بديل: مطابقة مكان صريحة، ثم شيء لا يدّعي مكانًا، وإلا بطاقة الختم."""
+    """إطار بديل: توزيع main المعتمد، ثم مطابقة مكان صريحة، ثم شيء لا يدّعي مكانًا."""
+    _ap = assign_pick(it)
+    if _ap:
+        return _ap
     try:
         res = fb_matcher().pick(story_fields(it), used=used)
     except Exception as exc:
@@ -2142,6 +2183,12 @@ def fb_map_pick(it, used):
     if _slug0 and _slug0 in _FB_BY_SLUG:
         _hit0 = _FB_BY_SLUG[_slug0]
         return dict(_hit0) if _hit0 else None
+    # توزيع main المعتمد أولًا (21/12 07:00): نفس السقف ونفس قاعدة الهوية.
+    _ap0 = assign_pick(it)
+    if _ap0:
+        if _slug0:
+            _FB_BY_SLUG[_slug0] = _ap0
+        return _ap0
     _sec = str((it or {}).get('section') or '')
     _ar = next((_a for _a, _s in SEC_SLUG.items() if _s == _sec), '')
     _list = _m.get(_ar) or []
