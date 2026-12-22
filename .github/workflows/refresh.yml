@@ -442,12 +442,36 @@ jobs:
               echo "restored: $f"
             fi
           done || true
-          git add -- docs content/published-index.json content/page-first-seen.json content/fallback-usage.json content/modified.json content/source-urls-auto.json
+          python3 - <<'PYBUILDLOG'
+          import datetime, json
+          tz = datetime.timezone(datetime.timedelta(hours=2))
+          try:
+              v = json.load(open('docs/wire-version.json', encoding='utf-8'))
+          except Exception:
+              v = {}
+          try:
+              sm = open('docs/sitemap.xml', encoding='utf-8').read().count('<loc>')
+          except Exception:
+              sm = 0
+          try:
+              st = json.load(open('docs/wire-state.json', encoding='utf-8'))
+              sk = ', '.join(st.get('skipped_feeds') or [])
+          except Exception:
+              sk = ''
+          line = '%s\t%s\t%s\t%s\t%s\n' % (
+              datetime.datetime.now(tz).strftime('%Y-%m-%dT%H:%M'),
+              v.get('built_at') or '', v.get('items) or 0, sm,
+              ('ok; feeds skipped: ' + sk) if sk else 'ok')
+          with open('content/build-log.tsv', 'a', encoding='utf-8') as fh:
+              fh.write(line)
+          print('build log: %s' % line.strip())
+          PYBUILDLOG
+          git add -- docs content/published-index.json content/page-first-seen.json content/fallback-usage.json content/modified.json content/source-urls-auto.json content/build-log.tsv
           if git diff --cached --quiet -- docs; then
             echo 'docs unchanged'
             exit 0
           fi
-          git commit -m 'docs: keep the built site in the repo' -- docs content/published-index.json content/page-first-seen.json content/fallback-usage.json content/modified.json content/source-urls-auto.json
+          git commit -m 'docs: keep the built site in the repo' -- docs content/published-index.json content/page-first-seen.json content/fallback-usage.json content/modified.json content/source-urls-auto.json content/build-log.tsv
           push_log=$(mktemp)
           for attempt in 1 2 3; do
             if (( attempt > 1 )); then
