@@ -1,75 +1,8 @@
 {
  "applied": [],
- "failed": [
-  {
-   "payload": "cleanup-empty-payloads.json",
-   "error": "[Errno 21] Is a directory: '/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/content/payloads/neutral-art-cinema.part1.json'"
-  },
-  {
-   "payload": "neutral-art-cinema.part1.json",
-   "error": "[Errno 21] Is a directory: '/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/content/payloads/neutral-art-cinema.part1.json'"
-  },
-  {
-   "payload": "neutral-art-cinema.part2.json",
-   "error": "[Errno 21] Is a directory: '/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/content/payloads/neutral-art-cinema.part2.json'"
-  },
-  {
-   "payload": "neutral-art-curtain.part1.json",
-   "error": "[Errno 21] Is a directory: '/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/content/payloads/neutral-art-curtain.part1.json'"
-  },
-  {
-   "payload": "neutral-edu-pencils.part1.json",
-   "error": "[Errno 21] Is a directory: '/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/content/payloads/neutral-edu-pencils.part1.json'"
-  },
-  {
-   "payload": "neutral-edu-pencils.part2.json",
-   "error": "[Errno 21] Is a directory: '/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/content/payloads/neutral-edu-pencils.part2.json'"
-  },
-  {
-   "payload": "neutral-edu-textbooks.part1.json",
-   "error": "[Errno 21] Is a directory: '/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/content/payloads/neutral-edu-textbooks.part1.json'"
-  },
-  {
-   "payload": "neutral-art-cinema.part1.json",
-   "error": "[Errno 21] Is a directory: '/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/content/payloads/neutral-art-cinema.part1.json'"
-  },
-  {
-   "payload": "neutral-art-cinema.part2.json",
-   "error": "[Errno 21] Is a directory: '/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/content/payloads/neutral-art-cinema.part2.json'"
-  },
-  {
-   "payload": "neutral-art-curtain.part1.json",
-   "error": "[Errno 21] Is a directory: '/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/content/payloads/neutral-art-curtain.part1.json'"
-  },
-  {
-   "payload": "neutral-edu-pencils.part1.json",
-   "error": "[Errno 21] Is a directory: '/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/content/payloads/neutral-edu-pencils.part1.json'"
-  },
-  {
-   "payload": "neutral-edu-pencils.part2.json",
-   "error": "[Errno 21] Is a directory: '/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/content/payloads/neutral-edu-pencils.part2.json'"
-  },
-  {
-   "payload": "neutral-edu-textbooks.part1.json",
-   "error": "[Errno 21] Is a directory: '/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/content/payloads/neutral-edu-textbooks.part1.json'"
-  }
- ],
- "pruned": [
-  "content/payloads/neutral-art-cinema.part1.json/neutral-art-cinema.part1.json",
-  "content/payloads/neutral-art-cinema.part2.json/neutral-art-cinema.part2.json",
-  "content/payloads/neutral-art-curtain.part1.json/neutral-art-curtain.part1.json",
-  "content/payloads/neutral-edu-pencils.part1.json/neutral-edu-pencils.part1.json",
-  "content/payloads/neutral-edu-pencils.part2.json/neutral-edu-pencils.part2.json",
-  "content/payloads/neutral-edu-textbooks.part1.json/neutral-edu-textbooks.part1.json",
-  "content/payloads/cleanup-empty-payloads.json"
- ],
+ "failed": [],
+ "pruned": [],
  "pending_after": [
-  "neutral-art-cinema.part1.json",
-  "neutral-art-cinema.part2.json",
-  "neutral-art-curtain.part1.json",
-  "neutral-edu-pencils.part1.json",
-  "neutral-edu-pencils.part2.json",
-  "neutral-edu-textbooks.part1.json",
   "today4-1-2026-12-21.json",
   "today4r-5-2026-12-21.json"
  ],
