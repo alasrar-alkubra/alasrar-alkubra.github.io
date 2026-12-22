@@ -6251,10 +6251,28 @@ def main():
         urls.append((_p2, _d3, 'daily', '0.6'))
         _sm_paths.add(_p2)
         _added += 1
-    _news_disk = len([_x for _x in _ndirs if os.path.isfile(os.path.join(DIST, 'news', _x, 'index.html'))])
+    # «missing» بيعدّ الصفحات الحقيقية بس: المسحوبة وصفحات التحويل مستثناة بقاعدة،
+    # فعدّها كناقصة كان بيطلع ١١٢ ويوهم إن فيه شغل مهدور (main 22/12 3:06).
+    _news_disk = 0
+    _excluded = 0
+    for _x2 in _ndirs:
+        _f3 = os.path.join(DIST, 'news', _x2, 'index.html')
+        if not os.path.isfile(_f3):
+            continue
+        _news_disk += 1
+        if _x2 in UNPUBLISH:
+            _excluded += 1
+            continue
+        try:
+            with open(_f3, encoding='utf-8') as _fh3:
+                if 'http-equiv="refresh"' in _fh3.read(800):
+                    _excluded += 1
+        except OSError:
+            pass
     _news_sm = len([1 for (_p3, _d4, _c4, _p4) in urls if _p3.startswith('/news/')])
-    print('sitemap: %d news pages on disk / %d in sitemap / %d missing (%d added this build)'
-          % (_news_disk, _news_sm, max(0, _news_disk - _news_sm), _added), file=sys.stderr)
+    print('sitemap: %d news pages on disk / %d in sitemap / %d missing (%d added this build, %d excluded)'
+          % (_news_disk, _news_sm, max(0, _news_disk - _news_sm - _excluded), _added, _excluded),
+          file=sys.stderr)
     sm = ''.join(f'<url><loc>{BASE}{p}</loc><lastmod>{_lastmod(d)}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>'
                  for p, d, c, pr in urls)
     write('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
