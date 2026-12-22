@@ -1122,6 +1122,8 @@ def main():
     _unattempted = max(0, len(rows) - _seen)
     print('photos: %d fetched, %d already had file, %d rejected, %d unattempted (limit/time budget)'
           % (done, _already, _rejected, _unattempted))
+    with open(LOG, 'a', encoding='utf-8') as _sfh:
+        _sfh.write('- | - | - | - | - | - | summary: %d fetched, %d already had file, %d rejected, %d unattempted\n' % (done, _already, _rejected, _unattempted))
     print('source photos: %d fetched, %d tried' % (done, tried))
     print('pillow: %s' % ('yes' if Image is not None else 'MISSING'))
     return 0
