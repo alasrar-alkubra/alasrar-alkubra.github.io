@@ -35,6 +35,12 @@ from html import escape as e
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
+# نسخة القالب (main 22/12 2:14): تعديل في القالب مش بيوصل صفحة قديمة، لأن الصفحة بتتكتب
+# مرة واحدة وقت النشر وبعدها بتتخطى. الرقم ده يخلي كل الصفحات اللي ليها صفحة تتكتب من
+# جديد مرة واحدة لما يتغيّر — ومش بيدخل في هاش النص، فـ«آخر تحديث» ما بيتحركش.
+TPL_VER = 3
+_TPL_WAS = {}
+
 # مكتبة الصور: photo_pick.py وindex.json وsubjects.json في assets/fallback نفسها
 EVENT_DATES = {}
 SECTION_LEAD = {}
@@ -3965,7 +3971,9 @@ def note_modified(rows):
     """hash لنص كل مقال: لو اتغيّر عن آخر بناء، نسجّل الوقت. أول مرة السلَغ يتشاف
     فيها ياخد وقت نشره هو (مش وقت البناء)، وإلا كل الأرشيف هيبقى «اتعدّل النهاردة»."""
     import hashlib
+    global _TPL_WAS
     _m = _load_modified()
+    _TPL_WAS = dict((_k, (_v or {}).get('tpl')) for _k, _v in _m.items())
     _now = iso(NOW)
     _changed = 0
     _seen = 0
@@ -3981,12 +3989,17 @@ def note_modified(rows):
         _h = hashlib.sha1(_txt.encode('utf-8')).hexdigest()
         _cur = _m.get(_s) or {}
         if _cur.get('h') == _h:
+            # نفس النص: نسجّل نسخة القالب بس، وما نلمسش 'at' (القالب مش تعديل محتوى)
+            if _cur.get('tpl') != TPL_VER:
+                _cur = dict(_cur)
+                _cur['tpl'] = TPL_VER
+                _m[_s] = _cur
             continue
         if not _cur:
             _pub, _ = _pub_mod(it)
-            _m[_s] = {'h': _h, 'at': _pub or ''}
+            _m[_s] = {'h': _h, 'at': _pub or '', 'tpl': TPL_VER}
         else:
-            _m[_s] = {'h': _h, 'at': _now}
+            _m[_s] = {'h': _h, 'at': _now, 'tpl': TPL_VER}
             _changed += 1
     _MOD_CACHE = _m
     try:
@@ -5330,8 +5343,11 @@ def main():
     # صفحات المواد
     for it in items + older:
         apply_source_photos([it])
+        _tpl_old = _TPL_WAS.get(str(it.get('slug') or ''), None)
+        _tpl_stale = (str(_tpl_old) != str(TPL_VER)
+                      and str(it.get('slug') or '') in _before_pages)
         if (EDITORIAL_ONLY and not it.get('edited') and it.get('kind') != 'video'
-                and (it.get('slug') or '') not in PUBLISHED_SLUGS):
+                and (it.get('slug') or '') not in PUBLISHED_SLUGS and not _tpl_stale):
             # خبر لم نكتبه: لا صفحة له على الموقع إطلاقًا، فلا رابط يفتحه قارئ.
             # الفيديو استثناء: مادة من إنتاج الوكالة، وصفحتها مشغّل ومصدرها قناتنا.
             continue
