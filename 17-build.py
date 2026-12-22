@@ -1314,12 +1314,41 @@ def save_source_urls():
         print('source urls save failed: %r' % (exc,), file=sys.stderr)
 
 
-def save_published_index(written):
+def save_published_index(written, prev_news=None):
     """نضيف ما كُتب في هذا البناء ونحتفظ بكل ما نُشر قبلًا، ونستثني المسحوب والتحويل."""
     try:
         redir = _redirect_slugs()
         keep = {s for s in (load_published_index() | set(written or ()))
                 if s and s not in UNPUBLISH and s not in redir}
+        # فهرس بيشاور على العدم أسوأ من مفيش فهرس (main 22/12 18:01): كل slug لازم
+        # يكون له ملف صفحة. اللي مالوش صفحة ومافيش له أصل في الأرشيف بيتشال من الفهرس
+        # بعد ما البناء جرّب يرجّعه (rescue_published). اللي اتكتب في البناء ده بس
+        # ما بيتشالش — ممكن صفحته تتكتب بعده في نفس البناء.
+        try:
+            _disk = set()
+            _nd = os.path.join(DIST, 'news')
+            if os.path.isdir(_nd):
+                for _d in os.listdir(_nd):
+                    if os.path.exists(os.path.join(_nd, _d, 'index.html')):
+                        _disk.add(_d)
+            _arc = {((_r or {}).get('slug') or '') for _r in (load_archive() or {}).values()}
+            _with = len(keep & _disk)
+            # صفحة اختفت في البناء ده بس (كانت موجودة في نسخة البناء اللي فات) مش
+            # phantom — دي حالة عابرة. الـphantom اللي بيتشال لازم يكون غايب عن
+            # الديسك وعن الأرشيف وعن نسخة البناء اللي فات مع بعض.
+            def _was_there(_s):
+                return bool(prev_news) and os.path.exists(
+                    os.path.join(prev_news, 'news', _s, 'index.html'))
+            _phant = sorted(s for s in keep if s not in _disk and s not in _arc
+                            and s not in set(written or ()) and not _was_there(s))
+            print('index: %d slugs / %d with page / %d phantom' % (len(keep), _with, len(_phant)),
+                  file=sys.stderr)
+            if _phant:
+                keep -= set(_phant)
+                print('index: dropped %d phantom slug(s): %s'
+                      % (len(_phant), ', '.join(_phant[:8])), file=sys.stderr)
+        except Exception as _iexc:
+            print('index: SKIPPED - %r' % (_iexc,), file=sys.stderr)
         os.makedirs(os.path.dirname(PUBLISHED_INDEX), exist_ok=True)
         with open(PUBLISHED_INDEX + '.tmp', 'w', encoding='utf-8') as fh:
             json.dump({'generated_at': iso(NOW), 'count': len(keep), 'slugs': sorted(keep)},
@@ -5304,6 +5333,7 @@ def main():
     _INST = ('parliament', 'ministry', 'court', 'cabinet', 'presidency', 'police-hq')
     _seen = {}
     _cleared = 0
+    _cleared_pages = 0
     _FSMAP = load_first_seen()
     try:
         note_modified(items + older)
@@ -5324,8 +5354,15 @@ def main():
             it['img_credit_url'] = ''
             it['img_credit_short'] = ''
             _cleared += 1
+            # العدّاد بيتقاس بالصفحات: items+older فيه أرشيف كامل مالوش صفحات،
+            # فرقمه كان بيطلع أكبر من الموقع كله (main 22/12 18:01).
+            _sl0 = it.get('slug') or ''
+            if _sl0 and (_sl0 in PUBLISHED_SLUGS
+                         or os.path.exists(os.path.join(DIST, 'news', _sl0, 'index.html'))):
+                _cleared_pages += 1
     if _cleared:
-        print('frame guard: %d pages turned into cards (repeat limit)' % _cleared, file=sys.stderr)
+        print('frame guard: %d page(s) lost their frame (repeat limit), %d item(s) scanned'
+              % (_cleared_pages, _cleared), file=sys.stderr)
 
     # مفيش مسح أعمى للصفحات (main 18:12): لينك اتشارك عمره ما يقع 404.
     # بنسجّل اللي موجود قبل الكتابة، وبعد الكتابة بنبلّغ عن أي صفحة مااتكتبتش
@@ -5598,7 +5635,7 @@ def main():
     state['orphan_slots'] = list(ORPHAN_SLOTS)
     state['empty_body_refused'] = list(EMPTY_BODY)
     state['written_count'] = len(WRITTEN)
-    _pub_keep = save_published_index(WRITTEN)
+    _pub_keep = save_published_index(WRITTEN, _prev_news)
     save_source_urls()
     save_first_seen(WRITTEN, NOW)
     # لوج المفاتيح الميتة بيتكتب في الآخر: البناء بيمسح docs في النص (rmtree) فكتابته
