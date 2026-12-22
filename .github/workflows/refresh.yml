@@ -252,7 +252,7 @@ jobs:
         continue-on-error: true
         run: python3 -m pip install --quiet --disable-pip-version-check pillow || echo 'pillow install failed; the logo check will log SKIPPED'
       - name: Build the wire from live sources
-        timeout-minutes: 10
+        timeout-minutes: 15
         run: |
           set -o pipefail
           python3 build.py 2>&1 | tee /tmp/build.out
