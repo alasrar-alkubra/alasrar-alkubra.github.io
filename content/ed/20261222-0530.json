@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-22T05:26:53+02:00",
- "installed_at": "2026-12-22T05:26:53+02:00",
- "note": "duplicate sweep 22/12: one page per running story",
+ "generated_at": "2026-12-22T05:40:45+02:00",
+ "installed_at": "2026-12-22T05:40:45+02:00",
+ "note": "duplicate sweep 22/12: retire duplicates that had a body row; two pairs retired by alias only",
  "entries": [
   {
    "slot": "section:iqtisad",
@@ -105,15 +105,6 @@
    ]
   },
   {
-   "slot": "section:alami",
-   "slug": "alqyada-alaama-lljysh-allyby-trhb-btayyn-sdam-hftr-qaeda-aam-fa0f",
-   "headline": "ليبيا: القيادة العامة ترحب بتعيين صدام حفتر قائدًا عامًا للجيش",
-   "authored": true,
-   "retire": [
-    "khlfa-lwaldh-mjls-alnwab-allyby-yklf-alfryq-awl-rkn-sdam-khl-17d8"
-   ]
-  },
-  {
    "slot": "arabi",
    "slug": "alsawdya-taln-zwal-alkhtr-an-alryad-ghdaa-andharyn-fy-jazan-917a",
    "id": "",
@@ -137,15 +128,6 @@
    "source_url": "https://www.aa.com.tr/ar/%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9/%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D8%AA%D8%B9%D9%84%D9%86-%D8%B2%D9%88%D8%A7%D9%84-%D8%A7%D9%84%D8%AE%D8%B7%D8%B1-%D8%B9%D9%86-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6-%D8%BA%D8%AF%D8%A7%D8%A9-%D8%A5%D9%86%D8%B0%D8%A7%D8%B1%D9%8A%D9%86-%D9%81%D9%8A-%D8%AC%D8%A7%D8%B2%D8%A7%D9%86/4165497",
    "retire": [
     "alsawdya-zwal-alkhtr-an-jazan-bad-nhw-dqaeq-mn-andhar-mbkr-acfb"
-   ]
-  },
-  {
-   "slot": "section:akhbar",
-   "slug": "hyea-brytanya-mqdhwfat-mjhwla-tsthdf-sfyntyn-fy-mdyq-hrmz-042f",
-   "headline": "سفينتان تستهدفان بمقذوفين في مضيق هرمز وحريقان على متنهما",
-   "authored": true,
-   "retire": [
-    "asthdaf-sfyntyn-fy-mdyq-hrmz-wandlaa-hraeq-ala-mtnyhma-4966"
    ]
   }
  ]
