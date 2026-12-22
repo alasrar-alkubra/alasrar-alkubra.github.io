@@ -245,6 +245,13 @@ def main(root='docs'):
                 t = open(p, encoding='utf-8').read()
             except Exception:
                 continue
+            if not sec and rel and rel[0] == 'news':
+                # قسم صفحة الخبر من الصفحة نفسها: مسارها news/<slug> فمفيش قسم في المسار،
+                # وكانت بتروح على المجموعة الافتراضية (كلها عالمية) فيتشال الفريم المصري
+                # من الخبر المصري، وتلغى فريمات الأقسام (main 22/12 2:47).
+                _ms2 = re.search(r'class="pmore pmore--sec" href="/section/([a-z]+)/"', t)
+                if _ms2:
+                    sec = _ms2.group(1)
             if '/assets/fallback/' not in t:
                 continue
             if rel == ['index.html']:
