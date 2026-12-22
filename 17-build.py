@@ -3905,11 +3905,27 @@ def _modified_at(slug):
 
 
 def _pub_mod(it):
-    """(وقت النشر، وقت التعديل الحقيقي أو None). مفيش تعديل حقيقي = None مش وقت البناء."""
-    _pub = first_seen_cached(it['slug']) or _edition_published(it['slug'])
+    """(وقت النشر، وقت التعديل الحقيقي أو None). الترتيب: pubDate → أول ظهور → وقت الطبعة → غياب.
+    pubDate بس، ومش بنستخدم وقت مصطنع: time_real False = مفيش وقت نشر.
+    مفيش تعديل حقيقي = None مش وقت البناء (main 22/12 10:37 و10:47)."""
+    _src = it.get('dt_src') or it.get('dt')
+    if it.get('time_real') is False:
+        _src = None
+    if isinstance(_src, datetime.datetime):
+        _src = iso(_src)
+    _src = str(_src) if _src else None
+    _pub = _src or first_seen_cached(it['slug']) or _edition_published(it['slug'])
     _mod = _modified_at(it['slug'])
-    if _mod and (not _pub or _mod > _pub):
+    if _mod and not _pub:
         return _pub, _mod
+    if _mod:
+        try:
+            _md = datetime.datetime.fromisoformat(str(_mod).replace('Z', '+00:00'))
+            _pd = datetime.datetime.fromisoformat(str(_pub).replace('Z', '+00:00'))
+        except ValueError:
+            return _pub, None
+        if _md > _pd:
+            return _pub, _mod
     return _pub, None
 
 
@@ -5286,15 +5302,28 @@ def main():
                 _fsdt = datetime.datetime.fromisoformat(_fsv.strip())
             except ValueError:
                 _fsdt = None
+        _pnote_mod = None
+        _pnote_txt = ''
+        # «آخر تحديث» بالوقت الحقيقي مش وقت البناء (main 22/12 10:37): خبر قديم مكتوب
+        # عليه «آخر تحديث: النهاردة» بيقول للقارئ إننا بنضحك عليه. مفيش تعديل حقيقي =
+        # الجملة تختفي بدل ما تتقال غلط.
+        _pnote_mod = _modified_at(it['slug'])
+        _pnote_txt = ''
+        if _pnote_mod and (not _FSMAP.get(it['slug']) or _pnote_mod > str(_FSMAP.get(it['slug']))):
+            try:
+                _pmd = datetime.datetime.fromisoformat(str(_pnote_mod).replace('Z', '+00:00'))
+                _pnote_txt = f'آخر تحديث للصفحة {day(_pmd)}، {clock(_pmd)}. '
+            except ValueError:
+                _pnote_txt = ''
         if it.get('time_real') is False and _fsdt is not None:
             # أول مرة رأينا فيها الصفحة: الوقت الحقيقي الوحيد الذي نملكه (main 18 Dec 10:09)
             _note = (f'<p class="pnote">أول نشر لنا لهذه المادة: {day(_fsdt)}، {clock(_fsdt)}. '
-                     f'آخر تحديث للصفحة {day(NOW)}، {clock(NOW)}. تجد سياسة التصحيح في '
+                     f'{_pnote_txt}تجد سياسة التصحيح في '
                      '<a href="/corrections/">سجل التصحيحات</a>.</p>')
         elif it.get('time_real') is False:
             # وقت النشر غير معروف: لا نطبع ساعة بنيت من وقت البناء
             _note = (f'<p class="pnote">وقت النشر غير معلوم. '
-                     f'آخر تحديث للصفحة {day(NOW)}، {clock(NOW)}. تجد سياسة التصحيح في '
+                     f'{_pnote_txt}تجد سياسة التصحيح في '
                      '<a href="/corrections/">سجل التصحيحات</a>.</p>')
         else:
             # وقت النشر ≠ وقت المصدر (main 18 Dec 09:28). dt هو وقت الخبر عند المصدر،
