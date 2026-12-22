@@ -834,6 +834,36 @@ def _norm_slug(s):
     return s.strip('/')
 
 
+def _load_retract():
+    """سحب سريع للديسك: كل ملف في content/retract/ فيه {"slug","reason"} أو قائمة منهم.
+
+    unpublish.json بقى ٥.٥ كيلو ومحرر جيت هاب مش بيفعّل الكوميت عليه، والسحب بيحصل
+    في وقت حرج (خبر غلط على الحية) — فملم صغير في المجلد ده بيتدمج وقت البناء
+    (main 22/12 1:31)."""
+    d = os.path.join(ROOT, 'content', 'retract')
+    try:
+        names = sorted(n for n in os.listdir(d) if n.endswith('.json'))
+    except OSError:
+        names = []
+    out = {}
+    for n in names:
+        try:
+            data = json.load(open(os.path.join(d, n), encoding='utf-8'))
+        except Exception as exc:
+            print('retract: SKIPPED %s (%r)' % (n, exc), file=sys.stderr)
+            continue
+        rows = data if isinstance(data, list) else [data]
+        for x in rows:
+            if not isinstance(x, dict):
+                continue
+            s = _norm_slug(str(x.get('slug') or '').strip())
+            if s:
+                out[s] = str(x.get('reason') or '').strip()
+    print('retract: %d file(s), %d slug(s) from content/retract' % (len(names), len(out)),
+          file=sys.stderr)
+    return out
+
+
 def _load_unpublish():
     p = os.path.join(ROOT, 'content', 'unpublish.json')
     try:
@@ -850,6 +880,8 @@ def _load_unpublish():
                 _t = str(x.get('redirect_to') or '').strip()
                 if _t:
                     UNPUBLISH_TARGETS[s] = _t
+    # سحب الديسك السريع: ملف صغير في content/retract بيتدمج هنا
+    out |= set(_load_retract())
     return out
 
 
