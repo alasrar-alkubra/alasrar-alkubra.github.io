@@ -4631,15 +4631,34 @@ def main():
             R.NAV = list(R.NAV) + [(_s, R.SECNAME.get(_s, _s))]
             _nav_slugs.add(_s)
             print('section added to the nav: %s' % _s, file=sys.stderr)
-    # قسم الفيديو (main 21/12 12:35): فيديوهات قناتنا من ملف واحد بسيط، مش من API وقت البناء.
+    # قسم الفيديو (main 22/12 1:38): القائمة تُبنى من خلاصة القناة كل بناء، مش ملف ثابت.
+    # content/videos.json بقى تحكم يدوي فوق الفيد، مش مصدر. لو حد كتب عنوان أو تاريخ
+    # مخصص لنفس الـid، كلامه يكسب. ولو الخلاصة وقعت، الملف هو اللي بيشيل القسم.
+    _vov = {}
     try:
         _vd = json.load(open(os.path.join(ROOT, 'content/videos.json'), encoding='utf-8'))
-        VIDEOS = [v for v in (_vd.get('videos') or []) if isinstance(v, dict) and v.get('id')]
+        _vov = {str(v.get('id')): v for v in (_vd.get('videos') or []) if isinstance(v, dict) and v.get('id')}
     except Exception as _ve:
-        VIDEOS = []
-        print('videos.json unreadable: %r' % (_ve,), file=sys.stderr)
+        print('videos: videos.json unreadable (%r) - overrides ignored' % (_ve,), file=sys.stderr)
+    _vfeed = sorted([i for i in items if i.get('kind') == 'video' and i.get('video_id')],
+                    key=lambda x: x['dt'], reverse=True)
+    _VLIM = 12
+    VIDEOS = []
+    for _it in _vfeed[:_VLIM]:
+        _o = _vov.get(_it['video_id']) or {}
+        VIDEOS.append({'id': _it['video_id'],
+                       'title': _o.get('title') or _it.get('headline') or '',
+                       'published': _o.get('published') or _it['dt'].astimezone(D.TZ).date().isoformat()})
+    if not _vfeed:
+        VIDEOS = [{'id': _k, 'title': str(_v.get('title') or ''),
+                   'published': str(_v.get('published') or '')} for _k, _v in _vov.items()]
+        print('videos: SKIPPED - feed returned no entries, %d from videos.json' % len(VIDEOS), file=sys.stderr)
+    else:
+        print('videos: %d in feed, %d shown, %d skipped by older than the last %d'
+              % (len(_vfeed), len(VIDEOS), len(_vfeed) - len(VIDEOS), _VLIM), file=sys.stderr)
     if VIDEOS:
         sections['video'] = VIDEOS
+
 
     _nav_drop = [s for s, _n in R.NAV if not sections.get(s)]
     if _nav_drop:
