@@ -460,7 +460,7 @@ jobs:
               sk = ''
           line = '%s\t%s\t%s\t%s\t%s\n' % (
               datetime.datetime.now(tz).strftime('%Y-%m-%dT%H:%M'),
-              v.get('built_at') or '', v.get('items) or 0, sm,
+              v.get('built_at') or '', v.get('items') or 0, sm,
               ('ok; feeds skipped: ' + sk) if sk else 'ok')
           with open('content/build-log.tsv', 'a', encoding='utf-8') as fh:
               fh.write(line)
