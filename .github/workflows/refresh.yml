@@ -255,6 +255,13 @@ jobs:
         timeout-minutes: 15
         run: |
           set -o pipefail
+          # سطر حالة الأرشيف (main 22/12 18:07): الأرشيف شبكة أمان الاسترجاع، وسكوته
+          # ٣٦ ساعة كان فشل مخفي. بنطبع آخر حالة معروفة قبل البناء عشان تبان في build-notes.
+          if [ -f content/archive-status.txt ]; then
+            echo "archive-status: $(head -c 200 content/archive-status.txt | tr '\n' ' ')"
+          else
+            echo "archive-status: no status file yet"
+          fi
           python3 build.py 2>&1 | tee /tmp/build.out
       - name: Drop empty payload files
         # حِمل بصفر بايت ما بيتطبّقش أبدًا، وبيكسّر محرر جيت هَب (500)، فبيتشال هنا
@@ -501,12 +508,12 @@ jobs:
               fh.write('\n'.join(_notes) + '\n')
           print('build notes: %d line(s)' % len(_notes))
           PYBUILDLOG
-          git add -- docs content/published-index.json content/page-first-seen.json content/fallback-usage.json content/modified.json content/source-urls-auto.json content/build-log.tsv content/build-notes.txt content/payloads
+          git add -- docs content/published-index.json content/page-first-seen.json content/fallback-usage.json content/modified.json content/source-urls-auto.json content/build-log.tsv content/build-notes.txt content/payloads content/archive
           if git diff --cached --quiet -- docs; then
             echo 'docs unchanged'
             exit 0
           fi
-          git commit -m 'docs: keep the built site in the repo' -- docs content/published-index.json content/page-first-seen.json content/fallback-usage.json content/modified.json content/source-urls-auto.json content/build-log.tsv content/build-notes.txt content/payloads
+          git commit -m 'docs: keep the built site in the repo' -- docs content/published-index.json content/page-first-seen.json content/fallback-usage.json content/modified.json content/source-urls-auto.json content/build-log.tsv content/build-notes.txt content/payloads content/archive
           push_log=$(mktemp)
           for attempt in 1 2 3; do
             if (( attempt > 1 )); then
@@ -622,6 +629,8 @@ jobs:
               git commit -m "archive: keep story pages" -- content/archive content/images.json content/editorial-state.json content/wire-recent.json || true
               sleep 3
             done
+            echo "$(date -u +%FT%TZ) separate-step push_ok=$ok archive_files=$(ls content/archive 2>/dev/null | wc -l)" > content/archive-status.txt
+            git add -- content/archive-status.txt && git commit -q -m "archive: status" -- content/archive-status.txt && git push -q || true
             test "$ok" = 1
           fi
       # الفحص مايقفلش النشر: لو مقدرناش نقرا الهاش (ملف فاضي، رد مش 200، شبكة)
