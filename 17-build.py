@@ -3885,6 +3885,76 @@ def _edition_published(slug):
     return _ED_SLUG_TIME.get(slug)
 
 
+_MOD_CACHE = None
+
+
+def _load_modified():
+    """سجل وقت آخر تغيير حقيقي في نص كل مقال (main 22/12 10:37)."""
+    global _MOD_CACHE
+    if _MOD_CACHE is None:
+        try:
+            _d = json.load(open(os.path.join(ROOT, 'content/modified.json'), encoding='utf-8'))
+            _MOD_CACHE = dict((_d.get('slugs') or {}))
+        except Exception:
+            _MOD_CACHE = {}
+    return _MOD_CACHE
+
+
+def _modified_at(slug):
+    return str((_load_modified().get(slug) or {}).get('at') or '') or None
+
+
+def _pub_mod(it):
+    """(وقت النشر، وقت التعديل الحقيقي أو None). مفيش تعديل حقيقي = None مش وقت البناء."""
+    _pub = first_seen_cached(it['slug']) or _edition_published(it['slug'])
+    _mod = _modified_at(it['slug'])
+    if _mod and (not _pub or _mod > _pub):
+        return _pub, _mod
+    return _pub, None
+
+
+def note_modified(rows):
+    """hash لنص كل مقال: لو اتغيّر عن آخر بناء، نسجّل الوقت. أول مرة السلَغ يتشاف
+    فيها ياخد وقت نشره هو (مش وقت البناء)، وإلا كل الأرشيف هيبقى «اتعدّل النهاردة»."""
+    import hashlib
+    _m = _load_modified()
+    _now = iso(NOW)
+    _changed = 0
+    _seen = 0
+    for it in rows:
+        _s = str(it.get('slug') or '').strip()
+        if not _s:
+            continue
+        _seen += 1
+        _txt = '\x1f'.join([str(it.get('headline') or ''), str(it.get('standfirst') or ''),
+                            ' '.join(str(x) for x in (it.get('body') or [])), str(it.get('image') or '')])
+        _h = hashlib.sha1(_txt.encode('utf-8')).hexdigest()
+        _cur = _m.get(_s) or {}
+        if _cur.get('h') == _h:
+            continue
+        if not _cur:
+            _pub, _ = _pub_mod(it)
+            _m[_s] = {'h': _h, 'at': _pub or _now}
+        else:
+            _m[_s] = {'h': _h, 'at': _now}
+            _changed += 1
+    _MOD_CACHE = _m
+    try:
+        with open(os.path.join(ROOT, 'content/modified.json'), 'w', encoding='utf-8') as _fh:
+            json.dump({'generated_at': _now, 'slugs': _m}, _fh, ensure_ascii=False)
+    except OSError as _exc:
+        print('modified: SKIPPED - cannot write content/modified.json (%r)' % (_exc,), file=sys.stderr)
+        return
+    try:
+        _wf = open(os.path.join(ROOT, '.github/workflows/refresh.yml'), encoding='utf-8').read()
+        _in_paths = 'content/modified.json' in _wf
+    except OSError:
+        _in_paths = False
+    if not _in_paths:
+        print('modified: SKIPPED - not in commit paths', file=sys.stderr)
+    print('modified: %d entries, %d changed this build' % (len(_m), _changed), file=sys.stderr)
+
+
 def article_jsonld(it):
     url = BASE + '/news/' + it['slug'] + '/'
     img = ('https://i.ytimg.com/vi/%s/maxresdefault.jpg' % it['video_id']) if it['kind'] == 'video' else BASE + og_card(it)
@@ -3896,13 +3966,12 @@ def article_jsonld(it):
          'publisher': {'@type': 'NewsMediaOrganization', 'name': R.SITE['agency'], 'url': BASE,
                        'logo': {'@type': 'ImageObject', 'url': BASE + '/assets/pwa-512.png', 'width': 512, 'height': 512}},
          'image': [img]}
-    # وقت النشر: أول ظهور عندنا (سجلنا الخاص)، وإلا وقت الطبعة اللي حملت الخبر، وإلا غايب.
-    # وقت المصدر مش بنستخدمه: ممكن يكون تاريخ تحرير مش نشر، وتاريخ غلط أسوأ من حقل فاضي
-    # (main 22/12 10:30). dateModified = datePublished: مفيش تتبع تعديل، فمش بنخترع وقت.
-    _pub = first_seen_cached(it['slug']) or _edition_published(it['slug'])
+    # وقت النشر من سجلنا، ووقت التعديل من سجل التعديل الحقيقي (content/modified.json).
+    # مفيش تعديل حقيقي = dateModified = datePublished. مفيش وقت نشر = الحقل يفضل غايب.
+    _pub, _mod = _pub_mod(it)
     if _pub:
         d['datePublished'] = _pub
-        d['dateModified'] = _pub
+        d['dateModified'] = _mod or _pub
     # لا إسناد لجهة في البيانات المنظمة: لا اسم مصدر ولا رابطه على نطاقنا
     bc = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'الرئيسية', 'item': BASE + '/'},
@@ -5157,6 +5226,10 @@ def main():
     _seen = {}
     _cleared = 0
     _FSMAP = load_first_seen()
+    try:
+        note_modified(items + older)
+    except Exception as _mexc:
+        print('modified: SKIPPED - %r' % (_mexc,), file=sys.stderr)
     for it in items + older:
         _img = it.get('image') or ''
         if not _img.startswith('/assets/fallback/'):
@@ -5236,8 +5309,19 @@ def main():
             _pub = (f'نُشرت هذه المادة في {day(_fs)} الساعة {clock(_fs)} بتوقيت القاهرة. '
                     if isinstance(_fs, datetime.datetime) else 'وقت النشر: غير معلوم. ')
             _src_dt = it.get('dt_src') or it['dt']
+            # «آخر تحديث» بالوقت الحقيقي مش وقت البناء (main 22/12 10:37): خبر قديم مكتوب
+            # عليه «آخر تحديث: النهاردة» بيقول للقارئ إننا بنضحك عليه. مفيش تعديل حقيقي =
+            # الجملة تختفي بدل ما تتقال غلط.
+            _pnote_mod = _modified_at(it['slug'])
+            _pnote_txt = ''
+            if _pnote_mod and (not _FSMAP.get(it['slug']) or _pnote_mod > str(_FSMAP.get(it['slug']))):
+                try:
+                    _pmd = datetime.datetime.fromisoformat(str(_pnote_mod).replace('Z', '+00:00'))
+                    _pnote_txt = f'آخر تحديث للصفحة {day(_pmd)}، {clock(_pmd)}. '
+                except ValueError:
+                    _pnote_txt = ''
             _note = (f'<p class="pnote">{_pub}وقت النشر {day(_src_dt)} الساعة {clock(_src_dt)} بتوقيت القاهرة. '
-                     f'آخر تحديث للصفحة {day(NOW)}، {clock(NOW)}. تجد سياسة التصحيح في '
+                     f'{_pnote_txt}تجد سياسة التصحيح في '
                      '<a href="/corrections/">سجل التصحيحات</a>.</p>')
         # نصّنا وحده على الصفحة: لا نص جهة أخرى، ولا إسناد لها، ولا قائمة مصادر
         _ev_val = it.get('event_date') or EVENT_DATES.get(str(it.get('slug') or ''))
