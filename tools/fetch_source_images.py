@@ -60,7 +60,7 @@ PROV = os.path.join(ROOT, 'content', 'photo-sources.json')
 LOG = os.path.join(ROOT, 'content', 'photo-source.log')
 
 MIN_W, MIN_H = 1200, 675      # صفحة الخبر والخبر الرئيسي
-CARD_W, CARD_H = 600, 338      # كارت: أرضية ٦٠٠×٣٣٨ (main 20/12 20:48). أقل من كده مرفوض
+CARD_W, CARD_H = 450, 250      # كارت: أرضية ٤٥٠×٢٥٠ (main 22/12 09:45: الصورة الصغيرة الحقيقية أحسن من فريم)      # كارت: أرضية ٦٠٠×٣٣٨ (main 20/12 20:48). أقل من كده مرفوض
 #   التغيير من ٨٠٠ لـ٦٠٠: البلد نفسها مبتنشرش أكبر من ٦٠٠×٣٣٨، والأناضول ٧٢٩، وأرضية ٨٠٠
 #   كانت بترفض أغلب الواير. على كارت ٤٠٠ بكسل الصورة ٦٠٠ لسه حادة.
 # أرضية قابلة للتغيير من غير تعديل كود: SOURCE_MIN_W=600 python3 tools/fetch_source_images.py
@@ -817,6 +817,7 @@ def main():
         return False
     log_lines = []
     _HOST403 = {}
+    _already = _rejected = _seen = 0
     _SMALL = {}
     _OK = {}
     # صورة اتقبلت قبل كده لخبر تاني = مش صورة الخبر ده (main 20/12 12:33)
@@ -834,6 +835,7 @@ def main():
         if time.monotonic() - _t0 > budget:
             print('budget %ss reached after %d rows; rest next run' % (budget, tried))
             break
+        _seen += 1
         slug = str(row.get('slug') or '').strip()
         url = str(row.get('url') or '').strip() or EXTRA.get(slug, '')
         if not slug:
@@ -844,6 +846,7 @@ def main():
                 log_lines.append('%s | - | - | - | - | - | skipped: no source url' % slug)
             continue
         if slug in cards['cards'] and os.path.exists(os.path.join(NEWS_DIR, slug + '.jpg')):
+            _already += 1
             if slug in PRIORITY:
                 log_lines.append('%s | %s | - | - | - | - | skipped: already have file' % (slug, url))
             continue
@@ -1036,6 +1039,7 @@ def main():
                 _why_final = _cand_reasons[-1]
             log_lines.append('%s | %s | - | - | - | - | rejected: %s (tried %d candidates)'
                              % (slug, _url0, _why_final, _tried_cands))
+            _rejected += 1
             # مصدر بيعرض صور صغيرة بس: بعد ١٢ حالة (مش ٣) ونتخطاه لباقي التشغيل.
             # العتبة ٣ كانت بتحرم مواقع كبيرة (البلد ٣٠ صف، قاهرة ٢٤ ١٦، سكاي ١٥، الأناضول ١٥)
             # من المحاولة خالص (main 20/12 14:46). الصورة المطبوعة عليها شريط مش «صغيرة».
@@ -1115,6 +1119,9 @@ def main():
         print('skipped %d slug(s) that have no published page' % _unpub)
     if _old:
         print('skipped %d slug(s) older than 48h with no photo (%d of them on the front)' % (_old, _prio_old))
+    _unattempted = max(0, len(rows) - _seen)
+    print('photos: %d fetched, %d already had file, %d rejected, %d unattempted (limit/time budget)'
+          % (done, _already, _rejected, _unattempted))
     print('source photos: %d fetched, %d tried' % (done, tried))
     print('pillow: %s' % ('yes' if Image is not None else 'MISSING'))
     return 0
