@@ -54,9 +54,16 @@
    "error": "[Errno 21] Is a directory: '/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/content/payloads/neutral-edu-textbooks.part1.json'"
   }
  ],
- "pruned": [],
+ "pruned": [
+  "content/payloads/neutral-art-cinema.part1.json/neutral-art-cinema.part1.json",
+  "content/payloads/neutral-art-cinema.part2.json/neutral-art-cinema.part2.json",
+  "content/payloads/neutral-art-curtain.part1.json/neutral-art-curtain.part1.json",
+  "content/payloads/neutral-edu-pencils.part1.json/neutral-edu-pencils.part1.json",
+  "content/payloads/neutral-edu-pencils.part2.json/neutral-edu-pencils.part2.json",
+  "content/payloads/neutral-edu-textbooks.part1.json/neutral-edu-textbooks.part1.json",
+  "content/payloads/cleanup-empty-payloads.json"
+ ],
  "pending_after": [
-  "cleanup-empty-payloads.json",
   "neutral-art-cinema.part1.json",
   "neutral-art-cinema.part2.json",
   "neutral-art-curtain.part1.json",
