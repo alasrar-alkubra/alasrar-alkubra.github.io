@@ -2648,8 +2648,7 @@ try:
                     continue
                 _logo = _photo_is_logo(os.path.join(ROOT, _rel))
                 if _logo is None:
-                    if not PURGED_LOGOS:
-                        print('photo purge: Pillow missing, logo check skipped', file=sys.stderr)
+                    if '__no_pillow__' not in PURGED_LOGOS:
                         PURGED_LOGOS.append('__no_pillow__')
                 elif _logo:
                     print('photo purge: %s (logo or flat graphic)' % (_slug,), file=sys.stderr)
@@ -2663,9 +2662,14 @@ try:
     print('source photos: %d mapped' % len(SOURCE_PHOTOS), file=sys.stderr)
 except (OSError, ValueError):
     SOURCE_PHOTOS = {}
-_purged = [x for x in PURGED_LOGOS if x != '__no_pillow__']
-print('photo purge: %d card(s) dropped as logo/flat graphic%s'
-      % (len(_purged), (': ' + ', '.join(_purged)) if _purged else ''), file=sys.stderr)
+# سطر إثبات لكل بناء (main 22/12 07:52): صفر معناه الفحص اشتغل وملقاش حاجة،
+# SKIPPED معناه الفحص ماشتغلش. الاتنين مش حاجة واحدة، واللوج لازم يفرّق.
+if '__no_pillow__' in PURGED_LOGOS:
+    print('photo purge: SKIPPED - Pillow is not installed in the build job', file=sys.stderr)
+else:
+    _purged = [x for x in PURGED_LOGOS if x != '__no_pillow__']
+    print('photo purge: %d card(s) dropped as logo/flat graphic%s'
+          % (len(_purged), (': ' + ', '.join(_purged)) if _purged else ''), file=sys.stderr)
 
 
 _PHOTO_CAPTIONS = {}
