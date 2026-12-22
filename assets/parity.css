@@ -395,3 +395,6 @@
 .fig-cap{font-size:10px;line-height:1.6;color:#6b6357;margin:4px 2px 0}
 .fig-cap a{font-size:inherit;line-height:inherit;font-weight:400;color:#6b6357;text-decoration:none;border-bottom:1px dotted #c9c0ae}
 .fig-cap br{display:none}
+
+/* image credit is a block under the card, not a flex item inside the link (main 22/12 12:46) */
+.pcarditem .pimg-cap,.plead .pimg-cap,.pitem .pimg-cap{display:block;width:auto;margin:4px 0 0;padding:0 10px;text-align:start;font-size:10px;line-height:1.55}
