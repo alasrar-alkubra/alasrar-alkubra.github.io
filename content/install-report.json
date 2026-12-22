@@ -4,38 +4,38 @@
   {
    "payload": "neutral-art-cinema.part1.json",
    "error": "[Errno 21] Is a directory: '/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/content/payloads/neutral-art-cinema.part1.json'",
-   "fails": 2,
-   "stale": false
+   "fails": 3,
+   "stale": true
   },
   {
    "payload": "neutral-art-cinema.part2.json",
    "error": "[Errno 21] Is a directory: '/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/content/payloads/neutral-art-cinema.part2.json'",
-   "fails": 2,
-   "stale": false
+   "fails": 3,
+   "stale": true
   },
   {
    "payload": "neutral-art-curtain.part1.json",
    "error": "[Errno 21] Is a directory: '/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/content/payloads/neutral-art-curtain.part1.json'",
-   "fails": 2,
-   "stale": false
+   "fails": 3,
+   "stale": true
   },
   {
    "payload": "neutral-edu-pencils.part1.json",
    "error": "[Errno 21] Is a directory: '/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/content/payloads/neutral-edu-pencils.part1.json'",
-   "fails": 2,
-   "stale": false
+   "fails": 3,
+   "stale": true
   },
   {
    "payload": "neutral-edu-pencils.part2.json",
    "error": "[Errno 21] Is a directory: '/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/content/payloads/neutral-edu-pencils.part2.json'",
-   "fails": 2,
-   "stale": false
+   "fails": 3,
+   "stale": true
   },
   {
    "payload": "neutral-edu-textbooks.part1.json",
    "error": "[Errno 21] Is a directory: '/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/content/payloads/neutral-edu-textbooks.part1.json'",
-   "fails": 2,
-   "stale": false
+   "fails": 3,
+   "stale": true
   },
   {
    "payload": "cleanup-empty-payloads.json",
@@ -103,6 +103,12 @@
   "today4r-5-2026-12-21.json"
  ],
  "stale": [
+  "neutral-art-cinema.part1.json",
+  "neutral-art-cinema.part2.json",
+  "neutral-art-curtain.part1.json",
+  "neutral-edu-pencils.part1.json",
+  "neutral-edu-pencils.part2.json",
+  "neutral-edu-textbooks.part1.json",
   "payload-redirects-and-ed0940.json",
   "payload-refresh-deploy-guard.json",
   "today4-1-2026-12-21.json",
