@@ -3942,8 +3942,10 @@ def note_modified(rows):
         if not _s:
             continue
         _seen += 1
+        # الصورة مش جزء من نص المقال: خطوة توزيع الصور بتغيّر صورة آلاف الكروت في بناء
+        # واحد، فكانت بتسجّل «اتعدّل النهاردة» على خبر نصه ما اتغيّرش (main 22/12 11:02).
         _txt = '\x1f'.join([str(it.get('headline') or ''), str(it.get('standfirst') or ''),
-                            ' '.join(str(x) for x in (it.get('body') or [])), str(it.get('image') or '')])
+                            ' '.join(str(x) for x in (it.get('body') or []))])
         _h = hashlib.sha1(_txt.encode('utf-8')).hexdigest()
         _cur = _m.get(_s) or {}
         if _cur.get('h') == _h:
