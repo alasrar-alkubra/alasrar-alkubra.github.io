@@ -165,10 +165,15 @@ def _clean_part(html, sec, sets, default, union, used, pickers, caps=(CAP_TIGHT,
     def _one(m):
         name = m.group(1)
         _ok = ctx_is_eg(html, m.start())
-        _base = first if _ok else _first_intl
-        if name in _base:
-            return m.group(0)
-        return m.group(0).replace(name, _base[0])
+        if _ok:
+            # خبر مصري: ممنوع عليه فريم غير مصري، والهوية أهم من التنويع
+            return m.group(0) if name in first else m.group(0).replace(name, first[0])
+        # خبر مش مصري: الممنوع هو فريم مصري عليه. غير كده سيب فريم القسم زي ما البناء
+        # كتبه — التحويل لفريم واحد هنا هو اللي كان بيمسح فريمات الأقسام كلها
+        # (main 22/12 2:47: كل onerror في الموقع كان بيرجع neutral-world-airport-terminal).
+        if is_eg_name(name):
+            return m.group(0).replace(name, _first_intl[0])
+        return m.group(0)
     html = re.sub(r"/assets/fallback/([^\"'\s>)]+)", _one, html)
     # 2) صور الكروت: توزيع بالدور، ممنوع التكرار المتجاور، وبعد استنفاد المجموعة الكارت بلا صورة
     html = IMG_RE.sub(img, html)
