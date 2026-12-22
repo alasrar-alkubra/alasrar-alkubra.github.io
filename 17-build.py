@@ -2672,6 +2672,27 @@ else:
           % (len(_purged), (': ' + ', '.join(_purged)) if _purged else ''), file=sys.stderr)
 
 
+# مواعيد الأسبوع (main 22/12 09:36): content/fixtures.json بيكتبه ديسك الرياضة، ومفيش حاجة
+# في المنظومة بتولّده. سكت ٣ أيام والموقع كان بيعرض مواعيد ١٩ ديسمبر على إنها الحالية.
+# السطر ده إثبات كل بناء: fresh أو STALE — تحذير ظاهر، مش فشل، والبناء بيكمل.
+try:
+    _fxdoc = json.load(open(os.path.join(ROOT, 'content/fixtures.json'), encoding='utf-8'))
+    _fxd = str(_fxdoc.get('generated_at') or (_fxdoc.get('coverage') or {}).get('from') or '')[:10]
+    try:
+        _fxdate = datetime.datetime.strptime(_fxd, '%Y-%m-%d').date() if _fxd else None
+    except ValueError:
+        _fxdate = None
+    _fxtoday = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=2))).date()
+    if _fxdate is None:
+        print('fixtures: SKIPPED - no generated_at in content/fixtures.json', file=sys.stderr)
+    elif (_fxtoday - _fxdate).days > 2:
+        print('fixtures: STALE - last updated %s (%d days old)' % (_fxd, (_fxtoday - _fxdate).days), file=sys.stderr)
+    else:
+        print('fixtures: fresh - last updated %s (%d day(s) old)' % (_fxd, (_fxtoday - _fxdate).days), file=sys.stderr)
+except (OSError, ValueError) as _fxexc:
+    print('fixtures: SKIPPED - cannot read content/fixtures.json (%r)' % (_fxexc,), file=sys.stderr)
+
+
 _PHOTO_CAPTIONS = {}
 try:
     _pc = json.load(open(os.path.join(ROOT, 'content/photo-captions.json'), encoding='utf-8'))
