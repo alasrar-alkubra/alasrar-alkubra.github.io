@@ -3846,28 +3846,63 @@ def apply_editorial(items, older):
 
 
 def og_card(it):
-    """بطاقة المشاركة: صورة الخبر نفسها في بطاقة المشاركة لو موجودة (main 19/12 14:58)، وإلا بطاقة القسم."""
+    """بطاقة المشاركة: صورة الخبر نفسها — مصدر أو فريم — وبطاقة القسم fallback أخير بس
+    (main 22/12 10:22: الفريم الحقيقي أحسن من بطاقة قسم رمادية)."""
     _img = (it.get('image') or '').strip()
-    if _img.startswith('/assets/news/'):
+    if _img.startswith('/assets/') and '/assets/og/' not in _img:
         return _img
     key = R.TC_SECTION.get(it.get('section') or '', 'news')
     return '/assets/og/%s.png?v=2' % key
+
+
+_ED_SLUG_TIME = None
+
+
+def _edition_published(slug):
+    """أول طبعة حملت الخبر — للنشر القديم اللي ملهوش سجل أول ظهور (main 22/12 10:22).
+    وقت حقيقي (وقت توليد الطبعة) مش وقت بناء ولا تخمين. مفيش سجل = None."""
+    global _ED_SLUG_TIME
+    if _ED_SLUG_TIME is None:
+        _ED_SLUG_TIME = {}
+        _srcs = [os.path.join(ROOT, 'content/editorial.json')]
+        _d = os.path.join(ROOT, 'content/ed')
+        try:
+            _srcs += [os.path.join(_d, _n) for _n in sorted(os.listdir(_d)) if _n.endswith('.json')]
+        except OSError:
+            pass
+        for _p in _srcs:
+            try:
+                _pd = json.load(open(_p, encoding='utf-8'))
+            except Exception:
+                continue
+            _t = iso(_parse_publication_time(_pd.get('generated_at')))
+            if not _t:
+                continue
+            for _e in (_pd.get('entries') or []):
+                _s = str((_e or {}).get('slug') or '').strip()
+                if _s and (_s not in _ED_SLUG_TIME or _t < _ED_SLUG_TIME[_s]):
+                    _ED_SLUG_TIME[_s] = _t
+    return _ED_SLUG_TIME.get(slug)
 
 
 def article_jsonld(it):
     url = BASE + '/news/' + it['slug'] + '/'
     img = ('https://i.ytimg.com/vi/%s/maxresdefault.jpg' % it['video_id']) if it['kind'] == 'video' else BASE + og_card(it)
     d = {'@context': 'https://schema.org', '@type': 'NewsArticle', 'headline': it['headline'][:110],
-         'description': it['standfirst'][:200], 'dateModified': iso(NOW),
+         'description': it['standfirst'][:200],
          'inLanguage': 'ar', 'url': url, 'mainEntityOfPage': {'@type': 'WebPage', '@id': url},
          'isAccessibleForFree': True, 'articleSection': SEC_NAME[it['section']],
-         'author': {'@type': 'Organization', 'name': R.SITE['agency'], 'url': BASE},
+         'author': {'@type': 'Organization', 'name': R.SITE['agency'], 'url': BASE + '/about/'},
          'publisher': {'@type': 'NewsMediaOrganization', 'name': R.SITE['agency'], 'url': BASE,
                        'logo': {'@type': 'ImageObject', 'url': BASE + '/assets/pwa-512.png', 'width': 512, 'height': 512}},
          'image': [img]}
-    _pub = _publication_iso(it)
+    # وقت النشر: أول ظهور عندنا (سجلنا الخاص)، وإلا وقت الطبعة اللي حملت الخبر، وإلا غايب.
+    # وقت المصدر مش بنستخدمه: ممكن يكون تاريخ تحرير مش نشر، وتاريخ غلط أسوأ من حقل فاضي
+    # (main 22/12 10:30). dateModified = datePublished: مفيش تتبع تعديل، فمش بنخترع وقت.
+    _pub = first_seen_cached(it['slug']) or _edition_published(it['slug'])
     if _pub:
         d['datePublished'] = _pub
+        d['dateModified'] = _pub
     # لا إسناد لجهة في البيانات المنظمة: لا اسم مصدر ولا رابطه على نطاقنا
     bc = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'الرئيسية', 'item': BASE + '/'},
