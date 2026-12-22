@@ -823,6 +823,35 @@ _FB_SEC = {
 }
 _FB = {'map': None, 'pool': None, 'used': {}, 'by_slug': {}}
 
+# فريم السقوط (onerror) لكل قسم (main 22/12 1:53): الفريم اللي كان هيتحط لو الخبر ملهوش
+# صورة مصدر — فريم القسم، مش فريم عام واحد للموقع كله. الجدول ده مرجع ثابت وما بيعتمدش
+# على وجود الملف على القرص وقت البناء: الفريمات بتعيش في docs/assets/fallback، والبناء
+# بيكتب docs/ من جديد، ففحص الوجود كان بيرجع فاضي فيسقط كل الموقع على فريم واحد.
+_ONERR_SEC = {
+    'عالمي': '/assets/fallback/neutral-world-globe.jpg',
+    'سياسة': '/assets/fallback/neutral-world-government-night.jpg',
+    'عربي': '/assets/fallback/neutral-arab-amman.jpg',
+    'مصر': '/assets/fallback/neutral-eg-cairo-street.jpg',
+    'اقتصاد': '/assets/fallback/neutral-econ-numbers-screen.jpg',
+    'رياضة': '/assets/fallback/neutral-sport-pitch-empty.jpg',
+    'صحة': '/assets/fallback/neutral-health-hospital-exterior.jpg',
+    'حوادث': '/assets/fallback/neutral-health-ambulance.jpg',
+    'فن': '/assets/fallback/neutral-art-stage.jpg',
+    'تكنولوجيا': '/assets/fallback/tech-code.jpg',
+    'تعليم': '/assets/fallback/neutral-edu-classroom.jpg',
+    'أحدث الأخبار': '/assets/fallback/neutral-world-globe.jpg',
+}
+_ONERR_STATS = {'articles': 0, 'frames': {}}
+
+
+def _onerror_for(it):
+    """فريم السقوط لكارت فيه صورة: فريم القسم، وممنوع فريم عام واحد للموقع كله."""
+    _s = _FB_SEC.get(str((it or {}).get('section') or ''), 'أحدث الأخبار')
+    _p = _ONERR_SEC.get(_s) or _ONERR_SEC['أحدث الأخبار']
+    _ONERR_STATS['articles'] += 1
+    _ONERR_STATS['frames'][_p] = _ONERR_STATS['frames'].get(_p, 0) + 1
+    return _p
+
 
 def _fb_frames():
     """خريطة الأقسام، ومكتبة موحّدة للطوارئ (لو قسم استنفد سقفه اليومي)."""
@@ -988,7 +1017,7 @@ def p_media(it, kind='16x9'):
             _cap = '<span class="pimg-cap">%s</span>' % e(_lic_latin(plain(it.get('img_credit'))))
         # أي صورة تفشل في التحميل تسقط على فريم القسم، فلا يظهر كارت بلا صورة أبدًا
         # (main 18 Dec 10:21: «مفيش خبر من غير صورة»). onerror مرة واحدة ثم يُلغى.
-        _fb = _fb_photo(it)
+        _fb = _onerror_for(it)
         return ('<span class="%s"><img src="%s" alt="" loading="lazy" width="800" height="450" '
                 'referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=\'%s\'"></span>%s'
                 % (cls, e(src), _fb, _cap))
