@@ -932,7 +932,9 @@ def _fb_photo(it):
         _p = str(_a) if str(_a).startswith('/') else '/assets/fallback/neutral-%s.jpg' % str(_a)
         _d = day
         _eg_ok = sec in ('misr', 'mohafazat')
-        if _p.startswith('/assets/fallback/neutral-') and (_eg_ok or '/neutral-eg-' not in _p):
+        # مسار كامل = قرار ديسك صريح على الفريم نفسه (main 22/12 07:01).
+        _explicit = str(_a).startswith('/')
+        if _p.startswith('/assets/fallback/neutral-') and (_eg_ok or '/neutral-eg-' not in _p or _explicit):
             _nm = _p.rsplit('neutral-', 1)[-1][:-4]
             if _FB['used'].get((_d, _nm), 0) < _FB_CAP:
                 _FB['used'][(_d, _nm)] = _FB['used'].get((_d, _nm), 0) + 1
