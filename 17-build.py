@@ -1341,9 +1341,16 @@ def save_published_index(written, prev_news=None):
                     os.path.join(prev_news, 'news', _s, 'index.html'))
             _phant = sorted(s for s in keep if s not in _disk and s not in _arc
                             and s not in set(written or ()) and not _was_there(s))
+            # الأرشيف هو الأصل الوحيد اللي ممكن يرجّع صفحة ساقطة. لو أرشيف النهاردة
+            # مش موجود، «غايب عن الأرشيف» تبقى كذبة — فما بنشالش حاجة (main 22/12 18:07).
+            _arc_dir = globals().get('ARCHIVE_DIR') or os.path.join(ROOT, 'content', 'archive')
+            _arc_today = os.path.exists(os.path.join(_arc_dir, NOW.strftime('%Y-%m-%d') + '.json'))
             print('index: %d slugs / %d with page / %d phantom' % (len(keep), _with, len(_phant)),
                   file=sys.stderr)
-            if _phant:
+            if _phant and not _arc_today:
+                print('index: SKIPPED dropping %d phantom(s) - no archive file for %s'
+                      % (len(_phant), NOW.strftime('%Y-%m-%d')), file=sys.stderr)
+            elif _phant:
                 keep -= set(_phant)
                 print('index: dropped %d phantom slug(s): %s'
                       % (len(_phant), ', '.join(_phant[:8])), file=sys.stderr)
