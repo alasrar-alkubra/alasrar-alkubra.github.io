@@ -25,6 +25,9 @@ CAP_WIDE = 4
 # مش متجاورة ومش جوه نفس البلوك.
 FRONT_TEXT_ONLY_MAX = 10
 
+# عدّاد الصفحة الواحدة: كم صورة سقطت من برّه مجموعة القسم (سطر الإثبات، main 22/12 16:19)
+_PAGE = {'spill': 0}
+
 
 def load_sets():
     try:
@@ -154,6 +157,8 @@ def _clean_part(html, sec, sets, default, union, used, pickers, caps=(CAP_TIGHT,
                 st['empty'] = st.get('empty', 0) + 1
             return '\x00'
         _block_used.add(pick)
+        if pick not in first:
+            _PAGE['spill'] += 1
         block = block.replace(m.group(1), pick)
         block = re.sub(r'(<img\b[^>]*?)alt="[^"]*"', r'\1alt="صورة تعبيرية"', block, count=1)
         return block
@@ -209,7 +214,11 @@ def clean(html, sec, sets, default, union, caps=(CAP_TIGHT, CAP_WIDE), st=None, 
             html = html[:_fm.start()] + '\x01PFIG\x01' + html[_fm.end():]
     out = []
     for part, psec in _segments(html):
-        out.append(_clean_part(part, psec or sec, sets, default, union, used, pickers, caps, st))
+        # صفحة الخبر: قسم الخبر هو الحاكم على الصفحة كلها (main 22/12 16:19: الفريم بيوصف
+        # موضوع الخبر). أول لينك قسم جوه بلوك في صفحة خبر بيبقى لينك سايدبار، وكان بيقلب
+        # صفحة مصرية لقسم الحوادث فتشيل الفريم المصري.
+        _psec = sec if (article and sec) else (psec or sec)
+        out.append(_clean_part(part, _psec, sets, default, union, used, pickers, caps, st))
     res = ''.join(out)
     if _fig is not None:
         _fimg = IMG_RE.search(_fig)
@@ -234,6 +243,7 @@ def main(root='docs'):
     if not union:
         union = list(default)
     changed = 0
+    _pstats = {'matched': 0, 'default': 0, 'mismatch': 0}
     for base, _dirs, files in os.walk(root):
         for fn in files:
             if not fn.endswith('.html'):
@@ -258,11 +268,22 @@ def main(root='docs'):
                 _caps, _st = (CAP_FRONT, CAP_FRONT), {'empty': 0, 'max': FRONT_TEXT_ONLY_MAX}
             else:
                 _caps, _st = (CAP_TIGHT, CAP_WIDE), None
+            _PAGE['spill'] = 0
             t2 = clean(t, sec, sets, default, union, _caps, _st, article=(rel[0] == 'news' if rel else False))
             if t2 != t:
                 open(p, 'w', encoding='utf-8').write(t2)
                 changed += 1
+            # سطر إثبات (main 22/12 07:52 و16:19): الفريم من قسم الصفحة فعلًا، ولا واقعة
+            # على المجموعة الافتراضية، ولا فريم من برّه مجموعة القسم.
+            if not (sets.get(sec) if sec else None):
+                _pstats['default'] += 1
+            elif _PAGE['spill']:
+                _pstats['mismatch'] += 1
+            else:
+                _pstats['matched'] += 1
     sys.stderr.write('fallback guard: %d page(s) cleaned\n' % changed)
+    sys.stderr.write('fallback guard: %d pages section-matched / %d on default set / %d mismatched\n'
+                     % (_pstats['matched'], _pstats['default'], _pstats['mismatch']))
     return 0
 
 
