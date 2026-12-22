@@ -2562,11 +2562,26 @@ PHOTO_RIGHTS = {}  # slug -> {'licence': ..., 'source': ...} يُملأ فقط �
 # لا يُخمَّن مسار من اسم السلاج. السجل الداخلي في content/photo-provenance.json.
 SOURCE_PHOTOS = {}
 SOURCE_CREDITS = {}
+# قايمة استبعاد الديسك (main 22/12 07:01): content/photo-exclusions.json كانت بتتكتب
+# ومكنش حد بيقراها، فصورة مرفوضة كانت تفضل تظهر. البناء بقى بيسقط أي سلَغ فيها،
+# والكارت بياخد البديل المعتمد من fallback-assign بدل الصورة المرفوضة.
+EXCLUDED_PHOTOS = set()
+try:
+    _pe = json.load(open(os.path.join(ROOT, 'content/photo-exclusions.json'), encoding='utf-8'))
+    for _r in (_pe.get('reject') or []):
+        _ex = str((_r or {}).get('slug') or '').strip()
+        if _ex:
+            EXCLUDED_PHOTOS.add(_ex)
+except (OSError, ValueError):
+    EXCLUDED_PHOTOS = set()
 try:
     _sp = json.load(open(os.path.join(ROOT, 'content/source-photos.json'), encoding='utf-8'))
     for _slug, _v in (_sp.get('cards') or {}).items():
         _img = (_v or {}).get('image') or ''
         if _slug and _img:
+            if str(_slug).strip() in EXCLUDED_PHOTOS:
+                print('source photo excluded by the desk: %s' % (_slug,), file=sys.stderr)
+                continue
             # HEAD قبل الكارت (main 20/12 06:46): أي /assets/news/ مش موجود أو فاضي
             # على القرص بيطلع صورة مكسورة على الهوست. الفحص محلي قبل النشر،
             # والمدخل يسقط فالكارت ياخد صورة محايدة بدل المكسورة.
