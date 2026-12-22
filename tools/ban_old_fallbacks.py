@@ -15,6 +15,25 @@ SETS_FILE = os.path.join(ROOT, 'content', 'fallback-sets.json')
 DEFAULT = ['giza-street.jpg', 'parliament-of-egypt.jpg', 'city-traffic.jpg',
            'nile-cairo.jpg', 'belgrade-city.jpg']
 
+# صور المصادر المستبعدة (main 22/12 18:47): صورة منافس منشورة على صفحة قديمة لازم
+# تتشال. البناء بيسقطها من الجديد، والحارس هو اللي بيوصل للصفحات اللي اتكتبت خلاص.
+EXCL_FILE = os.path.join(ROOT, 'content', 'photo-exclusions.json')
+_EXCL = None
+_CRED_HITS = 0
+
+
+def excluded_slugs():
+    global _EXCL
+    if _EXCL is None:
+        try:
+            doc = json.load(open(EXCL_FILE, encoding='utf-8'))
+            _EXCL = {str((r or {}).get('slug') or '').strip() for r in (doc.get('reject') or [])}
+            _EXCL.discard('')
+        except Exception as exc:
+            sys.stderr.write('credit guard: exclusions unreadable (%r)\n' % (exc,))
+            _EXCL = set()
+    return _EXCL
+
 # الرئيسية: منع التكرار المتجاور بس، والسقف اليومي ٣ زي باقي الصفحات
 # (main 21/12 09:55: الكارت العادي ياخد صورة مقاله حتى لو فريم مكتبة — منع الصورة
 # المحايدة كان على الهيرو بس. الشرط الوحيد: مفيش نفس الصورة في كرتين متجاورين).
@@ -230,6 +249,23 @@ def clean(html, sec, sets, default, union, caps=(CAP_TIGHT, CAP_WIDE), st=None, 
         out.append(_clean_part(part, _psec, sets, default, union, used, pickers, caps, st))
     res = ''.join(out)
     if _fig is not None:
+        global _CRED_HITS
+        _fsrc = re.search(r'<img\b[^>]*src="([^"]+)"', _fig)
+        _mnews = re.match(r'/assets/news/([^/?#]+)\.jpe?g$', _fsrc.group(1)) if _fsrc else None
+        if _mnews and _mnews.group(1) in excluded_slugs():
+            # الصفحة دي فيها صورة مصدر مستبعدة: تتشال وتاخد فريم قسمها بلافتة.
+            _pool = [f for f in (sets.get(_fig_sec) or default) if is_eg_name(f) == _fig_eg]
+            if not _pool:
+                _pool = [f for f in default if is_eg_name(f) == _fig_eg]
+            if _pool:
+                _ix = sum(ord(_c) for _c in _htxt) % len(_pool) if _htxt else 0
+                _fig = _fig.replace(_fsrc.group(1), '/assets/fallback/' + _pool[_ix], 1)
+                _fig = re.sub(r'(<img\b[^>]*?)alt="[^"]*"', r'\1alt="صورة تعبيرية"', _fig, count=1)
+                if re.search(r'<figcaption[^>]*>[\s\S]*?</span>', _fig):
+                    _fig = re.sub(r'(</span>)[^<]*(</figcaption>)', r'\1صورة تعبيرية\2', _fig, count=1)
+                else:
+                    _fig = re.sub(r'(<figcaption[^>]*>)[^<]*(</figcaption>)', r'\1صورة تعبيرية\2', _fig, count=1)
+                _CRED_HITS += 1
         _fimg = IMG_RE.search(_fig)
         if _fimg and is_eg_name(_fimg.group(1)) and not _fig_eg:
             _pool = [f for f in (sets.get(_fig_sec) or default) if not is_eg_name(f)]
@@ -282,7 +318,9 @@ def main(root='docs'):
                 _ms2 = re.search(r'class="pmore pmore--sec" href="/section/([a-z]+)/"', t)
                 if _ms2:
                     sec = _ms2.group(1)
-            if '/assets/fallback/' not in t:
+            # صفحات صورها المصدر بس (مش فريمات) كانت بتتخطى، فصورة مستبعدة على صفحة
+            # قديمة كانت تفضل (main 22/12 18:47).
+            if '/assets/fallback/' not in t and '/assets/news/' not in t:
                 continue
             if rel == ['index.html']:
                 _caps, _st = (CAP_FRONT, CAP_FRONT), {'empty': 0, 'max': FRONT_TEXT_ONLY_MAX}
@@ -304,6 +342,8 @@ def main(root='docs'):
             else:
                 _pstats['matched'] += 1
     sys.stderr.write('fallback guard: %d page(s) cleaned\n' % changed)
+    if _CRED_HITS:
+        sys.stderr.write('credit guard: %d page(s) source photo replaced (excluded outlet)\n' % (_CRED_HITS,))
     sys.stderr.write('fallback guard: %d pages section-matched / %d on default set / %d mismatched\n'
                      % (_pstats['matched'], _pstats['default'], _pstats['mismatch']))
     if _pstats.get('names'):
