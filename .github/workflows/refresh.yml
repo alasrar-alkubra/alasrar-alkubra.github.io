@@ -450,6 +450,18 @@ jobs:
           git commit -m 'docs: keep the built site in the repo' -- docs content/published-index.json content/page-first-seen.json content/fallback-usage.json content/modified.json content/source-urls-auto.json
           push_log=$(mktemp)
           for attempt in 1 2 3; do
+            if (( attempt > 1 )); then
+              # تعارض دفع مش سباق refs: التشغيلة بدأت قبل كوميت دخل main (طبعة الديسك مثلًا)،
+              # وإعادة المحاولة من غير سحب بتفشل بنفس السبب كل مرة (main 22/12 11:15).
+              if git fetch --quiet origin main && git rebase origin/main > "$push_log" 2>&1; then
+                echo 'rebased on origin/main'
+              else
+                git rebase --abort >/dev/null 2>&1 || true
+                echo 'REFUSING TO PUBLISH: rebase on origin/main failed.' >&2
+                cat "$push_log" >&2
+                exit 1
+              fi
+            fi
             python3 "$validate"
             if git push origin HEAD:main > "$push_log" 2>&1; then
               cat "$push_log"
