@@ -2562,6 +2562,50 @@ PHOTO_RIGHTS = {}  # slug -> {'licence': ..., 'source': ...} يُملأ فقط �
 # لا يُخمَّن مسار من اسم السلاج. السجل الداخلي في content/photo-provenance.json.
 SOURCE_PHOTOS = {}
 SOURCE_CREDITS = {}
+PURGED_LOGOS = []
+
+
+def _photo_is_logo(_path):
+    """True لو الصورة لوجو/جرافيك مسطح. None لو مفيش Pillow (يتسجل في اللوج)."""
+    try:
+        from PIL import Image as _PImage
+        from collections import Counter as _PCounter
+    except Exception:
+        return None
+    try:
+        _im = _PImage.open(_path)
+        _g = _im.convert('RGB').resize((160, 90))
+        _px = list(_g.getdata())
+    except Exception:
+        return False
+    _total = len(_px) or 1
+    _q = [(_r >> 4, _gg >> 4, _b >> 4) for _r, _gg, _b in _px]
+    _c = _PCounter(_q)
+    _top3 = sum(_n for _, _n in _c.most_common(3)) / _total
+    _distinct = len(_c)
+    _bw = sum(1 for _r, _gg, _b in _px
+              if (_r > 240 and _gg > 240 and _b > 240) or (_r < 15 and _gg < 15 and _b < 15)) / _total
+    if _distinct <= 40:
+        return True
+    if _top3 >= 0.85 and _distinct <= 80:
+        return True
+    if _bw >= 0.80 and _top3 >= 0.70:
+        return True
+    # خلفية فاتحة جدًا + ألوان قليلة (flat_logo)
+    try:
+        _g2 = _im.convert('RGB').resize((80, 45))
+        _px2 = list(_g2.getdata())
+        _n2 = len(_px2) or 1
+        _light = 0
+        for _r, _gg, _b in _px2:
+            _mx, _mn = max(_r, _gg, _b), min(_r, _gg, _b)
+            if _mx / 255.0 > 0.75 and (0 if _mx == 0 else (_mx - _mn) / float(_mx)) < 0.12:
+                _light += 1
+        if (100.0 * _light / _n2) >= 85 and len(set(_px2)) < 1500:
+            return True
+    except Exception:
+        pass
+    return False
 # قايمة استبعاد الديسك (main 22/12 07:01): content/photo-exclusions.json كانت بتتكتب
 # ومكنش حد بيقراها، فصورة مرفوضة كانت تفضل تظهر. البناء بقى بيسقط أي سلَغ فيها،
 # والكارت بياخد البديل المعتمد من fallback-assign بدل الصورة المرفوضة.
@@ -2602,6 +2646,15 @@ try:
                 if _sz < 2000:
                     print('source photo missing on disk, card falls back: %s' % (_slug,), file=sys.stderr)
                     continue
+                _logo = _photo_is_logo(os.path.join(ROOT, _rel))
+                if _logo is None:
+                    if not PURGED_LOGOS:
+                        print('photo purge: Pillow missing, logo check skipped', file=sys.stderr)
+                        PURGED_LOGOS.append('__no_pillow__')
+                elif _logo:
+                    print('photo purge: %s (logo or flat graphic)' % (_slug,), file=sys.stderr)
+                    PURGED_LOGOS.append(_slug)
+                    continue
             SOURCE_PHOTOS[str(_slug).strip()] = _img
             # كريدت صورة المصدر (قرار أشرف ١٢ ديسمبر): «الصورة: <المصدر>» ظاهر تحت الصورة.
             _cr = str((_v or {}).get('credit') or '').strip()
@@ -2610,6 +2663,9 @@ try:
     print('source photos: %d mapped' % len(SOURCE_PHOTOS), file=sys.stderr)
 except (OSError, ValueError):
     SOURCE_PHOTOS = {}
+_purged = [x for x in PURGED_LOGOS if x != '__no_pillow__']
+print('photo purge: %d card(s) dropped as logo/flat graphic%s'
+      % (len(_purged), (': ' + ', '.join(_purged)) if _purged else ''), file=sys.stderr)
 
 
 _PHOTO_CAPTIONS = {}
