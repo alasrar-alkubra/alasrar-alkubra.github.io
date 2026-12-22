@@ -2586,10 +2586,19 @@ try:
             # على القرص بيطلع صورة مكسورة على الهوست. الفحص محلي قبل النشر،
             # والمدخل يسقط فالكارت ياخد صورة محايدة بدل المكسورة.
             if str(_img).startswith('/assets/news/'):
-                try:
-                    _sz = os.path.getsize(os.path.join(ROOT, 'docs', str(_img).lstrip('/')))
-                except OSError:
-                    _sz = 0
+                # صورة المصدر بتتفحص في الريبو (main 22/12 07:27): docs لوحدها بتتأخر بناء
+                # واحد عن assets/news، فالصورة اللي اتجلبت بعد آخر بناء كانت الكارت بياخد
+                # فريم مؤقت لبناء كامل. اللي موجود في assets/news بيتنسخ في نفس البناء،
+                # فوجوده هناك كفاية. مفيش أي فحص HTTP هنا: المسار بيقلب أثناء الديبلوي.
+                _rel = str(_img).lstrip('/')
+                _sz = 0
+                for _base in (os.path.join(ROOT, 'docs'), ROOT):
+                    try:
+                        _sz = os.path.getsize(os.path.join(_base, _rel))
+                    except OSError:
+                        _sz = 0
+                    if _sz >= 2000:
+                        break
                 if _sz < 2000:
                     print('source photo missing on disk, card falls back: %s' % (_slug,), file=sys.stderr)
                     continue
