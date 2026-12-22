@@ -256,6 +256,16 @@ jobs:
         run: |
           set -o pipefail
           python3 build.py 2>&1 | tee /tmp/build.out
+      - name: Drop empty payload files
+        # حِمل بصفر بايت ما بيتطبّقش أبدًا، وبيكسّر محرر جيت هَب (500)، فبيتشال هنا
+        # وسطر الإثبات بيتكتب في build-notes (main 22/12 16:54).
+        run: |
+          n=0
+          for f in content/payloads/*.json; do
+            [ -e "$f" ] || continue
+            if [ ! -s "$f" ]; then rm -f "$f"; n=$((n+1)); fi
+          done
+          echo "payload: $n empty files removed" | tee -a /tmp/build.out
       - name: Institutional fallbacks only
         # حماية دائمة (main 19/12 18:13 و18:44): أي صورة من مكتبة assets/fallback مش
         # من مجموعة الأقسام المؤسسية بتتبدل قبل النشر — كارت، سايدبار، وصفحة خبر.
@@ -479,7 +489,7 @@ jobs:
               _out = []
           _want = ('videos:', 'onerror:', 'retract:', 'photos:', 'live results:', 'fixtures',
                    'modified:', 'tpl:', 'frame guard:', 'photo guard:', 'sitemap:',
-                   'fallback guard:')
+                   'fallback guard:', 'payload:')
           _keep = [_l.strip() for _l in _out if _l.strip().startswith(_want)]
           _notes = ['built_at: %s' % (v.get('built_at') or '-'),
                     'items: %s' % (v.get('items') or 0),
@@ -489,12 +499,12 @@ jobs:
               fh.write('\n'.join(_notes) + '\n')
           print('build notes: %d line(s)' % len(_notes))
           PYBUILDLOG
-          git add -- docs content/published-index.json content/page-first-seen.json content/fallback-usage.json content/modified.json content/source-urls-auto.json content/build-log.tsv content/build-notes.txt
+          git add -- docs content/published-index.json content/page-first-seen.json content/fallback-usage.json content/modified.json content/source-urls-auto.json content/build-log.tsv content/build-notes.txt content/payloads
           if git diff --cached --quiet -- docs; then
             echo 'docs unchanged'
             exit 0
           fi
-          git commit -m 'docs: keep the built site in the repo' -- docs content/published-index.json content/page-first-seen.json content/fallback-usage.json content/modified.json content/source-urls-auto.json content/build-log.tsv content/build-notes.txt
+          git commit -m 'docs: keep the built site in the repo' -- docs content/published-index.json content/page-first-seen.json content/fallback-usage.json content/modified.json content/source-urls-auto.json content/build-log.tsv content/build-notes.txt content/payloads
           push_log=$(mktemp)
           for attempt in 1 2 3; do
             if (( attempt > 1 )); then
