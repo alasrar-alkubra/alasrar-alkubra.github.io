@@ -5309,10 +5309,15 @@ def main():
         # الجملة تختفي بدل ما تتقال غلط.
         _pnote_mod = _modified_at(it['slug'])
         _pnote_txt = ''
-        if _pnote_mod and (not _FSMAP.get(it['slug']) or _pnote_mod > str(_FSMAP.get(it['slug']))):
+        # السطر يظهر بس لو وقت التعديل أحدث فعلاً من وقت النشر (main 22/12 11:02):
+        # «آخر تحديث = نفس وقت النشر» ضوضاء وبيوحي إن حاجة اتغيرت وهي ماجتش.
+        _pnote_pub, _ = _pub_mod(it)
+        if _pnote_mod and _pnote_pub:
             try:
                 _pmd = datetime.datetime.fromisoformat(str(_pnote_mod).replace('Z', '+00:00'))
-                _pnote_txt = f'آخر تحديث للصفحة {day(_pmd)}، {clock(_pmd)}. '
+                _ppd = datetime.datetime.fromisoformat(str(_pnote_pub).replace('Z', '+00:00'))
+                if (_pmd - _ppd).total_seconds() > 60:
+                    _pnote_txt = f'آخر تحديث للصفحة {day(_pmd)}، {clock(_pmd)}. '
             except ValueError:
                 _pnote_txt = ''
         if it.get('time_real') is False and _fsdt is not None:
