@@ -13,6 +13,7 @@ import html
 import json
 import os
 import re
+import sys
 import datetime
 import urllib.request
 
@@ -780,6 +781,62 @@ def _fixture_rows(root):
     return rows
 
 
+def _fill_results(root, ms, now):
+    """نتايج من ملف المواعيد تملأ الفراغات بس (main 22/12 09:39).
+
+    النتيجة اللي في الفيد هي الأصل: أي ماتش عنده سكور في live.json مايتلمسش،
+    حتى لو ملف المواعيد قال رقم تاني. الصف اللي جاي من الديسك بيتعلّم بمصدره
+    (source='fixtures') لأن السكور من غير مصدر مكتوب بيترمي في _guard.
+    """
+    import sys
+    path = os.path.join(root, 'content/fixtures.json')
+    if not os.path.exists(path):
+        print('live results: SKIPPED - content/fixtures.json is not there', file=sys.stderr)
+        return ms
+    doc = load(path)
+    rows = doc.get('yesterday_fill') or []
+    filled, skipped = [], []
+    for r in rows:
+        home = str(r.get('home') or '').strip()
+        away = str(r.get('away') or '').strip()
+        date = str(r.get('date') or '').strip()
+        score = str(r.get('score') or '').strip().replace('–', '-').replace('—', '-')
+        if not (home and away and date and score):
+            continue
+        bits = [b.strip() for b in score.split('-')]
+        if len(bits) != 2 or not all(b.isdigit() for b in bits):
+            skipped.append('%s-%s (score %r)' % (home, away, score))
+            continue
+        h, a = int(bits[0]), int(bits[1])
+        cand = None
+        for m in ms:
+            if str(m.get('home') or '').strip() != home:
+                continue
+            if str(m.get('away') or '').strip() != away:
+                continue
+            ko = _dt(m.get('kickoff')) or _dt(m.get('date'))
+            if ko and ko.date().isoformat() != date:
+                continue
+            cand = m
+            break
+        if cand is None:
+            skipped.append('%s-%s (not in the feed)' % (home, away))
+            continue
+        sc = cand.get('score') or {}
+        if sc.get('home') is not None and sc.get('away') is not None:
+            continue  # الفيد عنده نتيجة: مايغلبوش
+        cand['score'] = {'home': h, 'away': a}
+        cand['status'] = 'ft'
+        cand['source'] = 'fixtures'
+        cand['score_source'] = 'fixtures'
+        filled.append('%s %d-%d %s' % (home, h, a, away))
+    print('live results: %d filled from fixtures%s%s'
+          % (len(filled), (': ' + ', '.join(filled)) if filled else '',
+             (' | skipped: ' + ', '.join(skipped)) if skipped else ''),
+          file=sys.stderr)
+    return ms
+
+
 def _merge_fixtures(root, ms, now, days=7):
     """مواعيد ١٧→٢٤ (main 17:50): سحب fixtures.json تتجمع على مواعيد live.json بلا تكرار وبلا صفحات جديدة."""
     seen = set()
@@ -936,6 +993,11 @@ def render_all(root, dist, base, now=None):
         pass
     # المواعيد ١٧→٢٤: سحب fixtures.json تُضاف للعرض وحده (بلا صفحات ماتش جديدة)
     doc['matches'] = _merge_fixtures(root, doc.get('matches') or [], now)
+    try:
+        doc['matches'] = _fill_results(root, doc['matches'], now)
+    except Exception as _fexc:
+        print('live results: SKIPPED - %r' % (_fexc,), file=sys.stderr)
+
     doc['matches'], _stale = _guard(doc['matches'], doc.get('updated'), now)
     doc['matches'] = [_effective(m, now) for m in doc['matches']]
     global BIG_IDS
