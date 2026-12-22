@@ -697,3 +697,91 @@ jobs:
         with:
           timeout: 300000
           error_count: 10
+  # سلسلة الواير (main 22/12 09:05): كل تشغيلة تبعت اللي بعدها، مهما كان عمر البناء.
+  # السبب: ٣١ وقفة > ١٥ دقيقة في ٢٤ ساعة، مجموعها ٧٠٩ دقيقة — الكرون بيسكت بعد
+  # بناء ناجح، والموقع بيفضل قديم. الحارس على البناء مش على الإرسال: التشغيلة
+  # الجاية هي اللي تقرر تبني ولا لأ، عن طريق gate اللي فوق.
+  # مفتاح الإيقاف: متغير الريبو CHAIN = off (Settings → Variables). سطر واحد،
+  # من غير كوميت ومن غير انتظار نشر. أي قيمة تانية أو مفيش متغير = السلسلة شغالة.
+  chain:
+    needs: [gate, build, deploy]
+    if: always() && vars.CHAIN != 'off'
+    permissions:
+      actions: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: dispatch the next link of the chain
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHAIN_SWITCH: ${{ vars.CHAIN }}
+        run: |
+          python3 - <<'PYCHAIN'
+          import json, os, urllib.request, datetime as dt
+          repo = os.environ['GITHUB_REPOSITORY']
+          me = int(os.environ['GITHUB_RUN_ID'])
+          token = os.environ.get('GH_TOKEN', '')
+          switch = os.environ.get('CHAIN_SWITCH') or 'on'
+          api = 'https://api.github.com/repos/%s/actions' % repo
+
+
+          def headers():
+              h = {'Accept': 'application/vnd.github+json'}
+              if token:
+                  h['Authorization'] = 'Bearer ' + token
+              return h
+
+
+          def get(url):
+              return json.load(urllib.request.urlopen(
+                  urllib.request.Request(url, headers=headers()), timeout=20))
+
+
+          print('chain: switch CHAIN=%s (off stops the chain)' % switch)
+          if switch == 'off':
+              print('chain: SKIPPED - the switch is off')
+              raise SystemExit(0)
+          try:
+              runs = get(api + '/workflows/refresh.yml/runs?per_page=20').get('workflow_runs') or []
+          except Exception as exc:
+              print('chain: SKIPPED - cannot read the run list (%r)' % (exc,))
+              raise SystemExit(0)
+          now = dt.datetime.now(dt.timezone.utc)
+          ids = [int(r['id']) for r in runs]
+          before = [i for i in ids if i < me]
+          prev = max(before) if before else None
+          live, recent = [], []
+          for r in runs:
+              rid = int(r['id'])
+              if rid == me:
+                  continue
+              if r.get('status') in ('queued', 'pending', 'in_progress', 'waiting', 'requested'):
+                  live.append(r['run_number'])
+              if rid == prev:
+                  continue
+              try:
+                  created = dt.datetime.fromisoformat(r['created_at'].replace('Z', '+00:00'))
+              except Exception:
+                  continue
+              if (now - created).total_seconds() < 240:
+                  recent.append(r['run_number'])
+          if live:
+              print('chain: SKIPPED - run #%s is still live; one link at a time' % live[0])
+              raise SystemExit(0)
+          if recent:
+              print('chain: SKIPPED - run(s) %s started in the last 4 min; not starting a second chain' % recent)
+              raise SystemExit(0)
+          if os.environ.get('DRY_RUN') == '1':
+              print('chain: DRY RUN - would dispatch now')
+              raise SystemExit(0)
+          body = json.dumps({'ref': 'main'}).encode()
+          req = urllib.request.Request(
+              api + '/workflows/refresh.yml/dispatches', data=body, method='POST',
+              headers=dict(headers(), **{'Content-Type': 'application/json'}))
+          try:
+              urllib.request.urlopen(req, timeout=20)
+          except Exception as exc:
+              print('chain: dispatch FAILED (%r) - the cron still covers it' % (exc,))
+              raise SystemExit(0)
+          print('chain: dispatched the next run after #%s' % os.environ.get('GITHUB_RUN_NUMBER', '?'))
+          PYCHAIN
