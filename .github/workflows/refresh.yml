@@ -1,7 +1,7 @@
 name: refresh
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "*/10 * * * *"
   push:
     branches: [main]
     # البناء من البوش للكود بس (main 19/12 16:10): تعديل content/ أو docs/ ميتطلقش
