@@ -5341,8 +5341,11 @@ def main():
     for it in items + older:
         apply_source_photos([it])
         _tpl_old = _TPL_WAS.get(str(it.get('slug') or ''), None)
-        _tpl_stale = (str(_tpl_old) != str(TPL_VER)
-                      and str(it.get('slug') or '') in _before_pages
+        # _before_pages بتتحسب بعد مسح docs/، فبتطلع فاضية دايمًا. المرجع الصح هو نسخة
+        # الصفحات القديمة اللي بتتاخد قبل المسح (_prev_news).
+        _tpl_had_page = bool(_prev_news) and os.path.exists(
+            os.path.join(_prev_news, 'news', str(it.get('slug') or ''), 'index.html'))
+        _tpl_stale = (str(_tpl_old) != str(TPL_VER) and _tpl_had_page
                       and len(_TPL_DONE) < _TPL_BUDGET)
         if (EDITORIAL_ONLY and not it.get('edited') and it.get('kind') != 'video'
                 and (it.get('slug') or '') not in PUBLISHED_SLUGS and not _tpl_stale):
