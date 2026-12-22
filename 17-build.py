@@ -6213,6 +6213,48 @@ def main():
     urls = [(_p, _d, _c, _pr) for (_p, _d, _c, _pr) in urls if _has_file(_p)]
     if len(urls) != _before_n:
         print('sitemap: dropped %d url(s) with no file' % (_before_n - len(urls)), file=sys.stderr)
+    # كل صفحة أخبار موجودة على القرص لازم تكون في السايت ماب (main 22/12 2:39): صفحة
+    # منشورة ومش معلنة = محتوى مستني جوجل يلاقيه لوحده. الاستثناءات بس: المسحوبة،
+    # وصفحات التحويل (noindex)، وأي مسار مش صفحة خبر.
+    _sm_paths = {_p for (_p, _d, _c, _pr) in urls}
+    _fsm = load_first_seen()
+    _added = 0
+    try:
+        _ndirs = sorted(os.listdir(os.path.join(DIST, 'news')))
+    except OSError:
+        _ndirs = []
+    for _d2 in _ndirs:
+        _p2 = '/news/%s/' % _d2
+        if _p2 in _sm_paths or _d2 in UNPUBLISH:
+            continue
+        _f2 = os.path.join(DIST, 'news', _d2, 'index.html')
+        if not os.path.isfile(_f2):
+            continue
+        try:
+            with open(_f2, encoding='utf-8') as _fh2:
+                if 'http-equiv="refresh"' in _fh2.read(800):
+                    continue
+        except OSError:
+            continue
+        _d3 = None
+        try:
+            _fs = str(_fsm.get(_d2) or '')
+            if _fs:
+                _d3 = datetime.datetime.fromisoformat(_fs)
+        except ValueError:
+            _d3 = None
+        if _d3 is None:
+            try:
+                _d3 = datetime.datetime.fromtimestamp(os.path.getmtime(_f2), D.TZ)
+            except OSError:
+                _d3 = _newest_all
+        urls.append((_p2, _d3, 'daily', '0.6'))
+        _sm_paths.add(_p2)
+        _added += 1
+    _news_disk = len([_x for _x in _ndirs if os.path.isfile(os.path.join(DIST, 'news', _x, 'index.html'))])
+    _news_sm = len([1 for (_p3, _d4, _c4, _p4) in urls if _p3.startswith('/news/')])
+    print('sitemap: %d news pages on disk / %d in sitemap / %d missing (%d added this build)'
+          % (_news_disk, _news_sm, max(0, _news_disk - _news_sm), _added), file=sys.stderr)
     sm = ''.join(f'<url><loc>{BASE}{p}</loc><lastmod>{_lastmod(d)}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>'
                  for p, d, c, pr in urls)
     write('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
