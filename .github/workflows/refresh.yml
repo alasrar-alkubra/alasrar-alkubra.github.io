@@ -253,7 +253,9 @@ jobs:
         run: python3 -m pip install --quiet --disable-pip-version-check pillow || echo 'pillow install failed; the logo check will log SKIPPED'
       - name: Build the wire from live sources
         timeout-minutes: 10
-        run: python3 build.py
+        run: |
+          set -o pipefail
+          python3 build.py 2>&1 | tee /tmp/build.out
       - name: Institutional fallbacks only
         # حماية دائمة (main 19/12 18:13 و18:44): أي صورة من مكتبة assets/fallback مش
         # من مجموعة الأقسام المؤسسية بتتبدل قبل النشر — كارت، سايدبار، وصفحة خبر.
@@ -465,13 +467,29 @@ jobs:
           with open('content/build-log.tsv', 'a', encoding='utf-8') as fh:
               fh.write(line)
           print('build log: %s' % line.strip())
+          # content/build-notes.txt (main 22/12 2:14): سجل الحقيقة — بيتولد من جديد كل بناء،
+          # وكل سطر إثبات بيتقرا من raw من غير متصفح ولا توكن.
+          try:
+              _out = open('/tmp/build.out', encoding='utf-8', errors='replace').read().splitlines()
+          except Exception:
+              _out = []
+          _want = ('videos:', 'onerror:', 'retract:', 'photos:', 'live results:', 'fixtures',
+                   'modified:', 'tpl:', 'frame guard:', 'photo guard:')
+          _keep = [_l.strip() for _l in _out if _l.strip().startswith(_want)]
+          _notes = ['built_at: %s' % (v.get('built_at') or '-'),
+                    'items: %s' % (v.get('items') or 0),
+                    'sitemap urls: %d' % sm,
+                    'feeds skipped: %s' % (sk or '0')] + _keep[-40:]
+          with open('content/build-notes.txt', 'w', encoding='utf-8') as fh:
+              fh.write('\n'.join(_notes) + '\n')
+          print('build notes: %d line(s)' % len(_notes))
           PYBUILDLOG
-          git add -- docs content/published-index.json content/page-first-seen.json content/fallback-usage.json content/modified.json content/source-urls-auto.json content/build-log.tsv
+          git add -- docs content/published-index.json content/page-first-seen.json content/fallback-usage.json content/modified.json content/source-urls-auto.json content/build-log.tsv content/build-notes.txt
           if git diff --cached --quiet -- docs; then
             echo 'docs unchanged'
             exit 0
           fi
-          git commit -m 'docs: keep the built site in the repo' -- docs content/published-index.json content/page-first-seen.json content/fallback-usage.json content/modified.json content/source-urls-auto.json content/build-log.tsv
+          git commit -m 'docs: keep the built site in the repo' -- docs content/published-index.json content/page-first-seen.json content/fallback-usage.json content/modified.json content/source-urls-auto.json content/build-log.tsv content/build-notes.txt
           push_log=$(mktemp)
           for attempt in 1 2 3; do
             if (( attempt > 1 )); then
