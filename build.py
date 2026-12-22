@@ -895,6 +895,13 @@ finally:
                           if str((_v5s or {}).get('image') or '').startswith('/assets/news/'))
         except Exception:
             _DESK5 = set()
+        # استبعاد الديسك بيسقط حماية «صورة الديسك» (main 22/12 07:01): السلَغ المرفوض
+        # في content/photo-exclusions.json لازم ياخد البديل المعتمد، مش يفضل على صورته.
+        try:
+            _ex5 = _j5.load(open('content/photo-exclusions.json', encoding='utf-8')).get('reject') or []
+            _DESK5 = _DESK5 - set(str((_r5 or {}).get('slug') or '').strip() for _r5 in _ex5)
+        except Exception:
+            pass
         _USED5 = {}
         _CAPDAYS5 = ('2026-12-18', '2026-12-19', '2026-12-20', '2026-12-21')
 
@@ -930,12 +937,16 @@ finally:
             _an5 = _ASSIGN5.get(_slug5)
             if _an5 and _slug5 not in _DESK5:
                 _an5 = str(_an5)
+                # مسار كامل في التوزيع = قرار ديسك صريح على الفريم ده بالذات، فقاعدة
+                # «مفيش eg- على خبر مش مصري» مابتلغيهوش (main 22/12 07:01: خبر المناخ
+                # مصري بس سكشنه «أحدث الأخبار»). الاسم المجرد لسه بيتبع القاعدة.
+                _explicit5 = _an5.startswith('/')
                 if _an5.startswith('/'):
                     _an5 = _an5.rsplit('neutral-', 1)[-1].rsplit('.', 1)[0]
                 _ap5 = '/assets/fallback/neutral-%s.jpg' % _an5
                 _md5 = _re5.search(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})', _t5)
                 _day5 = _md5.group(1) if _md5 else ''
-                _egok5 = (_sec5 == 'misr') or (not _an5.startswith('eg-'))
+                _egok5 = (_sec5 == 'misr') or (not _an5.startswith('eg-')) or _explicit5
                 _okcap5 = (_egok5 and _fbexists5(_an5)
                            and (_day5 not in _CAPDAYS5 or _USED5.get((_day5, _an5), 0) < 3))
                 if not _okcap5 and _day5 in _CAPDAYS5:
