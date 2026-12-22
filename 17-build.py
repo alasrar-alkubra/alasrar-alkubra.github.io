@@ -6491,9 +6491,33 @@ if __name__ == '__main__':
         merge_content_from_main()
     else:
         main()
+        # العدّاد بيقيس صفحات مش تكرارات (main 22/12 2:47): الرقم القديم كان بيعدّ
+        # كل onerror في كل ملف فطلع ١٦٨٠٤ على موقع فيه ١٩٢٩ صفحة. الرقم المستحيل
+        # أسوأ من مفيش رقم، فلو العدد طلع أكبر من صفحات الموقع البناء بيقول FAILED.
         try:
-            print('onerror: %d distinct fallbacks across %d articles'
-                  % (len(R._ONERR_STATS['frames']), R._ONERR_STATS['articles']), file=sys.stderr)
+            import re as _re3
+            _nd = os.path.join(DIST, 'news')
+            _pages = [_x for _x in os.listdir(_nd)
+                      if os.path.isfile(os.path.join(_nd, _x, 'index.html'))]
+            _with = 0
+            _frames = {}
+            for _dn in _pages:
+                try:
+                    _h = open(os.path.join(_nd, _dn, 'index.html'), encoding='utf-8').read()
+                except OSError:
+                    continue
+                _ms = _re3.findall(r"this\.onerror=null;this\.src='([^']*)'", _h)
+                if not _ms:
+                    continue
+                _with += 1
+                for _m2 in set(_ms):
+                    _frames[_m2] = _frames.get(_m2, 0) + 1
+            if _with > len(_pages):
+                print('onerror: FAILED - %d pages counted, only %d news pages exist'
+                      % (_with, len(_pages)), file=sys.stderr)
+            else:
+                print('onerror: %d distinct fallbacks across %d pages (of %d news pages)'
+                      % (len(_frames), _with, len(_pages)), file=sys.stderr)
         except Exception as _exc:
             print('onerror: SKIPPED (%r)' % (_exc,), file=sys.stderr)
     fb_usage_flush()
