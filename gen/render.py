@@ -1007,22 +1007,37 @@ def p_meta(it):
             '<time datetime="%s">%s</time></div>' % (e(secname(it)), iso(it['dt']), when(it['dt'])))
 
 
+def _split_cap(html):
+    """يفصل كريدت/كابشن الصورة عن وسم الصورة.
+
+    الكريدت كان بيتولد جوّه <a> البطاقة، والبطاقة flex، فالكريدت يبقى عنصر فليكس
+    تالت يزاحم العنوان ويكسره كلمة كلمة (main 22/12 12:46). دلوقتي بيتطبع بره
+    الرابط، بلوك تحت الكارت بعرضه الكامل، والعنوان ياخد مساحته."""
+    i = html.find('<span class="pimg-cap">')
+    if i < 0:
+        return html, ''
+    return html[:i], html[i:]
+
+
 def p_card(it):
     """بطاقة كبيرة: صورة 16:9 فوق العنوان، عنوان سطرين، وسم القسم والوقت تحته."""
-    return ('<article class="pcarditem"><a href="/news/%s/">%s<div class="ptxt"><h3>%s</h3>%s</div></a></article>'
-            % (it['slug'], p_media(it, '16x9'), e(it['headline']), p_meta(it)))
+    _img, _cap = _split_cap(p_media(it, '16x9'))
+    return ('<article class="pcarditem"><a href="/news/%s/">%s<div class="ptxt"><h3>%s</h3>%s</div></a>%s</article>'
+            % (it['slug'], _img, e(it['headline']), p_meta(it), _cap))
 
 
 def p_lead(it):
     """العنصر الرئيسي: صورة 4:3 على اليمين والنص على اليسار."""
-    return ('<article class="plead"><a href="/news/%s/">%s<div class="ptxt"><h3>%s</h3>%s</div></a></article>'
-            % (it['slug'], p_media(it, '43'), e(it['headline']), p_meta(it)))
+    _img, _cap = _split_cap(p_media(it, '43'))
+    return ('<article class="plead"><a href="/news/%s/">%s<div class="ptxt"><h3>%s</h3>%s</div></a>%s</article>'
+            % (it['slug'], _img, e(it['headline']), p_meta(it), _cap))
 
 
 def p_item(it):
     """العنصر الصغير: صورة مربعة على اليمين وعنوان حتى أربعة أسطر."""
-    return ('<article class="pitem"><a href="/news/%s/">%s<div class="ptxt"><h3>%s</h3>%s</div></a></article>'
-            % (it['slug'], p_media(it, 'sq'), e(it['headline']), p_meta(it)))
+    _img, _cap = _split_cap(p_media(it, 'sq'))
+    return ('<article class="pitem"><a href="/news/%s/">%s<div class="ptxt"><h3>%s</h3>%s</div></a>%s</article>'
+            % (it['slug'], _img, e(it['headline']), p_meta(it), _cap))
 
 
 def p_more(slug, label='عرض المزيد'):
