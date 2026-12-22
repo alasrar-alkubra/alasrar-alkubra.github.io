@@ -1,6 +1,6 @@
 {
  "note": "قايمة استبعاد من ديسك الصور (main 19/12 20:40): السلَغات دي ميتجلبش لها صورة، ولو عندها صورة تتشال.",
- "generated": "2026-12-19T20:41+02:00",
+ "generated": "2026-12-22T07:04:43+02:00",
  "reject": [
   {
    "slug": "alsytra-ala-hryq-fy-mkhbz-baswan-1c2a",
@@ -25,6 +25,10 @@
   {
    "slug": "hakm-darfwr-yrbt-alhdna-alansanya-banshab-al-daeam",
    "reason": "ملف الصورة نفسه 404 على السيرفر — الصورة مكسورة على الصفحة الحية"
+  },
+  {
+   "slug": "hl-nshhd-shta-qarsa-fy-msr-mrkz-almnakh-ykshf-tathyr-alnynw-2a04",
+   "reason": "كومبوزيت من صورتين غير مرتبطين (برق فوق مدينة + شخص بمظلة) بخط لحام باين في النص — ممنوع (ديسك الصور 22/12 07:01)"
   }
  ],
  "needs_check": [
