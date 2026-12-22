@@ -279,11 +279,15 @@ def main(root='docs'):
                 _pstats['default'] += 1
             elif _PAGE['spill']:
                 _pstats['mismatch'] += 1
+                if len(_pstats.setdefault('names', [])) < 6:
+                    _pstats['names'].append('%s(%d)' % ('/'.join(rel), _PAGE['spill']))
             else:
                 _pstats['matched'] += 1
     sys.stderr.write('fallback guard: %d page(s) cleaned\n' % changed)
     sys.stderr.write('fallback guard: %d pages section-matched / %d on default set / %d mismatched\n'
                      % (_pstats['matched'], _pstats['default'], _pstats['mismatch']))
+    if _pstats.get('names'):
+        sys.stderr.write('fallback guard: mismatched sample: %s\n' % ', '.join(_pstats['names']))
     return 0
 
 
