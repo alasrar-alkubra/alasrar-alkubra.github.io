@@ -2693,6 +2693,31 @@ except (OSError, ValueError) as _fxexc:
     print('fixtures: SKIPPED - cannot read content/fixtures.json (%r)' % (_fxexc,), file=sys.stderr)
 
 
+# ملف النتايج (main 22/12 09:37): content/live.json بيتكتب بإيد أو من الديسك — مفيش جلب
+# تلقائي ليه في المنظومة. آخر كتابة كانت ٢١ ديسمبر ١٢:٤١ ص، وقسم النتايج فضل ساعات
+# بيقول إنه قديم من غير ما حد ياخد باله. السطر ده إثبات كل بناء؛ والبانر على /live/
+# بيفضل ظاهر زي ما هو — الاتنين مع بعض، مش واحد بدل التاني.
+try:
+    _lvdoc = json.load(open(os.path.join(ROOT, 'content/live.json'), encoding='utf-8'))
+    _lvs = str(_lvdoc.get('updated') or _lvdoc.get('generated_at_cairo') or '')
+    _lvdt = None
+    for _lvf in ('%Y-%m-%dT%H:%M:%S%z', '%Y-%m-%dT%H:%M%z'):
+        try:
+            _lvdt = datetime.datetime.strptime(_lvs, _lvf)
+            break
+        except ValueError:
+            continue
+    if _lvdt is None:
+        print('live: SKIPPED - no readable updated in content/live.json', file=sys.stderr)
+    else:
+        _lvh = (datetime.datetime.now(_lvdt.tzinfo) - _lvdt).total_seconds() / 3600.0
+        print('live: results last updated %s (%.1fh old)%s'
+              % (_lvdt.strftime('%Y-%m-%d %H:%M'), _lvh,
+                 ' STALE - over 6h' if _lvh > 6 else ''), file=sys.stderr)
+except (OSError, ValueError) as _lvexc:
+    print('live: SKIPPED - cannot read content/live.json (%r)' % (_lvexc,), file=sys.stderr)
+
+
 _PHOTO_CAPTIONS = {}
 try:
     _pc = json.load(open(os.path.join(ROOT, 'content/photo-captions.json'), encoding='utf-8'))
