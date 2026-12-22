@@ -263,7 +263,9 @@ jobs:
           n=0
           for f in content/payloads/*.json; do
             [ -e "$f" ] || continue
-            if [ ! -s "$f" ]; then rm -f "$f"; n=$((n+1)); fi
+            # مدخل مش ملف عادي (مجلد باسم ملف، أو بايت صفر) مش حِمل صالح: بيتشال
+            if [ ! -f "$f" ]; then rm -rf "$f"; n=$((n+1))
+            elif [ ! -s "$f" ]; then rm -f "$f"; n=$((n+1)); fi
           done
           echo "payload: $n empty files removed" | tee -a /tmp/build.out
       - name: Institutional fallbacks only
