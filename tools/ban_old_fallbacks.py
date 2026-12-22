@@ -133,14 +133,21 @@ def _clean_part(html, sec, sets, default, union, used, pickers, caps=(CAP_TIGHT,
     # بنكمل بالمجموعة المحايدة بس، وبعد كده الكارت يفضل بلا صورة.
     pool = list(first) + [f for f in default if f not in first]
     pool_intl = [f for f in pool if not is_eg_name(f)] or [f for f in default if not is_eg_name(f)]
+    # خبر مصري: فريم غير مصري عليه كذب بصري (main 20/12 06:46 و22/12 18:24). قبل كده
+    # كان الحارس بيمنع الاتجاه الواحد بس، فلما مجموعة القسم تخلص كان بياخد belgrade-city
+    # ويحطها على خبر حوادث في المنيا. دلوقتي القاعدة الاتجاهين، والأولوية للهوية على التنويع.
+    pool_eg = [f for f in pool if is_eg_name(f)] or [f for f in default if is_eg_name(f)]
     key = sec or '_'
 
     def _picker(eg_ok):
         k = (key, eg_ok)
+        _pl = pool_eg if eg_ok else pool_intl
+        if not _pl:
+            _pl = pool
         if k not in pickers:
-            pickers[k] = Picker(pool if eg_ok else pool_intl, used, caps)
+            pickers[k] = Picker(_pl, used, caps)
         p = pickers[k]
-        p.pool = pool if eg_ok else pool_intl
+        p.pool = _pl
         return p
 
     _block_used = set()
@@ -199,7 +206,9 @@ def clean(html, sec, sets, default, union, caps=(CAP_TIGHT, CAP_WIDE), st=None, 
     _fig_eg = True
     _fig_sec = ''
     if article:
-        _fm = re.search(r'<figure class="pfig">[\s\S]*?</figure>', html)
+        # الوصف لازم يستحمل أي خاصية زيادة على الفيجور، وإلا الحماية بتفشل في صمت
+        # والحارس يعيد توزيع صورة الخبر نفسه (main 22/12 18:24).
+        _fm = re.search(r'<figure class="pfig"[^>]*>[\s\S]*?</figure>', html)
         if _fm:
             _fig = _fm.group(0)
             # القسم هو الحكم مش النص (main 21/12 10:23): خبر لبنان/فورد كان بياخد فريم
@@ -229,6 +238,17 @@ def clean(html, sec, sets, default, union, caps=(CAP_TIGHT, CAP_WIDE), st=None, 
             if not _pool:
                 _pool = list(default)
             _fig = _fig.replace(_fimg.group(1), _pool[0], 1)
+        elif _fimg and (not is_eg_name(_fimg.group(1))) and _fig_eg:
+            # الاتجاه التاني: خبر مصري بفريم أجنبي. الهوية أهم من التنويع، ولو مفيش
+            # فريم مصري خالص نسيب الفيجور زي ما هو بدل ما نمسح صورة الخبر.
+            _pool = [f for f in (sets.get(_fig_sec) or default) if is_eg_name(f)]
+            if not _pool:
+                _pool = [f for f in default if is_eg_name(f)]
+            if _pool:
+                # مش أول فريم لكل الصفحات: كل خبر ياخد واحد مختلف بالدور من عنوانه،
+                # وإلا ٧٠٠ صفحة تطلع بنفس صورة الشارع (main 22/12 2:47).
+                _ix = sum(ord(_c) for _c in _htxt) % len(_pool) if _htxt else 0
+                _fig = _fig.replace(_fimg.group(1), _pool[_ix], 1)
         res = res.replace('\x01PFIG\x01', _fig, 1)
     return res
 
