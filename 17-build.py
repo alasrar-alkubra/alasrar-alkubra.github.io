@@ -5340,7 +5340,17 @@ def main():
     _INST = ('parliament', 'ministry', 'court', 'cabinet', 'presidency', 'police-hq')
     _seen = {}
     _cleared = 0
-    _cleared_pages = 0
+    _cleared_with = 0
+    _cleared_without = 0
+    _CLEARED = set()
+    # مجموعات الأقسام (نفس ملف الحارس content/fallback-sets.json): الفريم الاحتياطي
+    # لصفحة اتشال فريمها لازم يكون من مجموعة قسمها وباسم موجود فعلًا.
+    _SETS = {}
+    try:
+        with open(os.path.join(ROOT, 'content', 'fallback-sets.json'), encoding='utf-8') as _sfh:
+            _SETS = (json.load(_sfh) or {}).get('sections') or {}
+    except Exception as _sexc:
+        print('frame guard: sets unreadable %r' % (_sexc,), file=sys.stderr)
     _FSMAP = load_first_seen()
     try:
         note_modified(items + older)
@@ -5354,22 +5364,44 @@ def main():
         _lim = _MAX_ORG_USES if (any(_t in _fid for _t in _INST) or _kind.get(_fid) == 'org') else 1
         _seen[_fid] = _seen.get(_fid, 0) + 1
         if _seen[_fid] > _lim:
-            it['image'] = None
-            it['img_local'] = False
-            it['img_caption'] = ''
-            it['img_credit'] = ''
-            it['img_credit_url'] = ''
-            it['img_credit_short'] = ''
-            _cleared += 1
-            # العدّاد بيتقاس بالصفحات: items+older فيه أرشيف كامل مالوش صفحات،
-            # فرقمه كان بيطلع أكبر من الموقع كله (main 22/12 18:01).
+            # main 22/12 18:24: صفحة بلا صورة أسوأ من صورة تعبيرية موسومة. الفريم
+            # الزايد بيتشال، والصفحة تاخد فريم من مجموعة قسمها مع لافتة «صورة تعبيرية».
+            # مفيش صورة تعبيرية من غير تسمية.
+            _alt = None
+            try:
+                _eg0 = story_is_eg(it or {})
+                for _nm0 in (_SETS.get(str(it.get('section') or '')) or []):
+                    _egf = (str(_nm0).startswith('neutral-eg-')
+                            or any(_h in str(_nm0).lower() for _h in
+                                   ('egypt', 'giza', 'cairo', 'alexandria', 'nile', 'suez',
+                                    'ismailia', 'tanta', 'mansoura', 'city-traffic')))
+                    if _egf and not _eg0:
+                        continue
+                    if not os.path.exists(os.path.join(ROOT, 'assets', 'fallback', _nm0)):
+                        continue
+                    _alt = {'file': '/assets/fallback/' + str(_nm0), 'cap': 'صورة تعبيرية'}
+                    break
+            except Exception as _fexc:
+                _alt = None
+                print('frame guard: fallback pick failed %r' % (_fexc,), file=sys.stderr)
+            if _alt and _alt.get('file'):
+                it['image'] = _alt['file']
+                it['img_local'] = True
+                it['img_caption'] = _alt.get('cap') or 'صورة تعبيرية'
+                it['img_credit'] = ''
+                it['img_credit_url'] = ''
+                it['img_credit_short'] = ''
+            else:
+                it['image'] = None
+                it['img_local'] = False
+                it['img_caption'] = ''
+                it['img_credit'] = ''
+                it['img_credit_url'] = ''
+                it['img_credit_short'] = ''
             _sl0 = it.get('slug') or ''
-            if _sl0 and (_sl0 in PUBLISHED_SLUGS
-                         or os.path.exists(os.path.join(DIST, 'news', _sl0, 'index.html'))):
-                _cleared_pages += 1
-    if _cleared:
-        print('frame guard: %d page(s) lost their frame (repeat limit), %d item(s) scanned'
-              % (_cleared_pages, _cleared), file=sys.stderr)
+            if _sl0:
+                _CLEARED.add(_sl0)
+            _cleared += 1
 
     # مفيش مسح أعمى للصفحات (main 18:12): لينك اتشارك عمره ما يقع 404.
     # بنسجّل اللي موجود قبل الكتابة، وبعد الكتابة بنبلّغ عن أي صفحة مااتكتبتش
@@ -5474,6 +5506,12 @@ def main():
         if _sl_hit:
             it['src_line'] = _sl_hit
         b = R.p_story(it, NOW, rel_items, _most, ar_tags(it), _note)
+        if it.get('slug') in _CLEARED:
+            # العدّاد من الصفحة نفسها مش من الفهرس (main 22/12 18:24).
+            if 'class="pfig"' in b:
+                _cleared_with += 1
+            else:
+                _cleared_without += 1
         if it['kind'] != 'video' and _pbody_empty(b):
             if it['slug'] not in EMPTY_BODY:
                 EMPTY_BODY.append(it['slug'])
@@ -5530,6 +5568,9 @@ def main():
         if _tpl_stale:
             _TPL_DONE.add(it['slug'])
 
+    if _cleared:
+        print('frame guard: %d page(s) left without any image / %d with fallback removed only / %d item(s) scanned'
+              % (_cleared_without, _cleared_with, _cleared), file=sys.stderr)
     # نسخة القالب للصفحات اللي اتكتبت في البناء ده بس — على دفعات، والبناء ما يطولش
     if _TPL_DONE:
         try:
