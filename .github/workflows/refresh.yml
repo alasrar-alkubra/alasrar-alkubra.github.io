@@ -453,8 +453,19 @@ jobs:
             if (( attempt > 1 )); then
               # تعارض دفع مش سباق refs: التشغيلة بدأت قبل كوميت دخل main (طبعة الديسك مثلًا)،
               # وإعادة المحاولة من غير سحب بتفشل بنفس السبب كل مرة (main 22/12 11:15).
+              git stash push --include-untracked --quiet -m push-retry || true
               if git fetch --quiet origin main && git rebase origin/main > "$push_log" 2>&1; then
                 echo 'rebased on origin/main'
+                # بعد rebase ناجح ادفع فورًا واخرج: الرجوع لأول اللوب كان بيعمل rebase
+                # تاني على شجرة مش نضيفة فيفشل البناء (main 22/12 11:27).
+                python3 "$validate"
+                if git push origin HEAD:main > "$push_log" 2>&1; then
+                  cat "$push_log"
+                  echo "published after rebase; built from $GITHUB_SHA, main is $(git rev-parse origin/main)"
+                  echo 'docs pushed'
+                  exit 0
+                fi
+                cat "$push_log" >&2
               else
                 git rebase --abort >/dev/null 2>&1 || true
                 echo 'REFUSING TO PUBLISH: rebase on origin/main failed.' >&2
@@ -471,11 +482,13 @@ jobs:
             cat "$push_log" >&2
             if (( attempt == 3 )); then
               echo 'REFUSING TO PUBLISH: the snapshot push failed again after three attempts.' >&2
+              printf '%s | run %s | docs push failed three times | %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$GITHUB_RUN_ID" "$(tr '\n' ' ' < "$push_log" | cut -c1-300)" >> content/build-failures.log
               exit 1
             fi
             # cannot lock ref سباق على الخادم لا تعارض فروع: نعيد المحاولة بدل ما نفشل البناء
             if ! grep -Eq '\[rejected\].*\((fetch first|non-fast-forward)\)|cannot lock ref' "$push_log"; then
               echo 'REFUSING TO PUBLISH: repository push failed for a reason other than branch divergence.' >&2
+              printf '%s | run %s | docs push failed | %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$GITHUB_RUN_ID" "$(tr '\n' ' ' < "$push_log" | cut -c1-300)" >> content/build-failures.log
               exit 1
             fi
             # فاصل قصير قبل كل إعادة محاولة: السباق على refs/heads/main بيخلص في ثانية
@@ -677,6 +690,25 @@ jobs:
         if: steps.diff.outputs.changed == 'true'
         with:
           path: docs
+      - name: Record a failure in the repo so it is readable without the log
+        if: failure()
+        run: |
+          set -u
+          git config user.name 'alasrar-alkubra'
+          git config user.email 'alasrar-alkubra@users.noreply.github.com'
+          mkdir -p content
+          printf '%s | run %s | event %s | sha %s | the run page holds the log\n' \
+            "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$GITHUB_RUN_ID" "$GITHUB_EVENT_NAME" "$GITHUB_SHA" \
+            >> content/build-failures.log
+          tail -n 200 content/build-failures.log > content/build-failures.tmp && mv content/build-failures.tmp content/build-failures.log
+          git add -- content/build-failures.log
+          git commit -m 'build: record the failure so it is readable from the repo [skip ci]' -- content/build-failures.log || exit 0
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch --quiet origin main || true
+            git rebase origin/main || { git rebase --abort; exit 0; }
+          done
+          exit 0
   deploy:
     needs: build
     if: needs.build.outputs.changed == 'true' || needs.build.outputs.force_deploy == 'true'
