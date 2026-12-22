@@ -1,28 +1,26 @@
-built_at: 2026-12-22T18:15+02:00
-items: 2507
+built_at: 2026-12-22T18:22+02:00
+items: 2506
 sitemap urls: 1945
 feeds skipped: 0
 archive month split: injected
 retract: 0 file(s), 0 slug(s) from content/retract
 fixtures: fresh - last updated 2026-12-22 (0 day(s) old)
-archive months: 14 file(s), 45069 stories
+archive months: 14 file(s), 45382 stories
 archive largest month file: 2026-12-14.json 15.5 MB (limit 50)
-archive months: 14 file(s), 45172 stories
+archive months: 14 file(s), 45382 stories
 archive largest month file: 2026-12-14.json 15.5 MB (limit 50)
-archive bodies refreshed: 120
+archive bodies refreshed: 292
 videos: 30 in feed, 12 shown, 18 skipped by older than the last 12
 live results: 4 filled from fixtures: ريو آفي 2-5 بنفيكا, تشيلسي 0-2 أستون فيلا, أتلتيك بلباو 2-1 ريال بيتيس, فاماليكاو 3-4 بورتو
-modified: 35190 entries, 2 changed this build
-frame guard: 733 page(s) lost their frame (repeat limit), 31511 item(s) scanned
-tpl: 2 page(s) rewritten at version 3
+modified: 35205 entries, 306 changed this build
+frame guard: 724 page(s) lost their frame (repeat limit), 31532 item(s) scanned
+tpl: 3 page(s) rewritten at version 3
 index: 1870 slugs / 1869 with page / 0 phantom
-archive months: 14 file(s), 45360 stories
-archive largest month file: 2026-12-14.json 15.5 MB (limit 50)
 sitemap: dropped 10 url(s) with no file
 sitemap: 1981 news pages on disk / 1878 in sitemap / 0 missing (10 added this build, 103 excluded)
-onerror: 28 distinct fallbacks across 1878 pages (of 1981 news pages)
-photo guard: 75 page(s) got a generic photo, 60 caption(s) unified
+onerror: 27 distinct fallbacks across 1878 pages (of 1981 news pages)
+photo guard: 76 page(s) got a generic photo, 61 caption(s) unified
 payload: 0 empty files removed
 fallback guard: 1931 page(s) cleaned
-fallback guard: 1893 pages section-matched / 2 on default set / 37 mismatched
-fallback guard: mismatched sample: section/akhbar/index.html(6), section/akhbar/page/4/index.html(7), section/akhbar/page/6/index.html(3), section/akhbar/page/3/index.html(13), section/akhbar/page/5/index.html(8), section/misr/index.html(6)
+fallback guard: 1894 pages section-matched / 2 on default set / 36 mismatched
+fallback guard: mismatched sample: section/akhbar/index.html(6), section/akhbar/page/4/index.html(7), section/akhbar/page/6/index.html(3), section/akhbar/page/3/index.html(13), section/akhbar/page/5/index.html(8), section/misr/index.html(4)
