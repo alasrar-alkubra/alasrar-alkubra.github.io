@@ -22,6 +22,17 @@ _EXCL = None
 _CRED_HITS = 0
 
 
+def excluded_outlets():
+    # أسماء المنافس اللي بتتكتب في الكريدت — الكارت بيتعرف من نص الكريدت نفسه،
+    # مش من قايمة سلَغات (main 22/12 18:49: في صور منافس مش متسجلة في photo-sources).
+    try:
+        doc = json.load(open(EXCL_FILE, encoding='utf-8'))
+        out = [str(x) for x in (doc.get('outlets') or []) if str(x).strip()]
+    except Exception:
+        out = []
+    return out or ['القاهرة ٢٤']
+
+
 def excluded_slugs():
     global _EXCL
     if _EXCL is None:
@@ -77,6 +88,7 @@ def _segments(html):
 
 
 IMG_RE = re.compile(r'<img\b[^>]*src="/assets/fallback/([^"]+)"[^>]*>', re.I)
+CARD_RE = re.compile(r'<img\b[^>]*src="/assets/news/([^"/?#]+)\.jpe?g"[^>]*>[\s\S]{0,600}?<span class="pimg-cap">([^<]*)</span>', re.I)
 
 # فريم مصري على خبر مش مصري ممنوع (main 20/12 06:46). الأداة دي بتشتغل بعد البناء
 # على HTML المنشور، وهي آخر من بيحط الصور — فالحارس لازم يكون هنا كمان. الخبر
@@ -208,6 +220,22 @@ def _clean_part(html, sec, sets, default, union, used, pickers, caps=(CAP_TIGHT,
     html = re.sub(r"/assets/fallback/([^\"'\s>)]+)", _one, html)
     # 2) صور الكروت: توزيع بالدور، ممنوع التكرار المتجاور، وبعد استنفاد المجموعة الكارت بلا صورة
     html = IMG_RE.sub(img, html)
+    # 3) صورة منافس في كارت أو سايدبار (main 22/12 18:49): الكارت بيتعرف من كريدته
+    # نفسه — «الصورة: <منافس>». الصورة تتشال وتاخد فريم القسم، والكريدت يتقال «صورة تعبيرية».
+    _outs = excluded_outlets()
+
+    def card(m):
+        if not any(_o in m.group(2) for _o in _outs):
+            return m.group(0)
+        picker = _picker(ctx_is_eg(html, m.start()))
+        pick = picker.take(_block_used, True)
+        if pick is None:
+            return m.group(0)
+        _block_used.add(pick)
+        out = re.sub(r'src="[^"]+"', 'src="/assets/fallback/%s"' % pick, m.group(0), count=1)
+        return re.sub(r'(<span class="pimg-cap">)[^<]*(</span>)', r'\1صورة تعبيرية\2', out, count=1)
+
+    html = CARD_RE.sub(card, html)
     html = re.sub(r'\x00(?:\s*<span class="pimg-cap">.*?</span>)?(?:\s*<figcaption[^>]*>.*?</figcaption>)?', '', html, flags=re.S)
     return html
 
@@ -252,7 +280,9 @@ def clean(html, sec, sets, default, union, caps=(CAP_TIGHT, CAP_WIDE), st=None, 
         global _CRED_HITS
         _fsrc = re.search(r'<img\b[^>]*src="([^"]+)"', _fig)
         _mnews = re.match(r'/assets/news/([^/?#]+)\.jpe?g$', _fsrc.group(1)) if _fsrc else None
-        if _mnews and _mnews.group(1) in excluded_slugs():
+        _fcap = re.search(r'<figcaption[^>]*>([\s\S]*?)</figcaption>', _fig)
+        _ftxt = re.sub(r'<[^>]+>', '', _fcap.group(1)) if _fcap else ''
+        if (_mnews and _mnews.group(1) in excluded_slugs()) or any(_o in _ftxt for _o in excluded_outlets()):
             # الصفحة دي فيها صورة مصدر مستبعدة: تتشال وتاخد فريم قسمها بلافتة.
             _pool = [f for f in (sets.get(_fig_sec) or default) if is_eg_name(f) == _fig_eg]
             if not _pool:
