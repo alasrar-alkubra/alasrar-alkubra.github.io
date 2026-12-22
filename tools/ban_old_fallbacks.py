@@ -15,11 +15,41 @@ SETS_FILE = os.path.join(ROOT, 'content', 'fallback-sets.json')
 DEFAULT = ['giza-street.jpg', 'parliament-of-egypt.jpg', 'city-traffic.jpg',
            'nile-cairo.jpg', 'belgrade-city.jpg']
 
-# صور المصادر المستبعدة (main 22/12 18:47): صورة منافس منشورة على صفحة قديمة لازم
-# تتشال. البناء بيسقطها من الجديد، والحارس هو اللي بيوصل للصفحات اللي اتكتبت خلاص.
+# main 22/12 19:20: مفيش شيل ولا استبدال لصورة صاحبها. الحارس بيعمل حاجتين بس:
+# (١) بيرجّع صورة المصدر للصفحات اللي اتبدلت النهاردة (قايمة صريحة في
+# content/photo-restore.json)، (٢) بيعدّ الصفحات اللي عليها كريدت موقع منافس
+# ويطبع الرقم — من غير ما يغيّر حاجة.
 EXCL_FILE = os.path.join(ROOT, 'content', 'photo-exclusions.json')
-_EXCL = None
-_CRED_HITS = 0
+RESTORE_FILE = os.path.join(ROOT, 'content', 'photo-restore.json')
+CARDS_FILE = os.path.join(ROOT, 'content', 'source-photos.json')
+_RESTORE = None
+_CARDS = None
+_RESTORED = 0
+CRED_OUTLETS = ('القاهرة ٢٤', 'البلد', 'مصراوي', 'المصري المصري اليوم', 'المصري اليوم',
+                'اليوم السابع', 'الشروق', 'أخبار اليوم', 'الشرق الأوسط', 'الشرق الاوسط')
+
+
+def restore_set():
+    global _RESTORE
+    if _RESTORE is None:
+        try:
+            doc = json.load(open(RESTORE_FILE, encoding='utf-8'))
+            _RESTORE = {str(x).strip() for x in (doc.get('slugs') or [])} - {''}
+        except Exception:
+            _RESTORE = set()
+    return _RESTORE
+
+
+def photo_cards():
+    global _CARDS
+    if _CARDS is None:
+        try:
+            doc = json.load(open(CARDS_FILE, encoding='utf-8'))
+            _CARDS = {str(k): v for k, v in ((doc.get('cards') or {})).items() if isinstance(v, dict)}
+        except Exception as exc:
+            sys.stderr.write('photo restore: cards unreadable (%r)\n' % (exc,))
+            _CARDS = {}
+    return _CARDS
 
 
 def excluded_outlets():
@@ -220,27 +250,12 @@ def _clean_part(html, sec, sets, default, union, used, pickers, caps=(CAP_TIGHT,
     html = re.sub(r"/assets/fallback/([^\"'\s>)]+)", _one, html)
     # 2) صور الكروت: توزيع بالدور، ممنوع التكرار المتجاور، وبعد استنفاد المجموعة الكارت بلا صورة
     html = IMG_RE.sub(img, html)
-    # 3) صورة منافس في كارت أو سايدبار (main 22/12 18:49): الكارت بيتعرف من كريدته
-    # نفسه — «الصورة: <منافس>». الصورة تتشال وتاخد فريم القسم، والكريدت يتقال «صورة تعبيرية».
-    _outs = excluded_outlets()
-
-    def card(m):
-        if not any(_o in m.group(2) for _o in _outs):
-            return m.group(0)
-        picker = _picker(ctx_is_eg(html, m.start()))
-        pick = picker.take(_block_used, True)
-        if pick is None:
-            return m.group(0)
-        _block_used.add(pick)
-        out = re.sub(r'src="[^"]+"', 'src="/assets/fallback/%s"' % pick, m.group(0), count=1)
-        return re.sub(r'(<span class="pimg-cap">)[^<]*(</span>)', r'\1صورة تعبيرية\2', out, count=1)
-
-    html = CARD_RE.sub(card, html)
+    # main 22/12 19:20: مفيش استبدال لكريدت حد. الكارت زي ما هو.
     html = re.sub(r'\x00(?:\s*<span class="pimg-cap">.*?</span>)?(?:\s*<figcaption[^>]*>.*?</figcaption>)?', '', html, flags=re.S)
     return html
 
 
-def clean(html, sec, sets, default, union, caps=(CAP_TIGHT, CAP_WIDE), st=None, article=False):
+def clean(html, sec, sets, default, union, caps=(CAP_TIGHT, CAP_WIDE), st=None, article=False, slug=''):
     # العدّاد على مستوى الصفحة كلها، مش البلوك (main 19/12 20:14)
     used = {}
     pickers = {}
@@ -279,23 +294,29 @@ def clean(html, sec, sets, default, union, caps=(CAP_TIGHT, CAP_WIDE), st=None, 
     if _fig is not None:
         global _CRED_HITS
         _fsrc = re.search(r'<img\b[^>]*src="([^"]+)"', _fig)
-        _mnews = re.match(r'/assets/news/([^/?#]+)\.jpe?g$', _fsrc.group(1)) if _fsrc else None
-        _fcap = re.search(r'<figcaption[^>]*>([\s\S]*?)</figcaption>', _fig)
-        _ftxt = re.sub(r'<[^>]+>', '', _fcap.group(1)) if _fcap else ''
-        if (_mnews and _mnews.group(1) in excluded_slugs()) or any(_o in _ftxt for _o in excluded_outlets()):
-            # الصفحة دي فيها صورة مصدر مستبعدة: تتشال وتاخد فريم قسمها بلافتة.
-            _pool = [f for f in (sets.get(_fig_sec) or default) if is_eg_name(f) == _fig_eg]
-            if not _pool:
-                _pool = [f for f in default if is_eg_name(f) == _fig_eg]
-            if _pool:
-                _ix = sum(ord(_c) for _c in _htxt) % len(_pool) if _htxt else 0
-                _fig = _fig.replace(_fsrc.group(1), '/assets/fallback/' + _pool[_ix], 1)
-                _fig = re.sub(r'(<img\b[^>]*?)alt="[^"]*"', r'\1alt="صورة تعبيرية"', _fig, count=1)
-                if re.search(r'<figcaption[^>]*>[\s\S]*?</span>', _fig):
-                    _fig = re.sub(r'(</span>)[^<]*(</figcaption>)', r'\1صورة تعبيرية\2', _fig, count=1)
-                else:
-                    _fig = re.sub(r'(<figcaption[^>]*>)[^<]*(</figcaption>)', r'\1صورة تعبيرية\2', _fig, count=1)
-                _CRED_HITS += 1
+        # استرجاع صورة المصدر (main 22/12 19:20): صفحة كانت فيها صورة الخبر وبقى فيها
+        # فريم — ترجع صورتها وكريدتها زي ما كانت. القايمة صريحة، ومايتلمسش غيرها.
+        if _fsrc and slug and slug in restore_set() and _fsrc.group(1).startswith('/assets/fallback/'):
+            _card = photo_cards().get(slug) or {}
+            _img = str(_card.get('image') or '')
+            _okfile = bool(_img.startswith('/assets/news/')) and (
+                os.path.exists(os.path.join(ROOT, _img.lstrip('/'))) or
+                os.path.exists(os.path.join(ROOT, 'docs', _img.lstrip('/'))))
+            if _okfile:
+                global _RESTORED
+                _fig = _fig.replace(_fsrc.group(1), _img, 1)
+                _alt = re.sub(r'\s+', ' ', _htxt).strip() if _htxt else ''
+                if _alt:
+                    _fig = re.sub(r'(<img\b[^>]*?)alt="[^"]*"', lambda m: m.group(1) + 'alt="' + _alt.replace('"', '') + '"', _fig, count=1)
+                _cred = str(_card.get('credit') or '').strip()
+                if _cred:
+                    if re.search(r'<figcaption[^>]*>[\s\S]*?</span>', _fig):
+                        _fig = re.sub(r'(</span>)[^<]*(</figcaption>)',
+                                      lambda m: m.group(1) + _cred + m.group(2), _fig, count=1)
+                    else:
+                        _fig = re.sub(r'(<figcaption[^>]*>)[^<]*(</figcaption>)',
+                                      lambda m: m.group(1) + _cred + m.group(2), _fig, count=1)
+                _RESTORED += 1
         _fimg = IMG_RE.search(_fig)
         if _fimg and is_eg_name(_fimg.group(1)) and not _fig_eg:
             _pool = [f for f in (sets.get(_fig_sec) or default) if not is_eg_name(f)]
@@ -330,6 +351,7 @@ def main(root='docs'):
         union = list(default)
     changed = 0
     _pstats = {'matched': 0, 'default': 0, 'mismatch': 0}
+    _cred_pages = [0]
     for base, _dirs, files in os.walk(root):
         for fn in files:
             if not fn.endswith('.html'):
@@ -357,7 +379,11 @@ def main(root='docs'):
             else:
                 _caps, _st = (CAP_TIGHT, CAP_WIDE), None
             _PAGE['spill'] = 0
-            t2 = clean(t, sec, sets, default, union, _caps, _st, article=(rel[0] == 'news' if rel else False))
+            _slug0 = rel[1] if (rel and rel[0] == 'news' and len(rel) > 1) else ''
+            t2 = clean(t, sec, sets, default, union, _caps, _st,
+                       article=(rel[0] == 'news' if rel else False), slug=_slug0)
+            if any(_o in t2 for _o in CRED_OUTLETS):
+                _cred_pages[0] += 1
             if t2 != t:
                 open(p, 'w', encoding='utf-8').write(t2)
                 changed += 1
@@ -372,8 +398,9 @@ def main(root='docs'):
             else:
                 _pstats['matched'] += 1
     sys.stderr.write('fallback guard: %d page(s) cleaned\n' % changed)
-    if _CRED_HITS:
-        sys.stderr.write('credit guard: %d page(s) source photo replaced (excluded outlet)\n' % (_CRED_HITS,))
+    if _RESTORED:
+        sys.stderr.write('photo restore: %d page(s) got their source photo back\n' % (_RESTORED,))
+    sys.stderr.write('credit guard: %d page(s) with outlet credit (count only, nothing changed)\n' % (_cred_pages[0],))
     sys.stderr.write('fallback guard: %d pages section-matched / %d on default set / %d mismatched\n'
                      % (_pstats['matched'], _pstats['default'], _pstats['mismatch']))
     if _pstats.get('names'):
