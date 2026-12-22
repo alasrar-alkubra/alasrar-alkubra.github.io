@@ -5345,17 +5345,6 @@ def main():
             _pub = (f'نُشرت هذه المادة في {day(_fs)} الساعة {clock(_fs)} بتوقيت القاهرة. '
                     if isinstance(_fs, datetime.datetime) else 'وقت النشر: غير معلوم. ')
             _src_dt = it.get('dt_src') or it['dt']
-            # «آخر تحديث» بالوقت الحقيقي مش وقت البناء (main 22/12 10:37): خبر قديم مكتوب
-            # عليه «آخر تحديث: النهاردة» بيقول للقارئ إننا بنضحك عليه. مفيش تعديل حقيقي =
-            # الجملة تختفي بدل ما تتقال غلط.
-            _pnote_mod = _modified_at(it['slug'])
-            _pnote_txt = ''
-            if _pnote_mod and (not _FSMAP.get(it['slug']) or _pnote_mod > str(_FSMAP.get(it['slug']))):
-                try:
-                    _pmd = datetime.datetime.fromisoformat(str(_pnote_mod).replace('Z', '+00:00'))
-                    _pnote_txt = f'آخر تحديث للصفحة {day(_pmd)}، {clock(_pmd)}. '
-                except ValueError:
-                    _pnote_txt = ''
             _note = (f'<p class="pnote">{_pub}وقت النشر {day(_src_dt)} الساعة {clock(_src_dt)} بتوقيت القاهرة. '
                      f'{_pnote_txt}تجد سياسة التصحيح في '
                      '<a href="/corrections/">سجل التصحيحات</a>.</p>')
@@ -5655,11 +5644,20 @@ def main():
                         'src_blocks': [], 'video_id': _rec.get('video_id'), 'image': _rec.get('image') or '',
                         'kind': _rec.get('kind') or 'text', 'source_name': _rec.get('source_name') or '',
                         'source_url': _rec.get('source_url') or '', 'edited': True}
+                _pnote3 = ''
+                _m3 = _modified_at(_s)
+                if _m3 and _real3:
+                    try:
+                        _pm3 = datetime.datetime.fromisoformat(str(_m3).replace('Z', '+00:00'))
+                        if (_pm3 - _dt3).total_seconds() > 60:
+                            _pnote3 = 'آخر تحديث للصفحة %s، %s. ' % (day(_pm3), clock(_pm3))
+                    except ValueError:
+                        _pnote3 = ''
                 _note3 = (('<p class="pnote">وقت النشر غير معلوم. ' if not _real3 else
                            '<p class="pnote">نُشرت هذه المادة في %s الساعة %s بتوقيت القاهرة. '
                            % (day(_dt3), clock(_dt3)))
-                          + 'آخر تحديث للصفحة %s، %s. تجد سياسة التصحيح في '
-                            '<a href="/corrections/">سجل التصحيحات</a>.</p>' % (day(NOW), clock(NOW)))
+                          + _pnote3 + 'تجد سياسة التصحيح في '
+                            '<a href="/corrections/">سجل التصحيحات</a>.</p>')
                 _b3 = R.p_story(_it3, NOW, [], [], ar_tags(_it3), _note3)
                 if _it3['kind'] != 'video' and _pbody_empty(_b3):
                     print('REVIVE SKIPPED (empty body) %s' % _s, file=sys.stderr)
