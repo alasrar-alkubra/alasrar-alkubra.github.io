@@ -6412,4 +6412,9 @@ if __name__ == '__main__':
         merge_content_from_main()
     else:
         main()
+        try:
+            print('onerror: %d distinct fallbacks across %d articles'
+                  % (len(R._ONERR_STATS['frames']), R._ONERR_STATS['articles']), file=sys.stderr)
+        except Exception as _exc:
+            print('onerror: SKIPPED (%r)' % (_exc,), file=sys.stderr)
     fb_usage_flush()
