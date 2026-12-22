@@ -4,38 +4,42 @@
   {
    "payload": "neutral-art-cinema.part1.json",
    "error": "[Errno 21] Is a directory: '/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/content/payloads/neutral-art-cinema.part1.json'",
-   "fails": 1,
+   "fails": 2,
    "stale": false
   },
   {
    "payload": "neutral-art-cinema.part2.json",
    "error": "[Errno 21] Is a directory: '/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/content/payloads/neutral-art-cinema.part2.json'",
-   "fails": 1,
+   "fails": 2,
    "stale": false
   },
   {
    "payload": "neutral-art-curtain.part1.json",
    "error": "[Errno 21] Is a directory: '/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/content/payloads/neutral-art-curtain.part1.json'",
-   "fails": 1,
+   "fails": 2,
    "stale": false
   },
   {
    "payload": "neutral-edu-pencils.part1.json",
    "error": "[Errno 21] Is a directory: '/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/content/payloads/neutral-edu-pencils.part1.json'",
-   "fails": 1,
+   "fails": 2,
    "stale": false
   },
   {
    "payload": "neutral-edu-pencils.part2.json",
    "error": "[Errno 21] Is a directory: '/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/content/payloads/neutral-edu-pencils.part2.json'",
-   "fails": 1,
+   "fails": 2,
    "stale": false
   },
   {
    "payload": "neutral-edu-textbooks.part1.json",
    "error": "[Errno 21] Is a directory: '/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/content/payloads/neutral-edu-textbooks.part1.json'",
-   "fails": 1,
+   "fails": 2,
    "stale": false
+  },
+  {
+   "payload": "cleanup-empty-payloads.json",
+   "error": "[Errno 21] Is a directory: '/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/content/payloads/neutral-art-cinema.part1.json'"
   },
   {
    "payload": "neutral-art-cinema.part1.json",
@@ -88,6 +92,7 @@
  ],
  "pruned": [],
  "pending_after": [
+  "cleanup-empty-payloads.json",
   "neutral-art-cinema.part1.json",
   "neutral-art-cinema.part2.json",
   "neutral-art-curtain.part1.json",
