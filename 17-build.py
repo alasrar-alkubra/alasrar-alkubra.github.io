@@ -3950,7 +3950,7 @@ def note_modified(rows):
             continue
         if not _cur:
             _pub, _ = _pub_mod(it)
-            _m[_s] = {'h': _h, 'at': _pub or _now}
+            _m[_s] = {'h': _h, 'at': _pub or ''}
         else:
             _m[_s] = {'h': _h, 'at': _now}
             _changed += 1
