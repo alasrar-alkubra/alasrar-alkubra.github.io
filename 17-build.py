@@ -40,6 +40,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 # جديد مرة واحدة لما يتغيّر — ومش بيدخل في هاش النص، فـ«آخر تحديث» ما بيتحركش.
 TPL_VER = 3
 _TPL_WAS = {}
+_TPL_DONE = set()
+_TPL_BUDGET = 300  # صفحات القالب في البناء الواحد: البناء الكامل بيتلغي لو طال
 
 # مكتبة الصور: photo_pick.py وindex.json وsubjects.json في assets/fallback نفسها
 EVENT_DATES = {}
@@ -3989,17 +3991,12 @@ def note_modified(rows):
         _h = hashlib.sha1(_txt.encode('utf-8')).hexdigest()
         _cur = _m.get(_s) or {}
         if _cur.get('h') == _h:
-            # نفس النص: نسجّل نسخة القالب بس، وما نلمسش 'at' (القالب مش تعديل محتوى)
-            if _cur.get('tpl') != TPL_VER:
-                _cur = dict(_cur)
-                _cur['tpl'] = TPL_VER
-                _m[_s] = _cur
             continue
         if not _cur:
             _pub, _ = _pub_mod(it)
-            _m[_s] = {'h': _h, 'at': _pub or '', 'tpl': TPL_VER}
+            _m[_s] = {'h': _h, 'at': _pub or ''}
         else:
-            _m[_s] = {'h': _h, 'at': _now, 'tpl': TPL_VER}
+            _m[_s] = {'h': _h, 'at': _now}
             _changed += 1
     _MOD_CACHE = _m
     try:
@@ -5345,7 +5342,8 @@ def main():
         apply_source_photos([it])
         _tpl_old = _TPL_WAS.get(str(it.get('slug') or ''), None)
         _tpl_stale = (str(_tpl_old) != str(TPL_VER)
-                      and str(it.get('slug') or '') in _before_pages)
+                      and str(it.get('slug') or '') in _before_pages
+                      and len(_TPL_DONE) < _TPL_BUDGET)
         if (EDITORIAL_ONLY and not it.get('edited') and it.get('kind') != 'video'
                 and (it.get('slug') or '') not in PUBLISHED_SLUGS and not _tpl_stale):
             # خبر لم نكتبه: لا صفحة له على الموقع إطلاقًا، فلا رابط يفتحه قارئ.
@@ -5482,6 +5480,26 @@ def main():
                      source_url=(it.get('source_url') or '')))
         WRITTEN.add(it['slug'])
         WRITTEN_ITEMS.append(it)
+        if _tpl_stale:
+            _TPL_DONE.add(it['slug'])
+
+    # نسخة القالب للصفحات اللي اتكتبت في البناء ده بس — على دفعات، والبناء ما يطولش
+    if _TPL_DONE:
+        try:
+            _mp = os.path.join(ROOT, 'content/modified.json')
+            _md = json.load(open(_mp, encoding='utf-8'))
+            _ms = _md.get('slugs') or {}
+            _tn = 0
+            for _s2 in _TPL_DONE:
+                _e2 = _ms.get(_s2)
+                if isinstance(_e2, dict):
+                    _e2['tpl'] = TPL_VER
+                    _tn += 1
+            _md['slugs'] = _ms
+            json.dump(_md, open(_mp, 'w', encoding='utf-8'), ensure_ascii=False)
+            print('tpl: %d page(s) rewritten at version %d' % (_tn, TPL_VER), file=sys.stderr)
+        except Exception as _texc:
+            print('tpl: SKIPPED - %r' % (_texc,), file=sys.stderr)
 
     # الفهرس يُبنى من الصفحات المكتوبة فعلًا، لا من الصفوف المطبَّقة (main 18/12 19:00):
     # أي سلاج في الفهرس لازم يكون ملفه موجودًا، وإلا وصل القارئ إلى 404.
