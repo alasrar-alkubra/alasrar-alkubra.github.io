@@ -474,7 +474,7 @@ jobs:
           except Exception:
               _out = []
           _want = ('videos:', 'onerror:', 'retract:', 'photos:', 'live results:', 'fixtures',
-                   'modified:', 'tpl:', 'frame guard:', 'photo guard:')
+                   'modified:', 'tpl:', 'frame guard:', 'photo guard:', 'sitemap:')
           _keep = [_l.strip() for _l in _out if _l.strip().startswith(_want)]
           _notes = ['built_at: %s' % (v.get('built_at') or '-'),
                     'items: %s' % (v.get('items') or 0),
