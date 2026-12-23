@@ -15,6 +15,31 @@ SETS_FILE = os.path.join(ROOT, 'content', 'fallback-sets.json')
 DEFAULT = ['giza-street.jpg', 'parliament-of-egypt.jpg', 'city-traffic.jpg',
            'nile-cairo.jpg', 'belgrade-city.jpg']
 
+# مصدر واحد للفريمات (main 23/12 15:58): الحارس بيقرا نفس خريطة البناء،
+# مفيش ملف تاني ومفيش سقوط على مكتبة عامة.
+MAP_FILE = os.path.join(ROOT, 'content', 'fallback-map.json')
+SEAL_SRC = '/assets/lib/neutral.jpg'
+SEC_AR = {'misr': 'مصر', 'hawadeth': 'حوادث', 'fan': 'فن', 'arabi': 'عربي',
+          'alami': 'عالمي', 'iqtisad': 'اقتصاد', 'siyasa': 'سياسة', 'riyada': 'رياضة',
+          'teknologia': 'تكنولوجيا', 'sihha': 'صحة', 'tarikh': 'تاريخ وجغرافيا',
+          'taelim': 'تعليم', 'akhbar': 'أحدث الأخبار', 'sayarat': 'سيارات', 'video': 'فيديو'}
+# فريم مصري على خبر مش مصري ممنوع (main 23/12 15:58: خبر غزة بصورة شارع مصري).
+EG_CORE = re.compile(r'(?:^|[\s،:.\-])(?:مصر|مصري|مصرية|المصري|المصرية|مصريون|مصريين|'
+                     r'المصريون|المصريين|السيسي|مدبولي|الأزهر)(?:[\s،:.\-]|$)')
+EG_PLACE = re.compile(r'القاهرة|الإسكندرية|الجيزة|المنصورة|أسيوط|سوهاج|المنيا|طنطا|'
+                      r'بورسعيد|دمياط|السويس|أسوان|الأقصر|الإسماعيلية|بنها|الفيوم|قنا|'
+                      r'شبين|بلبيس|كفر الشيخ|البحيرة|الشرقية|القليوبية|بني سويف|'
+                      r'شرم الشيخ|الغردقة|العلمين|العاصمة الإدارية|مدينة نصر|المعادي|بولاق|'
+                      r'الوادي الجديد|مطروح|دمنهور|الزقازيق|شبرا|المرج|حلوان')
+FOREIGN = re.compile(r'غزة|فلسطين|إسرائيل|لبنان|سوريا|العراق|إيران|تركيا|روسيا|أوكرانيا|'
+                     r'الصين|اليابان|كوريا|الهند|باكستان|أوروبا|بريطانيا|فرنسا|ألمانيا|'
+                     r'إيطاليا|إسبانيا|كندا|أمريكا|الأميركية|واشنطن|ترامب|البرازيل|المكسيك|'
+                     r'فنزويلا|الأرجنتين|السعودية|الإمارات|قطر|الكويت|البحرين|عُمان|اليمن|'
+                     r'السودان|ليبيا|تونس|الجزائر|المغرب|موريتانيا|الصومال|إثيوبيا|كينيا|'
+                     r'نيجيريا|أفريقيا|آسيا|أستراليا|أفغانستان|النيجر|مالي|الكاريبي|'
+                     r'بيلجورود|كييف|موسكو|تل أبيب|بيروت|دمشق|بغداد|طهران|أنقرة|إسطنبول|'
+                     r'صنعاء|الخرطوم|بنغازي|كابول|باكو|يريفان|بكين|طوكيو|برلين|باريس|لندن')
+
 # main 22/12 19:20: مفيش شيل ولا استبدال لصورة صاحبها. الحارس بيعمل حاجتين بس:
 # (١) بيرجّع صورة المصدر للصفحات اللي اتبدلت النهاردة (قايمة صريحة في
 # content/photo-restore.json)، (٢) بيعدّ الصفحات اللي عليها كريدت موقع منافس
@@ -86,14 +111,38 @@ CAP_WIDE = 4
 FRONT_TEXT_ONLY_MAX = 10
 
 # عدّاد الصفحة الواحدة: كم صورة سقطت من برّه مجموعة القسم (سطر الإثبات، main 22/12 16:19)
-_PAGE = {'spill': 0}
+_PAGE = {'spill': 0, 'seal': 0, 'fixed': 0, 'outside': 0, 'egbad': 0}
 
 
 def load_sets():
+    """جدول كل قسم من content/fallback-map.json — نفس الملف اللي البناء بيقرا منه.
+    مفيش مجموعة افتراضية: القسم اللي مالهوش جدول صوره بتفضل زي ما البناء كتبها."""
+    try:
+        doc = json.load(open(MAP_FILE, encoding='utf-8'))
+        secs = {}
+        for slug, ar in SEC_AR.items():
+            _fr = ((doc.get('sections') or {}).get(ar) or {}).get('frames') or []
+            out = []
+            for f in _fr:
+                n = str(f).strip()
+                if not n:
+                    continue
+                if not (n.startswith('neutral-') or n.endswith('.jpg')):
+                    n = 'neutral-%s.jpg' % n
+                if n not in out:
+                    out.append(n)
+            if out:
+                secs[slug] = out
+        if secs:
+            return secs, []
+        sys.stderr.write('fallback guard: map has no section tables\n')
+    except Exception as exc:
+        sys.stderr.write('fallback guard: map unreadable (%r)\n' % (exc,))
     try:
         doc = json.load(open(SETS_FILE, encoding='utf-8'))
         secs = {k: [str(x) for x in v if x] for k, v in (doc.get('sections') or {}).items()}
         dflt = [str(x) for x in (doc.get('default') or DEFAULT) if x]
+        sys.stderr.write('fallback guard: fell back to fallback-sets.json\n')
         return secs, dflt
     except Exception as exc:
         sys.stderr.write('fallback guard: sets file unreadable (%r)\n' % (exc,))
@@ -103,7 +152,7 @@ def load_sets():
 def _segments(html):
     """الصفحة الرئيسية بلوكات لكل قسم: نقسم عند pblock، وكل بلوك ياخد قسمه من أول لينك قسم جواه.
     من غير كده أول قايمة أقسام في القائمة (nav) كانت بتخلي كل الكروت تاخد قسم واحد."""
-    parts = re.split(r'(?=<div class="pblock")', html)
+    parts = re.split(r'(?=<div class="pblock"|<section class="f2-sec")', html)
     if len(parts) == 1:
         return [(html, None)]
     out = []
@@ -144,6 +193,25 @@ def ctx_is_eg(html, pos):
     ctx = html[a:b] if (a != -1 and b != -1) else html[max(0, pos - 500):pos + 500]
     flat = re.sub(r'<[^>]+>', ' ', ctx)
     return any(w in flat for w in EG_WORDS)
+
+
+def card_text(html, pos):
+    """نص الكارت اللي حوالين الصورة: عنوانه ووسمه، مش نص الصفحة كلها."""
+    a = html.rfind('<article', 0, pos)
+    b = html.find('</article>', pos)
+    ctx = html[a:b] if (a != -1 and b != -1) else html[max(0, pos - 600):pos + 600]
+    return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', ctx)).strip()
+
+
+def card_is_eg(html, pos, sec):
+    """خبر مصري؟ القسم «مصر» يحسم، وغير كده العنوان لازم يحمل مصر/مكان مصري
+    ومفيهوش مكان أجنبي (خبر غزة فيه «مصرية» مش معناه إنه مصري)."""
+    if sec == 'misr':
+        return True
+    t = card_text(html, pos)
+    if FOREIGN.search(t):
+        return False
+    return bool(EG_CORE.search(t) or EG_PLACE.search(t))
 
 
 class Picker(object):
@@ -192,19 +260,18 @@ def _clean_part(html, sec, sets, default, union, used, pickers, caps=(CAP_TIGHT,
     # ممنوع سحب صورة من مجموعة قسم تاني (main 19/12 20:40):
     # صورة مصرية على خبر صيني أسوأ من كارت بلا صورة. بعد ما مجموعة القسم تخلص،
     # بنكمل بالمجموعة المحايدة بس، وبعد كده الكارت يفضل بلا صورة.
-    pool = list(first) + [f for f in default if f not in first]
-    pool_intl = [f for f in pool if not is_eg_name(f)] or [f for f in default if not is_eg_name(f)]
-    # خبر مصري: فريم غير مصري عليه كذب بصري (main 20/12 06:46 و22/12 18:24). قبل كده
-    # كان الحارس بيمنع الاتجاه الواحد بس، فلما مجموعة القسم تخلص كان بياخد belgrade-city
-    # ويحطها على خبر حوادث في المنيا. دلوقتي القاعدة الاتجاهين، والأولوية للهوية على التنويع.
-    pool_eg = [f for f in pool if is_eg_name(f)] or [f for f in default if is_eg_name(f)]
+    # مفيش سقوط على مكتبة عامة (main 23/12 15:58): الفريم برّه جدول القسم بيتغيّر من
+    # الجدول، ولو الجدول خلص بيتحط الختم. القسم اللي مالهوش جدول صوره بتفضل زي ما هي.
+    pool = list(first)
+    pool_intl = [f for f in pool if not is_eg_name(f)]
+    # خبر مصري: فريم غير مصري عليه كذب بصري (main 20/12 06:46 و22/12 18:24)،
+    # والفريم المصري على خبر مش مصري أسوأ (main 23/12 15:58).
+    pool_eg = [f for f in pool if is_eg_name(f)]
     key = sec or '_'
 
     def _picker(eg_ok):
         k = (key, eg_ok)
-        _pl = pool_eg if eg_ok else pool_intl
-        if not _pl:
-            _pl = pool
+        _pl = (pool_eg or pool_intl) if eg_ok else pool_intl
         if k not in pickers:
             pickers[k] = Picker(_pl, used, caps)
         p = pickers[k]
@@ -215,7 +282,14 @@ def _clean_part(html, sec, sets, default, union, used, pickers, caps=(CAP_TIGHT,
 
     def img(m):
         block = m.group(0)
-        picker = _picker(ctx_is_eg(html, m.start()))
+        _nm = m.group(1)
+        _eg = card_is_eg(html, m.start(), sec)
+        # فريم من جدول القسم نفسه وسليم اتجاهيًا: سيبها زي ما البناء كتبها (مفيش تحريك)
+        if _nm in first and (not is_eg_name(_nm) or _eg):
+            return block
+        if not pool:
+            return block
+        picker = _picker(_eg)
         _max = (st or {}).get('max')
         _allow = True if _max is None else ((st or {}).get('empty', 0) >= _max)
         pick = picker.take(_block_used, _allow)
@@ -223,11 +297,15 @@ def _clean_part(html, sec, sets, default, union, used, pickers, caps=(CAP_TIGHT,
             # مفيش صورة من غير تكرار: الكارت يتنشر بلا صورة (main 19/12 20:14)
             if st is not None and _max is not None and st.get('empty', 0) < _max:
                 st['empty'] = st.get('empty', 0) + 1
-            return '\x00'
+                return '\x00'
+            # بعد سقف القسم: الختم (main 23/12 15:15 و15:58)
+            _PAGE['seal'] += 1
+            block = block.replace('/assets/fallback/' + _nm, SEAL_SRC, 1)
+            block = re.sub(r'(<img\b[^>]*?)alt="[^"]*"', r'\1alt="صورة تعبيرية"', block, count=1)
+            return block
         _block_used.add(pick)
-        if pick not in first:
-            _PAGE['spill'] += 1
-        block = block.replace(m.group(1), pick)
+        _PAGE['fixed'] += 1
+        block = block.replace(_nm, pick)
         block = re.sub(r'(<img\b[^>]*?)alt="[^"]*"', r'\1alt="صورة تعبيرية"', block, count=1)
         return block
 
@@ -237,7 +315,7 @@ def _clean_part(html, sec, sets, default, union, used, pickers, caps=(CAP_TIGHT,
 
     def _one(m):
         name = m.group(1)
-        _ok = ctx_is_eg(html, m.start())
+        _ok = card_is_eg(html, m.start(), sec)
         if _ok:
             # خبر مصري: ممنوع عليه فريم غير مصري، والهوية أهم من التنويع
             return m.group(0) if name in first else m.group(0).replace(name, first[0])
@@ -318,6 +396,19 @@ def clean(html, sec, sets, default, union, caps=(CAP_TIGHT, CAP_WIDE), st=None, 
                                       lambda m: m.group(1) + _cred + m.group(2), _fig, count=1)
                 _RESTORED += 1
         _fimg = IMG_RE.search(_fig)
+        # فيجور الخبر برضه لازم يكون من جدول قسمه (main 23/12 15:58)
+        if _fimg:
+            _ftab = sets.get(_fig_sec) or []
+            _fnm = _fimg.group(1)
+            if _ftab and _fnm not in _ftab:
+                _fpool = list(_ftab) if _fig_eg else [f for f in _ftab if not is_eg_name(f)]
+                if _fpool:
+                    _ix = (sum(ord(_c) for _c in _htxt) % len(_fpool)) if _htxt else 0
+                    _fig = _fig.replace(_fnm, _fpool[_ix], 1)
+                else:
+                    _PAGE['seal'] += 1
+                    _fig = _fig.replace('/assets/fallback/' + _fnm, SEAL_SRC, 1)
+                _fimg = IMG_RE.search(_fig)
         if _fimg and is_eg_name(_fimg.group(1)) and not _fig_eg:
             _pool = [f for f in (sets.get(_fig_sec) or default) if not is_eg_name(f)]
             if not _pool:
@@ -340,6 +431,23 @@ def clean(html, sec, sets, default, union, caps=(CAP_TIGHT, CAP_WIDE), st=None, 
     return res
 
 
+def _audit(t2, sec, sets, default, article=False):
+    """فحص بعد التنضيف على اللي القارئ هيشوفه فعلًا: كام فريم برّه جدول قسمه،
+    وكام فريم مصري على خبر مش مصري."""
+    outside = 0
+    egbad = 0
+    for part, psec in _segments(t2):
+        _s = sec if (article and sec) else (psec or sec)
+        first = sets.get(_s) or default
+        for m in IMG_RE.finditer(part):
+            n = m.group(1)
+            if first and n not in first:
+                outside += 1
+            if is_eg_name(n) and not card_is_eg(part, m.start(), _s):
+                egbad += 1
+    return outside, egbad
+
+
 def main(root='docs'):
     sets, default = load_sets()
     union = []
@@ -350,7 +458,8 @@ def main(root='docs'):
     if not union:
         union = list(default)
     changed = 0
-    _pstats = {'matched': 0, 'default': 0, 'mismatch': 0}
+    _pstats = {'matched': 0, 'default': 0, 'mismatch': 0, 'fixed': 0, 'seal': 0,
+               'outside': 0, 'egbad': 0}
     _cred_pages = [0]
     for base, _dirs, files in os.walk(root):
         for fn in files:
@@ -379,6 +488,8 @@ def main(root='docs'):
             else:
                 _caps, _st = (CAP_TIGHT, CAP_WIDE), None
             _PAGE['spill'] = 0
+            _PAGE['seal'] = 0
+            _PAGE['fixed'] = 0
             _slug0 = rel[1] if (rel and rel[0] == 'news' and len(rel) > 1) else ''
             t2 = clean(t, sec, sets, default, union, _caps, _st,
                        article=(rel[0] == 'news' if rel else False), slug=_slug0)
@@ -387,24 +498,39 @@ def main(root='docs'):
             if t2 != t:
                 open(p, 'w', encoding='utf-8').write(t2)
                 changed += 1
-            # سطر إثبات (main 22/12 07:52 و16:19): الفريم من قسم الصفحة فعلًا، ولا واقعة
-            # على المجموعة الافتراضية، ولا فريم من برّه مجموعة القسم.
-            if not (sets.get(sec) if sec else None):
+            _out, _egbad = _audit(t2, sec, sets, default,
+                                  article=(rel[0] == 'news' if rel else False))
+            _pstats['fixed'] += _PAGE['fixed']
+            _pstats['seal'] += _PAGE['seal']
+            _pstats['outside'] += _out
+            _pstats['egbad'] += _egbad
+            _tables = [sets.get(p_ or '') for p_, _x in _segments(t2)]
+            if not any(_tables) and not sets.get(sec or ''):
                 _pstats['default'] += 1
-            elif _PAGE['spill']:
+            elif _out:
                 _pstats['mismatch'] += 1
                 if len(_pstats.setdefault('names', [])) < 6:
-                    _pstats['names'].append('%s(%d)' % ('/'.join(rel), _PAGE['spill']))
+                    _pstats['names'].append('%s(%d)' % ('/'.join(rel), _out))
+            elif _egbad:
+                _pstats['egbad_pages'] = _pstats.get('egbad_pages', 0) + 1
+                if len(_pstats.setdefault('egnames', [])) < 6:
+                    _pstats['egnames'].append('/'.join(rel))
             else:
                 _pstats['matched'] += 1
     sys.stderr.write('fallback guard: %d page(s) cleaned\n' % changed)
     if _RESTORED:
         sys.stderr.write('photo restore: %d page(s) got their source photo back\n' % (_RESTORED,))
     sys.stderr.write('credit guard: %d page(s) with outlet credit (count only, nothing changed)\n' % (_cred_pages[0],))
+    sys.stderr.write('fallback guard: %d frames replaced from outside the section table / '
+                     '%d cards set to the seal\n' % (_pstats['fixed'], _pstats['seal']))
     sys.stderr.write('fallback guard: %d pages section-matched / %d on default set / %d mismatched\n'
                      % (_pstats['matched'], _pstats['default'], _pstats['mismatch']))
     if _pstats.get('names'):
         sys.stderr.write('fallback guard: mismatched sample: %s\n' % ', '.join(_pstats['names']))
+    sys.stderr.write('fallback guard: %d page(s) with an Egyptian frame on a non-Egyptian story\n'
+                     % (_pstats.get('egbad_pages', 0),))
+    if _pstats.get('egnames'):
+        sys.stderr.write('fallback guard: eg-on-foreign sample: %s\n' % ', '.join(_pstats['egnames']))
     return 0
 
 
