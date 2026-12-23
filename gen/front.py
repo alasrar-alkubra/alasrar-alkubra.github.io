@@ -253,9 +253,11 @@ def _lead(it, used):
     # ياخد الكارت الكبير نصّي — عنوان وتعريف وساعة — مش صورة قسم بديلة في وش الصفحة.
     _own = any(str(it.get(k) or '').startswith('/assets/news/')
                for k in ('image', 'front_image', 'thumb'))
-    if not _own:
-        return '<article class="f2-big f2-big--text">%s</article>' % _txt
+    # main 23/12 17:01: الرئيسي ما يبقاش بلا صورة. لو مفيش ولا خبر في الصدارة عنده
+    # صورة مصدر، الهيرو ياخد فريم قسمه ويبقى احتياطيًا معلنًا — مش صفحة بلا صورة.
     src, gen = used.pick(it)
+    if not _own and not src:
+        return '<article class="f2-big f2-big--text">%s</article>' % _txt
     cap = _cap(it, gen)
     caph = ('<figcaption class="f2-cap">%s</figcaption>' % _R.e(cap)) if cap else ''
     return ('<article class="f2-big"><a class="f2-big-m" href="/news/%s/">'
