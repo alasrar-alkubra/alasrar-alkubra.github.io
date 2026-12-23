@@ -156,7 +156,8 @@ def _typo(it, small=False):
 def _thumb(it, used, cls='f2-th'):
     src, gen = used.pick(it)
     if gen or not src:
-        return '<span class="%s">%s</span>' % (cls, _typo(it, small=True))
+        # النسخة الصغيرة: شريط لون + اسم القسم، من غير أي مساحة صورة فاضية
+        return '<span class="%s %s--typo">%s</span>' % (cls, cls, _typo(it, small=True))
     return ('<span class="%s">%s</span>' % (cls, _img(src, '', 160, 120)))
 
 
@@ -221,7 +222,14 @@ def _prices():
         _legs = d.get('legs') or {}
         def _leg(name):
             return str((_legs.get(name) or {}).get('source') or '').strip()
-        _lab = {'الدولار': 'الدولار (المركزي)' if 'cbe' in _leg('egp').lower() else 'الدولار'}
+        _lab = {}
+        for _k, _nm in (('egp', 'الدولار'), ('xau', 'الذهب'), ('xag', 'الفضة')):
+            _lg = _legs.get(_k) or {}
+            _lbl = str(_lg.get('label') or '').strip()
+            if _lbl:
+                _lab[_nm] = _lbl
+            elif _k == 'egp':
+                _lab[_nm] = 'الدولار (المركزي)' if 'cbe' in _leg('egp').lower() else 'الدولار'
         rows = [(_lab.get(a, a), b, c) for a, b, c in rows]
         cells = ''.join('<div class="f2-pr"><span>%s</span><b>%s</b><i>%s</i></div>'
                         % (_R.e(a), _R.e(b), _R.e(c)) for a, b, c in rows)
@@ -383,7 +391,7 @@ def _vids(vids, used):
                     'loading="lazy" referrerpolicy="no-referrer"><span class="f2-play"></span></span>'
                     '<span class="f2-vh">%s</span></a></li>'
                     % (v['slug'], v['video_id'], _R.e(v['headline'])) for v in vids)
-    yt = _R.e(getattr(_R, 'YT_URL', 'https://www.youtube.com/'))
+    yt = _R.e(getattr(_R, 'YT_URL', 'https://www.youtube.com/')) 
     return ('<section class="f2-vband"><div class="f2-vh2"><h2>فيديو · قناة الأسرار</h2>'
             '<a class="f2-more" href="' + yt + '" rel="noopener">كل الفيديو</a></div>'
             '<ul class="f2-vrow">' + cards + '</ul></section>')
