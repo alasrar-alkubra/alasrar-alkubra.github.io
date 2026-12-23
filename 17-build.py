@@ -1873,6 +1873,22 @@ NEUTRAL_FRAME = {'id': 'neutral', 'file': '/assets/lib/neutral.jpg', 'section': 
 FB_DIR = os.path.join(ROOT, 'assets/fallback')
 _FB = {'m': None}
 SEAL_FRAME = {'id': 'seal', 'file': '/assets/lib/neutral.jpg'}
+# فريمات اتقاعدت (main 23/12 13:55): أسماء مدن/منشآت محددة بتتقرا غلط على أي خبر
+# مش عنها (هافانا على انتقال لاعب، بحر على خبر مدارس، سد على خبر فن). ممنوع ترجع
+# من أي مسار: لا الخريطة ولا التوزيع المعتمد ولا المكتبة ولا تمريرة الفريم المصري.
+RETIRED_FRAMES = {'havana', 'taiz', 'aden-port-yemen', 'supreme-court-us',
+                  'weather-sea', 'dam-reservoir', 'infra-road-2', 'infra-bridge-2'}
+
+
+def frame_retired(name):
+    _n = os.path.basename(str(name or '')).strip().lower()
+    if _n.startswith('neutral-'):
+        _n = _n[len('neutral-'):]
+    for _ext in ('.jpg', '.jpeg', '.png', '.webp'):
+        if _n.endswith(_ext):
+            _n = _n[:-len(_ext)]
+            break
+    return _n in RETIRED_FRAMES
 
 WIRE_IMG_DIR = os.path.join(ROOT, 'assets', 'wire')
 WIRE_IMG_BUDGET = [0]
@@ -2300,6 +2316,8 @@ def assign_pick(it):
     _name = str(_name)
     if _name.startswith('/'):
         _name = _name.rsplit('neutral-', 1)[-1].rsplit('.', 1)[0]
+    if frame_retired(_name):
+        return None
     if _name.startswith('eg-') and not story_is_eg(it or {}):
         return None
     _u = _fb_usage()['counts']
@@ -2322,6 +2340,8 @@ def pick_fallback(it, used):
     except Exception as exc:
         print('match failed', repr(exc)[:80], file=sys.stderr)
         return SEAL_FRAME
+    if res.get('action') in ('frame', 'photo') and frame_retired(res.get('id')):
+        return None
     if res.get('action') in ('frame', 'photo'):
         # الفريم البديل يخضع لنفس عدّاد البناء: ممنوع يتكرر إلا لو مؤسسة
         try:
@@ -2508,6 +2528,8 @@ def fb_map_pick(it, used):
     _sc = story_country(it or {})
     for _name in _list:
         _fid = 'map:' + _name
+        if frame_retired(_name):
+            continue
         if _fid in used:
             continue
         if int(_u.get(_name, 0) or 0) >= 3:
@@ -2533,6 +2555,8 @@ def fb_map_pick(it, used):
     # على صورة واحدة (main 21/12 06:54).
     _best = None
     for _name in _list:
+        if frame_retired(_name):
+            continue
         if _name.startswith('eg-') and not _eg_ok:
             continue
         if not os.path.exists(os.path.join(ROOT, 'assets', 'fallback', 'neutral-%s.jpg' % _name)):
@@ -2559,7 +2583,8 @@ def fix_eg_frames(seq):
     try:
         _files = sorted(_f for _f in os.listdir(_dir)
                         if _f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))
-                        and not any(_h in _f.lower() for _h in EG_FRAME_HINTS))
+                        and not any(_h in _f.lower() for _h in EG_FRAME_HINTS)
+                        and not frame_retired(_f))
     except OSError:
         _files = []
     if not _files:
@@ -2614,7 +2639,8 @@ def demote_drawing_cards(seq):
             # آخر حل: أي صورة فوتوغرافية من المكتبة، وممنوع نرجع رسمة لكارت (main 18/12 20:53)
             try:
                 _f = next((f for f in fb_matcher().frames
-                           if str(f.get('file') or '').lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))), None)
+                           if str(f.get('file') or '').lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))
+                           and not frame_retired(f.get('id') or f.get('file'))), None)
             except Exception:
                 _f = None
         if not _f:
@@ -2648,6 +2674,8 @@ def generic_photo(used, it=None):
 
     def _ok(f):
         if f.get('id') in used:
+            return False
+        if frame_retired(f.get('id') or f.get('file')):
             return False
         if not str(f.get('file') or '').lower().endswith(('.jpg', '.jpeg', '.png', '.webp')):
             return False
