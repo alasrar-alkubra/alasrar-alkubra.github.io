@@ -5603,6 +5603,26 @@ def main():
         if _tpl_stale:
             _TPL_DONE.add(it['slug'])
 
+    # سطر إثبات حالة الطبعة (main 23/12 06:05): الطبعة بتتحسب قديمة بعد 20 دقيقة،
+    # فأي تأخير في الطابور بيقتلها قبل ما تتطبق. السطر ده بيطلع الحالة والعدد والعمر
+    # في build-notes عشان الرقم يبان بدل ما يختفي.
+    try:
+        _egen = str(EDIT_STATE.get('generated_at') or '')
+        _eage = -1
+        if _egen:
+            try:
+                _eg = datetime.datetime.fromisoformat(_egen.replace('Z', '+00:00'))
+                if _eg.tzinfo is None:
+                    _eg = _eg.replace(tzinfo=D.TZ)
+                _eage = int((NOW - _eg.astimezone(D.TZ)).total_seconds() // 60)
+            except Exception:
+                _eage = -1
+        print('edition: merged %d rows (state=%s, age=%d min)'
+              % (int(EDIT_STATE.get('rows') or 0),
+                 str(EDIT_STATE.get('state') or 'unknown'), _eage), file=sys.stderr)
+    except Exception as _eexc:
+        print('edition: state unreadable (%r)' % (_eexc,), file=sys.stderr)
+
     if _cleared:
         print('frame guard: %d page(s) left without any image / %d with fallback removed only / %d item(s) scanned'
               % (_cleared_without, _cleared_with, _cleared), file=sys.stderr)
