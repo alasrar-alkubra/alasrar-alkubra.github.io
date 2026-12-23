@@ -1880,6 +1880,23 @@ RETIRED_FRAMES = {'havana', 'taiz', 'aden-port-yemen', 'supreme-court-us',
                   'weather-sea', 'dam-reservoir', 'infra-road-2', 'infra-bridge-2'}
 
 
+_DBG_IMG_N = [0]
+
+
+def dbg_img(tag, it, path):
+    """تشخيص مؤقت (main 23/12 14:55): مين اللي بيحط صورة الكارت فعلًا."""
+    try:
+        if _DBG_IMG_N[0] >= 15:
+            return
+        _DBG_IMG_N[0] += 1
+        print('img source: tag=%s slug=%s section=%s file=%s'
+              % (tag, str((it or {}).get('slug') or '')[:40],
+                 str((it or {}).get('section') or ''),
+                 os.path.basename(str(path or ''))), file=sys.stderr)
+    except Exception:
+        pass
+
+
 def frame_retired(name):
     _n = os.path.basename(str(name or '')).strip().lower()
     if _n.startswith('neutral-'):
@@ -2254,7 +2271,9 @@ def photo_pick_for(it, used=None):
     # جدول فريمات: الفريم المحايد مرفوض من هنا، والكارت ينزل للخريطة وبعدها الختم
     # (main 23/12 14:36).
     if str(_out.get('file') or '').startswith('/assets/fallback/') and fb_section_mapped(it):
+        dbg_img('library-blocked', it, _out.get('file'))
         return None
+    dbg_img('library', it, _out.get('file'))
     return _out
 
 
@@ -2660,6 +2679,7 @@ def fix_eg_frames(seq):
                 _im = str(it.get(_key) or '')
                 if not _im.startswith('/assets/fallback/') or not frame_is_eg({'file': _im}):
                     continue
+                dbg_img('egfix', it, _files[n % len(_files)])
                 it[_key] = '/assets/fallback/' + _files[n % len(_files)]
                 _changed = True
             if _changed:
@@ -3178,6 +3198,7 @@ def set_lead_image(it):
         else:
             _mp = fb_map_pick(it, _BUILD_USED)
             if _mp:
+                dbg_img('map', it, _mp['file'])
                 it['image'] = _mp['file']
                 it['img_local'] = True
                 it['img_caption'] = 'صورة تعبيرية'
@@ -3203,6 +3224,7 @@ def set_lead_image(it):
     if frame:
         _mark_frame(_BUILD_USED, frame)
         _USED_FILES.add(os.path.basename(str(frame.get('file') or '')))
+        dbg_img('fallback', it, frame['file'])
         it['image'] = frame['file']
         it['img_local'] = True
         it['img_caption'] = frame.get('cap') or ''
