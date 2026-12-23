@@ -148,8 +148,9 @@ def _typo(it, small=False):
     if small:
         return ('<span class="f2-typo f2-typo--th" data-sec="%s"><b>%s</b></span>'
                 % (_R.e(it['section']), _R.e(sec)))
-    return ('<span class="f2-typo" data-sec="%s"><b>%s</b><i>%s</i></span>'
-            % (_R.e(it['section']), _R.e(sec), _R.e(it['headline'])))
+    # العنوان بيتكتب تحت البلوك (h3/h1)، فما يتكررش جوه البلوك (main 23/12 18:39)
+    return ('<span class="f2-typo" data-sec="%s"><b>%s</b></span>'
+            % (_R.e(it['section']), _R.e(sec)))
 
 
 def _thumb(it, used, cls='f2-th'):
@@ -386,7 +387,7 @@ def _vids(vids, used):
     return ('<section class="f2-vband"><div class="f2-vh2"><h2>فيديو · قناة الأسرار</h2>'
             '<a class="f2-more" href="' + yt + '" rel="noopener">كل الفيديو</a></div>'
             '<ul class="f2-vrow">' + cards + '</ul></section>')
-
+ 
  
 def build(now):
     hero = _D.get('hero') or ([], [], None, None)
