@@ -199,8 +199,18 @@ def card_text(html, pos):
     """نص الكارت اللي حوالين الصورة: عنوانه ووسمه، مش نص الصفحة كلها."""
     a = html.rfind('<article', 0, pos)
     b = html.find('</article>', pos)
-    ctx = html[a:b] if (a != -1 and b != -1) else html[max(0, pos - 600):pos + 600]
+    ctx = html[a:b] if (a != -1 and b != -1) else html[max(0, pos - 1400):pos + 300]
     return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', ctx)).strip()
+
+
+def title_is_eg(t, sec):
+    """القاعدة واحدة للفيجور وللكارت: مكان أجنبي في العنوان يغلب أي ذكر لمصر."""
+    if sec == 'misr':
+        return True
+    t = str(t or '')
+    if FOREIGN.search(t):
+        return False
+    return bool(EG_CORE.search(t) or EG_PLACE.search(t))
 
 
 def card_is_eg(html, pos, sec):
@@ -361,7 +371,7 @@ def clean(html, sec, sets, default, union, caps=(CAP_TIGHT, CAP_WIDE), st=None, 
             # معناها الفريم المصري صح، وكلمة «مصر» في سايدبار خبر لبناني مش معناها حاجة.
             _mh = re.search(r'<h1[^>]*>([\s\S]{0,300}?)</h1>', html)
             _htxt = re.sub(r'<[^>]+>', ' ', _mh.group(1)) if _mh else ''
-            _fig_eg = (_fig_sec == 'misr') or any(w in _htxt for w in EG_WORDS)
+            _fig_eg = title_is_eg(_htxt, _fig_sec)
             html = html[:_fm.start()] + '\x01PFIG\x01' + html[_fm.end():]
     out = []
     for part, psec in _segments(html):
@@ -438,6 +448,15 @@ def _audit(t2, sec, sets, default, article=False):
     وكام فريم مصري على خبر مش مصري."""
     outside = 0
     egbad = 0
+    _h1 = ''
+    _figimg = ''
+    if article:
+        _m = re.search(r'<h1[^>]*>([\s\S]{0,300}?)</h1>', t2)
+        _h1 = re.sub(r'<[^>]+>', ' ', _m.group(1)) if _m else ''
+        _fm = re.search(r'<figure class="pfig"[\s\S]*?</figure>', t2)
+        if _fm:
+            _fi = re.search(r'/assets/fallback/([^"]+)', _fm.group(0))
+            _figimg = _fi.group(1) if _fi else ''
     for part, psec in _segments(t2):
         _s = sec if (article and sec) else (psec or sec)
         first = sets.get(_s) or default
@@ -445,7 +464,12 @@ def _audit(t2, sec, sets, default, article=False):
             n = m.group(1)
             if first and n not in first:
                 outside += 1
-            if is_eg_name(n) and not card_is_eg(part, m.start(), _s):
+            if not is_eg_name(n):
+                continue
+            if article and n == _figimg:
+                if not title_is_eg(_h1, sec):
+                    egbad += 1
+            elif not card_is_eg(part, m.start(), _s):
                 egbad += 1
     return outside, egbad
 
