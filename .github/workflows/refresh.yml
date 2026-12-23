@@ -335,6 +335,13 @@ jobs:
             fi
           done
           echo "restored $n published page(s) from the previous commit"
+      # الحارس تاني بعد الاسترجاع (main 23/12 16:43): الصفحات اللي اترجعت من الكوميت
+      # السابق مش بتعدّي على حارس الفريمات، فبتفضل بفريمات برّه جدول قسمها.
+      - name: Institutional fallbacks only (after restore)
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python3 tools/ban_old_fallbacks.py docs 2>&1 | tee -a /tmp/build.out || { echo 'fallback guard: FAILED'; exit 1; }
       # مجلد docs/ هو ناتج البناء: يُحفظ في الريبو بعد كل بناء حتى تخدم Pages
       # نسخة محدّثة، ولا يبقى في الريبو بناء قديم (قرار المالك 16/12).
       # صفحة سحبها المالك لازم تختفي: البناء مابيكتبهاش، لكن الملف القديم بيفضل في docs/
