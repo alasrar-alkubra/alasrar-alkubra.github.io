@@ -153,6 +153,12 @@ def _typo(it, small=False):
             % (_R.e(it['section']), _R.e(sec)))
 
 
+def _own_photo(it):
+    """عنده صورة مصدر حقيقية؟ (main 23/12 19:00)"""
+    return any(str(it.get(k) or '').startswith('/assets/news/')
+               for k in ('image', 'front_image', 'thumb'))
+
+
 def _thumb(it, used, cls='f2-th'):
     src, gen = used.pick(it)
     if gen or not src:
@@ -353,10 +359,15 @@ def _six(items, used):
     items = _u6
     lis = []
     for it in items[:6]:
-        lis.append('<li><a href="/news/%s/">%s<span class="f2-six-t">'
+        if _own_photo(it):
+            _li_cls, _media = '', _thumb(it, used)
+        else:
+            _li_cls = ' class="f2-six-i--typo" data-sec="%s"' % _R.e(it['section'])
+            _media = ''
+        lis.append('<li%s><a href="/news/%s/">%s<span class="f2-six-t">'
                    '<span class="f2-chip">%s</span><h3>%s</h3>'
                    '<time datetime="%s">%s</time></span></a></li>'
-                   % (it['slug'], _thumb(it, used), _R.e(_R.secname(it)),
+                   % (_li_cls, it['slug'], _media, _R.e(_R.secname(it)),
                       _R.e(it['headline']), _R.iso(it['dt']), _R.when(it['dt'])))
     return '<ul class="f2-six">%s</ul>' % ''.join(lis)
 
@@ -386,7 +397,7 @@ def _vids(vids, used):
     vids = [v for v in (vids or []) if v.get('video_id')][:4]
     if not vids:
         return ''
-    cards = ''.join('<li><a href="/news/%s/"><span class="f2-vth">'
+    cards = ''.join('<li><a href="/news/%s/"><span class="f2-vth">' 
                     '<img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" alt="" width="480" height="360" '
                     'loading="lazy" referrerpolicy="no-referrer"><span class="f2-play"></span></span>'
                     '<span class="f2-vh">%s</span></a></li>'
