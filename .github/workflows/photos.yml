@@ -105,6 +105,9 @@ jobs:
           FULL: ${{ inputs.full }}
           SOURCE_MIN_W: '600'
           SOURCE_MIN_H: '338'
+          # وضع الطابور (main 23/12 10:28): الفيتشر بيجيب ويوقف في assets/news-queue،
+          # والصور ما تدخلش assets/news غير بمانيفست موافق عليه من الديسك.
+          PHOTO_QUEUE: '1'
         run: |
           timeout 120 python3 -m pip install --quiet --disable-pip-version-check pillow || echo "no pillow"
           LIMIT=25
