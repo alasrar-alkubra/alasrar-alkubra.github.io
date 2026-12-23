@@ -1204,6 +1204,8 @@ EDIT_STATE = {'state': 'absent', 'applied': [], 'slots': [], 'merged_from': 'inc
 # خانات طُبّقت في بناء سابق وصفحاتها لم تُكتب: تُذكر في التقرير ولا توقف البناء
 ORPHAN_SLOTS = []
 WRITTEN = set()
+# صفحات بمتن كامل وبلا صورة، هتتنشر بهيدر تايبوجرافي (main 23/12 17:52)
+TYPO_HEAD = set()
 WRITTEN_ITEMS = []  # كل مادة كُتبت لها صفحة في هذا البناء: تُحفظ في الأرشيف فتبقى بعد خروجها من الطبعة
 # فهرس دائم: كل سلاگ نُشر يومًا ما. ذاكرة البناء الحالية هي فهرس الموقع الحي، والصفحة
 # الساقطة تخرج منه فما تعود تُرى (3 صفحات 18/12). ده الفهرس اللي بيفضل.
@@ -4798,6 +4800,10 @@ def main():
     def _real_photo(it):
         _im = str(it.get('image') or '')
         if not _im:
+            # خبر بمتن كامل وبلا صورة: ينشر بهيدر تايبوجرافي (main 23/12 17:52)
+            if len(''.join(it.get('ed_body') or [])) >= 200:
+                TYPO_HEAD.add(str(it.get('slug') or ''))
+                return True
             return False
         if _im.startswith('/assets/news/'):
             return True
@@ -5842,6 +5848,9 @@ def main():
                  ', '.join('%s(%s)' % (r.get('slug'), r.get('reason')) for r in _bad[:5]) or '-'),
               file=sys.stderr)
         _app_rep = [r for r in _slots_rep if str(r.get('status') or '').startswith('applied')]
+        print('edition: %d page(s) with a typographic header (no photo): %s'
+              % (len(TYPO_HEAD), ', '.join(sorted(TYPO_HEAD)[:5]) or '-'),
+              file=sys.stderr)
         print('edition: %d row(s) applied / %d page(s) written / %d applied row(s) with no image'
               % (len(_app_rep), len(WRITTEN),
                  len([r for r in _app_rep
