@@ -1,5 +1,5 @@
-built_at: 2026-12-23T22:34+02:00
-items: 2241
+built_at: 2026-12-23T22:39+02:00
+items: 2205
 sitemap urls: 2283
 feeds skipped: 0
 credit guard: 2269 page(s) with outlet credit (count only, nothing changed)
@@ -7,24 +7,21 @@ credit guard: 2269 page(s) with outlet credit (count only, nothing changed)
 archive month split: injected
 retract: 0 file(s), 0 slug(s) from content/retract
 fixtures: fresh - last updated 2026-12-23 (0 day(s) old)
-archive months: 15 file(s), 50862 stories
+archive months: 15 file(s), 50880 stories
 archive largest month file: 2026-12-14.json 15.5 MB (limit 50)
-archive months: 15 file(s), 50862 stories
-archive largest month file: 2026-12-14.json 15.5 MB (limit 50)
-archive bodies refreshed: 2
-egyptian frames moved off non-egyptian stories: 2608
+egyptian frames moved off non-egyptian stories: 2650
 videos: 34 in feed, 12 shown, 22 skipped by older than the last 12
 egyptian frames moved off non-egyptian stories: 0
 live results: 7 filled from fixtures: بترول اسيوط 1-2 الشرقية إنبي, ابو قير للاسمدة 0-0 وادي دجلة, غزل المحلة 1-1 المقاولون العرب, البنك الاهلي 2-2 القناة, سبورتينج براغا 3-2 أكاديميكو فيزيو, إنتر ميلان 1-2 لاتسيو, سبورتنج لشبونة 3-1 إشتوريل برايا
-modified: 40290 entries, 215 changed this build
-edition: merged 0 rows (state=stale, age=23 min)
+modified: 40308 entries, 3 changed this build
+edition: merged 0 rows (state=stale, age=28 min)
 edition: 0 part(s) stamped in the future (max +0 min), 0 skipped
 edition: 0 row(s) not applied (none) first: -
 edition: 1691 page(s) with a typographic header (no photo): 1-5-mlywn-dwlar-mtwst-ajwr-anthrwbyk-fy-brytanya-snwya-a0f7, 10-synarywhat-ymkn-an-tghyr-msar-alaqtsad-alaalmy-fy-2027-768c, 100-aam-mn-alhfz-walnhb-walsmwd-aaada-fth-almthf-alaraqy-llj-c3a5, 1221-asaba-fy-mwsm-wahd-aldwry-alasbany-ytzayd, 13-mlywn-tlb-fy-aam-almsyrat-tayd-rsm-khryta-twsyl-altlbat-b733
 edition: 1577 row(s) applied / 2225 page(s) written / 0 applied row(s) with no image
 edition: 15 slug(s) in more than one slot (30 row(s), max 2) first: alhlal-alahmr-almisry-yadf-53-alf-slla-ghdhaya-wmshrwat-alshta-lghza, alywnyfyl-tstad-lbd-alanshab-mn-jnwb-lbnan-88ce, asraeyl-tghtal-njl-kmal-abw-awn-adw-almktb-alsyasy-lhmas-3639, atfaq-byn-bghdad-warbyl-ala-tamyn-alhdwd-db5c, ayran-anfjar-naqla-nft-athr-astdamha-blghm-bhry-fy-mdyq-hrmz-3ee6
-frame guard: 291 page(s) left without any image / 0 with fallback removed only / 32647 item(s) scanned
-tpl: 1 page(s) rewritten at version 3
+frame guard: 288 page(s) left without any image / 0 with fallback removed only / 32621 item(s) scanned
+tpl: 211 page(s) rewritten at version 3
 index: 2205 slugs / 2204 with page / 0 phantom
 sitemap: dropped 10 url(s) with no file
 sitemap: 2323 news pages on disk / 2212 in sitemap / 0 missing (647 added this build, 111 excluded)
@@ -33,7 +30,7 @@ photo guard: 189 page(s) got a generic photo, 43 caption(s) unified
 payload: 0 empty files removed
 fallback guard: 2242 page(s) cleaned
 fallback guard: 6 element(s) failed and were left as-is
-fallback guard: 4656 frames replaced from outside the section table / 1005 cards set to the seal
+fallback guard: 4656 frames replaced from outside the section table / 1004 cards set to the seal
 fallback guard: 2232 pages section-matched / 37 on default set / 0 mismatched
 fallback guard: 0 page(s) with an Egyptian frame on a non-Egyptian story
 fallback guard: 9 page(s) cleaned
