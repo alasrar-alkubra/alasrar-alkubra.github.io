@@ -232,7 +232,7 @@ def _ticker(items):
         return ''
     _brk = any((_D['now'] - i['dt']).total_seconds() <= 90 * 60 for i in items)
     lab = 'عاجل' if _brk else 'آخر الأخبار'
-    row = ''.join('<a href="/news/%s/"><time>%s</time>%s</a><span class="f2-dot">•</span>'
+    row = ''.join('<a href="/news/%s/"><time dir="ltr">%s</time>%s</a><span class="f2-dot">•</span>'
                   % (i['slug'], _R.when(i['dt']), _R.e(i['headline'])) for i in items[:5])
     return ('<div class="f2-ticker" aria-label="%s"><span class="f2-tag">%s</span>'
             '<div class="f2-tk"><div class="f2-tk-in">%s%s</div></div>'
@@ -380,7 +380,7 @@ def build(now):
         if harvest:
             side.append('<div class="f2-side-c f2-side-c--gold"><h2>حصاد اللحظة</h2>'
                         '<ul class="f2-harvest">'
-                        + ''.join('<li><a href="/news/%s/"><time>%s</time>%s</a></li>'
+                        + ''.join('<li><a href="/news/%s/"><time dir="ltr">%s</time>%s</a></li>'
                                   % (i['slug'], _R.when(i['dt']), _R.e(i['headline']))
                                   for i in harvest) + '</ul></div>')
         out.append('<div class="f2-body"><div class="f2-main">%s</div>'
