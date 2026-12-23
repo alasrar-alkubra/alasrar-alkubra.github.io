@@ -1454,6 +1454,36 @@ SECOND_SLOT = set()
 FRONT_SEQ = [0]   # ترقيم تركيب صفوف الواجهة: آخر صف طلب الخانة الأولى يكسب (main 19/12 13:13)
 # صلاحية تثبيت خانة الواجهة بالساعات (main 22/12 00:34): التثبيت مايخلّصش أبد.
 PIN_TTL_H = 12
+# نافذة الهيرو (main 24/12 01:02): الهيرو من آخر ٢٤ ساعة، وآخر ٤٨ كحد أقصى.
+# الأهم مش الأقدم: الخبر اللي عمره ٣ أيام مكانه الأرشيف مش وش الصفحة.
+HERO_WINDOW_H = 24
+HERO_MAX_H = 48
+
+
+def _item_age_h(it):
+    '''عمر الخبر بالساعات من وقت نشره الحقيقي، أو None لو مفيش وقت.'''
+    try:
+        return (NOW - it['dt']).total_seconds() / 3600.0
+    except Exception:
+        return None
+
+
+def _src_photo_ok(it):
+    '''الخبر عنده صورة مصدر حقيقية: صورة الخبر نفسه أو صف في source-photos.'''
+    _s = str((it or {}).get('slug') or '').strip()
+    if _s and SOURCE_PHOTOS.get(_s):
+        return True
+    return str((it or {}).get('image') or '').startswith('/assets/news/')
+
+
+def _fresh_window(seq, hours, fallback_hours=None):
+    '''الصفوف اللي عمرها داخل نافذة الساعات؛ ولو فاضية نوسّع للحد الأقصى.'''
+    out = [i for i in seq if (_item_age_h(i) is not None and _item_age_h(i) <= hours)]
+    if out or fallback_hours is None:
+        return out
+    return [i for i in seq if (_item_age_h(i) is not None and _item_age_h(i) <= fallback_hours)]
+
+
 WIRE_FALLBACK = []
 # بناء بلا صفوف في نافذة الواير ليس نتيجة: نحتفظ بالملف السابق ونعلّمه قديمًا
 WIRE_RECENT_STALE = []
@@ -5154,12 +5184,17 @@ def main():
     if len(pool) < 12:
         pool = pool or [i for i in items if (NOW - i['dt']).total_seconds() <= 24 * 3600] or items
     pool = sorted(pool, key=lambda x: x['dt'], reverse=True)
+    # نافذة الهيرو (main 24/12 01:02): الرئيسي والثانوي وأحدث الأخبار من آخر ٢٤ ساعة،
+    # ولو مفيش، آخر ٤٨ كحد أقصى — مش أي صف من الأرشيف عشان الصورة.
+    _fresh_pool = _fresh_window(pool, HERO_WINDOW_H, HERO_MAX_H) or pool
+    print('hero window: %d of %d rows inside %dh (max %dh)'
+          % (len(_fresh_pool), len(pool), HERO_WINDOW_H, HERO_MAX_H), file=sys.stderr)
     # الشريط الأول لا يقبل مادة بلا قسم: الخبر الأول في البوابة يحمل دائمًا وسم قسمه
     # الخبر الأول لا يكون مادة بلا رابط مصدر حقيقي، ولا فيديو من إنتاجنا
     # الخبر الأول: الأحدث الذي له مصدر حقيقي. تعدد المصادر ميزة لا شرط،
     # فلا يُقدَّم خبر قديم على أحدث منه لأنه وحده يحمل مصدرين.
-    lead_ok = [i for i in pool if not i.get('gn_unresolved') and not i.get('own')
-               and (i.get('source_url') or '').strip()] or pool
+    lead_ok = [i for i in _fresh_pool if not i.get('gn_unresolved') and not i.get('own')
+               and (i.get('source_url') or '').strip()] or _fresh_pool
     _newest = lead_ok[0]
     _labeled = [i for i in lead_ok if i['section'] != 'akhbar']
     # وسم القسم مفضّل في الخبر الأول، لكنه لا يقدّم خبرًا أقدم بأكثر من ربع ساعة:
@@ -5167,6 +5202,12 @@ def main():
     _lead = _newest
     if _labeled and (_newest['dt'] - _labeled[0]['dt']).total_seconds() <= 15 * 60:
         _lead = _labeled[0]
+    # الصورة المصدر هي المعيار الأخير جوه النافذة (main 24/12 01:02): الأحدث اللي
+    # عنده صورة مصدر، ولو مفيش ولا خبر في النافذة عنده صورة يبقى الأحدث بلا صورة —
+    # ومفيش نزول للأرشيف عشان صورة.
+    _photo_lead = next((i for i in lead_ok if _src_photo_ok(i)), None)
+    if _photo_lead is not None:
+        _lead = _photo_lead
     # الخبر الأول حكم تحريري لا ترتيب زمني: خانة «front» التي اختارتها الطبعة
     # تتصدّر الشريط دائمًا، والأحدث يملأ بقية الشرائح وشريط «عاجل»، فلا تبدو
     # الطبعة قديمة. الطبعة تُعاد كل عشرين دقيقة، فالخانة تتجدّد معها؛ وإن سقطت
@@ -5197,6 +5238,12 @@ def main():
         if 'front' not in (_i.get('ed_slots') or []) or _i.get('own'):
             continue
         _age = _pin_age_h(_i.get('slug'))
+        _story_age = _item_age_h(_i)
+        if _story_age is None or _story_age > HERO_MAX_H:
+            print('front pin too old for the front: %s (%s)'
+                  % (_i.get('slug'), 'no story time' if _story_age is None else '%.1fh' % _story_age),
+                  file=sys.stderr)
+            continue
         if _age is None or _age > PIN_TTL_H:
             print('front pin expired: %s (%s)' % (_i.get('slug'),
                                                   'no pin time' if _age is None else '%.1fh' % _age),
@@ -5231,11 +5278,11 @@ def main():
     # الخبر الأحدث بعد الخبر الأول يأخذ الخانة الثانية الظاهرة على الصفحة،
     # لا شريحة ثانية في الشريط الدوّار: الأحدث يظل مرئيًا بلا تدوير.
     _lead_slug = hero_items[0]['slug'] if hero_items else None
-    _asked = [i for i in pool if (i.get('slug') or '') in SECOND_SLOT and i['slug'] != _lead_slug]
-    _second = _asked[0] if _asked else next((i for i in pool if i['slug'] != _lead_slug and not i.get('own')), None)
+    _asked = [i for i in _fresh_pool if (i.get('slug') or '') in SECOND_SLOT and i['slug'] != _lead_slug]
+    _second = _asked[0] if _asked else next((i for i in _fresh_pool if i['slug'] != _lead_slug and not i.get('own')), None)
     if _second is not None and any(x['slug'] == _second['slug'] for x in hero_items[1:]):
         hero_items = [x for x in hero_items if x['slug'] != _second['slug']]
-        for _cand in pool:
+        for _cand in _fresh_pool:
             if len(hero_items) >= 5:
                 break
             if _cand['slug'] != _second['slug'] and all(x['slug'] != _cand['slug'] for x in hero_items):
@@ -5246,7 +5293,7 @@ def main():
     if hero_items:
         for _h in hero_items:
             set_lead_image(_h)
-    rest = [i for i in pool if i['slug'] not in {x['slug'] for x in hero_items}]
+    rest = [i for i in _fresh_pool if i['slug'] not in {x['slug'] for x in hero_items}]
     if _second is not None and any(x['slug'] == _second['slug'] for x in rest):
         rest = [_second] + [x for x in rest if x['slug'] != _second['slug']]
     # الشريط يأخذ الأحدث قبل الكتل، فيحمل ما يستحق «عاجل» لا ما تبقّى بعدها
