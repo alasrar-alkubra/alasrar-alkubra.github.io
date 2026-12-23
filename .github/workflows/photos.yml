@@ -14,6 +14,10 @@ on:
         description: 'كمّل قائمة الأولوية كلها في التشغيل ده'
         type: boolean
         default: false
+      prune_batch:
+        description: 'امسح دفعة منتهية من الطابور (batch_id) — كوميت واحد بدل حذف ملف ملف'
+        type: string
+        default: ''
 permissions:
   contents: write
   actions: write
@@ -99,6 +103,7 @@ jobs:
           print('priority list rebuilt from live site: %d slugs' % len(data['slugs']))
           PYPRIO
       - name: Fetch source photos
+        if: ${{ !inputs.prune_batch }}
         timeout-minutes: 24
         continue-on-error: true
         env:
@@ -115,6 +120,15 @@ jobs:
           if [ "$FULL" = "true" ]; then LIMIT=60; fi
           echo "limit=$LIMIT budget=$BUDGET"
           PYTHONIOENCODING=utf-8 timeout $((BUDGET + 60)) python3 tools/fetch_source_images.py --limit $LIMIT --budget $BUDGET
+      # تنظيف دفعة منتهية (main 23/12 11:32): كوميت واحد بدل حذف ملف ملف.
+      # شرط الأمان في السكربت: ميمسحش دفعة فيها صورة لسه ما اتنقلتش لـassets/news،
+      # ولو مش متأكد يسيبه ويكتب سطر SKIPPED في photo-source.log.
+      - name: Prune a spent queue batch
+        if: ${{ inputs.prune_batch }}
+        env:
+          PRUNE_BATCH: ${{ inputs.prune_batch }}
+        run: |
+          PYTHONIOENCODING=utf-8 python3 tools/fetch_source_images.py --prune-batch "$PRUNE_BATCH"
       # مفيش نسخ لـdocs هنا: البناء بينشر اللوج والملفات، والنسخ هنا كان بيعمل
       # تعديل محلي في docs/photo-* فبيلاقي الـautostash تعارض (فشل #1 و#2 و#3).
       - name: Keep the new photos in the repo
