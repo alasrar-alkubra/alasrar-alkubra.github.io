@@ -808,10 +808,12 @@ def queue_flush(batch_id=None):
     return path
 
 
-def prune_batch(batch_id):
+def prune_batch(batch_id, rejected=0):
     """يمسح دفعة منتهية من الطابور في كومة واحدة (main 23/12 11:32).
-    شرط الأمان: ميمسحش دفعة فيها صورة لسه ما اتنقلتش لـassets/news.
-    لو مش متأكد، يسيبه ويكتب سطر في اللوج."""
+    شرط الأمان (main 23/12 15:45): يمسح لما كل صورة تكون **اتحركت أو مرفوضة** —
+    الصورة المرفوضة عمرها ما هتتحرك، فشرط «كله اتحرك» كان بيمنع المسح للأبد.
+    المرفوض عدد مكتوب (--rejected)، مش استنتاج من غياب الملف. لو moved+rejected
+    أقل من الإجمالي يرفض ويكتب الفرق."""
     import shutil
     bid = str(batch_id or '').strip()
     lines = []
@@ -832,21 +834,28 @@ def prune_batch(batch_id):
         items = []
     moved = [it for it in items
              if it.get('slug') and os.path.exists(os.path.join(NEWS_DIR, str(it['slug']) + '.jpg'))]
+    try:
+        _rej = int(rejected or 0)
+    except Exception:
+        _rej = 0
+    _rej = max(0, _rej)
     pending = [it for it in items if it not in moved]
-    if pending:
-        print('photo queue prune: SKIPPED - batch %s has %d image(s) not moved yet (%s)'
-              % (bid, len(pending), ', '.join(str(it.get('slug')) for it in pending[:3])))
-        lines.append('- | - | - | - | - | - | queue prune: SKIPPED - %s still has %d unmoved image(s)'
-                     % (bid, len(pending)))
+    _total = len(items)
+    if len(moved) + _rej < _total:
+        print('photo queue prune: SKIPPED - batch %s moved %d + rejected %d < total %d (diff %d: %s)'
+              % (bid, len(moved), _rej, _total, _total - len(moved) - _rej,
+                 ', '.join(str(it.get('slug')) for it in pending[:3])))
+        lines.append('- | - | - | - | - | - | queue prune: SKIPPED - %s moved %d + rejected %d < total %d'
+                     % (bid, len(moved), _rej, _total))
     else:
         if os.path.isdir(bdir):
             shutil.rmtree(bdir)
         if os.path.exists(man):
             os.remove(man)
-        print('photo queue prune: removed %s (%d image(s), %d moved, %d rejected)'
-              % (bid, len(imgs), len(moved), max(0, len(items) - len(moved))))
-        lines.append('- | - | - | - | - | - | queue prune: removed %s (%d image(s), %d moved, %d rejected)'
-                     % (bid, len(imgs), len(moved), max(0, len(items) - len(moved))))
+        print('photo queue prune: removed %s (%d image(s), moved %d, rejected %d, total %d)'
+              % (bid, len(imgs), len(moved), _rej, _total))
+        lines.append('- | - | - | - | - | - | queue prune: removed %s (%d image(s), moved %d, rejected %d, total %d)'
+                     % (bid, len(imgs), len(moved), _rej, _total))
     try:
         with open(LOG, 'a', encoding='utf-8') as fh:
             for line in lines:
@@ -866,7 +875,14 @@ def main():
             budget = int(sys.argv[i + 1])
     for _i, _a in enumerate(sys.argv):
         if _a == '--prune-batch' and _i + 1 < len(sys.argv):
-            return prune_batch(sys.argv[_i + 1])
+            _rej = 0
+            for _j, _b in enumerate(sys.argv):
+                if _b == '--rejected' and _j + 1 < len(sys.argv):
+                    try:
+                        _rej = int(sys.argv[_j + 1])
+                    except Exception:
+                        _rej = 0
+            return prune_batch(sys.argv[_i + 1], _rej)
     if Image is None:
         print('no Pillow; source images skipped')
         return 0
