@@ -62,6 +62,15 @@ QUEUE_DIR = os.path.join(ROOT, 'assets', 'news-queue')
 QUEUE_ITEMS = []
 QUEUE_SEEN = {}
 QUEUE_BATCH = None
+QUEUE_SEEN_FILE = os.path.join(ROOT, 'content', 'photo-queue-seen.json')
+QUEUE_REJECT_DAYS = 7
+QUEUE_STUCK_HOURS = 24
+QUEUE_SEEN_STATE = {}
+# ذاكرة الطابور (main 23/12 11:14): السلَغ اللي في الطابور أو مرفوضة، عشان ما تتجابش
+# تاني كل تشغيلة. وضع الطابور مش بيكتب في source-photos.json، فالذاكرة دي هي العلامة.
+QUEUE_SEEN_FILE = os.path.join(ROOT, 'content', 'photo-queue-seen.json')
+QUEUE_REJECT_DAYS = 7
+QUEUE_STUCK_HOURS = 24
 CARDS = os.path.join(ROOT, 'content', 'source-photos.json')
 PROV = os.path.join(ROOT, 'content', 'photo-sources.json')
 LOG = os.path.join(ROOT, 'content', 'photo-source.log')
@@ -680,6 +689,62 @@ def _inv(s):
     return tuple(-ord(ch) for ch in str(s or '')) if s else (0,)
 
 
+def queue_seen_load():
+    try:
+        d = json.load(open(QUEUE_SEEN_FILE, encoding='utf-8'))
+        return {str(k): v for k, v in (d.get('slugs') or {}).items() if isinstance(v, dict)}
+    except Exception:
+        return {}
+
+
+def queue_seen_save(seen):
+    try:
+        save_json(QUEUE_SEEN_FILE, {
+            'note': 'سلَغات الطابور: منتظرة أو مرفوضة. بتشيل نفسها لما الصورة تتنقل لـassets/news.',
+            'slugs': seen})
+    except Exception as exc:
+        print('photo queue: seen file not saved (%r)' % (exc,), file=sys.stderr)
+
+
+def _queue_age_h(rec):
+    import datetime as _dt
+    try:
+        _at = _dt.datetime.fromisoformat(str(rec.get('at') or '').replace('Z', '+00:00'))
+        if _at.tzinfo is None:
+            _at = _at.replace(tzinfo=_dt.timezone.utc)
+        return (_dt.datetime.now(_dt.timezone.utc) - _at.astimezone(_dt.timezone.utc)).total_seconds() / 3600.0
+    except Exception:
+        return -1.0
+
+
+def queue_seen_load():
+    try:
+        d = json.load(open(QUEUE_SEEN_FILE, encoding='utf-8'))
+        return {str(k): v for k, v in (d.get('slugs') or {}).items() if isinstance(v, dict)}
+    except Exception:
+        return {}
+
+
+def queue_seen_save(seen):
+    try:
+        save_json(QUEUE_SEEN_FILE, {
+            'note': 'سلَغات الطابور: منتظرة أو مرفوضة. بتشيل نفسها لما الصورة تتنقل لـassets/news.',
+            'slugs': seen})
+    except Exception as exc:
+        print('photo queue: seen file not saved (%r)' % (exc,), file=sys.stderr)
+
+
+def _queue_age_h(rec):
+    import datetime as _dt
+    try:
+        _at = _dt.datetime.fromisoformat(str(rec.get('at') or '').replace('Z', '+00:00'))
+        if _at.tzinfo is None:
+            _at = _at.replace(tzinfo=_dt.timezone.utc)
+        return (_dt.datetime.now(_dt.timezone.utc) - _at.astimezone(_dt.timezone.utc)).total_seconds() / 3600.0
+    except Exception:
+        return -1.0
+
+
 def queue_batch_id():
     """معرّف الدفعة: يتحدد أول مرة ويتثبت لكل التشغيل."""
     global QUEUE_BATCH
@@ -711,6 +776,14 @@ def queue_add(slug, out, w, h, url, cand, alt, cand_src, cap_hit):
     if h_hash not in QUEUE_SEEN:
         QUEUE_SEEN[h_hash] = n
     QUEUE_ITEMS.append(item)
+    try:
+        import datetime as _dt2
+        QUEUE_SEEN_STATE[slug] = {'batch': bid, 'n': n,
+                                  'at': _dt2.datetime.now().astimezone().isoformat(timespec='seconds'),
+                                  'verdict': 'waiting', 'w': w, 'h': h,
+                                  'candidate_url': cand, 'source_page': url, 'alt': alt}
+    except Exception:
+        pass
     # ملف الانتظار بيتكتب بعد كل صورة: لو التشغيل اتقطع في النص، الصور اللي على
     # القرص ليها مانيفست. صورة بلا صف في المانيفست = صورة مش موجودة (main 23/12 10:30).
     queue_flush()
@@ -730,6 +803,8 @@ def queue_flush(batch_id=None):
             'items': QUEUE_ITEMS, 'sheets': []}
     path = os.path.join(QUEUE_DIR, 'photo-queue-%s.json' % bid)
     save_json(path, data)
+    if QUEUE_MODE:
+        queue_seen_save(QUEUE_SEEN_STATE)
     return path
 
 
@@ -878,6 +953,7 @@ def main():
     log_lines = []
     _HOST403 = {}
     _already = _rejected = _seen = 0
+    _qstuck = 0
     _SMALL = {}
     _OK = {}
     # صورة اتقبلت قبل كده لخبر تاني = مش صورة الخبر ده (main 20/12 12:33)
@@ -886,6 +962,32 @@ def main():
         _u = str((_p or {}).get('image') or '')
         if _u:
             _USED[_u] = _s
+    # الصورة اللي اتنقلت لـassets/news بتحول لكارت عادي ويتشال السلَغ من الطابور (main 23/12 11:14).
+    global QUEUE_SEEN_STATE
+    QUEUE_SEEN_STATE = queue_seen_load() if QUEUE_MODE else {}
+    _qmoved = 0
+    if QUEUE_MODE:
+        for _qs, _qr in list(QUEUE_SEEN_STATE.items()):
+            if not os.path.exists(os.path.join(NEWS_DIR, _qs + '.jpg')):
+                continue
+            if _qs not in cards['cards']:
+                _rel = '/assets/news/' + _qs + '.jpg'
+                _credit = 'الصورة: ' + credit_for(str(_qr.get('candidate_url') or ''),
+                                                  str(_qr.get('source_page') or ''))
+                cards['cards'][_qs] = {'image': _rel, 'thumb': _rel, 'file': _qs + '.jpg',
+                                       'credit': _credit, 'note': 'source photo (queue approved)'}
+                prov['photos'][_qs] = {
+                    'page': str(_qr.get('source_page') or ''),
+                    'image': str(_qr.get('candidate_url') or ''),
+                    'alt': str(_qr.get('alt') or ''),
+                    'fetched': __import__('datetime').date.today().isoformat(),
+                    'resolution': '%sx%s' % (_qr.get('w'), _qr.get('h')),
+                    'credit': _credit}
+            QUEUE_SEEN_STATE.pop(_qs, None)
+            _qmoved += 1
+        if _qmoved:
+            queue_seen_save(QUEUE_SEEN_STATE)
+            log_lines.append('- | - | - | - | - | - | photo queue: %d approved item(s) moved into source-photos.json' % _qmoved)
     _t0 = time.monotonic()
     for row in rows:
         if done >= limit:
@@ -910,6 +1012,19 @@ def main():
             if slug in PRIORITY:
                 log_lines.append('%s | %s | - | - | - | - | skipped: already have file' % (slug, url))
             continue
+        # في الطابور؟ ما يتجابش تاني. المرفوض يرجع بعد ٧ أيام (main 23/12 11:14).
+        _qrec = QUEUE_SEEN_STATE.get(slug) if QUEUE_MODE else None
+        if _qrec is not None:
+            _qage = _queue_age_h(_qrec)
+            if str(_qrec.get('verdict') or '') == 'rejected' and _qage > QUEUE_REJECT_DAYS * 24:
+                QUEUE_SEEN_STATE.pop(slug, None)
+            else:
+                if _qage > QUEUE_STUCK_HOURS:
+                    _qstuck += 1
+                if slug in PRIORITY:
+                    log_lines.append('%s | %s | - | - | - | - | skipped: waiting in the photo queue (batch %s #%s)'
+                                     % (slug, url, _qrec.get('batch'), _qrec.get('n')))
+                continue
         # صور لسلَغات مش منشورة بتضيع: البناء بيرسم صفحات لمجموعة أصغر من الواير
         # (main 19/12 14:48: 20 صورة مقبولة وصفر منها على صفحة منشورة).
         if slug not in _PUB and slug not in PENDING and slug not in PRIORITY:
@@ -1183,6 +1298,13 @@ def main():
             for _slug in _dropped:
                 fh.write('%s | - | - | - | - | - | cleaned: entry without file\n' % _slug)
         print('dropped %d false entries' % len(_dropped))
+    if QUEUE_MODE:
+        _waiting = [s for s, r in QUEUE_SEEN_STATE.items() if str(r.get('verdict') or '') != 'rejected']
+        _stuck = [s for s in _waiting if _queue_age_h(QUEUE_SEEN_STATE[s]) > QUEUE_STUCK_HOURS]
+        log_lines.append('- | - | - | - | - | - | photo queue: %d waiting for review, %d stuck over %dh%s'
+                         % (len(_waiting), len(_stuck), QUEUE_STUCK_HOURS,
+                            (': ' + ', '.join(sorted(_stuck)[:5])) if _stuck else ''))
+        _qpath = queue_flush()
     save_json(CARDS, cards)
     save_json(PROV, prov)
     with open(LOG, 'a', encoding='utf-8') as fh:
