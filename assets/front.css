@@ -120,7 +120,7 @@
 .f2-card h3 {
   margin: 7px 0 0; font-size: 16px; line-height: 1.6; font-weight: 700;
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
-}
+} 
 .f2-card a:hover h3 { color: var(--f2-gold); }  
 
 .f2-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
@@ -224,24 +224,22 @@ body:has(.f2) .liveband { display: none !important; }
 }
 
 
-/* الكارت التايبوجرافي (main 23/12 17:32): بدل فريم صورة موضوع على خبر بلا صورة مصدر */
-.f2-typo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-  width:100%;aspect-ratio:16/9;border-radius:10px;padding:14px;text-align:center;
-  background:linear-gradient(135deg,#eef1f5,#dfe6ee);color:#2f3b4a;box-sizing:border-box}
-.f2-typo b{font-size:13px;font-weight:800;letter-spacing:.3px;opacity:.72}
-.f2-typo i{font-style:normal;font-size:15px;font-weight:700;line-height:1.35;
-  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.f2-typo--th{aspect-ratio:auto;min-height:64px;padding:6px;gap:0}
+/* الكارت بلا صورة (main 23/12 18:40): أبيض، شريط ٣ بكسل بلون القسم فوقه، اسم القسم بلونه.
+   اللون علامة صغيرة مش خلفية — زي كايرو ٢٤. */
+.f2-typo{display:block;width:100%;box-sizing:border-box;background:#fff;padding:10px 2px 4px;
+  border-top:3px solid #c8d0da;border-radius:0}
+.f2-typo b{font-size:12px;font-weight:700;color:#6b7684;letter-spacing:.2px}
+.f2-typo--th{padding:6px 2px 2px;border-top-width:2px}
 .f2-typo--th b{font-size:11px}
-.f2-typo[data-sec="misr"]{background:linear-gradient(135deg,#f3ece2,#e6dccd)}
-.f2-typo[data-sec="hawadeth"]{background:linear-gradient(135deg,#f7e8e6,#efd6d2)}
-.f2-typo[data-sec="riyada"]{background:linear-gradient(135deg,#e8f2e8,#d6e8d6)}
-.f2-typo[data-sec="iqtisad"]{background:linear-gradient(135deg,#e9eef7,#d8e2f2)}
-.f2-typo[data-sec="siyasa"]{background:linear-gradient(135deg,#efe9f5,#e0d7ec)}
-.f2-typo[data-sec="fan"]{background:linear-gradient(135deg,#f6ecf3,#ecd9e7)}
-.f2-typo[data-sec="taelim"]{background:linear-gradient(135deg,#eaf3f6,#d7e8ee)}
-.f2-typo[data-sec="sihha"]{background:linear-gradient(135deg,#e9f4ef,#d7e9e0)}
-.f2-typo[data-sec="teknologia"]{background:linear-gradient(135deg,#e8eef0,#d5e2e6)}
-.f2-typo[data-sec="arabi"]{background:linear-gradient(135deg,#f3efe6,#e6ddcc)}
-.f2-typo[data-sec="alami"]{background:linear-gradient(135deg,#e9eef3,#d7e1ea)}
-.f2-typo[data-sec="tarikh"]{background:linear-gradient(135deg,#efeae4,#e2d8cc)}
+.f2-typo[data-sec="misr"]{border-top-color:#b8862b}.f2-typo[data-sec="misr"] b{color:#9a6f1f}
+.f2-typo[data-sec="hawadeth"]{border-top-color:#c0392b}.f2-typo[data-sec="hawadeth"] b{color:#a5322a}
+.f2-typo[data-sec="riyada"]{border-top-color:#1e8449}.f2-typo[data-sec="riyada"] b{color:#1a6f3e}
+.f2-typo[data-sec="iqtisad"]{border-top-color:#1f4e8c}.f2-typo[data-sec="iqtisad"] b{color:#1c4577}
+.f2-typo[data-sec="siyasa"]{border-top-color:#6c3fa0}.f2-typo[data-sec="siyasa"] b{color:#5d3689}
+.f2-typo[data-sec="fan"]{border-top-color:#a03f74}.f2-typo[data-sec="fan"] b{color:#8b3663}
+.f2-typo[data-sec="taelim"]{border-top-color:#1f7a8c}.f2-typo[data-sec="taelim"] b{color:#1a6a7a}
+.f2-typo[data-sec="sihha"]{border-top-color:#1d7a5f}.f2-typo[data-sec="sihha"] b{color:#186a52}
+.f2-typo[data-sec="teknologia"]{border-top-color:#2c5f6f}.f2-typo[data-sec="teknologia"] b{color:#26525f}
+.f2-typo[data-sec="arabi"]{border-top-color:#8a6d3b}.f2-typo[data-sec="arabi"] b{color:#775d32}
+.f2-typo[data-sec="alami"]{border-top-color:#3f5b7a}.f2-typo[data-sec="alami"] b{color:#36506a}
+.f2-typo[data-sec="tarikh"]{border-top-color:#7a5c3f}.f2-typo[data-sec="tarikh"] b{color:#6a4f36}
