@@ -274,8 +274,9 @@ def _lead(it, used):
     # main 23/12 17:01: الرئيسي ما يبقاش بلا صورة. لو مفيش ولا خبر في الصدارة عنده
     # صورة مصدر، الهيرو ياخد فريم قسمه ويبقى احتياطيًا معلنًا — مش صفحة بلا صورة.
     src, gen = used.pick(it)
-    if not _own and not src:
-        return '<article class="f2-big f2-big--text">%s</article>' % _txt
+    if not _own:
+        # الهيرو بلا صورة مصدر: تايبوجرافي (main 23/12 18:29)
+        return '<article class="f2-big f2-big--text">%s%s</article>' % (_typo(it), _txt)
     cap = _cap(it, gen)
     caph = ('<figcaption class="f2-cap">%s</figcaption>' % _R.e(cap)) if cap else ''
     return ('<article class="f2-big"><a class="f2-big-m" href="/news/%s/">'
@@ -286,6 +287,15 @@ def _lead(it, used):
 def _six(items, used):
     if not items:
         return ''
+    _seen6 = set()
+    _u6 = []
+    for _i in items:
+        _s = _i.get('slug') or ''
+        if _s in _seen6:
+            continue
+        _seen6.add(_s)
+        _u6.append(_i)
+    items = _u6
     lis = []
     for it in items[:6]:
         lis.append('<li><a href="/news/%s/">%s<span class="f2-six-t">'
@@ -354,7 +364,7 @@ def build(now):
     out = ['<div class="f2">']
     out.append(_ticker(ticker))
     out.append('<div class="f2-lead">%s%s</div>' % (_lead(lead, used), _six(secondary, used))) 
-    out.append(_prices())
+    out.append(_prices()) 
     seen = {lead['slug']}
     seen |= {i['slug'] for i in (secondary or [])[:6]}
     # أحدث الأخبار: أحدث ٤ مواد لم تظهر فوق — من نفس المواد الحقيقية للبناء
@@ -364,12 +374,15 @@ def build(now):
         if isinstance(_b, (list, tuple)) and len(_b) == 4 and isinstance(_b[3], (list, tuple)):
             _lists.append(list(_b[3]))
     _lists.append([i for i in ticker])
+    _pool_slugs = set(seen)
     for src_list in _lists:
         for i in src_list:
             if not isinstance(i, dict) or not i.get('slug'):
                 continue
-            if i['slug'] not in seen and i not in pool:
+            # سلَغ واحد مرة واحدة في الصفحة (main 23/12 18:29)
+            if i['slug'] not in _pool_slugs and i not in pool:
                 pool.append(i)
+                _pool_slugs.add(i['slug'])
     pool.sort(key=lambda x: x['dt'], reverse=True)
     latest = pool[:4]
     if latest:
@@ -384,6 +397,14 @@ def build(now):
             continue
         slug, title, kind, items = _b
         items = [i for i in (items or []) if isinstance(i, dict) and i.get('slug')]
+        _seen_b = set()
+        _uniq = []
+        for _i in items:
+            if _i['slug'] in _seen_b:
+                continue
+            _seen_b.add(_i['slug'])
+            _uniq.append(_i)
+        items = _uniq
         picked = [i for i in items if i['slug'] not in seen]
         if not picked:
             continue
