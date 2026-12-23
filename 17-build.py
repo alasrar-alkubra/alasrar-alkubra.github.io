@@ -1193,6 +1193,7 @@ if os.environ.get('ASRAR_EDITORIAL'):
 EDITORIAL_STATE = os.path.join(ROOT, 'content/editorial-state.json')
 EDITORIAL_MAX_AGE = 12 * 3600
 EDITORIAL_STALE_AFTER = 20 * 60  # بعدها تُبنى الصفحة من الموجة: لا واجهة على طبعة قديمة
+ED_DUP = {'slugs': 0, 'rows': 0, 'max': 0}
 EDIT_STATE = {'state': 'absent', 'applied': [], 'slots': [], 'merged_from': 'incoming', 'generated_at': ''}
 # خانات طُبّقت في بناء سابق وصفحاتها لم تُكتب: تُذكر في التقرير ولا توقف البناء
 ORPHAN_SLOTS = []
@@ -1552,6 +1553,20 @@ def _merge_edition_parts(raw):
                     and (_cur.get('body') or []) and _cur.get('authored')):
                 continue
             base[_key] = e
+    # الأخبار اللي ليها صفوف في أكتر من خانة (main 23/12 06:26): مفتاحين لخبر واحد
+    # بيفضلوا في الدمج واللي بيتطبق آخر بيكسب. رقم بس، من غير أي تغيير في الدمج.
+    try:
+        _by = {}
+        for (_k, _s) in base:
+            _by[_s] = _by.get(_s, 0) + 1
+        _dupv = [v for v in _by.values() if v > 1]
+        ED_DUP['slugs'] = len(_dupv)
+        ED_DUP['rows'] = sum(_dupv)
+        ED_DUP['max'] = max(_dupv) if _dupv else 0
+    except Exception:
+        ED_DUP['slugs'] = -1
+        ED_DUP['rows'] = -1
+        ED_DUP['max'] = -1
     raw['entries'] = list(base.values())
     raw['generated_at'] = newest
     raw['parts'] = parts
@@ -5622,6 +5637,13 @@ def main():
                  str(EDIT_STATE.get('state') or 'unknown'), _eage), file=sys.stderr)
     except Exception as _eexc:
         print('edition: state unreadable (%r)' % (_eexc,), file=sys.stderr)
+
+    try:
+        print('edition: %d slug(s) in more than one slot (%d row(s), max %d)'
+              % (int(ED_DUP.get('slugs') or 0), int(ED_DUP.get('rows') or 0),
+                 int(ED_DUP.get('max') or 0)), file=sys.stderr)
+    except Exception as _dexc:
+        print('edition: dup count unreadable (%r)' % (_dexc,), file=sys.stderr)
 
     if _cleared:
         print('frame guard: %d page(s) left without any image / %d with fallback removed only / %d item(s) scanned'
