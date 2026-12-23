@@ -195,6 +195,26 @@ def ctx_is_eg(html, pos):
     return any(w in flat for w in EG_WORDS)
 
 
+CHIP_RE = re.compile(r'<span class="f2-chip[^"]*">([^<]+)</span>')
+AR2SLUG = {'مصر': 'misr', 'حوادث': 'hawadeth', 'فن': 'fan', 'عربي': 'arabi',
+           'عالمي': 'alami', 'اقتصاد': 'iqtisad', 'سياسة': 'siyasa', 'رياضة': 'riyada',
+           'تكنولوجيا': 'teknologia', 'صحة': 'sihha', 'تاريخ وجغرافيا': 'tarikh',
+           'تعليم': 'taelim', 'أحدث الأخبار': 'akhbar', 'سيارات': 'sayarat', 'فيديو': 'video'}
+
+
+def card_sec(html, pos, fallback):
+    """قسم الكارت من وسمه هو (main 23/12 16:28) — مش قسم البلوك ولا شريط التنقل."""
+    a = html.rfind('<article', 0, pos)
+    b = html.find('</article>', pos)
+    if a != -1 and b != -1:
+        m = CHIP_RE.search(html[a:b])
+        if m:
+            _s = AR2SLUG.get(m.group(1).strip())
+            if _s:
+                return _s
+    return fallback
+
+
 def card_text(html, pos):
     """نص الكارت اللي حوالين الصورة: عنوانه ووسمه، مش نص الصفحة كلها."""
     a = html.rfind('<article', 0, pos)
@@ -266,6 +286,10 @@ class Picker(object):
 
 
 def _clean_part(html, sec, sets, default, union, used, pickers, caps=(CAP_TIGHT, CAP_WIDE), st=None):
+    def _pools(cs):
+        _f = sets.get(cs) or default
+        return _f, [x for x in _f if not is_eg_name(x)], [x for x in _f if is_eg_name(x)]
+
     first = sets.get(sec) or default
     # ممنوع سحب صورة من مجموعة قسم تاني (main 19/12 20:40):
     # صورة مصرية على خبر صيني أسوأ من كارت بلا صورة. بعد ما مجموعة القسم تخلص،
@@ -279,9 +303,10 @@ def _clean_part(html, sec, sets, default, union, used, pickers, caps=(CAP_TIGHT,
     pool_eg = [f for f in pool if is_eg_name(f)]
     key = sec or '_'
 
-    def _picker(eg_ok):
-        k = (key, eg_ok)
-        _pl = (pool_eg or pool_intl) if eg_ok else pool_intl
+    def _picker(cs, eg_ok):
+        _f, _intl, _egp = _pools(cs)
+        _pl = (_egp or _intl) if eg_ok else _intl
+        k = (cs or '_', eg_ok)
         if k not in pickers:
             pickers[k] = Picker(_pl, used, caps)
         p = pickers[k]
@@ -293,13 +318,15 @@ def _clean_part(html, sec, sets, default, union, used, pickers, caps=(CAP_TIGHT,
     def img(m):
         block = m.group(0)
         _nm = m.group(1)
-        _eg = card_is_eg(html, m.start(), sec)
-        # فريم من جدول القسم نفسه وسليم اتجاهيًا: سيبها زي ما البناء كتبها (مفيش تحريك)
-        if _nm in first and (not is_eg_name(_nm) or _eg):
+        _cs = card_sec(html, m.start(), sec)
+        _first, _intl, _egp = _pools(_cs)
+        _eg = card_is_eg(html, m.start(), _cs)
+        # فريم من جدول قسم الكارت نفسه وسليم اتجاهيًا: سيبها زي ما البناء كتبها
+        if _nm in _first and (not is_eg_name(_nm) or _eg):
             return block
-        if not pool:
+        if not _first:
             return block
-        picker = _picker(_eg)
+        picker = _picker(_cs, _eg)
         _max = (st or {}).get('max')
         _allow = True if _max is None else ((st or {}).get('empty', 0) >= _max)
         pick = picker.take(_block_used, _allow)
@@ -325,7 +352,8 @@ def _clean_part(html, sec, sets, default, union, used, pickers, caps=(CAP_TIGHT,
 
     def _one(m):
         name = m.group(1)
-        _ok = card_is_eg(html, m.start(), sec)
+        _cs = card_sec(html, m.start(), sec)
+        _ok = card_is_eg(html, m.start(), _cs)
         if _ok:
             # خبر مصري: ممنوع عليه فريم غير مصري، والهوية أهم من التنويع
             if name in first or not first:
@@ -462,14 +490,16 @@ def _audit(t2, sec, sets, default, article=False):
         first = sets.get(_s) or default
         for m in IMG_RE.finditer(part):
             n = m.group(1)
-            if first and n not in first:
+            _cs = card_sec(part, m.start(), _s)
+            _ft = sets.get(_cs) or default
+            if _ft and n not in _ft:
                 outside += 1
             if not is_eg_name(n):
                 continue
             if article and n == _figimg:
                 if not title_is_eg(_h1, sec):
                     egbad += 1
-            elif not card_is_eg(part, m.start(), _s):
+            elif not card_is_eg(part, m.start(), card_sec(part, m.start(), _s)):
                 egbad += 1
     return outside, egbad
 
