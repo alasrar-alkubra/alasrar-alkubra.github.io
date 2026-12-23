@@ -2959,6 +2959,20 @@ try:
             if _cr:
                 SOURCE_CREDITS[str(_slug).strip()] = _cr
     print('source photos: %d mapped' % len(SOURCE_PHOTOS), file=sys.stderr)
+
+
+def _has_src_photo(_i):
+    """الخبر عنده صورة مصدر حقيقية؟ (main 23/12 20:56)"""
+    _s = str((_i or {}).get('slug') or '').strip()
+    if _s and SOURCE_PHOTOS.get(_s):
+        return True
+    return str((_i or {}).get('image') or '').startswith('/assets/news/')
+
+
+def _photo_first(_seq):
+    """اللي عنده صورة مصدر الأول، والباقي بعده — والترتيب الزمني هو الحكم جوه كل مجموعة."""
+    return ([_x for _x in _seq if _has_src_photo(_x)]
+            + [_x for _x in _seq if not _has_src_photo(_x)])
 except (OSError, ValueError):
     SOURCE_PHOTOS = {}
 # سطر إثبات لكل بناء (main 22/12 07:52): صفر معناه الفحص اشتغل وملقاش حاجة،
@@ -5228,6 +5242,14 @@ def main():
         else:
             print('hero slide dropped (no picture): %s' % _h.get('slug'), file=sys.stderr)
     hero_items = _hero_ok or hero_items[:1]
+    # الهيرو ياخد أهم خبر عنده صورة مصدر (main 23/12 21:06): لو الأول بلا صورة، ينزل
+    # للتالي، والدائرة تتوسّع لحد ما نلاقي واحد عنده صورة. ولو مفيش ولا واحد، الأول يفضل
+    # مكانه — قاعدة 18/12 إن الصحافة أهم من الشكل تفضل حاكمة في الحالة دي وحدها.
+    if hero_items and not _has_src_photo(hero_items[0]):
+        _hpick = next((i for i in list(lead_ok) + list(pool) if _has_src_photo(i)), None)
+        if _hpick is not None and _hpick['slug'] != hero_items[0]['slug']:
+            hero_items = [_hpick] + [i for i in hero_items if i['slug'] != _hpick['slug']]
+            print('hero moved to the top story with a source photo: %s' % _hpick['slug'], file=sys.stderr)
     # الخبر الأحدث بعد الخبر الأول يأخذ الخانة الثانية الظاهرة على الصفحة،
     # لا شريحة ثانية في الشريط الدوّار: الأحدث يظل مرئيًا بلا تدوير.
     _lead_slug = hero_items[0]['slug'] if hero_items else None
@@ -5259,12 +5281,13 @@ def main():
         or [i for i in _dated_items if i['slug'] not in _tick_skip][:3] \
         or _dated_items[:3]
     rest = [i for i in rest if i['slug'] not in {x['slug'] for x in ticker}]
-    secondary = rest[0:4]
+    _rest_pf = _photo_first(rest)
+    secondary = _rest_pf[0:4]
     # هوية الخبر على الصفحة رابطه: مرة واحدة، أيًا كان موضعه فيها
     used = {i['slug'] for i in hero_items} | {i['slug'] for i in secondary} | {i['slug'] for i in ticker}
 
     # بطاقات «أحدث الأخبار» لا تعود في كتل الأقسام: الخبر مرة واحدة على الصفحة
-    used |= {i['slug'] for i in rest[4:8]}
+    used |= {i['slug'] for i in _rest_pf[4:8]}
     # الكارت ياخد اللي عنده صورة مصدر الأول (main 23/12 20:56): الصفحة كانت بتتبني
     # بالمقلوب — الأحدث بلا صورة ياخد الكارت وصاحب الصورة يروح قائمة عناوين.
     # الترتيب الزمني بيفضل هو الحكم جوه كل مجموعة.
@@ -5297,7 +5320,7 @@ def main():
         most += [i for i in shown if i['slug'] not in used and i not in most][:3 - len(most)]
     used |= {i['slug'] for i in most}
     # الصفحة الأولى: صورتها الخاصة، بلا إطار مرتين على الشاشة نفسها
-    front_seq = hero_items + secondary + rest[4:8] + [p for _s, _pk in home_blocks for p in _pk]
+    front_seq = hero_items + secondary + _rest_pf[4:8] + [p for _s, _pk in home_blocks for p in _pk]
     _vid_item = next((i for i in shown if i['kind'] == 'video' and i.get('image') and i['slug'] not in used), None)
     if _vid_item is not None:
         front_seq = front_seq + [_vid_item]
