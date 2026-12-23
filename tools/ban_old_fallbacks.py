@@ -112,6 +112,8 @@ FRONT_TEXT_ONLY_MAX = 10
 
 # عدّاد الصفحة الواحدة: كم صورة سقطت من برّه مجموعة القسم (سطر الإثبات، main 22/12 16:19)
 _PAGE = {'spill': 0, 'seal': 0, 'fixed': 0, 'outside': 0, 'egbad': 0, 'err': 0}
+# عدّاد العناصر اللي فشلت جوه الصفحة (main 23/12 20:09): عنصر واحد مايوقفش الصفحة.
+_SEGFAIL = [0]
 
 
 def load_sets():
@@ -421,7 +423,13 @@ def clean(html, sec, sets, default, union, caps=(CAP_TIGHT, CAP_WIDE), st=None, 
         # موضوع الخبر). أول لينك قسم جوه بلوك في صفحة خبر بيبقى لينك سايدبار، وكان بيقلب
         # صفحة مصرية لقسم الحوادث فتشيل الفريم المصري.
         _psec = sec if (article and sec) else (psec or sec)
-        out.append(_clean_part(part, _psec, sets, default, union, used, pickers, caps, st, page_sec=sec))
+        try:
+            out.append(_clean_part(part, _psec, sets, default, union, used, pickers, caps, st, page_sec=sec))
+        except Exception as _sexc:
+            # عنصر واحد بيفشل مايقطعش الصفحة (main 23/12 20:09): يتسجل، والجزء يفضل زي ما هو.
+            _SEGFAIL[0] += 1
+            sys.stderr.write('fallback guard: segment failed %s (%r)\n' % (slug or '-', _sexc))
+            out.append(part)
     res = ''.join(out)
     if _fig is not None:
         global _CRED_HITS
@@ -469,7 +477,10 @@ def clean(html, sec, sets, default, union, caps=(CAP_TIGHT, CAP_WIDE), st=None, 
                 _pool = [f for f in default if not is_eg_name(f)]
             if not _pool:
                 _pool = list(default)
-            _fig = _fig.replace(_fimg.group(1), _pool[0], 1)
+            if _pool:
+                _fig = _fig.replace(_fimg.group(1), _pool[0], 1)
+            else:
+                _SEGFAIL[0] += 1
         elif _fimg and (not is_eg_name(_fimg.group(1))) and _fig_eg:
             # الاتجاه التاني: خبر مصري بفريم أجنبي. الهوية أهم من التنويع، ولو مفيش
             # فريم مصري خالص نسيب الفيجور زي ما هو بدل ما نمسح صورة الخبر.
@@ -598,6 +609,7 @@ def main(root='docs'):
             else:
                 _pstats['matched'] += 1
     sys.stderr.write('fallback guard: %d page(s) cleaned\n' % changed)
+    sys.stderr.write('fallback guard: %d element(s) failed and were left as-is\n' % (_SEGFAIL[0],))
     if _RESTORED:
         sys.stderr.write('photo restore: %d page(s) got their source photo back\n' % (_RESTORED,))
     sys.stderr.write('credit guard: %d page(s) with outlet credit (count only, nothing changed)\n' % (_cred_pages[0],))
