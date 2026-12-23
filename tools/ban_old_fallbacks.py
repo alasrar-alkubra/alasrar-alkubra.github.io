@@ -206,10 +206,14 @@ def card_sec(html, pos, fallback):
     """قسم الكارت من وسمه هو (main 23/12 16:28) — مش قسم البلوك ولا شريط التنقل."""
     a = html.rfind('<article', 0, pos)
     b = html.find('</article>', pos)
-    if a != -1 and b != -1:
-        m = CHIP_RE.search(html[a:b])
-        if m:
-            _s = AR2SLUG.get(m.group(1).strip())
+    # كروت القايمة جوه الهيرو (f2-six): الوسم بتاع كل <li>، مش وسم الخبر الكبير.
+    # آخر وسم قبل الصورة هو الأقرب لها — وده الصح في الحالتين (main 23/12 17:22).
+    _li = html.rfind('<li', 0, pos)
+    _start = max(a, _li) if (_li != -1 and (a == -1 or _li > a)) else a
+    if _start != -1:
+        _chips = CHIP_RE.findall(html[_start:pos])
+        if _chips:
+            _s = AR2SLUG.get(_chips[-1].strip())
             if _s:
                 return _s
     # صورة برّه <article> (كروت الشرائط): أقرب وسم قسم قبلها
