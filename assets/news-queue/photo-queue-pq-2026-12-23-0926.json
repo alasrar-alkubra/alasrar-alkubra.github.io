@@ -1,0 +1,59 @@
+{
+ "batch_id": "pq-2026-12-23-0926",
+ "created_at": "2026-12-23T09:38:35+00:00",
+ "filter": "floor 600 + stamp/logo/watermark (unchanged)",
+ "items": [
+  {
+   "n": 1,
+   "slug": "ahtfalya-bakadymya-alftnwn-ltkhrym-msyr-mnyr",
+   "image_path": "pq-2026-12-23-0926/001.jpg",
+   "w": 800,
+   "h": 450,
+   "source_page": "https://www.cairo24.com/2552596",
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/4/800x450o/567.webp",
+   "source_host": "www.cairo24.com",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "d92c469f50d9143e98335e174714e28d9a135225",
+   "from": "jsonld",
+   "alt": "محمد منير",
+   "match": "caption",
+   "dup_of": null
+  },
+  {
+   "n": 2,
+   "slug": "shrt-alkhrba-dbt-300-qdya-srqa-tyar-wmkhalft-alshrwt",
+   "image_path": "pq-2026-12-23-0926/002.jpg",
+   "w": 674,
+   "h": 485,
+   "source_page": "https://www.almasryalyoum.com/news/details/4446059",
+   "candidate_url": "https://mediaaws-live.almasryalyoum.com/almasryalyoum/uploads/images/2026/12/23/2186419.webp",
+   "source_host": "www.almasryalyoum.com",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "61002ffae8916a7ce6c06a71e459047829fd33fe",
+   "from": "jsonld",
+   "alt": "سرقة تيار كهربائي - صورة أرشيفية",
+   "match": "caption",
+   "dup_of": null
+  },
+  {
+   "n": 3,
+   "slug": "bqyma-mlywn-jnyh-msr-alwtnya-llslb-thsl-ala-rkhsa-lantaj-alf-d02a",
+   "image_path": "pq-2026-12-23-0926/003.jpg",
+   "w": 800,
+   "h": 450,
+   "source_page": "https://www.cairo24.com/2552585",
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/4/800x450o/562.webp",
+   "source_host": "www.cairo24.com",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "bed86a8ca0c8ddbe676ef1f46dd3fa7cdcd4b844",
+   "from": "jsonld",
+   "alt": "مصر الوطنية للصلب",
+   "match": "caption",
+   "dup_of": null
+  }
+ ],
+ "sheets": []
+}
