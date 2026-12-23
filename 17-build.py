@@ -2960,9 +2960,13 @@ try:
                 SOURCE_CREDITS[str(_slug).strip()] = _cr
     print('source photos: %d mapped' % len(SOURCE_PHOTOS), file=sys.stderr)
 
+except (OSError, ValueError):
+    SOURCE_PHOTOS = {}
 
+
+# دوال على مستوى الوحدة، برّه الـtry (ما تتكسرش بنية try/except زي الكوميت السابق).
 def _has_src_photo(_i):
-    """الخبر عنده صورة مصدر حقيقية؟ (main 23/12 20:56)"""
+    """الخبر عنده صورة مصدر حقيقية؟"""
     _s = str((_i or {}).get('slug') or '').strip()
     if _s and SOURCE_PHOTOS.get(_s):
         return True
@@ -2973,8 +2977,6 @@ def _photo_first(_seq):
     """اللي عنده صورة مصدر الأول، والباقي بعده — والترتيب الزمني هو الحكم جوه كل مجموعة."""
     return ([_x for _x in _seq if _has_src_photo(_x)]
             + [_x for _x in _seq if not _has_src_photo(_x)])
-except (OSError, ValueError):
-    SOURCE_PHOTOS = {}
 # سطر إثبات لكل بناء (main 22/12 07:52): صفر معناه الفحص اشتغل وملقاش حاجة،
 # SKIPPED معناه الفحص ماشتغلش. الاتنين مش حاجة واحدة، واللوج لازم يفرّق.
 if '__no_pillow__' in PURGED_LOGOS:
