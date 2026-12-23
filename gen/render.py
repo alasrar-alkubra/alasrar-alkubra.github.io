@@ -1192,6 +1192,11 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
     out.append('<h1 class="ph1">%s</h1>' % e(it['headline']))
     if it.get('standfirst'):
         out.append('<p class="pdek">%s</p>' % e(it['standfirst']))
+    if not ((it.get('page_image') or it.get('image')) and not _no_photo(it)):
+        # هيدر تايبوجرافي (main 23/12 17:52): خبر بمتن كامل وبلا صورة ينشر، ومكان الصورة
+        # ياخد لون القسم واسمه — محايد وما بيضلّش.
+        out.append('<div class="typo-head" data-sec="%s"><span>%s</span></div>'
+                   % (e(it['section']), e(SECNAME.get(it['section']) or it['section'])))
     if (it.get('page_image') or it.get('image')) and not _no_photo(it):
         cap = plain(it.get('img_caption'))
         # «صورة تعبيرية» تخص الفريمات البديلة وحدها (main 21/12 13:47): أي صورة حقيقية
