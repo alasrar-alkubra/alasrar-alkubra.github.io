@@ -1476,6 +1476,28 @@ def _src_photo_ok(it):
     return str((it or {}).get('image') or '').startswith('/assets/news/')
 
 
+def _front_tier(it):
+    '''درجة أهمية الخبر على الواجهة (main 24/12 01:33): الأهمية قبل الحداثة.
+    سياسة وعالمي وعربي أولًا، بعدهم مصر، بعدهم اقتصاد وحوادث ومحافظات،
+    والرياضة والفن آخر حاجة — خبر رياضي ميبقاش رئيسي والسلك فيه خبر أهم منه.'''
+    _s = str((it or {}).get('section') or '')
+    if _s in ('siyasa', 'alami', 'arabi'):
+        return 0
+    if _s == 'misr':
+        return 1
+    if _s in ('iqtisad', 'hawadeth', 'mohafazat'):
+        return 2
+    if _s in ('riyada', 'fan'):
+        return 4
+    return 3
+
+
+def _front_key(it):
+    '''ترتيب الواجهة: الأهمية، ثم الأحدث، ثم صاحب صورة المصدر.'''
+    _age = _item_age_h(it)
+    return (_front_tier(it), _age if _age is not None else 999.0, 0 if _src_photo_ok(it) else 1)
+
+
 def _fresh_window(seq, hours, fallback_hours=None):
     '''الصفوف اللي عمرها داخل نافذة الساعات؛ ولو فاضية نوسّع للحد الأقصى.'''
     out = [i for i in seq if (_item_age_h(i) is not None and _item_age_h(i) <= hours)]
@@ -5189,25 +5211,22 @@ def main():
     _fresh_pool = _fresh_window(pool, HERO_WINDOW_H, HERO_MAX_H) or pool
     print('hero window: %d of %d rows inside %dh (max %dh)'
           % (len(_fresh_pool), len(pool), HERO_WINDOW_H, HERO_MAX_H), file=sys.stderr)
+    # ترتيب الواجهة بالأهمية مش بالحداثة وحدها (main 24/12 01:33)
+    _front_pool = sorted(_fresh_pool, key=_front_key)
     # الشريط الأول لا يقبل مادة بلا قسم: الخبر الأول في البوابة يحمل دائمًا وسم قسمه
     # الخبر الأول لا يكون مادة بلا رابط مصدر حقيقي، ولا فيديو من إنتاجنا
     # الخبر الأول: الأحدث الذي له مصدر حقيقي. تعدد المصادر ميزة لا شرط،
     # فلا يُقدَّم خبر قديم على أحدث منه لأنه وحده يحمل مصدرين.
-    lead_ok = [i for i in _fresh_pool if not i.get('gn_unresolved') and not i.get('own')
-               and (i.get('source_url') or '').strip()] or _fresh_pool
+    lead_ok = [i for i in _front_pool if not i.get('gn_unresolved') and not i.get('own')
+               and (i.get('source_url') or '').strip()] or _front_pool
     _newest = lead_ok[0]
     _labeled = [i for i in lead_ok if i['section'] != 'akhbar']
     # وسم القسم مفضّل في الخبر الأول، لكنه لا يقدّم خبرًا أقدم بأكثر من ربع ساعة:
     # الحداثة أولًا، والوسم لا يشتري أكثر من ذلك
     _lead = _newest
-    if _labeled and (_newest['dt'] - _labeled[0]['dt']).total_seconds() <= 15 * 60:
-        _lead = _labeled[0]
-    # الصورة المصدر هي المعيار الأخير جوه النافذة (main 24/12 01:02): الأحدث اللي
-    # عنده صورة مصدر، ولو مفيش ولا خبر في النافذة عنده صورة يبقى الأحدث بلا صورة —
-    # ومفيش نزول للأرشيف عشان صورة.
-    _photo_lead = next((i for i in lead_ok if _src_photo_ok(i)), None)
-    if _photo_lead is not None:
-        _lead = _photo_lead
+    # الترتيب: الأهمية، ثم الحداثة، ثم الصورة (main 24/12 01:33) — والرئيسي هو
+    # أول صف في الترتيب ده، حتى لو بلا صورة: الهيرو يبقى نصّي.
+    _lead = lead_ok[0]
     # الخبر الأول حكم تحريري لا ترتيب زمني: خانة «front» التي اختارتها الطبعة
     # تتصدّر الشريط دائمًا، والأحدث يملأ بقية الشرائح وشريط «عاجل»، فلا تبدو
     # الطبعة قديمة. الطبعة تُعاد كل عشرين دقيقة، فالخانة تتجدّد معها؛ وإن سقطت
@@ -5278,11 +5297,11 @@ def main():
     # الخبر الأحدث بعد الخبر الأول يأخذ الخانة الثانية الظاهرة على الصفحة،
     # لا شريحة ثانية في الشريط الدوّار: الأحدث يظل مرئيًا بلا تدوير.
     _lead_slug = hero_items[0]['slug'] if hero_items else None
-    _asked = [i for i in _fresh_pool if (i.get('slug') or '') in SECOND_SLOT and i['slug'] != _lead_slug]
-    _second = _asked[0] if _asked else next((i for i in _fresh_pool if i['slug'] != _lead_slug and not i.get('own')), None)
+    _asked = [i for i in _front_pool if (i.get('slug') or '') in SECOND_SLOT and i['slug'] != _lead_slug]
+    _second = _asked[0] if _asked else next((i for i in _front_pool if i['slug'] != _lead_slug and not i.get('own')), None)
     if _second is not None and any(x['slug'] == _second['slug'] for x in hero_items[1:]):
         hero_items = [x for x in hero_items if x['slug'] != _second['slug']]
-        for _cand in _fresh_pool:
+        for _cand in _front_pool:
             if len(hero_items) >= 5:
                 break
             if _cand['slug'] != _second['slug'] and all(x['slug'] != _cand['slug'] for x in hero_items):
@@ -5293,7 +5312,7 @@ def main():
     if hero_items:
         for _h in hero_items:
             set_lead_image(_h)
-    rest = [i for i in _fresh_pool if i['slug'] not in {x['slug'] for x in hero_items}]
+    rest = [i for i in _front_pool if i['slug'] not in {x['slug'] for x in hero_items}]
     if _second is not None and any(x['slug'] == _second['slug'] for x in rest):
         rest = [_second] + [x for x in rest if x['slug'] != _second['slug']]
     # الشريط يأخذ الأحدث قبل الكتل، فيحمل ما يستحق «عاجل» لا ما تبقّى بعدها
@@ -5355,6 +5374,10 @@ def main():
     # الصور، فكان الكارت بياخد صورة الواير وصورة المكتب الجديدة تفضل على صفحة الخبر بس.
     # الترتيب: صورة المصدر بالسلَغ، وإلا اللي البناء اختاره أصلًا.
     apply_source_photos(front_seq)
+    # الهيرو النصّي (main 24/12 01:33): أهم خبر بلا صورة مصدر يبقى عنوان كبير على
+    # أبيض، مش إطار قسم — عنوان كبير لخبر كبير أحسن من صورة صغيرة على خبر صغير.
+    if hero_items and not _src_photo_ok(hero_items[0]):
+        hero_items[0].pop('image', None)
     _front_used = set()
     front_images(front_seq, _front_used)
     front_swap(front_seq, True)
