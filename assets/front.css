@@ -121,7 +121,7 @@
   margin: 7px 0 0; font-size: 16px; line-height: 1.6; font-weight: 700;
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
 }
-.f2-card a:hover h3 { color: var(--f2-gold); } 
+.f2-card a:hover h3 { color: var(--f2-gold); }  
 
 .f2-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 
