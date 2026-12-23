@@ -1563,6 +1563,7 @@ def _merge_edition_parts(raw):
         ED_DUP['slugs'] = len(_dupv)
         ED_DUP['rows'] = sum(_dupv)
         ED_DUP['max'] = max(_dupv) if _dupv else 0
+        ED_DUP['first'] = sorted([_s for _s, _n in _by.items() if _n > 1])[:5]
     except Exception:
         ED_DUP['slugs'] = -1
         ED_DUP['rows'] = -1
@@ -5639,9 +5640,10 @@ def main():
         print('edition: state unreadable (%r)' % (_eexc,), file=sys.stderr)
 
     try:
-        print('edition: %d slug(s) in more than one slot (%d row(s), max %d)'
+        print('edition: %d slug(s) in more than one slot (%d row(s), max %d) first: %s'
               % (int(ED_DUP.get('slugs') or 0), int(ED_DUP.get('rows') or 0),
-                 int(ED_DUP.get('max') or 0)), file=sys.stderr)
+                 int(ED_DUP.get('max') or 0),
+                 ', '.join(ED_DUP.get('first') or []) or '-'), file=sys.stderr)
     except Exception as _dexc:
         print('edition: dup count unreadable (%r)' % (_dexc,), file=sys.stderr)
 
