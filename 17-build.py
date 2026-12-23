@@ -5265,11 +5265,25 @@ def main():
 
     # بطاقات «أحدث الأخبار» لا تعود في كتل الأقسام: الخبر مرة واحدة على الصفحة
     used |= {i['slug'] for i in rest[4:8]}
+    # الكارت ياخد اللي عنده صورة مصدر الأول (main 23/12 20:56): الصفحة كانت بتتبني
+    # بالمقلوب — الأحدث بلا صورة ياخد الكارت وصاحب الصورة يروح قائمة عناوين.
+    # الترتيب الزمني بيفضل هو الحكم جوه كل مجموعة.
+    def _has_src_photo(_i):
+        _s = str((_i or {}).get('slug') or '').strip()
+        if _s and SOURCE_PHOTOS.get(_s):
+            return True
+        return str((_i or {}).get('image') or '').startswith('/assets/news/')
+
     home_blocks = []
     for slug in (RULES_STATE['section_order'] or ['misr', 'arabi', 'mohafazat', 'hawadeth', 'fan', 'alami']):
         lst = egypt_items(shown) if slug == 'misr' else sections.get(slug, [])
         apply_source_photos(lst)
-        picks = [i for i in sorted(lst, key=lambda x: x['dt'], reverse=True) if i['slug'] not in used][:7]
+        _cand = [i for i in sorted(lst, key=lambda x: x['dt'], reverse=True) if i['slug'] not in used]
+        # أول عنصر هو كارت القسم: يبقى الأحدث اللي عنده صورة مصدر
+        _card = next((i for i in _cand if _has_src_photo(i)), None)
+        if _card is not None:
+            _cand = [_card] + [i for i in _cand if i is not _card]
+        picks = _cand[:7]
         if not picks:
             continue
         used |= {i['slug'] for i in picks}
