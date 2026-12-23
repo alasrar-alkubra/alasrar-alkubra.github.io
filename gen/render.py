@@ -577,6 +577,9 @@ def article_figure(it, now=None):
     """صورة الخبر نفسها أعلى صفحة المادة، مع سطر الإسناد إلى الجهة التي نشرتها."""
     if _no_photo(it) or not (it.get('page_image') or it.get('image')):
         return ''
+    # فريم مصري على خبر مش مصري ممنوع (main 23/12 19:00): الفريم بيتشال من الصفحة كلها
+    if _is_eg_frame(it.get('page_image') or it.get('image')) and not story_is_eg(it):
+        return ''
     _alt = 'رسم توضيحي' if it.get('img_illustrative') else (it.get('img_alt') or it.get('img_caption') or '')
     return ('<figure class="lead-fig art-fig" style="margin:0 0 16px"><img src="%s" alt="%s" width="800" height="450" loading="eager" '
             'referrerpolicy="no-referrer">%s</figure>' % (e(it.get('page_image') or it['image']), e(_alt), caption(it)))
@@ -657,7 +660,7 @@ def hero(items, now):
         chip = '' if (cover or it['section'] == 'akhbar' or 'hero-brand' in media) else f'<span class="chip hero-chip">{e(secname(it))}</span>'
         stand = ''
         meta = ''
-        if n == 0:
+        if n == 0: 
             sf = (it.get('standfirst') or '').strip()
             if sf: 
                 stand = f'<p class="hero-stand">{e(sf)}</p>'
