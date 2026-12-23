@@ -111,7 +111,7 @@ CAP_WIDE = 4
 FRONT_TEXT_ONLY_MAX = 10
 
 # عدّاد الصفحة الواحدة: كم صورة سقطت من برّه مجموعة القسم (سطر الإثبات، main 22/12 16:19)
-_PAGE = {'spill': 0, 'seal': 0, 'fixed': 0, 'outside': 0, 'egbad': 0}
+_PAGE = {'spill': 0, 'seal': 0, 'fixed': 0, 'outside': 0, 'egbad': 0, 'err': 0}
 
 
 def load_sets():
@@ -318,11 +318,13 @@ def _clean_part(html, sec, sets, default, union, used, pickers, caps=(CAP_TIGHT,
         _ok = card_is_eg(html, m.start(), sec)
         if _ok:
             # خبر مصري: ممنوع عليه فريم غير مصري، والهوية أهم من التنويع
-            return m.group(0) if name in first else m.group(0).replace(name, first[0])
+            if name in first or not first:
+                return m.group(0)
+            return m.group(0).replace(name, first[0])
         # خبر مش مصري: الممنوع هو فريم مصري عليه. غير كده سيب فريم القسم زي ما البناء
         # كتبه — التحويل لفريم واحد هنا هو اللي كان بيمسح فريمات الأقسام كلها
         # (main 22/12 2:47: كل onerror في الموقع كان بيرجع neutral-world-airport-terminal).
-        if is_eg_name(name):
+        if is_eg_name(name) and _first_intl:
             return m.group(0).replace(name, _first_intl[0])
         return m.group(0)
     html = re.sub(r"/assets/fallback/([^\"'\s>)]+)", _one, html)
@@ -491,8 +493,14 @@ def main(root='docs'):
             _PAGE['seal'] = 0
             _PAGE['fixed'] = 0
             _slug0 = rel[1] if (rel and rel[0] == 'news' and len(rel) > 1) else ''
-            t2 = clean(t, sec, sets, default, union, _caps, _st,
-                       article=(rel[0] == 'news' if rel else False), slug=_slug0)
+            try:
+                t2 = clean(t, sec, sets, default, union, _caps, _st,
+                           article=(rel[0] == 'news' if rel else False), slug=_slug0)
+            except Exception as _exc:
+                _pstats['err'] = _pstats.get('err', 0) + 1
+                if len(_pstats.setdefault('errnames', [])) < 6:
+                    _pstats['errnames'].append('%s(%r)' % ('/'.join(rel), _exc))
+                continue
             if any(_o in t2 for _o in CRED_OUTLETS):
                 _cred_pages[0] += 1
             if t2 != t:
@@ -527,6 +535,9 @@ def main(root='docs'):
                      % (_pstats['matched'], _pstats['default'], _pstats['mismatch']))
     if _pstats.get('names'):
         sys.stderr.write('fallback guard: mismatched sample: %s\n' % ', '.join(_pstats['names']))
+    if _pstats.get('err'):
+        sys.stderr.write('fallback guard: %d page(s) failed (%s)\n'
+                         % (_pstats['err'], ', '.join(_pstats.get('errnames') or [])))
     sys.stderr.write('fallback guard: %d page(s) with an Egyptian frame on a non-Egyptian story\n'
                      % (_pstats.get('egbad_pages', 0),))
     if _pstats.get('egnames'):
