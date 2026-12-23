@@ -680,17 +680,29 @@ def _inv(s):
     return tuple(-ord(ch) for ch in str(s or '')) if s else (0,)
 
 
+def queue_batch_id():
+    """معرّف الدفعة: يتحدد أول مرة ويتثبت لكل التشغيل."""
+    global QUEUE_BATCH
+    import datetime as _dt
+    if QUEUE_BATCH is None:
+        QUEUE_BATCH = 'pq-' + _dt.datetime.now().strftime('%Y-%m-%d-%H%M')
+    return QUEUE_BATCH
+
+
 def queue_add(slug, out, w, h, url, cand, alt, cand_src, cap_hit):
-    """يحفظ المرشح في قائمة الانتظار بدل ما ينزله الموقع. بيرجع رقمه في الدفعة."""
+    """يحفظ المرشح في قائمة الانتظار بدل ما ينزله الموقع. بيرجع رقمه في الدفعة.
+    الصور في مجلد باسم الدفعة (main 23/12 11:00): مفيش تصادم بين دفعتين،
+    والمسار الكامل هو اللي بيمشي في ملف الانتظار."""
     import hashlib
     h_hash = hashlib.sha1(out).hexdigest()
     n = len(QUEUE_ITEMS) + 1
-    qdir = os.path.join(QUEUE_DIR, 'q')
+    bid = queue_batch_id()
+    qdir = os.path.join(QUEUE_DIR, bid)
     os.makedirs(qdir, exist_ok=True)
     name = '%03d.jpg' % n
     with open(os.path.join(qdir, name), 'wb') as fh:
         fh.write(out)
-    item = {'n': n, 'slug': slug, 'image_path': 'q/' + name, 'w': w, 'h': h,
+    item = {'n': n, 'slug': slug, 'image_path': bid + '/' + name, 'w': w, 'h': h,
             'source_page': url, 'candidate_url': cand,
             'source_host': (url or '').split('/')[2] if '//' in (url or '') else '',
             'credit_html': '', 'auto_verdict': 'pass', 'sha1': h_hash,
@@ -710,9 +722,7 @@ def queue_flush(batch_id=None):
     import datetime as _dt
     if batch_id:
         QUEUE_BATCH = batch_id
-    if QUEUE_BATCH is None:
-        QUEUE_BATCH = 'pq-' + _dt.datetime.now().strftime('%Y-%m-%d-%H%M')
-    bid = QUEUE_BATCH
+    bid = queue_batch_id()
     os.makedirs(QUEUE_DIR, exist_ok=True)
     data = {'batch_id': bid,
             'created_at': _dt.datetime.now().astimezone().isoformat(timespec='seconds'),
