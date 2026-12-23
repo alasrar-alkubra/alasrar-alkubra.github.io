@@ -285,7 +285,7 @@ class Picker(object):
         return None
 
 
-def _clean_part(html, sec, sets, default, union, used, pickers, caps=(CAP_TIGHT, CAP_WIDE), st=None):
+def _clean_part(html, sec, sets, default, union, used, pickers, caps=(CAP_TIGHT, CAP_WIDE), st=None, page_sec=None):
     def _pools(cs):
         _f = sets.get(cs) or default
         return _f, [x for x in _f if not is_eg_name(x)], [x for x in _f if is_eg_name(x)]
@@ -314,11 +314,13 @@ def _clean_part(html, sec, sets, default, union, used, pickers, caps=(CAP_TIGHT,
         return p
 
     _block_used = set()
+    # قسم الكارت: وسمه، وإلا قسم الصفحة نفسها — مش قسم البلوك
+    _pg = page_sec or sec
 
     def img(m):
         block = m.group(0)
         _nm = m.group(1)
-        _cs = card_sec(html, m.start(), sec)
+        _cs = card_sec(html, m.start(), _pg)
         _first, _intl, _egp = _pools(_cs)
         _eg = card_is_eg(html, m.start(), _cs)
         # فريم من جدول قسم الكارت نفسه وسليم اتجاهيًا: سيبها زي ما البناء كتبها
@@ -352,7 +354,7 @@ def _clean_part(html, sec, sets, default, union, used, pickers, caps=(CAP_TIGHT,
 
     def _one(m):
         name = m.group(1)
-        _cs = card_sec(html, m.start(), sec)
+        _cs = card_sec(html, m.start(), _pg)
         _ok = card_is_eg(html, m.start(), _cs)
         if _ok:
             # خبر مصري: ممنوع عليه فريم غير مصري، والهوية أهم من التنويع
@@ -407,7 +409,7 @@ def clean(html, sec, sets, default, union, caps=(CAP_TIGHT, CAP_WIDE), st=None, 
         # موضوع الخبر). أول لينك قسم جوه بلوك في صفحة خبر بيبقى لينك سايدبار، وكان بيقلب
         # صفحة مصرية لقسم الحوادث فتشيل الفريم المصري.
         _psec = sec if (article and sec) else (psec or sec)
-        out.append(_clean_part(part, _psec, sets, default, union, used, pickers, caps, st))
+        out.append(_clean_part(part, _psec, sets, default, union, used, pickers, caps, st, page_sec=sec))
     res = ''.join(out)
     if _fig is not None:
         global _CRED_HITS
@@ -486,7 +488,7 @@ def _audit(t2, sec, sets, default, article=False):
             _fi = re.search(r'/assets/fallback/([^"]+)', _fm.group(0))
             _figimg = _fi.group(1) if _fi else ''
     for part, psec in _segments(t2):
-        _s = sec if (article and sec) else (psec or sec)
+        _s = sec if sec else (psec or sec)
         first = sets.get(_s) or default
         for m in IMG_RE.finditer(part):
             n = m.group(1)
