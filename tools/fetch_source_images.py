@@ -808,6 +808,54 @@ def queue_flush(batch_id=None):
     return path
 
 
+def prune_batch(batch_id):
+    """يمسح دفعة منتهية من الطابور في كومة واحدة (main 23/12 11:32).
+    شرط الأمان: ميمسحش دفعة فيها صورة لسه ما اتنقلتش لـassets/news.
+    لو مش متأكد، يسيبه ويكتب سطر في اللوج."""
+    import shutil
+    bid = str(batch_id or '').strip()
+    lines = []
+    if not bid or '/' in bid or bid in ('.', '..'):
+        print('photo queue prune: SKIPPED - batch id not valid (%r)' % (bid,))
+        return 1
+    bdir = os.path.join(QUEUE_DIR, bid)
+    man = os.path.join(QUEUE_DIR, 'photo-queue-%s.json' % bid)
+    if not os.path.isdir(bdir) and not os.path.exists(man):
+        print('photo queue prune: SKIPPED - batch %s not found' % bid)
+        return 0
+    imgs = []
+    if os.path.isdir(bdir):
+        imgs = sorted(n for n in os.listdir(bdir) if n.lower().endswith('.jpg'))
+    try:
+        items = json.load(open(man, encoding='utf-8')).get('items') or []
+    except Exception:
+        items = []
+    moved = [it for it in items
+             if it.get('slug') and os.path.exists(os.path.join(NEWS_DIR, str(it['slug']) + '.jpg'))]
+    pending = [it for it in items if it not in moved]
+    if pending:
+        print('photo queue prune: SKIPPED - batch %s has %d image(s) not moved yet (%s)'
+              % (bid, len(pending), ', '.join(str(it.get('slug')) for it in pending[:3])))
+        lines.append('- | - | - | - | - | - | queue prune: SKIPPED - %s still has %d unmoved image(s)'
+                     % (bid, len(pending)))
+    else:
+        if os.path.isdir(bdir):
+            shutil.rmtree(bdir)
+        if os.path.exists(man):
+            os.remove(man)
+        print('photo queue prune: removed %s (%d image(s), %d moved, %d rejected)'
+              % (bid, len(imgs), len(moved), max(0, len(items) - len(moved))))
+        lines.append('- | - | - | - | - | - | queue prune: removed %s (%d image(s), %d moved, %d rejected)'
+                     % (bid, len(imgs), len(moved), max(0, len(items) - len(moved))))
+    try:
+        with open(LOG, 'a', encoding='utf-8') as fh:
+            for line in lines:
+                fh.write(line + '\n')
+    except Exception:
+        pass
+    return 0
+
+
 def main():
     limit = 20
     budget = 150
@@ -816,6 +864,9 @@ def main():
             limit = int(sys.argv[i + 1])
         if a == '--budget' and i + 1 < len(sys.argv):
             budget = int(sys.argv[i + 1])
+    for _i, _a in enumerate(sys.argv):
+        if _a == '--prune-batch' and _i + 1 < len(sys.argv):
+            return prune_batch(sys.argv[_i + 1])
     if Image is None:
         print('no Pillow; source images skipped')
         return 0
