@@ -2345,6 +2345,14 @@ def assign_pick(it):
         _name = _name.rsplit('neutral-', 1)[-1].rsplit('.', 1)[0]
     if frame_retired(_name):
         return None
+    # توزيع الديسك القديم (fallback-assign.json) لسه فيه ٦١ إسناد لفريمات برّه جدول
+    # القسم: world-bridge-city على خبر عربي، world-mountains على دفاع جوي. القسم ليه
+    # جدول؟ الفريم لازم يكون منه، وإلا نسيب الكارت للخريطة أو الختم (main 23/12 15:49).
+    _ar = next((_a for _a, _s in SEC_SLUG.items()
+                if _s == str((it or {}).get('section') or '')), '')
+    _sec_frames = fb_map().get(_ar) or []
+    if _sec_frames and _name not in _sec_frames:
+        return None
     if _name.startswith('eg-') and not story_is_eg(it or {}):
         return None
     if not os.path.exists(os.path.join(ROOT, 'assets', 'fallback', 'neutral-%s.jpg' % _name)):
