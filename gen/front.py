@@ -141,8 +141,21 @@ def _img(src, alt='', w=800, h=450, eager=False):
             % (_R.e(src), _R.e(alt), w, h, 'eager' if eager else 'lazy'))
 
 
+def _typo(it, small=False):
+    """كارت تايبوجرافي (main 23/12 17:32): بدل فريم صورة موضوع على خبر بلا صورة مصدر.
+    لون القسم + اسمه، والعنوان في الكارت العادي — محايد وما بيضلّش."""
+    sec = _R.secname(it)
+    if small:
+        return ('<span class="f2-typo f2-typo--th" data-sec="%s"><b>%s</b></span>'
+                % (_R.e(it['section']), _R.e(sec)))
+    return ('<span class="f2-typo" data-sec="%s"><b>%s</b><i>%s</i></span>'
+            % (_R.e(it['section']), _R.e(sec), _R.e(it['headline'])))
+
+
 def _thumb(it, used, cls='f2-th'):
     src, gen = used.pick(it)
+    if gen or not src:
+        return '<span class="%s">%s</span>' % (cls, _typo(it, small=True))
     return ('<span class="%s">%s</span>' % (cls, _img(src, '', 160, 120)))
 
 
@@ -150,12 +163,13 @@ def _card(it, used, cls='f2-card'):
     src, gen = used.pick(it)
     cap = _cap(it, gen)
     caph = ('<span class="f2-cap">%s</span>' % _R.e(cap)) if cap else ''
+    _m = _typo(it) if (gen or not src) else _img(src, '', 800, 450)
     return ('<article class="%s"><a href="/news/%s/">'
             '<span class="f2-card-m">%s</span>'
             '<h3>%s</h3>%s'
             '<div class="f2-meta"><span class="f2-chip">%s</span>'
             '<time datetime="%s">%s</time></div></a></article>'
-            % (cls, it['slug'], _img(src, '', 800, 450),
+            % (cls, it['slug'], _m,
                _R.e(it['headline']), caph,
                _R.e(_R.secname(it)), _R.iso(it['dt']), _R.when(it['dt'])))
 
@@ -294,7 +308,8 @@ def _section(slug, title, items, used):
             '<span class="f2-card-m">%s</span><h3>%s</h3>%s'
             '<div class="f2-meta"><time datetime="%s">%s</time></div></a></article>'
             '<ul class="f2-titles">%s</ul></div></section>'
-            % (slug, _R.e(title), slug, lead['slug'], _img(src, '', 800, 450),
+            % (slug, _R.e(title), slug, lead['slug'],
+               (_typo(lead) if (gen or not src) else _img(src, '', 800, 450)),
                _R.e(lead['headline']), caph, _R.iso(lead['dt']), _R.when(lead['dt']), titles))
 
 
