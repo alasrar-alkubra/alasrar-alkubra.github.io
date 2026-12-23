@@ -2320,12 +2320,10 @@ def assign_pick(it):
         return None
     if _name.startswith('eg-') and not story_is_eg(it or {}):
         return None
-    _u = _fb_usage()['counts']
-    if int(_u.get(_name, 0) or 0) >= 3:
-        return None
     if not os.path.exists(os.path.join(ROOT, 'assets', 'fallback', 'neutral-%s.jpg' % _name)):
         return None
-    _u[_name] = int(_u.get(_name, 0) or 0) + 1
+    if not fb_charge(_name, _slug):
+        return None
     return {'id': 'assign:%s:%s' % (_name, _slug), 'file': '/assets/fallback/neutral-%s.jpg' % _name,
             'cap': 'صورة تعبيرية', 'kind': 'neutral'}
 
@@ -2467,7 +2465,12 @@ def _fb_index():
 
 
 def _fb_usage():
-    """عدّاد اليوم: كادر -> كم مرة اتحط. بيتكتب في آخر البناء وبيتكوميت مع docs."""
+    """عدّاد اليوم: كادر -> السلَغات اللي خدته النهاردة.
+
+    main 23/12 14:01: السقف يتعدّ للصفحات اللي طلعت فعلًا في البناء، مش لكل صف
+    في الواير، ويتصفّر كل يوم، ولو سلَغ اتغير فريمه القديم ينزل والجديد يطلع.
+    الشكل: {date, slugs: {slug: frame}, counts: {frame: n}}.
+    """
     global _FB_USAGE
     if _FB_USAGE is None:
         _today = datetime.date.today().isoformat()
@@ -2476,21 +2479,55 @@ def _fb_usage():
                 _u = json.load(_fh)
         except Exception:
             _u = {}
-        if str(_u.get('date') or '') != _today:
-            _u = {'date': _today, 'counts': {}}
-        _u.setdefault('counts', {})
+        if str(_u.get('date') or '') != _today or not isinstance(_u.get('slugs'), dict):
+            _u = {'date': _today, 'slugs': {}}
+        _u.setdefault('slugs', {})
         _FB_USAGE = _u
     return _FB_USAGE
 
 
+def fb_charge(name, slug):
+    """حجز كادر لسلَغ في عدّاد النهاردة. False لو السقف (٣) اتملى."""
+    _u = _fb_usage()
+    _slugs = _u.setdefault('slugs', {})
+    _name = str(name or '')
+    _slug = str(slug or '')
+    if not _name or not _slug:
+        return False
+    if _slugs.get(_slug) == _name:
+        return True
+    if sum(1 for _f in _slugs.values() if _f == _name) >= 3:
+        return False
+    _slugs[_slug] = _name
+    return True
+
+
+def fb_frame_count(name):
+    _u = _fb_usage()
+    return sum(1 for _f in (_u.get('slugs') or {}).values() if _f == str(name or ''))
+
+
 def fb_usage_flush():
+    """بيكتب العدّاد بعد ما الصفحات اتكتبت: السلَغات اللي ملهاش صفحة على القرص
+    ما بتحسبش، فالسقف بيتحكم على اللي القارئ شايفه فعلًا (main 23/12 14:01)."""
+    global _FB_USAGE
     if _FB_USAGE is None:
         return
     try:
+        _keep = {}
+        for _s, _f in (_FB_USAGE.get('slugs') or {}).items():
+            if os.path.exists(os.path.join(DIST, 'news', str(_s), 'index.html')):
+                _keep[str(_s)] = str(_f)
+        _counts = {}
+        for _f in _keep.values():
+            _counts[_f] = int(_counts.get(_f, 0) or 0) + 1
+        _FB_USAGE = {'date': _FB_USAGE.get('date'), 'slugs': _keep, 'counts': _counts}
         os.makedirs(os.path.dirname(FB_USAGE_PATH), exist_ok=True)
         with open(FB_USAGE_PATH, 'w', encoding='utf-8') as _fh:
             json.dump(_FB_USAGE, _fh, ensure_ascii=False, indent=1, sort_keys=True)
             _fh.write('\n')
+        print('fallback usage: %d slug(s) with a page today, %d frame(s) charged'
+              % (len(_keep), len(_counts)), file=sys.stderr)
     except Exception as _exc:
         print('fallback usage not saved: %r' % (_exc,), file=sys.stderr)
 
@@ -2523,7 +2560,6 @@ def fb_map_pick(it, used):
     _list = _m.get(_ar) or []
     if not _list:
         return None
-    _u = _fb_usage()['counts']
     _eg_ok = story_is_eg(it or {})
     _sc = story_country(it or {})
     for _name in _list:
@@ -2532,7 +2568,7 @@ def fb_map_pick(it, used):
             continue
         if _fid in used:
             continue
-        if int(_u.get(_name, 0) or 0) >= 3:
+        if fb_frame_count(_name) >= 3:
             continue
         if _name.startswith('eg-') and not _eg_ok:
             continue
@@ -2545,7 +2581,8 @@ def fb_map_pick(it, used):
         _fco = _frame_claim(_name)
         if _sc and _fco and _fco != _sc:
             continue
-        _u[_name] = int(_u.get(_name, 0) or 0) + 1
+        if not fb_charge(_name, _slug0):
+            continue
         _res = {'id': _fid, 'file': '/assets/fallback/neutral-%s.jpg' % _name,
                 'cap': 'صورة تعبيرية', 'kind': 'neutral'}
         if _slug0:
@@ -2561,12 +2598,15 @@ def fb_map_pick(it, used):
             continue
         if not os.path.exists(os.path.join(ROOT, 'assets', 'fallback', 'neutral-%s.jpg' % _name)):
             continue
-        _c = int(_u.get(_name, 0) or 0)
+        _c = fb_frame_count(_name)
+        if _c >= 3:
+            continue
         if _best is None or _c < _best[0]:
             _best = (_c, _name)
     if _best:
         _name = _best[1]
-        _u[_name] = int(_u.get(_name, 0) or 0) + 1
+        if not fb_charge(_name, _slug0):
+            return None
         _res = {'id': 'map:' + _name, 'file': '/assets/fallback/neutral-%s.jpg' % _name,
                 'cap': 'صورة تعبيرية', 'kind': 'neutral'}
         if _slug0:
