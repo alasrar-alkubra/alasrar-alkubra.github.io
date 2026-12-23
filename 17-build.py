@@ -1193,6 +1193,9 @@ if os.environ.get('ASRAR_EDITORIAL'):
 EDITORIAL_STATE = os.path.join(ROOT, 'content/editorial-state.json')
 EDITORIAL_MAX_AGE = 12 * 3600
 EDITORIAL_STALE_AFTER = 20 * 60  # بعدها تُبنى الصفحة من الموجة: لا واجهة على طبعة قديمة
+# ملف طبعة بطابعه في المستقبل بأكتر من كده بيتخطى هو لوحده (main 23/12 10:39):
+# الفحص كان على أحدث طابع في الدمج كله، فملف واحد غلط كان بيسقّط شغل كل الكتّاب.
+ED_FUTURE_SKIP_MIN = 10
 ED_DUP = {'slugs': 0, 'rows': 0, 'max': 0}
 ED_FUT = {'parts': 0, 'lead': 0}
 EDIT_STATE = {'state': 'absent', 'applied': [], 'slots': [], 'merged_from': 'incoming', 'generated_at': ''}
@@ -1521,6 +1524,24 @@ def _merge_edition_parts(raw):
         ED_FUT['parts'] = -1
         ED_FUT['lead'] = -1
     _loaded.sort(key=lambda x: (x[0], x[1]))
+    # ملف بطابع مستقبل بيتخطى هو لوحده، وباقي الملفات تتدمج عادي (main 23/12 10:39).
+    _kept = []
+    for _g0, _n0, _pd0 in _loaded:
+        _lead0 = None
+        try:
+            _gdt0 = datetime.datetime.fromisoformat(str(_g0).replace('Z', '+00:00'))
+            if _gdt0.tzinfo is None:
+                _gdt0 = _gdt0.replace(tzinfo=D.TZ)
+            _lead0 = int((_gdt0.astimezone(D.TZ) - NOW).total_seconds() // 60)
+        except Exception:
+            _lead0 = None
+        if _lead0 is not None and _lead0 > ED_FUTURE_SKIP_MIN:
+            ED_FUT['skipped'] = int(ED_FUT.get('skipped') or 0) + 1
+            print('edition: skipped part %s (stamp %s, +%d min ahead)'
+                  % (_n0, _g0, _lead0), file=sys.stderr)
+            continue
+        _kept.append((_g0, _n0, _pd0))
+    _loaded = _kept
     # سلاج متقفل له صفحة حيّة (slug-aliases.json): الصف يُنقل لسلاج الصفحة الحيّة قبل
     # الدمج، فما يبقاش صفّين لنفس الخبر في الخانة، والطبعة تعرض الصفحة اللي موجودة.
     try:
@@ -5659,10 +5680,19 @@ def main():
         print('edition: state unreadable (%r)' % (_eexc,), file=sys.stderr)
 
     try:
-        print('edition: %d part(s) stamped in the future (max +%d min)'
-              % (int(ED_FUT.get('parts') or 0), int(ED_FUT.get('lead') or 0)), file=sys.stderr)
+        print('edition: %d part(s) stamped in the future (max +%d min), %d skipped'
+              % (int(ED_FUT.get('parts') or 0), int(ED_FUT.get('lead') or 0),
+                 int(ED_FUT.get('skipped') or 0)), file=sys.stderr)
     except Exception as _fexc:
         print('edition: future count unreadable (%r)' % (_fexc,), file=sys.stderr)
+    try:
+        _fell = [r for r in (EDIT_STATE.get('slots') or []) if r.get('status') == 'fell_back']
+        print('edition: %d row(s) not applied (fell_back) first: %s'
+              % (len(_fell),
+                 ', '.join('%s(%s)' % (r.get('slug'), r.get('reason')) for r in _fell[:5]) or '-'),
+              file=sys.stderr)
+    except Exception as _fexc2:
+        print('edition: fell_back count unreadable (%r)' % (_fexc2,), file=sys.stderr)
     try:
         print('edition: %d slug(s) in more than one slot (%d row(s), max %d) first: %s'
               % (int(ED_DUP.get('slugs') or 0), int(ED_DUP.get('rows') or 0),
