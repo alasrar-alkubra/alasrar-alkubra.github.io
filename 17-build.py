@@ -5290,6 +5290,10 @@ def main():
         used.add(_vid_item['slug'])
     # «الأكثر قراءة» تظهر على الصفحة نفسها: تدخل في العدّ ليُمنع تكرار الإطار
     front_seq = front_seq + [m for m in most if m not in front_seq]
+    # صورة المصدر توصل للواجهة (main 23/12 20:39): تسلسل الواجهة بيتجهّز بعد خطوة
+    # الصور، فكان الكارت بياخد صورة الواير وصورة المكتب الجديدة تفضل على صفحة الخبر بس.
+    # الترتيب: صورة المصدر بالسلَغ، وإلا اللي البناء اختاره أصلًا.
+    apply_source_photos(front_seq)
     _front_used = set()
     front_images(front_seq, _front_used)
     front_swap(front_seq, True)
