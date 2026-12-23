@@ -1,14 +1,18 @@
 {
  "counts": {
   "arab-amman": 3,
+  "econ-numbers-screen": 2,
   "eg-alexandria-street": 3,
   "eg-cairo-street": 2,
   "health-ambulance": 3,
   "world-bridge-city": 3,
-  "world-flags-row": 2
+  "world-flags-row": 2,
+  "world-globe": 2,
+  "world-map-ar": 2
  },
  "date": "2026-12-23",
  "slugs": {
+  "aajl-atlaq-nar-bmrkz-kwlyj-mwl-fy-blwmynghtwn-bandyana-alamr-fae5": "world-globe",
   "asama-rbya-qnaa-alswys-jahza-llaml-bkaml-taqtha-wnshhd-zyada-5885": "eg-cairo-street",
   "bad-fydywhat-alrawna-waks-alatjah-dbt-9-drajat-narya-wqaedyh-53a5": "eg-alexandria-street",
   "bad-tdawl-swrthma-balslah-dbt-aaml-bthma-astarad-alqwa-whyaz-6107": "world-bridge-city",
@@ -18,11 +22,16 @@
   "dbt-tn-zyt-taam-mstaml-qbl-aaada-tdwyrh-wbyah-llmwatnyn-balm-7cdb": "eg-alexandria-street",
   "dby-tatmd-mwazna-tarykhya-bqyma-403-5-mlyar-drhm-l3-snwat-d348": "health-ambulance",
   "dwabt-qanwnya-ltbadl-almalwmat-aldrybya-dwn-aladrar-balasrar-4818": "world-flags-row",
+  "frnsa-awlwytna-hmaya-almjal-aljwy-alawkrany-e3b7": "world-map-ar",
   "hjmat-mnfsla-btaerat-msyra-fy-kwlwmbya-twdy-bhyaa-6-jnwd-wts-a246": "arab-amman",
   "hryq-dkhm-fy-natha-shab-balqds-astnfar-frq-alatfa-walanqadh-adfe": "health-ambulance",
   "lybrman-yrhb-baqrar-bna-3-alaf-mstwtna-3547": "arab-amman",
+  "mhafz-alswys-yaln-altware-astadada-llshbwra-walamtar-c8d9": "world-globe",
   "mjls-alastqrar-alaalmy-ydaw-ala-tshdyd-alrqaba-ala-snadyq-al-7385": "arab-amman",
   "mshrwa-qanwn-jdyd-ydbt-swq-alaqarat-hsab-dman-mstql-lkl-mshr-5b5f": "world-flags-row",
+  "msyrat-ayranya-taml-brqaeq-anfydya-asthdft-qwat-amyrkya-cdd0": "world-map-ar",
+  "ntnyahw-ythm-ayznkwt-btshyl-ahtmal-aghtyalh-b318": "econ-numbers-screen",
+  "qwat-alanqadh-tkthf-jhwdha-llbhth-an-jthamyn-dhaya-anqlab-qa-9b65": "econ-numbers-screen",
   "sqwt-nsab-anthl-sfa-mwzf-bbnk-llastyla-ala-amwal-alamla-83df": "health-ambulance",
   "tqryr-341-shafya-msjwna-hwl-alaalm-bnhaya-2026-3b64": "eg-cairo-street"
  }
