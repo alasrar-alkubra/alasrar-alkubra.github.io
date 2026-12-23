@@ -538,6 +538,41 @@ def article_banner(it):
             % (e(it['section']), mark, e(tab(it)), e(it['headline']), dek_html, card_time(it)))
 
 
+# فريم مصري على خبر مش مصري ممنوع (main 23/12 19:00)
+_EG_FRAME = ('neutral-eg-', 'egypt', 'giza', 'cairo', 'alexandria', 'nile', 'suez',
+             'banha', 'aswan', 'luxor', 'city-traffic')
+_FOREIGN_W = ('غزة', 'فلسطين', 'إسرائيل', 'لبنان', 'سوريا', 'العراق', 'إيران', 'تركيا',
+              'روسيا', 'أوكرانيا', 'الصين', 'اليابان', 'كوريا', 'الهند', 'باكستان',
+              'أوروبا', 'بريطانيا', 'فرنسا', 'ألمانيا', 'إيطاليا', 'إسبانيا', 'كندا',
+              'أمريكا', 'واشنطن', 'ترامب', 'البرازيل', 'المكسيك', 'السعودية', 'الإمارات',
+              'قطر', 'الكويت', 'البحرين', 'عُمان', 'اليمن', 'السودان', 'ليبيا', 'تونس',
+              'الجزائر', 'المغرب', 'موريتانيا', 'الصومال', 'إثيوبيا', 'كينيا', 'نيجيريا',
+              'أفريقيا', 'آسيا', 'أستراليا', 'أفغانستان', 'موسكو', 'كييف', 'بيروت',
+              'دمشق', 'بغداد', 'طهران', 'أنقرة', 'إسطنبول', 'صنعاء', 'الخرطوم', 'بكين',
+              'طوكيو', 'برلين', 'باريس', 'لندن', 'إسلام آباد', 'بن لادن')
+_EG_W = ('مصر', 'مصري', 'مصرية', 'القاهرة', 'الإسكندرية', 'الجيزة', 'المنصورة', 'أسيوط',
+         'سوهاج', 'المنيا', 'طنطا', 'بورسعيد', 'دمياط', 'السويس', 'أسوان', 'الأقصر',
+         'الإسماعيلية', 'بنها', 'الفيوم', 'قنا', 'شبين', 'بلبيس', 'كفر الشيخ', 'البحيرة',
+         'الشرقية', 'القليوبية', 'بني سويف', 'الغردقة', 'العلمين', 'مطروح', 'دمنهور',
+         'الزقازيق', 'شبرا', 'حلوان')
+
+
+def _is_eg_frame(src):
+    n = str(src or '').lower()
+    return any(h in n for h in _EG_FRAME)
+
+
+def story_is_eg(it):
+    """بلد الخبر مش قسمه (main 23/12 19:12): مكان أجنبي في العنوان يغلب القسم.
+    ولو مش قادر أستنتج → مش مصري (التايبوجرافي هو الاحتياطي الآمن)."""
+    t = str(it.get('headline') or '') + ' ' + str(it.get('standfirst') or '')
+    if any(w in t for w in _FOREIGN_W):
+        return False
+    if str(it.get('section') or '') == 'misr':
+        return True
+    return any(w in t for w in _EG_W)
+
+
 def article_figure(it, now=None):
     """صورة الخبر نفسها أعلى صفحة المادة، مع سطر الإسناد إلى الجهة التي نشرتها."""
     if _no_photo(it) or not (it.get('page_image') or it.get('image')):
@@ -624,7 +659,7 @@ def hero(items, now):
         meta = ''
         if n == 0:
             sf = (it.get('standfirst') or '').strip()
-            if sf:
+            if sf: 
                 stand = f'<p class="hero-stand">{e(sf)}</p>'
             meta = (f'<div class="hero-meta hero-meta-lead"><span class="chip sec">{e(secname(it))}</span>'
                     f'<time datetime="{iso(it["dt"])}">{when(it["dt"], now)}</time>'
@@ -1192,6 +1227,12 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
     out.append('<h1 class="ph1">%s</h1>' % e(it['headline']))
     if it.get('standfirst'):
         out.append('<p class="pdek">%s</p>' % e(it['standfirst']))
+    _story_img = str(it.get('page_image') or it.get('image') or '')
+    if _is_eg_frame(_story_img) and not story_is_eg(it):
+        # خبر مش مصري بفريم مصري: الفريم بيتشال والهيدر يبقى تايبوجرافي (main 23/12 19:00)
+        it = dict(it)
+        it['page_image'] = ''
+        it['image'] = ''
     if not ((it.get('page_image') or it.get('image')) and not _no_photo(it)):
         # هيدر تايبوجرافي (main 23/12 17:52): خبر بمتن كامل وبلا صورة ينشر، ومكان الصورة
         # ياخد لون القسم واسمه — محايد وما بيضلّش.
