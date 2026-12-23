@@ -303,7 +303,7 @@ footer.site .fine{margin-top:20px;line-height:1.95;border-top:1px solid var(--li
 .hero-slide{flex:0 0 100%;scroll-snap-align:start;padding:0 0 2px}
 .hero-media{display:block;position:relative;border-radius:8px;overflow:hidden;background:var(--paper-2)}
 .hero-media img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.hero-tile{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;font-family:var(--kufi);font-size:15px;color:#fff}
+.hero-tile{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;font-family:var(--kufi);font-size:15px;color:#fff} 
 .hero-chip{position:absolute;z-index:3;inset-inline-start:10px;bottom:10px;background:rgba(255,255,255,.95);color:var(--accent);font-size:11px;padding:5px 9px;border-radius:4px;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .hero h2{font-size:21px;line-height:1.4;margin:10px 0 6px;font-weight:700}
 .hero h2 a{color:var(--ink);text-decoration:none}
@@ -592,3 +592,20 @@ footer.site a{color:var(--ink2)}
   .ad-slot--box{display:none}
   .ad-slot--inline{max-width:300px}
 }
+
+
+/* هيدر تايبوجرافي لخبر بلا صورة (main 23/12 17:52) */
+.typo-head{display:flex;align-items:center;justify-content:center;min-height:180px;margin:0 0 16px;
+  border-radius:10px;background:linear-gradient(135deg,#eef1f5,#dfe6ee)}
+.typo-head span{font-weight:800;font-size:22px;color:#2f3b4a;letter-spacing:.2px}
+.typo-head[data-sec="misr"]{background:linear-gradient(135deg,#f3ece2,#e6dccd)}
+.typo-head[data-sec="hawadeth"]{background:linear-gradient(135deg,#f7e8e6,#efd6d2)}
+.typo-head[data-sec="riyada"]{background:linear-gradient(135deg,#e8f2e8,#d6e8d6)}
+.typo-head[data-sec="iqtisad"]{background:linear-gradient(135deg,#e9eef7,#d8e2f2)}
+.typo-head[data-sec="siyasa"]{background:linear-gradient(135deg,#efe9f5,#e0d7ec)}
+.typo-head[data-sec="fan"]{background:linear-gradient(135deg,#f6ecf3,#ecd9e7)}
+.typo-head[data-sec="taelim"]{background:linear-gradient(135deg,#eaf3f6,#d7e8ee)}
+.typo-head[data-sec="sihha"]{background:linear-gradient(135deg,#e9f4ef,#d7e9e0)}
+.typo-head[data-sec="teknologia"]{background:linear-gradient(135deg,#e8eef0,#d5e2e6)}
+.typo-head[data-sec="arabi"]{background:linear-gradient(135deg,#f3efe6,#e6ddcc)}
+.typo-head[data-sec="alami"]{background:linear-gradient(135deg,#e9eef3,#d7e1ea)}
