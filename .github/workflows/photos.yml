@@ -107,8 +107,9 @@ jobs:
         continue-on-error: true
         env:
           FULL: ${{ inputs.full }}
-          SOURCE_MIN_W: '600'
-          SOURCE_MIN_H: '338'
+          # أرضية الحجم نزلت لـ٤٨٠×٢٧٠ (main 23/12 13:53): البوابة بالعين بقت موجودة، و٦٥٪ من الرفض كان بسبب الحجم.
+          SOURCE_MIN_W: '480'
+          SOURCE_MIN_H: '270'
           # وضع الطابور (main 23/12 10:28): الفيتشر بيجيب ويوقف في assets/news-queue،
           # والصور ما تدخلش assets/news غير بمانيفست موافق عليه من الديسك.
           PHOTO_QUEUE: '1'
