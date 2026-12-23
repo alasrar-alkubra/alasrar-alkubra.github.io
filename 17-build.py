@@ -2249,6 +2249,12 @@ def photo_pick_for(it, used=None):
     if not _credit_ok(_out):
         print('photo rejected (credit): %s' % (_out.get('id'),), file=sys.stderr)
         return None
+    # منتقي المكتبة بيرجّع فريمات محايدة (world-*, arab-*) على إنها صور، وده بيحصل
+    # قبل خريطة القسم فياخد الكارت من غير ما يشوف السقف ولا الختم. القسم اللي ليه
+    # جدول فريمات: الفريم المحايد مرفوض من هنا، والكارت ينزل للخريطة وبعدها الختم
+    # (main 23/12 14:36).
+    if str(_out.get('file') or '').startswith('/assets/fallback/') and fb_section_mapped(it):
+        return None
     return _out
 
 
