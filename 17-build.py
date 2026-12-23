@@ -2322,7 +2322,7 @@ def assign_pick(it):
         return None
     if not os.path.exists(os.path.join(ROOT, 'assets', 'fallback', 'neutral-%s.jpg' % _name)):
         return None
-    if not fb_charge(_name, _slug, fb_cap_for(it)):
+    if not fb_charge(_name, _slug):
         return None
     return {'id': 'assign:%s:%s' % (_name, _slug), 'file': '/assets/fallback/neutral-%s.jpg' % _name,
             'cap': 'صورة تعبيرية', 'kind': 'neutral'}
@@ -2338,10 +2338,6 @@ def pick_fallback(it, used):
     _mp = fb_map_pick(it, used)
     if _mp:
         return _mp
-    # القسم عنده جدول وسقفه خلص؟ الكارت ياخد الختم. المكتبة العامة هي اللي
-    # كانت بتحط سلم مول على حريق محول مياه (main 23/12 14:15).
-    if fb_section_mapped(it):
-        return None
     try:
         res = fb_matcher().pick(story_fields(it), used=used)
     except Exception as exc:
@@ -2495,8 +2491,8 @@ def _fb_usage():
     return _FB_USAGE
 
 
-def fb_charge(name, slug, cap=FB_CAP_DEFAULT):
-    """حجز كادر لسلَغ في عدّاد النهاردة. False لو سقف القسم اتملى."""
+def fb_charge(name, slug):
+    """حجز كادر لسلَغ في عدّاد النهاردة. False لو السقف (٣) اتملى."""
     _u = _fb_usage()
     _slugs = _u.setdefault('slugs', {})
     _name = str(name or '')
@@ -2505,7 +2501,7 @@ def fb_charge(name, slug, cap=FB_CAP_DEFAULT):
         return False
     if _slugs.get(_slug) == _name:
         return True
-    if sum(1 for _f in _slugs.values() if _f == _name) >= int(cap):
+    if sum(1 for _f in _slugs.values() if _f == _name) >= 3:
         return False
     _slugs[_slug] = _name
     return True
@@ -2514,28 +2510,6 @@ def fb_charge(name, slug, cap=FB_CAP_DEFAULT):
 def fb_frame_count(name):
     _u = _fb_usage()
     return sum(1 for _f in (_u.get('slugs') or {}).values() if _f == str(name or ''))
-
-
-# سقف الفريم لكل قسم (main 23/12 14:15): حوادث ومصر بياخدوا أكبر عدد كروت،
-# فسقفهم ٥ والباقي ٣ — عشان الختم ما يبقاش هو الغالب.
-FB_SECTION_CAP = {'حوادث': 5, 'مصر': 5}
-FB_CAP_DEFAULT = 3
-
-
-def fb_cap_for(it):
-    _ar = next((_a for _a, _s in SEC_SLUG.items()
-                if _s == str((it or {}).get('section') or '')), '')
-    try:
-        return int(FB_SECTION_CAP.get(_ar, FB_CAP_DEFAULT))
-    except Exception:
-        return FB_CAP_DEFAULT
-
-
-def fb_section_mapped(it):
-    """القسم ليه جدول فريمات؟ ساعتها بعد السقف الكارت ياخد الختم مش المكتبة."""
-    _ar = next((_a for _a, _s in SEC_SLUG.items()
-                if _s == str((it or {}).get('section') or '')), '')
-    return bool(_ar and (fb_map().get(_ar) or []))
 
 
 def fb_usage_flush():
@@ -2593,14 +2567,13 @@ def fb_map_pick(it, used):
         return None
     _eg_ok = story_is_eg(it or {})
     _sc = story_country(it or {})
-    _cap = fb_cap_for(it)
     for _name in _list:
         _fid = 'map:' + _name
         if frame_retired(_name):
             continue
         if _fid in used:
             continue
-        if fb_frame_count(_name) >= _cap:
+        if fb_frame_count(_name) >= 3:
             continue
         if _name.startswith('eg-') and not _eg_ok:
             continue
@@ -2613,7 +2586,7 @@ def fb_map_pick(it, used):
         _fco = _frame_claim(_name)
         if _sc and _fco and _fco != _sc:
             continue
-        if not fb_charge(_name, _slug0, _cap):
+        if not fb_charge(_name, _slug0):
             continue
         _res = {'id': _fid, 'file': '/assets/fallback/neutral-%s.jpg' % _name,
                 'cap': 'صورة تعبيرية', 'kind': 'neutral'}
@@ -3178,7 +3151,7 @@ def set_lead_image(it):
                 it['img_credit'] = ''
         return
     frame = pick_fallback(it, _BUILD_USED)
-    if not frame and not fb_section_mapped(it):
+    if not frame:
         # الترتيب النهائي (main 19/12 13:03): صورة الخبر ← فريم بيدّعي موضوعًا أو مؤسسة
         # أو شخصًا بمطابقة في العنوان ← فريم بمطابقة مكان ← محايد من pkg/neutral ← مفيش.
         # مدينة من بلد تانية مش بديل: المحايد أصدق.
@@ -3283,7 +3256,7 @@ def apply_images(seq):
             it['img_credit'] = ''
             continue
         frame = pick_fallback(it, used)
-        if not frame and not fb_section_mapped(it):
+        if not frame:
             # الترتيب النهائي (main 19/12 13:03): صورة الخبر ← فريم بيدّعي موضوعًا أو
             # مؤسسة أو شخصًا بمطابقة في العنوان ← فريم بمطابقة مكان ← محايد ← مفيش.
             _sf2 = neutral_photo(used, it)
