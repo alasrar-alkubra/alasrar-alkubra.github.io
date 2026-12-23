@@ -481,6 +481,10 @@ def clean(html, sec, sets, default, union, caps=(CAP_TIGHT, CAP_WIDE), st=None, 
                 # وإلا ٧٠٠ صفحة تطلع بنفس صورة الشارع (main 22/12 2:47).
                 _ix = sum(ord(_c) for _c in _htxt) % len(_pool) if _htxt else 0
                 _fig = _fig.replace(_fimg.group(1), _pool[_ix], 1)
+        # الصفحة اللي اختارت تايبوجرافي خلصت قرارها (main 23/12 19:38): مفيش فريم
+        # احتياطي عليها، مش فريم محايد مع هيدر تايبوجرافي.
+        if 'typo-head' in html and re.search(r'<img\b[^>]*src="/assets/fallback/', _fig):
+            _fig = ''
         res = res.replace('\x01PFIG\x01', _fig, 1)
     return res
 
