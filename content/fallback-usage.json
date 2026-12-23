@@ -2,15 +2,17 @@
  "counts": {
   "arab-amman": 3,
   "arab-doha-skyline": 1,
+  "econ-factory-plant": 1,
   "econ-numbers-screen": 2,
   "econ-stock-board": 2,
-  "edu-classroom": 1,
+  "edu-textbooks": 2,
   "eg-alexandria-street": 5,
   "eg-cairo-street": 5,
   "health-ambulance": 5,
   "health-hospital-exterior": 1,
   "health-lab-bench": 2,
-  "sport-indoor-hall": 2,
+  "sport-ball-grass": 1,
+  "sport-indoor-hall": 1,
   "world-airport-terminal": 1,
   "world-bridge-city": 5,
   "world-city-skyline-eu": 1,
@@ -23,12 +25,13 @@
  "date": "2026-12-23",
  "slugs": {
   "aajl-atlaq-nar-bmrkz-kwlyj-mwl-fy-blwmynghtwn-bandyana-alamr-fae5": "world-globe",
+  "aalan-jdawl-amthanat-nsf-alaam-lkafa-almrahl-altalymya-balas-62d0": "edu-textbooks",
   "ahmd-kylany-thryk-asaar-almhrwqat-tfrd-aaada-alnzr-fy-tsayr-bf67": "health-lab-bench",
   "albwrsa-tnhy-taamlat-alarbaa-ala-artfaa-jmaay-wras-almal-als-6504": "econ-stock-board",
   "alqbd-ala-almthm-bqtl-waldh-fa-almtrya-04c2": "health-ambulance",
   "alsjn-3-snwat-wghrama-10-alaf-jnyh-laaml-bthma-hyaza-mkhdrat-b40c": "eg-alexandria-street",
   "alywnyfyl-tstad-lbd-alanshab-mn-jnwb-lbnan-88ce": "arab-doha-skyline",
-  "antlaq-amthan-albrmja-waldhka-alastnaay-llsf-alawl-althanwy-6d29": "edu-classroom",
+  "antlaq-amthan-albrmja-waldhka-alastnaay-llsf-alawl-althanwy-6d29": "edu-textbooks",
   "asama-rbya-qnaa-alswys-jahza-llaml-bkaml-taqtha-wnshhd-zyada-5885": "eg-cairo-street",
   "asraeyl-asthdfna-mkhzn-aslha-lhzb-allh-fy-shrq-lbnan-6d52": "world-government-night",
   "bad-fydywhat-alrawna-waks-alatjah-dbt-9-drajat-narya-wqaedyh-53a5": "eg-alexandria-street",
@@ -58,7 +61,7 @@
   "ntnyahw-ythm-ayznkwt-btshyl-ahtmal-aghtyalh-b318": "econ-numbers-screen",
   "qrar-jmhwry-btayyn-hsham-abw-mwsa-naeba-lmhafz-albnk-almrkzy-a7ff": "econ-stock-board",
   "qwat-alanqadh-tkthf-jhwdha-llbhth-an-jthamyn-dhaya-anqlab-qa-9b65": "econ-numbers-screen",
-  "qwnya-sbwr-yatahhl-ldwr-16-fy-kas-trkya": "sport-indoor-hall",
+  "qwnya-sbwr-yatahhl-ldwr-16-fy-kas-trkya": "sport-ball-grass",
   "sha-bny-swyf-tdbt-3-5-tn-mn-lbn-alfrz-ghyr-alsalh-llasthlak-7766": "eg-cairo-street",
   "sqara-tkshf-tabwt-alamyr-kha-am-was-abn-rmsys-althany-wawl-m-afd2": "world-city-skyline-eu",
   "sqwt-nsab-anthl-sfa-mwzf-bbnk-llastyla-ala-amwal-alamla-83df": "health-ambulance",
@@ -66,6 +69,7 @@
   "tqryr-341-shafya-msjwna-hwl-alaalm-bnhaya-2026-3b64": "eg-cairo-street",
   "twsea-astkhdam-aldhka-alastnaay-fy-aljamat-tbqa-lmshrw-qanwn-tnzym-altalym-alrqmy": "world-airport-terminal",
   "wfaa-msn-dakhl-mhkma-bnha-athna-antzarh-anha-ajraat-aml-twky-16b8": "world-bridge-city",
-  "wzyr-alkharjya-albrytany-ayran-thtjz-zwjyn-brytanyyn-bshkl-t-8efd": "world-government-night"
+  "wzyr-alkharjya-albrytany-ayran-thtjz-zwjyn-brytanyyn-bshkl-t-8efd": "world-government-night",
+  "wzyr-altmwyn-afttah-120-mnfdha-tmwynya-balama-kary-awn-ghda-4b47": "econ-factory-plant"
  }
 }
