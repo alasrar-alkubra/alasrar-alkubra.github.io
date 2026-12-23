@@ -4000,8 +4000,10 @@ def apply_editorial(items, older):
                     continue
             if it is not None and not any(x is it for x in items):
                 items.append(it)
-            if it is None and _page_live:
-                # الصفحة موجودة لكن الخبر مش في الموجة: نُنشئ صفًا من الصف التحريري نفسه
+            # صف بمتن كامل يكتب صفحته من نفسه، مش شرط تكون له صفحة سابقة (main 23/12 17:36).
+            _row_full = len(''.join(_row_body)) >= 200
+            if it is None and (_page_live or _row_full):
+                # الصفحة موجودة أو الصف مؤلَّف بمتن: نُنشئ صفًا من الصف التحريري نفسه
                 _sec1 = slot.split(':', 1)[1] if slot.startswith('section:') else (str(e.get('section') or '').strip() or 'akhbar')
                 # 'section' في الصف التحريري لازم يكون قسمًا حقيقيًا لا اسم خانة (main 18/12):
                 # صف 'front' كان بيكتب section='front' فيسقط الخبر من الواجهة بصمت.
@@ -4013,14 +4015,21 @@ def apply_editorial(items, older):
                         'headline': str(e.get('headline') or '').strip(),
                         'standfirst': str(e.get('standfirst') or '').strip(),
                         'kind': 'text', 'source_name': '', 'source_url': '',
-                        'dt': NOW, 'time_real': False, 'body': [], 'body_chars': 0,
+                        'dt': NOW, 'time_real': False,
+                        'body': _row_body, 'body_chars': sum(len(x) for x in _row_body),
                         'sources': [], 'src_all': [], 'src_blocks': [], 'video_id': None,
-                        'image': ''}
+                        'image': str(e.get('image') or '').strip()}
+                if _row_body:
+                    # المتن اللي هيُكتب في الصفحة: متننا نحن، لا متن الوكالة
+                    _it1['ed_body'] = _row_body
                 known[slug] = _it1
                 items.append(_it1)
                 it = _it1
                 report.append({'slot': slot, 'slug': slug, 'status': 'applied_from_page',
-                               'reason': 'page exists; row accepted outside the wire window'})
+                               'reason': ('page exists; row accepted outside the wire window'
+                                          if _page_live else
+                                          'row carries a full body; item created from the row'),
+                               'has_image': bool(_it1.get('image'))})
             if it is None:
                 reason = 'story archived, not in the current wire' if slug in known else 'slug not in this build'
                 report.append({'slot': slot, 'slug': slug, 'status': 'fell_back', 'reason': reason})
@@ -5821,10 +5830,22 @@ def main():
     except Exception as _fexc:
         print('edition: future count unreadable (%r)' % (_fexc,), file=sys.stderr)
     try:
-        _fell = [r for r in (EDIT_STATE.get('slots') or []) if r.get('status') == 'fell_back']
-        print('edition: %d row(s) not applied (fell_back) first: %s'
-              % (len(_fell),
-                 ', '.join('%s(%s)' % (r.get('slug'), r.get('reason')) for r in _fell[:5]) or '-'),
+        _slots_rep = list(EDIT_STATE.get('slots') or [])
+        _bad = [r for r in _slots_rep if r.get('status') in ('fell_back', 'rejected')]
+        _by = {}
+        for _r in _bad:
+            _k = str(_r.get('status') or '?')
+            _by[_k] = _by.get(_k, 0) + 1
+        print('edition: %d row(s) not applied (%s) first: %s'
+              % (len(_bad),
+                 ', '.join('%s=%d' % (k, v) for k, v in sorted(_by.items())) or 'none',
+                 ', '.join('%s(%s)' % (r.get('slug'), r.get('reason')) for r in _bad[:5]) or '-'),
+              file=sys.stderr)
+        _app_rep = [r for r in _slots_rep if str(r.get('status') or '').startswith('applied')]
+        print('edition: %d row(s) applied / %d page(s) written / %d applied row(s) with no image'
+              % (len(_app_rep), len(WRITTEN),
+                 len([r for r in _app_rep
+                      if r.get('status') == 'applied_from_page' and not r.get('has_image')])),
               file=sys.stderr)
     except Exception as _fexc2:
         print('edition: fell_back count unreadable (%r)' % (_fexc2,), file=sys.stderr)
