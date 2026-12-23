@@ -32,7 +32,8 @@
   padding: 9px 0; animation: f2scroll 55s linear infinite;
 }
 .f2-tk-in a { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
-.f2-tk-in time { color: var(--f2-gold-l); font-variant-numeric: tabular-nums; font-size: 13px; }
+.f2-tk-in time { color: var(--f2-gold-l); font-variant-numeric: tabular-nums; font-size: 13px;
+  unicode-bidi: isolate; direction: ltr; display: inline-block; }
 .f2-dot { color: var(--f2-gold); }
 .f2-tk-all {
   flex: 0 0 auto; display: flex; align-items: center; padding: 0 12px;
