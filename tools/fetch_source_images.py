@@ -55,6 +55,13 @@ def pending_edition_slugs():
     return out
 WIRE = os.path.join(ROOT, 'docs', 'wire-state.json')
 NEWS_DIR = os.path.join(ROOT, 'assets', 'news')
+# وضع الانتظار (main 23/12 10:18): الفيتشر بيجيب ويقف، والصور بتستنى مراجعة عين
+# قبل ما تتحول للموقع. الفلتر نفسه ما اتغيرش.
+QUEUE_MODE = os.environ.get('PHOTO_QUEUE', '0') == '1'
+QUEUE_DIR = os.path.join(ROOT, 'assets', 'news-queue')
+QUEUE_ITEMS = []
+QUEUE_SEEN = {}
+QUEUE_BATCH = None
 CARDS = os.path.join(ROOT, 'content', 'source-photos.json')
 PROV = os.path.join(ROOT, 'content', 'photo-sources.json')
 LOG = os.path.join(ROOT, 'content', 'photo-source.log')
@@ -673,6 +680,49 @@ def _inv(s):
     return tuple(-ord(ch) for ch in str(s or '')) if s else (0,)
 
 
+def queue_add(slug, out, w, h, url, cand, alt, cand_src, cap_hit):
+    """يحفظ المرشح في قائمة الانتظار بدل ما ينزله الموقع. بيرجع رقمه في الدفعة."""
+    import hashlib
+    h_hash = hashlib.sha1(out).hexdigest()
+    n = len(QUEUE_ITEMS) + 1
+    qdir = os.path.join(QUEUE_DIR, 'q')
+    os.makedirs(qdir, exist_ok=True)
+    name = '%03d.jpg' % n
+    with open(os.path.join(qdir, name), 'wb') as fh:
+        fh.write(out)
+    item = {'n': n, 'slug': slug, 'image_path': 'q/' + name, 'w': w, 'h': h,
+            'source_page': url, 'candidate_url': cand,
+            'source_host': (url or '').split('/')[2] if '//' in (url or '') else '',
+            'credit_html': '', 'auto_verdict': 'pass', 'sha1': h_hash,
+            'from': cand_src, 'alt': alt, 'match': 'caption' if cap_hit else 'alt/title'}
+    item['dup_of'] = QUEUE_SEEN.get(h_hash)
+    if h_hash not in QUEUE_SEEN:
+        QUEUE_SEEN[h_hash] = n
+    QUEUE_ITEMS.append(item)
+    # ملف الانتظار بيتكتب بعد كل صورة: لو التشغيل اتقطع في النص، الصور اللي على
+    # القرص ليها مانيفست. صورة بلا صف في المانيفست = صورة مش موجودة (main 23/12 10:30).
+    queue_flush()
+    return n
+
+
+def queue_flush(batch_id=None):
+    global QUEUE_BATCH
+    import datetime as _dt
+    if batch_id:
+        QUEUE_BATCH = batch_id
+    if QUEUE_BATCH is None:
+        QUEUE_BATCH = 'pq-' + _dt.datetime.now().strftime('%Y-%m-%d-%H%M')
+    bid = QUEUE_BATCH
+    os.makedirs(QUEUE_DIR, exist_ok=True)
+    data = {'batch_id': bid,
+            'created_at': _dt.datetime.now().astimezone().isoformat(timespec='seconds'),
+            'filter': 'floor 600 + stamp/logo/watermark (unchanged)',
+            'items': QUEUE_ITEMS, 'sheets': []}
+    path = os.path.join(QUEUE_DIR, 'photo-queue-%s.json' % bid)
+    save_json(path, data)
+    return path
+
+
 def main():
     limit = 20
     budget = 150
@@ -886,6 +936,8 @@ def main():
         picked = None
         _tried_cands = 0
         _cand_reasons = []
+        _best_cand = ''
+        _best_area = 0
         # تاريخ الخبر: بيستخدم في رفض صورة أرشيف قديمة وقبول صورة من نفس اليوم
         _sdate = None
         for _k in ('published_at', 'dt', 'time', 'date'):
@@ -926,6 +978,9 @@ def main():
                     except Exception:
                         continue
                     out, w, h, _why = prepare(data)
+                    if w * h > _best_area:
+                        _best_area = w * h
+                        _best_cand = '%dx%d %s' % (w, h, _why or 'ok')
                     if not out:
                         reason = ('too small: %dx%d' % (w, h)) if _why == 'small' else \
                                  ('stamped band: %dx%d' % (w, h) if _why == 'stamped' else
@@ -1037,6 +1092,9 @@ def main():
                 _why_final = _strong[0]
             elif _cand_reasons:
                 _why_final = _cand_reasons[-1]
+            # أكبر مرشح اترفض وسببه: عشان يبان إن فيه صورة كبيرة كانت موجودة (main 23/12 10:00)
+            if _best_cand:
+                _why_final = '%s | best candidate: %s' % (_why_final, _best_cand)
             log_lines.append('%s | %s | - | - | - | - | rejected: %s (tried %d candidates)'
                              % (slug, _url0, _why_final, _tried_cands))
             _rejected += 1
@@ -1047,6 +1105,12 @@ def main():
                 _SMALL[host0] = _SMALL.get(host0, 0) + 1
             continue
         cand, out, w, h, alt, cand_src = picked
+        if QUEUE_MODE:
+            _n = queue_add(slug, out, w, h, url, cand, alt, cand_src, cap_hit)
+            log_lines.append('%s | %s | %s | - | %s | %dx%d | queued #%d [%s]' % (
+                slug, url, cand, __import__('datetime').date.today().isoformat(), w, h, _n, cand_src))
+            done += 1
+            continue
         with open(os.path.join(NEWS_DIR, slug + '.jpg'), 'wb') as fh:
             fh.write(out)
         rel = '/assets/news/' + slug + '.jpg'
@@ -1124,6 +1188,12 @@ def main():
           % (done, _already, _rejected, _unattempted))
     with open(LOG, 'a', encoding='utf-8') as _sfh:
         _sfh.write('- | - | - | - | - | - | summary: %d fetched, %d already had file, %d rejected, %d unattempted\n' % (done, _already, _rejected, _unattempted))
+    if QUEUE_MODE:
+        _qpath = queue_flush()
+        print('queue: %d item(s) -> %s' % (len(QUEUE_ITEMS), _qpath))
+        with open(LOG, 'a', encoding='utf-8') as _qfh:
+            _qfh.write('- | - | - | - | - | - | queue: %d item(s) waiting for eye review -> %s\n'
+                       % (len(QUEUE_ITEMS), os.path.basename(_qpath)))
     print('source photos: %d fetched, %d tried' % (done, tried))
     print('pillow: %s' % ('yes' if Image is not None else 'MISSING'))
     return 0
