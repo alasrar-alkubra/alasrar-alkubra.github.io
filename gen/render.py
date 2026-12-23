@@ -1279,7 +1279,12 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
     out.append('<div class="pbody">')
     if it['kind'] == 'video':
         out.append(video_figure(it))
-    _paras = [e(_p) for _p in (it.get('ed_body') or [])]
+    # فقرة بتبدأ بفاصلة أو نقطة بتبان كخطأ مطبعي لكل قارئ (main 23/12 20:01):
+    # التنضيف في الرندر، لأن الصف في الطبعة سليم والتقسيم هو اللي بيسيب الفاصلة.
+    _paras = []
+    for _p in (it.get('ed_body') or []):
+        _clean = str(_p).lstrip(' \u060c,.\u061b:!?\u2026-\u2013\u2014')
+        _paras.append(e(_clean))
     for _i, _p in enumerate(_paras):
         out.append('<p>%s</p>' % _p)
         if _i == 2:
