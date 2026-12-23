@@ -17,6 +17,10 @@ on:
         description: 'امسح دفعة منتهية من الطابور (batch_id) — كوميت واحد بدل حذف ملف ملف'
         type: string
         default: ''
+      rejected:
+        description: 'عدد الصور اللي الديسك رفضها في الدفعة دي (لازم مع prune_batch)'
+        type: string
+        default: '0'
 permissions:
   contents: write
   actions: write
@@ -127,8 +131,9 @@ jobs:
         if: ${{ inputs.prune_batch }}
         env:
           PRUNE_BATCH: ${{ inputs.prune_batch }}
+          REJECTED: ${{ inputs.rejected }}
         run: |
-          PYTHONIOENCODING=utf-8 python3 tools/fetch_source_images.py --prune-batch "$PRUNE_BATCH"
+          PYTHONIOENCODING=utf-8 python3 tools/fetch_source_images.py --prune-batch "$PRUNE_BATCH" --rejected "${REJECTED:-0}"
       # مفيش نسخ لـdocs هنا: البناء بينشر اللوج والملفات، والنسخ هنا كان بيعمل
       # تعديل محلي في docs/photo-* فبيلاقي الـautostash تعارض (فشل #1 و#2 و#3).
       - name: Keep the new photos in the repo
