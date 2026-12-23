@@ -499,7 +499,7 @@ jobs:
           _want = ('videos:', 'onerror:', 'retract:', 'photos:', 'live results:', 'fixtures',
                    'modified:', 'tpl:', 'frame guard:', 'photo guard:', 'credit guard:', 'sitemap:',
                    'fallback guard:', 'payload:', 'index:', 'archive',
-                   'egyptian frames', 'photo restore:')
+                   'egyptian frames', 'photo restore:', 'edition:')
           _keep = [_l.strip() for _l in _out if _l.strip().startswith(_want)]
           # credit guard فوق الملف (main 22/12 18:49): صورة منافس منشورة مش سطر في النص،
           # لازم تبان أول حاجة بعد الهيدر عشان محدش يقرا الملف ويعدي عليها.
