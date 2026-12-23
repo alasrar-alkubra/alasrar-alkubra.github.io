@@ -4,10 +4,9 @@ name: photos
 # الأولوية كلها في مرة واحدة. لو فشل أو طال ميعطّلش الموقع.
 on:
   schedule:
-    # كل ٤ ساعات (main 20/12 19:03): تلات تشغيلات ورا بعض طلّعوا صفر صور جديدة —
-    # الأخبار الجديدة بتاخد صورتها من أول تشغيل، والباقي مصادر بتقدم صور صغيرة أو بلا مصدر.
-    # التشغيل الأغلى من قيمته؛ لو رجع فيه شغل جديد نرجّعه أقرب.
-    - cron: "0 */4 * * *"
+    # كل ساعتين (main 23/12 12:52): الأخبار الجديدة كانت بتسبق الصور، والرقم نزل من
+    # ٧٤٪ لـ٦٧٪ في ساعة. دفعات أصغر (١٥) وأسرع عشان الديسك يراجعها في دقايق.
+    - cron: "0 */2 * * *"
   workflow_dispatch:
     inputs:
       full:
@@ -115,7 +114,7 @@ jobs:
           PHOTO_QUEUE: '1'
         run: |
           timeout 120 python3 -m pip install --quiet --disable-pip-version-check pillow || echo "no pillow"
-          LIMIT=25
+          LIMIT=15
           BUDGET=1000
           if [ "$FULL" = "true" ]; then LIMIT=60; fi
           echo "limit=$LIMIT budget=$BUDGET"
