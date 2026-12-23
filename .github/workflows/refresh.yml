@@ -267,6 +267,7 @@ jobs:
         # حِمل بصفر بايت ما بيتطبّقش أبدًا، وبيكسّر محرر جيت هَب (500)، فبيتشال هنا
         # وسطر الإثبات بيتكتب في build-notes (main 22/12 16:54).
         run: |
+          set -o pipefail
           n=0
           for f in content/payloads/*.json; do
             [ -e "$f" ] || continue
@@ -282,7 +283,8 @@ jobs:
         # عدّاد في كل بناء)، والفشل ما يوقفش الواير (main 20/12: الحارس ما يوقفش البناء).
         continue-on-error: true
         run: |
-          python3 tools/ban_old_fallbacks.py docs 2>&1 | tee -a /tmp/build.out || echo 'fallback guard: FAILED'
+          set -o pipefail
+          python3 tools/ban_old_fallbacks.py docs 2>&1 | tee -a /tmp/build.out || { echo 'fallback guard: FAILED'; exit 1; }
       - name: One numeral system in page text (Arabic-Indic)
         # التحويل في build.py بيتم قبل ما كلام الديسك يترّكب، فالعنوان الظاهر كان بيرجع
         # أرقام غربية. الخطوة دي على HTML النهائي: نص ظاهر بس (main 19/12 16:31).
