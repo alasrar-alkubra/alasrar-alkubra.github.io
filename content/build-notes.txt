@@ -1,26 +1,24 @@
-built_at: 2026-12-23T15:35+02:00
-items: 2751
+built_at: 2026-12-23T15:38+02:00
+items: 2759
 sitemap urls: 2166
 feeds skipped: 0
 credit guard: 2154 page(s) with outlet credit (count only, nothing changed)
 archive month split: injected
 retract: 0 file(s), 0 slug(s) from content/retract
 fixtures: fresh - last updated 2026-12-23 (0 day(s) old)
-archive months: 15 file(s), 49326 stories
+archive months: 15 file(s), 49342 stories
 archive largest month file: 2026-12-14.json 15.5 MB (limit 50)
-archive months: 15 file(s), 49326 stories
-archive largest month file: 2026-12-14.json 15.5 MB (limit 50)
-archive bodies refreshed: 3
-egyptian frames moved off non-egyptian stories: 2610
+egyptian frames moved off non-egyptian stories: 2635
 videos: 32 in feed, 12 shown, 20 skipped by older than the last 12
 egyptian frames moved off non-egyptian stories: 0
 live results: 7 filled from fixtures: بترول اسيوط 1-2 الشرقية إنبي, ابو قير للاسمدة 0-0 وادي دجلة, غزل المحلة 1-1 المقاولون العرب, البنك الاهلي 2-2 القناة, سبورتينج براغا 3-2 أكاديميكو فيزيو, إنتر ميلان 1-2 لاتسيو, سبورتنج لشبونة 3-1 إشتوريل برايا
-modified: 38820 entries, 5 changed this build
-edition: merged 2093 rows (state=ok, age=4 min)
+modified: 38836 entries, 6 changed this build
+edition: merged 2093 rows (state=ok, age=8 min)
 edition: 0 part(s) stamped in the future (max +0 min), 0 skipped
 edition: 0 row(s) not applied (fell_back) first: -
 edition: 15 slug(s) in more than one slot (30 row(s), max 2) first: alhlal-alahmr-almisry-yadf-53-alf-slla-ghdhaya-wmshrwat-alshta-lghza, alywnyfyl-tstad-lbd-alanshab-mn-jnwb-lbnan-88ce, asraeyl-tghtal-njl-kmal-abw-awn-adw-almktb-alsyasy-lhmas-3639, atfaq-byn-bghdad-warbyl-ala-tamyn-alhdwd-db5c, ayran-anfjar-naqla-nft-athr-astdamha-blghm-bhry-fy-mdyq-hrmz-3ee6
-frame guard: 1 page(s) left without any image / 726 with fallback removed only / 32563 item(s) scanned
+frame guard: 1 page(s) left without any image / 721 with fallback removed only / 32554 item(s) scanned
+tpl: 3 page(s) rewritten at version 3
 index: 2090 slugs / 2089 with page / 0 phantom
 sitemap: dropped 10 url(s) with no file
 sitemap: 2208 news pages on disk / 2097 in sitemap / 0 missing (25 added this build, 111 excluded)
@@ -29,4 +27,4 @@ photo guard: 4 page(s) got a generic photo, 145 caption(s) unified
 payload: 0 empty files removed
 fallback guard: 2153 page(s) cleaned
 fallback guard: 2121 pages section-matched / 2 on default set / 31 mismatched
-fallback guard: mismatched sample: section/akhbar/index.html(1), section/akhbar/page/4/index.html(15), section/akhbar/page/6/index.html(6), section/akhbar/page/5/index.html(7), section/misr/page/6/index.html(1), section/misr/page/5/index.html(1)
+fallback guard: mismatched sample: section/siyasa/index.html(3), section/siyasa/page/4/index.html(21), section/siyasa/page/6/index.html(12), section/siyasa/page/5/index.html(18), section/siyasa/page/3/index.html(2), section/riyada/page/4/index.html(13)
