@@ -181,7 +181,8 @@ def _card(it, used, cls='f2-card'):
 def _prices():
     """شريط الأسعار: آخر قراءة معلنة في البناء، لا رقم مخترع. لو الملف غاب، الشريط يغيب."""
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    for name in ('prices-fallback.json', 'prices-build.json'):
+    # القراءة اليومية أولًا، والسناب شوت القديم بديل بس (main 23/12 17:32)
+    for name in ('prices-build.json', 'prices-fallback.json'):
         p = os.path.join(root, 'content', name)
         if not os.path.exists(p):
             continue
@@ -213,6 +214,14 @@ def _prices():
         if not rows:
             continue
         ts = str(d.get('ts') or d.get('as_of') or '').strip()
+        # الشريط يغيب لو الرقم قديم (main 23/12 17:32)
+        if _stale_price(d, ts):
+            continue
+        _legs = d.get('legs') or {}
+        def _leg(name):
+            return str((_legs.get(name) or {}).get('source') or '').strip()
+        _lab = {'الدولار': 'الدولار (المركزي)' if 'cbe' in _leg('egp').lower() else 'الدولار'}
+        rows = [(_lab.get(a, a), b, c) for a, b, c in rows]
         cells = ''.join('<div class="f2-pr"><span>%s</span><b>%s</b><i>%s</i></div>'
                         % (_R.e(a), _R.e(b), _R.e(c)) for a, b, c in rows)
         return ('<div class="f2-prices"><a class="f2-prices-in" href="/prices/">'
@@ -220,6 +229,43 @@ def _prices():
                 '<div class="f2-pr f2-pr--note"><span>آخر قراءة</span><b>%s</b>'
                 '<i>الأسعار لحظيًا في صفحة الأسعار</i></div></a></div>' % _R.e(_when(ts)))
     return ''
+
+
+def _stale_price(d, ts):
+    """الشريط يغيب لو الرقم أقدم من ٢٤ ساعة أو المصدر قال إنه بايت (main 23/12 17:32)."""
+    try:
+        if d.get('stale') or d.get('fx_stale'):
+            return True
+        _legs = d.get('legs') or {}
+        _ages = []
+        for _k in ('egp', 'xau', 'xag'):
+            _lg = _legs.get(_k) or {}
+            if _lg.get('stale'):
+                return True
+            _t = str(_lg.get('as_of') or '').strip()
+            if _t:
+                _ages.append(_hours_old(_t))
+        if _ages:
+            return min(_ages) > 24
+        return _hours_old(ts) > 24 if ts else False
+    except Exception:
+        return False
+
+
+def _hours_old(ts):
+    import datetime as _dt
+    m = re.match(r'(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?', str(ts or ''))
+    if not m:
+        return 0
+    y, mo, dd = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    hh = int(m.group(4) or 0)
+    mi = int(m.group(5) or 0)
+    try:
+        then = _dt.datetime(y, mo, dd, hh, mi, tzinfo=_dt.timezone.utc)
+    except Exception:
+        return 0
+    now = _dt.datetime.now(_dt.timezone.utc)
+    return (now - then).total_seconds() / 3600.0
 
 
 def _when(ts):
@@ -341,7 +387,7 @@ def _vids(vids, used):
             '<a class="f2-more" href="' + yt + '" rel="noopener">كل الفيديو</a></div>'
             '<ul class="f2-vrow">' + cards + '</ul></section>')
 
-
+ 
 def build(now):
     hero = _D.get('hero') or ([], [], None, None)
     hero_items, secondary, vid, most = hero[0], hero[1], hero[2], hero[3]
