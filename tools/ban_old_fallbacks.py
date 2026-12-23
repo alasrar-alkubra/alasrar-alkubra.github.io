@@ -212,6 +212,13 @@ def card_sec(html, pos, fallback):
             _s = AR2SLUG.get(m.group(1).strip())
             if _s:
                 return _s
+    # صورة برّه <article> (كروت الشرائط): أقرب وسم قسم قبلها
+    seg = html[max(0, pos - 700):pos]
+    _chips = CHIP_RE.findall(seg)
+    if _chips:
+        _s = AR2SLUG.get(_chips[-1].strip())
+        if _s:
+            return _s
     return fallback
 
 
