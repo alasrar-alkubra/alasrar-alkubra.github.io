@@ -2333,6 +2333,11 @@ def pick_fallback(it, used):
     _ap = assign_pick(it)
     if _ap:
         return _ap
+    # خريطة القسم الأول (main 23/12 14:06): الكارت ياخد فريم قسمه قبل أي مطابقة
+    # أو مكتبة عامة. المطابقة والمكتبة بعدها لما القسم يخلص سقفه.
+    _mp = fb_map_pick(it, used)
+    if _mp:
+        return _mp
     try:
         res = fb_matcher().pick(story_fields(it), used=used)
     except Exception as exc:
@@ -2588,30 +2593,7 @@ def fb_map_pick(it, used):
         if _slug0:
             _FB_BY_SLUG[_slug0] = _res
         return _res
-    # كل كادرات القسم وصلت السقف: التوزيع على الأقل استخدامًا بدل ما الكل يقع
-    # على صورة واحدة (main 21/12 06:54).
-    _best = None
-    for _name in _list:
-        if frame_retired(_name):
-            continue
-        if _name.startswith('eg-') and not _eg_ok:
-            continue
-        if not os.path.exists(os.path.join(ROOT, 'assets', 'fallback', 'neutral-%s.jpg' % _name)):
-            continue
-        _c = fb_frame_count(_name)
-        if _c >= 3:
-            continue
-        if _best is None or _c < _best[0]:
-            _best = (_c, _name)
-    if _best:
-        _name = _best[1]
-        if not fb_charge(_name, _slug0):
-            return None
-        _res = {'id': 'map:' + _name, 'file': '/assets/fallback/neutral-%s.jpg' % _name,
-                'cap': 'صورة تعبيرية', 'kind': 'neutral'}
-        if _slug0:
-            _FB_BY_SLUG[_slug0] = _res
-        return _res
+    # كل كادرات القسم وصلت السقف: مفيش فريم، والكارت ياخد الختم (main 23/12 14:06).
     return None
 
 
