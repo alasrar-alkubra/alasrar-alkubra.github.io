@@ -1194,6 +1194,7 @@ EDITORIAL_STATE = os.path.join(ROOT, 'content/editorial-state.json')
 EDITORIAL_MAX_AGE = 12 * 3600
 EDITORIAL_STALE_AFTER = 20 * 60  # بعدها تُبنى الصفحة من الموجة: لا واجهة على طبعة قديمة
 ED_DUP = {'slugs': 0, 'rows': 0, 'max': 0}
+ED_FUT = {'parts': 0, 'lead': 0}
 EDIT_STATE = {'state': 'absent', 'applied': [], 'slots': [], 'merged_from': 'incoming', 'generated_at': ''}
 # خانات طُبّقت في بناء سابق وصفحاتها لم تُكتب: تُذكر في التقرير ولا توقف البناء
 ORPHAN_SLOTS = []
@@ -1501,6 +1502,24 @@ def _merge_edition_parts(raw):
             print('edition part %s unreadable: %r' % (_n, exc), file=sys.stderr)
             continue
         _loaded.append((str(_pd.get('generated_at') or ''), _n, _pd))
+    # طبعات مختومة بمستقبل (main 23/12 08:49): الطابع بيتكتب بوقت الخانة الجاية
+    # مش وقت الكتابة، فالبناء بيشوف عمر سالب. عدّها واطبعها كل بناء.
+    try:
+        for _g, _n2, _pd2 in _loaded:
+            try:
+                _gdt = datetime.datetime.fromisoformat(str(_g).replace('Z', '+00:00'))
+                if _gdt.tzinfo is None:
+                    _gdt = _gdt.replace(tzinfo=D.TZ)
+                _lead = int((_gdt.astimezone(D.TZ) - NOW).total_seconds() // 60)
+            except Exception:
+                continue
+            if _lead > 0:
+                ED_FUT['parts'] = int(ED_FUT.get('parts') or 0) + 1
+                if _lead > int(ED_FUT.get('lead') or 0):
+                    ED_FUT['lead'] = _lead
+    except Exception:
+        ED_FUT['parts'] = -1
+        ED_FUT['lead'] = -1
     _loaded.sort(key=lambda x: (x[0], x[1]))
     # سلاج متقفل له صفحة حيّة (slug-aliases.json): الصف يُنقل لسلاج الصفحة الحيّة قبل
     # الدمج، فما يبقاش صفّين لنفس الخبر في الخانة، والطبعة تعرض الصفحة اللي موجودة.
@@ -5639,6 +5658,11 @@ def main():
     except Exception as _eexc:
         print('edition: state unreadable (%r)' % (_eexc,), file=sys.stderr)
 
+    try:
+        print('edition: %d part(s) stamped in the future (max +%d min)'
+              % (int(ED_FUT.get('parts') or 0), int(ED_FUT.get('lead') or 0)), file=sys.stderr)
+    except Exception as _fexc:
+        print('edition: future count unreadable (%r)' % (_fexc,), file=sys.stderr)
     try:
         print('edition: %d slug(s) in more than one slot (%d row(s), max %d) first: %s'
               % (int(ED_DUP.get('slugs') or 0), int(ED_DUP.get('rows') or 0),
