@@ -379,6 +379,9 @@ def _section(slug, title, items, used):
     src, gen = used.pick(lead)
     cap = _cap(lead, gen)
     caph = ('<span class="f2-cap">%s</span>' % _R.e(cap)) if cap else ''
+    if gen or not src:
+        # كارت تايبوجرافي مالوش صورة: مايتكتبش تحته «صورة تعبيرية» (main 23/12 17:32)
+        caph = ''
     titles = ''.join('<li><a href="/news/%s/">%s<span class="f2-sec-t">%s</span></a></li>'
                      % (i['slug'], '<span class="f2-sec-dot"></span>', _R.e(i['headline']))
                      for i in items[1:4])
