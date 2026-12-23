@@ -132,7 +132,7 @@
 .f2-titles li { border-bottom: 1px dashed var(--f2-line); }
 .f2-titles li:last-child { border-bottom: 0; }
 .f2-titles a { display: flex; gap: 8px; padding: 9px 0; font-size: 15.5px; line-height: 1.65; }
-.f2-titles a:hover { color: var(--f2-gold); }
+.f2-titles a:hover { color: var(--f2-gold); } 
 .f2-sec-dot { flex: 0 0 auto; width: 6px; height: 6px; margin-top: 9px; border-radius: 50%; background: var(--f2-gold); }
 
 .f2-side { position: sticky; top: 12px; display: grid; gap: 16px; }
@@ -249,3 +249,20 @@ body:has(.f2) .liveband { display: none !important; }
 .f2-th--typo { display: block; width: 100%; }
 .f2-six a:has(.f2-th--typo) { grid-template-columns: 1fr; gap: 0; padding: 6px 0; }
 .f2-sec-in a:has(.f2-th--typo), .f2-card a:has(.f2-th--typo) { grid-template-columns: 1fr; }
+
+
+/* عنصر القايمة بلا صورة (main 23/12 19:00): شريط لون القسم ← وسم مرة واحدة ← العنوان. */
+.f2-six li.f2-six-i--typo > a { grid-template-columns: 1fr; gap: 0; }
+.f2-six li.f2-six-i--typo { border-top: 3px solid #c8d0da; padding-top: 2px; }
+.f2-six li.f2-six-i--typo[data-sec="misr"] { border-top-color: #b8862b; }
+.f2-six li.f2-six-i--typo[data-sec="hawadeth"] { border-top-color: #c0392b; }
+.f2-six li.f2-six-i--typo[data-sec="riyada"] { border-top-color: #1e8449; }
+.f2-six li.f2-six-i--typo[data-sec="iqtisad"] { border-top-color: #1f4e8c; }
+.f2-six li.f2-six-i--typo[data-sec="siyasa"] { border-top-color: #6c3fa0; }
+.f2-six li.f2-six-i--typo[data-sec="fan"] { border-top-color: #a03f74; }
+.f2-six li.f2-six-i--typo[data-sec="taelim"] { border-top-color: #1f7a8c; }
+.f2-six li.f2-six-i--typo[data-sec="sihha"] { border-top-color: #1d7a5f; }
+.f2-six li.f2-six-i--typo[data-sec="teknologia"] { border-top-color: #2c5f6f; }
+.f2-six li.f2-six-i--typo[data-sec="arabi"] { border-top-color: #8a6d3b; }
+.f2-six li.f2-six-i--typo[data-sec="alami"] { border-top-color: #3f5b7a; }
+.f2-six li.f2-six-i--typo[data-sec="tarikh"] { border-top-color: #7a5c3f; }
