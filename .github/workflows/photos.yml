@@ -126,7 +126,9 @@ jobs:
           git checkout -- docs 2>/dev/null || true
           # docs/photo-* بيتكتبوا من البناء نفسه، فلو دفعناهم هنا بيحصل تعارض add/add
           # في الريبيس (فشل تشغيل 16:37). البناء بينشرهم من content/ لوحده.
-          git add -- assets/news content/source-photos.json content/photo-sources.json content/photo-source.log content/priority-slugs.json content/pulse.log
+          # طابور مراجعة العين (main 23/12 10:28): ملفات الطابور لازم تتكومّت،
+          # وإلا الصور وملف الانتظار بيضيعوا مع التشغيلة (حصل في تشغيلة 10:42).
+          git add -- assets/news assets/news-queue content/source-photos.json content/photo-sources.json content/photo-source.log content/priority-slugs.json content/pulse.log
           if git diff --cached --quiet; then echo 'no new photos'; exit 0; fi
           git commit -m 'photos: source photos for new stories'
           for attempt in 1 2 3; do
