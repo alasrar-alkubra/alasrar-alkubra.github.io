@@ -1,83 +1,18 @@
 {
- "note": "Fallback map for the site desk. Pick the section frame list, rotate in order, and never use the same frame more than 3 times in one day. Path on the site: /assets/fallback/neutral-<name>.jpg",
- "rule_egypt": "Never place an eg-* frame on a non-Egyptian story, not even as a fallback.",
- "path_template": "/assets/fallback/neutral-{frame}.jpg",
+ "note": "جدول فريمات الأقسام (main 23/12 13:55): فريم من نفس القسم، سقف ٣ في اليوم، ومفيش فريم مدينة أجنبية على خبر مصري محلي. الفريمات المتقاعدة: havana, taiz, aden-port-yemen, supreme-court-us, weather-sea, dam-reservoir, infra-road-2, infra-bridge-2.",
+ "max_per_day": 3,
+ "retired_frames": [
+  "havana",
+  "taiz",
+  "aden-port-yemen",
+  "supreme-court-us",
+  "weather-sea",
+  "dam-reservoir",
+  "infra-road-2",
+  "infra-bridge-2"
+ ],
  "sections": {
-  "عالمي": {
-   "library": "world",
-   "frames": [
-    "world-globe",
-    "world-flags-row",
-    "world-city-skyline-eu",
-    "world-map-ar",
-    "world-bridge-city",
-    "world-skyline-night",
-    "world-mountains",
-    "world-railway-station",
-    "world-government-night",
-    "world-parliament-dome",
-    "world-un-geneva",
-    "world-port-cranes",
-    "world-airport-terminal"
-   ]
-  },
-  "سياسة": {
-   "library": "world",
-   "frames": [
-    "world-government-night",
-    "world-parliament-dome",
-    "world-un-geneva",
-    "world-flags-row",
-    "world-map-ar",
-    "world-city-skyline-eu",
-    "world-globe"
-   ],
-   "note": "world-un-geneva للأمم المتحدة والمنظمات الدولية بس؛ ومفيش مدينة أجنبية على خبر مصري."
-  },
-  "عربي": {
-   "library": "arab",
-   "frames": [
-    "arab-amman",
-    "arab-casablanca-street",
-    "arab-tunis-rooftops",
-    "arab-beirut-street",
-    "arab-doha-skyline",
-    "arab-riyadh-skyline",
-    "arab-kuwait-towers",
-    "arab-dubai-towers",
-    "arab-beirut-minarets",
-    "arab-tunis-clocktower",
-    "arab-riyadh-plaza"
-   ],
-   "note": "إطار المدينة لازم يطابق بلد الخبر. اليمن/سوريا/العراق/فلسطين ← world-map-ar أو world-flags-row، مش مدينة عربية تانية (ديسك الصور 21/12)."
-  },
-  "مصر": {
-   "library": "egypt",
-   "frames": [
-    "eg-cairo-street",
-    "eg-nile-bridge",
-    "eg-cairo-square",
-    "eg-alexandria-street",
-    "eg-metro-clock",
-    "eg-cairo-rooftops",
-    "eg-government-building",
-    "eg-alexandria-corniche",
-    "eg-cairo-market",
-    "eg-nile-feluccas"
-   ]
-  },
-  "اقتصاد": {
-   "library": "economy",
-   "frames": [
-    "econ-numbers-screen",
-    "econ-stock-board",
-    "econ-factory-plant",
-    "world-port-cranes",
-    "world-railway-station"
-   ]
-  },
   "رياضة": {
-   "library": "sport",
    "frames": [
     "sport-pitch-empty",
     "sport-indoor-hall",
@@ -85,70 +20,88 @@
    ]
   },
   "تعليم": {
-   "library": "world",
    "frames": [
-    "world-globe",
-    "world-map-ar",
-    "world-city-skyline-eu",
-    "world-railway-station"
+    "edu-classroom",
+    "edu-textbooks",
+    "edu-pencils",
+    "edu-chair"
+   ]
+  },
+  "فن": {
+   "frames": [
+    "art-curtain",
+    "art-cinema",
+    "art-paper-pencil"
    ]
   },
   "صحة": {
-   "library": "health",
    "frames": [
     "health-hospital-exterior",
     "health-lab-bench",
     "health-ambulance"
-   ],
-   "note": "الإسعاف للأوبئة والحوادث الصحية بس؛ الدراسات ← health-lab-bench، المستشفيات ← health-hospital-exterior."
+   ]
   },
   "حوادث": {
-   "library": "health",
+   "frames": [
+    "health-ambulance",
+    "eg-cairo-street",
+    "eg-alexandria-street"
+   ]
+  },
+  "اقتصاد": {
+   "frames": [
+    "econ-stock-board",
+    "econ-numbers-screen",
+    "econ-factory-plant"
+   ]
+  },
+  "مصر": {
    "frames": [
     "eg-cairo-street",
+    "eg-cairo-square",
     "eg-alexandria-street",
+    "eg-cairo-rooftops",
     "eg-government-building",
-    "infra-road-2"
-   ],
-   "note": "الإسعاف ممنوع هنا إلا لو العنوان فيه حريق/تصادم/مصرع/وفاة/إصابة/انفجار (ديسك الصور 21/12)."
+    "eg-metro-clock"
+   ]
   },
-  "أحدث الأخبار": {
-   "library": "mixed",
+  "سياسة": {
    "frames": [
-    "world-city-skyline-eu",
     "world-government-night",
-    "world-flags-row",
-    "eg-cairo-street"
-   ],
-   "note": "قائمة الديسك 21/12: الأحدث أولًا، ومفيش إسعاف ولا أرقام اقتصادية ولا عمّان على الأخبار العامة."
+    "world-parliament-dome",
+    "world-globe",
+    "eg-government-building"
+   ]
   },
-  "فن": {
-   "library": "world",
+  "عالمي": {
    "frames": [
+    "world-globe",
+    "world-map-ar",
+    "world-flags-row",
     "world-city-skyline-eu",
-    "al-azhar",
-    "eg-cairo-square"
+    "world-parliament-dome"
+   ]
+  },
+  "عربي": {
+   "frames": [
+    "arab-amman",
+    "arab-riyadh-skyline",
+    "arab-doha-skyline",
+    "arab-beirut-street"
    ]
   },
   "تكنولوجيا": {
-   "library": "world",
    "frames": [
-    "tech-code",
-    "tech-servers",
-    "tech-circuitboard",
-    "tech-hardware"
-   ],
-   "note": "إطارات صامتة بدون كريدت بالترتيب (main 21/12 13:57). ممنوع tech-rack-1/tech-rack-2 لأن ترخيصهم يلزم كريدت."
+    "econ-numbers-screen",
+    "world-airport-terminal"
+   ]
   },
-  "تاريخ وجغرافيا": {
+  "أحدث الأخبار": {
    "frames": [
-    "al-azhar",
-    "eg-cairo-square",
-    "world-city-skyline-eu",
-    "world-mountains",
-    "world-map-ar"
-   ],
-   "note": "خبر مصري أثري ← إطار مصري (al-azhar / eg-cairo-square)، والأرشيف غير المصري ياخد من عالمي (ديسك الصور 21/12)."
+    "world-globe",
+    "eg-cairo-street",
+    "econ-numbers-screen"
+   ]
   }
  }
 }
