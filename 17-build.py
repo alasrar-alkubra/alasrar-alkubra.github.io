@@ -4159,10 +4159,9 @@ def og_card(it):
     """بطاقة المشاركة: صورة الخبر نفسها — مصدر أو فريم — وبطاقة القسم fallback أخير بس
     (main 22/12 10:22: الفريم الحقيقي أحسن من بطاقة قسم رمادية)."""
     _img = (it.get('image') or '').strip()
-    if _img.startswith('/assets/') and '/assets/og/' not in _img:
+    if _img.startswith('/assets/news/') or _img.startswith('http'):
         return _img
-    key = R.TC_SECTION.get(it.get('section') or '', 'news')
-    return '/assets/og/%s.png?v=2' % key
+    return '/assets/og/default.png?v=2'
 
 
 _ED_SLUG_TIME = None
