@@ -163,7 +163,11 @@ def _card(it, used, cls='f2-card'):
     src, gen = used.pick(it)
     cap = _cap(it, gen)
     caph = ('<span class="f2-cap">%s</span>' % _R.e(cap)) if cap else ''
-    _m = _typo(it) if (gen or not src) else _img(src, '', 800, 450)
+    _typo_card = (gen or not src)
+    _m = _typo(it) if _typo_card else _img(src, '', 800, 450)
+    if _typo_card:
+        # كارت تايبوجرافي مالوش صورة: مايتكتبش تحته «صورة تعبيرية»
+        caph = ''
     return ('<article class="%s"><a href="/news/%s/">'
             '<span class="f2-card-m">%s</span>'
             '<h3>%s</h3>%s'
@@ -349,7 +353,7 @@ def build(now):
         lead = _withpic
     out = ['<div class="f2">']
     out.append(_ticker(ticker))
-    out.append('<div class="f2-lead">%s%s</div>' % (_lead(lead, used), _six(secondary, used)))
+    out.append('<div class="f2-lead">%s%s</div>' % (_lead(lead, used), _six(secondary, used))) 
     out.append(_prices())
     seen = {lead['slug']}
     seen |= {i['slug'] for i in (secondary or [])[:6]}
