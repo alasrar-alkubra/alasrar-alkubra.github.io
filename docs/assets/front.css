@@ -123,7 +123,7 @@
 } 
 .f2-card a:hover h3 { color: var(--f2-gold); }  
 
-.f2-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.f2-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; } 
 
 /* ===== جسم الصفحة + العمود الجانبي ===== */
 .f2-body { display: grid; grid-template-columns: 1fr 310px; gap: 24px; align-items: start; margin-top: 8px; }
@@ -243,3 +243,9 @@ body:has(.f2) .liveband { display: none !important; }
 .f2-typo[data-sec="arabi"]{border-top-color:#8a6d3b}.f2-typo[data-sec="arabi"] b{color:#775d32}
 .f2-typo[data-sec="alami"]{border-top-color:#3f5b7a}.f2-typo[data-sec="alami"] b{color:#36506a}
 .f2-typo[data-sec="tarikh"]{border-top-color:#7a5c3f}.f2-typo[data-sec="tarikh"] b{color:#6a4f36}
+
+
+/* النسخة الصغيرة بلا صورة (main 23/12 18:50): مفيش مساحة صورة فاضية — النص بعرض الكارت */
+.f2-th--typo { display: block; width: 100%; }
+.f2-six a:has(.f2-th--typo) { grid-template-columns: 1fr; gap: 0; padding: 6px 0; }
+.f2-sec-in a:has(.f2-th--typo), .f2-card a:has(.f2-th--typo) { grid-template-columns: 1fr; }
