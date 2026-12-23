@@ -483,7 +483,7 @@ def clean(html, sec, sets, default, union, caps=(CAP_TIGHT, CAP_WIDE), st=None, 
                 _fig = _fig.replace(_fimg.group(1), _pool[_ix], 1)
         # الصفحة اللي اختارت تايبوجرافي خلصت قرارها (main 23/12 19:38): مفيش فريم
         # احتياطي عليها، مش فريم محايد مع هيدر تايبوجرافي.
-        if 'typo-head' in html and re.search(r'<img\b[^>]*src="/assets/fallback/', _fig):
+        if re.search(r'<img\b[^>]*src="/assets/fallback/', _fig):
             _fig = ''
         res = res.replace('\x01PFIG\x01', _fig, 1)
     return res
