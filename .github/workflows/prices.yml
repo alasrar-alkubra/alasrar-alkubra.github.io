@@ -1,0 +1,42 @@
+# تحديث شريط الأسعار اليومي (main 23/12 17:32): قراءة يومية من مصادر مجانية،
+# وكل رِجل بتاريخها ومصدرها. لو مفيش رِجل حديثة الملف ما بيتغيّرش والبناء يخفي الشريط.
+name: prices
+on:
+  schedule:
+    - cron: '15 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: prices
+  cancel-in-progress: false
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: fetch prices
+        run: python3 tools/prices-fetch.py 
+      - name: commit the reading
+        run: |
+          set -o pipefail
+          git config user.name "alasrar-prices"
+          git config user.email "prices@alasrar-alkubra.github.io"
+          git add content/prices-build.json
+          if git diff --cached --quiet; then
+            echo "prices: no change"
+            exit 0
+          fi
+          git commit -m "prices: daily reading" || true
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              echo "prices: pushed"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "prices: push failed"
+          exit 1
