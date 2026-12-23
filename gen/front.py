@@ -322,8 +322,8 @@ def _lead(it, used):
     # صورة مصدر، الهيرو ياخد فريم قسمه ويبقى احتياطيًا معلنًا — مش صفحة بلا صورة.
     src, gen = used.pick(it)
     if not _own:
-        # الهيرو بلا صورة مصدر: تايبوجرافي (main 23/12 18:29)
-        return '<article class="f2-big f2-big--text">%s%s</article>' % (_typo(it), _txt)
+        # الهيرو بلا صورة مصدر: عنوان كبير على أبيض (main 23/12 18:40) — مش بلوك ملوّن
+        return '<article class="f2-big f2-big--text">%s</article>' % _txt
     cap = _cap(it, gen)
     caph = ('<figcaption class="f2-cap">%s</figcaption>' % _R.e(cap)) if cap else ''
     return ('<article class="f2-big"><a class="f2-big-m" href="/news/%s/">'
@@ -387,7 +387,7 @@ def _vids(vids, used):
     return ('<section class="f2-vband"><div class="f2-vh2"><h2>فيديو · قناة الأسرار</h2>'
             '<a class="f2-more" href="' + yt + '" rel="noopener">كل الفيديو</a></div>'
             '<ul class="f2-vrow">' + cards + '</ul></section>')
- 
+  
  
 def build(now):
     hero = _D.get('hero') or ([], [], None, None)
