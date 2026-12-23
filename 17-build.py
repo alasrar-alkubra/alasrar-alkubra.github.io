@@ -1905,6 +1905,8 @@ def frame_retired(name):
         if _n.endswith(_ext):
             _n = _n[:-len(_ext)]
             break
+    if _n.endswith('-thumb'):
+        _n = _n[:-len('-thumb')]
     return _n in RETIRED_FRAMES
 
 WIRE_IMG_DIR = os.path.join(ROOT, 'assets', 'wire')
@@ -2679,8 +2681,16 @@ def fix_eg_frames(seq):
                 _im = str(it.get(_key) or '')
                 if not _im.startswith('/assets/fallback/') or not frame_is_eg({'file': _im}):
                     continue
-                dbg_img('egfix', it, _files[n % len(_files)])
-                it[_key] = '/assets/fallback/' + _files[n % len(_files)]
+                # التشخيص (main 23/12 14:55) أثبت إن التمريرة دي هي اللي بتحط
+                # فريم عشوائي: abu-simbel-temple وaden-port-yemen على أخبار فن وسياسة.
+                # البديل بقى من جدول القسم، ولو القسم خلص سقفه -> الختم (main 23/12 14:36).
+                _rep = fb_map_pick(it, set())
+                if _rep:
+                    dbg_img('egfix-map', it, _rep['file'])
+                    it[_key] = _rep['file']
+                else:
+                    dbg_img('egfix-seal', it, SEAL_FRAME['file'])
+                    it[_key] = SEAL_FRAME['file']
                 _changed = True
             if _changed:
                 it['img_caption'] = 'صورة تعبيرية'
