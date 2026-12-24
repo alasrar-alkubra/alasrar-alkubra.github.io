@@ -1828,6 +1828,7 @@ def load_editorial():
                          'authored': bool(e.get('authored')),
                          'section_lead': bool(e.get('section_lead')),  # صدارة قسم مثبتة صريحة (main 21/12 12:01)
                          'published_at': str(e.get('published_at') or '').strip(),
+                         'source_published_at': _wire_pub_map().get(slug) or None,
                          'updated_at': str(e.get('updated_at') or '').strip(),
                          'event_date': str(e.get('event_date') or '').strip(),
                          'section': str(e.get('section') or '').strip(),
