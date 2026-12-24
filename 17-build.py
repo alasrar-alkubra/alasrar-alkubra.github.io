@@ -1761,7 +1761,7 @@ def _apply_overrides(rows):
     for _i, _r in enumerate(rows):
         _s = str((_r or {}).get('slug') or '').strip()
         if _s:
-            _idx[_s] = _i
+            _idx.setdefault(_s, []).append(_i)
     _n = 0
     for _o in _ovrows:
         if not isinstance(_o, dict):
@@ -1773,17 +1773,21 @@ def _apply_overrides(rows):
             print('override dropped (slug is a redirect): %s' % _s, file=sys.stderr)
             continue
         if _s in _idx:
-            _row = dict(rows[_idx[_s]] or {})
-            for _k, _v in _o.items():
-                if _v not in (None, ''):
-                    _row[_k] = _v
-            rows[_idx[_s]] = _row
+            _touched = 0
+            for _i2 in _idx[_s]:
+                _row = dict(rows[_i2] or {})
+                for _k, _v in _o.items():
+                    if _v not in (None, ''):
+                        _row[_k] = _v
+                rows[_i2] = _row
+                _touched += 1
+            print('override applied to %d row(s): %s' % (_touched, _s), file=sys.stderr)
         else:
             _row = {'slot': 'section:' + str(_o.get('section') or 'misr'),
                     'slug': _s, 'authored': True}
             _row.update({k: v for k, v in _o.items() if v not in (None, '')})
             rows.append(_row)
-            _idx[_s] = len(rows) - 1
+            _idx[_s] = [len(rows) - 1]
         _n += 1
     if _n:
         print('overrides applied: %d' % _n, file=sys.stderr)
@@ -5672,6 +5676,23 @@ def main():
         body += R.p_band('c', _pending_c, gray=(_band % 2 == 0))
     _vid = next((i for i in shown if i['kind'] == 'video' and i.get('image')), None)
     write('index.html', R.page(R.SITE['agency'] + ' — أخبار بوقتها', R.SITE['desc'], '/', body, NOW, sections, '', org_jsonld()))
+    try:
+        _hp = open(os.path.join(DIST, 'index.html'), encoding='utf-8').read()
+        _h1 = _hp.find('<h1')
+        if _h1 < 0:
+            print('hero rendered: غير مقيس (no h1 in index.html)', file=sys.stderr)
+        else:
+            _a = _hp.rfind('<article', 0, _h1)
+            _end = _hp.find('</article>', _h1)
+            _seg = _hp[(_a if _a >= 0 else 0):(_end if _end > 0 else _h1 + 2000)]
+            _m = re.search(r'href="/news/([a-z0-9-]+)/"', _seg)
+            if not _m:
+                print('hero rendered: غير مقيس (no /news/ link in the lead article)', file=sys.stderr)
+            else:
+                print('hero rendered: slug=%s | img=%s | src=index.html'
+                      % (_m.group(1), 'yes' if '<img' in _seg else 'no'), file=sys.stderr)
+    except Exception as _exc:
+        print('hero rendered: غير مقيس (%r)' % (_exc,), file=sys.stderr)
     front_swap(front_seq, False)
 
     # عاجل
