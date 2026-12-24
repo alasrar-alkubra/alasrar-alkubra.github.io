@@ -3076,6 +3076,7 @@ PHOTO_RIGHTS = {}  # slug -> {'licence': ..., 'source': ...} يُملأ فقط �
 # لا يُخمَّن مسار من اسم السلاج. السجل الداخلي في content/photo-provenance.json.
 SOURCE_PHOTOS = {}
 SOURCE_CREDITS = {}
+SOURCE_CREDIT_URLS = {}
 PURGED_LOGOS = []
 
 
@@ -3182,6 +3183,9 @@ try:
             _cr = str((_v or {}).get('credit') or '').strip()
             if _cr:
                 SOURCE_CREDITS[str(_slug).strip()] = _cr
+            _cu = str((_v or {}).get('credit_url') or '').strip()
+            if _cu:
+                SOURCE_CREDIT_URLS[str(_slug).strip()] = _cu
     print('source photos: %d mapped' % len(SOURCE_PHOTOS), file=sys.stderr)
     print('image gate: no_image=%d slugs, excluded=%d (main 24/12 12:02)'
           % (len(NO_IMAGE_SLUGS), len(EXCLUDED_PHOTOS)), file=sys.stderr)
@@ -3318,7 +3322,7 @@ def apply_source_photos(seq):
         _cr = SOURCE_CREDITS.get((_it.get('slug') or '').strip())
         if _cr:
             _it['img_credit'] = _cr
-            _it['img_credit_url'] = ''
+            _it['img_credit_url'] = SOURCE_CREDIT_URLS.get((_it.get('slug') or '').strip()) or ''
         _cap = _PHOTO_CAPTIONS.get((_it.get('slug') or '').strip())
         _it['img_caption'] = _cap or ''
         _it['img_alt'] = (_cap or _it.get('headline') or '')
