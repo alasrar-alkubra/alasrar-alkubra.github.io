@@ -1,16 +1,24 @@
 {
- "version": 1,
- "generated_at": "2026-12-24T09:16:25+02:00",
+ "version": 2,
+ "generated_at": "2026-12-24T09:58:25+02:00",
  "coverage": {
   "from": "2026-12-24",
   "to": "2026-12-31",
   "timezone": "Africa/Cairo"
  },
+ "identity": {
+  "match_key": "match_id",
+  "team_key": [
+   "home_id",
+   "away_id"
+  ],
+  "note": "كل صف فيه match_id ومعرفات الفريقين؛ الدمج بالمعرف مش بالاسم. خريطة الأسماء في content/club-aliases.json."
+ },
  "sources": [
   {
    "name": "365scores",
    "url": "https://webws.365scores.com/web/games/allscores/",
-   "use": "الفرق والمواعيد بتوقيت القاهرة والجولة والحالة والنتيجة"
+   "use": "الفرق والمواعيد والجولة والحالة والنتيجة"
   },
   {
    "name": "365scores game details",
@@ -21,11 +29,10 @@
  "notes": [
   "كل المواعيد بتوقيت القاهرة.",
   "الملاعب من تفاصيل كل مباراة؛ كل المباريات لها ملعب معروف.",
-  "قنوات النقل غير معلنة من مصدر مقروء، فمافيش عمود قنوات في الجدول بدل 40 خانة فاضية.",
+  "قنوات النقل غير معلنة من مصدر مقروء، فمافيش عمود قنوات.",
   "المسابقات المغطاة: الدوري المصري، الدوري الإنجليزي، الدوري البرتغالي.",
   "مفيش مباريات لأبطال أفريقيا أو الكونفدرالية في النافذة، والدوريات الإسباني والألماني والإيطالي في عطلة شتوية.",
-  "اسم «منتخب السويس بتروجيت» نادٍ واحد (بتروجيت)، مش ناديين مدموجين — الاسم الرسمي عند الاتحاد المصري والموقع الرسمي للنادي، ومصدر الجدول بيكتبه «بتروجت».",
-  "كل اسم فريق اتراجع بالمطابقة التامة على قائمة الأندية؛ مفيش اسم مدموج أو مشبوه.",
+  "أسماء الأندية موحّدة على الرسمي، والاختلافات الإملائية مسجلة في content/club-aliases.json.",
   "yesterday_fill فيه نتايج 23 ديسمبر."
  ],
  "gaps": [
@@ -33,14 +40,20 @@
   "أي مباراة في مسابقة بره القايمة مش داخلة الملف.",
   "قمم الأسبوع: بيراميدز × الزمالك 27 ديسمبر 8 مساءً، والأهلي × الاتحاد السكندري 28 ديسمبر 8 مساءً."
  ],
- "dropped_rows": [],
+ "duplicate_audit": {
+  "checked": 43,
+  "duplicates": []
+ },
  "yesterday_fill": [
   {
+   "match_id": "m-4804818",
    "date": "2026-12-23",
    "time_cairo": "17:00",
    "competition": "الدوري المصري",
    "round": "الجولة 12",
+   "home_id": 8303,
    "home": "المصري",
+   "away_id": 8308,
    "away": "الجونة",
    "venue": " السويس",
    "status": "final",
@@ -48,11 +61,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4804819",
    "date": "2026-12-23",
    "time_cairo": "20:00",
    "competition": "الدوري المصري",
    "round": "الجولة 12",
+   "home_id": 8309,
    "home": "سموحة",
+   "away_id": 22143,
    "away": "بيراميدز",
    "venue": "ستاد برج العرب",
    "status": "final",
@@ -60,11 +76,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4804820",
    "date": "2026-12-23",
    "time_cairo": "20:00",
    "competition": "الدوري المصري",
    "round": "الجولة 12",
+   "home_id": 8201,
    "home": "الزمالك",
+   "away_id": 8306,
    "away": "طلائع الجيش",
    "venue": "ستاد هيئة قناة السويس",
    "status": "final",
@@ -74,11 +93,14 @@
  ],
  "matches": [
   {
+   "match_id": "m-4804821",
    "date": "2026-12-24",
    "time_cairo": "17:00",
    "competition": "الدوري المصري",
    "round": "الجولة 12",
+   "home_id": 8312,
    "home": "الاتحاد السكندري",
+   "away_id": 29732,
    "away": "زد",
    "venue": "استاد الإسكندرية",
    "status": "upcoming",
@@ -86,11 +108,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4804822",
    "date": "2026-12-24",
    "time_cairo": "20:00",
    "competition": "الدوري المصري",
    "round": "الجولة 12",
+   "home_id": 8302,
    "home": "منتخب السويس بتروجيت",
+   "away_id": 50877,
    "away": "مودرن سبورت",
    "venue": "استاد السويس الجديد",
    "status": "upcoming",
@@ -98,11 +123,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4804823",
    "date": "2026-12-24",
    "time_cairo": "20:00",
    "competition": "الدوري المصري",
    "round": "الجولة 12",
+   "home_id": 50882,
    "home": "سيراميكا كليوباترا",
+   "away_id": 8200,
    "away": "الأهلي",
    "venue": "استاد المقاولون العرب",
    "status": "upcoming",
@@ -110,11 +138,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4741941",
    "date": "2026-12-26",
    "time_cairo": "14:30",
    "competition": "الدوري الإنجليزي",
    "round": "الجولة 17",
+   "home_id": 109,
    "home": "أستون فيلا",
+   "away_id": 36,
    "away": "ليدز يونايتد",
    "venue": "فيلا بارك",
    "status": "upcoming",
@@ -122,11 +153,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4741932",
    "date": "2026-12-26",
    "time_cairo": "17:00",
    "competition": "الدوري الإنجليزي",
    "round": "الجولة 17",
+   "home_id": 114,
    "home": "توتنهام هوتسبر",
+   "away_id": 50,
    "away": "بورنموث",
    "venue": "ملعب توتنهام هوتسبير",
    "status": "upcoming",
@@ -134,11 +168,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4741935",
    "date": "2026-12-26",
    "time_cairo": "17:00",
    "competition": "الدوري الإنجليزي",
    "round": "الجولة 17",
+   "home_id": 9,
    "home": "إبسويتش تاون",
+   "away_id": 63,
    "away": "برينتفورد",
    "venue": "بورتمان رود",
    "status": "upcoming",
@@ -146,11 +183,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4741937",
    "date": "2026-12-26",
    "time_cairo": "17:00",
    "competition": "الدوري الإنجليزي",
    "round": "الجولة 17",
+   "home_id": 120,
    "home": "فولهام",
+   "away_id": 38,
    "away": "برايتون",
    "venue": "كرافن كوتيج",
    "status": "upcoming",
@@ -158,11 +198,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4741938",
    "date": "2026-12-26",
    "time_cairo": "17:00",
    "competition": "الدوري الإنجليزي",
    "round": "الجولة 17",
+   "home_id": 107,
    "home": "إيفرتون",
+   "away_id": 117,
    "away": "سندرلاند",
    "venue": "ملعب هيل ديكينسون",
    "status": "upcoming",
@@ -170,11 +213,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4741936",
    "date": "2026-12-26",
    "time_cairo": "19:30",
    "competition": "الدوري الإنجليزي",
    "round": "الجولة 17",
+   "home_id": 11,
    "home": "هال سيتي",
+   "away_id": 108,
    "away": "ليفربول",
    "venue": "إم كيه إم",
    "status": "upcoming",
@@ -182,11 +228,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4741933",
    "date": "2026-12-26",
    "time_cairo": "22:00",
    "competition": "الدوري الإنجليزي",
    "round": "الجولة 17",
+   "home_id": 116,
    "home": "نيوكاسل يونايتد",
+   "away_id": 110,
    "away": "مانشستر سيتي",
    "venue": "سانت جيمس بارك",
    "status": "upcoming",
@@ -194,11 +243,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4741940",
    "date": "2026-12-27",
    "time_cairo": "16:00",
    "competition": "الدوري الإنجليزي",
    "round": "الجولة 17",
+   "home_id": 24,
    "home": "كوفنتري سيتي",
+   "away_id": 106,
    "away": "تشيلسي",
    "venue": "Coventry Building Society Arena",
    "status": "upcoming",
@@ -206,11 +258,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4804932",
    "date": "2026-12-27",
    "time_cairo": "17:00",
    "competition": "الدوري المصري",
    "round": "الجولة 13",
+   "home_id": 8300,
    "home": "الشرقية إنبي",
+   "away_id": 50527,
    "away": "البنك الاهلي",
    "venue": "ستاد السلام",
    "status": "upcoming",
@@ -218,11 +273,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4757248",
    "date": "2026-12-27",
    "time_cairo": "17:30",
    "competition": "الدوري البرتغالي",
    "round": "الجولة 16",
+   "home_id": 935,
    "home": "سانتا كلارا",
+   "away_id": 67143,
    "away": "إستريلا دا أمادورا",
    "venue": "ملعب ساو ميغول",
    "status": "upcoming",
@@ -230,11 +288,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4741934",
    "date": "2026-12-27",
    "time_cairo": "18:30",
    "competition": "الدوري الإنجليزي",
    "round": "الجولة 17",
+   "home_id": 105,
    "home": "مانشستر يونايتد",
+   "away_id": 29,
    "away": "نوتنجهام فورست",
    "venue": "أولد ترافورد",
    "status": "upcoming",
@@ -242,11 +303,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4804928",
    "date": "2026-12-27",
    "time_cairo": "20:00",
    "competition": "الدوري المصري",
    "round": "الجولة 13",
+   "home_id": 22143,
    "home": "بيراميدز",
+   "away_id": 8201,
    "away": "الزمالك",
    "venue": "30 يونيو - الدفاع الجوي",
    "status": "upcoming",
@@ -254,11 +318,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4741939",
    "date": "2026-12-27",
    "time_cairo": "21:00",
    "competition": "الدوري الإنجليزي",
    "round": "الجولة 17",
+   "home_id": 10,
    "home": "كريستال بالاس",
+   "away_id": 104,
    "away": "أرسنال",
    "venue": "سيلهورست بارك",
    "status": "upcoming",
@@ -266,11 +333,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4804930",
    "date": "2026-12-28",
    "time_cairo": "17:00",
    "competition": "الدوري المصري",
    "round": "الجولة 13",
+   "home_id": 8310,
    "home": "المقاولون العرب",
+   "away_id": 19480,
    "away": "ابو قير للاسمدة",
    "venue": "استاد المقاولون العرب",
    "status": "upcoming",
@@ -278,11 +348,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4804933",
    "date": "2026-12-28",
    "time_cairo": "17:00",
    "competition": "الدوري المصري",
    "round": "الجولة 13",
+   "home_id": 8308,
    "home": "الجونة",
+   "away_id": 8610,
    "away": "غزل المحلة",
    "venue": "استاد خالد بشارة (الجونة)",
    "status": "upcoming",
@@ -290,11 +363,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4757244",
    "date": "2026-12-28",
    "time_cairo": "20:00",
    "competition": "الدوري البرتغالي",
    "round": "الجولة 16",
+   "home_id": 892,
    "home": "ماريتيمو",
+   "away_id": 895,
    "away": "سبورتينج براغا",
    "venue": "Estádio do Marítimo",
    "status": "upcoming",
@@ -302,11 +378,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4804924",
    "date": "2026-12-28",
    "time_cairo": "20:00",
    "competition": "الدوري المصري",
    "round": "الجولة 13",
+   "home_id": 8200,
    "home": "الأهلي",
+   "away_id": 8312,
    "away": "الاتحاد السكندري",
    "venue": "ستاد السلام",
    "status": "upcoming",
@@ -314,11 +393,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4804926",
    "date": "2026-12-28",
    "time_cairo": "20:00",
    "competition": "الدوري المصري",
    "round": "الجولة 13",
+   "home_id": 12252,
    "home": "القناة",
+   "away_id": 8302,
    "away": "منتخب السويس بتروجيت",
    "venue": "ستاد هيئة قناة السويس",
    "status": "upcoming",
@@ -326,11 +408,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4757242",
    "date": "2026-12-28",
    "time_cairo": "20:45",
    "competition": "الدوري البرتغالي",
    "round": "الجولة 16",
+   "home_id": 905,
    "home": "جيل فيسنتي بارسيلوش",
+   "away_id": 927,
    "away": "آروكا",
    "venue": "ملعب مدينة باركيلوس",
    "status": "upcoming",
@@ -338,11 +423,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4757246",
    "date": "2026-12-28",
    "time_cairo": "22:45",
    "competition": "الدوري البرتغالي",
    "round": "الجولة 16",
+   "home_id": 887,
    "home": "بورتو",
+   "away_id": 894,
    "away": "ناسيونال",
    "venue": "الدراجاو",
    "status": "upcoming",
@@ -350,11 +438,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4804925",
    "date": "2026-12-29",
    "time_cairo": "17:00",
    "competition": "الدوري المصري",
    "round": "الجولة 13",
+   "home_id": 8306,
    "home": "طلائع الجيش",
+   "away_id": 50882,
    "away": "سيراميكا كليوباترا",
    "venue": "جهاز الرياضة العسكري",
    "status": "upcoming",
@@ -362,11 +453,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4804927",
    "date": "2026-12-29",
    "time_cairo": "17:00",
    "competition": "الدوري المصري",
    "round": "الجولة 13",
+   "home_id": 8311,
    "home": "وادي دجلة",
+   "away_id": 12254,
    "away": "بترول اسيوط",
    "venue": "ستاد السلام",
    "status": "upcoming",
@@ -374,11 +468,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4804929",
    "date": "2026-12-29",
    "time_cairo": "20:00",
    "competition": "الدوري المصري",
    "round": "الجولة 13",
+   "home_id": 29732,
    "home": "زد",
+   "away_id": 8309,
    "away": "سموحة",
    "venue": "استاد المقاولون العرب",
    "status": "upcoming",
@@ -386,11 +483,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4804931",
    "date": "2026-12-29",
    "time_cairo": "20:00",
    "competition": "الدوري المصري",
    "round": "الجولة 13",
+   "home_id": 50877,
    "home": "مودرن سبورت",
+   "away_id": 8303,
    "away": "المصري",
    "venue": "استاد السويس الجديد",
    "status": "upcoming",
@@ -398,11 +498,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4757241",
    "date": "2026-12-29",
    "time_cairo": "20:45",
    "competition": "الدوري البرتغالي",
    "round": "الجولة 16",
+   "home_id": 6372,
    "home": "كازا بيا",
+   "away_id": 11172,
    "away": "فاماليكاو",
    "venue": "ملعب ريو مايور البلدي",
    "status": "upcoming",
@@ -410,11 +513,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4741922",
    "date": "2026-12-29",
    "time_cairo": "21:30",
    "competition": "الدوري الإنجليزي",
    "round": "الجولة 18",
+   "home_id": 114,
    "home": "توتنهام هوتسبر",
+   "away_id": 38,
    "away": "برايتون",
    "venue": "ملعب توتنهام هوتسبير",
    "status": "upcoming",
@@ -422,11 +528,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4741926",
    "date": "2026-12-29",
    "time_cairo": "21:30",
    "competition": "الدوري الإنجليزي",
    "round": "الجولة 18",
+   "home_id": 11,
    "home": "هال سيتي",
+   "away_id": 36,
    "away": "ليدز يونايتد",
    "venue": "إم كيه إم",
    "status": "upcoming",
@@ -434,11 +543,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4741928",
    "date": "2026-12-29",
    "time_cairo": "22:15",
    "competition": "الدوري الإنجليزي",
    "round": "الجولة 18",
+   "home_id": 107,
    "home": "إيفرتون",
+   "away_id": 110,
    "away": "مانشستر سيتي",
    "venue": "ملعب هيل ديكينسون",
    "status": "upcoming",
@@ -446,11 +558,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4757247",
    "date": "2026-12-29",
    "time_cairo": "22:45",
    "competition": "الدوري البرتغالي",
    "round": "الجولة 16",
+   "home_id": 888,
    "home": "بنفيكا",
+   "away_id": 890,
    "away": "سبورتنج لشبونة",
    "venue": "ملعب دا لوز",
    "status": "upcoming",
@@ -458,11 +573,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4741923",
    "date": "2026-12-30",
    "time_cairo": "21:30",
    "competition": "الدوري الإنجليزي",
    "round": "الجولة 18",
+   "home_id": 116,
    "home": "نيوكاسل يونايتد",
+   "away_id": 29,
    "away": "نوتنجهام فورست",
    "venue": "سانت جيمس بارك",
    "status": "upcoming",
@@ -470,11 +588,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4741924",
    "date": "2026-12-30",
    "time_cairo": "21:30",
    "competition": "الدوري الإنجليزي",
    "round": "الجولة 18",
+   "home_id": 105,
    "home": "مانشستر يونايتد",
+   "away_id": 117,
    "away": "سندرلاند",
    "venue": "أولد ترافورد",
    "status": "upcoming",
@@ -482,11 +603,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4741927",
    "date": "2026-12-30",
    "time_cairo": "21:30",
    "competition": "الدوري الإنجليزي",
    "round": "الجولة 18",
+   "home_id": 120,
    "home": "فولهام",
+   "away_id": 104,
    "away": "أرسنال",
    "venue": "كرافن كوتيج",
    "status": "upcoming",
@@ -494,11 +618,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4741929",
    "date": "2026-12-30",
    "time_cairo": "21:30",
    "competition": "الدوري الإنجليزي",
    "round": "الجولة 18",
+   "home_id": 10,
    "home": "كريستال بالاس",
+   "away_id": 50,
    "away": "بورنموث",
    "venue": "سيلهورست بارك",
    "status": "upcoming",
@@ -506,11 +633,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4741930",
    "date": "2026-12-30",
    "time_cairo": "21:30",
    "competition": "الدوري الإنجليزي",
    "round": "الجولة 18",
+   "home_id": 24,
    "home": "كوفنتري سيتي",
+   "away_id": 63,
    "away": "برينتفورد",
    "venue": "Coventry Building Society Arena",
    "status": "upcoming",
@@ -518,11 +648,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4741925",
    "date": "2026-12-30",
    "time_cairo": "22:15",
    "competition": "الدوري الإنجليزي",
    "round": "الجولة 18",
+   "home_id": 9,
    "home": "إبسويتش تاون",
+   "away_id": 106,
    "away": "تشيلسي",
    "venue": "بورتمان رود",
    "status": "upcoming",
@@ -530,11 +663,14 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4741931",
    "date": "2026-12-30",
    "time_cairo": "22:15",
    "competition": "الدوري الإنجليزي",
    "round": "الجولة 18",
+   "home_id": 109,
    "home": "أستون فيلا",
+   "away_id": 108,
    "away": "ليفربول",
    "venue": "فيلا بارك",
    "status": "upcoming",
@@ -542,26 +678,19 @@
    "source": "365scores"
   },
   {
+   "match_id": "m-4757243",
    "date": "2026-12-30",
    "time_cairo": "22:15",
    "competition": "الدوري البرتغالي",
    "round": "الجولة 16",
+   "home_id": 909,
    "home": "إشتوريل برايا",
+   "away_id": 53811,
    "away": "ألفيركا",
    "venue": "ملعب أنتونيو كويمبرا دا موتا",
    "status": "upcoming",
    "score": null,
    "source": "365scores"
   }
- ],
- "name_audit": {
-  "method": "كل اسم فريق اتطابق تام على قائمة الأندية في المسابقات الثلاث، واتفحص يدويًا أي اسم من 3 كلمات أو أكتر.",
-  "three_word_single_clubs": [
-   "منتخب السويس بتروجيت (نادٍ واحد)",
-   "إستريلا دا أمادورا (نادٍ برتغالي واحد)",
-   "ابو قير للاسمدة (نادٍ واحد)",
-   "جيل فيسنتي بارسيلوش (نادٍ برتغالي واحد)"
-  ],
-  "merged_or_unknown": []
- }
+ ]
 }
