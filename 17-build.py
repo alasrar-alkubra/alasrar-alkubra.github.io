@@ -6092,19 +6092,19 @@ def main():
                 _seg = _ch[_bi:_bi + 5]
                 if _bn == 0:
                     if len(_seg) > 1:
-                        _inner = ('<div class="pgrid pgrid--2">' + R.p_card(_seg[0]) + R.p_card(_seg[1]) + '</div>')
+                        _inner = ('<div class="pgrid pgrid--2">' + R.p_card(_seg[0], True) + R.p_card(_seg[1], True) + '</div>')
                     else:
-                        _inner = '<div class="pgrid pgrid--1">' + R.p_card(_seg[0]) + '</div>'
+                        _inner = '<div class="pgrid pgrid--1">' + R.p_card(_seg[0], True) + '</div>'
                     if len(_seg) > 2:
                         _inner += ('<div class="pgrid pgrid--3 pgrid--mt">'
-                                   + ''.join(R.p_item(x) for x in _seg[2:]) + '</div>')
+                                   + ''.join(R.p_item(x, True) for x in _seg[2:]) + '</div>')
                 elif len(_seg) >= 5:
-                    _inner = ('<div class="pgrid pgrid--2">' + R.p_card(_seg[0]) + R.p_card(_seg[1]) + '</div>'
+                    _inner = ('<div class="pgrid pgrid--2">' + R.p_card(_seg[0], True) + R.p_card(_seg[1], True) + '</div>'
                               + '<div class="pgrid pgrid--3 pgrid--mt">'
-                              + ''.join(R.p_item(x) for x in _seg[2:]) + '</div>')
+                              + ''.join(R.p_item(x, True) for x in _seg[2:]) + '</div>')
                 else:
                     _inner = ('<div class="pgrid pgrid--3">'
-                              + ''.join(R.p_item(x) for x in _seg) + '</div>')
+                              + ''.join(R.p_item(x, True) for x in _seg) + '</div>')
                 # أول باند في القسم بياخد كلاس (main 23/12 13:19): على الموبايل أول مادة
                 # تبقى صف بصورة ١٢٠×٦٨ جنب العنوان بدل الكارت الكبير.
                 _pcls = 'pblock pblock--lead' if _bn == 0 else 'pblock'
