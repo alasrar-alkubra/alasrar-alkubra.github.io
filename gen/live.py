@@ -772,7 +772,9 @@ def _fixture_rows(root):
             continue
         if str(m.get('status') or '').strip().lower() not in ('upcoming', 'scheduled', ''):
             continue
-        rows.append({'id': '', 'comp': m.get('competition') or 'ماتشات',
+        rows.append({'id': '', 'match_id': m.get('match_id') or m.get('fixture_id') or '',
+                     'home_id': m.get('home_id') or '', 'away_id': m.get('away_id') or '',
+                     'comp': m.get('competition') or 'ماتشات',
                      'round': m.get('round') or '', 'home': home, 'away': away,
                      'kickoff': '%sT%s:00+02:00' % (date, t[:5]),
                      'venue': m.get('venue') or '', 'channel': m.get('channel') or '',
@@ -844,19 +846,23 @@ def _norm_team(name):
     return re.sub(r'\s+', ' ', str(name or '').strip())
 
 
-def _team_aliases(root):
-    """alias إملائي متحقق للأندية (main 24/12 09:57): مصدران بيكتبوا نفس النادي
-    كتابتين، فالدمج بمطابقة نص فضفاضة كان بيطلّع الماتش مرتين على /live/."""
+def _club_aliases(root):
+    """الاسم آخر خيار في الدمج (main 24/12 10:01): content/club-aliases.json هو
+    المرجع الوحيد للاختلافات الإملائية — مفيش قاموس تاني مكتوب هنا."""
     if _ALIAS[0] is not None:
         return _ALIAS[0]
-    doc = load(os.path.join(root, 'content/team-aliases.json')) or {}
     out = {}
-    for canon, variants in (doc.get('teams') or {}).items():
-        c = _norm_team(canon)
-        for v in [canon] + list(variants or []):
+    doc = load(os.path.join(root, 'content/club-aliases.json')) or {}
+    for c in (doc.get('clubs') or []):
+        if not isinstance(c, dict):
+            continue
+        canon = _norm_team(c.get('canonical'))
+        if not canon:
+            continue
+        for v in [canon] + list(c.get('variants') or []):
             n = _norm_team(v)
             if n:
-                out[n] = c
+                out[n] = canon
     _ALIAS[0] = out
     return out
 
@@ -868,33 +874,39 @@ def _has_match_page(root, m):
     return os.path.exists(os.path.join(root, 'docs', 'match', mid, 'index.html'))
 
 
+def _fixture_key(root, m, alias):
+    """مُعرِّف الماتش: match_id، ثم home_id+away_id+اليوم، والاسم آخر خيار."""
+    mid = str(m.get('match_id') or m.get('fixture_id') or '').strip()
+    if mid:
+        return ('mid', mid)
+    hid = str(m.get('home_id') or '').strip()
+    aid = str(m.get('away_id') or '').strip()
+    ko = _dt(m.get('kickoff')) or _dt(m.get('date'))
+    day = ko.date().isoformat() if ko else ''
+    if hid and aid and day:
+        return ('ids', hid, aid, day)
+    h = _norm_team(m.get('home'))
+    a = _norm_team(m.get('away'))
+    return ('names', alias.get(h, h), alias.get(a, a), day)
+
+
 def _merge_fixtures(root, ms, now, days=7):
     """مواعيد ١٧→٢٤ (main 17:50): سحب fixtures.json تتجمع على مواعيد live.json بلا تكرار وبلا صفحات جديدة.
 
-    الدمج بمُعرِّف ثابت: (المستضيف، الضيف، اليوم) بعد alias إملائي متحقق —
-    مش بمطابقة نص حرفية، لأن نفس النادي بيتكتب كتابتين فيقع الماتش مرتين.
+    الدمج بمُعرِّف ثابت (main 24/12 10:01): match_id، ثم home_id+away_id+اليوم،
+    والاسم آخر خيار ومن club-aliases.json بس. نفس الماتش = كارت واحد.
     """
-    alias = _team_aliases(root)
-
-    def _key(m):
-        ko = _dt(m.get('kickoff'))
-        h = _norm_team(m.get('home'))
-        a = _norm_team(m.get('away'))
-        return (alias.get(h, h), alias.get(a, a),
-                ko.date().isoformat() if ko else '')
-
+    alias = _club_aliases(root)
     _n_dedup = [0]
     idx = {}
     for _i, _m in enumerate(ms):
-        _k = _key(_m)
-        if _k[2]:
-            idx.setdefault(_k, _i)
+        idx.setdefault(_fixture_key(root, _m, alias), _i)
     horizon = now.date() + datetime.timedelta(days=days)
     for m in _fixture_rows(root):
         ko = _dt(m.get('kickoff'))
         if not ko or ko.date() < now.date() or ko.date() > horizon:
             continue
-        key = _key(m)
+        key = _fixture_key(root, m, alias)
         _j = idx.get(key)
         if _j is not None:
             _kept = ms[_j]
@@ -902,12 +914,9 @@ def _merge_fixtures(root, ms, now, days=7):
             if _has_match_page(root, m) and not _has_match_page(root, _kept):
                 ms[_j] = m
                 _kept = m
-            if _norm_team(_kept.get('home')) != _norm_team(m.get('home')) or \
-                    _norm_team(_kept.get('away')) != _norm_team(m.get('away')):
-                # الكتابة مختلفة: ده اللي الـalias هو اللي لمّه، وبيبان بالاسم
-                print('fixture dedup: %s merged 2 sources (%s | %s)'
-                      % (str(_kept.get('id') or '-'), _kept.get('home'), m.get('home')), file=sys.stderr)
             _n_dedup[0] += 1
+            print('fixture dedup: %s merged 2 sources (%s | %s)'
+                  % (str(_kept.get('id') or '-'), _kept.get('home'), m.get('home')), file=sys.stderr)
             continue
         idx[key] = len(ms)
         ms.append(m)
