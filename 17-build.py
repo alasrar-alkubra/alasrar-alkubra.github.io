@@ -1460,30 +1460,48 @@ HERO_WINDOW_H = 24
 HERO_MAX_H = 48
 
 
+def _as_dt(v):
+    '''وقت من نص أو من datetime، أو None. النصوص بتيجي بأشكال مختلفة من المصادر.'''
+    if v is None:
+        return None
+    if isinstance(v, datetime.datetime):
+        return v
+    s = str(v).strip()
+    if not s:
+        return None
+    s = s.replace('Z', '+00:00').replace('z', '+00:00')
+    for cand in (s, s.replace(' ', 'T', 1)):
+        try:
+            return datetime.datetime.fromisoformat(cand)
+        except Exception:
+            pass
+    for fmt in ('%Y-%m-%dT%H:%M:%S%z', '%Y-%m-%d %H:%M:%S', '%Y-%m-%dT%H:%M', '%Y-%m-%d %H:%M'):
+        try:
+            return datetime.datetime.strptime(s, fmt)
+        except Exception:
+            pass
+    return None
+
+
 def _item_age_h(it):
-    '''عمر الخبر بالساعات من وقت نشره الحقيقي، أو None لو مفيش وقت.
+    '''عمر الخبر بالساعات من وقت نشره الحقيقي، أو None لو مفيش وقت مقروء.
 
     العمر بيتقاس من أول ظهور (first_seen) أو وقت النشر (published_at) — مش من
     it['dt']، لأن dt هو وقت الموجة وبيتجدّد مع كل سحب، فخبر عمره ٣ أيام كان
-    بيبان «حديث» ويرجع لوش الصفحة (main 24/12 01:02 و01:33).'''
-    _t = None
-    for _k in ('first_seen', 'published_at'):
-        _v = (it or {}).get(_k)
-        if not _v:
+    بيبان «حديث» ويرجع لوش الصفحة (main 24/12 01:02 و01:33).
+    الوقت غير المقروء بيرجع None، والترتيب بيعامله كأنه «لسه داخل» — مش كأنه
+    أقدم حاجة، وإلا خبر قديم واحد بوقت مقروء كان بيسبق كل الجديد (main 24/12 03:0x).'''
+    for _k in ('first_seen', 'published_at', 'dt'):
+        _t = _as_dt((it or {}).get(_k))
+        if _t is None:
             continue
-        try:
-            _t = datetime.datetime.fromisoformat(str(_v))
-            break
-        except Exception:
-            _t = None
-    if _t is None:
-        _t = (it or {}).get('dt')
-    try:
         if getattr(_t, 'tzinfo', None) is None:
             _t = _t.replace(tzinfo=D.TZ)
-        return (NOW - _t).total_seconds() / 3600.0
-    except Exception:
-        return None
+        try:
+            return (NOW - _t).total_seconds() / 3600.0
+        except Exception:
+            return None
+    return None
 
 
 def _src_photo_ok(it):
