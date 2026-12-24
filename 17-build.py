@@ -7059,6 +7059,17 @@ def main():
     sm = ''.join(f'<url><loc>{BASE}{p}</loc><lastmod>{_lastmod(d)}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>'
                  for p, d, c, pr in urls)
     write('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
+    # سايت ماب مقصوص (main 24/12 11:28): جوجل بيقول على الكبير (٢٣٤٦ رابط) «تعذّر جلب
+    # الملف» و«آخر قراءة فاضي». بنجرب نفس المحتوى بآخر ٥٠٠ رابط: لو الصغير اتقرا،
+    # المشكلة في الحجم مش في الوصول. أي فشل هنا مايوقفش البناء.
+    try:
+        _recent = sorted(urls, key=lambda x: str(x[1] or ''), reverse=True)[:500]
+        _rsm = ''.join(f'<url><loc>{BASE}{p}</loc><lastmod>{_lastmod(d)}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>'
+                       for p, d, c, pr in _recent)
+        write('sitemap-recent.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{_rsm}</urlset>')
+        print('sitemap: recent %d url(s) (cap 500) at /sitemap-recent.xml' % len(_recent), file=sys.stderr)
+    except Exception as _rex2:
+        print('sitemap: recent failed (%r) - the main sitemap is unaffected' % (_rex2,), file=sys.stderr)
     # سايت ماب أخبار (main 24/12 10:17): آخر ٤٨ ساعة بس بوسوم news:news — ده اللي
     # بيخلي جوجل يقرا الأخبار طازة بدل ما يستنى يزحف كل الصفحات. أي فشل هنا مايوقفش
     # البناء: السايت ماب القديم بيفضل شغال.
@@ -7105,7 +7116,7 @@ def main():
         print('sitemap: news %d url(s) in the last 48h (cap 1000)' % len(_ns), file=sys.stderr)
     except Exception as _nsexc:
         print('sitemap: news failed (%r) - the main sitemap is unaffected' % (_nsexc,), file=sys.stderr)
-    write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /wire-state.json\nDisallow: /wire-version.json\nDisallow: /assets/search-index.json\n\nSitemap: {BASE}/sitemap.xml\nSitemap: {BASE}/news-sitemap.xml\n')
+    write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /wire-state.json\nDisallow: /wire-version.json\nDisallow: /assets/search-index.json\n\nSitemap: {BASE}/sitemap.xml\nSitemap: {BASE}/news-sitemap.xml\nSitemap: {BASE}/sitemap-recent.xml\n')
     # توثيق Search Console لـpages.dev (main 18/12 01:40): ملف تحقق في الجذر
     write('googlef9f3ecbd3e398a5f.html', 'google-site-verification: googlef9f3ecbd3e398a5f.html\n')
     # حالة طوابير التثبيت: حِمل فشل ثلاث تشغيلات يظهر في التقرير كسطر واضح (قرار المالك 16/12)
