@@ -292,6 +292,14 @@ jobs:
         run: |
           set -o pipefail
           python3 tools/ban_old_fallbacks.py docs 2>&1 | tee -a /tmp/build.out || { echo 'fallback guard: FAILED'; exit 1; }
+      - name: One library photo per home page
+        # main 24/12 23:16 (القاعدة ٣): صورة المكتبة مرة واحدة على الرئيسية. حارس البدائل
+        # فوق بيبدّل صور من برّه الجدول، وده بيعمل مكرر جديد بعد تمريرة build.py — فالسطر
+        # ده بعد الحارس، والمكرر بياخد بديل تاني من نفس قسمه مش بيتشال (الكارت مايفضاش).
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python3 tools/front_photos.py 2>&1 | tee -a /tmp/build.out
       - name: One numeral system in page text (Arabic-Indic)
         # التحويل في build.py بيتم قبل ما كلام الديسك يترّكب، فالعنوان الظاهر كان بيرجع
         # أرقام غربية. الخطوة دي على HTML النهائي: نص ظاهر بس (main 19/12 16:31).
