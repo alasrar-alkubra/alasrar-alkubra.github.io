@@ -74,13 +74,6 @@ def _report_front_photos():
         pass
 
 
-try:
-    import atexit as _atexit
-    _atexit.register(_report_front_photos)
-except Exception:
-    pass
-
-
 class _Used(object):
     """صور مستخدمة على الصفحة: ممنوع نفس الصورة على كارتين لخبرين مختلفين."""
 
@@ -697,7 +690,35 @@ def _clean_fallbacks(h):
     h = re.sub(r'/assets/fallback/([^"\'\s>]+)', _rep, h)
     h = re.sub(r'(<img\b[^>]*?src="/assets/fallback/[^"]*"[^>]*?)alt="[^"]*"',
                r'\1alt="صورة تعبيرية"', h)
-    return h
+    return _dedupe_fallbacks(h)
+
+
+def _dedupe_fallbacks(h):
+    """صورة المكتبة مرة واحدة في الصفحة (main 24/12 23:16، القاعدة ٣).
+    تمريرة dup في build.py بتمسح المكرر المتتالي بس، والمكرر اللي بعيد كان بيفضل.
+    هنا المكرر بياخد بديل تاني من نفس قسمه — مش بيتشال، عشان الكارت مايفضاش."""
+    used = set()
+    by_name = {}
+    for _sec, _names in SECTION_PHOTO.items():
+        for _n in _names:
+            by_name.setdefault(_n, []).append(_sec)
+
+    def _rep2(m):
+        name = m.group(1)
+        if name not in used:
+            used.add(name)
+            return m.group(0)
+        cands = []
+        for _sec in by_name.get(name, []):
+            cands.extend(SECTION_PHOTO[_sec])
+        cands.extend(GENERIC)
+        for c in cands:
+            if c not in used:
+                used.add(c)
+                return '/assets/fallback/' + c
+        return m.group(0)          # المكتبة كلها مستخدمة: ما نلمسش حاجة
+
+    return re.sub(r'/assets/fallback/([^"\'\s>]+)', _rep2, h)
 
 
 def _fallback_pool():
