@@ -6282,6 +6282,12 @@ def main():
                 _before_pages.add(_d)
 
     # صفحات المواد
+    # عدّاد الإسقاط (main 24/12 16:05): الصفوف اللي الواير جابها والديسك ماكتبهاش
+    # كانت بتتشال في صمت، والرقم كان بيختفي — فالتغطية كانت بتبان ١٠٠٪ وهي ٧٣٪.
+    _NO_PAGE_ROWS = []
+    # الأرشيف (older) مش داخل العدّاد: هو صفوف قديمة ليها صفحاتها بالفعل أو اتسقطت
+    # زمان. الرقم اللي يهم هو صفوف الواير الحالية اللي خرجت من غير صفحة.
+    _POOL_IDS = set(id(_x) for _x in items)
     for it in items + older:
         apply_source_photos([it])
         _tpl_old = _TPL_WAS.get(str(it.get('slug') or ''), None)
@@ -6294,6 +6300,8 @@ def main():
         if (EDITORIAL_ONLY and not it.get('edited') and it.get('kind') != 'video'
                 and (it.get('slug') or '') not in PUBLISHED_SLUGS and not _tpl_stale):
             # خبر لم نكتبه: لا صفحة له على الموقع إطلاقًا، فلا رابط يفتحه قارئ.
+            if id(it) in _POOL_IDS:
+                _NO_PAGE_ROWS.append({'slug': it.get('slug'), 'section': it.get('section')})
             # الفيديو استثناء: مادة من إنتاج الوكالة، وصفحتها مشغّل ومصدرها قناتنا.
             continue
         # مواد متعلقة بالأقرب زمنيًا (main 24/12 10:22): الأول كان بياخد أول ٣ في
@@ -6469,6 +6477,26 @@ def main():
         WRITTEN_ITEMS.append(it)
         if _tpl_stale:
             _TPL_DONE.add(it['slug'])
+
+    # سطر الإسقاط (main 24/12 16:05): الرقم لازم يبان كل بناء، مش يختفي.
+    try:
+        _secs = {}
+        if True:
+            for _r in _NO_PAGE_ROWS:
+                _s = _r.get('section') or '?'
+                _secs[_s] = _secs.get(_s, 0) + 1
+            print('wire no page: %d row(s) - the desk did not write them; by section: %s'
+                  % (len(_NO_PAGE_ROWS), ', '.join('%s %d' % (k, v) for k, v in
+                                          sorted(_secs.items(), key=lambda kv: -kv[1]))), file=sys.stderr)
+            print('editorial only: on - a wire row without a desk write gets no page', file=sys.stderr)
+            state['wire_no_page'] = len(_NO_PAGE_ROWS)
+            state['wire_no_page_by_section'] = _secs
+            state['wire_no_page_rows'] = _NO_PAGE_ROWS
+            state['unpublished_all'] = ([{'slug': _s, 'reason': 'excluded'} for _s in sorted(UNPUBLISH)]
+                                        + [{'slug': _r.get('slug'), 'section': _r.get('section'),
+                                            'reason': 'not written by desk'} for _r in _NO_PAGE_ROWS])
+    except Exception as _np_exc:
+        print('wire no page: counter failed (%s)' % str(_np_exc)[:80], file=sys.stderr)
 
     # سطر إثبات حالة الطبعة (main 23/12 06:05): الطبعة بتتحسب قديمة بعد 20 دقيقة،
     # فأي تأخير في الطابور بيقتلها قبل ما تتطبق. السطر ده بيطلع الحالة والعدد والعمر
