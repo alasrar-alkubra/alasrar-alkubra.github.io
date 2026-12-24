@@ -704,27 +704,24 @@ finally:
     # Search Console، فمسار جديد بيكسر الحلقة. /sitemap.xml نفسه مايتغيّرش.
     _BASE = 'https://alasrar-alkubra.github.io'
     if _os.path.isdir('docs'):
-        with open(_os.path.join('docs', 'sitemap_index.xml'), 'w', encoding='utf-8') as _f:
-            _f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
-                     '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                     '  <sitemap>\n'
-                     '    <loc>' + _BASE + '/sitemap.xml</loc>\n'
-                     '  </sitemap>\n'
-                     '</sitemapindex>\n')
-        _r = _os.path.join('docs', 'robots.txt')
-        if _os.path.exists(_r):
-            _t = open(_r, encoding='utf-8').read()
-            # سطر خريطة واحد بس في robots (main 20/12 18:03): الإعلان عن خريطتين مع بعض
-            # بيلخبط Search Console. بنستبدل سطر /sitemap.xml بسطر الـindex — الملفين
-            # الاتنين بيفضلوا موجودين ومخدومين، بس اللي بيتعلن واحد.
-            # خريطة واحدة بس في robots (main 21/12 10:33): سايت ماب واحد كبير
-            # (/sitemap.xml، ١٦٢٣ رابط) — الإعلان عن فهرس خرائط مع خريطة بيلخبط
-            # Search Console وبيخليها «تعذّر الجلب». الفهرس يفضل مخدوم لكن مش معلن.
-            _want = 'Sitemap: ' + _BASE + '/sitemap.xml'
-            _idx = 'Sitemap: ' + _BASE + '/sitemap_index.xml'
-            if _want not in _t:
-                _t = _t.replace(_idx, _want)
-                open(_r, 'w', encoding='utf-8').write(_t)
+        # main 24/12 19:17: الفهرس يشاور على التلاتة، وrobots بيعرضه أول سطر.
+        # 17-build.py بيكتب الاتنين؛ اللي هنا احتياطي بس لو ما اتكتبوش (الملف
+        # القديم كان index لخريطة واحدة، فبقى فاشل زي ما كان).
+        _ixp = _os.path.join('docs', 'sitemap_index.xml')
+        try:
+            _have = open(_ixp, encoding='utf-8').read()
+        except Exception:
+            _have = ''
+        if 'news-sitemap.xml' not in _have:
+            _parts = []
+            for _f7 in ('sitemap.xml', 'news-sitemap.xml', 'sitemap-recent.xml'):
+                if _os.path.exists(_os.path.join('docs', _f7)):
+                    _parts.append('  <sitemap>\n    <loc>%s/%s</loc>\n  </sitemap>\n' % (_BASE, _f7))
+            with open(_ixp, 'w', encoding='utf-8') as _f:
+                _f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
+                         '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                         + ''.join(_parts) + '</sitemapindex>\n')
+        # robots.txt بيتكتب في 17-build.py بترتيب: الفهرس أول سطر (main 24/12 19:17).
     # بوابة الصور (main 19/12 03:50): ممنوع أي صفحة تتنشر بمسار صورة مش موجود.
     try:
         import re as _re4, json as _j4, os as _o4
