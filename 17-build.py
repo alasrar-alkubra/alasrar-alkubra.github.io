@@ -473,7 +473,8 @@ def wait_for_older_harvest():
     except Exception:
         return
     url = 'https://api.github.com/repos/%s/actions/runs?status=in_progress&per_page=50' % repo
-    for _ in range(32):
+    # main 24/12 17:59: ٦٠ ثانية كفاية. النوم ٨ دقايق مستني تشغيل أقدم = الموقع بيقف مستني نفسه.
+    for _ in range(4):
         try:
             req = _u.Request(url, headers={'Authorization': 'Bearer ' + tok,
                                            'Accept': 'application/vnd.github+json', 'User-Agent': 'alasrar-wire'})
@@ -486,6 +487,25 @@ def wait_for_older_harvest():
             return
         print('waiting for older refresh run(s):', older, file=sys.stderr)
         time.sleep(15)
+    print('build: older run still live after 60s - going ahead', file=sys.stderr)
+
+def _run_queue_seconds():
+    """دقايق الطابور: من إنشاء التشغيل لحد ما الـjob بدأ. الوقت ده بيتحسب هنا
+    لأن البناء نفسه مش حاسس بيه (main 24/12 17:59)."""
+    import urllib.request as _u
+    rid = os.environ.get('GITHUB_RUN_ID'); repo = os.environ.get('GITHUB_REPOSITORY'); tok = os.environ.get('GITHUB_TOKEN')
+    if not (rid and repo and tok):
+        return 0.0
+    try:
+        req = _u.Request('https://api.github.com/repos/%s/actions/runs/%s' % (repo, rid),
+                         headers={'Authorization': 'Bearer ' + tok,
+                                  'Accept': 'application/vnd.github+json', 'User-Agent': 'alasrar-wire'})
+        d = json.loads(_u.urlopen(req, timeout=15).read().decode('utf-8'))
+        c = datetime.datetime.fromisoformat(str(d['created_at']).replace('Z', '+00:00'))
+        st = datetime.datetime.fromisoformat(str(d.get('run_started_at') or d['created_at']).replace('Z', '+00:00'))
+        return max(0.0, (st - c).total_seconds())
+    except Exception:
+        return 0.0
 
 def _fetch_feed(url):
     """قراءة خلاصة واحدة بمهلة قصيرة. تُعيد (entries, err)."""
@@ -512,7 +532,9 @@ def _fetch_feed(url):
 
 
 def live_wire(now):
+    _tw = time.time()
     wait_for_older_harvest()
+    _PH['wait'] = time.time() - _tw
     """يسحب المصادر العامة بنفسه: لا يعتمد على أي ملف محلي."""
     items, seen = [], set()
     contrib = {}
@@ -521,6 +543,7 @@ def live_wire(now):
     plan = SEC_FEEDS + [(u, n, None) for u, n in FEEDS]
     # كل المصادر في تشغيل واحد، بالتوازي: مصدر بطيء لا يمنع قراءة غيره
     fetched = {}
+    _tf = time.time()
     with ThreadPoolExecutor(max_workers=FEED_WORKERS) as ex:
         futs = {ex.submit(_fetch_feed, u): i for i, (u, _n, _f) in enumerate(plan)}
         for fut in as_completed(futs):
@@ -529,6 +552,7 @@ def live_wire(now):
                 fetched[i] = fut.result()
             except Exception as exc:
                 fetched[i] = (None, str(exc))
+    _PH['feeds'] = time.time() - _tf
     started = time.time()
     for i, (url, name, force) in enumerate(plan):
         if time.time() - started > WIRE_BUDGET:
@@ -3854,6 +3878,9 @@ def _ev_dup(a, b):
     inter = len(wa & wb)
     return inter >= 3 and inter / float(min(len(wa), len(wb))) >= 0.6
 
+
+_BUILD_T0 = time.time()
+_PH = {'wait': 0.0, 'feeds': 0.0}
 
 # ---- تكرار بالمضمون: نفس الواقعة = صف واحد (main 20/12 12:38) ----
 # العنوان بيتغير بين المصادر («٩ قتلى في غارات» / «مقتل ٤ فلسطينيين بقصف»)، فتطابق الكلمات
@@ -7723,6 +7750,14 @@ def main():
                                            'items': len(items),
                                            'newest': _newest_iso},
                                           ensure_ascii=False))
+    # زمن البناء (main 24/12 17:54): الوعد إن الخبر ينزل في ٥–٨ دقايق، فلازم الرقم
+    # يبان كل بناء بدل ما يفضل انطباع. البداية من أول سطر في الملف.
+    try:
+        print('build duration: %.1fs (queue=%.0fs wait=%.1fs feeds=%.1fs rest=%.1fs)' % (
+            time.time() - _BUILD_T0, _run_queue_seconds(), _PH['wait'], _PH['feeds'],
+            max(0.0, time.time() - _BUILD_T0 - _PH['wait'] - _PH['feeds'])), file=sys.stderr)
+    except Exception:
+        pass
     print(json.dumps({'items': len(items), 'sections': counts, 'pages': len(items) + len(sections) + 6,
                       'base': BASE, 'built': NOW.isoformat(), 'hash': digest, 'last_change': iso(last_change)}, ensure_ascii=False))
 
