@@ -540,7 +540,7 @@ jobs:
               _out = []
           _want = ('hero diag', 'hero cand', 'hero rendered', 'videos:', 'onerror:', 'retract:', 'photos:', 'live results:', 'fixtures', 'fixture dedup', 'wire recent:', 'WIRE STALE:', 'wire feed stale:',
                    'modified:', 'tpl:', 'frame guard:', 'photo guard:', 'credit guard:', 'sitemap:',
-                   'fallback guard:', 'payload:', 'index:', 'archive',
+                   'fallback guard:', 'payload:', 'index:', 'archive', 'edition file skipped (stale):', 'edition: skipped part',
                    'egyptian frames', 'photo restore:', 'edition:')
           _keep = [_l.strip() for _l in _out if _l.strip().startswith(_want)]
           # credit guard فوق الملف (main 22/12 18:49): صورة منافس منشورة مش سطر في النص،
@@ -556,7 +556,7 @@ jobs:
           if _fail:
               _head.append('last build failure: %s' % _fail[-1][:220])
           _notes = _head + [
-                    'edition files: content/*-editorial-new.json only (content/ed/ is archive), and slot must be section:<name> — content/ed/*.json never merges (main 24/12 08:13)',
+                    'edition files: content/editorial.json plus EVERY content/ed/*.json part, merged in generated_at order; a part older than 24h is skipped — content/ed/ is not an archive (main 24/12 10:52)',
                     'rule: read EVERY row of a slug in editorial_not_applied before judging it — rejected and no_effect are different causes, and a slug can carry both (main 24/12 09:52)'] + _cred + _hero + _rest[-40:]
           with open('content/build-notes.txt', 'w', encoding='utf-8') as fh:
               fh.write('\n'.join(_notes) + '\n')
