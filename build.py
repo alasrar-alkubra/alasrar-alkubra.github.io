@@ -1407,5 +1407,18 @@ try:
                     pass
     _sys.stderr.write('dup image pass: %d repeated image(s) removed, %d card(s) became text-only\n'
                       % (_cnt7['n'], _cnt7['cards']))
+    # main 24/12 23:16 (القاعدة ٣): صورة المكتبة مرة واحدة على الرئيسية. التمريرة اللي
+    # فوق بتشيل المكرر المتتالي بس؛ المكرر البعيد بياخد بديل تاني من نفس قسمه — مش
+    # بيتشال، عشان الكارت مايفضاش.
+    try:
+        _p7d = _os7.path.join('docs', 'index.html')
+        _t7d0 = open(_p7d, encoding='utf-8').read()
+        _t7d = _F._dedupe_fallbacks(_t7d0)
+        if _t7d != _t7d0:
+            open(_p7d, 'w', encoding='utf-8').write(_t7d)
+        _sys.stderr.write('front dup dedupe: %d library photo(s) swapped for another from the same section\n'
+                          % (len(_re7.findall(r'/assets/fallback/', _t7d0)) - len(set(_re7.findall(r'/assets/fallback/([^"\'\s>]+)', _t7d0)))))
+    except Exception as _e7d:
+        _sys.stderr.write('front dup dedupe skipped: %r\n' % (_e7d,))
 except Exception as _e7:
     _sys.stderr.write('dup image pass skipped: %r\n' % (_e7,))
