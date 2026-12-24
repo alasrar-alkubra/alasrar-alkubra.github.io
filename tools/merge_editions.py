@@ -6,7 +6,7 @@
 - لا يُحذف إلا ملف دخلت صفوفه في الطبعة فعلًا.
 - ترتيب الدمج بزمن التوليد ثم باسم الملف: الأحدث يحل محل الأقدم في الخانة نفسها.
 """
-import glob, json, os, sys
+import datetime, glob, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONTENT = os.path.join(ROOT, 'content')
@@ -21,6 +21,33 @@ def read_edition(path):
         raise ValueError('no entries')
     gen = str(d.get('generated_at') or '') if isinstance(d, dict) else ''
     return entries, gen
+
+
+def _prev_rows():
+    try:
+        d = json.load(open(EDIT, encoding='utf-8'))
+        rows = d.get('entries') or d.get('rows') or []
+        return {str(x.get('slug') or ''): x for x in rows if isinstance(x, dict)}
+    except Exception:
+        return {}
+
+
+def _wire_pub():
+    for p in (os.path.join(ROOT, 'docs', 'wire-state.json'),
+              os.path.join(CONTENT, 'wire-state.json'),
+              os.path.join(CONTENT, 'wire-state-full.json')):
+        try:
+            d = json.load(open(p, encoding='utf-8'))
+        except Exception:
+            continue
+        out = {}
+        for row in (d.get('wire') or []):
+            slug = str(row.get('slug') or '').strip()
+            if slug and row.get('published_at'):
+                out[slug] = row.get('published_at')
+        if out:
+            return out
+    return {}
 
 
 def main():
@@ -63,6 +90,24 @@ def main():
             gens.append(gen)
         print('queued %s (%d entries)' % (name, len(entries)))
 
+    _prev = _prev_rows()
+    _pub = _wire_pub()
+    _now = datetime.datetime.now().astimezone().isoformat(timespec='seconds')
+    _known = _unknown = 0
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        slug = str(row.get('slug') or '').strip()
+        old = _prev.get(slug) or {}
+        if not row.get('first_seen'):
+            row['first_seen'] = old.get('first_seen') or _now
+        if not row.get('source_published_at'):
+            row['source_published_at'] = old.get('source_published_at') or _pub.get(slug) or None
+        if row.get('source_published_at'):
+            _known += 1
+        else:
+            _unknown += 1
+    print('stamp: %d row(s) with source time, %d unknown' % (_known, _unknown))
     out = {'generated_at': max(gens) if gens else '', 'entries': rows}
     tmp = EDIT + '.tmp'
     json.dump(out, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
