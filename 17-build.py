@@ -1729,7 +1729,44 @@ def _merge_edition_parts(raw):
             if (_cur is not None and not (e.get('body') or [])
                     and (_cur.get('body') or []) and _cur.get('authored')):
                 continue
+            e['_pgen'] = pgen
             base[_key] = e
+    # الأحدث يكسب لكل سلَغ (main 24/12 15:20): الخبر الواحد بيبقى له صفّان في خانتين
+    # (front + section:x)، والاتنين بيتطبّقوا على الصفحة، والأقدم بيغطي على الأحدث حسب
+    # ترتيب التطبيق. التحديث كان بيضيع بصمت. الحل: نصّ أحدث صف بيتكتب على كل صفوف
+    # السلَغ، والخانة تفضل زي ما هي (التثبيت مايتلمسش).
+    try:
+        _newest = {}
+        for _k, _e in base.items():
+            _sl = str(_e.get('slug') or '')
+            if not _sl or not (_e.get('body') or []):
+                continue
+            _g = str(_e.get('_pgen') or '')
+            if _sl not in _newest or _g > _newest[_sl][0]:
+                _newest[_sl] = (_g, _e)
+        _conf = 0
+        for _k, _e in base.items():
+            _sl = str(_e.get('slug') or '')
+            _hit = _newest.get(_sl)
+            if not _hit or _hit[1] is _e:
+                continue
+            _src = _hit[1]
+            _moved = []
+            for _f in ('headline', 'standfirst', 'body', 'authored',
+                       'source_published_at', 'source_url'):
+                if _src.get(_f) and _src.get(_f) != _e.get(_f):
+                    _e[_f] = _src.get(_f)
+                    _moved.append(_f)
+            if _moved:
+                _conf += 1
+                print('row conflict: %s | slot %s row (%s) took the newer text (%s): %s'
+                      % (_sl, _e.get('slot'), _e.get('_pgen'), _hit[0], ','.join(_moved)),
+                      file=sys.stderr)
+        ED_DUP['conflicts'] = _conf
+        if _conf:
+            print('row conflicts resolved: %d' % _conf, file=sys.stderr)
+    except Exception as _rce:
+        print('row conflict guard failed: %r' % (_rce,), file=sys.stderr)
     # الأخبار اللي ليها صفوف في أكتر من خانة (main 23/12 06:26): مفتاحين لخبر واحد
     # بيفضلوا في الدمج واللي بيتطبق آخر بيكسب. رقم بس، من غير أي تغيير في الدمج.
     try:
