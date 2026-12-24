@@ -703,6 +703,14 @@ def _dedupe_fallbacks(h):
         for _n in _names:
             by_name.setdefault(_n, []).append(_sec)
 
+    # كل المكتبة بدائل محتملة، بترتيب: قسم الصورة نفسها، بعدين بقية الأقسام، بعدين
+    # العام (main 25/12 00:22: قسم واحد مش كفاية — البدائل بتخلص والمكرر بيفضل).
+    _all_names = []
+    for _names in SECTION_PHOTO.values():
+        for _n in _names:
+            if _n not in _all_names:
+                _all_names.append(_n)
+
     def _rep2(m):
         name = m.group(1)
         if name not in used:
@@ -711,6 +719,7 @@ def _dedupe_fallbacks(h):
         cands = []
         for _sec in by_name.get(name, []):
             cands.extend(SECTION_PHOTO[_sec])
+        cands.extend(_all_names)
         cands.extend(GENERIC)
         for c in cands:
             if c not in used:
