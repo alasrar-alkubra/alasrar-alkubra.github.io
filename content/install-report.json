@@ -2,15 +2,16 @@
  "applied": [],
  "failed": [
   {
-   "payload": "fix2-2026-12-24-0733.json",
-   "error": "older payload refused for: assets/news/dwlar-an-kl-tfl-khta-mn-adara-trmb-llraaya-alaaelya-almnzlya-2806.jpg, assets/news/alhkwma-alymnya-tzwd-skan-taz-almhasra-bkhdma-starlynk-mjana-8fa9.jpg, assets/",
-   "fails": 3,
-   "stale": true
+   "payload": "fix2b-2026-12-24-0743.json",
+   "error": "older payload refused for: assets/news/dwlar-an-kl-tfl-khta-mn-adara-trmb-llraaya-alaaelya-almnzlya-2806.jpg",
+   "fails": 1,
+   "stale": false
   }
  ],
  "pruned": [],
  "pending_after": [
   "fix2-2026-12-24-0733.json",
+  "fix2b-2026-12-24-0743.json",
   "today4-1-2026-12-21.json",
   "today4r-5-2026-12-21.json"
  ],
