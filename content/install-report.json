@@ -1,16 +1,41 @@
 {
- "applied": [],
+ "applied": [
+  {
+   "payload": "fix2-2026-12-24-0733.json",
+   "files": [
+    "assets/news/dwlar-an-kl-tfl-khta-mn-adara-trmb-llraaya-alaaelya-almnzlya-2806.jpg",
+    "assets/news/alhkwma-alymnya-tzwd-skan-taz-almhasra-bkhdma-starlynk-mjana-8fa9.jpg",
+    "assets/news/zlzal-bqwa-5-6-drja-ydrb-mqataa-qansw-shmal-ghrby-alsyn-a134.jpg"
+   ],
+   "already": [],
+   "frames": 0
+  },
+  {
+   "payload": "fix2b-2026-12-24-0743.json",
+   "files": [
+    "assets/news/dwlar-an-kl-tfl-khta-mn-adara-trmb-llraaya-alaaelya-almnzlya-2806.jpg"
+   ],
+   "already": [],
+   "frames": 0
+  },
+  {
+   "payload": "fix2c-2026-12-24-0757.json",
+   "files": [],
+   "already": [
+    "assets/news/dwlar-an-kl-tfl-khta-mn-adara-trmb-llraaya-alaaelya-almnzlya-2806.jpg",
+    "assets/news/alhkwma-alymnya-tzwd-skan-taz-almhasra-bkhdma-starlynk-mjana-8fa9.jpg",
+    "assets/news/zlzal-bqwa-5-6-drja-ydrb-mqataa-qansw-shmal-ghrby-alsyn-a134.jpg"
+   ],
+   "frames": 0
+  }
+ ],
  "failed": [],
  "pruned": [],
  "pending_after": [
-  "fix2-2026-12-24-0733.json",
-  "fix2b-2026-12-24-0743.json",
   "today4-1-2026-12-21.json",
   "today4r-5-2026-12-21.json"
  ],
  "stale": [
-  "fix2-2026-12-24-0733.json",
-  "fix2b-2026-12-24-0743.json",
   "neutral-art-cinema.part1.json",
   "neutral-art-cinema.part2.json",
   "neutral-art-curtain.part1.json",
