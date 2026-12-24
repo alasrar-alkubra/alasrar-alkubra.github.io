@@ -253,6 +253,10 @@ jobs:
         run: python3 -m pip install --quiet --disable-pip-version-check pillow || echo 'pillow install failed; the logo check will log SKIPPED'
       - name: Build the wire from live sources
         timeout-minutes: 15
+        # main 24/12 18:28: من غير التوكن، قراءة تشغيلنا من الـAPI بترجع صفر، فسطر
+        # `queue=` كان بيقول 0s دايمًا و`wait_for_older_harvest` ما كانتش بتشتغل خالص.
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -o pipefail
           # سطر حالة الأرشيف (main 22/12 18:07): الأرشيف شبكة أمان الاسترجاع، وسكوته
