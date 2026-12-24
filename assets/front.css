@@ -266,3 +266,11 @@ body:has(.f2) .liveband { display: none !important; }
 .f2-six li.f2-six-i--typo[data-sec="arabi"] { border-top-color: #8a6d3b; }
 .f2-six li.f2-six-i--typo[data-sec="alami"] { border-top-color: #3f5b7a; }
 .f2-six li.f2-six-i--typo[data-sec="tarikh"] { border-top-color: #7a5c3f; }
+
+/* الكارت النصي بطول النص مش بطول صورة الجار (main 24/12 22:21):
+   الصف في الشبكة بيتمدّد على طول أعلى كارت فيه، فالكارت التايبوجرافي كان بيسيب
+   فراغ أبيض كبير تحته ويقرا كأنه مكسور. الكارت النصي ياخد طول محتواه وخلاص. */
+.f2-card:has(.f2-typo) { align-self: start; }
+.f2-card:has(.f2-typo) a { padding-bottom: 2px; }
+.f2-card .f2-typo { padding: 5px 2px 3px; }
+.f2-card .f2-typo b { font-size: 11px; }
