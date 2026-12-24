@@ -874,20 +874,26 @@ def _has_match_page(root, m):
     return os.path.exists(os.path.join(root, 'docs', 'match', mid, 'index.html'))
 
 
-def _fixture_key(root, m, alias):
-    """مُعرِّف الماتش: match_id، ثم home_id+away_id+اليوم، والاسم آخر خيار."""
+def _fixture_keys(root, m, alias):
+    """مفاتيح الماتش كلها (main 24/12 10:01): match_id، ثم home_id+away_id+اليوم،
+    والاسم آخر خيار ومن club-aliases.json بس. بنولّد كل المفاتيح المتاحة للماتش
+    ونعتبره مكرر لو أي مفتاح منهم اتطابق — لأن الصف الجاي من الودجت مش دايماً
+    حامل نفس نوع المفتاح اللي في الفيد."""
+    keys = set()
     mid = str(m.get('match_id') or m.get('fixture_id') or '').strip()
     if mid:
-        return ('mid', mid)
+        keys.add(('mid', mid))
     hid = str(m.get('home_id') or '').strip()
     aid = str(m.get('away_id') or '').strip()
     ko = _dt(m.get('kickoff')) or _dt(m.get('date'))
     day = ko.date().isoformat() if ko else ''
     if hid and aid and day:
-        return ('ids', hid, aid, day)
+        keys.add(('ids', hid, aid, day))
     h = _norm_team(m.get('home'))
     a = _norm_team(m.get('away'))
-    return ('names', alias.get(h, h), alias.get(a, a), day)
+    if day and (h or a):
+        keys.add(('names', alias.get(h, h), alias.get(a, a), day))
+    return keys
 
 
 def _merge_fixtures(root, ms, now, days=7):
@@ -900,25 +906,31 @@ def _merge_fixtures(root, ms, now, days=7):
     _n_dedup = [0]
     idx = {}
     for _i, _m in enumerate(ms):
-        idx.setdefault(_fixture_key(root, _m, alias), _i)
+        for _k in _fixture_keys(root, _m, alias):
+            idx.setdefault(_k, _i)
     horizon = now.date() + datetime.timedelta(days=days)
     for m in _fixture_rows(root):
         ko = _dt(m.get('kickoff'))
         if not ko or ko.date() < now.date() or ko.date() > horizon:
             continue
-        key = _fixture_key(root, m, alias)
-        _j = idx.get(key)
+        keys = _fixture_keys(root, m, alias)
+        _j = None
+        for _k in keys:
+            if _k in idx:
+                _j = idx[_k]
+                break
         if _j is not None:
             _kept = ms[_j]
-            # الصفحة اللي لها match/m-<id>/ هي اللي تفضل، والمكرر يتشال — مش الاتنين
             if _has_match_page(root, m) and not _has_match_page(root, _kept):
                 ms[_j] = m
                 _kept = m
             _n_dedup[0] += 1
             print('fixture dedup: %s merged 2 sources (%s | %s)'
-                  % (str(_kept.get('id') or '-'), _kept.get('home'), m.get('home')), file=sys.stderr)
+                  % (str(_kept.get('id') or m.get('match_id') or '-'),
+                     _kept.get('home'), m.get('home')), file=sys.stderr)
             continue
-        idx[key] = len(ms)
+        for _k in keys:
+            idx[_k] = len(ms)
         ms.append(m)
     if _n_dedup[0]:
         print('fixture dedup: %d row(s) merged from 2 sources' % _n_dedup[0], file=sys.stderr)
