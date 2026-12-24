@@ -1467,7 +1467,9 @@ def guard_probe(items, published=None):
 SECOND_SLOT = set()
 FRONT_SEQ = [0]   # ترقيم تركيب صفوف الواجهة: آخر صف طلب الخانة الأولى يكسب (main 19/12 13:13)
 # صلاحية تثبيت خانة الواجهة بالساعات (main 22/12 00:34): التثبيت مايخلّصش أبد.
-PIN_TTL_H = 12
+PIN_TTL_H = 3  # ساعات التثبيت التحريري في الصدارة (main 24/12 17:43): سلطة الديسك
+# محفوظة ٣ ساعات من وقت التثبيت، وبعدها الحداثة تغلب. ١٢ ساعة كانت بتخلي الصدارة
+# تعرض نفس الخبر من الصبح لليل، والموقع يبان واقف.
 # نافذة الهيرو (main 24/12 01:02): الهيرو من آخر ٢٤ ساعة، وآخر ٤٨ كحد أقصى.
 # الأهم مش الأقدم: الخبر اللي عمره ٣ أيام مكانه الأرشيف مش وش الصفحة.
 HERO_WINDOW_H = 24
@@ -5817,11 +5819,15 @@ def main():
     try:
         _diag_pool = sorted(_lead_pool, key=_front_key)[:5]
         _la = _item_age_h(_lead)
-        print('hero diag: lead=%s | sec=%s | tier=%d | age=%s | pin=%s | pool=%d | in24=%d'
+        _pa = _pin_age_h(_front.get('slug')) if _front is not None else None
+        print('hero diag: lead=%s | sec=%s | tier=%d | age=%s | pin=%s | pin_age=%s | pool=%d | in24=%d'
               % (_lead.get('slug'), _lead.get('section'), _front_tier(_lead),
                  ('%.1fh' % _la) if _la is not None else 'no time',
                  (_front.get('slug') if _front is not None else 'none'),
+                 ('%.1fh' % _pa) if _pa is not None else 'none',
                  len(_lead_pool), len(_in_window)), file=sys.stderr)
+        if _lead_pinned and _pa is not None and _pa > PIN_TTL_H:
+            print('hero: pin expired, recency wins', file=sys.stderr)
         print('hero diag lead times: pub=%s first=%s dt=%s'
               % (_lead.get('published_at'), _lead.get('first_seen'), _lead.get('dt')), file=sys.stderr)
         for _d in _diag_pool:
