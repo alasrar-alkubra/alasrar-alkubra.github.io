@@ -502,8 +502,9 @@ def _run_queue_seconds():
                                   'Accept': 'application/vnd.github+json', 'User-Agent': 'alasrar-wire'})
         d = json.loads(_u.urlopen(req, timeout=15).read().decode('utf-8'))
         c = datetime.datetime.fromisoformat(str(d['created_at']).replace('Z', '+00:00'))
-        st = datetime.datetime.fromisoformat(str(d.get('run_started_at') or d['created_at']).replace('Z', '+00:00'))
-        return max(0.0, (st - c).total_seconds())
+        # من إنشاء التشغيل لحد ما البناء نفسه بدأ: ده اللي فيه طابور الـjob.
+        # run_started_at بيساوي created_at في كل التشغيلات، فمش بيقيس حاجة (main 24/12 18:16).
+        return max(0.0, _WALL_T0 - c.timestamp())
     except Exception:
         return 0.0
 
@@ -3880,6 +3881,7 @@ def _ev_dup(a, b):
 
 
 _BUILD_T0 = time.time()
+_WALL_T0 = _BUILD_T0
 _PH = {'wait': 0.0, 'feeds': 0.0}
 
 # ---- تكرار بالمضمون: نفس الواقعة = صف واحد (main 20/12 12:38) ----
