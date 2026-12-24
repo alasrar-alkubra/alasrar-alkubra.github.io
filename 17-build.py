@@ -5568,6 +5568,7 @@ def main():
     _front = max(_explicit_fronts or _fronts, key=lambda x: ((x.get('front_seq') or 0), x['dt'])) if _fronts else None
     if _front is not None:
         _lead = _front
+    _lead_pinned = bool(_front is not None and _lead.get('slug') == _front.get('slug'))
     # سطر التشخيص (main 24/12 07:20): الرئيسي جاي من الترتيب ولا من تثبيت الطبعة؟
     try:
         _diag_pool = sorted(_lead_pool, key=_front_key)[:5]
@@ -5605,6 +5606,9 @@ def main():
         _im = _h.get('image') or ''
         if _im and 'neutral' not in _im and 'logo' not in _im.lower():
             _hero_ok.append(_h)
+        elif _lead_pinned and _h.get('slug') == _lead.get('slug'):
+            _hero_ok.append(_h)
+            print('hero pin kept without a picture: %s' % _h.get('slug'), file=sys.stderr)
         else:
             print('hero slide dropped (no picture): %s' % _h.get('slug'), file=sys.stderr)
     hero_items = _hero_ok or hero_items[:1]
@@ -5740,7 +5744,7 @@ def main():
     # الشرائح كانت تُعاد إضافتها بعد الفلتر الأول، فنتحقق هنا مرة أخرى.
     _hero_final = []
     for _h in hero_items:
-        if _real_photo(_h):
+        if _real_photo(_h) or (_lead_pinned and _h.get('slug') == _lead.get('slug')):
             _hero_final.append(_h)
         else:
             print('hero slide dropped (no real photo): %s' % _h.get('slug'), file=sys.stderr)
