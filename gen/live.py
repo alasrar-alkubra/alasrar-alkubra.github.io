@@ -759,6 +759,13 @@ INDEX_REFRESH_JS = """
 </script>
 """
 
+def _fixtures_generated_at(root):
+    """وقت توليد ملف المواعيد — بيحدد مين الأحدث في الدمج (main 24/12 10:29)."""
+    doc = load(os.path.join(root, 'content/fixtures.json'))
+    v = str(doc.get('generated_at') or '').strip()
+    return _dt(v) if v else None
+
+
 def _fixture_rows(root):
     """مواعيد الأسبوع من content/fixtures.json: تُعرض في «المواعيد» ولا تُنشئ صفحات ماتش."""
     doc = load(os.path.join(root, 'content/fixtures.json'))
@@ -896,13 +903,19 @@ def _fixture_keys(root, m, alias):
     return keys
 
 
-def _merge_fixtures(root, ms, now, days=7):
+def _merge_fixtures(root, ms, now, days=7, live_updated=None):
     """مواعيد ١٧→٢٤ (main 17:50): سحب fixtures.json تتجمع على مواعيد live.json بلا تكرار وبلا صفحات جديدة.
 
     الدمج بمُعرِّف ثابت (main 24/12 10:01): match_id، ثم home_id+away_id+اليوم،
     والاسم آخر خيار ومن club-aliases.json بس. نفس الماتش = كارت واحد.
     """
     alias = _club_aliases(root)
+    # مين الأحدث؟ ملف المواعيد ولا الفيد؟ (main 24/12 10:29) الاسم مش معيار للأحدثية.
+    _fx_gen = _fixtures_generated_at(root)
+    _live_upd = _dt(live_updated) if live_updated else None
+    _fx_newer = bool(_fx_gen) and (not _live_upd or _fx_gen >= _live_upd)
+    _src_fx = 'fixtures(%s)' % (_fx_gen.isoformat() if _fx_gen else '-')
+    _src_lv = 'live(%s)' % (_live_upd.isoformat() if _live_upd else '-')
     _n_dedup = [0]
     idx = {}
     for _i, _m in enumerate(ms):
@@ -921,13 +934,21 @@ def _merge_fixtures(root, ms, now, days=7):
                 break
         if _j is not None:
             _kept = ms[_j]
-            if _has_match_page(root, m) and not _has_match_page(root, _kept):
-                ms[_j] = m
-                _kept = m
+            if _fx_newer:
+                _row = dict(m)
+                if not _row.get('id') and _kept.get('id'):
+                    _row['id'] = _kept['id']
+                ms[_j] = _row
+                for _k2 in list(keys) + list(_fixture_keys(root, _kept, alias)):
+                    idx[_k2] = _j
+                print('fixture dedup: %s kept=%s dropped=%s (%s | %s)'
+                      % (str(_row.get('id') or _row.get('match_id') or '-'), _src_fx, _src_lv,
+                         _kept.get('home'), m.get('home')), file=sys.stderr)
+            else:
+                print('fixture dedup: %s kept=%s dropped=%s (%s | %s)'
+                      % (str(_kept.get('id') or m.get('match_id') or '-'), _src_lv, _src_fx,
+                         _kept.get('home'), m.get('home')), file=sys.stderr)
             _n_dedup[0] += 1
-            print('fixture dedup: %s merged 2 sources (%s | %s)'
-                  % (str(_kept.get('id') or m.get('match_id') or '-'),
-                     _kept.get('home'), m.get('home')), file=sys.stderr)
             continue
         for _k in keys:
             idx[_k] = len(ms)
@@ -1075,7 +1096,7 @@ def render_all(root, dist, base, now=None):
     except Exception:
         pass
     # المواعيد ١٧→٢٤: سحب fixtures.json تُضاف للعرض وحده (بلا صفحات ماتش جديدة)
-    doc['matches'] = _merge_fixtures(root, doc.get('matches') or [], now)
+    doc['matches'] = _merge_fixtures(root, doc.get('matches') or [], now, live_updated=doc.get('updated'))
     try:
         doc['matches'] = _fill_results(root, doc['matches'], now)
     except Exception as _fexc:
