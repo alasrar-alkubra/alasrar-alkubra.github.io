@@ -17,5 +17,19 @@
   "payload-refresh-deploy-guard.json",
   "today4-1-2026-12-21.json",
   "today4r-5-2026-12-21.json"
+ ],
+ "stale_skipped": [
+  {
+   "payload": "today4-1-2026-12-21.json",
+   "fails": 3,
+   "since": "unknown",
+   "error": "older payload refused for: assets/news/md-altqdym-bmbadra-alsmaaat-altbya-llatfal-fy-qna-hta-dysmbr-5b7e.jpg"
+  },
+  {
+   "payload": "today4r-5-2026-12-21.json",
+   "fails": 3,
+   "since": "unknown",
+   "error": "older payload refused for: assets/news/md-altqdym-bmbadra-alsmaaat-altbya-llatfal-fy-qna-hta-dysmbr-5b7e.jpg"
+  }
  ]
 }
