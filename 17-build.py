@@ -5259,10 +5259,16 @@ def main():
     _labeled = [i for i in lead_ok if i['section'] != 'akhbar']
     # وسم القسم مفضّل في الخبر الأول، لكنه لا يقدّم خبرًا أقدم بأكثر من ربع ساعة:
     # الحداثة أولًا، والوسم لا يشتري أكثر من ذلك
-    _lead = _newest
-    # الترتيب: الأهمية، ثم الحداثة، ثم الصورة (main 24/12 01:33) — والرئيسي هو
-    # أول صف في الترتيب ده، حتى لو بلا صورة: الهيرو يبقى نصّي.
-    _lead = lead_ok[0]
+    # الهيرو لازم يكون: وقته مقروء، وجوه آخر ٢٤ ساعة، وأعلى أهمية (main 24/12 03:10).
+    # الوقت غير المقروء = الخبر مش مؤهل للهيرو: مش «قديم» ومش «حديث» — مش مرشّح.
+    _readable = [i for i in lead_ok if _item_age_h(i) is not None]
+    _in_window = [i for i in _readable if _item_age_h(i) <= HERO_WINDOW_H]
+    _lead_pool = _in_window or _readable
+    _unreadable_lead = len(lead_ok) - len(_readable)
+    print('lead eligibility: %d readable, %d inside %dh, %d with no readable time'
+          % (len(_readable), len(_in_window), HERO_WINDOW_H, _unreadable_lead), file=sys.stderr)
+    _lead = sorted(_lead_pool, key=_front_key)[0] if _lead_pool else _newest
+    # الرئيسي بياخد الترتيب بالأهمية، ولو بلا صورة مصدر يبقى هيرو نصّي.
     # الخبر الأول حكم تحريري لا ترتيب زمني: خانة «front» التي اختارتها الطبعة
     # تتصدّر الشريط دائمًا، والأحدث يملأ بقية الشرائح وشريط «عاجل»، فلا تبدو
     # الطبعة قديمة. الطبعة تُعاد كل عشرين دقيقة، فالخانة تتجدّد معها؛ وإن سقطت
@@ -5294,7 +5300,7 @@ def main():
             continue
         _age = _pin_age_h(_i.get('slug'))
         _story_age = _item_age_h(_i)
-        if _story_age is None or _story_age > HERO_MAX_H:
+        if _story_age is None or _story_age > HERO_WINDOW_H:
             print('front pin too old for the front: %s (%s)'
                   % (_i.get('slug'), 'no story time' if _story_age is None else '%.1fh' % _story_age),
                   file=sys.stderr)
