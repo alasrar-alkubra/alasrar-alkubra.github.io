@@ -875,6 +875,12 @@ def _load_retract():
             s = _norm_slug(str(x.get('slug') or '').strip())
             if s:
                 out[s] = str(x.get('reason') or '').strip()
+                # redirect_to في ملف السحب كان بيتجاهَل (main 24/12 16:56): الملف بيتقرا
+                # هنا بس، والتحويل بيتقرا من UNPUBLISH_TARGETS اللي بيتعبّى من unpublish.json
+                # وحده — فكل سحب من content/retract كان بيطلع 404 حتى لو فيه redirect_to.
+                _tg = str(x.get('redirect_to') or '').strip()
+                if _tg:
+                    UNPUBLISH_TARGETS[s] = _tg
     print('retract: %d file(s), %d slug(s) from content/retract' % (len(names), len(out)),
           file=sys.stderr)
     return out
