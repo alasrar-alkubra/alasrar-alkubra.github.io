@@ -1491,7 +1491,7 @@ def _item_age_h(it):
     بيبان «حديث» ويرجع لوش الصفحة (main 24/12 01:02 و01:33).
     الوقت غير المقروء بيرجع None، والترتيب بيعامله كأنه «لسه داخل» — مش كأنه
     أقدم حاجة، وإلا خبر قديم واحد بوقت مقروء كان بيسبق كل الجديد (main 24/12 03:0x).'''
-    for _k in ('first_seen', 'published_at', 'dt'):
+    for _k in ('published_at', 'first_seen', 'dt'):
         _t = _as_dt((it or {}).get(_k))
         if _t is None:
             continue
