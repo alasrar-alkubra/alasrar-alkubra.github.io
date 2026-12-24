@@ -547,7 +547,10 @@ jobs:
           # لازم تبان أول حاجة بعد الهيدر عشان محدش يقرا الملف ويعدي عليها.
           _cred = [_l for _l in _keep if _l.startswith('credit guard:')]
           _hero = [_l for _l in _keep if _l.startswith('hero diag') or _l.startswith('hero cand') or _l.startswith('hero rendered')]
-          _rest = [_l for _l in _keep if not _l.startswith('credit guard:') and not _l.startswith('hero diag') and not _l.startswith('hero cand') and not _l.startswith('hero rendered')]
+          # سطور تخطّي الطبعة القديمة كتير (١٠٠+) وبتقع بره آخر ٤٠ سطر، فبتختفي من الملف
+          # وتبان كأن الفلتر مشتغلش (main 24/12 11:22). بنجمعهم في سطر واحد فوق.
+          _stale = [_l for _l in _keep if _l.startswith('edition file skipped (stale):')]
+          _rest = [_l for _l in _keep if not _l.startswith('credit guard:') and not _l.startswith('hero diag') and not _l.startswith('hero cand') and not _l.startswith('hero rendered') and not _l.startswith('edition file skipped (stale):')]
           _head = ['built_at: %s' % (v.get('built_at') or '-'),
                    'items: %s' % (v.get('items') or 0),
                    'sitemap urls: %d' % sm,
@@ -555,6 +558,9 @@ jobs:
           # آخر فشل نشر فوق الملف (main 24/12 10:43): الفشل اللي محدش بيقراه هو اللي بيعدي صامت.
           if _fail:
               _head.append('last build failure: %s' % _fail[-1][:220])
+          if _stale:
+              _head.append('edition stale parts skipped: %d (%s)'
+                           % (len(_stale), '; '.join(x.split(': ', 1)[1] for x in _stale[:3])))
           _notes = _head + [
                     'edition files: content/editorial.json plus EVERY content/ed/*.json part, merged in generated_at order; a part older than 24h is skipped — content/ed/ is not an archive (main 24/12 10:52)',
                     'rule: read EVERY row of a slug in editorial_not_applied before judging it — rejected and no_effect are different causes, and a slug can carry both (main 24/12 09:52)'] + _cred + _hero + _rest[-40:]
