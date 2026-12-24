@@ -414,6 +414,9 @@ def nav(active, sections):
     out.append('<a class="tile%s" href="/prices/">%s<span>الأسعار</span></a>'
                % (' on' if active == 'prices' else '', _icon('iqtisad')))
     for slug, name in NAV:
+        # اسم خانة داخلي (front مثلاً) مايتطبعش للقارئ أبدًا (main 24/12 16:32)
+        if not re.search(r'[\u0600-\u06FF]', str(name or '')):
+            continue
         cur = ' on' if active == slug else ''
         out.append(f'<a class="tile{cur}" href="/section/{slug}/">{_icon(slug)}<span>{e(name)}</span></a>')
     out.append('</div></nav>')
@@ -423,6 +426,8 @@ def nav(active, sections):
     out.append('<a class="psec%s" href="/live/">المباريات</a>' % (' on' if active == 'live' else ''))
     out.append('<a class="psec%s" href="/prices/">الأسعار</a>' % (' on' if active == 'prices' else ''))
     for slug, name in NAV:
+        if not re.search(r'[\u0600-\u06FF]', str(name or '')):
+            continue
         out.append('<a class="psec%s" href="/section/%s/">%s</a>'
                    % (' on' if active == slug else '', slug, e(name)))
     out.append('<a class="psec" href="/search/">بحث</a>')
