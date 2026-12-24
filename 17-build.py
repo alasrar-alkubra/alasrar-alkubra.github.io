@@ -467,10 +467,13 @@ def wait_for_older_harvest():
     import urllib.request as _u
     rid = os.environ.get('GITHUB_RUN_ID'); repo = os.environ.get('GITHUB_REPOSITORY'); tok = os.environ.get('GITHUB_TOKEN')
     if not (rid and repo and tok):
+        # main 24/12 18:30: كود بيقرا من الـAPI وبيفشل بصمت = وهم إنه شغال. كل خروج بيتطبع.
+        print('api read skipped: no GITHUB_TOKEN - older-run wait is off in this run', file=sys.stderr)
         return
     try:
         mine = int(rid)
     except Exception:
+        print('api read skipped: GITHUB_RUN_ID is not a number (%r)' % (rid,), file=sys.stderr)
         return
     url = 'https://api.github.com/repos/%s/actions/runs?status=in_progress&per_page=50' % repo
     # main 24/12 17:59: ٦٠ ثانية كفاية. النوم ٨ دقايق مستني تشغيل أقدم = الموقع بيقف مستني نفسه.
@@ -481,7 +484,8 @@ def wait_for_older_harvest():
             data = json.loads(_u.urlopen(req, timeout=15).read().decode('utf-8'))
             older = [r.get('id') for r in data.get('workflow_runs', [])
                      if r.get('name') == 'refresh' and int(r.get('id') or 0) < mine]
-        except Exception:
+        except Exception as _exc:
+            print('api read failed: run list (%r) - older-run wait off' % (_exc,), file=sys.stderr)
             return
         if not older:
             return
@@ -495,7 +499,9 @@ def _run_queue_seconds():
     import urllib.request as _u
     rid = os.environ.get('GITHUB_RUN_ID'); repo = os.environ.get('GITHUB_REPOSITORY'); tok = os.environ.get('GITHUB_TOKEN')
     if not (rid and repo and tok):
-        return 0.0
+        # «غير مقيس» مش صفر (main 23/12 10:09): من غير توكن الرقم مش موجود، ما نقلش 0.
+        print('api read skipped: no GITHUB_TOKEN - queue is unmeasured', file=sys.stderr)
+        return None
     try:
         req = _u.Request('https://api.github.com/repos/%s/actions/runs/%s' % (repo, rid),
                          headers={'Authorization': 'Bearer ' + tok,
@@ -505,8 +511,9 @@ def _run_queue_seconds():
         # من إنشاء التشغيل لحد ما البناء نفسه بدأ: ده اللي فيه طابور الـjob.
         # run_started_at بيساوي created_at في كل التشغيلات، فمش بيقيس حاجة (main 24/12 18:16).
         return max(0.0, _WALL_T0 - c.timestamp())
-    except Exception:
-        return 0.0
+    except Exception as _exc:
+        print('api read failed: run %s (%r) - queue is unmeasured' % (rid, _exc), file=sys.stderr)
+        return None
 
 def _fetch_feed(url):
     """قراءة خلاصة واحدة بمهلة قصيرة. تُعيد (entries, err)."""
@@ -7755,8 +7762,10 @@ def main():
     # زمن البناء (main 24/12 17:54): الوعد إن الخبر ينزل في ٥–٨ دقايق، فلازم الرقم
     # يبان كل بناء بدل ما يفضل انطباع. البداية من أول سطر في الملف.
     try:
-        print('build duration: %.1fs (queue=%.0fs wait=%.1fs feeds=%.1fs rest=%.1fs)' % (
-            time.time() - _BUILD_T0, _run_queue_seconds(), _PH['wait'], _PH['feeds'],
+        _q = _run_queue_seconds()
+        print('build duration: %.1fs (queue=%s wait=%.1fs feeds=%.1fs rest=%.1fs)' % (
+            time.time() - _BUILD_T0, ('%.0fs' % _q) if _q is not None else 'unmeasured',
+            _PH['wait'], _PH['feeds'],
             max(0.0, time.time() - _BUILD_T0 - _PH['wait'] - _PH['feeds'])), file=sys.stderr)
     except Exception:
         pass
