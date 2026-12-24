@@ -7135,6 +7135,42 @@ def main():
         print('sitemap: news %d url(s) in the last 48h (cap 1000)' % len(_ns), file=sys.stderr)
     except Exception as _nsexc:
         print('sitemap: news failed (%r) - the main sitemap is unaffected' % (_nsexc,), file=sys.stderr)
+    # فيد RSS من الموجة الحالية (main 24/12 11:45): الفيد الساكن كان آخره ١٤ ديسمبر،
+    # والقارئ اللي يفتحه يفتكر الموقع واقف. بيتولّد كل بناء زي السايت ماب.
+    try:
+        _fr = [x for x in items if x.get('slug') and x.get('headline')]
+        _fr.sort(key=lambda x: str(x.get('dt') or ''), reverse=True)
+        _fr = _fr[:50]
+
+        def _rfc(_d):
+            try:
+                _u = _d.astimezone(datetime.timezone.utc) if getattr(_d, 'tzinfo', None) else _d
+                return _u.strftime('%a, %d %b %Y %H:%M:%S +0000')
+            except Exception:
+                return ''
+
+        if not _fr:
+            print('sitemap: feed skipped - no rows in this build, the previous feed.xml is untouched',
+                  file=sys.stderr)
+        else:
+            _fi = ''.join(
+                '<item><title>%s</title><link>%s/news/%s/</link>'
+                '<guid isPermaLink="true">%s/news/%s/</guid><pubDate>%s</pubDate>%s<description>%s</description></item>'
+                % (_xesc(x.get('headline') or ''), BASE, x['slug'], BASE, x['slug'], _rfc(x.get('dt')),
+                   ('<category>%s</category>' % _xesc(SEC_NAME.get(x.get('section') or '', x.get('section') or '')))
+                   if x.get('section') else '',
+                   _xesc(x.get('standfirst') or ''))
+                for x in _fr)
+            write('feed.xml',
+                  '<?xml version="1.0" encoding="UTF-8"?>\n'
+                  '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>\n'
+                  '<title>الأسرار</title><link>%s/</link><description>موقع إخباري عربي مستقل: موجز أخبار على مدار اليوم، كل مادة بوقتها.</description>\n'
+                  '<language>ar</language><lastBuildDate>%s</lastBuildDate>\n'
+                  '<atom:link href="%s/feed.xml" rel="self" type="application/rss+xml"/>%s</channel></rss>'
+                  % (BASE, _rfc(NOW), BASE, _fi))
+            print('sitemap: feed %d item(s), newest %s' % (len(_fr), _rfc(_fr[0].get('dt'))), file=sys.stderr)
+    except Exception as _fex:
+        print('sitemap: feed failed (%r) - the previous feed.xml is untouched' % (_fex,), file=sys.stderr)
     write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /wire-state.json\nDisallow: /wire-version.json\nDisallow: /assets/search-index.json\n\nSitemap: {BASE}/sitemap.xml\nSitemap: {BASE}/news-sitemap.xml\nSitemap: {BASE}/sitemap-recent.xml\n')
     # توثيق Search Console لـpages.dev (main 18/12 01:40): ملف تحقق في الجذر
     write('googlef9f3ecbd3e398a5f.html', 'google-site-verification: googlef9f3ecbd3e398a5f.html\n')
