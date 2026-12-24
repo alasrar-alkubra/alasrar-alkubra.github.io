@@ -505,6 +505,19 @@ jobs:
               echo "restored: $f"
             fi
           done || true
+          # _deleted.txt بقى هو المرجع للحذف (main 24/12 12:23): حلقة الاسترجاع فوق
+          # بتشوف بس الملفات اللي git شايفها محذوفة؛ ملف زي sitemap_index.xml مش
+          # بيتلمس فمبيتحذفش ابدا. هنا بنشيل من docs اي مسار مسجل انه اتحذف بقصد.
+          if [ -f docs/_deleted.txt ]; then
+            grep -v '^#' docs/_deleted.txt | while IFS= read -r _line; do
+              rel="${_line%% | *}"
+              [ -n "$rel" ] || continue
+              if [ -e "docs/$rel" ]; then
+                rm -f "docs/$rel"
+                echo "deleted on purpose: docs/$rel"
+              fi
+            done || true
+          fi
           python3 - <<'PYBUILDLOG'
           import datetime, json
           tz = datetime.timezone(datetime.timedelta(hours=2))
