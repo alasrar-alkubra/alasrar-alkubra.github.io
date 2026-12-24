@@ -1666,6 +1666,9 @@ def _merge_edition_parts(raw):
             continue
         _kept.append((_g0, _n0, _pd0))
     _loaded = _kept
+    print('edition filter: parts=%d kept=%d skipped_stale=%d threshold=%dh (main 24/12 12:02)'
+          % (len(parts), len(_loaded), int(ED_FUT.get('stale') or 0), ED_STALE_PART_AFTER_H),
+          file=sys.stderr)
     # سلاج متقفل له صفحة حيّة (slug-aliases.json): الصف يُنقل لسلاج الصفحة الحيّة قبل
     # الدمج، فما يبقاش صفّين لنفس الخبر في الخانة، والطبعة تعرض الصفحة اللي موجودة.
     try:
@@ -3180,6 +3183,8 @@ try:
             if _cr:
                 SOURCE_CREDITS[str(_slug).strip()] = _cr
     print('source photos: %d mapped' % len(SOURCE_PHOTOS), file=sys.stderr)
+    print('image gate: no_image=%d slugs, excluded=%d (main 24/12 12:02)'
+          % (len(NO_IMAGE_SLUGS), len(EXCLUDED_PHOTOS)), file=sys.stderr)
 except (OSError, ValueError):
     SOURCE_PHOTOS = {}
 # سطر إثبات لكل بناء (main 22/12 07:52): صفر معناه الفحص اشتغل وملقاش حاجة،
