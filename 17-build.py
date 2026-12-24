@@ -1647,6 +1647,20 @@ def _merge_edition_parts(raw):
         except Exception:
             _age0 = None
         if _age0 is not None and _age0 > ED_STALE_PART_AFTER_H:
+            _ever = [str((_e0 or {}).get('slug') or '') for _e0 in (_pd0.get('entries') or [])
+                     if isinstance(_e0, dict) and _e0.get('evergreen')]
+            if _ever:
+                # ملف قديم لكن جواه صف عَلَمه evergreen: بيدخل **لوحده**، مش الملف كله —
+                # باقي صفوفه القديمة تفضل بره (main 24/12 11:56).
+                _only = [dict(_e0) for _e0 in (_pd0.get('entries') or [])
+                         if isinstance(_e0, dict) and _e0.get('evergreen')]
+                for _sg in _ever:
+                    if _sg:
+                        print('edition: row kept (evergreen): %s' % (_sg,), file=sys.stderr)
+                _pd1 = dict(_pd0)
+                _pd1['entries'] = _only
+                _kept.append((_g0, _n0, _pd1))
+                continue
             ED_FUT['stale'] = int(ED_FUT.get('stale') or 0) + 1
             print('edition file skipped (stale): %s age=%.1fh' % (_n0, _age0), file=sys.stderr)
             continue
@@ -4210,7 +4224,15 @@ def apply_editorial(items, older):
             if (slot, slug) in _drop_pairs:
                 continue
             _spa = e.get('source_published_at')
-            _spdt = _parse_publication_time(_spa) if _spa else None
+            if e.get('evergreen'):
+                # عَلَم على الصف مش على الفئة (main 24/12 11:56): صفحة سيرة لمحمد منير
+                # مصدرها ٢١ ديسمبر وهي مادة جديدة. العَلَم بيمنع الفلتر من شيلها،
+                # والتاريخ بيفضل حقيقي زي ما هو.
+                print('edition: row kept (evergreen): %s' % (slug,), file=sys.stderr)
+                _spdt = None
+                _spa = None
+            else:
+                _spdt = _parse_publication_time(_spa) if _spa else None
             if _spdt is not None:
                 if getattr(_spdt, 'tzinfo', None) is None:
                     _spdt = _spdt.replace(tzinfo=D.TZ)
