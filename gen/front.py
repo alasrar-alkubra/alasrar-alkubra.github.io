@@ -421,15 +421,11 @@ def build(now):
     used = _Used()
     if not hero_items:
         return ''
-    # الهيرو = أهم خبر عنده صورة مصدر (main 23/12 17:01). أهم خبر بلا صورة؟
-    # الهيرو ياخد اللي بعده اللي عنده صورة، والخبر الأول يفضل مكانه في القوايم.
-    # لو مفيش ولا خبر عنده صورة: الهيرو يفضل الأول (وفريم القسم يبقى احتياطي ومعلَن).
+    # الهيرو = أول سلايد في الترتيب، مهما كان (main 24/12 03:10).
+    # الترتيب في 17-build.py بقى: وقته مقروء، وجوه آخر ٢٤ ساعة، وأعلى أهمية —
+    # ولو بلا صورة مصدر يبقى هيرو نصّي. ممنوع نبدّله بسلايد عنده صورة: ده اللي
+    # كان بيرجّع خبر عمره ٣ أيام لوش الصفحة لمجرد إنه مصوّر (main 24/12 03:39).
     lead = hero_items[0]
-    _withpic = next((x for x in hero_items
-                     if str(x.get('front_image') or x.get('image') or '').startswith('/assets/news/')),
-                    None)
-    if _withpic is not None:
-        lead = _withpic
     out = ['<div class="f2">']
     out.append(_ticker(ticker))
     out.append('<div class="f2-lead">%s%s</div>' % (_lead(lead, used), _six(secondary, used))) 
