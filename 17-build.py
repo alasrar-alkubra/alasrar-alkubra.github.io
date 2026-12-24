@@ -7265,37 +7265,36 @@ def main():
                          'body': [], 'body_chars': 0,
                          'image': _r.get('image') if str(_r.get('image') or '').startswith('http') else ''})
         _rec.sort(key=lambda r: r.get('dt') or '', reverse=True)
-        if WIRE_RECENT_WROTE:
-            # نافذة الواير كتبت الملف الرسمي في البناء ده: مفيش كتابة تانية فوقه.
-            # الكتابة القديمة كانت بتمسح الحقول الجديدة وترجّع الشكل القديم (main 24/12 10:50).
-            print('wire-recent kept: the recent window already wrote it (%d rows from wire-state available)'
-                  % len(_rec), file=sys.stderr)
-        else:
-            _newest2 = None
-            for _r in _rec:
-                _d0 = D.pub_dt(_r.get('dt'))
-                if _d0 is not None and (_newest2 is None or _d0 > _newest2):
-                    _newest2 = _d0
-            _payload2 = {'generated_at': iso(NOW),
-                         'newest_source_item_at': iso(_newest2) if _newest2 else '',
-                         'official_path': BASE + '/wire-recent.json',
-                         'minutes': RECENT_MIN, 'items': _rec, 'source': 'wire-state'}
-            _blob = json.dumps(_payload2, ensure_ascii=False)
-            # content/wire-recent.json اتشال نهائيًا (main 24/12 10:38): مسار واحد رسمي هو /wire-recent.json
-            for _dst in (os.path.join(DIST, 'wire-recent.json'),):
-                try:
-                    with open(_dst + '.tmp', 'w', encoding='utf-8') as _fh:
-                        _fh.write(_blob)
-                    os.replace(_dst + '.tmp', _dst)
-                except Exception as _w2:
-                    print('wire-recent write failed (%s): %r' % (_dst, _w2), file=sys.stderr)
-            _age2 = ((NOW - _newest2).total_seconds() / 3600.0) if _newest2 else None
-            print('wire recent: newest_source_item_at=%s age=%s rows=%d official=%s/wire-recent.json (from wire-state)'
-                  % (iso(_newest2) if _newest2 else 'unknown',
-                     ('%.1fh' % _age2) if _age2 is not None else 'unknown', len(_rec), BASE),
-                  file=sys.stderr)
-            print('wire-recent published: %d rows from wire-state at %s' % (len(_rec), iso(NOW)),
-                  file=sys.stderr)
+        # الملف الرسمي بيتكتب في كل بناء (main 24/12 11:24): الشرط اللي كان هنا وقّف
+        # التحديث، والملف قعد على 10:55 أربع بنايات ورا بعض.
+        _newest2 = None
+        for _r in _rec:
+            _d0 = D.pub_dt(_r.get('dt'))
+            if _d0 is not None and (_newest2 is None or _d0 > _newest2):
+                _newest2 = _d0
+        _payload2 = {'generated_at': iso(NOW),
+                     'newest_source_item_at': iso(_newest2) if _newest2 else '',
+                     'official_path': BASE + '/wire-recent.json',
+                     'minutes': RECENT_MIN, 'items': _rec, 'source': 'wire-state'}
+        _blob = json.dumps(_payload2, ensure_ascii=False)
+        # content/wire-recent.json اتشال نهائيًا (main 24/12 10:38): مسار واحد رسمي هو /wire-recent.json
+        for _dst in (os.path.join(DIST, 'wire-recent.json'),):
+            try:
+                with open(_dst + '.tmp', 'w', encoding='utf-8') as _fh:
+                    _fh.write(_blob)
+                os.replace(_dst + '.tmp', _dst)
+            except Exception as _w2:
+                print('wire-recent write failed (%s): %r' % (_dst, _w2), file=sys.stderr)
+        _age2 = ((NOW - _newest2).total_seconds() / 3600.0) if _newest2 else None
+        print('wire recent: newest_source_item_at=%s age=%s rows=%d official=%s/wire-recent.json (from wire-state)'
+              % (iso(_newest2) if _newest2 else 'unknown',
+                 ('%.1fh' % _age2) if _age2 is not None else 'unknown', len(_rec), BASE),
+              file=sys.stderr)
+        print('wire-recent published: %d rows from wire-state at %s' % (len(_rec), iso(NOW)),
+              file=sys.stderr)
+        print('wire recent: newest_source_item_at=%s rows=%d source=wire-state dst=%s'
+              % (iso(_newest2) if _newest2 else 'unknown', len(_rec),
+                 os.path.join(DIST, 'wire-recent.json')), file=sys.stderr)
     except Exception as _wrx:
         print('wire-recent publish skipped: %r' % (_wrx,), file=sys.stderr)
     if EMPTY_BODY:
