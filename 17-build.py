@@ -5383,7 +5383,13 @@ def main():
     _nav_slugs = {s for s, _n in R.NAV}
     for _s in sorted(sections):
         if sections[_s] and _s not in _nav_slugs:
-            R.NAV = list(R.NAV) + [(_s, R.SECNAME.get(_s, _s))]
+            # اسم خانة داخلي مايتطبعش للقارئ أبدًا (main 24/12 16:32): الخانة 'front'
+            # كانت بتطلع في الشريط بلابلها الإنجليزي لأن الاسم كان بيرجع للسلَغ نفسه.
+            _nm = R.SECNAME.get(_s)
+            if not _nm or not re.search(r'[\u0600-\u06FF]', _nm):
+                print('section kept out of the nav (no arabic label): %s' % _s, file=sys.stderr)
+                continue
+            R.NAV = list(R.NAV) + [(_s, _nm)]
             _nav_slugs.add(_s)
             print('section added to the nav: %s' % _s, file=sys.stderr)
     # قسم الفيديو (main 22/12 1:38): القائمة تُبنى من خلاصة القناة كل بناء، مش ملف ثابت.
