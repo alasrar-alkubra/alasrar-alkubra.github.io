@@ -5446,6 +5446,9 @@ def main():
              'newest': _newest_iso,
              'feeds': feed_health, 'quiet_feeds': sorted(quiet),
              'skipped_feeds': list(SKIPPED_FEEDS),
+             # سبب التخطي بيتحفظ هنا (main 24/12 14:37): السطر في آخر البناء بيقع بره
+             # آخر ٤٠ سطر، فالأسماء كانت بتوصل من غير سبب. الهيدر بيقرا من هنا.
+             'skipped_reasons': dict(FEED_FAILURES),
              'wire_fallback': bool(WIRE_FALLBACK),
              'wire_recent_stale': bool(WIRE_RECENT_STALE),
              # صف الخبر: رابط الخبر الأصلي للتحرير، وبلا عنوان أو اسم جهة من غيرنا
