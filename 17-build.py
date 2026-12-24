@@ -3274,6 +3274,41 @@ try:
             if _cu:
                 SOURCE_CREDIT_URLS[str(_slug).strip()] = _cu
     print('source photos: %d mapped' % len(SOURCE_PHOTOS), file=sys.stderr)
+    # ربط تلقائي (main 24/12 20:59): الحلقة الناقصة كانت إن الباكدج بتوصل ومحدش بيربطها
+    # بالكارت. أي صورة في assets/news اسمها <slug>.<ext> بتربط بالـslug لو له كريدت في
+    # content/photo-credits.json. الكريدت إلزامي: صورة بلا كريدت مش تتنشر، وبتتعدّ في
+    # السطر بدل ما تختفي. السطر بيطبع كل بناء: N اتربطت لوحدها، M مالها كريدت/سلَغ.
+    _AUTO = [0, 0]
+    try:
+        _pc = json.load(open(os.path.join(ROOT, 'content/photo-credits.json'), encoding='utf-8'))
+    except (OSError, ValueError):
+        _pc = {}
+    try:
+        for _fn in sorted(os.listdir(os.path.join(ROOT, 'assets/news'))):
+            _stem, _ext = os.path.splitext(_fn)
+            if _ext.lower() not in ('.jpg', '.jpeg', '.png'):
+                continue
+            if _stem in SOURCE_PHOTOS or _stem in EXCLUDED_PHOTOS:
+                continue
+            _cred = _pc.get(_stem) or {}
+            _c = str((_cred or {}).get('credit') or '').strip()
+            if not _c:
+                _AUTO[1] += 1
+                continue
+            try:
+                if os.path.getsize(os.path.join(ROOT, 'assets/news', _fn)) < 2000:
+                    continue
+            except OSError:
+                continue
+            SOURCE_PHOTOS[_stem] = '/assets/news/' + _fn
+            SOURCE_CREDITS[_stem] = _c
+            if (_cred or {}).get('credit_url'):
+                SOURCE_CREDIT_URLS[_stem] = str(_cred['credit_url'])
+            _AUTO[0] += 1
+    except OSError:
+        pass
+    print('photos: %d auto-wired by slug, %d with no matching slug'
+          % (_AUTO[0], _AUTO[1]), file=sys.stderr)
     # حارس (main 24/12 13:11): اسم ملف الصورة لازم ASCII. GitHub Pages بيرجع 400
     # لأي URL فيه حرف غير ASCII، فالصورة بتظهر مكسورة. الاسم الغلط بيتشال من الخريطة
     # بدل ما يتعرض مكسور، وبيتطبع سطر لكل واحد.
