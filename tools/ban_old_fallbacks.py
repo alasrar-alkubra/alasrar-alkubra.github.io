@@ -117,6 +117,10 @@ _SEGFAIL = [0]
 # main 24/12 18:14: عدّاد بيقول «٦ فشلت» ومش بيقول مين = مش بيوصلنا لحاجة.
 # كل فشل بيتسجل باسم العنصر وسببه، والسطر بيتطبع في الملخص عشان يفضل في build-notes.
 _SEGLIST = []
+# main 24/12 18:30: الفريم الغلط مش بديل محايد. الحالات اللي مفيش فيها فريم غير مصري
+# بتاخد الختم، وبتتعد في نفس سطر العدّاد عشان الرقم ما يقولش صفر وهو مش صفر.
+_SEALED = [0]
+_SEALED_N = []
 
 
 def load_sets():
@@ -484,8 +488,24 @@ def clean(html, sec, sets, default, union, caps=(CAP_TIGHT, CAP_WIDE), st=None, 
             if _pool:
                 _fig = _fig.replace(_fimg.group(1), _pool[0], 1)
             else:
-                _SEGFAIL[0] += 1
-                _SEGLIST.append('%s: no non-EG frame in the section table (%s)' % (slug or '?', _fig_sec or 'default'))
+                # مفيش فريم غير مصري في جدول القسم ولا في الافتراضي: الفيجور ياخد الختم.
+                # الختم محايد؛ فريم شارع مصري على خبر ليبيا/غزة خبر غلط (main 24/12 18:30).
+                _fnm2 = _fimg.group(1)
+                _done = False
+                for _pat in ('/assets/fallback/' + _fnm2, _fnm2):
+                    if _pat in _fig:
+                        _fig = _fig.replace(_pat, SEAL_SRC, 1)
+                        _done = True
+                        break
+                if _done:
+                    _SEALED[0] += 1
+                    _PAGE['seal'] += 1
+                    if len(_SEALED_N) < 8:
+                        _SEALED_N.append('%s(%s)' % (slug or '?', _fig_sec or 'default'))
+                else:
+                    # الاستبدال نفسه ما اتمش: يتعدّ فشل صريح، ما يتعدّش ختم وهو مش ختم
+                    _SEGFAIL[0] += 1
+                    _SEGLIST.append('%s: seal swap found no path (%s)' % (slug or '?', _fnm2))
         elif _fimg and (not is_eg_name(_fimg.group(1))) and _fig_eg:
             # الاتجاه التاني: خبر مصري بفريم أجنبي. الهوية أهم من التنويع، ولو مفيش
             # فريم مصري خالص نسيب الفيجور زي ما هو بدل ما نمسح صورة الخبر.
@@ -629,8 +649,11 @@ def main(root='docs'):
     if _pstats.get('err'):
         sys.stderr.write('fallback guard: %d page(s) failed (%s)\n'
                          % (_pstats['err'], ', '.join(_pstats.get('errnames') or [])))
-    sys.stderr.write('fallback guard: %d page(s) with an Egyptian frame on a non-Egyptian story\n'
-                     % (_pstats.get('egbad_pages', 0),))
+    sys.stderr.write('fallback guard: %d page(s) with an Egyptian frame on a non-Egyptian story '
+                     '(%d swapped to the seal: the section table had no non-EG frame)\n'
+                     % (_pstats.get('egbad_pages', 0), _SEALED[0]))
+    if _SEALED_N:
+        sys.stderr.write('fallback guard: seal instead of an Egyptian frame: %s\n' % ', '.join(_SEALED_N))
     if _pstats.get('egnames'):
         sys.stderr.write('fallback guard: eg-on-foreign sample: %s\n' % ', '.join(_pstats['egnames']))
     return 0
