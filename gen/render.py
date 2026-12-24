@@ -1060,7 +1060,9 @@ def p_media(it, kind='16x9', typo_first=False):
     src = None if _no_photo(it) else it.get('image')
     # الفريم الاحتياطي «صورة تعبيرية» آخر حل (main 24/12 15:34): في الأقسام الكارت
     # التايبوجرافي أولى منه - قسم كله فريمات عامة بيبان مهجور زي قسم فاضي.
-    if typo_first and src and str(src).startswith('/assets/fallback/'):
+    # src فاضي (خبر بلا صورة) كان بيفلت من الشرط وبياخد «صورة تعبيرية» من الغلاف،
+    # وده آخر حل عند main (24/12 15:34). الفاضي يتعامل زي الفريم: كارت تايبوجرافي.
+    if typo_first and (not str(src or '').strip() or str(src).startswith('/assets/fallback/')):
         src = None
     if not src and it.get('kind') == 'video' and it.get('video_id'):
         src = 'https://i.ytimg.com/vi/%s/hqdefault.jpg' % it['video_id']
