@@ -1778,6 +1778,12 @@ def _apply_overrides(rows):
                 _row = dict(rows[_i2] or {})
                 for _k, _v in _o.items():
                     if _v not in (None, ''):
+                        # المتن في الملف نصّ واحد، وفي الصفوف قائمة فقرات. لو دخل
+                        # نصًّا، حلقة التحقق بتعدّ حروفه فقرات فترفض الصف كله
+                        # («more than twenty-four paragraphs») — وده اللي كان
+                        # بيمنع أوفررايد الصالحية من الوصول للصفحة.
+                        if _k == 'body' and isinstance(_v, str):
+                            _v = [x.strip() for x in _v.split('\n') if x.strip()]
                         _row[_k] = _v
                 rows[_i2] = _row
                 _touched += 1
@@ -1785,7 +1791,9 @@ def _apply_overrides(rows):
         else:
             _row = {'slot': 'section:' + str(_o.get('section') or 'misr'),
                     'slug': _s, 'authored': True}
-            _row.update({k: v for k, v in _o.items() if v not in (None, '')})
+            _row.update({k: ([x.strip() for x in v.split('\n') if x.strip()]
+                             if (k == 'body' and isinstance(v, str)) else v)
+                         for k, v in _o.items() if v not in (None, '')})
             rows.append(_row)
             _idx[_s] = [len(rows) - 1]
         _n += 1
