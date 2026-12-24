@@ -7198,6 +7198,16 @@ def main():
             print('sitemap: feed %d item(s), newest %s' % (len(_fr), _rfc(_fr[0].get('dt'))), file=sys.stderr)
     except Exception as _fex:
         print('sitemap: feed failed (%r) - the previous feed.xml is untouched' % (_fex,), file=sys.stderr)
+    # sitemap_index.xml ملف ساكن بلا معنى (index لسايت ماب واحد) واتشال من الريبو،
+    # ورجع تاني من مسار الاسترجاع في بناء 11:52. البناء بيمسحه من docs كل مرة
+    # عشان ما يرجعش (main 24/12 11:43).
+    try:
+        _dead_si = os.path.join(DIST, 'sitemap_index.xml')
+        if os.path.exists(_dead_si):
+            os.remove(_dead_si)
+            print('sitemap: removed the retired sitemap_index.xml from docs', file=sys.stderr)
+    except Exception as _sx:
+        print('sitemap: could not remove sitemap_index.xml (%r)' % (_sx,), file=sys.stderr)
     write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /wire-state.json\nDisallow: /wire-version.json\nDisallow: /assets/search-index.json\n\nSitemap: {BASE}/sitemap.xml\nSitemap: {BASE}/news-sitemap.xml\nSitemap: {BASE}/sitemap-recent.xml\n')
     # توثيق Search Console لـpages.dev (main 18/12 01:40): ملف تحقق في الجذر
     write('googlef9f3ecbd3e398a5f.html', 'google-site-verification: googlef9f3ecbd3e398a5f.html\n')
