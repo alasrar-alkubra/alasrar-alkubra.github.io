@@ -3107,6 +3107,15 @@ def _photo_is_logo(_path):
 # ومكنش حد بيقراها، فصورة مرفوضة كانت تفضل تظهر. البناء بقى بيسقط أي سلَغ فيها،
 # والكارت بياخد البديل المعتمد من fallback-assign بدل الصورة المرفوضة.
 EXCLUDED_PHOTOS = set()
+NO_IMAGE_SLUGS = set()
+try:
+    _pe0 = json.load(open(os.path.join(ROOT, 'content/photo-exclusions.json'), encoding='utf-8'))
+    for _r0 in (_pe0.get('no_image') or []):
+        _s0 = str(_r0 or '').strip()
+        if _s0:
+            NO_IMAGE_SLUGS.add(_s0)
+except (OSError, ValueError):
+    NO_IMAGE_SLUGS = set()
 try:
     _pe = json.load(open(os.path.join(ROOT, 'content/photo-exclusions.json'), encoding='utf-8'))
     for _r in (_pe.get('reject') or []):
@@ -3461,6 +3470,16 @@ def apply_images(seq):
     for it in _ordered:
         it['img_caption'] = ''
         it['img_credit'] = ''
+        if (it.get('slug') or '').strip() in NO_IMAGE_SLUGS:
+            # تصحيح صورة بتقول معلومة غلط (main 24/12 11:33): الكارت يرجع نصّي نضيف،
+            # مش فريم بديل ومش رسمة. الصورة نفسها مش بتتشال من المخزن، بس مش بتتعرض.
+            it['image'] = None
+            it['thumb'] = ''
+            it['img_none'] = True
+            it['img_credit'] = ''
+            it['img_caption'] = ''
+            TYPO_HEAD.add((it.get('slug') or '').strip())
+            continue
         if it.get('img_none'):
             it['image'] = None
             continue
