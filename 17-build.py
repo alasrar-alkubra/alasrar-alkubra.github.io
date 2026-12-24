@@ -4042,9 +4042,11 @@ def apply_editorial(items, older):
         _rows_by_slug = {}
         for _e0 in slots:
             _s0 = str(_e0.get('slug') or '').strip()
-            # front خانة عرض مش قسم (main 24/12 08:47): خبر في الرئيسي يفضل في قسمه،
-            # ومفيش dup slot بيتولد من front خالص.
-            if _s0 and str(_e0.get('slot') or '') != 'front':
+            # front و akhbar و services خانات تجميع مضافة، مش أقسام (main 24/12 08:59):
+            # الخبر يظهر فيها وكمان في قسمه، ومفيش dup slot بيتولد منها.
+            _sl0 = str(_e0.get('slot') or '')
+            _slsec = _sl0.split(':', 1)[1] if _sl0.startswith('section:') else _sl0
+            if _s0 and _slsec not in ('front', 'akhbar', 'services'):
                 _rows_by_slug.setdefault(_s0, []).append(_e0)
         _drop_pairs = set()
         for _s0, _lst0 in _rows_by_slug.items():
