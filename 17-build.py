@@ -3162,6 +3162,8 @@ PHOTO_RIGHTS = {}  # slug -> {'licence': ..., 'source': ...} يُملأ فقط �
 # صور المصادر الحقيقية (قرار المالك 18 Dec 10:21): تُربط بالسلاج من خريطة الديسك،
 # لا يُخمَّن مسار من اسم السلاج. السجل الداخلي في content/photo-provenance.json.
 SOURCE_PHOTOS = {}
+# عدّاد الربط التلقائي (main 24/12 21:27): بيتطبع في آخر البناء عشان يفضل في build-notes.
+_PH_AUTO = [0, 0]
 SOURCE_CREDITS = {}
 SOURCE_CREDIT_URLS = {}
 PURGED_LOGOS = []
@@ -3307,8 +3309,9 @@ try:
             _AUTO[0] += 1
     except OSError:
         pass
-    print('photos: %d auto-wired by slug, %d with no matching slug'
-          % (_AUTO[0], _AUTO[1]), file=sys.stderr)
+    # السطر بيتطبع في آخر البناء كمان (main 24/12 21:27): build-notes بيحتفظ بآخر
+    # الأسطر، والسطر ده بيطلع بدري فكان بيتقص قبل ما يتكتب. العدّاد محفوظ هنا.
+    _PH_AUTO[0], _PH_AUTO[1] = _AUTO[0], _AUTO[1]
     # حارس (main 24/12 13:11): اسم ملف الصورة لازم ASCII. GitHub Pages بيرجع 400
     # لأي URL فيه حرف غير ASCII، فالصورة بتظهر مكسورة. الاسم الغلط بيتشال من الخريطة
     # بدل ما يتعرض مكسور، وبيتطبع سطر لكل واحد.
@@ -7827,6 +7830,8 @@ def main():
     # زمن البناء (main 24/12 17:54): الوعد إن الخبر ينزل في ٥–٨ دقايق، فلازم الرقم
     # يبان كل بناء بدل ما يفضل انطباع. البداية من أول سطر في الملف.
     try:
+        print('photos: %d auto-wired by slug, %d with no matching slug'
+              % (_PH_AUTO[0], _PH_AUTO[1]), file=sys.stderr)
         _q = _run_queue_seconds()
         print('build duration: %.1fs (queue=%s wait=%.1fs feeds=%.1fs rest=%.1fs)' % (
             time.time() - _BUILD_T0, ('%.0fs' % _q) if _q is not None else 'unmeasured',
