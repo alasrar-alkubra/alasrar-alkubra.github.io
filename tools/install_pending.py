@@ -77,6 +77,19 @@ def decode_files(files):
     return blobs
 
 
+def is_shallow():
+    """الشيك أوت depth=1 (install-files.yml)، وgit log -1 -- path بيرجع كوميت HEAD نفسه
+    لكل ملف، فحارس «الحمل أقدم من الهدف» بيرفض أي استبدال لملف موجود — يعني صور الديسك
+    عمرها ما بتوصل. الحماية الحقيقية هي مقارنة المحتوى فوق؛ الحارس الزمني يشتغل بس على
+    تاريخ كامل."""
+    try:
+        out = subprocess.run(['git', 'rev-parse', '--is-shallow-repository'],
+                             cwd=ROOT, capture_output=True, text=True, timeout=15)
+        return out.stdout.strip() == 'true'
+    except Exception:
+        return False
+
+
 def apply_payload(path):
     d = json.load(open(path, encoding='utf-8'))
     if not isinstance(d, dict):
@@ -87,6 +100,7 @@ def apply_payload(path):
         raise ValueError('payload has neither files nor merge_frames')
     blobs = decode_files(files)
     ptime = ctime(os.path.relpath(path, ROOT))
+    _shallow = is_shallow()
     written, already, stale = [], [], []
     for target, blob in blobs.items():
         dest = os.path.join(ROOT, target)
@@ -94,7 +108,7 @@ def apply_payload(path):
             already.append(target)
             continue
         ttime = ctime(target)
-        if ttime is not None and ptime is not None and ttime >= ptime:
+        if (not _shallow) and ttime is not None and ptime is not None and ttime >= ptime:
             stale.append(target)
             continue
         os.makedirs(os.path.dirname(dest) or '.', exist_ok=True)
