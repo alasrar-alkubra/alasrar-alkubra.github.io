@@ -1371,6 +1371,19 @@ try:
     _cnt7 = {'n': 0, 'cards': 0}
     # الرئيسية بس: صفحات الأقسام بتحط صورة القسم نفسها على كل كروتها، فالتطبيق عليها
     # بيسيب ٣٠-٣٨ كارت من ٤٠ بلا صورة — ده تخريب مش تنضيف.
+    # main 25/12 00:45 (القاعدة ٣): صورة المكتبة مرة واحدة على الرئيسية. التمريرة دي
+    # لازم تسبق تمريرة المكرر المتتالي اللي تحت — التمريرة اللي بعدها بتشيل المكرر
+    # وبتسيّب الكارت فاضي، وإحنا عايزين الكارت ياخد بديل تاني من نفس قسمه.
+    try:
+        _p7d = _os7.path.join('docs', 'index.html')
+        _t7d0 = open(_p7d, encoding='utf-8').read()
+        _t7d = _F._dedupe_fallbacks(_t7d0)
+        if _t7d != _t7d0:
+            open(_p7d, 'w', encoding='utf-8').write(_t7d)
+        _sys.stderr.write('front dup dedupe: %d library photo(s) swapped for another from the same section\n'
+                          % (len(_re7.findall(r'/assets/fallback/', _t7d0)) - len(set(_re7.findall(r'/assets/fallback/([^"\'\s>]+)', _t7d0)))))
+    except Exception as _e7d:
+        _sys.stderr.write('front dup dedupe skipped: %r\n' % (_e7d,))
     for _root7, _dirs7, _files7 in [('docs', [], ['index.html'])]:
         for _fn7 in sorted(_files7):
             _p7 = _os7.path.join(_root7, _fn7)
@@ -1407,19 +1420,6 @@ try:
                     pass
     _sys.stderr.write('dup image pass: %d repeated image(s) removed, %d card(s) became text-only\n'
                       % (_cnt7['n'], _cnt7['cards']))
-    # main 24/12 23:16 (القاعدة ٣): صورة المكتبة مرة واحدة على الرئيسية. التمريرة اللي
-    # فوق بتشيل المكرر المتتالي بس؛ المكرر البعيد بياخد بديل تاني من نفس قسمه — مش
-    # بيتشال، عشان الكارت مايفضاش.
-    try:
-        _p7d = _os7.path.join('docs', 'index.html')
-        _t7d0 = open(_p7d, encoding='utf-8').read()
-        _t7d = _F._dedupe_fallbacks(_t7d0)
-        if _t7d != _t7d0:
-            open(_p7d, 'w', encoding='utf-8').write(_t7d)
-        _sys.stderr.write('front dup dedupe: %d library photo(s) swapped for another from the same section\n'
-                          % (len(_re7.findall(r'/assets/fallback/', _t7d0)) - len(set(_re7.findall(r'/assets/fallback/([^"\'\s>]+)', _t7d0)))))
-    except Exception as _e7d:
-        _sys.stderr.write('front dup dedupe skipped: %r\n' % (_e7d,))
     # main 25/12 00:38: عدّاد البوسترات. الفحص نفسه أداة منفصلة (tools/poster_scan.py)
     # لأنها محتاجة PIL؛ البناء بيقرا الناتج ويطبع الرقم للمراجعة. مفيش رفض أوتوماتيك.
     try:
