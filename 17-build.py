@@ -7832,6 +7832,14 @@ def main():
     try:
         print('photos: %d auto-wired by slug, %d with no matching slug'
               % (_PH_AUTO[0], _PH_AUTO[1]), file=sys.stderr)
+        # main 24/12 23:16: عدّاد صور الواجهة لازم يبان في build-notes
+        try:
+            import front as _fm
+            _fc = _fm._PH_COUNT
+            print('front photos: %d source, %d section, %d typographic'
+                  % (_fc['source'], _fc['section'], _fc['typographic']), file=sys.stderr)
+        except Exception as _e_fp:
+            print('front photos: unmeasured (%r)' % (_e_fp,), file=sys.stderr)
         _q = _run_queue_seconds()
         print('build duration: %.1fs (queue=%s wait=%.1fs feeds=%.1fs rest=%.1fs)' % (
             time.time() - _BUILD_T0, ('%.0fs' % _q) if _q is not None else 'unmeasured',
