@@ -10,6 +10,7 @@
 """
 import os
 import re
+import sys
 import json
 import hashlib
 
@@ -57,6 +58,27 @@ def _story_eg(it):
     _head = str((it or {}).get('headline') or '')
     return any(_w in _head for _w in ('مصر', 'القاهرة', 'الإسكندرية', 'الجيزة', 'المصري'))
 
+
+
+# عدّاد صور الواجهة (main 24/12 23:16): السطر بيتطبع في آخر البناء عشان يفضل
+# في build-notes — عدّاد بيطبع بدري ما حدش بيشوفه.
+_PH_COUNT = {'source': 0, 'section': 0, 'typographic': 0}
+
+
+def _report_front_photos():
+    try:
+        print('front photos: %d source, %d section, %d typographic'
+              % (_PH_COUNT['source'], _PH_COUNT['section'], _PH_COUNT['typographic']),
+              file=sys.stderr)
+    except Exception:
+        pass
+
+
+try:
+    import atexit as _atexit
+    _atexit.register(_report_front_photos)
+except Exception:
+    pass
 
 
 class _Used(object):
@@ -171,7 +193,16 @@ def _card(it, used, cls='f2-card'):
     src, gen = used.pick(it)
     cap = _cap(it, gen)
     caph = ('<span class="f2-cap">%s</span>' % _R.e(cap)) if cap else ''
-    _typo_card = (gen or not src)
+    # main 24/12 23:16: الصورة العامة مقبولة، والكارت الفاضي لأ. الكارت اللي مالهوش
+    # صورة مصدر بياخد صورة عامة من جدول قسمه (used.pick بترتبها: القسم أولًا، وبعدها
+    # بقية المكتبة، ومينفعش نفس الصورة مرتين). الكارت التايبوجرافي بقى آخر حل فقط.
+    _typo_card = not src
+    if _typo_card:
+        _PH_COUNT['typographic'] += 1
+    elif gen:
+        _PH_COUNT['section'] += 1
+    else:
+        _PH_COUNT['source'] += 1
     _m = _typo(it) if _typo_card else _img(src, '', 800, 450)
     if _typo_card:
         # كارت تايبوجرافي مالوش صورة: مايتكتبش تحته «صورة تعبيرية»
