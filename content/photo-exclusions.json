@@ -1,62 +1,63 @@
 {
- "note": "قايمة استبعاد من ديسك الصور (main 19/12 20:40): السلَغات دي ميتجلبش لها صورة، ولو عندها صورة تتشال. 22/12 07:26: القايمة للحكم التحريري بس — «الملف مش موجود» بقى شغل فحص البناء الآلي، فاتشال الاستبعاد اللي سببه ٤٠٤.",
- "generated": "2026-12-22T07:25:10+02:00",
- "reject": [
-  {
-   "slug": "alsytra-ala-hryq-fy-mkhbz-baswan-1c2a",
-   "reason": "لقطة قريبة جدًا لمعدن محروق، مفيش أي حاجة بتقول إنه مخبز — الصورة مش على الموضوع"
-  },
-  {
-   "slug": "aalan-jdawl-amthanat-nsf-alaam-lkafa-almrahl-altalymya-balas-62d0",
-   "reason": "صورة مسؤول بلبس رسمي جنب علمين، والعنوان مش بيسمّي أي شخص — الشخص مش موضوع الخبر"
-  },
-  {
-   "slug": "aaela-altyar-alardny-alksasba-tshyd-bjhwd-dmshq-fy-mlahqa-al-786b",
-   "reason": "حفل عسكري سوري عام، مالوش علاقة بعائلة الكساسبة"
-  },
-  {
-   "slug": "wzara-alkhzana-alamyrkya-trfa-alaqwbat-an-6-shrkat-w9-naqlat-8d30",
-   "reason": "العنوان عن شبكة ناقلات، والصورة أسطول قوارب صيد صغيرة — مش ناقلات"
-  },
-  {
-   "slug": "ma-akhttam-qma-g20-hjmat-rwsya-bawkranya-tsfr",
-   "reason": "صورة مسؤول أمام خلفية عليها شعار NATO OTAN — مش على الموضوع (ضربات روسية على أوكرانيا) والشعار مقروء"
-  },
-  {
-   "slug": "hl-nshhd-shta-qarsa-fy-msr-mrkz-almnakh-ykshf-tathyr-alnynw-2a04",
-   "reason": "كومبوزيت من صورتين غير مرتبطين (برق فوق مدينة + شخص بمظلة) بخط لحام باين في النص — ممنوع (ديسك الصور 22/12 07:01)"
-  },
-  {
-   "slug": "wfaa-amyrky-qda-aama-balsjn-rghm-alm-af-by-ay-bbrath-5911",
-   "reason": "archive black-and-white photo of a different person (\"WELCOME HOME\" sign) plus a TTY watermark burned in the corner"
-  },
-  {
-   "slug": "nql-alnwab-hsr-350-nqta-swda-ala-mstwy-aljmhwrya-210-mnha-ala-trq-alhyya",
-   "reason": "صورة اجتماع مجلس وزراء/لجنة على خبر نقل النواب عن نقاط سوداء على الطرق — مش على الموضوع (main 22/12 07:46)"
-  },
-  {
-   "slug": "byramydz-ykshf-tfaSyl-aSabh-wlyd-alkrty",
-   "reason": "صورة غير متحقق منها (main 24/12 07:12): وجه لاعب مش مؤكد إنه وليد الكرتي ولا إن القميص بيراميدز — الخبر يبقى بلا صورة لحد ما المكتب يأكد"
-  }
- ],
- "needs_check": [
-  {
-   "slug": "asaba-11-shkhsa-athr-tsadm-myny-bas-wmykrwbas-btryq-alqahra-21e0",
-   "reason": "عربيات إسعاف، مش موقع الحادث — تنفع بس لو اتكتب عليها «صورة تعبيرية»"
-  },
-  {
-   "slug": "qlq-fy-lybya-aqb-talyq-amyrka-altaamlat-ma-almsrf-almrkzy-f2b0",
-   "reason": "مبنى مش متأكد إنه مصرف ليبيا المركزي — يتأكد وإلا تترفض"
-  },
-  {
-   "slug": "ghaz-almythan-yarql-jhwd-anqdh-57-aamla-dak",
-   "reason": "منشأة تعدين مهجورة، لازم يتأكد إنها نفس المنجم"
-  }
- ],
- "no_image": [
-  "swhaj-msra-shab-saaqan-balkhrba-balmnsha",
-  "alhwthywn-yalnwn-sqwt-qtyla-wjryha-bgharat-sawdya-ala-snaa-f038",
-  "markz-alsnyaa-alrqmy-ytsHdf-200-tlmbh-shhrya",
-  "mhd-alkbd-aldwla-tthml-kaml-tklt-zraat-alkbd"
- ]
+  "note": "قايمة استبعاد من ديسك الصور (main 19/12 20:40): السلَغات دي ميتجلبش لها صورة، ولو عندها صورة تتشال. 22/12 07:26: القايمة للحكم التحريري بس — «الملف مش موجود» بقى شغل فحص البناء الآلي، فاتشال الاستبعاد اللي سببه ٤٠٤.",
+  "generated": "2026-12-22T07:25:10+02:00",
+  "reject": [
+    {
+      "slug": "alsytra-ala-hryq-fy-mkhbz-baswan-1c2a",
+      "reason": "لقطة قريبة جدًا لمعدن محروق، مفيش أي حاجة بتقول إنه مخبز — الصورة مش على الموضوع"
+    },
+    {
+      "slug": "aalan-jdawl-amthanat-nsf-alaam-lkafa-almrahl-altalymya-balas-62d0",
+      "reason": "صورة مسؤول بلبس رسمي جنب علمين، والعنوان مش بيسمّي أي شخص — الشخص مش موضوع الخبر"
+    },
+    {
+      "slug": "aaela-altyar-alardny-alksasba-tshyd-bjhwd-dmshq-fy-mlahqa-al-786b",
+      "reason": "حفل عسكري سوري عام، مالوش علاقة بعائلة الكساسبة"
+    },
+    {
+      "slug": "wzara-alkhzana-alamyrkya-trfa-alaqwbat-an-6-shrkat-w9-naqlat-8d30",
+      "reason": "العنوان عن شبكة ناقلات، والصورة أسطول قوارب صيد صغيرة — مش ناقلات"
+    },
+    {
+      "slug": "ma-akhttam-qma-g20-hjmat-rwsya-bawkranya-tsfr",
+      "reason": "صورة مسؤول أمام خلفية عليها شعار NATO OTAN — مش على الموضوع (ضربات روسية على أوكرانيا) والشعار مقروء"
+    },
+    {
+      "slug": "hl-nshhd-shta-qarsa-fy-msr-mrkz-almnakh-ykshf-tathyr-alnynw-2a04",
+      "reason": "كومبوزيت من صورتين غير مرتبطين (برق فوق مدينة + شخص بمظلة) بخط لحام باين في النص — ممنوع (ديسك الصور 22/12 07:01)"
+    },
+    {
+      "slug": "wfaa-amyrky-qda-aama-balsjn-rghm-alm-af-by-ay-bbrath-5911",
+      "reason": "archive black-and-white photo of a different person (\"WELCOME HOME\" sign) plus a TTY watermark burned in the corner"
+    },
+    {
+      "slug": "nql-alnwab-hsr-350-nqta-swda-ala-mstwy-aljmhwrya-210-mnha-ala-trq-alhyya",
+      "reason": "صورة اجتماع مجلس وزراء/لجنة على خبر نقل النواب عن نقاط سوداء على الطرق — مش على الموضوع (main 22/12 07:46)"
+    },
+    {
+      "slug": "byramydz-ykshf-tfaSyl-aSabh-wlyd-alkrty",
+      "reason": "صورة غير متحقق منها (main 24/12 07:12): وجه لاعب مش مؤكد إنه وليد الكرتي ولا إن القميص بيراميدز — الخبر يبقى بلا صورة لحد ما المكتب يأكد"
+    }
+  ],
+  "needs_check": [
+    {
+      "slug": "asaba-11-shkhsa-athr-tsadm-myny-bas-wmykrwbas-btryq-alqahra-21e0",
+      "reason": "عربيات إسعاف، مش موقع الحادث — تنفع بس لو اتكتب عليها «صورة تعبيرية»"
+    },
+    {
+      "slug": "qlq-fy-lybya-aqb-talyq-amyrka-altaamlat-ma-almsrf-almrkzy-f2b0",
+      "reason": "مبنى مش متأكد إنه مصرف ليبيا المركزي — يتأكد وإلا تترفض"
+    },
+    {
+      "slug": "ghaz-almythan-yarql-jhwd-anqdh-57-aamla-dak",
+      "reason": "منشأة تعدين مهجورة، لازم يتأكد إنها نفس المنجم"
+    }
+  ],
+  "no_image": [
+    "swhaj-msra-shab-saaqan-balkhrba-balmnsha",
+    "alhwthywn-yalnwn-sqwt-qtyla-wjryha-bgharat-sawdya-ala-snaa-f038",
+    "markz-alsnyaa-alrqmy-ytsHdf-200-tlmbh-shhrya",
+    "mhd-alkbd-aldwla-tthml-kaml-tklt-zraat-alkbd",
+    "mdwbwly-yln-alywm-altfasyl-alnhayya-lbrnamj-alwtny-llthwl-alaqtsady-2027-2030-a34c"
+  ]
 }
