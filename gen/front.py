@@ -709,10 +709,12 @@ def _generic_for(it):
     return p
 
 
-def _w_media(it, kind='16x9'):
+def _w_media(it, kind='16x9', typo_first=False):
     """كارت الصورة: لو الصورة فشلت في التحميل، السقوط على صورة فوتوغرافية عامة —
     مش على فريم القسم المرسوم (main 18/12 21:28: مفيش مسار بيرجّع رسمة لكارت)."""
-    html_out = _ORIG['p_media'](it, kind)
+    # typo_first (main 24/12 15:34): الكارت التايبوجرافي في الأقسام - لازم يتنقل
+    # للدالة الأصلية، وإلا p_item بتنادي ب٣ وسائط والبناء بيقع بـTypeError.
+    html_out = _ORIG['p_media'](it, kind, typo_first)
     if 'pimg--none' in html_out:
         # كارت بلا صورة: صورة فوتوغرافية عامة، مش فريم القسم (main 18/12 22:28)
         _cls = {'16x9': 'pimg pimg--16x9', 'sq': 'pimg pimg--sq', '43': 'pimg pimg--43'}.get(kind, 'pimg pimg--16x9')
