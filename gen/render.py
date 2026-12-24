@@ -222,8 +222,13 @@ def _lic_latin(s):
     الأرقام الهندية في معرّف الرخصة تخالف نص الرخصة نفسها."""
     import re as _re
     _AR2LAT = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+    _txt = str(s or '')
+    # سطر الرخصة بيتطبع لاتيني بالكامل، مش أول رقم بس (main 24/12 12:46): الرابط
+    # اللي جوه السطر (…/licenses/by-sa/3.0) كان بيفضل أرقام هندية.
+    if 'CC ' in _txt or 'cc ' in _txt or 'creativecommons' in _txt.lower():
+        _txt = _txt.translate(_AR2LAT)
     return _re.sub(r'((?:CC|cc)[ -](?:BY|by)[ -](?:SA|sa)?)\s*([٠-٩0-9.]+)',
-                   lambda m: m.group(1) + ' ' + m.group(2).translate(_AR2LAT), str(s or ''))
+                   lambda m: m.group(1) + ' ' + m.group(2).translate(_AR2LAT), _txt)
 
 
 def plain(s):
@@ -1245,7 +1250,14 @@ def pub_time_html(it, svg):
 def p_story(it, now, rel=(), most=(), tags=(), note=''):
     """صفحة الخبر بترتيب القاهرة 24: عنوان، صورة وشريط تعليق، صف توقيع، متن،
     ثم «تابعوا» والكلمات المفتاحية و«مواد متعلقة»، وبجانبها «الأكثر مشاهدة»."""
-    sec = it.get('ed_label') or SECNAME.get(it['section']) or it['section']
+    # شيب القسم: اسم عربي حقيقي أو مفيش شيب (main 24/12 12:46). اسم خانة داخلي زي
+    # «front» مش قسم، ومايتعرضش للقارئ — الشيب الداخلي كان بيطلع للجمهور.
+    _sec_key = str(it.get('section') or '')
+    sec = SECNAME.get(_sec_key) or ''
+    if not sec:
+        _lbl = str(it.get('ed_label') or '')
+        sec = _lbl if (_lbl and not _lbl.isascii()) else ''
+    _chip = ('<span class="pfig-cat">%s</span>' % e(sec)) if sec else ''
     out = ['<div class="pstory"><article class="part">']
     out.append('<div class="pcrumbs"><a href="/">الرئيسية</a><span>›</span>'
                '<a href="/section/%s/">%s</a></div>' % (it['section'], e(SECNAME.get(it['section']) or it['section'])))
@@ -1286,8 +1298,8 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
         if not _alt:
             _alt = plain(it.get('img_caption')) or 'صورة الخبر'
         out.append('<figure class="pfig"><img src="%s" alt="%s" width="728" height="410" loading="eager" '
-                   'referrerpolicy="no-referrer"><figcaption class="pfig-cap"><span class="pfig-cat">%s</span>'
-                   '%s</figcaption></figure>' % (e(it.get('page_image') or it['image']), e(_alt), e(sec), capt))
+                   'referrerpolicy="no-referrer"><figcaption class="pfig-cap">%s'
+                   '%s</figcaption></figure>' % (e(it.get('page_image') or it['image']), e(_alt), _chip, capt))
     out.append('<div class="pbyline">'
                '<span class="pby-a">%sهيئة تحرير الأسرار</span>'
                '<span class="pby-d">%s</span>'
