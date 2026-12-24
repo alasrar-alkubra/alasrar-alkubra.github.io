@@ -1,0 +1,39 @@
+name: photos-watchdog
+# الحارس (main 24/12 09:10): تشغيل الصور ما يعتمدش على ضغط زرار ولا إحداثيات.
+# لو آخر تشغيلة للصور عدّت ساعتين ونص، نطلق واحدة بـGITHUB_TOKEN بتاع الريبو نفسه.
+on:
+  schedule:
+    - cron: "*/20 * * * *"
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: photos-watchdog
+  cancel-in-progress: false
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: dispatch photos when stale
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -o pipefail
+          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/photos.yml/runs?per_page=1" --jq '.workflow_runs[0].created_at // empty')
+          if [ -z "$last" ]; then
+            echo "watchdog: no photos run found, dispatching"
+            gh workflow run photos.yml
+            exit 0
+          fi
+          last_s=$(date -u -d "$last" +%s)
+          now_s=$(date -u +%s)
+          age_min=$(( (now_s - last_s) / 60 ))
+          echo "watchdog: last photos run $last (${age_min} min ago)"
+          if [ "$age_min" -ge 150 ]; then
+            echo "watchdog: stale (${age_min} min >= 150), dispatching photos"
+            gh workflow run photos.yml
+          else
+            echo "watchdog: fresh, nothing to do"
+          fi
