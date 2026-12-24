@@ -518,7 +518,8 @@ jobs:
           _notes = ['built_at: %s' % (v.get('built_at') or '-'),
                     'items: %s' % (v.get('items') or 0),
                     'sitemap urls: %d' % sm,
-                    'feeds skipped: %s' % (sk or '0')] + _cred + _hero + _rest[-40:]
+                    'feeds skipped: %s' % (sk or '0'),
+                    'edition files: content/*-editorial-new.json only (content/ed/ is archive), and slot must be section:<name> — content/ed/*.json never merges (main 24/12 08:13)'] + _cred + _hero + _rest[-40:]
           with open('content/build-notes.txt', 'w', encoding='utf-8') as fh:
               fh.write('\n'.join(_notes) + '\n')
           print('build notes: %d line(s)' % len(_notes))
