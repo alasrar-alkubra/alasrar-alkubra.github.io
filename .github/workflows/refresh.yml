@@ -866,7 +866,9 @@ jobs:
           git commit -m 'build: record the failure so it is readable from the repo [skip ci]' -- content/build-failures.log || exit 0
           for attempt in 1 2 3; do
             if git push origin HEAD:main; then exit 0; fi
-            git fetch --quiet origin main || true
+            # نفس عيب خطوة النشر: git fetch origin main بيحدّث FETCH_HEAD بس، وorigin/main
+            # بيفضل قديم فالـrebase بيبني على sha غلط والـpush بيفضل يرفض - والفشل مايتسجلش.
+            git fetch --quiet origin "main:refs/remotes/origin/main" || true
             git rebase origin/main || { git rebase --abort; exit 0; }
           done
           exit 0
