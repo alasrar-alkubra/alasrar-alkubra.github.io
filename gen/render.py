@@ -1283,6 +1283,14 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
                 and cap in ('صورة تعبيرية', 'رسم توضيحي', 'صورة أرشيفية')):
             cap = ''
         cred = _lic_latin(plain(it.get('img_credit')))
+        # تشخيص مرة واحدة (main 24/12 14:09): لو الرقم لسه هندي بعد _lic_latin، ده مش
+        # سطر الرخصة — ده تحويل بيحصل بعدنا. بنصلّحه هنا وبنقول إنه اشتغل.
+        try:
+            if 'creativecommons' in cred.lower() and any('\u0660' <= _c <= '\u0669' for _c in cred):
+                cred = cred.translate(str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789'))
+                print('credit latin forced at render: %s' % (it.get('slug') or ''), file=sys.stderr)
+        except Exception:
+            pass
         curl = str(it.get('img_credit_url') or '').strip()
         if cred and curl.startswith('https://'):
             cred = ('<a href="%s" rel="license noopener" target="_blank">%s</a>' % (e(curl), e(cred)))
