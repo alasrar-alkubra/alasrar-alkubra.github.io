@@ -5988,6 +5988,17 @@ def main():
             if os.path.exists(os.path.join(_news_dir, _d, 'index.html')):
                 _before_pages.add(_d)
 
+    # مجمع «ذات صلة» من كل صفحة لها صفحة، لكل قسم (main 24/12 10:40): الجيران
+    # كانوا بيتجمعوا من الموجة الحالية بس، فالصفحات اللي بره الموجة كان مستحيل
+    # حد يلينك لها، وفضلت ١٧٥ صفحة بصفر لينك داخلي.
+    _rel_by_sec = {}
+    for _rx in list(items) + list(older):
+        if not _rx.get('slug') or not _has_page(_rx):
+            continue
+        _rel_by_sec.setdefault(_rx.get('section') or '', []).append(_rx)
+    for _rs in _rel_by_sec:
+        _rel_by_sec[_rs].sort(key=lambda x: x.get('dt') or NOW, reverse=True)
+
     # صفحات المواد
     for it in items + older:
         apply_source_photos([it])
@@ -6006,7 +6017,7 @@ def main():
         # مواد متعلقة بالأقرب زمنيًا (main 24/12 10:22): الأول كان بياخد أول ٣ في
         # القسم، فكل صفحة في القسم كانت بتودّي لنفس التلاتة، وباقي الأرشيف كان
         # من غير أي لينك داخل. دلوقتي كل صفحة بتاخد جيرانها في الزمن.
-        _rel_pool = [x for x in sections.get(it['section'], []) if x['id'] != it['id']]
+        _rel_pool = [x for x in _rel_by_sec.get(it['section'], []) if x['id'] != it['id']]
         _me_dt = it.get('dt')
 
         def _rel_gap(x):
@@ -6037,16 +6048,12 @@ def main():
                 if _rel_need <= 0:
                     break
         # الأكثر مشاهدة: أكثر المواد تداولًا، ويُكمَّل بأحدث مواد القسم حتى ثماني مواد
-        _most = [m for m in most if m['id'] != it['id']
-                 and (m.get('slug') or '') not in FRONT_HIDE][:8]
-        if len(_most) < 6:
-            _have = {m['id'] for m in _most}
-            for _x in sections.get(it['section'], []):
-                if _x['id'] != it['id'] and _x['id'] not in _have:
-                    _most.append(_x)
-                    _have.add(_x['id'])
-                if len(_most) >= 8:
-                    break
+        # «الأكثر قراءة» من نفس القسم، ٤ عناصر (main 24/12 10:40): القايمة العامة كانت
+        # بتدي كل صفحة نفس اللينك، فصفحة واحدة خدت ٢١١٩ لينك والباقي ولا حاجة.
+        _most = [x for x in _rel_by_sec.get(it['section'], []) if x['id'] != it['id']][:4]
+        if len(_most) < 2:
+            _most = [m for m in most if m['id'] != it['id']
+                     and (m.get('slug') or '') not in FRONT_HIDE][:4]
         it['first_seen'] = _FSMAP.get(it['slug'])
         _fsv = it.get('first_seen')
         _fsdt = None
