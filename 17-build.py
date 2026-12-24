@@ -6785,9 +6785,7 @@ def main():
     # لوج المفاتيح الميتة بيتكتب في الآخر: البناء بيمسح docs في النص (rmtree) فكتابته
     # بدري كانت بتضيع (main 20/12 16:35).
     _report_dead_overrides(items, older)
-    # sitemap_index.xml ملف ساكن بلا معنى (index لسايت ماب واحد). مسحه من docs مش كفاية
-    # لان خطوة الاسترجاع في النشر بترجعه؛ الحل انه يتكتب في _deleted.txt (main 24/12 11:43).
-    record_deleted('sitemap_index.xml', 'an empty sitemap index that lists one sitemap; removed 24/12 (main 11:43)')
+    # sitemap_index.xml بقى index حقيقي (main 24/12 19:17) فمش بيتسجل في المحذوفات.
     write_ed_source_log()
     write_deleted_list()
     state['published_index'] = len(_pub_keep)
@@ -7509,12 +7507,14 @@ def main():
         def _xesc(v):
             return (str(v).replace('&', '&amp;').replace('<', '&lt;')
                     .replace('>', '&gt;').replace('"', '&quot;'))
+        # lastmod لكل رابط (main 24/12 19:17): publication_date هي الأهم في news،
+        # بس lastmod بتحسّن الإشارة. نفس تاريخ النشر، مفيش تاريخ تعديل منفصل عندنا.
         _nbody = ''.join(
-            '<url><loc>%s%s</loc><news:news><news:publication>'
+            '<url><loc>%s%s</loc><lastmod>%s</lastmod><news:news><news:publication>'
             '<news:name>الأسرار</news:name><news:language>ar</news:language>'
             '</news:publication><news:publication_date>%s</news:publication_date>'
             '<news:title>%s</news:title></news:news></url>'
-            % (BASE, _pp5, _dd6.isoformat(timespec='seconds'), _xesc(_hh5))
+            % (BASE, _pp5, _dd6.isoformat(timespec='seconds'), _dd6.isoformat(timespec='seconds'), _xesc(_hh5))
             for (_dd6, _pp5, _hh5) in _ns)
         write('news-sitemap.xml',
               '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -7524,6 +7524,21 @@ def main():
         print('sitemap: news %d url(s) in the last 48h (cap 1000)' % len(_ns), file=sys.stderr)
     except Exception as _nsexc:
         print('sitemap: news failed (%r) - the main sitemap is unaffected' % (_nsexc,), file=sys.stderr)
+    # sitemap_index.xml (main 24/12 19:17): كان ٤٠٤ بمحتوى HTML للخطأ — نقطة دخول واحدة
+    # شغالة أحسن من ملف فاشل موجود. بيشاور على الموجود فعلاً على القرص بس.
+    try:
+        _smfiles = [_f6 for _f6 in ('sitemap.xml', 'news-sitemap.xml', 'sitemap-recent.xml')
+                    if os.path.exists(os.path.join(DIST, _f6))]
+        _idx = ''.join('<sitemap><loc>%s/%s</loc><lastmod>%s</lastmod></sitemap>'
+                       % (BASE, _f6, NOW.isoformat(timespec='seconds')) for _f6 in _smfiles)
+        write('sitemap_index.xml',
+              '<?xml version="1.0" encoding="UTF-8"?>\n'
+              '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+              + _idx + '</sitemapindex>')
+        print('sitemap: index %d sitemap(s) at /sitemap_index.xml (%s)'
+              % (len(_smfiles), ', '.join(_smfiles)), file=sys.stderr)
+    except Exception as _ixexc:
+        print('sitemap: index failed (%r)' % (_ixexc,), file=sys.stderr)
     # فيد RSS من الموجة الحالية (main 24/12 11:45): الفيد الساكن كان آخره ١٤ ديسمبر،
     # والقارئ اللي يفتحه يفتكر الموقع واقف. بيتولّد كل بناء زي السايت ماب.
     try:
@@ -7560,7 +7575,7 @@ def main():
             print('sitemap: feed %d item(s), newest %s' % (len(_fr), _rfc(_fr[0].get('dt'))), file=sys.stderr)
     except Exception as _fex:
         print('sitemap: feed failed (%r) - the previous feed.xml is untouched' % (_fex,), file=sys.stderr)
-    write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /wire-state.json\nDisallow: /wire-version.json\nDisallow: /assets/search-index.json\n\nSitemap: {BASE}/sitemap.xml\nSitemap: {BASE}/news-sitemap.xml\nSitemap: {BASE}/sitemap-recent.xml\n')
+    write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /wire-state.json\nDisallow: /wire-version.json\nDisallow: /assets/search-index.json\n\nSitemap: {BASE}/sitemap_index.xml\nSitemap: {BASE}/sitemap.xml\nSitemap: {BASE}/news-sitemap.xml\nSitemap: {BASE}/sitemap-recent.xml\n')
     # توثيق Search Console لـpages.dev (main 18/12 01:40): ملف تحقق في الجذر
     write('googlef9f3ecbd3e398a5f.html', 'google-site-verification: googlef9f3ecbd3e398a5f.html\n')
     # حالة طوابير التثبيت: حِمل فشل ثلاث تشغيلات يظهر في التقرير كسطر واضح (قرار المالك 16/12)
