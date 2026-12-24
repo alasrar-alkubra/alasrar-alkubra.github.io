@@ -3187,6 +3187,17 @@ try:
             if _cu:
                 SOURCE_CREDIT_URLS[str(_slug).strip()] = _cu
     print('source photos: %d mapped' % len(SOURCE_PHOTOS), file=sys.stderr)
+    # حارس (main 24/12 13:11): اسم ملف الصورة لازم ASCII. GitHub Pages بيرجع 400
+    # لأي URL فيه حرف غير ASCII، فالصورة بتظهر مكسورة. الاسم الغلط بيتشال من الخريطة
+    # بدل ما يتعرض مكسور، وبيتطبع سطر لكل واحد.
+    _na_names = [(k, v) for k, v in SOURCE_PHOTOS.items()
+                 if any(ord(ch) > 127 for ch in str(v))]
+    for _k, _v in _na_names[:10]:
+        print('image name not ASCII, card falls back: %s -> %s' % (_k, _v), file=sys.stderr)
+    for _k, _v in _na_names:
+        SOURCE_PHOTOS.pop(_k, None)
+    if _na_names:
+        print('image gate: %d non-ASCII image name(s) dropped' % len(_na_names), file=sys.stderr)
     print('image gate: no_image=%d slugs, excluded=%d (main 24/12 12:02)'
           % (len(NO_IMAGE_SLUGS), len(EXCLUDED_PHOTOS)), file=sys.stderr)
 except (OSError, ValueError):
