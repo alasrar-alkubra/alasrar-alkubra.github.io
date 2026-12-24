@@ -3950,8 +3950,39 @@ def save_recent(items):
                     file=sys.stderr)
         except Exception as _gnx:
             print('wire-recent google resolve skipped: %r' % (_gnx,), file=sys.stderr)
-        _payload = {'generated_at': iso(NOW), 'minutes': RECENT_MIN, 'items': rows}
-        json.dump(_payload, open(WIRE_RECENT, 'w', encoding='utf-8'), ensure_ascii=False)
+        # مصدر واحد للحقيقة (main 24/12 10:34): الملف الرسمي هو /wire-recent.json
+        # المنشور من docs/. النسخة القديمة في content/ كانت بتتجمّد لما كوميت الأرشيف
+        # يفشل، والديسك قرا منها نسخة عمرها ٣ أيام. مفيش كتابة فيها تاني.
+        _newest = None
+        for _r in rows:
+            _d0 = D.pub_dt(_r.get('dt'))
+            if _d0 is not None and (_newest is None or _d0 > _newest):
+                _newest = _d0
+        _payload = {'generated_at': iso(NOW),
+                    'newest_source_item_at': iso(_newest) if _newest else '',
+                    'official_path': BASE + '/wire-recent.json',
+                    'minutes': RECENT_MIN, 'items': rows}
+        _age_h = ((NOW - _newest).total_seconds() / 3600.0) if _newest else None
+        print('wire recent: newest_source_item_at=%s age=%s rows=%d official=%s/wire-recent.json'
+              % (iso(_newest) if _newest else 'unknown',
+                 ('%.1fh' % _age_h) if _age_h is not None else 'unknown', len(rows), BASE),
+              file=sys.stderr)
+        if _age_h is None or _age_h > 6:
+            print('WIRE STALE: newest=%s age=%sh - the wire is not bringing anything new'
+                  % (iso(_newest) if _newest else 'unknown',
+                     ('%.1f' % _age_h) if _age_h is not None else 'unknown'), file=sys.stderr)
+        # أي مصدر أقدم من ١٢ ساعة يتسمّى بالاسم، مش «الواير stale» بشكل عام
+        try:
+            _wsd = json.load(open(os.path.join(ROOT, 'docs', 'wire-state.json'), encoding='utf-8'))
+            for _fn, _fv in (_wsd.get('feeds') or {}).items():
+                _fnd = D.pub_dt((_fv or {}).get('newest'))
+                if _fnd is not None:
+                    _fnh = (NOW - _fnd).total_seconds() / 3600.0
+                    if _fnh > 12:
+                        print('wire feed stale: %s newest=%s age=%.1fh'
+                              % (_fn, (_fv or {}).get('newest'), _fnh), file=sys.stderr)
+        except Exception as _fse:
+            print('wire feed ages skipped: %r' % (_fse,), file=sys.stderr)
         # نسخة على مسار النشر كمان (main 21/12 10:45): ملف الواير كان بيتجمّد لما كوميت
         # الأرشيف يفشل. الكتابة في docs معناها إن الملف بيتنشر مع الموقع من غير ما
         # يعتمد على أي كوميت — ومتاح على /wire-recent.json من نفس النطاق.
