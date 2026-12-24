@@ -60,8 +60,8 @@
   "stale": true
  },
  "fix2b-2026-12-24-0743.json": {
-  "fails": 2,
+  "fails": 3,
   "last_error": "older payload refused for: assets/news/dwlar-an-kl-tfl-khta-mn-adara-trmb-llraaya-alaaelya-almnzlya-2806.jpg",
-  "stale": false
+  "stale": true
  }
 }

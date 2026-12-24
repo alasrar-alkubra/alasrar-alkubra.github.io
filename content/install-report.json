@@ -4,8 +4,8 @@
   {
    "payload": "fix2b-2026-12-24-0743.json",
    "error": "older payload refused for: assets/news/dwlar-an-kl-tfl-khta-mn-adara-trmb-llraaya-alaaelya-almnzlya-2806.jpg",
-   "fails": 2,
-   "stale": false
+   "fails": 3,
+   "stale": true
   }
  ],
  "pruned": [],
@@ -17,6 +17,7 @@
  ],
  "stale": [
   "fix2-2026-12-24-0733.json",
+  "fix2b-2026-12-24-0743.json",
   "neutral-art-cinema.part1.json",
   "neutral-art-cinema.part2.json",
   "neutral-art-curtain.part1.json",
