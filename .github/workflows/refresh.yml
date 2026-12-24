@@ -457,7 +457,36 @@ jobs:
         run: |
           set -euo pipefail
           validate="$RUNNER_TEMP/asrar-validate-publish.py"
-          python3 "$validate"
+          # سطر فشل مقروء من غير لوج (main 24/12 10:43): الريبو بيتكتب من ٤ جهات،
+          # فالفشل هنا حالة طبيعية مش استثناء. السطر لازم يوصل للمخزن بنفسه —
+          # لأن اللي فشل هو النشر، فالسطر الموجود في شجرة العمل مش هيتدفع لوحده.
+          record_failure() {
+            local reason="$1" detail="${2:-}" line n
+            line="$(date -u +%Y-%m-%dT%H:%M:%SZ) | run ${GITHUB_RUN_ID} | ${reason} | $(printf '%s' "$detail" | tr '\n' ' ' | cut -c1-300)"
+            printf '%s\n' "$line" >> content/build-failures.log || true
+            if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+              { printf '### build failure\n\n'; printf '`%s`\n' "$line"; } >> "$GITHUB_STEP_SUMMARY" || true
+            fi
+            echo "BUILD FAILURE RECORDED: $line" >&2
+            for n in 1 2; do
+              if git fetch --quiet origin main \
+                 && git checkout --quiet -f -B _failure-record origin/main \
+                 && printf '%s\n' "$line" >> content/build-failures.log \
+                 && git add content/build-failures.log \
+                 && git commit --quiet -m "build: record a failed publish (run ${GITHUB_RUN_ID}) [skip ci]" \
+                 && git push --quiet origin HEAD:main; then
+                echo 'failure record published to main' >&2
+                return 0
+              fi
+              sleep 4
+            done
+            echo 'failure record NOT published; it is on the run page summary only' >&2
+            return 1
+          }
+          if ! python3 "$validate"; then
+            record_failure 'publish validation failed' 'see the step log' || true
+            exit 1
+          fi
           git config user.name 'alasrar-alkubra'
           git config user.email 'alasrar-alkubra@users.noreply.github.com'
           # استرجاع ملفات docs اللي البناء شايفها محذوفة (main 20/12 16:28): بناء بدأ قبل
@@ -492,6 +521,10 @@ jobs:
               sk = ', '.join(st.get('skipped_feeds') or [])
           except Exception:
               sk = ''
+          try:
+              _fail = [l.strip() for l in open('content/build-failures.log', encoding='utf-8') if l.strip()]
+          except Exception:
+              _fail = []
           line = '%s\t%s\t%s\t%s\t%s\n' % (
               datetime.datetime.now(tz).strftime('%Y-%m-%dT%H:%M'),
               v.get('built_at') or '', v.get('items') or 0, sm,
@@ -515,10 +548,14 @@ jobs:
           _cred = [_l for _l in _keep if _l.startswith('credit guard:')]
           _hero = [_l for _l in _keep if _l.startswith('hero diag') or _l.startswith('hero cand') or _l.startswith('hero rendered')]
           _rest = [_l for _l in _keep if not _l.startswith('credit guard:') and not _l.startswith('hero diag') and not _l.startswith('hero cand') and not _l.startswith('hero rendered')]
-          _notes = ['built_at: %s' % (v.get('built_at') or '-'),
-                    'items: %s' % (v.get('items') or 0),
-                    'sitemap urls: %d' % sm,
-                    'feeds skipped: %s' % (sk or '0'),
+          _head = ['built_at: %s' % (v.get('built_at') or '-'),
+                   'items: %s' % (v.get('items') or 0),
+                   'sitemap urls: %d' % sm,
+                   'feeds skipped: %s' % (sk or '0')]
+          # آخر فشل نشر فوق الملف (main 24/12 10:43): الفشل اللي محدش بيقراه هو اللي بيعدي صامت.
+          if _fail:
+              _head.append('last build failure: %s' % _fail[-1][:220])
+          _notes = _head + [
                     'edition files: content/*-editorial-new.json only (content/ed/ is archive), and slot must be section:<name> — content/ed/*.json never merges (main 24/12 08:13)',
                     'rule: read EVERY row of a slug in editorial_not_applied before judging it — rejected and no_effect are different causes, and a slug can carry both (main 24/12 09:52)'] + _cred + _hero + _rest[-40:]
           with open('content/build-notes.txt', 'w', encoding='utf-8') as fh:
@@ -530,9 +567,12 @@ jobs:
             echo 'docs unchanged'
             exit 0
           fi
-          git commit -m 'docs: keep the built site in the repo' -- docs content/published-index.json content/page-first-seen.json content/fallback-usage.json content/modified.json content/source-urls-auto.json content/build-log.tsv content/build-notes.txt content/payloads content/archive
+          if ! git commit -m 'docs: keep the built site in the repo' -- docs content/published-index.json content/page-first-seen.json content/fallback-usage.json content/modified.json content/source-urls-auto.json content/build-log.tsv content/build-notes.txt content/payloads content/archive; then
+            record_failure 'docs commit failed' 'see the step log' || true
+            exit 1
+          fi
           push_log=$(mktemp)
-          for attempt in 1 2 3; do
+          for attempt in 1 2; do
             if (( attempt > 1 )); then
               # تعارض دفع مش سباق refs: التشغيلة بدأت قبل كوميت دخل main (طبعة الديسك مثلًا)،
               # وإعادة المحاولة من غير سحب بتفشل بنفس السبب كل مرة (main 22/12 11:15).
@@ -541,7 +581,10 @@ jobs:
                 echo 'rebased on origin/main'
                 # بعد rebase ناجح ادفع فورًا واخرج: الرجوع لأول اللوب كان بيعمل rebase
                 # تاني على شجرة مش نضيفة فيفشل البناء (main 22/12 11:27).
-                python3 "$validate"
+                if ! python3 "$validate"; then
+                  record_failure 'publish validation failed after rebase' 'see the step log' || true
+                  exit 1
+                fi
                 if git push origin HEAD:main > "$push_log" 2>&1; then
                   cat "$push_log"
                   echo "published after rebase; built from $GITHUB_SHA, main is $(git rev-parse origin/main)"
@@ -553,25 +596,29 @@ jobs:
                 git rebase --abort >/dev/null 2>&1 || true
                 echo 'REFUSING TO PUBLISH: rebase on origin/main failed.' >&2
                 cat "$push_log" >&2
+                record_failure 'rebase on origin/main failed' "$(cat "$push_log")" || true
                 exit 1
               fi
             fi
-            python3 "$validate"
+            if ! python3 "$validate"; then
+              record_failure 'publish validation failed before push' 'see the step log' || true
+              exit 1
+            fi
             if git push origin HEAD:main > "$push_log" 2>&1; then
               cat "$push_log"
               echo 'docs pushed'
               exit 0
             fi
             cat "$push_log" >&2
-            if (( attempt == 3 )); then
-              echo 'REFUSING TO PUBLISH: the snapshot push failed again after three attempts.' >&2
-              printf '%s | run %s | docs push failed three times | %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$GITHUB_RUN_ID" "$(tr '\n' ' ' < "$push_log" | cut -c1-300)" >> content/build-failures.log
+            if (( attempt == 2 )); then
+              echo 'REFUSING TO PUBLISH: the snapshot push failed again after two attempts.' >&2
+              record_failure 'docs push failed twice' "$(cat "$push_log")" || true
               exit 1
             fi
             # cannot lock ref سباق على الخادم لا تعارض فروع: نعيد المحاولة بدل ما نفشل البناء
             if ! grep -Eq '\[rejected\].*\((fetch first|non-fast-forward)\)|cannot lock ref' "$push_log"; then
               echo 'REFUSING TO PUBLISH: repository push failed for a reason other than branch divergence.' >&2
-              printf '%s | run %s | docs push failed | %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$GITHUB_RUN_ID" "$(tr '\n' ' ' < "$push_log" | cut -c1-300)" >> content/build-failures.log
+              record_failure 'docs push failed (not a divergence)' "$(cat "$push_log")" || true
               exit 1
             fi
             # فاصل قصير قبل كل إعادة محاولة: السباق على refs/heads/main بيخلص في ثانية
@@ -581,6 +628,7 @@ jobs:
                 echo 'Rebase cleanup failed or no rebase remained to abort.' >&2
               fi
               echo 'REFUSING TO PUBLISH: repository rebase failed; the previous deployment is untouched.' >&2
+              record_failure 'repository rebase failed' 'see the step log' || true
               exit 1
             fi
           done
@@ -782,6 +830,11 @@ jobs:
           git config user.name 'alasrar-alkubra'
           git config user.email 'alasrar-alkubra@users.noreply.github.com'
           mkdir -p content
+          # لو الخطوة نفسها سجّلت سببها، ما نضيفش سطر تاني لنفس التشغيلة (main 24/12 10:43)
+          if grep -qF "run ${GITHUB_RUN_ID} |" content/build-failures.log; then
+            echo "run ${GITHUB_RUN_ID} is already recorded by the step that failed"
+            exit 0
+          fi
           printf '%s | run %s | event %s | sha %s | the run page holds the log\n' \
             "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$GITHUB_RUN_ID" "$GITHUB_EVENT_NAME" "$GITHUB_SHA" \
             >> content/build-failures.log
