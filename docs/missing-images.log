@@ -128,7 +128,7 @@ no photo: added /assets/fallback/weather-sea.jpg to /news/drasa-34-dwla-rsalt-sh
 no photo: added /assets/fallback/weather-sea.jpg to /news/alnqab-balgrdqh-tHqq-mHa-rakba-anjlyzya-Dbt-bHwztha-mwad-mkhdra/
 assign: /assets/fallback/neutral-arab-amman.jpg on /news/mndwb-amryka-bmjls-alamn-hzb-allh-atkhdh-mn-allbnanyyn-rhaen-f1c7/
 no photo: added /assets/fallback/infra-road-2.jpg to /news/wzyr-altetym-alaaly-alawdya-alteknologya/
-no photo: added /assets/fallback/city-traffic.jpg to /news/reys-shaba-almkhabz-rghyf-alkhbz-almdam-mstmr-b20-qrsha-rghm-1f52/
+photo re-pick: /assets/fallback/aleppo-city.jpg -> /assets/fallback/city-traffic.jpg on /news/reys-shaba-almkhabz-rghyf-alkhbz-almdam-mstmr-b20-qrsha-rghm-1f52/
 assign: /assets/fallback/neutral-world-city-skyline-eu.jpg on /news/wzyr-altaqa-alsawdy-atmta-shbka-nql-alkhrba-balkaml-w40-mn-s-aa4a/
 photo re-pick: /assets/fallback/aleppo-city.jpg -> /assets/fallback/city-traffic.jpg on /news/lbnan-tajyl-jlsa-mjls-alwzra-asbwaa-bad-qta-mtzahryn-trq-byr-_tms/
 assign: /assets/fallback/neutral-world-city-skyline-eu.jpg on /news/rwbyw-allajewn-alswmalywn-dwn-aqama-daema-khtr-ala-alamn-alq-419b/
@@ -276,7 +276,7 @@ assign: /assets/fallback/neutral-eg-cairo-market.jpg on /news/msr-lltyran-llshhn
 assign: /assets/fallback/neutral-world-city-skyline-eu.jpg on /news/nyjyrya-tokd-wjwd-sfn-amrykya-wawrwbya-fy-myahha-alaqlymya-cc78/
 no photo: added /assets/fallback/city-traffic.jpg to /news/aswan-25-alf-Talb-amtHanat-altrm-alaal/
 assign: /assets/fallback/neutral-world-government-night.jpg on /news/atsal-hatfy-byn-makrwn-wayznkwt-thrk-frnsy-laaada-trtyb-alal-7d5a/
-no photo: added /assets/fallback/infra-bridge-2.jpg to /news/altnmya-almhlya-mhta-lrsd-mlwthat-alhwa-ala-mstwa-aljmhwrya-c91d/
+photo re-pick: /assets/fallback/aleppo-city.jpg -> /assets/fallback/infra-bridge-2.jpg on /news/altnmya-almhlya-mhta-lrsd-mlwthat-alhwa-ala-mstwa-aljmhwrya-c91d/
 assign: /assets/fallback/neutral-world-bridge-city.jpg on /news/dbt-mthm-bqtl-shkhs-bad-altada-alyh-fa-mdyna-alslam-c8b8/
 assign: /assets/fallback/neutral-sport-pitch-empty.jpg on /news/201-alf-add-alhdwr-aljmahyry-bkas-alaalm-llnasheyn-2026-fy-q-825e/
 assign: /assets/fallback/neutral-health-lab-bench.jpg on /news/dwa-shhyr-llskry-yfaje-alalma-faeda-jdyda-qd-thmy-alqlb-497e/
@@ -779,7 +779,7 @@ no photo: added /assets/fallback/dam-reservoir.jpg to /news/Hryq-mSna-mwad-ghdha
 assign: /assets/fallback/neutral-world-globe.jpg on /news/alhyea-alarbya-llmsrh-tnzm-motmra-fkrya-hwl-mazq-altalym-alm-efb8/
 photo re-pick: /assets/fallback/aleppo-city.jpg -> /assets/fallback/infra-road-2.jpg on /news/sr-alTbkh-ywqf-dqyqa-Hdad-ala-rwH-mnyr/
 assign: /assets/fallback/neutral-world-map-ar.jpg on /news/reys-alwzra-alaraqy-yzwr-alkwyt-ala-ras-wfd-rfya-almstwa-5eb8/
-photo re-pick: /assets/fallback/sport-stadium-2.jpg -> /assets/fallback/quneitra.jpg on /news/byramydz-ykshf-tfaSyl-aSabh-wlyd-alkrty/
+no photo: added /assets/fallback/quneitra.jpg to /news/byramydz-ykshf-tfaSyl-aSabh-wlyd-alkrty/
 no photo: added /assets/fallback/weather-sea.jpg to /news/wfaa-amyrky-qda-aama-balsjn-rghm-alm-af-by-ay-bbrath-5911/
 assign: /assets/fallback/neutral-world-city-skyline-eu.jpg on /news/thdhyrat-mn-althryd-dd-qrarat-alhkwma-alaraqya-bad-aalan-alz-c02b/
 assign: /assets/fallback/neutral-world-bridge-city.jpg on /news/msewl-rwsy-nwasl-alaml-ma-washntn-lastaada-alalaqat-alaqtsad-76b1/
