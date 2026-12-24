@@ -5698,7 +5698,22 @@ def main():
     _unreadable_lead = len(lead_ok) - len(_readable)
     print('lead eligibility: %d readable, %d inside %dh, %d with no readable time'
           % (len(_readable), len(_in_window), HERO_WINDOW_H, _unreadable_lead), file=sys.stderr)
-    _lead = sorted(_lead_pool, key=_front_key)[0] if _lead_pool else _newest
+    # الصدارة بالحداثة (main 24/12 17:32): مجمّع الصدارة = كل ما كتبه الديسك في آخر ٢٤
+    # ساعة، بصورة أو بلا صورة. الصورة شرط ترجيح لا شرط دخول، ونافذة الـ٤٨ ساعة اتشالت —
+    # رئيسية بصدارة عمرها ٤٠ ساعة أسوأ من رئيسية بصدارة نصّية عمرها ساعة.
+    _hero_all = [i for i in items
+                 if i.get('edited') and _has_page(i)
+                 and (i.get('slug') or '') not in FRONT_HIDE
+                 and _item_age_h(i) is not None and _item_age_h(i) <= HERO_WINDOW_H]
+    if _hero_all:
+        _lead = sorted(_hero_all, key=lambda i: (_item_age_h(i), 0 if _real_photo(i) else 1))[0]
+        print('hero pool: %d desk-written inside %dh, lead age %.1fh, photo=%s'
+              % (len(_hero_all), HERO_WINDOW_H, _item_age_h(_lead), bool(_real_photo(_lead))),
+              file=sys.stderr)
+    else:
+        _lead = sorted(_lead_pool, key=_front_key)[0] if _lead_pool else _newest
+        print('hero pool: none inside %dh, fell back to %d readable row(s)'
+              % (HERO_WINDOW_H, len(_lead_pool)), file=sys.stderr)
     # الرئيسي بياخد الترتيب بالأهمية، ولو بلا صورة مصدر يبقى هيرو نصّي.
     # الخبر الأول حكم تحريري لا ترتيب زمني: خانة «front» التي اختارتها الطبعة
     # تتصدّر الشريط دائمًا، والأحدث يملأ بقية الشرائح وشريط «عاجل»، فلا تبدو
