@@ -4052,11 +4052,8 @@ def apply_editorial(items, older):
                 except Exception:
                     _spage = None
                 if _spage is not None and _spage > 48:
-                    print('edition: row dropped %s source_published_at=%s (%.1fh old)'
-                          % (slug, _spa, _spage), file=sys.stderr)
-                    report.append({'slot': slot, 'slug': slug, 'status': 'dropped',
-                                   'reason': 'source published %.1fh ago' % _spage})
-                    continue
+                    # main 24/12 08:42: العمر ما بيقررش وجود صفحة ولا بيمنع صفا من التطبيق.
+                    globals().setdefault('_OLD_ROWS', []).append((slug, _spa, round(_spage, 1)))
             else:
                 globals().setdefault('_NO_SRC_TIME', []).append(slug)
             _seen_rows[(slot, slug)] = len(report)
@@ -6020,6 +6017,10 @@ def main():
             except Exception:
                 _eage = -1
         _ns = globals().get('_NO_SRC_TIME') or []
+        _or_ = globals().get('_OLD_ROWS') or []
+        if _or_:
+            print('edition: rows older than 48h (counted, NOT dropped): %d (%s)'
+                  % (len(_or_), ', '.join('%s=%.1fh' % (x[0][:28], x[2]) for x in _or_[:6])), file=sys.stderr)
         if _ns:
             print('edition: rows with unknown source time: %d (%s)'
                   % (len(_ns), ', '.join(_ns[:10])), file=sys.stderr)
