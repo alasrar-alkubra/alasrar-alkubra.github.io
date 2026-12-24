@@ -53,5 +53,10 @@
   "fails": 3,
   "last_error": "[Errno 21] Is a directory: '/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/content/payloads/neutral-edu-textbooks.part1.json'",
   "stale": true
+ },
+ "fix2-2026-12-24-0733.json": {
+  "fails": 1,
+  "last_error": "older payload refused for: assets/news/dwlar-an-kl-tfl-khta-mn-adara-trmb-llraaya-alaaelya-almnzlya-2806.jpg, assets/news/alhkwma-alymnya-tzwd-skan-taz-almhasra-bkhdma-starlynk-mjana-8fa9.jpg, assets/",
+  "stale": false
  }
 }
