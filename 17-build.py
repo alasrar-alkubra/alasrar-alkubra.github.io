@@ -4011,9 +4011,37 @@ def apply_editorial(items, older):
                 items.append(_keep)
         report = []
         _seen_rows = {}
+        _rows_by_slug = {}
+        for _e0 in slots:
+            _s0 = str(_e0.get('slug') or '').strip()
+            if _s0:
+                _rows_by_slug.setdefault(_s0, []).append(_e0)
+        _drop_pairs = set()
+        for _s0, _lst0 in _rows_by_slug.items():
+            if len(_lst0) < 2:
+                continue
+            _it0 = by_slug.get(_s0) or known.get(_s0) or {}
+            _home = str(_it0.get('section') or '').strip()
+            _win = None
+            for _e0 in _lst0:
+                _esec = str(_e0.get('section') or '').strip()
+                if not _esec and str(_e0.get('slot') or '').startswith('section:'):
+                    _esec = str(_e0['slot']).split(':', 1)[1]
+                if _home and _esec == _home:
+                    _win = _e0
+                    break
+            if _win is None:
+                _win = _lst0[0]
+            for _e0 in _lst0:
+                if _e0 is not _win:
+                    _drop_pairs.add((_e0['slot'], _s0))
+                    print('edition: dup slot dropped: %s kept=%s dropped=%s'
+                          % (_s0, _win.get('slot'), _e0.get('slot')), file=sys.stderr)
         for e in slots:
             slot = e['slot']
             slug = e['slug']
+            if (slot, slug) in _drop_pairs:
+                continue
             _spa = e.get('source_published_at')
             _spdt = _parse_publication_time(_spa) if _spa else None
             if _spdt is not None:
