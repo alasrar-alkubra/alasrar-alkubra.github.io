@@ -3139,7 +3139,7 @@ def apply_source_photos(seq):
         # (assets/news) بتغلب القاعدة، فمافيش استبدال لصورة حقيقية موجودة.
         if not _p:
             _txt = (_it.get('headline') or '') + ' ' + (_it.get('standfirst') or '')
-            if 'منير' in _txt and not str(_it.get('image') or '').startswith('/assets/news/'):
+            if 'محمد منير' in _txt and not str(_it.get('image') or '').startswith('/assets/news/'):
                 _pick = _MOUNIR_IMGS[_MOUNIR_IDX[0] % len(_MOUNIR_IMGS)]
                 for _k in range(len(_MOUNIR_IMGS)):
                     _c = _MOUNIR_IMGS[(_MOUNIR_IDX[0] + _k) % len(_MOUNIR_IMGS)]
@@ -3177,7 +3177,7 @@ def apply_source_photos(seq):
     try:
         _dbg = [{'slug': (_d.get('slug') or ''), 'credit': (_d.get('img_credit') or ''),
                  'image': (_d.get('image') or '')}
-                for _d in seq if 'منير' in ((_d.get('headline') or '') + (_d.get('standfirst') or ''))]
+                for _d in seq if 'محمد منير' in ((_d.get('headline') or '') + (_d.get('standfirst') or ''))]
         if _dbg:
             with open(os.path.join(DIST, 'credit-debug.json'), 'w', encoding='utf-8') as _fh:
                 _fh.write(json.dumps(_dbg[:40], ensure_ascii=False))
@@ -5315,6 +5315,25 @@ def main():
     _front = max(_explicit_fronts or _fronts, key=lambda x: ((x.get('front_seq') or 0), x['dt'])) if _fronts else None
     if _front is not None:
         _lead = _front
+    # سطر التشخيص (main 24/12 07:20): الرئيسي جاي من الترتيب ولا من تثبيت الطبعة؟
+    try:
+        _diag_pool = sorted(_lead_pool, key=_front_key)[:5]
+        _la = _item_age_h(_lead)
+        print('hero diag: lead=%s | sec=%s | tier=%d | age=%s | pin=%s | pool=%d | in24=%d'
+              % (_lead.get('slug'), _lead.get('section'), _front_tier(_lead),
+                 ('%.1fh' % _la) if _la is not None else 'no time',
+                 (_front.get('slug') if _front is not None else 'none'),
+                 len(_lead_pool), len(_in_window)), file=sys.stderr)
+        print('hero diag lead times: pub=%s first=%s dt=%s'
+              % (_lead.get('published_at'), _lead.get('first_seen'), _lead.get('dt')), file=sys.stderr)
+        for _d in _diag_pool:
+            _da = _item_age_h(_d)
+            print('hero cand: %s | %s | tier=%d | age=%s | pub=%s | first=%s | dt=%s'
+                  % (_d.get('slug'), _d.get('section'), _front_tier(_d),
+                     ('%.1fh' % _da) if _da is not None else 'no time',
+                     _d.get('published_at'), _d.get('first_seen'), _d.get('dt')), file=sys.stderr)
+    except Exception as _dexc:
+        print('hero diag failed: %r' % (_dexc,), file=sys.stderr)
     # الخبر الأول يبقى الأول (main 18/12 11:37): الصحافة أهم من الشكل.
     if _front is None:
         set_lead_image(_lead)
