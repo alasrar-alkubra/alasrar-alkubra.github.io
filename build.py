@@ -1420,5 +1420,14 @@ try:
                           % (len(_re7.findall(r'/assets/fallback/', _t7d0)) - len(set(_re7.findall(r'/assets/fallback/([^"\'\s>]+)', _t7d0)))))
     except Exception as _e7d:
         _sys.stderr.write('front dup dedupe skipped: %r\n' % (_e7d,))
+    # main 25/12 00:38: عدّاد البوسترات. الفحص نفسه أداة منفصلة (tools/poster_scan.py)
+    # لأنها محتاجة PIL؛ البناء بيقرا الناتج ويطبع الرقم للمراجعة. مفيش رفض أوتوماتيك.
+    try:
+        import json as _json_pc
+        _pf = _json_pc.load(open('content/poster-flags.json', encoding='utf-8'))
+        _n_pc = len(_pf.get('flagged') or [])
+        _sys.stderr.write('poster check: %d image(s) flagged for review (manual, nothing rejected)\n' % _n_pc)
+    except Exception as _epc:
+        _sys.stderr.write('poster check: no flags file (%r)\n' % (_epc,))
 except Exception as _e7:
     _sys.stderr.write('dup image pass skipped: %r\n' % (_e7,))
