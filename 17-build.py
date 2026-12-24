@@ -1461,9 +1461,27 @@ HERO_MAX_H = 48
 
 
 def _item_age_h(it):
-    '''عمر الخبر بالساعات من وقت نشره الحقيقي، أو None لو مفيش وقت.'''
+    '''عمر الخبر بالساعات من وقت نشره الحقيقي، أو None لو مفيش وقت.
+
+    العمر بيتقاس من أول ظهور (first_seen) أو وقت النشر (published_at) — مش من
+    it['dt']، لأن dt هو وقت الموجة وبيتجدّد مع كل سحب، فخبر عمره ٣ أيام كان
+    بيبان «حديث» ويرجع لوش الصفحة (main 24/12 01:02 و01:33).'''
+    _t = None
+    for _k in ('first_seen', 'published_at'):
+        _v = (it or {}).get(_k)
+        if not _v:
+            continue
+        try:
+            _t = datetime.datetime.fromisoformat(str(_v))
+            break
+        except Exception:
+            _t = None
+    if _t is None:
+        _t = (it or {}).get('dt')
     try:
-        return (NOW - it['dt']).total_seconds() / 3600.0
+        if getattr(_t, 'tzinfo', None) is None:
+            _t = _t.replace(tzinfo=D.TZ)
+        return (NOW - _t).total_seconds() / 3600.0
     except Exception:
         return None
 
