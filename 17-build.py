@@ -1718,6 +1718,33 @@ def _merge_edition_parts(raw):
     return raw
 
 
+_PUB_MAP = [None]
+
+
+def _wire_pub_map():
+    # وقت نشر الخبر في المصدر من ملف الواير (main 24/12 08:48). الختم على صفوف
+    # الطبعة كلها هنا، لأن load_editorial هي المسار الوحيد اللي بيبني الـ2229 صف.
+    # مش من published_at بتاع الصف: ده وقت الطبعة، وبيختم الصف بتاريخ غلط.
+    if _PUB_MAP[0] is not None:
+        return _PUB_MAP[0]
+    out = {}
+    for _p in (os.path.join(ROOT, 'docs', 'wire-state.json'),
+               os.path.join(ROOT, 'content', 'wire-state.json'),
+               os.path.join(ROOT, 'content', 'wire-state-full.json')):
+        try:
+            _d = json.load(open(_p, encoding='utf-8'))
+        except Exception:
+            continue
+        for _r in (_d.get('wire') or []):
+            _s = str(_r.get('slug') or '').strip()
+            if _s and _r.get('published_at'):
+                out[_s] = _r.get('published_at')
+        if out:
+            break
+    _PUB_MAP[0] = out
+    return out
+
+
 def load_editorial():
     try:
         raw = json.load(open(EDITORIAL, encoding='utf-8'))
