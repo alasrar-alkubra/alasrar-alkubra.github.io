@@ -3279,6 +3279,44 @@ _MOUNIR_IMGS = [
 ]
 
 
+# كريدت الصورة: دومين خام مش اسم ناشر (main 24/12 13:43). الأسماء من جدول الخلاصات
+# نفسه (نفس تسمية الموقع للناشر) + الاسمين اللي الديسك أكدهم. أي دومين مش في الخريطة
+# بيفضل زي ما هو — مفيش اختراع أسماء.
+CREDIT_DOMAINS = {
+    'biz.heraldcorp.com': 'هيرالد بيزنس',
+    'sfegypt.com': 'سمارت فاينانس',
+    'almodon.com': 'المدن',
+    'almasryalyoum.com': 'المصري اليوم',
+    'alhurra.com': 'الحرة',
+    'dw.com': 'DW عربية',
+    'youm7.com': 'اليوم السابع',
+    'shorouknews.com': 'الشروق',
+    'al-sharq.com': 'الشرق',
+    'aleqt.com': 'الاقتصادية',
+    'alarabiya.net': 'العربية',
+    'alaraby.co.uk': 'العربي الجديد',
+    'masrawy.com': 'مصراوي',
+    'aawsat.com': 'الشرق الأوسط',
+    'aljazeera.net': 'الجزيرة نت',
+    'independentarabia.com': 'اندبندنت عربية',
+    'cairo24.com': 'القاهرة ٢٤',
+    'elbalad.news': 'صدى البلد',
+    'aa.com.tr': 'الأناضول عربي',
+    'noonpost.com': 'نون بوست',
+}
+
+
+def _credit_name(s):
+    """سطر حقوق الصورة: دومين خام يتحوّل لاسم الناشر (main 24/12 13:43)."""
+    t = str(s or '').strip()
+    m = re.match(r'^الصورة:\s*([a-z0-9.\-]+\.[a-z]{2,})\s*$', t)
+    if m:
+        _ar = CREDIT_DOMAINS.get(m.group(1).lower())
+        if _ar:
+            return 'الصورة: ' + _ar
+    return t
+
+
 def apply_source_photos(seq):
     """خريطة صور المصدر تُطبَّق عند نقطة الاستخدام: صفوف الطبعة تُنشأ بعد خطوة
     الصور، فكانت تخرج بلا صورة وتسقط على فريم القسم (18/12 18:43)."""
@@ -3337,6 +3375,13 @@ def apply_source_photos(seq):
         _cap = _PHOTO_CAPTIONS.get((_it.get('slug') or '').strip())
         _it['img_caption'] = _cap or ''
         _it['img_alt'] = (_cap or _it.get('headline') or '')
+    # الدومين الخام مايتطبعش كريدت (main 24/12 13:43): التصحيح في المصدر هنا مرة واحدة.
+    try:
+        for _it in seq:
+            if _it.get('img_credit'):
+                _it['img_credit'] = _credit_name(_it['img_credit'])
+    except Exception as _cre:
+        print('credit name map failed: %r' % (_cre,), file=sys.stderr)
     try:
         _dbg = [{'slug': (_d.get('slug') or ''), 'credit': (_d.get('img_credit') or ''),
                  'image': (_d.get('image') or '')}
@@ -7017,11 +7062,6 @@ def main():
                 continue
             _lt2 = re.sub(r'(CC[ -]BY[ -]SA?)\s*([٠-٩][٠-٩.]*)',
                           lambda m: m.group(1) + ' ' + m.group(2).translate(_ar2lat), _lt)
-            # الرابط اللي جوه سطر الرخصة (…/licenses/by-sa/3.0) كان بيفضل أرقام هندية
-            # لأن النمط فوق بيلزق على «CC BY-SA» بس (main 24/12 12:46).
-            if 'CC' in _lt2:
-                _lt2 = re.sub(r'(licenses/by[ -]?[a-z]*/)([٠-٩][٠-٩.]*)',
-                              lambda m: m.group(1) + m.group(2).translate(_ar2lat), _lt2)
             if _lt2 != _lt:
                 open(_lp, 'w', encoding='utf-8').write(_lt2)
                 _lic_n += 1
