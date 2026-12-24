@@ -5357,6 +5357,38 @@ def main():
             it['dt'] = NOW
             it['time_real'] = False
             print('no source time and no first_seen, dated at this build: %s' % it.get('slug'), file=sys.stderr)
+    # حارس تكرار الواير (main 24/12 17:14): الواير نفسه بيجيب نفس الخبر مرتين بسلَغين
+    # مختلفين (نفس العنوان، نفس اليوم). الصف الأحدث يكسب، والأقدم يخرج من العرض فقط —
+    # صفحته لو منشورة بتفضل (الموقع append-only)، فالتغيير قابل للرجوع.
+    try:
+        def _dup_key(_t):
+            _x = re.sub(r'[\u064B-\u0652]', '', _t or '')
+            _x = re.sub(r'[^\w\u0600-\u06FF]+', ' ', _x)
+            return ' '.join(_x.split()).strip()
+        _seen_dup = {}
+        _collapsed = []
+        _kept = []
+        for _it in shown:
+            _k = _dup_key(_it.get('headline') or _it.get('title') or '')
+            _d = _it.get('dt')
+            _day = _d.date().isoformat() if hasattr(_d, 'date') else ''
+            if _k and _day:
+                _sig = (_k, _day)
+                if _sig in _seen_dup:
+                    _collapsed.append((_it.get('slug'), _seen_dup[_sig].get('slug')))
+                    continue
+                _seen_dup[_sig] = _it
+            _kept.append(_it)
+        if _collapsed:
+            shown = _kept
+            print('wire dup collapsed: %d (%s)' % (
+                len(_collapsed), ', '.join('%s ~ %s' % (_a, _b) for _a, _b in _collapsed[:5])),
+                file=sys.stderr)
+        else:
+            print('wire dup collapsed: 0', file=sys.stderr)
+    except Exception as _dup_exc:
+        print('wire dup collapsed: guard failed (%s)' % str(_dup_exc)[:80], file=sys.stderr)
+
     sections = {}
     for it in shown:
         sections.setdefault(it['section'], []).append(it)
