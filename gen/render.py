@@ -505,8 +505,30 @@ def video_figure(it):
 NO_PHOTO_SLUGS = {'wzyr-alzraaa-ykshf-khta-mwajha-alklab-aldala-twfry-200-alf-j-ecdc'}
 
 
+_NO_PHOTO_CACHE = [None]
+
+def _excluded_slugs():
+    if _NO_PHOTO_CACHE[0] is not None:
+        return _NO_PHOTO_CACHE[0]
+    _out = set()
+    try:
+        _f = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                          'content', 'photo-exclusions.json')
+        _d = json.load(open(_f, encoding='utf-8'))
+        for _r in (_d.get('reject') or []):
+            if isinstance(_r, dict) and _r.get('slug'):
+                _out.add(str(_r['slug']).strip())
+            elif isinstance(_r, str):
+                _out.add(_r.strip())
+    except Exception:
+        _out = set()
+    _NO_PHOTO_CACHE[0] = _out
+    return _out
+
+
 def _no_photo(it):
-    return (it.get('slug') or '') in NO_PHOTO_SLUGS
+    _s = str((it or {}).get('slug') or '').strip()
+    return _s in NO_PHOTO_SLUGS or _s in _excluded_slugs()
 
 
 def caption(it):
