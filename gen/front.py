@@ -716,16 +716,16 @@ def _dedupe_fallbacks(h):
         if name not in used:
             used.add(name)
             return m.group(0)
+        # البديل من جدول قسم الصورة نفسه فقط (main 23/12: ممنوع فريم من برّه الجدول).
+        # لو جدول القسم كله مستخدم، البديل هو الختم — مسموح في كل الأقسام.
         cands = []
         for _sec in by_name.get(name, []):
             cands.extend(SECTION_PHOTO[_sec])
-        cands.extend(_all_names)
-        cands.extend(GENERIC)
         for c in cands:
             if c not in used:
                 used.add(c)
                 return '/assets/fallback/' + c
-        return m.group(0)          # المكتبة كلها مستخدمة: ما نلمسش حاجة
+        return '/assets/lib/neutral.jpg'
 
     # صور المصدر كمان (main 25/12 01:17): نفس صورة /assets/news/ على كارتين بتتشال
     # بتمريرة المكرر المتتالي وبيسيب كارت فاضي. التانية بتاخد بديل من المكتبة.
@@ -734,11 +734,7 @@ def _dedupe_fallbacks(h):
         if name not in used:
             used.add(name)
             return m.group(0)
-        for c in _all_names + list(GENERIC):
-            if c not in used:
-                used.add(c)
-                return '/assets/fallback/' + c
-        return m.group(0)
+        return '/assets/lib/neutral.jpg'
 
     h = re.sub(r'/assets/fallback/([^"\'\s>]+)', _rep2, h)
     return re.sub(r'/assets/news/([^"\'\s>]+)', _rep3, h)
