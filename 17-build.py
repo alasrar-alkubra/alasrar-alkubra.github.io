@@ -1745,7 +1745,56 @@ def _wire_pub_map():
     return out
 
 
+def _apply_overrides(rows):
+    try:
+        _ov = json.load(open(os.path.join(ROOT, 'content', 'overrides.json'), encoding='utf-8'))
+        _ovrows = _ov.get('rows') or []
+    except Exception:
+        return rows
+    if not _ovrows or not isinstance(rows, list):
+        return rows
+    try:
+        _alm = json.load(open(os.path.join(ROOT, 'content', 'slug-aliases.json'), encoding='utf-8')) or {}
+    except Exception:
+        _alm = {}
+    _idx = {}
+    for _i, _r in enumerate(rows):
+        _s = str((_r or {}).get('slug') or '').strip()
+        if _s:
+            _idx[_s] = _i
+    _n = 0
+    for _o in _ovrows:
+        if not isinstance(_o, dict):
+            continue
+        _s = str(_o.get('slug') or '').strip()
+        if not _s or _s in UNPUBLISH:
+            continue
+        if _s in _alm:
+            print('override dropped (slug is a redirect): %s' % _s, file=sys.stderr)
+            continue
+        if _s in _idx:
+            _row = dict(rows[_idx[_s]] or {})
+            for _k, _v in _o.items():
+                if _v not in (None, ''):
+                    _row[_k] = _v
+            rows[_idx[_s]] = _row
+        else:
+            _row = {'slot': 'section:' + str(_o.get('section') or 'misr'),
+                    'slug': _s, 'authored': True}
+            _row.update({k: v for k, v in _o.items() if v not in (None, '')})
+            rows.append(_row)
+            _idx[_s] = len(rows) - 1
+        _n += 1
+    if _n:
+        print('overrides applied: %d' % _n, file=sys.stderr)
+    return rows
+
+
 def load_editorial():
+    return _apply_overrides(_load_editorial_raw())
+
+
+def _load_editorial_raw():
     try:
         raw = json.load(open(EDITORIAL, encoding='utf-8'))
         raw = _merge_edition_parts(raw)
