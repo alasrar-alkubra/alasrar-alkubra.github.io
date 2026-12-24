@@ -1198,6 +1198,8 @@ EDITORIAL_STALE_AFTER = 20 * 60  # بعدها تُبنى الصفحة من ال�
 # ملف طبعة بطابعه في المستقبل بأكتر من كده بيتخطى هو لوحده (main 23/12 10:39):
 # الفحص كان على أحدث طابع في الدمج كله، فملف واحد غلط كان بيسقّط شغل كل الكتّاب.
 ED_FUTURE_SKIP_MIN = 10
+# طبعة أقدم من كده ما تتطبقش خالص (main 24/12 10:52): صف قديم كان بيثبّت الخانة للأبد.
+ED_STALE_PART_AFTER_H = 24
 ED_DUP = {'slugs': 0, 'rows': 0, 'max': 0}
 ED_FUT = {'parts': 0, 'lead': 0}
 EDIT_STATE = {'state': 'absent', 'applied': [], 'slots': [], 'merged_from': 'incoming', 'generated_at': ''}
@@ -1545,6 +1547,8 @@ def _fresh_window(seq, hours, fallback_hours=None):
 WIRE_FALLBACK = []
 # بناء بلا صفوف في نافذة الواير ليس نتيجة: نحتفظ بالملف السابق ونعلّمه قديمًا
 WIRE_RECENT_STALE = []
+# هل نافذة الواير كتبت الملف الرسمي في البناء ده؟ (main 24/12 10:50)
+WIRE_RECENT_WROTE = []
 
 
 def _saved_editorial():
@@ -1631,6 +1635,20 @@ def _merge_edition_parts(raw):
             ED_FUT['skipped'] = int(ED_FUT.get('skipped') or 0) + 1
             print('edition: skipped part %s (stamp %s, +%d min ahead)'
                   % (_n0, _g0, _lead0), file=sys.stderr)
+            continue
+        # طبعة أقدم من ٢٤ ساعة ما تتطبقش (main 24/12 10:52): الدمج كان بيقرا كل الأجزاء
+        # بلا سقف زمني، فصف عمره ٦ أيام كان لسه بيثبّت خانته (٥ خانات كانت كده).
+        _age0 = None
+        try:
+            _gdt1 = datetime.datetime.fromisoformat(str(_g0).replace('Z', '+00:00'))
+            if _gdt1.tzinfo is None:
+                _gdt1 = _gdt1.replace(tzinfo=D.TZ)
+            _age0 = (NOW - _gdt1.astimezone(D.TZ)).total_seconds() / 3600.0
+        except Exception:
+            _age0 = None
+        if _age0 is not None and _age0 > ED_STALE_PART_AFTER_H:
+            ED_FUT['stale'] = int(ED_FUT.get('stale') or 0) + 1
+            print('edition file skipped (stale): %s age=%.1fh' % (_n0, _age0), file=sys.stderr)
             continue
         _kept.append((_g0, _n0, _pd0))
     _loaded = _kept
@@ -3907,6 +3925,11 @@ def save_recent(items):
               ' (items=%d, no-slug=%d, older-than-%dmin=%d, time_real-false=%d)'
               % (_n_all, _n_noslug, RECENT_MIN, _n_old, _n_notreal),
               file=sys.stderr)
+        # السطر لازم يطلع في build-notes حتى لو مفيش صفوف (main 24/12 10:42):
+        # «مفيش سطر» مكانش معناه إن الحاجة شغالة، كان معناه إن البناء خرج قبل ما يطبع.
+        print('wire recent: rows=0 guard=no-rows items=%d older-than-%dmin=%d'
+              % (_n_all, RECENT_MIN, _n_old),
+              file=sys.stderr)
         WIRE_RECENT_STALE.append(True)
         return
     try:
@@ -3992,6 +4015,7 @@ def save_recent(items):
             json.dump(_payload, open(_dw, 'w', encoding='utf-8'), ensure_ascii=False)
         except Exception as _dwx:
             print('wire-recent docs copy failed: %r' % (_dwx,), file=sys.stderr)
+        WIRE_RECENT_WROTE.append(True)
         print('wire-recent wrote %d rows at %s' % (len(rows), iso(NOW)), file=sys.stderr)
     except Exception as exc:
         print('recent window save failed', exc, file=sys.stderr)
@@ -7246,18 +7270,37 @@ def main():
                          'body': [], 'body_chars': 0,
                          'image': _r.get('image') if str(_r.get('image') or '').startswith('http') else ''})
         _rec.sort(key=lambda r: r.get('dt') or '', reverse=True)
-        _payload2 = {'generated_at': iso(NOW), 'minutes': RECENT_MIN,
-                     'items': _rec, 'source': 'wire-state'}
-        _blob = json.dumps(_payload2, ensure_ascii=False)
-        for _dst in (os.path.join(DIST, 'wire-recent.json'), WIRE_RECENT):
-            try:
-                with open(_dst + '.tmp', 'w', encoding='utf-8') as _fh:
-                    _fh.write(_blob)
-                os.replace(_dst + '.tmp', _dst)
-            except Exception as _w2:
-                print('wire-recent write failed (%s): %r' % (_dst, _w2), file=sys.stderr)
-        print('wire-recent published: %d rows from wire-state at %s' % (len(_rec), iso(NOW)),
-              file=sys.stderr)
+        if WIRE_RECENT_WROTE:
+            # نافذة الواير كتبت الملف الرسمي في البناء ده: مفيش كتابة تانية فوقه.
+            # الكتابة القديمة كانت بتمسح الحقول الجديدة وترجّع الشكل القديم (main 24/12 10:50).
+            print('wire-recent kept: the recent window already wrote it (%d rows from wire-state available)'
+                  % len(_rec), file=sys.stderr)
+        else:
+            _newest2 = None
+            for _r in _rec:
+                _d0 = D.pub_dt(_r.get('dt'))
+                if _d0 is not None and (_newest2 is None or _d0 > _newest2):
+                    _newest2 = _d0
+            _payload2 = {'generated_at': iso(NOW),
+                         'newest_source_item_at': iso(_newest2) if _newest2 else '',
+                         'official_path': BASE + '/wire-recent.json',
+                         'minutes': RECENT_MIN, 'items': _rec, 'source': 'wire-state'}
+            _blob = json.dumps(_payload2, ensure_ascii=False)
+            # content/wire-recent.json اتشال نهائيًا (main 24/12 10:38): مسار واحد رسمي هو /wire-recent.json
+            for _dst in (os.path.join(DIST, 'wire-recent.json'),):
+                try:
+                    with open(_dst + '.tmp', 'w', encoding='utf-8') as _fh:
+                        _fh.write(_blob)
+                    os.replace(_dst + '.tmp', _dst)
+                except Exception as _w2:
+                    print('wire-recent write failed (%s): %r' % (_dst, _w2), file=sys.stderr)
+            _age2 = ((NOW - _newest2).total_seconds() / 3600.0) if _newest2 else None
+            print('wire recent: newest_source_item_at=%s age=%s rows=%d official=%s/wire-recent.json (from wire-state)'
+                  % (iso(_newest2) if _newest2 else 'unknown',
+                     ('%.1fh' % _age2) if _age2 is not None else 'unknown', len(_rec), BASE),
+                  file=sys.stderr)
+            print('wire-recent published: %d rows from wire-state at %s' % (len(_rec), iso(NOW)),
+                  file=sys.stderr)
     except Exception as _wrx:
         print('wire-recent publish skipped: %r' % (_wrx,), file=sys.stderr)
     if EMPTY_BODY:
