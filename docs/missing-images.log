@@ -2,7 +2,7 @@ assign: /assets/fallback/neutral-sport-ball-grass.jpg on /news/bandyf-mdyra-fnya
 assign: /assets/fallback/neutral-arab-casablanca-street.jpg on /news/alymn-tsayd-fy-6-mhafzat-wthdhyrat-mn-kartha-ansanya-wshyka-f64f/
 assign: /assets/fallback/neutral-sport-indoor-hall.jpg on /news/aldwry-alasbany-ryal-mdryd-yktsh-awsaswna-bkhmasya-watltykw-5160/
 assign: /assets/fallback/neutral-arab-amman.jpg on /news/hlfa-kyyf-alawrwbywn-yokdwn-damhm-lzylynsky-bad-antqadat-mn-3eae/
-no photo: added /assets/fallback/weather-sea.jpg to /news/Hbs-mhnds-amyn-fy-qDya-shrka-btrwl-balaskndrya/
+photo re-pick: /assets/fallback/aleppo-city.jpg -> /assets/fallback/weather-sea.jpg on /news/Hbs-mhnds-amyn-fy-qDya-shrka-btrwl-balaskndrya/
 no photo: added /assets/fallback/infra-road-2.jpg to /news/trky-alalshykh-yhdy-almthf-almsry-tsjylat-hward-kartr/
 assign: /assets/fallback/neutral-econ-numbers-screen.jpg on /news/ntnyahw-ythm-ayznkwt-btshyl-ahtmal-aghtyalh-b318/
 photo re-pick: /assets/fallback/belgrade-city.jpg -> /assets/fallback/infra-road-2.jpg on /news/aamq-nqta-ala-alard-khndq-maryana-w-mtr-tht-almya-zjvs/
@@ -426,7 +426,7 @@ assign: /assets/fallback/neutral-world-map-ar.jpg on /news/brytanya-25-msjda-wmd
 assign: /assets/fallback/neutral-sport-pitch-empty.jpg on /news/athad-alkra-yaln-ahala-abd-alnasr-mhmd-mdyr-alkra-balzmalk-a-417e/
 assign: /assets/fallback/neutral-world-parliament-dome.jpg on /news/bad-ywma-hkwma-ayznkwt-amam-awl-akhtbar-lhjb-althqa-044f/
 assign: /assets/fallback/neutral-sport-indoor-hall.jpg on /news/lawl-mra-fy-tarykhh-alzmalk-btla-lkas-alswbr-lkra-alsla-ala-733d/
-photo re-pick: /assets/fallback/aleppo-city.jpg -> /assets/fallback/infra-bridge-2.jpg on /news/hda-alatrby-tshf-awal-swra-shkhSytha-fy-slTan-aldyb/
+no photo: added /assets/fallback/infra-bridge-2.jpg to /news/hda-alatrby-tshf-awal-swra-shkhSytha-fy-slTan-aldyb/
 assign: /assets/fallback/neutral-world-city-skyline-eu.jpg on /news/fnlnda-astkhbarat-rwsya-hawlt-akhtraq-hsabat-mswlyn-ala-sygnal/
 assign: /assets/fallback/neutral-world-un-geneva.jpg on /news/sywl-wwashntn-tatzman-thdyd-mwad-nql-qyada-alamlyat-fy-wqt-a-8a14/
 assign: /assets/fallback/neutral-arab-amman.jpg on /news/aatrad-sarwkhyn-batjah-alryad-walhwthywn-yalnwn-mqtl-akthr-m-0699/
@@ -461,6 +461,7 @@ no photo: added /assets/fallback/dam-reservoir.jpg to /news/mstthmr-bytkwyn-almk
 assign: /assets/fallback/neutral-sport-pitch-empty.jpg on /news/alywm-alzmalk-ywajh-altyran-bdwry-altaera-fy-aaada-mbaraa-az-82f7/
 no photo: added /assets/fallback/dam-reservoir.jpg to /news/wkyL-talym-alqlywbya-ystdy-mdyr-idara-lltHqyq-bsb-tdny-alHDr/
 assign: /assets/fallback/neutral-health-ambulance.jpg on /news/drasa-altard-llkthyr-mn-aldw-fy-allyl-yzyd-mn-khtr-alasaba-b-c161/
+no photo: added /assets/fallback/weather-sea.jpg to /news/shba-almkhabz-tklfa-antaj-alkhbz-lm-traja-mndh-amayn-2c7f/
 no photo: added /assets/fallback/dam-reservoir.jpg to /news/wfah-rytshard-bwrtnw-njm-the-sopranos-an-79/
 no photo: added /assets/fallback/weather-sea.jpg to /news/zylynsky-yaln-tnfydh-awl-drba-najha-balsarwkh-albalysty-alaw-2403/
 no photo: added /assets/fallback/weather-sea.jpg to /news/tHdhyr-mn-wSfat-alaaj-alHrwq-almnzlya/
@@ -594,6 +595,7 @@ assign: /assets/fallback/neutral-sport-ball-grass.jpg on /news/alaala-llaalam-yt
 assign: /assets/fallback/neutral-sport-pitch-empty.jpg on /news/astwn-fyla-yhzm-tshylsy-2-0-fy-stamfrd-brydj/
 assign: /assets/fallback/neutral-sport-indoor-hall.jpg on /news/nywkasl-yaln-twjhh-lbna-mlab-jdyd-bjwar-sant-jyms-bark-wsaa-ysthddf-66-alf-9f2c/
 assign: /assets/fallback/neutral-health-ambulance.jpg on /news/aktshaf-mdhhl-bshan-alrman-hl-yhml-mftah-alaj-ahd-akhtr-amra-9b68/
+no photo: added /assets/fallback/dam-reservoir.jpg to /news/alardn-alnwab-yqr-tadylat-aldman-alajtmay-wyrfa-sn-altqaad-5b3e/
 assign: /assets/fallback/neutral-world-globe.jpg on /news/aajl-atlaq-nar-bmrkz-kwlyj-mwl-fy-blwmynghtwn-bandyana-alamr-fae5/
 assign: /assets/fallback/neutral-health-ambulance.jpg on /news/msra-shkhs-wasaba-11-akhryn-fy-hadth-mykrwbas-bdmnhwr-488a/
 assign: /assets/fallback/neutral-world-globe.jpg on /news/shrt-kalyfwrnya-taathr-ala-rqaeq-msrwqa-mn-infydya-tfwwq-qymtha-200-mlywn-dwlar/
