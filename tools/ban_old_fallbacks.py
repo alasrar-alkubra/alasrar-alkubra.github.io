@@ -255,14 +255,11 @@ def title_is_eg(t, sec):
 
 
 def card_is_eg(html, pos, sec):
-    """خبر مصري؟ القسم «مصر» يحسم، وغير كده العنوان لازم يحمل مصر/مكان مصري
-    ومفيهوش مكان أجنبي (خبر غزة فيه «مصرية» مش معناه إنه مصري)."""
-    if sec == 'misr':
-        return True
-    t = card_text(html, pos)
-    if FOREIGN.search(t):
-        return False
-    return bool(EG_CORE.search(t) or EG_PLACE.search(t))
+    """خبر مصري؟ نفس قاعدة الفيجور بالحرف (main 24/12 18:48: القاعدة واحدة للاتنين).
+    الكارت كان بيحسم بـ«القسم مصري» قبل ما يبص للعنوان، فكارت خبر سوريا/ليبيا في قسم
+    «مصر» كان بياخد فريم شارع مصري، والفيجور بتاع نفس الخبر بياخد الختم. الاتنين بقوا
+    على title_is_eg: مكان أجنبي في العنوان يغلب القسم."""
+    return title_is_eg(card_text(html, pos), sec)
 
 
 class Picker(object):
