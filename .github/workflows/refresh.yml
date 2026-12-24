@@ -505,7 +505,7 @@ jobs:
               _out = open('/tmp/build.out', encoding='utf-8', errors='replace').read().splitlines()
           except Exception:
               _out = []
-          _want = ('videos:', 'onerror:', 'retract:', 'photos:', 'live results:', 'fixtures',
+          _want = ('hero diag', 'hero cand', 'videos:', 'onerror:', 'retract:', 'photos:', 'live results:', 'fixtures',
                    'modified:', 'tpl:', 'frame guard:', 'photo guard:', 'credit guard:', 'sitemap:',
                    'fallback guard:', 'payload:', 'index:', 'archive',
                    'egyptian frames', 'photo restore:', 'edition:')
@@ -513,11 +513,12 @@ jobs:
           # credit guard فوق الملف (main 22/12 18:49): صورة منافس منشورة مش سطر في النص،
           # لازم تبان أول حاجة بعد الهيدر عشان محدش يقرا الملف ويعدي عليها.
           _cred = [_l for _l in _keep if _l.startswith('credit guard:')]
-          _rest = [_l for _l in _keep if not _l.startswith('credit guard:')]
+          _hero = [_l for _l in _keep if _l.startswith('hero diag') or _l.startswith('hero cand')]
+          _rest = [_l for _l in _keep if not _l.startswith('credit guard:') and not _l.startswith('hero diag') and not _l.startswith('hero cand')]
           _notes = ['built_at: %s' % (v.get('built_at') or '-'),
                     'items: %s' % (v.get('items') or 0),
                     'sitemap urls: %d' % sm,
-                    'feeds skipped: %s' % (sk or '0')] + _cred + _rest[-40:]
+                    'feeds skipped: %s' % (sk or '0')] + _cred + _hero + _rest[-40:]
           with open('content/build-notes.txt', 'w', encoding='utf-8') as fh:
               fh.write('\n'.join(_notes) + '\n')
           print('build notes: %d line(s)' % len(_notes))
