@@ -1,13 +1,6 @@
 {
  "applied": [],
- "failed": [
-  {
-   "payload": "fix2b-2026-12-24-0743.json",
-   "error": "older payload refused for: assets/news/dwlar-an-kl-tfl-khta-mn-adara-trmb-llraaya-alaaelya-almnzlya-2806.jpg",
-   "fails": 3,
-   "stale": true
-  }
- ],
+ "failed": [],
  "pruned": [],
  "pending_after": [
   "fix2-2026-12-24-0733.json",
