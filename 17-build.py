@@ -4014,6 +4014,23 @@ def apply_editorial(items, older):
         for e in slots:
             slot = e['slot']
             slug = e['slug']
+            _spa = e.get('source_published_at')
+            _spdt = _parse_publication_time(_spa) if _spa else None
+            if _spdt is not None:
+                if getattr(_spdt, 'tzinfo', None) is None:
+                    _spdt = _spdt.replace(tzinfo=D.TZ)
+                try:
+                    _spage = (NOW - _spdt).total_seconds() / 3600.0
+                except Exception:
+                    _spage = None
+                if _spage is not None and _spage > 48:
+                    print('edition: row dropped %s source_published_at=%s (%.1fh old)'
+                          % (slug, _spa, _spage), file=sys.stderr)
+                    report.append({'slot': slot, 'slug': slug, 'status': 'dropped',
+                                   'reason': 'source published %.1fh ago' % _spage})
+                    continue
+            else:
+                globals().setdefault('_NO_SRC_TIME', []).append(slug)
             _seen_rows[(slot, slug)] = len(report)
             it = by_slug.get(slug) or known.get(slug)
             # خانة تشير إلى صف في الموجة برابطه: الخبر الجديد يُنشئ صفحته، لا يُرفض
@@ -5974,6 +5991,10 @@ def main():
                 _eage = int((NOW - _eg.astimezone(D.TZ)).total_seconds() // 60)
             except Exception:
                 _eage = -1
+        _ns = globals().get('_NO_SRC_TIME') or []
+        if _ns:
+            print('edition: rows with unknown source time: %d (%s)'
+                  % (len(_ns), ', '.join(_ns[:10])), file=sys.stderr)
         print('edition: merged %d rows (state=%s, age=%d min)'
               % (int(EDIT_STATE.get('rows') or 0),
                  str(EDIT_STATE.get('state') or 'unknown'), _eage), file=sys.stderr)
