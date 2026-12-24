@@ -591,12 +591,15 @@ jobs:
             exit 1
           fi
           push_log=$(mktemp)
-          for attempt in 1 2; do
+          for attempt in 1 2 3; do
             if (( attempt > 1 )); then
               # تعارض دفع مش سباق refs: التشغيلة بدأت قبل كوميت دخل main (طبعة الديسك مثلًا)،
               # وإعادة المحاولة من غير سحب بتفشل بنفس السبب كل مرة (main 22/12 11:15).
               git stash push --include-untracked --quiet -m push-retry || true
-              if git fetch --quiet origin main && git rebase origin/main > "$push_log" 2>&1; then
+              # git fetch origin main بيحدث FETCH_HEAD بس، و origin/main بيفضل قديم،
+              # فـ push بعده بيرفض بـ cannot lock ref (expected <sha قديم>) — ده سبب فشل
+              # 5955 و 5996 (main 24/12 12:50). لازم نحدث الـremote-tracking ref نفسه.
+              if git fetch --quiet origin "main:refs/remotes/origin/main" && git rebase origin/main > "$push_log" 2>&1; then
                 echo 'rebased on origin/main'
                 # بعد rebase ناجح ادفع فورًا واخرج: الرجوع لأول اللوب كان بيعمل rebase
                 # تاني على شجرة مش نضيفة فيفشل البناء (main 22/12 11:27).
@@ -629,8 +632,8 @@ jobs:
               exit 0
             fi
             cat "$push_log" >&2
-            if (( attempt == 2 )); then
-              echo 'REFUSING TO PUBLISH: the snapshot push failed again after two attempts.' >&2
+            if (( attempt == 3 )); then
+              echo 'REFUSING TO PUBLISH: the snapshot push failed again after three attempts.' >&2
               record_failure 'docs push failed twice' "$(cat "$push_log")" || true
               exit 1
             fi
@@ -641,7 +644,7 @@ jobs:
               exit 1
             fi
             # فاصل قصير قبل كل إعادة محاولة: السباق على refs/heads/main بيخلص في ثانية
-            sleep 5
+            sleep 8
             if ! git pull --rebase --autostash origin main; then
               if ! git rebase --abort; then
                 echo 'Rebase cleanup failed or no rebase remained to abort.' >&2
