@@ -1786,11 +1786,12 @@
       "thumb": "/assets/news/alsysy-yatlaq-alastratygya-alwtnya-althanya-lhqwq-alansan-2027-2031.jpg"
     },
     "alsytra-ala-hryq-fy-mkhbz-baswan-1c2a": {
-      "credit": "الصورة: القاهرة ٢٤",
-      "file": "alsytra-ala-hryq-fy-mkhbz-baswan-1c2a.jpg",
       "image": "/assets/news/alsytra-ala-hryq-fy-mkhbz-baswan-1c2a.jpg",
-      "note": "source photo",
-      "thumb": "/assets/news/alsytra-ala-hryq-fy-mkhbz-baswan-1c2a.jpg"
+      "thumb": "/assets/news/alsytra-ala-hryq-fy-mkhbz-baswan-1c2a.jpg",
+      "file": "alsytra-ala-hryq-fy-mkhbz-baswan-1c2a.jpg",
+      "credit": "الصورة: القاهرة ٢٤",
+      "caption": "أثر الحريق في المخبز",
+      "note": "source photo"
     },
     "alsytra-ala-hryq-shb-fa-jraj-syarat-balkhsws-62fb": {
       "credit": "الصورة: البلد",
@@ -5934,8 +5935,9 @@
       "image": "/assets/news/alknyst-ymnh-hkwma-ayznkwt-althqa-wntnyahw-ykhrj-mn-reasa-al-neoe.jpg",
       "thumb": "/assets/news/alknyst-ymnh-hkwma-ayznkwt-althqa-wntnyahw-ykhrj-mn-reasa-al-neoe.jpg",
       "file": "alknyst-ymnh-hkwma-ayznkwt-althqa-wntnyahw-ykhrj-mn-reasa-al-neoe.jpg",
-      "credit": "الصورة: youtube.com",
-      "note": "wired from disk"
+      "credit": "الصورة: الجزيرة نت",
+      "caption": "حكومة آيزنكوت بعد نيل الثقة",
+      "note": "source photo"
     },
     "asraeyl-labyd-ytahd-bmwajha-alanf-wghwlan-ytmen-alarb-2eb5": {
       "image": "/assets/news/asraeyl-labyd-ytahd-bmwajha-alanf-wghwlan-ytmen-alarb-2eb5.jpg",
@@ -9131,7 +9133,7 @@
       "thumb": "/assets/news/alfqr-fy-msr-arqam-ghyr-msbwqa-hsb-almsh-alrsmy-bat-akthr-mn-7b0e.jpg",
       "file": "alfqr-fy-msr-arqam-ghyr-msbwqa-hsb-almsh-alrsmy-bat-akthr-mn-7b0e.jpg",
       "credit": "الصورة: مباشر",
-      "caption": "الجهاز المركزي للتعبئة العامة والإحصاء",
+      "caption": "مقر الجهاز المركزي للتعبئة العامة والإحصاء",
       "note": "source photo"
     },
     "barak-hnak-frsa-latfaq-byn-asraeyl-wswrya-fy-ahd-ayznkwt-8516": {
@@ -9211,7 +9213,7 @@
       "thumb": "/assets/news/msra-aamlyn-fy-anhyar-Hfra-tnqyb-aan-athar-balgyda-wqbD-3-mtwrTyn.jpg",
       "file": "msra-aamlyn-fy-anhyar-Hfra-tnqyb-aan-athar-balgyda-wqbD-3-mtwrTyn.jpg",
       "credit": "الصورة: صدى البلد",
-      "caption": "حفرة التنقيب",
+      "caption": "حفرة تنقيب عن الآثار انهارت بالجيزة",
       "note": "source photo"
     },
     "Hmla-lltmwyn-baramnt-tDbT-bwyat-mnthya-alSlaHya-fy-mkhzn-ghyr-mrkhS": {
@@ -9219,7 +9221,7 @@
       "thumb": "/assets/news/Hmla-lltmwyn-baramnt-tDbT-bwyat-mnthya-alSlaHya-fy-mkhzn-ghyr-mrkhS.jpg",
       "file": "Hmla-lltmwyn-baramnt-tDbT-bwyat-mnthya-alSlaHya-fy-mkhzn-ghyr-mrkhS.jpg",
       "credit": "الصورة: القاهرة ٢٤",
-      "caption": "عبوات بويات مضبوطة داخل سيارة",
+      "caption": "كمية مضبوطة في سيارة تموين",
       "note": "source photo"
     },
     "msra-nzyl-bmrz-lalaj-aladman-balwraq-bad-sqwTh-mn-Tabq-awl": {
@@ -9258,8 +9260,8 @@
       "image": "/assets/news/aldwlar-qrb-54-gnyha-fy-msthl-tamlat-alkhmys-balb-nwk-msrya-9f12.jpg",
       "thumb": "/assets/news/aldwlar-qrb-54-gnyha-fy-msthl-tamlat-alkhmys-balb-nwk-msrya-9f12.jpg",
       "file": "aldwlar-qrb-54-gnyha-fy-msthl-tamlat-alkhmys-balb-nwk-msrya-9f12.jpg",
-      "credit": "الصورة: مباشر",
-      "caption": "أوراق دولارية",
+      "credit": "الصورة: بانكرز توداي",
+      "caption": "أوراق نقدية من الجنيه المصري والدولار",
       "note": "source photo"
     },
     "mstshar-almalya-ykshf-mwad-trh-amla-al-jnyh-almadnya-aljdyda-94ac": {
@@ -9291,15 +9293,15 @@
       "thumb": "/assets/news/qmaSan-yastqr-ala-mlamH-tshkyl-alahly-amam-syramyka-klywbatra.jpg",
       "file": "qmaSan-yastqr-ala-mlamH-tshkyl-alahly-amam-syramyka-klywbatra.jpg",
       "credit": "الصورة: صدى البلد",
-      "caption": "لاعبو الأهلي قبل المباراة",
+      "caption": "لاعبو الأهلي في مباراة",
       "note": "source photo"
     },
     "trmp-ywajh-qraran-bshan-tshyd-qywd-tsdyr-rqayq-aldhka-alastnay-llSyn": {
       "image": "/assets/news/trmp-ywajh-qraran-bshan-tshyd-qywd-tsdyr-rqayq-aldhka-alastnay-llSyn.jpg",
       "thumb": "/assets/news/trmp-ywajh-qraran-bshan-tshyd-qywd-tsdyr-rqayq-aldhka-alastnay-llSyn.jpg",
       "file": "trmp-ywajh-qraran-bshan-tshyd-qywd-tsdyr-rqayq-aldhka-alastnay-llSyn.jpg",
-      "credit": "الصورة: CNBC عربية",
-      "caption": "ترامب وشي جين بينغ",
+      "credit": "الصورة: القاهرة مباشر",
+      "caption": "شريحة ذكاء اصطناعي",
       "note": "source photo"
     },
     "asws-tkshf-an-dmya-rwbwt-baldhka-alastnay-llmHadtha": {
@@ -9307,7 +9309,7 @@
       "thumb": "/assets/news/asws-tkshf-an-dmya-rwbwt-baldhka-alastnay-llmHadtha.jpg",
       "file": "asws-tkshf-an-dmya-rwbwt-baldhka-alastnay-llmHadtha.jpg",
       "credit": "الصورة: صدى البلد",
-      "caption": "دمية الروبوت الجديدة من أسوس",
+      "caption": "دمية روبوت بالذكاء الاصطناعي من أسوس",
       "note": "source photo"
     },
     "alSHa-tftH-Hrkh-tklyf-tkmlylya-lSbydla-alsnan": {
@@ -9322,8 +9324,8 @@
       "image": "/assets/news/alnwm-bsmaaT-aladhn-wathrh-ala-alsm.jpg",
       "thumb": "/assets/news/alnwm-bsmaaT-aladhn-wathrh-ala-alsm.jpg",
       "file": "alnwm-bsmaaT-aladhn-wathrh-ala-alsm.jpg",
-      "credit": "الصورة: كليفلاند كلينك",
-      "caption": "النوم بسماعة أذن",
+      "credit": "الصورة: Cleveland Clinic",
+      "caption": "رجل نائم",
       "note": "source photo"
     },
     "dbt-3-mlayyn-jnyh-hsyla-alatjar-balamla-alajnbya-e53e": {
@@ -9436,6 +9438,270 @@
       "file": "alswaq-alywm-alwahd-bmdyna-mwt-baldakhla-ttwfr-alsla-basear-mnafsa-0083.jpg",
       "credit": "الصورة: القاهرة ٢٤",
       "caption": "سوق اليوم الواحد بمدينة موط",
+      "note": "source photo"
+    },
+    "syola-mrwrya-fy-aghlb-shwar-alaqahra-waljyza-sbah-alkhmys-8c56": {
+      "image": "/assets/news/syola-mrwrya-fy-aghlb-shwar-alaqahra-waljyza-sbah-alkhmys-8c56.jpg",
+      "thumb": "/assets/news/syola-mrwrya-fy-aghlb-shwar-alaqahra-waljyza-sbah-alkhmys-8c56.jpg",
+      "file": "syola-mrwrya-fy-aghlb-shwar-alaqahra-waljyza-sbah-alkhmys-8c56.jpg",
+      "credit": "الصورة: القاهرة ٢٤",
+      "caption": "طريق سريع مزدحم بالسيارات في القاهرة",
+      "note": "source photo"
+    },
+    "850-kra-madnya-mn-qaa-almHyT-tthyr-Hyra-alalma-Hwl-mnshaha": {
+      "image": "/assets/news/850-kra-madnya-mn-qaa-almHyT-tthyr-Hyra-alalma-Hwl-mnshaha.jpg",
+      "thumb": "/assets/news/850-kra-madnya-mn-qaa-almHyT-tthyr-Hyra-alalma-Hwl-mnshaha.jpg",
+      "file": "850-kra-madnya-mn-qaa-almHyT-tthyr-Hyra-alalma-Hwl-mnshaha.jpg",
+      "credit": "الصورة: صدى البلد",
+      "caption": "كرتان معدنيتان استُخرجتا من قاع المحيط",
+      "note": "source photo"
+    },
+    "sqwt-hafla-fy-wad-btshyabas-almksykya-wmqtl-ma-byn-11-w13-shkhsa-3e77": {
+      "image": "/assets/news/sqwt-hafla-fy-wad-btshyabas-almksykya-wmqtl-ma-byn-11-w13-shkhsa-3e77.jpg",
+      "thumb": "/assets/news/sqwt-hafla-fy-wad-btshyabas-almksykya-wmqtl-ma-byn-11-w13-shkhsa-3e77.jpg",
+      "file": "sqwt-hafla-fy-wad-btshyabas-almksykya-wmqtl-ma-byn-11-w13-shkhsa-3e77.jpg",
+      "credit": "الصورة: El Universal",
+      "caption": "عناصر إنقاذ في موقع سقوط حافلة",
+      "note": "source photo"
+    },
+    "msjd-alamyr-zyad-bn-almgyra-balmnya-qba-athrya-tkshf-alf-aam": {
+      "image": "/assets/news/msjd-alamyr-zyad-bn-almgyra-balmnya-qba-athrya-tkshf-alf-aam.jpg",
+      "thumb": "/assets/news/msjd-alamyr-zyad-bn-almgyra-balmnya-qba-athrya-tkshf-alf-aam.jpg",
+      "file": "msjd-alamyr-zyad-bn-almgyra-balmnya-qba-athrya-tkshf-alf-aam.jpg",
+      "credit": "الصورة: رادار مصر",
+      "caption": "مسجد الأمير زياد بن المغيرة بالمنيا",
+      "note": "source photo"
+    },
+    "qtr-tthm-ayran-basthdaf-naqla-alghaz-alshmal-fy-alkhlyj-a3f7": {
+      "image": "/assets/news/qtr-tthm-ayran-basthdaf-naqla-alghaz-alshmal-fy-alkhlyj-a3f7.jpg",
+      "thumb": "/assets/news/qtr-tthm-ayran-basthdaf-naqla-alghaz-alshmal-fy-alkhlyj-a3f7.jpg",
+      "file": "qtr-tthm-ayran-basthdaf-naqla-alghaz-alshmal-fy-alkhlyj-a3f7.jpg",
+      "credit": "الصورة: CNN بالعربية",
+      "caption": "قارب صغير بجوار ناقلة في البحر",
+      "note": "source photo"
+    },
+    "sfqa-nadra-aqsa-altrkya-tdkhl-fy-shraka-ma-anzma-alkhryf-llt-1a9d": {
+      "image": "/assets/news/sfqa-nadra-aqsa-altrkya-tdkhl-fy-shraka-ma-anzma-alkhryf-llt-1a9d.jpg",
+      "thumb": "/assets/news/sfqa-nadra-aqsa-altrkya-tdkhl-fy-shraka-ma-anzma-alkhryf-llt-1a9d.jpg",
+      "file": "sfqa-nadra-aqsa-altrkya-tdkhl-fy-shraka-ma-anzma-alkhryf-llt-1a9d.jpg",
+      "credit": "الصورة: خليج آيز",
+      "caption": "قاعة إنتاج بمعدات كهربائية",
+      "note": "source photo"
+    },
+    "mgls-amna-jamaa-alqahra-alahlya-yqd-ajtmaah-alawl-bmdyna-6-aktwbr": {
+      "image": "/assets/news/mgls-amna-jamaa-alqahra-alahlya-yqd-ajtmaah-alawl-bmdyna-6-aktwbr.jpg",
+      "thumb": "/assets/news/mgls-amna-jamaa-alqahra-alahlya-yqd-ajtmaah-alawl-bmdyna-6-aktwbr.jpg",
+      "file": "mgls-amna-jamaa-alqahra-alahlya-yqd-ajtmaah-alawl-bmdyna-6-aktwbr.jpg",
+      "credit": "الصورة: اليوم السابع",
+      "caption": "من اجتماع مجلس أمناء جامعة القاهرة الأهلية",
+      "note": "source photo"
+    },
+    "ayran-tmnh-alnsa-rkhs-qyada-drajat-narya-lawl-mra-5c2a": {
+      "image": "/assets/news/ayran-tmnh-alnsa-rkhs-qyada-drajat-narya-lawl-mra-5c2a.jpg",
+      "thumb": "/assets/news/ayran-tmnh-alnsa-rkhs-qyada-drajat-narya-lawl-mra-5c2a.jpg",
+      "file": "ayran-tmnh-alnsa-rkhs-qyada-drajat-narya-lawl-mra-5c2a.jpg",
+      "credit": "الصورة: CNN بالعربية",
+      "caption": "امرأة تقود دراجة نارية في شارع",
+      "note": "source photo"
+    },
+    "hdna-ayd-almylad-byn-rwsya-wawkranya-tdkhl-hyz-altnfydh-wkyyf-tqtrh-tmdyydha-b2d9": {
+      "image": "/assets/news/hdna-ayd-almylad-byn-rwsya-wawkranya-tdkhl-hyz-altnfydh-wkyyf-tqtrh-tmdyydha-b2d9.jpg",
+      "thumb": "/assets/news/hdna-ayd-almylad-byn-rwsya-wawkranya-tdkhl-hyz-altnfydh-wkyyf-tqtrh-tmdyydha-b2d9.jpg",
+      "file": "hdna-ayd-almylad-byn-rwsya-wawkranya-tdkhl-hyz-altnfydh-wkyyf-tqtrh-tmdyydha-b2d9.jpg",
+      "credit": "الصورة: CGTN عربي",
+      "caption": "موسكو والنهر في يوم شتوي",
+      "note": "source photo"
+    },
+    "bwtyn-yrahn-ala-astmrar-astqrar-alaqtsad-alrwsy-rghm-althdya-597d": {
+      "image": "/assets/news/bwtyn-yrahn-ala-astmrar-astqrar-alaqtsad-alrwsy-rghm-althdya-597d.jpg",
+      "thumb": "/assets/news/bwtyn-yrahn-ala-astmrar-astqrar-alaqtsad-alrwsy-rghm-althdya-597d.jpg",
+      "file": "bwtyn-yrahn-ala-astmrar-astqrar-alaqtsad-alrwsy-rghm-althdya-597d.jpg",
+      "credit": "الصورة: صدى البلد",
+      "caption": "الرئيس الروسي فلاديمير بوتين",
+      "note": "source photo"
+    },
+    "fydanat-thasr-aamla-bmnjm-dhhb-fy-bwlyfya-422a": {
+      "image": "/assets/news/fydanat-thasr-aamla-bmnjm-dhhb-fy-bwlyfya-422a.jpg",
+      "thumb": "/assets/news/fydanat-thasr-aamla-bmnjm-dhhb-fy-bwlyfya-422a.jpg",
+      "file": "fydanat-thasr-aamla-bmnjm-dhhb-fy-bwlyfya-422a.jpg",
+      "credit": "الصورة: صدى البلد",
+      "caption": "عمال إنقاذ عند مدخل منجم ذهب",
+      "note": "source photo"
+    },
+    "tramb-bad-lqa-reys-wzra-alahtlal-ayznkwt-mthl-byby-wla-ywjd-72db": {
+      "image": "/assets/news/tramb-bad-lqa-reys-wzra-alahtlal-ayznkwt-mthl-byby-wla-ywjd-72db.jpg",
+      "thumb": "/assets/news/tramb-bad-lqa-reys-wzra-alahtlal-ayznkwt-mthl-byby-wla-ywjd-72db.jpg",
+      "file": "tramb-bad-lqa-reys-wzra-alahtlal-ayznkwt-mthl-byby-wla-ywjd-72db.jpg",
+      "credit": "الصورة: صدى البلد",
+      "caption": "ترامب ونتنياهو",
+      "note": "source photo"
+    },
+    "abdaljlyl-mwkwyna-mTalwb-btthbyt-tshkyl-byramydz-wastada-almstwy": {
+      "image": "/assets/news/abdaljlyl-mwkwyna-mTalwb-btthbyt-tshkyl-byramydz-wastada-almstwy.jpg",
+      "thumb": "/assets/news/abdaljlyl-mwkwyna-mTalwb-btthbyt-tshkyl-byramydz-wastada-almstwy.jpg",
+      "file": "abdaljlyl-mwkwyna-mTalwb-btthbyt-tshkyl-byramydz-wastada-almstwy.jpg",
+      "credit": "الصورة: صدى البلد",
+      "caption": "لاعبو بيراميدز يحتفلون",
+      "note": "source photo"
+    },
+    "wady-fyran-bjnyb-syna-waHa-tarykhya-tHtDn-athar-aqdm-altjmtaat-alrhbanya": {
+      "image": "/assets/news/wady-fyran-bjnyb-syna-waHa-tarykhya-tHtDn-athar-aqdm-altjmtaat-alrhbanya.jpg",
+      "thumb": "/assets/news/wady-fyran-bjnyb-syna-waHa-tarykhya-tHtDn-athar-aqdm-altjmtaat-alrhbanya.jpg",
+      "file": "wady-fyran-bjnyb-syna-waHa-tarykhya-tHtDn-athar-aqdm-altjmtaat-alrhbanya.jpg",
+      "credit": "الصورة: القاهرة ٢٤",
+      "caption": "وادي فيران بجنوب سيناء",
+      "note": "source photo"
+    },
+    "khbra-ybstadwn-Slh-altshqat-alarDya-balzlazl": {
+      "image": "/assets/news/khbra-ybstadwn-Slh-altshqat-alarDya-balzlazl.jpg",
+      "thumb": "/assets/news/khbra-ybstadwn-Slh-altshqat-alarDya-balzlazl.jpg",
+      "file": "khbra-ybstadwn-Slh-altshqat-alarDya-balzlazl.jpg",
+      "credit": "الصورة: الجزيرة نت",
+      "caption": "شقوق أرضية في الصحراء",
+      "note": "source photo"
+    },
+    "alnqab-balgrdqh-tHqq-mHa-rakba-anjlyzya-Dbt-bHwztha-mwad-mkhdra": {
+      "image": "/assets/news/alnqab-balgrdqh-tHqq-mHa-rakba-anjlyzya-Dbt-bHwztha-mwad-mkhdra.jpg",
+      "thumb": "/assets/news/alnqab-balgrdqh-tHqq-mHa-rakba-anjlyzya-Dbt-bHwztha-mwad-mkhdra.jpg",
+      "file": "alnqab-balgrdqh-tHqq-mHa-rakba-anjlyzya-Dbt-bHwztha-mwad-mkhdra.jpg",
+      "credit": "الصورة: اليوم السابع",
+      "caption": "العبوة المضبوطة بحوزة الراكبة",
+      "note": "source photo"
+    },
+    "afttaH-marD-ma-qbl-allgha-llfnan-ahmd-mHy-Hmza-bqaa-afq": {
+      "image": "/assets/news/afttaH-marD-ma-qbl-allgha-llfnan-ahmd-mHy-Hmza-bqaa-afq.jpg",
+      "thumb": "/assets/news/afttaH-marD-ma-qbl-allgha-llfnan-ahmd-mHy-Hmza-bqaa-afq.jpg",
+      "file": "afttaH-marD-ma-qbl-allgha-llfnan-ahmd-mHy-Hmza-bqaa-afq.jpg",
+      "credit": "الصورة: القاهرة ٢٤",
+      "caption": "لوحة من معرض «ما قبل اللغة»",
+      "note": "source photo"
+    },
+    "jamat-alqahra-tndm-lshraka-awrwbya-lhmait-altrath-bmizanya-215-mlywn-ywrw-3e9d": {
+      "image": "/assets/news/jamat-alqahra-tndm-lshraka-awrwbya-lhmait-altrath-bmizanya-215-mlywn-ywrw-3e9d.jpg",
+      "thumb": "/assets/news/jamat-alqahra-tndm-lshraka-awrwbya-lhmait-altrath-bmizanya-215-mlywn-ywrw-3e9d.jpg",
+      "file": "jamat-alqahra-tndm-lshraka-awrwbya-lhmait-altrath-bmizanya-215-mlywn-ywrw-3e9d.jpg",
+      "credit": "الصورة: القاهرة مباشر",
+      "caption": "مبنى جامعة القاهرة",
+      "note": "source photo"
+    },
+    "altalym-ttaba-tsjyl-astmara-althanwya-alaama-2027-qbl-antha-7c31": {
+      "image": "/assets/news/altalym-ttaba-tsjyl-astmara-althanwya-alaama-2027-qbl-antha-7c31.jpg",
+      "thumb": "/assets/news/altalym-ttaba-tsjyl-astmara-althanwya-alaama-2027-qbl-antha-7c31.jpg",
+      "file": "altalym-ttaba-tsjyl-astmara-althanwya-alaama-2027-qbl-antha-7c31.jpg",
+      "credit": "الصورة: القاهرة ٢٤",
+      "caption": "طلاب في فصل دراسي",
+      "note": "source photo"
+    },
+    "rswm-mghadra-mtar-alqahra-trtfa-ala-dwlara-mn-ythml-altklfa-1f3b": {
+      "image": "/assets/news/rswm-mghadra-mtar-alqahra-trtfa-ala-dwlara-mn-ythml-altklfa-1f3b.jpg",
+      "thumb": "/assets/news/rswm-mghadra-mtar-alqahra-trtfa-ala-dwlara-mn-ythml-altklfa-1f3b.jpg",
+      "file": "rswm-mghadra-mtar-alqahra-trtfa-ala-dwlara-mn-ythml-altklfa-1f3b.jpg",
+      "credit": "الصورة: عكاظ",
+      "caption": "مبنى مطار القاهرة الدولي",
+      "note": "source photo"
+    },
+    "alkhrsaa-atsabt-bjsm-mjhwl-walsbb-lsh-msh-maln-1911": {
+      "image": "/assets/news/alkhrsaa-atsabt-bjsm-mjhwl-walsbb-lsh-msh-maln-1911.jpg",
+      "thumb": "/assets/news/alkhrsaa-atsabt-bjsm-mjhwl-walsbb-lsh-msh-maln-1911.jpg",
+      "file": "alkhrsaa-atsabt-bjsm-mjhwl-walsbb-lsh-msh-maln-1911.jpg",
+      "credit": "الصورة: CNN بالعربية",
+      "caption": "ناقلتان في مضيق هرمز",
+      "note": "source photo"
+    },
+    "abwzby-tjma-mjls-alslam-basraeyl-wkhlaf-ala-nza-slah-hmas-c194": {
+      "image": "/assets/news/abwzby-tjma-mjls-alslam-basraeyl-wkhlaf-ala-nza-slah-hmas-c194.jpg",
+      "thumb": "/assets/news/abwzby-tjma-mjls-alslam-basraeyl-wkhlaf-ala-nza-slah-hmas-c194.jpg",
+      "file": "abwzby-tjma-mjls-alslam-basraeyl-wkhlaf-ala-nza-slah-hmas-c194.jpg",
+      "credit": "الصورة: الجزيرة نت",
+      "caption": "مسلحون على مركبة",
+      "note": "source photo"
+    },
+    "alamm-almthda-ttaba-bqlq-tqaryr-an-ghara-jwya-asfrt-an-mqtl-92f5": {
+      "image": "/assets/news/alamm-almthda-ttaba-bqlq-tqaryr-an-ghara-jwya-asfrt-an-mqtl-92f5.jpg",
+      "thumb": "/assets/news/alamm-almthda-ttaba-bqlq-tqaryr-an-ghara-jwya-asfrt-an-mqtl-92f5.jpg",
+      "file": "alamm-almthda-ttaba-bqlq-tqaryr-an-ghara-jwya-asfrt-an-mqtl-92f5.jpg",
+      "credit": "الصورة: أخبار الأمم المتحدة",
+      "caption": "طفل في مخيم للنازحين",
+      "note": "source photo"
+    },
+    "albrazyl-tkshf-mkhtta-lasthdaf-alqsr-qbyl-tnsyb-lwla-1edb": {
+      "image": "/assets/news/albrazyl-tkshf-mkhtta-lasthdaf-alqsr-qbyl-tnsyb-lwla-1edb.jpg",
+      "thumb": "/assets/news/albrazyl-tkshf-mkhtta-lasthdaf-alqsr-qbyl-tnsyb-lwla-1edb.jpg",
+      "file": "albrazyl-tkshf-mkhtta-lasthdaf-alqsr-qbyl-tnsyb-lwla-1edb.jpg",
+      "credit": "الصورة: الجزيرة نت",
+      "caption": "عناصر شرطة في شارع",
+      "note": "source photo"
+    },
+    "artfaa-mkhzwnat-alnft-alkham-walbnzyn-wnwatj-altqtyr-bamyrka-80c9": {
+      "image": "/assets/news/artfaa-mkhzwnat-alnft-alkham-walbnzyn-wnwatj-altqtyr-bamyrka-80c9.jpg",
+      "thumb": "/assets/news/artfaa-mkhzwnat-alnft-alkham-walbnzyn-wnwatj-altqtyr-bamyrka-80c9.jpg",
+      "file": "artfaa-mkhzwnat-alnft-alkham-walbnzyn-wnwatj-altqtyr-bamyrka-80c9.jpg",
+      "credit": "الصورة: مباشر",
+      "caption": "مستودعات تخزين النفط",
+      "note": "source photo"
+    },
+    "jwtyrysh-mlywn-shkhs-mn-alashd-ahtyaja-lm-ytlqwa-ay-msaadat-e59c": {
+      "image": "/assets/news/jwtyrysh-mlywn-shkhs-mn-alashd-ahtyaja-lm-ytlqwa-ay-msaadat-e59c.jpg",
+      "thumb": "/assets/news/jwtyrysh-mlywn-shkhs-mn-alashd-ahtyaja-lm-ytlqwa-ay-msaadat-e59c.jpg",
+      "file": "jwtyrysh-mlywn-shkhs-mn-alashd-ahtyaja-lm-ytlqwa-ay-msaadat-e59c.jpg",
+      "credit": "الصورة: صدى البلد",
+      "caption": "أنطونيو جوتيريش في مؤتمر صحفي",
+      "note": "source photo"
+    },
+    "alaraq-asthdaf-naqlty-nft-khlal-dqyqa-jnwb-myna-albsra-a759": {
+      "image": "/assets/news/alaraq-asthdaf-naqlty-nft-khlal-dqyqa-jnwb-myna-albsra-a759.jpg",
+      "thumb": "/assets/news/alaraq-asthdaf-naqlty-nft-khlal-dqyqa-jnwb-myna-albsra-a759.jpg",
+      "file": "alaraq-asthdaf-naqlty-nft-khlal-dqyqa-jnwb-myna-albsra-a759.jpg",
+      "credit": "الصورة: سكاي نيوز عربية",
+      "caption": "ناقلة تنفث دخانًا أسود في البحر",
+      "note": "source photo"
+    },
+    "alahly-ydrs-Dm-adrysa-tyam-mn-almqawnwn-ala-sbyl-alaara": {
+      "image": "/assets/news/alahly-ydrs-Dm-adrysa-tyam-mn-almqawnwn-ala-sbyl-alaara.jpg",
+      "thumb": "/assets/news/alahly-ydrs-Dm-adrysa-tyam-mn-almqawnwn-ala-sbyl-alaara.jpg",
+      "file": "alahly-ydrs-Dm-adrysa-tyam-mn-almqawnwn-ala-sbyl-alaara.jpg",
+      "credit": "الصورة: صدى البلد",
+      "caption": "لاعبو الأهلي يحتفلون",
+      "note": "source photo"
+    },
+    "bnat-alzmalk-2010-ttwj-bkas-almnTqa-lkrh-alyd": {
+      "image": "/assets/news/bnat-alzmalk-2010-ttwj-bkas-almnTqa-lkrh-alyd.jpg",
+      "thumb": "/assets/news/bnat-alzmalk-2010-ttwj-bkas-almnTqa-lkrh-alyd.jpg",
+      "file": "bnat-alzmalk-2010-ttwj-bkas-almnTqa-lkrh-alyd.jpg",
+      "credit": "الصورة: صدى البلد",
+      "caption": "لاعبات الزمالك بكأس المنطقة لكرة اليد",
+      "note": "source photo"
+    },
+    "jwwjl-ttjh-lzyadh-asaaa-hwathf-pixel-11": {
+      "image": "/assets/news/jwwjl-ttjh-lzyadh-asaaa-hwathf-pixel-11.jpg",
+      "thumb": "/assets/news/jwwjl-ttjh-lzyadh-asaaa-hwathf-pixel-11.jpg",
+      "file": "jwwjl-ttjh-lzyadh-asaaa-hwathf-pixel-11.jpg",
+      "credit": "الصورة: صدى البلد",
+      "caption": "هواتف جوجل بكسل",
+      "note": "source photo"
+    },
+    "nayb-wzyr-alkharjya-mlf-ayatna-balmstthmryn-almsryyn-balalkharj-yhza-bahtmam-aldwla-032f": {
+      "image": "/assets/news/nayb-wzyr-alkharjya-mlf-ayatna-balmstthmryn-almsryyn-balalkharj-yhza-bahtmam-aldwla-032f.jpg",
+      "thumb": "/assets/news/nayb-wzyr-alkharjya-mlf-ayatna-balmstthmryn-almsryyn-balalkharj-yhza-bahtmam-aldwla-032f.jpg",
+      "file": "nayb-wzyr-alkharjya-mlf-ayatna-balmstthmryn-almsryyn-balalkharj-yhza-bahtmam-aldwla-032f.jpg",
+      "credit": "الصورة: ماسبيرو",
+      "caption": "نائب وزير الخارجية",
+      "note": "source photo"
+    },
+    "drasa-dhwn-albTn-qd-trf-alkhTr-asaba-bawram-alrya-Hta-dwn-smn": {
+      "image": "/assets/news/drasa-dhwn-albTn-qd-trf-alkhTr-asaba-bawram-alrya-Hta-dwn-smn.jpg",
+      "thumb": "/assets/news/drasa-dhwn-albTn-qd-trf-alkhTr-asaba-bawram-alrya-Hta-dwn-smn.jpg",
+      "file": "drasa-dhwn-albTn-qd-trf-alkhTr-asaba-bawram-alrya-Hta-dwn-smn.jpg",
+      "credit": "الصورة: أسكو بوست",
+      "caption": "شريط قياس وميزان",
+      "note": "source photo"
+    },
+    "swhag-97-mshroa-trq-btaklfa-511-mlywn-gnyh-wtwl-186-km-fy-2026-6b8f": {
+      "image": "/assets/news/swhag-97-mshroa-trq-btaklfa-511-mlywn-gnyh-wtwl-186-km-fy-2026-6b8f.jpg",
+      "thumb": "/assets/news/swhag-97-mshroa-trq-btaklfa-511-mlywn-gnyh-wtwl-186-km-fy-2026-6b8f.jpg",
+      "file": "swhag-97-mshroa-trq-btaklfa-511-mlywn-gnyh-wtwl-186-km-fy-2026-6b8f.jpg",
+      "credit": "الصورة: اليوم السابع",
+      "caption": "طريق ريفي",
       "note": "source photo"
     }
   },
