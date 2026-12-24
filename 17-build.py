@@ -7462,7 +7462,19 @@ def main():
     print('sitemap: %d news pages on disk / %d in sitemap / %d missing (%d added this build, %d excluded)'
           % (_news_disk, _news_sm, max(0, _news_disk - _news_sm - _excluded), _added, _excluded),
           file=sys.stderr)
-    sm = ''.join(f'<url><loc>{BASE}{p}</loc><lastmod>{_lastmod(d)}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>'
+    # main 24/12 20:53: سلَغ فيه حروف عربي (واحد من ٢٥١٢) كان بيطلع في الخريطة كـURL
+    # غير ASCII، فأدوات الفحص بتفشل عليه وتحسبه ميت وهو شغال. الصفحة ما تتغيّرش —
+    # الـURL اللي اتنشر يفضل زي ما هو — والخريطة تعلن صيغة percent-encoded صالحة.
+    _NONASCII = [0]
+
+    def _loc(p):
+        u = BASE + p
+        if all(ord(ch) < 128 for ch in u):
+            return u
+        _NONASCII[0] += 1
+        return urllib.parse.quote(u, safe=':/')
+
+    sm = ''.join(f'<url><loc>{_loc(p)}</loc><lastmod>{_lastmod(d)}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>'
                  for p, d, c, pr in urls)
     write('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
     # سايت ماب مقصوص (main 24/12 11:28): جوجل بيقول على الكبير (٢٣٤٦ رابط) «تعذّر جلب
@@ -7470,7 +7482,7 @@ def main():
     # المشكلة في الحجم مش في الوصول. أي فشل هنا مايوقفش البناء.
     try:
         _recent = sorted(urls, key=lambda x: str(x[1] or ''), reverse=True)[:500]
-        _rsm = ''.join(f'<url><loc>{BASE}{p}</loc><lastmod>{_lastmod(d)}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>'
+        _rsm = ''.join(f'<url><loc>{_loc(p)}</loc><lastmod>{_lastmod(d)}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>'
                        for p, d, c, pr in _recent)
         write('sitemap-recent.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{_rsm}</urlset>')
         print('sitemap: recent %d url(s) (cap 500) at /sitemap-recent.xml' % len(_recent), file=sys.stderr)
@@ -7514,7 +7526,7 @@ def main():
             '<news:name>الأسرار</news:name><news:language>ar</news:language>'
             '</news:publication><news:publication_date>%s</news:publication_date>'
             '<news:title>%s</news:title></news:news></url>'
-            % (BASE, _pp5, _dd6.isoformat(timespec='seconds'), _dd6.isoformat(timespec='seconds'), _xesc(_hh5))
+            % (_loc(_pp5), '', _dd6.isoformat(timespec='seconds'), _dd6.isoformat(timespec='seconds'), _xesc(_hh5))
             for (_dd6, _pp5, _hh5) in _ns)
         write('news-sitemap.xml',
               '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -7537,6 +7549,9 @@ def main():
               + _idx + '</sitemapindex>')
         print('sitemap: index %d sitemap(s) at /sitemap_index.xml (%s)'
               % (len(_smfiles), ', '.join(_smfiles)), file=sys.stderr)
+        if _NONASCII[0]:
+            print('sitemap: %d url(s) percent-encoded (non-ascii slug kept as published)'
+                  % _NONASCII[0], file=sys.stderr)
     except Exception as _ixexc:
         print('sitemap: index failed (%r)' % (_ixexc,), file=sys.stderr)
     # فيد RSS من الموجة الحالية (main 24/12 11:45): الفيد الساكن كان آخره ١٤ ديسمبر،
