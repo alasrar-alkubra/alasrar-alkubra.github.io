@@ -219,12 +219,18 @@ SEC_FEEDS = [
     (_gnq('youm7.com', 'حوادث'), 'اليوم السابع', 'hawadeth'),
     (_gnq('almasryalyoum.com', 'حوادث'), 'المصري اليوم', 'hawadeth'),
     ('https://www.cairo24.com/rss.aspx', 'القاهرة ٢٤', 'hawadeth'),
+    # سيارات (main 24/12 14:15): القسم كان بلا مصدر خالص - ٤ كروت وصفر مادة في نافذة
+    # الواير. مصدرين بنفس نمط باقي الأقسام، ونافذة يوم واحد عشان مايتغذاش بخبر قديم.
+    (_gnq('cairo24.com', 'سيارات'), 'القاهرة ٢٤', 'sayarat'),
+    (_gnq('youm7.com', 'سيارات'), 'اليوم السابع', 'sayarat'),
 ]
 # القسم المفروض لا يقبل إلا عنوانًا يخصّه: مطابقة جوجل الفضفاضة تجلب مواد ليست من القسم
 SEC_TERM = {
     'fan': re.compile(r'(?:^|[^\u0621-\u064A])(?:وال|بال|كال|فال|لل|ال|وب|ول|فل|بل|كل|و|ف|ب|ك|ل)?(?:فن|فنون|فني|فنية|فنان|فنانة|فنانين|معرض|معارض|متحف|متاحف|مزاد|مزادات|لوحة|لوحات|سينما|سينمائي|سينمائية|فيلم|أفلام|مسلسل|مسلسلات|مسرح|مسرحية|موسيقى|موسيقي|دراما|ممثل|ممثلة|أوبرا|جوجنهايم|سوثبي|بينالي|أوسكار)(?![\u0621-\u064A])'),
     'mohafazat': re.compile('محافظ|محافظة'),
     'hawadeth': re.compile('حادث|حوادث|مصرع|إصابة|أصيب|ضبط|حبس|جريمة|حريق|غرق|النيابة|محكمة|جنح|جنايات|سجن|مخدرات|قتل|قتيل|مشاجرة'),
+    # سيارات: العنوان نفسه لازم يحمل كلمة سيارة (main 24/12 14:15).
+    'sayarat': re.compile(r'(?:^|[^\u0621-\u064A])(?:سيارة|سيارات|السيارات|طراز|طرازات|وكيل|وكلاء|مركبة|مرور|ترخيص|رخصة|بنزين|وقود|كهربائية|تسلا|تويوتا|هيونداي|كيا|نيسان|مرسيدس|بي إم دبليو|شيفروليه|فيات|سكودا|رينو|بيجو|أوتو)(?![\u0621-\u064A])'),
     # تعليم (main 23/12 13:19): القسم الجديد. الشرط على العنوان نفسه — مدرسة/جامعة/امتحان/طلاب.
     'taelim': re.compile(r'(?:^|[^\u0621-\u064A])(?:التعليم|تعليم|المدارس|مدارس|المدرسة|مدرسة|الجامعات|جامعات|جامعة(?!\s+الدول)|الطلاب|طلاب|الطالبات|امتحان|امتحانات|الامتحانات|الثانوية|الإعدادية|الابتدائية|كنترول|المعلمين|المدرسين|المناهج|المنهج الدراسي|الفصل الدراسي|هيئة التدريس|التعليم العالي|مصروفات)(?![\u0621-\u064A])'),
 }
@@ -3375,34 +3381,6 @@ def apply_source_photos(seq):
         _cap = _PHOTO_CAPTIONS.get((_it.get('slug') or '').strip())
         _it['img_caption'] = _cap or ''
         _it['img_alt'] = (_cap or _it.get('headline') or '')
-    # كارت برخصة CC مرجع نهائي (main 24/12 13:51): صورة مرخّصة مايتستبدلش بصورة بلا
-    # ترخيص من خط الجلب التلقائي. الكارت هو المرجع، وبيتطبّق في كل بناء.
-    try:
-        _ccn = 0
-        for _it in seq:
-            _sl = (_it.get('slug') or '').strip()
-            _cu = str(SOURCE_CREDIT_URLS.get(_sl) or '')
-            if 'creativecommons.org' not in _cu:
-                continue
-            _cp = SOURCE_PHOTOS.get(_sl)
-            if not _cp:
-                continue
-            if _it.get('image') != _cp:
-                _it['image'] = _cp
-                _it['thumb'] = _cp
-                _it['img_local'] = True
-                _it['img_source_photo'] = True
-                _it['img_none'] = False
-                _ccn += 1
-            _ccr = SOURCE_CREDITS.get(_sl)
-            if _ccr:
-                _it['img_credit'] = _ccr
-            _it['img_credit_url'] = _cu
-        if _ccn:
-            print('cc card guard: %d image(s) restored from a licensed card' % _ccn, file=sys.stderr)
-    except Exception as _cce:
-        print('cc card guard failed: %r' % (_cce,), file=sys.stderr)
-
     # الدومين الخام مايتطبعش كريدت (main 24/12 13:43): التصحيح في المصدر هنا مرة واحدة.
     try:
         for _it in seq:
@@ -7090,17 +7068,6 @@ def main():
                 continue
             _lt2 = re.sub(r'(CC[ -]BY[ -]SA?)\s*([٠-٩][٠-٩.]*)',
                           lambda m: m.group(1) + ' ' + m.group(2).translate(_ar2lat), _lt)
-            # الرابط اللي جوه سطر الرخصة (…/licenses/by-sa/3.0) كان بيفضل أرقام هندية
-            # لأن النمط فوق بيلزق على «CC BY-SA» بس (main 24/12 12:46).
-            if 'CC' in _lt2:
-                _lt2 = re.sub(r'(licenses/by[ -]?[a-z]*/)([٠-٩][٠-٩.]*)',
-                              lambda m: m.group(1) + m.group(2).translate(_ar2lat), _lt2)
-            # أي حاجة شكلها رابط تفضل لاتينية (main 24/12 13:55): الرابط ASCII، والأرقام
-            # الهندية جواه بتخلي النص المرئي مش مطابق للرابط اللي جنبه.
-            _lt2 = re.sub(r'(\([^()]*/[^()]*\))',
-                          lambda m: m.group(1).translate(_ar2lat), _lt2)
-            _lt2 = re.sub(r'(href="[^"]*")',
-                          lambda m: m.group(1).translate(_ar2lat), _lt2)
             if _lt2 != _lt:
                 open(_lp, 'w', encoding='utf-8').write(_lt2)
                 _lic_n += 1
