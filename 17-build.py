@@ -6970,7 +6970,53 @@ def main():
     sm = ''.join(f'<url><loc>{BASE}{p}</loc><lastmod>{_lastmod(d)}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>'
                  for p, d, c, pr in urls)
     write('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
-    write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /wire-state.json\nDisallow: /wire-version.json\nDisallow: /assets/search-index.json\n\nSitemap: {BASE}/sitemap.xml\n')
+    # سايت ماب أخبار (main 24/12 10:17): آخر ٤٨ ساعة بس بوسوم news:news — ده اللي
+    # بيخلي جوجل يقرا الأخبار طازة بدل ما يستنى يزحف كل الصفحات. أي فشل هنا مايوقفش
+    # البناء: السايت ماب القديم بيفضل شغال.
+    try:
+        _tmap = {}
+        for _it5 in list(items) + list(older):
+            _s5 = str(_it5.get('slug') or '')
+            _h5 = str(_it5.get('headline') or '').strip()
+            if _s5 and _h5:
+                _tmap[_s5] = _h5
+        _cut = NOW - datetime.timedelta(hours=48)
+        _ns = []
+        for _p5, _d5, _c5, _pr5 in urls:
+            if not _p5.startswith('/news/'):
+                continue
+            _s6 = _p5[len('/news/'):].strip('/')
+            _h6 = _tmap.get(_s6)
+            if not _h6:
+                continue
+            _dd5 = _d5
+            if getattr(_dd5, 'tzinfo', None) is None:
+                _dd5 = _dd5.replace(tzinfo=D.TZ)
+            if _dd5 < _cut:
+                continue
+            _ns.append((_dd5, _p5, _h6))
+        _ns.sort(key=lambda x: x[0], reverse=True)
+        _ns = _ns[:1000]
+
+        def _xesc(v):
+            return (str(v).replace('&', '&amp;').replace('<', '&lt;')
+                    .replace('>', '&gt;').replace('"', '&quot;'))
+        _nbody = ''.join(
+            '<url><loc>%s%s</loc><news:news><news:publication>'
+            '<news:name>الأسرار</news:name><news:language>ar</news:language>'
+            '</news:publication><news:publication_date>%s</news:publication_date>'
+            '<news:title>%s</news:title></news:news></url>'
+            % (BASE, _pp5, _dd6.isoformat(timespec='seconds'), _xesc(_hh5))
+            for (_dd6, _pp5, _hh5) in _ns)
+        write('news-sitemap.xml',
+              '<?xml version="1.0" encoding="UTF-8"?>\n'
+              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+              'xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">'
+              + _nbody + '</urlset>')
+        print('sitemap: news %d url(s) in the last 48h (cap 1000)' % len(_ns), file=sys.stderr)
+    except Exception as _nsexc:
+        print('sitemap: news failed (%r) - the main sitemap is unaffected' % (_nsexc,), file=sys.stderr)
+    write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /wire-state.json\nDisallow: /wire-version.json\nDisallow: /assets/search-index.json\n\nSitemap: {BASE}/sitemap.xml\nSitemap: {BASE}/news-sitemap.xml\n')
     # توثيق Search Console لـpages.dev (main 18/12 01:40): ملف تحقق في الجذر
     write('googlef9f3ecbd3e398a5f.html', 'google-site-verification: googlef9f3ecbd3e398a5f.html\n')
     # حالة طوابير التثبيت: حِمل فشل ثلاث تشغيلات يظهر في التقرير كسطر واضح (قرار المالك 16/12)
