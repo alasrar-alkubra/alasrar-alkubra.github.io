@@ -653,6 +653,23 @@ def main(root='docs'):
         sys.stderr.write('fallback guard: seal instead of an Egyptian frame: %s\n' % ', '.join(_SEALED_N))
     if _pstats.get('egnames'):
         sys.stderr.write('fallback guard: eg-on-foreign sample: %s\n' % ', '.join(_pstats['egnames']))
+    # main 25/12 00:17: تمريرة الصور المكررة جوه البناء مش خطوة برّه. الحارس ده آخر
+    # حاجة بتلمس صور الصفحات، فأي مسار بناء بيعدّي عليه لازم يخرج بصورة واحدة لكل
+    # صورة مكتبة على الرئيسية. مكرر بياخد بديل تاني من نفس قسمه — مش بيتشال.
+    try:
+        import os as _os_fd
+        _root_fd = _os_fd.path.dirname(_os_fd.path.dirname(_os_fd.path.abspath(__file__)))
+        sys.path.insert(0, _os_fd.path.join(_root_fd, 'gen'))
+        import front as _F_fd
+        _p_fd = _os_fd.path.join(_root_fd, 'docs', 'index.html')
+        _s_fd = open(_p_fd, encoding='utf-8').read()
+        _d_fd = _F_fd._dedupe_fallbacks(_s_fd)
+        if _d_fd != _s_fd:
+            open(_p_fd, 'w', encoding='utf-8').write(_d_fd)
+        sys.stderr.write('front dup dedupe: %d library photo(s) swapped for another from the same section\n'
+                         % (len(re.findall(r'/assets/fallback/', _s_fd)) - len(set(re.findall(r'/assets/fallback/([^"\'\s>]+)', _s_fd)))))
+    except Exception as _e_fd:
+        sys.stderr.write('front dup dedupe skipped: %r\n' % (_e_fd,))
     return 0
 
 
