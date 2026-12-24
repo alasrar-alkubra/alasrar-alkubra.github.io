@@ -5972,7 +5972,39 @@ def main():
             # خبر لم نكتبه: لا صفحة له على الموقع إطلاقًا، فلا رابط يفتحه قارئ.
             # الفيديو استثناء: مادة من إنتاج الوكالة، وصفحتها مشغّل ومصدرها قناتنا.
             continue
-        rel_items = [x for x in sections.get(it['section'], []) if x['id'] != it['id']][:3]
+        # مواد متعلقة بالأقرب زمنيًا (main 24/12 10:22): الأول كان بياخد أول ٣ في
+        # القسم، فكل صفحة في القسم كانت بتودّي لنفس التلاتة، وباقي الأرشيف كان
+        # من غير أي لينك داخل. دلوقتي كل صفحة بتاخد جيرانها في الزمن.
+        _rel_pool = [x for x in sections.get(it['section'], []) if x['id'] != it['id']]
+        _me_dt = it.get('dt')
+
+        def _rel_gap(x):
+            try:
+                _xd = x.get('dt')
+                if isinstance(_me_dt, datetime.datetime) and isinstance(_xd, datetime.datetime):
+                    return abs((_xd - _me_dt).total_seconds())
+                return 10 ** 12
+            except Exception:
+                return 10 ** 12
+        _rel_pool.sort(key=_rel_gap)
+        rel_items = _rel_pool[:3]
+        if len(rel_items) < 3:
+            # قسم صغير: نكمّل من الأقسام التانية بدل ما البلوك يطلع ناقص أو فاضي
+            _rel_need = 3 - len(rel_items)
+            _rel_have = {x['id'] for x in rel_items} | {it['id']}
+            for _rel_s in (list(sections) or []):
+                if _rel_s == it['section']:
+                    continue
+                for _rel_x in sections.get(_rel_s, []):
+                    if _rel_x['id'] in _rel_have:
+                        continue
+                    rel_items.append(_rel_x)
+                    _rel_have.add(_rel_x['id'])
+                    _rel_need -= 1
+                    if _rel_need <= 0:
+                        break
+                if _rel_need <= 0:
+                    break
         # الأكثر مشاهدة: أكثر المواد تداولًا، ويُكمَّل بأحدث مواد القسم حتى ثماني مواد
         _most = [m for m in most if m['id'] != it['id']
                  and (m.get('slug') or '') not in FRONT_HIDE][:8]
