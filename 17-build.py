@@ -2292,6 +2292,9 @@ def _frame_country_ok(fid, it):
 
 def photo_pick_for(it, used=None):
     """صورة حقيقية من المكتبة المحلية للخبر نفسه، أو لا صورة."""
+    # main 24/12 07:39: مفيش تخمين صورة من كلمات العنوان. الصورة من source-photos.json أو مفيش.
+    # الدالة اتسابت كمدخل واحد لصورة المكتبة؛ بترجع None دايمًا لحد ما يتقرر غير كده.
+    return None
     if PHOTO_PICK is None:
         return None
     _body = it.get('ed_body') or it.get('body') or []
