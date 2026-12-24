@@ -1054,10 +1054,14 @@ def _fb_photo(it):
     return _sec_frame(sec)
 
 
-def p_media(it, kind='16x9'):
+def p_media(it, kind='16x9', typo_first=False):
     """صورة العنصر: صورة الخبر، أو إطار يوتيوب للفيديو، أو مربع هادئ بلا صورة."""
     cls = {'16x9': 'pimg pimg--16x9', 'sq': 'pimg pimg--sq', '43': 'pimg pimg--43'}[kind]
     src = None if _no_photo(it) else it.get('image')
+    # الفريم الاحتياطي «صورة تعبيرية» آخر حل (main 24/12 15:34): في الأقسام الكارت
+    # التايبوجرافي أولى منه - قسم كله فريمات عامة بيبان مهجور زي قسم فاضي.
+    if typo_first and src and str(src).startswith('/assets/fallback/'):
+        src = None
     if not src and it.get('kind') == 'video' and it.get('video_id'):
         src = 'https://i.ytimg.com/vi/%s/hqdefault.jpg' % it['video_id']
     if src:
@@ -1114,9 +1118,9 @@ def _split_cap(html):
     return html[:i], html[i:]
 
 
-def p_card(it):
+def p_card(it, typo_first=False):
     """بطاقة كبيرة: صورة 16:9 فوق العنوان، عنوان سطرين، وسم القسم والوقت تحته."""
-    _img, _cap = _split_cap(p_media(it, '16x9'))
+    _img, _cap = _split_cap(p_media(it, '16x9', typo_first))
     return ('<article class="pcarditem"><a href="/news/%s/">%s<div class="ptxt"><h3>%s</h3>%s</div></a>%s</article>'
             % (it['slug'], _img, e(it['headline']), p_meta(it), _cap))
 
@@ -1128,9 +1132,9 @@ def p_lead(it):
             % (it['slug'], _img, e(it['headline']), p_meta(it), _cap))
 
 
-def p_item(it):
+def p_item(it, typo_first=False):
     """العنصر الصغير: صورة مربعة على اليمين وعنوان حتى أربعة أسطر."""
-    _img, _cap = _split_cap(p_media(it, 'sq'))
+    _img, _cap = _split_cap(p_media(it, 'sq', typo_first))
     return ('<article class="pitem"><a href="/news/%s/">%s<div class="ptxt"><h3>%s</h3>%s</div></a>%s</article>'
             % (it['slug'], _img, e(it['headline']), p_meta(it), _cap))
 
