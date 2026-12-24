@@ -1536,6 +1536,10 @@ def _front_tier(it):
     return 3
 
 
+# تثبيت قسم أقدم من كده يسقط (main 24/12 15:01)
+SECTION_LEAD_MAX_H = 48.0
+
+
 def _front_key(it):
     '''ترتيب الواجهة: الأهمية، ثم الأحدث، ثم صاحب صورة المصدر.'''
     _age = _item_age_h(it)
@@ -6025,6 +6029,12 @@ def main():
         _ed = SECTION_LEAD_X.get(slug) or SECTION_LEAD.get(slug)
         if _ed is None:
             _ed = next((i for i in items if ('section:' + slug) in (i.get('ed_slots') or [])), None)
+        if _ed is not None and _sec_age(_ed) > SECTION_LEAD_MAX_H:
+            # تثبيت القسم بيموت (main 24/12 15:01): صف قديم مثبّت كان بيخلي أول كارت في
+            # القسم عمره ١١ يوم في كل الأقسام. التثبيت قرار تحريري، بس مش للأبد.
+            print('section lead expired: %s (%s) age=%.1fh'
+                  % (slug, (_ed.get('slug') or ''), _sec_age(_ed)), file=sys.stderr)
+            _ed = None
         if _ed is not None:
             lst = [_ed] + [x for x in lst if x['id'] != _ed['id']]
         # قسم مش معروف في pages.json مايوقعش البناء (18/12 21:07): صف بخانة غلط
