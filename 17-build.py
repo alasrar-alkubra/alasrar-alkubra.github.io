@@ -3381,6 +3381,34 @@ def apply_source_photos(seq):
         _cap = _PHOTO_CAPTIONS.get((_it.get('slug') or '').strip())
         _it['img_caption'] = _cap or ''
         _it['img_alt'] = (_cap or _it.get('headline') or '')
+    # كارت برخصة CC مرجع نهائي (main 24/12 13:51): صورة مرخّصة مايتستبدلش بصورة بلا
+    # ترخيص من خط الجلب التلقائي. الكارت هو المرجع، وبيتطبّق في كل بناء.
+    try:
+        _ccn = 0
+        for _it in seq:
+            _sl = (_it.get('slug') or '').strip()
+            _cu = str(SOURCE_CREDIT_URLS.get(_sl) or '')
+            if 'creativecommons.org' not in _cu:
+                continue
+            _cp = SOURCE_PHOTOS.get(_sl)
+            if not _cp:
+                continue
+            if _it.get('image') != _cp:
+                _it['image'] = _cp
+                _it['thumb'] = _cp
+                _it['img_local'] = True
+                _it['img_source_photo'] = True
+                _it['img_none'] = False
+                _ccn += 1
+            _ccr = SOURCE_CREDITS.get(_sl)
+            if _ccr:
+                _it['img_credit'] = _ccr
+            _it['img_credit_url'] = _cu
+        if _ccn:
+            print('cc card guard: %d image(s) restored from a licensed card' % _ccn, file=sys.stderr)
+    except Exception as _cce:
+        print('cc card guard failed: %r' % (_cce,), file=sys.stderr)
+
     # الدومين الخام مايتطبعش كريدت (main 24/12 13:43): التصحيح في المصدر هنا مرة واحدة.
     try:
         for _it in seq:
@@ -7068,6 +7096,13 @@ def main():
                 continue
             _lt2 = re.sub(r'(CC[ -]BY[ -]SA?)\s*([٠-٩][٠-٩.]*)',
                           lambda m: m.group(1) + ' ' + m.group(2).translate(_ar2lat), _lt)
+            if 'CC' in _lt2:
+                _lt2 = re.sub(r'(licenses/by[ -]?[a-z]*/)([٠-٩][٠-٩.]*)',
+                              lambda m: m.group(1) + m.group(2).translate(_ar2lat), _lt2)
+            _lt2 = re.sub(r'(\([^()]*/[^()]*\))',
+                          lambda m: m.group(1).translate(_ar2lat), _lt2)
+            _lt2 = re.sub(r'(href="[^"]*")',
+                          lambda m: m.group(1).translate(_ar2lat), _lt2)
             if _lt2 != _lt:
                 open(_lp, 'w', encoding='utf-8').write(_lt2)
                 _lic_n += 1
