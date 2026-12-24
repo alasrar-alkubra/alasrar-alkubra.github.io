@@ -5804,7 +5804,14 @@ def main():
 
     home_blocks = []
     for slug in (RULES_STATE['section_order'] or ['misr', 'arabi', 'mohafazat', 'hawadeth', 'fan', 'alami']):
-        lst = egypt_items(shown) if slug == 'misr' else sections.get(slug, [])
+        _lst0 = egypt_items(shown) if slug == 'misr' else sections.get(slug, [])
+        # ترتيب القسم بعمر النشر الحقيقي، مش بوقت وصول الخبر للواير (main 24/12 15:01):
+        # خبر من ١٣ ديسمبر رجع في خلاصة النهاردة كان بياخد مكان أول كارت في حوادث.
+        # الأحدث يكسب، وبلا وقت نشر مقروء = آخر الترتيب.
+        def _sec_age(_i):
+            _a = _item_age_h(_i)
+            return _a if _a is not None else 9999.0
+        lst = sorted(_lst0, key=lambda _i: (_sec_age(_i), 0 if _src_photo_ok(_i) else 1))
         apply_source_photos(lst)
         _cand = [i for i in sorted(lst, key=lambda x: x['dt'], reverse=True) if i['slug'] not in used]
         # أول عنصر هو كارت القسم: يبقى الأحدث اللي عنده صورة مصدر
@@ -6007,7 +6014,14 @@ def main():
                   R.page('فيديو — ' + R.SITE['agency'], 'فيديوهات الأسرار على يوتيوب.',
                          '/section/video/', _vh, NOW, sections, 'video'))
             continue
-        lst = egypt_items(shown) if slug == 'misr' else sections.get(slug, [])
+        _lst0 = egypt_items(shown) if slug == 'misr' else sections.get(slug, [])
+        # ترتيب القسم بعمر النشر الحقيقي، مش بوقت وصول الخبر للواير (main 24/12 15:01):
+        # خبر من ١٣ ديسمبر رجع في خلاصة النهاردة كان بياخد مكان أول كارت في حوادث.
+        # الأحدث يكسب، وبلا وقت نشر مقروء = آخر الترتيب.
+        def _sec_age(_i):
+            _a = _item_age_h(_i)
+            return _a if _a is not None else 9999.0
+        lst = sorted(_lst0, key=lambda _i: (_sec_age(_i), 0 if _src_photo_ok(_i) else 1))
         _ed = SECTION_LEAD_X.get(slug) or SECTION_LEAD.get(slug)
         if _ed is None:
             _ed = next((i for i in items if ('section:' + slug) in (i.get('ed_slots') or [])), None)
