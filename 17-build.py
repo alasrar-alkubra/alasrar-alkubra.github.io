@@ -5558,6 +5558,57 @@ def main():
         except Exception:
             return None
 
+    # التثبيت أقوى من البركة (main 24/12 13:19): صف «front» موجود في الطبعة وخبره
+    # مش في البركة (موجة رفيعة) — الخبر بيتسحب من صف الطبعة ويدخل الرئيسي. التثبيت
+    # قرار تحريري، مش مرهون بغزارة الواير. لو الخبر نفسه مش موجود، بنقول كده صريح.
+    try:
+        _have_slugs = {str(i.get('slug') or '') for i in list(items) + list(older)}
+        for _pe in (ED_MERGED.get('entries') or []):
+            if not isinstance(_pe, dict):
+                continue
+            _psl = str(_pe.get('slug') or '').strip()
+            _pfront = (_pe.get('slot') == 'front' or bool(_pe.get('front'))
+                       or 'front' in (_pe.get('slots') or []))
+            if not (_psl and _pfront):
+                continue
+            if _psl in _have_slugs:
+                continue
+            _ppub = str(_pe.get('source_published_at') or _pe.get('published_at') or '')
+            try:
+                _pdt = _parse_publication_time(_ppub) if _ppub else None
+            except Exception:
+                _pdt = None
+            if _pdt is None:
+                print('hero pin: %s pinned but not found anywhere (no readable time)' % _psl,
+                      file=sys.stderr)
+                continue
+            items.insert(0, {
+                'slug': _psl,
+                'headline': str(_pe.get('headline') or ''),
+                'standfirst': str(_pe.get('standfirst') or ''),
+                'body': list(_pe.get('body') or []),
+                'section': str(_pe.get('section') or 'misr'),
+                'published_at': _ppub,
+                'dt': _pdt,
+                'source_url': str(_pe.get('source_url') or _pe.get('url') or ''),
+                'ed_slots': ['front'],
+                'front_seq': int(_pe.get('front_seq') or 0),
+                'front_explicit': bool(_pe.get('front')),
+                'edited': True,
+                'own': False,
+                'image': None,
+                'thumb': '',
+            })
+            _have_slugs.add(_psl)
+            try:
+                apply_source_photos([items[0]])
+            except Exception as _pse:
+                print('hero pin photo failed: %r' % (_pse,), file=sys.stderr)
+            print('hero pin: %s pinned but not in pool - pulled from editions' % _psl,
+                  file=sys.stderr)
+    except Exception as _pex:
+        print('hero pin pull failed: %r' % (_pex,), file=sys.stderr)
+
     _fronts = []
     for _i in list(items) + list(older):
         if 'front' not in (_i.get('ed_slots') or []) or _i.get('own'):
