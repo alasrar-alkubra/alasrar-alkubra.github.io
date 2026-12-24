@@ -1,5 +1,5 @@
-built_at: 2026-12-24T10:38+02:00
-items: 2850
+built_at: 2026-12-24T10:41+02:00
+items: 2851
 sitemap urls: 2355
 feeds skipped: 0
 edition files: content/*-editorial-new.json only (content/ed/ is archive), and slot must be section:<name> — content/ed/*.json never merges (main 24/12 08:13)
@@ -9,11 +9,12 @@ credit guard: 2338 page(s) with outlet credit (count only, nothing changed)
 hero diag: lead=alkhlyl-asraeyl-tndhr-flstynyyn-bakhla-aradyhm-tmhyda-ltjryf-e6b6 | sec=siyasa | tier=0 | age=2.9h | pin=none | pool=63 | in24=63
 hero diag lead times: pub=2026-12-24T07:46+02:00 first=None dt=2026-12-24 07:46:00+02:00
 hero cand: alkhlyl-asraeyl-tndhr-flstynyyn-bakhla-aradyhm-tmhyda-ltjryf-e6b6 | siyasa | tier=0 | age=2.9h | pub=2026-12-24T07:46+02:00 | first=None | dt=2026-12-24 07:46:00+02:00
-hero cand: albhryn-taln-zwal-alkhtr-bad-dqyqa-mn-atlaq-andhar-eb79 | arabi | tier=0 | age=3.1h | pub=2026-12-24T07:30+02:00 | first=None | dt=2026-12-24 07:30:00+02:00
-hero cand: reys-arkan-jysh-alahtlal-ylwh-bastenaf-almwajha-ma-ayran-qwa-0707 | alami | tier=0 | age=3.3h | pub=2026-12-24T07:18+02:00 | first=None | dt=2026-12-24 07:18:00+02:00
-hero cand: washntn-wbkyn-ttfqan-ala-tmdyd-alhdna-altjarya-hta-alaashr-m-b2a8 | alami | tier=0 | age=9.6h | pub=2026-12-24T01:02+02:00 | first=None | dt=2026-12-24 01:02:00+02:00
+hero cand: albhryn-taln-zwal-alkhtr-bad-dqyqa-mn-atlaq-andhar-eb79 | arabi | tier=0 | age=3.2h | pub=2026-12-24T07:30+02:00 | first=None | dt=2026-12-24 07:30:00+02:00
+hero cand: reys-arkan-jysh-alahtlal-ylwh-bastenaf-almwajha-ma-ayran-qwa-0707 | alami | tier=0 | age=3.4h | pub=2026-12-24T07:18+02:00 | first=None | dt=2026-12-24 07:18:00+02:00
+hero cand: washntn-wbkyn-ttfqan-ala-tmdyd-alhdna-altjarya-hta-alaashr-m-b2a8 | alami | tier=0 | age=9.7h | pub=2026-12-24T01:02+02:00 | first=None | dt=2026-12-24 01:02:00+02:00
 hero cand: tramb-ythdth-an-kwba-blhja-mghayra-wyda-khta-ahmr-328a | siyasa | tier=0 | age=13.1h | pub=2026-12-23T21:33+02:00 | first=None | dt=2026-12-23 21:33:00+02:00
 hero rendered: slug=reys-arkan-jysh-alahtlal-ylwh-bastenaf-almwajha-ma-ayran-qwa-0707 | img=no | src=index.html
+egyptian frames moved off non-egyptian stories: 0
 fixture dedup: m-d216e999d4 kept=fixtures(2026-12-24T09:58:25+02:00) dropped=live(2026-12-21T00:41:00+02:00) (الاتحاد السكندري | الاتحاد السكندري)
 fixture dedup: m-a44e32507b kept=fixtures(2026-12-24T09:58:25+02:00) dropped=live(2026-12-21T00:41:00+02:00) (منتخب السويس بتروجت | منتخب السويس بتروجيت)
 fixture dedup: m-82d10fe264 kept=fixtures(2026-12-24T09:58:25+02:00) dropped=live(2026-12-21T00:41:00+02:00) (سيراميكا كليوباترا | سيراميكا كليوباترا)
@@ -26,17 +27,16 @@ fixture dedup: m-ff07d90517 kept=fixtures(2026-12-24T09:58:25+02:00) dropped=liv
 fixture dedup: m-ecefd2836a kept=fixtures(2026-12-24T09:58:25+02:00) dropped=live(2026-12-21T00:41:00+02:00) (نيوكاسل يونايتد | نيوكاسل يونايتد)
 fixture dedup: 10 row(s) merged from 2 sources
 live results: 3 filled from fixtures: المصري 5-2 الجونة, سموحة 0-0 بيراميدز, الزمالك 1-0 طلائع الجيش
-modified: 41547 entries, 10 changed this build
-edition: rows older than 48h (counted, NOT dropped): 745 (dbt-3-mlayyn-jnyh-hsyla-alat=285.3h, alreys-alsysy-ytmen-ala-alha=156.1h, msr-tdyn-asthdaf-alqwat-alam=156.1h, msr-lltyran-llshhn-aljwy-ttl=156.1h, alqaem-baamal-alsfyr-alamryk=156.1h, mdbwly-ywjh-btazym-alqyma-al=165.0h)
-edition: rows with unknown source time: 964 (lawl-mra-fth-alswq-alsynya-rsmya-amam-sadrat-alfrawla-almsry-27cc, 5-ayam-mn-alwja-walantzar-alnyl-ylfz-akhr-dhaya-masaa-qarb-a-2a51, aljryda-alrsmya-tnshr-qrar-wzyr-aldakhlya-balsmah-l42-mwatna-0849, tsrya-madlat-tnfydh-almshrwaat-almdrja-balkhta-alastthmarya-baa0, wzyr-alsnaaa-aaada-tfayl-qanwn-tfdyl-almntjat-almsrya-fy-ala-cf68, msr-tndm-ala-mnsa-visa-destinations-alaalmya-lltrwyj-llmqsd-8e16, nhla-nwr-mdrstan-msrytan-almanytan-fy-aktwbr-walaasma-aladar-2633, khbyr-hmla-msr-tnwa-syahy-la-ydaha-tsthdf-jdhb-alsaehyn-mrtf-7525, albwrsa-almsrya-ttfwq-ala-alamrykya-walbrytanya-bawaed-trakm-9a3b, sfyr-alamarat-bmsr-mrkz-mjdy-yaqwb-llqlb-fy-alqahra-thmra-ll-fc14)
-edition: merged 2256 rows (state=ok, age=12 min)
+modified: 41559 entries, 2 changed this build
+edition: rows older than 48h (counted, NOT dropped): 745 (dbt-3-mlayyn-jnyh-hsyla-alat=285.3h, alreys-alsysy-ytmen-ala-alha=156.2h, msr-tdyn-asthdaf-alqwat-alam=156.2h, msr-lltyran-llshhn-aljwy-ttl=156.2h, alqaem-baamal-alsfyr-alamryk=156.2h, mdbwly-ywjh-btazym-alqyma-al=165.1h)
+edition: rows with unknown source time: 957 (lawl-mra-fth-alswq-alsynya-rsmya-amam-sadrat-alfrawla-almsry-27cc, 5-ayam-mn-alwja-walantzar-alnyl-ylfz-akhr-dhaya-masaa-qarb-a-2a51, aljryda-alrsmya-tnshr-qrar-wzyr-aldakhlya-balsmah-l42-mwatna-0849, tsrya-madlat-tnfydh-almshrwaat-almdrja-balkhta-alastthmarya-baa0, wzyr-alsnaaa-aaada-tfayl-qanwn-tfdyl-almntjat-almsrya-fy-ala-cf68, msr-tndm-ala-mnsa-visa-destinations-alaalmya-lltrwyj-llmqsd-8e16, nhla-nwr-mdrstan-msrytan-almanytan-fy-aktwbr-walaasma-aladar-2633, khbyr-hmla-msr-tnwa-syahy-la-ydaha-tsthdf-jdhb-alsaehyn-mrtf-7525, albwrsa-almsrya-ttfwq-ala-alamrykya-walbrytanya-bawaed-trakm-9a3b, sfyr-alamarat-bmsr-mrkz-mjdy-yaqwb-llqlb-fy-alqahra-thmra-ll-fc14)
+edition: merged 2256 rows (state=ok, age=15 min)
 edition: 0 part(s) stamped in the future (max +0 min), 0 skipped
 edition: 0 row(s) not applied (none) first: -
-edition: 1773 page(s) with a typographic header (no photo): 1-5-mlywn-dwlar-mtwst-ajwr-anthrwbyk-fy-brytanya-snwya-a0f7, 10-synarywhat-ymkn-an-tghyr-msar-alaqtsad-alaalmy-fy-2027-768c, 100-aam-mn-alhfz-walnhb-walsmwd-aaada-fth-almthf-alaraqy-llj-c3a5, 1221-asaba-fy-mwsm-wahd-aldwry-alasbany-ytzayd, 13-mlywn-tlb-fy-aam-almsyrat-tayd-rsm-khryta-twsyl-altlbat-b733
+edition: 1774 page(s) with a typographic header (no photo): 1-5-mlywn-dwlar-mtwst-ajwr-anthrwbyk-fy-brytanya-snwya-a0f7, 10-synarywhat-ymkn-an-tghyr-msar-alaqtsad-alaalmy-fy-2027-768c, 100-aam-mn-alhfz-walnhb-walsmwd-aaada-fth-almthf-alaraqy-llj-c3a5, 1221-asaba-fy-mwsm-wahd-aldwry-alasbany-ytzayd, 13-mlywn-tlb-fy-aam-almsyrat-tayd-rsm-khryta-twsyl-altlbat-b733
 edition: 2241 row(s) applied / 2291 page(s) written / 0 applied row(s) with no image
 edition: 17 slug(s) in more than one slot (34 row(s), max 2) first: alhlal-alahmr-almisry-yadf-53-alf-slla-ghdhaya-wmshrwat-alshta-lghza, alsalhya-aljdyda-wfah-althamna-fy-tsadm-alsyartyn, alywnyfyl-tstad-lbd-alanshab-mn-jnwb-lbnan-88ce, asraeyl-tghtal-njl-kmal-abw-awn-adw-almktb-alsyasy-lhmas-3639, atfaq-byn-bghdad-warbyl-ala-tamyn-alhdwd-db5c
-frame guard: 281 page(s) left without any image / 0 with fallback removed only / 33736 item(s) scanned
-tpl: 8 page(s) rewritten at version 3
+frame guard: 287 page(s) left without any image / 0 with fallback removed only / 33747 item(s) scanned
 index: 2271 slugs / 2270 with page / 0 phantom
 sitemap: dropped 10 url(s) with no file
 sitemap: 2391 news pages on disk / 2278 in sitemap / 0 missing (43 added this build, 113 excluded)
@@ -46,7 +46,7 @@ photo guard: 254 page(s) got a generic photo, 44 caption(s) unified
 payload: 0 empty files removed
 fallback guard: 2309 page(s) cleaned
 fallback guard: 7 element(s) failed and were left as-is
-fallback guard: 1837 frames replaced from outside the section table / 168 cards set to the seal
+fallback guard: 1837 frames replaced from outside the section table / 169 cards set to the seal
 fallback guard: 2296 pages section-matched / 42 on default set / 0 mismatched
 fallback guard: 0 page(s) with an Egyptian frame on a non-Egyptian story
 fallback guard: 8 page(s) cleaned
