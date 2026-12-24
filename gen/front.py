@@ -727,7 +727,21 @@ def _dedupe_fallbacks(h):
                 return '/assets/fallback/' + c
         return m.group(0)          # المكتبة كلها مستخدمة: ما نلمسش حاجة
 
-    return re.sub(r'/assets/fallback/([^"\'\s>]+)', _rep2, h)
+    # صور المصدر كمان (main 25/12 01:17): نفس صورة /assets/news/ على كارتين بتتشال
+    # بتمريرة المكرر المتتالي وبيسيب كارت فاضي. التانية بتاخد بديل من المكتبة.
+    def _rep3(m):
+        name = m.group(1)
+        if name not in used:
+            used.add(name)
+            return m.group(0)
+        for c in _all_names + list(GENERIC):
+            if c not in used:
+                used.add(c)
+                return '/assets/fallback/' + c
+        return m.group(0)
+
+    h = re.sub(r'/assets/fallback/([^"\'\s>]+)', _rep2, h)
+    return re.sub(r'/assets/news/([^"\'\s>]+)', _rep3, h)
 
 
 def _fallback_pool():
