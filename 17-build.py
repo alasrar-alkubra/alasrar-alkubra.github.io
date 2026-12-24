@@ -7017,6 +7017,11 @@ def main():
                 continue
             _lt2 = re.sub(r'(CC[ -]BY[ -]SA?)\s*([٠-٩][٠-٩.]*)',
                           lambda m: m.group(1) + ' ' + m.group(2).translate(_ar2lat), _lt)
+            # الرابط اللي جوه سطر الرخصة (…/licenses/by-sa/3.0) كان بيفضل أرقام هندية
+            # لأن النمط فوق بيلزق على «CC BY-SA» بس (main 24/12 12:46).
+            if 'CC' in _lt2:
+                _lt2 = re.sub(r'(licenses/by[ -]?[a-z]*/)([٠-٩][٠-٩.]*)',
+                              lambda m: m.group(1) + m.group(2).translate(_ar2lat), _lt2)
             if _lt2 != _lt:
                 open(_lp, 'w', encoding='utf-8').write(_lt2)
                 _lic_n += 1
