@@ -1442,6 +1442,53 @@ try:
             except OSError:
                 pass
     _sys.stderr.write('seal figure pass: %d page(s) lost the seal-as-story figure and its credit\n' % _sealn)
+    # صورة المصدر على صفحات الخبر المنشورة (main 25/12 07:51): الموقع append-only،
+    # فالصفحة اللي اتكتبت بالختم مش بتتعاد كتابتها في البناء الجاي. التمريرة دي بتقرا
+    # خريطة الصور والكريدت بنفسها وتركّب الفيجور الصح على الصفحة القائمة.
+    import glob as _glob9, re as _re9, json as _json9, os as _os9, html as _h9
+    try:
+        _pc9 = _json9.load(open(_os9.path.join('content', 'photo-credits.json'), encoding='utf-8'))
+    except Exception:
+        _pc9 = {}
+    _sp9 = 0
+    for _p9 in _glob9.glob(_os9.path.join('docs', 'news', '*', 'index.html')):
+        _slug9 = _os9.path.basename(_os9.path.dirname(_p9))
+        _c9 = _pc9.get(_slug9) or {}
+        _ct9 = str(_c9.get('credit') or '').strip()
+        _img9 = '/assets/news/%s.jpg' % _slug9
+        if not _ct9 or not _os9.path.exists(_img9.lstrip('/')):
+            continue
+        try:
+            _t9 = open(_p9, encoding='utf-8').read()
+        except OSError:
+            continue
+        if 'class="pbyline"' not in _t9:
+            continue
+        _m9 = _re9.search(r'<figure class="pfig">(?:(?!</figure>)[\s\S])*?</figure>', _t9)
+        if _m9 and ('src="%s"' % _img9) in _m9.group(0) and _ct9 in _m9.group(0):
+            continue
+        _mh9 = _re9.search(r'<h1 class="ph1">([\s\S]*?)</h1>', _t9)
+        _alt9 = _re9.sub(r'<[^>]+>', '', _mh9.group(1)).strip() if _mh9 else ''
+        _chip9 = ''
+        _mc9 = _re9.search(r'<div class="pcrumbs">([\s\S]*?)</div>', _t9)
+        if _mc9:
+            _lk9 = _re9.findall(r'<a[^>]*>([^<]+)</a>', _mc9.group(1))
+            if _lk9:
+                _chip9 = '<span class="pfig-cat">%s</span>' % _h9.escape(_lk9[-1].strip())
+        _fig9 = ('<figure class="pfig"><img src="%s" alt="%s" width="728" height="410" loading="eager" '
+                 'referrerpolicy="no-referrer"><figcaption class="pfig-cap">%sالصورة: %s</figcaption></figure>'
+                 % (_h9.escape(_img9), _h9.escape(_alt9[:110]), _chip9, _h9.escape(_ct9)))
+        if _m9:
+            _t9b = _t9.replace(_m9.group(0), _fig9, 1)
+        else:
+            _t9b = _t9.replace('<div class="pbyline">', _fig9 + '<div class="pbyline">', 1)
+        if _t9b != _t9:
+            try:
+                open(_p9, 'w', encoding='utf-8').write(_t9b)
+                _sp9 += 1
+            except OSError:
+                pass
+    _sys.stderr.write('source photo on published pages: %d page(s) now show the package photo and its credit\n' % _sp9)
     # main 25/12 00:38: عدّاد البوسترات. الفحص نفسه أداة منفصلة (tools/poster_scan.py)
     # لأنها محتاجة PIL؛ البناء بيقرا الناتج ويطبع الرقم للمراجعة. مفيش رفض أوتوماتيك.
     try:
