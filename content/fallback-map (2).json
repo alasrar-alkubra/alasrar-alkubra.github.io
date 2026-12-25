@@ -1,0 +1,109 @@
+{
+ "note": "جدول فريمات الأقسام (main 23/12 13:55): فريم من نفس القسم، سقف ٣ في اليوم، ومفيش فريم مدينة أجنبية على خبر مصري محلي. الفريمات المتقاعدة: havana, taiz, aden-port-yemen, supreme-court-us, weather-sea, dam-reservoir, infra-road-2, infra-bridge-2.",
+ "max_per_day": 3,
+ "retired_frames": [
+  "havana",
+  "taiz",
+  "aden-port-yemen",
+  "supreme-court-us",
+  "weather-sea",
+  "dam-reservoir",
+  "infra-road-2",
+  "infra-bridge-2"
+ ],
+ "sections": {
+  "رياضة": {
+   "frames": [
+    "sport-pitch-empty",
+    "sport-indoor-hall",
+    "sport-ball-grass"
+   ]
+  },
+  "تعليم": {
+   "frames": [
+    "edu-classroom",
+    "edu-textbooks",
+    "edu-pencils",
+    "edu-chair"
+   ]
+  },
+  "فن": {
+   "frames": [
+    "art-curtain",
+    "art-cinema",
+    "art-paper-pencil"
+   ]
+  },
+  "صحة": {
+   "frames": [
+    "health-hospital-exterior",
+    "health-lab-bench",
+    "health-ambulance",
+    "health-stethoscope",
+    "health-pills-blister"
+   ]
+  },
+  "حوادث": {
+   "frames": [
+    "health-ambulance",
+    "eg-cairo-street",
+    "eg-alexandria-street"
+   ]
+  },
+  "اقتصاد": {
+   "frames": [
+    "econ-stock-board",
+    "econ-numbers-screen",
+    "econ-factory-plant"
+   ]
+  },
+  "مصر": {
+   "frames": [
+    "eg-cairo-street",
+    "eg-cairo-square",
+    "eg-alexandria-street",
+    "eg-cairo-rooftops",
+    "eg-government-building",
+    "eg-metro-clock"
+   ]
+  },
+  "سياسة": {
+   "frames": [
+    "world-government-night",
+    "world-parliament-dome",
+    "world-globe",
+    "eg-government-building"
+   ]
+  },
+  "عالمي": {
+   "frames": [
+    "world-globe",
+    "world-map-ar",
+    "world-flags-row",
+    "world-city-skyline-eu",
+    "world-parliament-dome"
+   ]
+  },
+  "عربي": {
+   "frames": [
+    "arab-amman",
+    "arab-riyadh-skyline",
+    "arab-doha-skyline",
+    "arab-beirut-street"
+   ]
+  },
+  "تكنولوجيا": {
+   "frames": [
+    "econ-numbers-screen",
+    "world-airport-terminal"
+   ]
+  },
+  "أحدث الأخبار": {
+   "frames": [
+    "world-globe",
+    "eg-cairo-street",
+    "econ-numbers-screen"
+   ]
+  }
+ }
+}
