@@ -58,6 +58,10 @@ NEWS_DIR = os.path.join(ROOT, 'assets', 'news')
 # وضع الانتظار (main 23/12 10:18): الفيتشر بيجيب ويقف، والصور بتستنى مراجعة عين
 # قبل ما تتحول للموقع. الفلتر نفسه ما اتغيرش.
 QUEUE_MODE = os.environ.get('PHOTO_QUEUE', '0') == '1'
+# بوابة المانيفست بقت بنوع الصورة (main 25/12 20:38): صورة الخبر اللي الصفحة نفسها
+# بتعلنها (og:image / JSON-LD) بتعدّي آلي بالفلتر والكريدت، وصور المكتبة/الكومنز
+# تفضل مستنية عين الديسك. المراجعة بقت عيّنة يومية ١٠ صور في تقرير الصبح.
+AUTO_OK = ('og', 'jsonld')
 QUEUE_DIR = os.path.join(ROOT, 'assets', 'news-queue')
 QUEUE_ITEMS = []
 QUEUE_SEEN = {}
@@ -106,7 +110,8 @@ SKIP_SLUGS = ('fabryzyw-rwmanw-ykshf-shrt-antqal-amr-mrmwsh-nhaeya-ala-twtn-9920
 # صورة بديلة عامة على الموقع، مش صورة الخبر: البلد بتحط /images/onerror/Large600x338.jpg
 # كصورة احتياطية لنفس كل خبر (main 20/12 12:33: ٨ قبول من ١٢ كانوا نفس الملف ده).
 PLACEHOLDER_PAT = re.compile(
-    r'/onerror/|placeholder|/noimage|no-image|/blank\.|Large600x338|/default[-_]', re.I)
+    r'/onerror/|placeholder|/noimage|no-image|/blank\.|Large600x338|/default[-_]|'
+    r'/share[-_]|share[-_]image|share\.(?:jpg|png)|/default\.|default[-_](?:share|image|og)', re.I)
 
 # أول علامة على بلوك «اقرأ أيضا / أخبار ذات صلة»: الصور اللي بعده مش صور الخبر.
 RELATED_MARK = re.compile(
@@ -1297,7 +1302,7 @@ def main():
                 _SMALL[host0] = _SMALL.get(host0, 0) + 1
             continue
         cand, out, w, h, alt, cand_src = picked
-        if QUEUE_MODE:
+        if QUEUE_MODE and cand_src not in AUTO_OK:
             _n = queue_add(slug, out, w, h, url, cand, alt, cand_src, cap_hit)
             log_lines.append('%s | %s | %s | - | %s | %dx%d | queued #%d [%s]' % (
                 slug, url, cand, __import__('datetime').date.today().isoformat(), w, h, _n, cand_src))
@@ -1316,10 +1321,11 @@ def main():
                                 'resolution': '%dx%d' % (w, h), 'credit': credit}
         prov['photos'][slug]['from'] = cand_src
         prov['photos'][slug]['match'] = 'caption' if cap_hit else 'alt/title'
-        log_lines.append('%s | %s | %s | %s | %s | %dx%d | %s [%s]%s%s' % (
+        log_lines.append('%s | %s | %s | %s | %s | %dx%d | %s [%s]%s%s%s' % (
             slug, url, cand, credit_for(cand, url), prov['photos'][slug]['fetched'], w, h, credit,
             cand_src, ' [caption-match]' if cap_hit else '',
-            ' [og-no-title]' if _bypass else ''))
+            ' [og-no-title]' if _bypass else '',
+            ' [auto]' if (QUEUE_MODE and cand_src in AUTO_OK) else ''))
         done += 1
     # صور جاهزة على الديسك ومش موصولة بالكارت (main 20/12 09:03): التصدير بيتكتب
     # من الملفات الموجودة فعلًا، والسلَغ المنشور بس، والكريدت من السجل أو اسم الموقع.
