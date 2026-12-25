@@ -1431,3 +1431,34 @@ try:
         _sys.stderr.write('poster check: no flags file (%r)\n' % (_epc,))
 except Exception as _e7:
     _sys.stderr.write('dup image pass skipped: %r\n' % (_e7,))
+
+# main 25/12 02:13: سقف الختم كطبقة أخيرة — بعد كل تمريرات الصور. أي تمريرة بعد السقف
+# ممكن ترجّع ختم على كارت، فالسقف بيتطبق في الآخر: ختم واحد لكل ٨ كروت، والباقي كارت نصي.
+try:
+    import os as _os8
+    _cap8 = getattr(_F, '_cap_seals', None)
+    if _cap8:
+        _n8 = 0
+        for _r8, _d8, _f8 in _os8.walk(_os8.path.join('docs', 'section')):
+            if 'index.html' not in _f8:
+                continue
+            _p8 = _os8.path.join(_r8, 'index.html')
+            _sec8 = _os8.path.basename(_r8.rstrip('/'))
+            if _sec8.isdigit():
+                _sec8 = _os8.path.basename(_os8.path.dirname(_r8.rstrip('/')))
+            try:
+                _t8 = open(_p8, encoding='utf-8').read()
+                _t8b = _cap8(_t8, _sec8)
+            except Exception:
+                continue
+            if _t8b != _t8:
+                try:
+                    open(_p8, 'w', encoding='utf-8').write(_t8b)
+                    _n8 += 1
+                except OSError:
+                    pass
+        _sys.stderr.write('seal cap (final): %d page(s) trimmed\n' % _n8)
+    else:
+        _sys.stderr.write('seal cap (final): _cap_seals missing\n')
+except Exception as _e8:
+    _sys.stderr.write('seal cap final skipped: %r\n' % (_e8,))
