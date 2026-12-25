@@ -1546,6 +1546,21 @@ try:
                 pass
     _sys.stderr.write('seal card pass: %d alt fixed, %d caption(s) renamed, %d card(s) on home made text-only\n'
                       % (_alt11[0], _alt11[1], _alt11[2]))
+    # عدّاد صور الرئيسية بثلاث خانات (main 25/12 12:43): «41 صورة» كان بيخلط اللوجو
+    # والفريم والختم مع صورة المصدر، فبيقرا كأن كل حاجة حقيقية. التقرير بقى يقول
+    # مصدر / فريم قسم / ختم منفصلين، والسطر ده بيثبتهم في build-notes.
+    try:
+        import re as _re12, os as _os12
+        _hp12 = open(_os12.path.join('docs', 'index.html'), encoding='utf-8').read()
+        _im12 = _re12.findall(r'<img\b[^>]*src="([^"]+)"', _hp12)
+        _src12 = sum(1 for _u in _im12 if _u.startswith('/assets/news/'))
+        _fr12 = sum(1 for _u in _im12 if _u.startswith('/assets/fallback/'))
+        _sl12 = sum(1 for _u in _im12 if _u == '/assets/lib/neutral.jpg')
+        _ot12 = len(_im12) - _src12 - _fr12 - _sl12
+        _sys.stderr.write('home images: source=%d frame=%d seal=%d other=%d\n'
+                          % (_src12, _fr12, _sl12, _ot12))
+    except Exception as _he12:
+        _sys.stderr.write('home images: unmeasured (%r)\n' % (_he12,))
     # main 25/12 00:38: عدّاد البوسترات. الفحص نفسه أداة منفصلة (tools/poster_scan.py)
     # لأنها محتاجة PIL؛ البناء بيقرا الناتج ويطبع الرقم للمراجعة. مفيش رفض أوتوماتيك.
     try:
