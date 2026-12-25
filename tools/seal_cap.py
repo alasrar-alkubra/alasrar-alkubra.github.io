@@ -23,6 +23,72 @@ def _load_cap():
         return None
 
 
+SEAL = '/assets/lib/neutral.jpg'
+_CAP_RE = re.compile(r'<span class="(pimg-cap|f2-cap)">([^<]*)</span>')
+_CARD_RE = re.compile(r'<span class="(?:f2-card-m|pimg[^"]*)">(?:(?!</span>)[\s\S])*?</span>'
+                      r'(<span class="(?:pimg-cap|f2-cap)">[^<]*</span>)?')
+
+
+def seal_naming(root, max_home=2):
+    """الختم مش «صورة تعبيرية» (main 25/12 09:09): اللوجو ليه اسمه في الـalt والكابشن،
+    وعلى الرئيسية كارتين بالكتير. بتتنفّذ بعد آخر حارس عشان النتيجة هي اللي تتنشر."""
+    alt = cap = dropped = 0
+    for base, _dirs, files in os.walk(root):
+        for fn in files:
+            if not fn.endswith('.html'):
+                continue
+            p = os.path.join(base, fn)
+            try:
+                t = open(p, encoding='utf-8').read()
+            except OSError:
+                continue
+            if SEAL not in t:
+                continue
+            orig = t
+
+            def _alt(m):
+                tag = m.group(0)
+                if SEAL in tag and 'alt="صورة تعبيرية"' in tag:
+                    return tag.replace('alt="صورة تعبيرية"', 'alt="شعار الأسرار"')
+                return tag
+            t = re.sub(r'<img\b[^>]*>', _alt, t)
+            alt += len(re.findall(r'<img[^>]*src="/assets/lib/neutral\.jpg"[^>]*alt="شعار الأسرار"', t)) - \
+                len(re.findall(r'<img[^>]*src="/assets/lib/neutral\.jpg"[^>]*alt="شعار الأسرار"', orig))
+            pos = 0
+            while True:
+                i = t.find(SEAL, pos)
+                if i < 0:
+                    break
+                m = _CAP_RE.search(t, i, i + 900)
+                if m and 'صورة تعبيرية' in m.group(2):
+                    t = t[:m.start()] + '<span class="%s">الأسرار</span>' % m.group(1) + t[m.end():]
+                    cap += 1
+                    pos = m.end()
+                else:
+                    pos = i + len(SEAL)
+            if os.path.dirname(p).rstrip(os.sep) == root.rstrip(os.sep) and fn == 'index.html':
+                seen = [0]
+
+                def _card(m):
+                    if SEAL not in m.group(0):
+                        return m.group(0)
+                    seen[0] += 1
+                    if seen[0] <= max_home:
+                        return m.group(0)
+                    return ''
+                before = t
+                t = _CARD_RE.sub(_card, t)
+                dropped += max(0, seen[0] - max_home) if t != before else 0
+            if t != orig:
+                try:
+                    open(p, 'w', encoding='utf-8').write(t)
+                except OSError:
+                    pass
+    sys.stderr.write('seal naming: %d alt(s) named, %d caption(s) renamed, %d home card(s) made text-only\n'
+                     % (alt, cap, dropped))
+    return alt, cap, dropped
+
+
 def main(root):
     cap = _load_cap()
     if not cap:
@@ -74,6 +140,10 @@ def main(root):
             sys.stderr.write('seal cap: %s still %d seals over a cap of %d\n' % (p, seals, allowed))
     sys.stderr.write('seal cap: %d page(s) scanned, %d trimmed, %d still over the cap\n'
                      % (pages, trimmed, over))
+    try:
+        seal_naming(root)
+    except Exception as exc:  # pragma: no cover
+        sys.stderr.write('seal naming failed: %r\n' % (exc,))
     return 0
 
 
