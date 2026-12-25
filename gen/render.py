@@ -1091,7 +1091,7 @@ def p_media(it, kind='16x9', typo_first=False):
             # كابشن الصورة الحقيقية يظهر تحت الكارت نفسه (main 18 Dec 20:07):
             # سطر صغير رمادي، وفقط حين يوجد كابشن فعلي — ومش «صورة تعبيرية» على صورة حقيقية.
             _cap = '<span class="pimg-cap">%s</span>' % e(plain(it.get('img_caption')))
-        elif plain(it.get('img_credit')):
+        elif plain(it.get('img_credit')) and str(src) != '/assets/lib/neutral.jpg':
             # صورة المصدر بلا كابشن: كريدتها يظهر صغيرًا تحت الكارت (main 21/12 11:52).
             # رخصة CC BY-SA تُلزم ذكر المؤلف على أي عرض للصورة، لا في المقال وحده.
             _cap = '<span class="pimg-cap">%s</span>' % e(_lic_latin(plain(it.get('img_credit'))))
@@ -1308,6 +1308,15 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
     out.append('<h1 class="ph1">%s</h1>' % e(it['headline']))
     if it.get('standfirst'):
         out.append('<p class="pdek">%s</p>' % e(it['standfirst']))
+    # صورة الباكدج تغلب الختم (main 25/12 07:51): لو الأيتم جاي من حارس صور المصادر
+    # وصورته الحقيقية /assets/news/… لكن page_image فاضل فيه الختم/الفريم، نستخدم
+    # الحقيقية — كريدتها img_credit بتاع صورة المصدر نفسه، مش كريدت ناشر.
+    _pp0 = str(it.get('page_image') or '')
+    _im0 = str(it.get('image') or '')
+    if (it.get('img_source_photo') and _im0.startswith('/assets/news/')
+            and ('/assets/lib/neutral.jpg' in _pp0 or '/assets/fallback/' in _pp0 or not _pp0)):
+        it = dict(it)
+        it['page_image'] = _im0
     _story_img = str(it.get('page_image') or it.get('image') or '')
     if _is_eg_frame(_story_img) and not story_is_eg(it):
         # خبر مش مصري بفريم مصري: الفريم بيتشال والهيدر يبقى تايبوجرافي (main 23/12 19:00)
