@@ -106,6 +106,7 @@ def _dedupe_page(path, sec, table):
     t = open(path, encoding='utf-8').read()
     used = set()
     frames = ['/assets/fallback/neutral-%s.jpg' % f for f in table.get(SECNAME.get(sec, ''), [])]
+    valid = set(frames) | {SEAL}
     changed = [0]
     prev = ['']
 
@@ -115,6 +116,12 @@ def _dedupe_page(path, sec, table):
         if not mi:
             return blk
         src = mi.group(1)
+        if src.startswith('/assets/fallback/neutral-') and src not in valid:
+            # src ميت (فريم مش موجود على الديسك): ياخد فريم من جدول القسم بدل ما يفضل 404
+            repl = next((f for f in frames if f not in used), None)
+            blk = blk.replace(src, repl, 1) if repl else _CAP.sub('', _SPAN.sub('', blk))
+            changed[0] += 1
+            src = repl or src
         if src == SEAL:
             if prev[0] == SEAL:
                 repl = next((f for f in frames if f not in used), None)
@@ -134,6 +141,12 @@ def _dedupe_page(path, sec, table):
         return blk
 
     t2 = _ART.sub(fix, t)
+    # أي مسار فريم ميت باقي في الصفحة (حتى جوّه onerror) ياخد فريم حقيقي من القسم
+    if frames:
+        for d in set(re.findall(r"/assets/fallback/(neutral-[^\"']+\.jpg)", t2)):
+            if ('/assets/fallback/%s' % d) not in valid:
+                t2 = t2.replace('/assets/fallback/%s' % d, frames[0])
+                changed[0] += 1
     if t2 != t:
         try:
             open(path, 'w', encoding='utf-8').write(t2)
@@ -142,15 +155,38 @@ def _dedupe_page(path, sec, table):
     return changed[0]
 
 
-def dedupe_images(root):
-    tbl = {}
-    for cand in (os.path.join(os.path.dirname(os.path.abspath(root)), 'content', 'fallback-map.json'),
+def _frame_table(root):
+    """{اسم القسم: [أسماء فريمات موجودة على الديسك]}.
+
+    التصحيح 25/12: قيمة القسم في `fallback-map.json` بقت `{frames: [...]}` مش قايمة،
+    فالمرور عليها بيرجّع المفاتيح (`frames`) وبعدها `neutral-frames.jpg` — src ميت
+    (404) كان بيتحط مكان الصورة المتكررة على ٢٣ صفحة قسم.
+    """
+    raw = {}
+    root = os.path.abspath(root)
+    for cand in (os.path.join(os.path.dirname(root), 'content', 'fallback-map.json'),
                  os.path.join(root, 'content', 'fallback-map.json')):
         try:
-            tbl = json.load(open(cand, encoding='utf-8')).get('sections') or {}
+            raw = json.load(open(cand, encoding='utf-8')).get('sections') or {}
             break
         except Exception:
             continue
+    tbl = {}
+    for name, val in raw.items():
+        fr = val.get('frames') if isinstance(val, dict) else val
+        keep = []
+        for f in (fr or []):
+            f = str(f)
+            fn = 'neutral-%s.jpg' % f
+            if (os.path.exists(os.path.join(root, 'assets', 'fallback', fn)) or
+                    os.path.exists(os.path.join(os.path.dirname(root), 'assets', 'fallback', fn))):
+                keep.append(f)
+        tbl[str(name)] = keep
+    return tbl
+
+
+def dedupe_images(root):
+    tbl = _frame_table(root)
     pages = fixed = total = 0
     for base, _d, files in os.walk(os.path.join(root, 'section')):
         if 'index.html' not in files:
@@ -163,6 +199,24 @@ def dedupe_images(root):
             total += n
     sys.stderr.write('image dedupe: %d page(s) scanned, %d fixed, %d repeated image(s) replaced\n'
                      % (pages, fixed, total))
+    dead = dead_pages = 0
+    for base, _d, files in os.walk(os.path.join(os.path.abspath(root))):
+        for fn in files:
+            if not fn.endswith('.html'):
+                continue
+            p = os.path.join(base, fn)
+            try:
+                t = open(p, encoding='utf-8').read()
+            except OSError:
+                continue
+            miss = 0
+            for src in set(re.findall(r'/assets/fallback/(neutral-[^"\']+\.jpg)', t)):
+                if not os.path.exists(os.path.join(os.path.abspath(root), 'assets', 'fallback', src)):
+                    miss += 1
+            if miss:
+                dead_pages += 1
+                dead += miss
+    sys.stderr.write('frame files: %d missing src(s) on %d page(s)\n' % (dead, dead_pages))
     return total
 
 
