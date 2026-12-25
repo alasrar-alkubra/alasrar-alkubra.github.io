@@ -4293,26 +4293,29 @@ AR_SEP = '\u066c'
 
 def fmt_num_sep(s):
     """فاصل الآلاف العربي في الأرقام ذات الأربع خانات فأكثر، وقت العرض فقط.
-    السنوات 1900-2100 تبقى كما هي، والأرقام داخل تاريخ أو عشري لا تُلمس."""
+    السنوات 1900-2100 تبقى كما هي، والكسر العشري لا يُلمس (الفاصل على الجزء الصحيح فقط)."""
     if not isinstance(s, str) or len(s) < 4:
         return s
 
-    def _rep(m):
-        run = m.group(0)
-        if len(run) < 4:
-            return run
-        val = int(''.join(chr(ord(c) - 0x0660 + 48) if '\u0660' <= c <= '\u0669' else c for c in run))
-        if len(run) == 4 and 1900 <= val <= 2100:
-            return run
+    AR_DEC = '\u066b'
+
+    def _rep2(m):
+        tok = m.group(1)
+        whole, _, frac = tok.partition(AR_DEC)
+        if len(whole) < 4:
+            return tok
+        val = int(''.join(chr(ord(c) - 0x0660 + 48) if '\u0660' <= c <= '\u0669' else c for c in whole))
+        if not frac and len(whole) == 4 and 1900 <= val <= 2100:
+            return tok
         out = []
-        for i, ch in enumerate(run):
+        for i, ch in enumerate(whole):
             out.append(ch)
-            rem = len(run) - i - 1
+            rem = len(whole) - i - 1
             if rem and rem % 3 == 0:
                 out.append(AR_SEP)
-        return ''.join(out)
+        return ''.join(out) + (AR_DEC + frac if frac else '')
 
-    return re.sub(r'(?<![0-9\u0660-\u0669.,:/-])([0-9\u0660-\u0669]{4,})(?![0-9\u0660-\u0669.,:/-])', _rep, s)
+    return re.sub(r'(?<![0-9\u0660-\u0669.,:/\u066b\u066c-])([0-9\u0660-\u0669]+(?:\u066b[0-9\u0660-\u0669]+)?)(?![0-9\u0660-\u0669.,:/\u066b\u066c-])', _rep2, s)
 
 
 def _fmt_slot_text(e):
