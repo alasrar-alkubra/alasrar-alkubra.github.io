@@ -9733,7 +9733,7 @@
   "aircraft-airliner-2": "a snow-covered mountain peak, no aircraft",
   "infra-road": "a police car on a dirt track, not a road scene"
  },
- "notes": "luxor-temple withdrawn: the only clean Luxor picture on Commons was a c.1920 black-and-white print, too old to sit on a current Luxor story. A place frame marked wide is a skyline view that cannot be read as the scene of an incident; narrow landmark frames are not used on event stories.",
+ "notes": "luxor-temple withdrawn: the only clean Luxor picture on Commons was a c.1920 black-and-white print, too old to sit on a current Luxor story. A place frame marked wide is a skyline view that cannot be read as the scene of an incident; narrow landmark frames are not used on event stories. | seal registered 2026-12-25: kind=logo, not a neutral frame",
  "withdrawn": {
   "kom-ombo-temple": "the Unsplash result for Kom Ombo was the same file as edfu-temple; the pylon shown is Edfu, so a Kom Ombo story would have carried the wrong temple"
  },
@@ -9748,5 +9748,12 @@
    "id": "damietta-nile",
    "why": "<HTTPError 429: 'Too many requests (f061"
   }
- ]
+ ],
+ "seal": {
+  "file": "/assets/lib/neutral.jpg",
+  "kind": "logo",
+  "usable_as_frame": false,
+  "rule": "الختم: آخر حل لما مفيش فريم من جدول القسم. مش فريم محايد، ومش صورة خبر. مرة واحدة لكل ٨ كروت في الصفحة (main 25/12 02:13).",
+  "max_per_page_ratio": 0.125
+ }
 }
