@@ -12113,6 +12113,46 @@
    "credit": "الصورة: القاهرة ٢٤",
    "from": "jsonld",
    "match": "alt/title"
+  },
+  "mhma-saba-lanqadh-almwsm-fynwrd-yaln-yayn-baskal-yansn-mdyra-8a0b": {
+   "page": "https://www.elbalad.news/7231750",
+   "image": "https://media.elbalad.news/2026/12/large/6141310692637202612250830333033.jpg",
+   "alt": "باسكال يانسن",
+   "fetched": "2026-12-25",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "artfaa-qdrat-altaqa-almtjdda-kharj-alshbkat-aalmya-ala-jyjaw-cfb0": {
+   "page": "https://www.elbalad.news/7231741",
+   "image": "https://media.elbalad.news/2026/12/large/18241058786985202612250820532053.jpg",
+   "alt": "الطاقة المتجددة",
+   "fetched": "2026-12-25",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "antlaq-awl-rhla-mn-mtar-trabls-aldwly-ala-bnghazy-bad-afttah-428c": {
+   "page": "https://www.cairo24.com/2553950",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/510.webp",
+   "alt": "مطار طرابلس الدولي",
+   "fetched": "2026-12-25",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "asaba-ashkhas-fy-hadth-tsadm-amam-mqr-tlaea-aljysh-bqwysna-a49b": {
+   "page": "https://www.masrawy.com/news/news_regions/details/2026/12/25/3099296/%D8%A5%D8%B5%D8%A7%D8%A8%D8%A9-3-%D8%A3%D8%B4%D8%AE%D8%A7%D8%B5-%D9%81%D9%8A-%D8%AD%D8%A7%D8%AF%D8%AB-%D8%AA%D8%B5%D8%A7%D8%AF%D9%85-%D8%A3%D9%85%D8%A7%D9%85-%D9%85%D9%82%D8%B1-%D8%B7%D9%84%D8%A7%D8%A6%D8%B9-%D8%A7%D9%84%D8%AC%D9%8A%D8%B4-%D8%A8%D9%82%D9%88%D9%8A%D8%B3%D9%86%D8%A7",
+   "image": "https://media.gemini.media/img/large/2026/12/25/2026_12_25_20_12_45_275.webp",
+   "alt": "حادث تصادم أمام مقر طلائع الجيش بقويسنا",
+   "fetched": "2026-12-25",
+   "resolution": "1200x675",
+   "credit": "الصورة: مصراوي",
+   "from": "jsonld",
+   "match": "caption"
   }
  }
 }
