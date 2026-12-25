@@ -6,6 +6,7 @@
 بيرجّع ختم على كارت بعد ما السقف عدّى. الخطوة دي بتطبّق نفس الدالة على صفحات
 الأقسام بعد آخر حارس، فالنتيجة النهائية هي اللي بتتنشر.
 """
+import json
 import os
 import sys
 
@@ -89,6 +90,82 @@ def seal_naming(root, max_home=2):
     return alt, cap, dropped
 
 
+SECNAME = {'misr': 'مصر', 'hawadeth': 'حوادث', 'fan': 'فن', 'arabi': 'عربي', 'alami': 'عالمي',
+           'iqtisad': 'اقتصاد', 'siyasa': 'سياسة', 'riyada': 'رياضة', 'teknologia': 'تكنولوجيا',
+           'sihha': 'صحة', 'tarikh': 'تاريخ', 'taelim': 'تعليم', 'akhbar': 'أحدث الأخبار'}
+_ART = re.compile(r'<article\b[\s\S]*?</article>')
+_IMG = re.compile(r'<img\b[^>]*?src="([^"]+)"')
+_SPAN = re.compile(r'<span class="(?:pimg|f2-card-m|cell-thumb)[^"]*">(?:(?!</span>)[\s\S])*?</span>')
+_CAP = re.compile(r'<span class="(?:pimg-cap|f2-cap)">[^<]*</span>')
+
+
+def _dedupe_page(path, sec, table):
+    """ممنوع نفس الصورة على كارتين في نفس الصفحة (main 25/12 13:23): المتكرر ياخد
+    فريم تاني من نفس القسم، ولو القسم خلص فريماته الكارت يبقى نصّي. الختم مسموح
+    يتكرر بشرط مايكونش كارتين ورا بعض."""
+    t = open(path, encoding='utf-8').read()
+    used = set()
+    frames = ['/assets/fallback/neutral-%s.jpg' % f for f in table.get(SECNAME.get(sec, ''), [])]
+    changed = [0]
+    prev = ['']
+
+    def fix(m):
+        blk = m.group(0)
+        mi = _IMG.search(blk)
+        if not mi:
+            return blk
+        src = mi.group(1)
+        if src == SEAL:
+            if prev[0] == SEAL:
+                repl = next((f for f in frames if f not in used), None)
+                blk = blk.replace(src, repl, 1) if repl else _CAP.sub('', _SPAN.sub('', blk))
+                changed[0] += 1
+                src = repl or src
+            prev[0] = src
+            used.add(src)
+            return blk
+        if src in used:
+            repl = next((f for f in frames if f not in used), None)
+            blk = blk.replace(src, repl, 1) if repl else _CAP.sub('', _SPAN.sub('', blk))
+            changed[0] += 1
+            src = repl or src
+        used.add(src)
+        prev[0] = src
+        return blk
+
+    t2 = _ART.sub(fix, t)
+    if t2 != t:
+        try:
+            open(path, 'w', encoding='utf-8').write(t2)
+        except OSError:
+            return 0
+    return changed[0]
+
+
+def dedupe_images(root):
+    tbl = {}
+    for cand in (os.path.join(os.path.dirname(os.path.abspath(root)), 'content', 'fallback-map.json'),
+                 os.path.join(root, 'content', 'fallback-map.json')):
+        try:
+            tbl = json.load(open(cand, encoding='utf-8')).get('sections') or {}
+            break
+        except Exception:
+            continue
+    pages = fixed = total = 0
+    for base, _d, files in os.walk(os.path.join(root, 'section')):
+        if 'index.html' not in files:
+            continue
+        rel = os.path.relpath(base, os.path.join(root, 'section')).split(os.sep)
+        pages += 1
+        n = _dedupe_page(os.path.join(base, 'index.html'), rel[0], tbl)
+        if n:
+            fixed += 1
+            total += n
+    sys.stderr.write('image dedupe: %d page(s) scanned, %d fixed, %d repeated image(s) replaced\n'
+                     % (pages, fixed, total))
+    return total
+
+
 def main(root):
     cap = _load_cap()
     if not cap:
@@ -144,6 +221,10 @@ def main(root):
         seal_naming(root)
     except Exception as exc:  # pragma: no cover
         sys.stderr.write('seal naming failed: %r\n' % (exc,))
+    try:
+        dedupe_images(root)
+    except Exception as exc:  # pragma: no cover
+        sys.stderr.write('image dedupe failed: %r\n' % (exc,))
     return 0
 
 
