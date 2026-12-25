@@ -1420,6 +1420,28 @@ try:
                     pass
     _sys.stderr.write('dup image pass: %d repeated image(s) removed, %d card(s) became text-only\n'
                       % (_cnt7['n'], _cnt7['cards']))
+    # الختم مش صورة خبر (main 25/12 07:51): أي figure.pfig صورتها الختم/الفريم المحايد
+    # بتتشال هي وكريدتها. كريدت ناشر تحت ختم الأسرار بيقول إن اللوجو صورة من مصدر.
+    import glob as _glob8, re as _re8
+    _sealn = 0
+    for _p8 in _glob8.glob('docs/news/*/index.html'):
+        try:
+            _t8 = open(_p8, encoding='utf-8').read()
+        except OSError:
+            continue
+        def _strip8(_m8):
+            _b8 = _m8.group(0)
+            if '/assets/lib/neutral.jpg' not in _b8:
+                return _b8
+            return ''
+        _t8b = _re8.sub(r'<figure class="pfig">(?:(?!</figure>)[\s\S])*?</figure>', _strip8, _t8)
+        if _t8b != _t8:
+            _sealn += 1
+            try:
+                open(_p8, 'w', encoding='utf-8').write(_t8b)
+            except OSError:
+                pass
+    _sys.stderr.write('seal figure pass: %d page(s) lost the seal-as-story figure and its credit\n' % _sealn)
     # main 25/12 00:38: عدّاد البوسترات. الفحص نفسه أداة منفصلة (tools/poster_scan.py)
     # لأنها محتاجة PIL؛ البناء بيقرا الناتج ويطبع الرقم للمراجعة. مفيش رفض أوتوماتيك.
     try:
