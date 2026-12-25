@@ -172,11 +172,15 @@ def _frame_table(root):
         except Exception:
             continue
     tbl = {}
+    eg_ok = {'مصر', 'محافظات'}
     for name, val in raw.items():
         fr = val.get('frames') if isinstance(val, dict) else val
         keep = []
         for f in (fr or []):
             f = str(f)
+            # فريم مصري ممنوع على قسم مش مصري (نفس قاعدة الحارس)
+            if f.startswith('eg-') and str(name) not in eg_ok:
+                continue
             fn = 'neutral-%s.jpg' % f
             if (os.path.exists(os.path.join(root, 'assets', 'fallback', fn)) or
                     os.path.exists(os.path.join(os.path.dirname(root), 'assets', 'fallback', fn))):
