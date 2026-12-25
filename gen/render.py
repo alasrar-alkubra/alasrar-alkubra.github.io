@@ -1059,6 +1059,9 @@ def _fb_photo(it):
     return _sec_frame(sec)
 
 
+_MISSING_SECTION = [0]
+
+
 def p_media(it, kind='16x9', typo_first=False):
     """صورة العنصر: صورة الخبر، أو إطار يوتيوب للفيديو، أو مربع هادئ بلا صورة."""
     cls = {'16x9': 'pimg pimg--16x9', 'sq': 'pimg pimg--sq', '43': 'pimg pimg--43'}[kind]
@@ -1099,18 +1102,33 @@ def p_media(it, kind='16x9', typo_first=False):
                 'referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=\'%s\'"></span>%s'
                 % (cls, e(src), _fb, _cap))
     # بلا صورة: إطار مصمّم للقسم (صورة حقيقية في الوسم، لا بطاقة بيضاء) والنص فوقه.
+    # أيتم بلا section (main 25/12 08:00): كان بيوقع البناء كله بـKeyError في آخر خطوة.
+    # القسم الافتراضي «أحدث الأخبار»، وبنسجّل أول حالة في اللوج عشان تبان.
     _words = ' '.join((it.get('headline') or '').split()[:3])
+    _sec = str(it.get('section') or '').strip() or 'akhbar'
+    if not it.get('section'):
+        global _MISSING_SECTION
+        _MISSING_SECTION[0] += 1
+        if _MISSING_SECTION[0] <= 5:
+            print('p_media: item without section, defaulted to akhbar: %s'
+                  % (it.get('slug') or it.get('headline') or '?'), file=sys.stderr)
     return ('<span class="%s pimg--none" data-section="%s">'
             '<img src="%s" alt="" loading="lazy" width="800" height="450">'
             '<span class="pimg-c">'
             '<span class="pimg-c-s">%s</span>'
             '<span class="pimg-c-h">%s</span></span></span>'
-            % (cls, e(it['section']), _sec_frame(it['section']), e(secname(it)), e(_words)))
+            % (cls, e(_sec), _sec_frame(_sec), e(secname(it)), e(_words)))
 
 
 def p_meta(it):
+    _dt = it.get('dt')
+    if _dt is None:
+        _MISSING_KEYS[0] += 1
+        if _MISSING_KEYS[0] <= 5:
+            print('render: item without dt, time omitted: %s' % (_safe_slug(it) or '?',), file=sys.stderr)
+        return '<div class="pmeta"><span class="pchip">%s</span></div>' % e(secname(it))
     return ('<div class="pmeta"><span class="pchip">%s</span>'
-            '<time datetime="%s">%s</time></div>' % (e(secname(it)), iso(it['dt']), when(it['dt'])))
+            '<time datetime="%s">%s</time></div>' % (e(secname(it)), iso(_dt), when(_dt)))
 
 
 def _split_cap(html):
@@ -1125,25 +1143,40 @@ def _split_cap(html):
     return html[:i], html[i:]
 
 
+_MISSING_KEYS = [0]
+
+
+def _safe_slug(it):
+    """سلَغ أيتم ناقص مايوقعش البناء (main 25/12 08:00): القيمة الفاضية أهون من
+    KeyError في آخر خطوة، وبنطبع أول حالة مع مفاتيح الأيتم عشان السبب يبان."""
+    _s = str(it.get('slug') or '').strip()
+    if not _s:
+        _MISSING_KEYS[0] += 1
+        if _MISSING_KEYS[0] <= 5:
+            print('render: item without slug, card link empty: keys=%s'
+                  % (','.join(sorted(it.keys()))[:300],), file=sys.stderr)
+    return _s
+
+
 def p_card(it, typo_first=False):
     """بطاقة كبيرة: صورة 16:9 فوق العنوان، عنوان سطرين، وسم القسم والوقت تحته."""
     _img, _cap = _split_cap(p_media(it, '16x9', typo_first))
     return ('<article class="pcarditem"><a href="/news/%s/">%s<div class="ptxt"><h3>%s</h3>%s</div></a>%s</article>'
-            % (it['slug'], _img, e(it['headline']), p_meta(it), _cap))
+            % (_safe_slug(it), _img, e(it.get('headline') or ''), p_meta(it), _cap))
 
 
 def p_lead(it):
     """العنصر الرئيسي: صورة 4:3 على اليمين والنص على اليسار."""
     _img, _cap = _split_cap(p_media(it, '43'))
     return ('<article class="plead"><a href="/news/%s/">%s<div class="ptxt"><h3>%s</h3>%s</div></a>%s</article>'
-            % (it['slug'], _img, e(it['headline']), p_meta(it), _cap))
+            % (_safe_slug(it), _img, e(it.get('headline') or ''), p_meta(it), _cap))
 
 
 def p_item(it, typo_first=False):
     """العنصر الصغير: صورة مربعة على اليمين وعنوان حتى أربعة أسطر."""
     _img, _cap = _split_cap(p_media(it, 'sq', typo_first))
     return ('<article class="pitem"><a href="/news/%s/">%s<div class="ptxt"><h3>%s</h3>%s</div></a>%s</article>'
-            % (it['slug'], _img, e(it['headline']), p_meta(it), _cap))
+            % (_safe_slug(it), _img, e(it.get('headline') or ''), p_meta(it), _cap))
 
 
 def p_more(slug, label='عرض المزيد'):
@@ -1285,7 +1318,10 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
     # العنوان + التعريف هما الهيدر، والوسم في الـ breadcrumb فوق. مفيش بلوك تايبوجرافي
     # ومفيش فريم بديل في صفحة الخبر — الفريمات مكانها الكروت في الرئيسية والأقسام.
     _story_img_now = str(it.get('page_image') or it.get('image') or '')
-    _real_story_img = bool(_story_img_now) and '/assets/fallback/' not in _story_img_now
+    # الختم مش صورة خبر (main 25/12 07:51): لو الحقل لسه الختم، مفيش صورة خبر — ولا
+    # فيجور ولا كريدت. كريدت ناشر تحت ختم الأسرار أسوأ من مفيش كريدت.
+    _real_story_img = (bool(_story_img_now) and '/assets/fallback/' not in _story_img_now
+                       and '/assets/lib/neutral.jpg' not in _story_img_now)
     if _real_story_img and not _no_photo(it):
         cap = plain(it.get('img_caption'))
         # «صورة تعبيرية» تخص الفريمات البديلة وحدها (main 21/12 13:47): أي صورة حقيقية
