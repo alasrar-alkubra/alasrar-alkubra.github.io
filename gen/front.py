@@ -843,6 +843,47 @@ def _w_head(title, desc, path, now, *a, **kw):
     return html_out.replace('</head>', link, 1)
 
 
+
+def _cap_seals(h, sec_slug):
+    """سقف الختم (main 25/12 02:13): ختم/لوجو واحد لكل ٨ كروت في الصفحة.
+    الكروت الزيادة بتتحول كارت نصي (pimg--none) بلون القسم واسمه وأول ٣ كلمات،
+    بدل ما الختم يتكرر. الترتيب ثابت: جدول القسم، بعدين الختم، بعدين الكارت النصي."""
+    _arts = list(re.finditer(r'<article\b.*?</article>', h, re.S))
+    if not _arts:
+        return h
+    _allowed = max(1, len(_arts) // 8)
+    _seen = 0
+    _out = []
+    _last = 0
+    for _m in _arts:
+        _seg = _m.group(0)
+        if '<img src="/assets/lib/neutral.jpg"' not in _seg:
+            continue
+        _seen += 1
+        if _seen <= _allowed:
+            continue
+        _h3 = re.search(r'<h3[^>]*>(.*?)</h3>', _seg, re.S)
+        _chip = re.search(r'class="pchip">([^<]*)<', _seg)
+        _cls = re.search(r'class="(pimg[^"]*)"', _seg)
+        _kind = _cls.group(1) if _cls else 'pimg pimg--16x9'
+        _name = _R.e(_chip.group(1)) if _chip else ''
+        _words = _R.e(' '.join(re.sub(r'<[^>]+>', '', _h3.group(1)).split()[:3])) if _h3 else ''
+        _typo = ('<span class="%s pimg--none" data-section="%s">'
+                 '<span class="pimg-c"><span class="pimg-c-s">%s</span>'
+                 '<span class="pimg-c-h">%s</span></span></span>'
+                 % (_kind, _R.e(sec_slug), _name, _words))
+        _seg2 = re.sub(r'<span class="(pimg[^"]*)"><img src="/assets/lib/neutral\.jpg"[^>]*></span>',
+                       _typo, _seg, count=1)
+        _seg2 = _seg2.replace('<span class="pimg-cap">صورة تعبيرية</span>', '')
+        _out.append(h[_last:_m.start()])
+        _out.append(_seg2)
+        _last = _m.end()
+    if not _out:
+        return h
+    _out.append(h[_last:])
+    return ''.join(_out)
+
+
 def _w_page(title, desc, path, body, now, sections, active, *a, **kw):
     if path == '/' and _D.get('on') and _D.get('hero'):
         try:
@@ -867,4 +908,14 @@ def _w_page(title, desc, path, body, now, sections, active, *a, **kw):
             html_out = html_out.replace('</head>', '\n'.join(_links) + '\n</head>', 1)
     if path == '/':
         _D['on'] = False
-    return _clean_fallbacks(html_out)
+    html_out = _clean_fallbacks(html_out)
+    # سقف الختم (main 25/12 02:13): ختم واحد لكل ٨ كروت في الصفحة، والباقي كارت نصي.
+    if str(path).startswith('/section/'):
+        _parts = [x for x in str(path).split('/') if x]
+        _sec = _parts[1] if len(_parts) > 1 else ''
+        try:
+            html_out = _cap_seals(html_out, _sec)
+        except Exception as _exc:  # لا يوقف البناء أبدًا
+            import sys as _s
+            _s.stderr.write('seal cap failed: %r\n' % (_exc,))
+    return html_out
