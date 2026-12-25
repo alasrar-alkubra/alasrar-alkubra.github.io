@@ -3528,6 +3528,39 @@ def apply_source_photos(seq):
     except Exception as _cce:
         print('cc card guard failed: %r' % (_cce,), file=sys.stderr)
 
+    # صورة المصدر المرجع النهائي (main 25/12 07:51): الـog:image كان بياخد صورة المصدر
+    # وصفحة الخبر بتفضل على الختم، والكريدت بيتطبع تحت الختم — كريدت ناشر على صورة
+    # مش موجودة. القاعدة: أي سلَغ له صورة في SOURCE_PHOTOS بتتحط على الكارت وصفحة الخبر
+    # في آخر تمريرة، والكريدت بتاعها هو اللي بيتطبع.
+    try:
+        _spn = 0
+        for _it in seq:
+            _sl = (_it.get('slug') or '').strip()
+            _sp = SOURCE_PHOTOS.get(_sl)
+            if not _sp:
+                continue
+            if (_it.get('image') != _sp) or (_it.get('page_image') != _sp):
+                _it['image'] = _sp
+                _it['thumb'] = _sp
+                _it['page_image'] = _sp
+                _it['img_local'] = True
+                _it['img_source_photo'] = True
+                _it['img_library'] = True
+                _it['img_none'] = False
+                _spn += 1
+            _scr = SOURCE_CREDITS.get(_sl)
+            if _scr:
+                _it['img_credit'] = _scr
+            _scu = str(SOURCE_CREDIT_URLS.get(_sl) or '')
+            if _scu:
+                _it['img_credit_url'] = _scu
+            _it['img_caption'] = ''
+            _it['img_alt'] = (_it.get('img_alt') or _it.get('headline') or '')
+        if _spn:
+            print('source photo guard: %d page(s) put the package photo on the card and the story page' % _spn, file=sys.stderr)
+    except Exception as _spe:
+        print('source photo guard failed: %r' % (_spe,), file=sys.stderr)
+
     # الدومين الخام مايتطبعش كريدت (main 24/12 13:43): التصحيح في المصدر هنا مرة واحدة.
     try:
         for _it in seq:
