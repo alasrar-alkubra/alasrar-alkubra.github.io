@@ -73,15 +73,43 @@ EG_TOKENS = (
     'العاصمة الإدارية', 'العلمين', 'دمياط', 'الفيوم', 'بني سويف', 'المنيا', 'سوهاج',
     'قنا', 'أسيوط', 'اسيوط', 'كفر الشيخ', 'الشرقية', 'الدقهلية', 'البحيرة', 'مطروح',
     'cairo', 'giza', 'nile', 'pyramid', 'alexandria', 'sphinx', 'tahrir',
-    'egypt', 'masr',
+    'egypt', 'شبرا', 'الخصوص', 'المطرية', 'عين شمس',
 )
+
+
+def _eg_hit(text):
+    """أول علامة مصرية في نص، أو None."""
+    hay = str(text or '').lower()
+    if not hay:
+        return None
+    for t in EG_TOKENS:
+        _tl = t.lower()
+        _bare = _tl[2:] if _tl.startswith('ال') else _tl
+        if _tl in hay or (_bare and _bare in hay):
+            return t
+    return None
+
+
+def is_egyptian_story(row):
+    """الخبر مصري؟ القسم لوحده مش كفاية: حوادث سوهاج وتعليم المنيا أخبار مصرية
+    ولو القسم مش «مصر». العنوان هو الحكم مع القسم."""
+    row = row or {}
+    sec = str(row.get('section') or '').strip()
+    if sec in EG_SECTIONS:
+        return True
+    for _k in ('title', 'headline', 'standfirst'):
+        if _eg_hit(row.get(_k)):
+            return True
+    _t = str(row.get('title') or '')
+    if 'مصر' in _t or 'المصري' in _t:
+        return True
+    return False
 
 
 def eg_image_suspicion(row, cand, alt, page_url):
     """صورة عليها علامة مصرية على خبر مش مصري = مش تنشر آلي.
-    بيرجع سبب أو None. الفحص على alt/وصف الصورة ومسارها ومسار صفحة المصدر."""
-    sec = str((row or {}).get('section') or '').strip()
-    if sec in EG_SECTIONS:
+    بيرجع سبب أو None. الفحص على alt/وصف الصورة ومسارها."""
+    if is_egyptian_story(row):
         return None
     # مسار صفحة المصدر مش دليل، ومضيف الـCDN مش دليل كمان (cdn.cairo24.com صوره
     # ممكن تكون لأي خبر في العالم). اللي بيتفحص: alt/الوصف + مسار الصورة نفسه.
