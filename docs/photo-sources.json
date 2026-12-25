@@ -12633,6 +12633,46 @@
    "credit": "الصورة: الشرق الأوسط",
    "from": "jsonld",
    "match": "caption"
+  },
+  "khbra-alnshat-albdny-ysaad-fy-tkhfyf-alam-almfasl-wthsyn-alh-757d": {
+   "page": "https://www.cairo24.com/2554031",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/645.webp",
+   "alt": "صورة تعبيرية",
+   "fetched": "2026-12-25",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "laaba-altns-lwra-syghmwnd-tntzr-mwlwdha-alawl-e8d9": {
+   "page": "https://aawsat.com/node/5356960",
+   "image": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1925321.jpeg.webp?VersionId=_VMACIP30dJkaniTSsUCbEgkNxtSdz79",
+   "alt": "لورا سيغموند (د.ب.أ)",
+   "fetched": "2026-12-25",
+   "resolution": "1200x800",
+   "credit": "الصورة: الشرق الأوسط",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "qywd-altdryb-tthyr-astya-mstkhdmyn-lmnsa-klwd-madha-yhdth-b211": {
+   "page": "https://www.skynewsarabia.com/technology/1913723-%D9%82%D9%8A%D9%88%D8%AF-%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8-%D8%AA%D8%AB%D9%8A%D8%B1-%D8%A7%D8%B3%D8%AA%D9%8A%D8%A7%D8%A1-%D9%85%D8%B3%D8%AA%D8%AE%D8%AF%D9%85%D9%8A%D9%86-%D9%84%D9%85%D9%86%D8%B5%D8%A9-%D9%83%D9%84%D9%88%D8%AF-%D9%8A%D8%AD%D8%AF%D8%AB",
+   "image": "https://www.skynewsarabia.com/images/v1/2026/12/25/1913722/1200/630/1-1913722.JPG",
+   "alt": "",
+   "fetched": "2026-12-25",
+   "resolution": "1200x630",
+   "credit": "الصورة: سكاي نيوز عربية",
+   "from": "og",
+   "match": "alt/title"
+  },
+  "aldlafyn-waswd-albhr-lmadha-tstayn-bha-amyrka-bmham-askrya-b390": {
+   "page": "https://www.skynewsarabia.com/world/1913712-%D8%A7%D9%84%D8%AF%D9%84%D8%A7%D9%81%D9%8A%D9%86-%D9%88%D8%A3%D8%B3%D9%88%D8%AF-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1-%D9%84%D9%85%D8%A7%D8%B0%D8%A7-%D8%AA%D8%B3%D8%AA%D8%B9%D9%8A%D9%86-%D8%A3%D9%85%D9%8A%D8%B1%D9%83%D8%A7-%D8%A8%D9%85%D9%87%D8%A7%D9%85-%D8%B9%D8%B3%D9%83%D8%B1%D9%8A%D8%A9",
+   "image": "https://www.skynewsarabia.com/images/v1/2026/12/25/1913711/1200/630/1-1913711.jpg",
+   "alt": "{{article.mediaAsset.caption}}",
+   "fetched": "2026-12-25",
+   "resolution": "1200x630",
+   "credit": "الصورة: سكاي نيوز عربية",
+   "from": "jsonld",
+   "match": "alt/title"
   }
  }
 }
