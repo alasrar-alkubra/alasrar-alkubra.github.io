@@ -1489,6 +1489,63 @@ try:
             except OSError:
                 pass
     _sys.stderr.write('source photo on published pages: %d page(s) now show the package photo and its credit\n' % _sp9)
+    # الختم مش «صورة تعبيرية» (main 25/12 09:09): اللوجو كان بيتطبع تحته «صورة تعبيرية»
+    # في الـalt وفي كابشن الكارت. الشعار ليه اسمه: alt="شعار الأسرار" والكابشن «الأسرار».
+    # وعلى الرئيسية: الختم على كارتين بالكتير — الباقي كارت نصّي نضيف.
+    import re as _re11, glob as _glob11, os as _os11
+    _SEAL11 = '/assets/lib/neutral.jpg'
+    _CAP11 = _re11.compile(r'<span class="(pimg-cap|f2-cap)">([^<]*)</span>')
+    _CARD11 = _re11.compile(r'<span class="(?:f2-card-m|pimg[^"]*)">(?:(?!</span>)[\s\S])*?</span>'
+                            r'(<span class="(?:pimg-cap|f2-cap)">[^<]*</span>)?')
+    _alt11 = [0, 0, 0]
+    for _p11 in _glob11.glob(_os11.path.join('docs', '**', '*.html'), recursive=True):
+        try:
+            _t11 = open(_p11, encoding='utf-8').read()
+        except OSError:
+            continue
+        if _SEAL11 not in _t11:
+            continue
+        _o11 = _t11
+
+        def _altf11(_m11):
+            _tag11 = _m11.group(0)
+            if _SEAL11 in _tag11 and 'alt="صورة تعبيرية"' in _tag11:
+                _alt11[0] += 1
+                return _tag11.replace('alt="صورة تعبيرية"', 'alt="شعار الأسرار"')
+            return _tag11
+        _t11 = _re11.sub(r'<img\b[^>]*>', _altf11, _t11)
+        _pos11 = 0
+        while True:
+            _i11 = _t11.find(_SEAL11, _pos11)
+            if _i11 < 0:
+                break
+            _m11 = _CAP11.search(_t11, _i11, _i11 + 900)
+            if _m11 and 'صورة تعبيرية' in _m11.group(2):
+                _t11 = (_t11[:_m11.start()] + '<span class="%s">الأسرار</span>' % _m11.group(1)
+                        + _t11[_m11.end():])
+                _alt11[1] += 1
+                _pos11 = _m11.end()
+            else:
+                _pos11 = _i11 + len(_SEAL11)
+        if _os11.path.basename(_p11) == 'index.html' and _os11.path.dirname(_p11).endswith('docs'):
+            _seen11 = [0]
+
+            def _cardf11(_m11):
+                if _SEAL11 not in _m11.group(0):
+                    return _m11.group(0)
+                _seen11[0] += 1
+                if _seen11[0] <= 2:
+                    return _m11.group(0)
+                _alt11[2] += 1
+                return ''
+            _t11 = _CARD11.sub(_cardf11, _t11)
+        if _t11 != _o11:
+            try:
+                open(_p11, 'w', encoding='utf-8').write(_t11)
+            except OSError:
+                pass
+    _sys.stderr.write('seal card pass: %d alt fixed, %d caption(s) renamed, %d card(s) on home made text-only\n'
+                      % (_alt11[0], _alt11[1], _alt11[2]))
     # main 25/12 00:38: عدّاد البوسترات. الفحص نفسه أداة منفصلة (tools/poster_scan.py)
     # لأنها محتاجة PIL؛ البناء بيقرا الناتج ويطبع الرقم للمراجعة. مفيش رفض أوتوماتيك.
     try:
