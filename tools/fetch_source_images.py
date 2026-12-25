@@ -62,6 +62,43 @@ QUEUE_MODE = os.environ.get('PHOTO_QUEUE', '0') == '1'
 # بتعلنها (og:image / JSON-LD) بتعدّي آلي بالفلتر والكريدت، وصور المكتبة/الكومنز
 # تفضل مستنية عين الديسك. المراجعة بقت عيّنة يومية ١٠ صور في تقرير الصبح.
 AUTO_OK = ('og', 'jsonld')
+# حارس eg-on-foreign على الصور الآلية (main 25/12 20:45): البناء بيفحص الفريمات بس،
+# فصورة خبر أجنبي جاية من og:image ومصدرها حاطط صورة مصرية أرشيفية كانت بتعدّي.
+# اللي بيتوقف هنا بيروح الطابور للمراجعة بالعين، ومش بيتنشر آلي.
+EG_SECTIONS = ('misr', 'mohafazat')
+EG_TOKENS = (
+    'القاهرة', 'الجيزة', 'النيل', 'الأهرام', 'الاهرام', 'الإسكندرية', 'الاسكندرية',
+    'المنصورة', 'طنطا', 'أسوان', 'اسوان', 'الأقصر', 'الاقصر', 'بورسعيد', 'السويس',
+    'شرم الشيخ', 'الغردقة', 'سيناء', 'حلوان', 'المعادي', 'الزمالك', 'مدينة نصر',
+    'العاصمة الإدارية', 'العلمين', 'دمياط', 'الفيوم', 'بني سويف', 'المنيا', 'سوهاج',
+    'قنا', 'أسيوط', 'اسيوط', 'كفر الشيخ', 'الشرقية', 'الدقهلية', 'البحيرة', 'مطروح',
+    'cairo', 'giza', 'nile', 'pyramid', 'alexandria', 'sphinx', 'tahrir',
+    'egypt', 'masr',
+)
+
+
+def eg_image_suspicion(row, cand, alt, page_url):
+    """صورة عليها علامة مصرية على خبر مش مصري = مش تنشر آلي.
+    بيرجع سبب أو None. الفحص على alt/وصف الصورة ومسارها ومسار صفحة المصدر."""
+    sec = str((row or {}).get('section') or '').strip()
+    if sec in EG_SECTIONS:
+        return None
+    # مسار صفحة المصدر مش دليل، ومضيف الـCDN مش دليل كمان (cdn.cairo24.com صوره
+    # ممكن تكون لأي خبر في العالم). اللي بيتفحص: alt/الوصف + مسار الصورة نفسه.
+    try:
+        _cpath = urllib.parse.urlsplit(str(cand or '')).path
+    except Exception:
+        _cpath = str(cand or '')
+    hay = ' '.join([str(alt or ''), _cpath]).lower()
+    for t in EG_TOKENS:
+        _tl = t.lower()
+        # «للقاهرة» و«بالقاهرة» مش هيتلقّطوا بالاسم اللي فيه «ال»، فبندوّر كمان من غيرها.
+        _bare = _tl[2:] if _tl.startswith('ال') else _tl
+        if _tl in hay or (_bare and _bare in hay):
+            return 'eg-image-on-foreign: %s' % t
+    return None
+
+
 QUEUE_DIR = os.path.join(ROOT, 'assets', 'news-queue')
 QUEUE_ITEMS = []
 QUEUE_SEEN = {}
@@ -1024,6 +1061,7 @@ def main():
         return False
     log_lines = []
     _HOST403 = {}
+    _EGSTOP = [0]
     _already = _rejected = _seen = 0
     _qstuck = 0
     _SMALL = {}
@@ -1302,10 +1340,16 @@ def main():
                 _SMALL[host0] = _SMALL.get(host0, 0) + 1
             continue
         cand, out, w, h, alt, cand_src = picked
-        if QUEUE_MODE and cand_src not in AUTO_OK:
+        _egwhy = None
+        if QUEUE_MODE and cand_src in AUTO_OK:
+            _egwhy = eg_image_suspicion(row, cand, alt, url)
+            if _egwhy:
+                _EGSTOP[0] += 1
+        if QUEUE_MODE and (cand_src not in AUTO_OK or _egwhy):
             _n = queue_add(slug, out, w, h, url, cand, alt, cand_src, cap_hit)
-            log_lines.append('%s | %s | %s | - | %s | %dx%d | queued #%d [%s]' % (
-                slug, url, cand, __import__('datetime').date.today().isoformat(), w, h, _n, cand_src))
+            log_lines.append('%s | %s | %s | - | %s | %dx%d | queued #%d [%s]%s' % (
+                slug, url, cand, __import__('datetime').date.today().isoformat(), w, h, _n, cand_src,
+                (' ' + _egwhy) if _egwhy else ''))
             done += 1
             continue
         with open(os.path.join(NEWS_DIR, slug + '.jpg'), 'wb') as fh:
@@ -1392,7 +1436,7 @@ def main():
     print('photos: %d fetched, %d already had file, %d rejected, %d unattempted (limit/time budget)'
           % (done, _already, _rejected, _unattempted))
     with open(LOG, 'a', encoding='utf-8') as _sfh:
-        _sfh.write('- | - | - | - | - | - | summary: %d fetched, %d already had file, %d rejected, %d unattempted\n' % (done, _already, _rejected, _unattempted))
+        _sfh.write('- | - | - | - | - | - | summary: %d fetched, %d already had file, %d rejected, %d unattempted, %d auto stopped (eg-on-foreign)\n' % (done, _already, _rejected, _unattempted, _EGSTOP[0]))
     if QUEUE_MODE:
         _qpath = queue_flush()
         print('queue: %d item(s) -> %s' % (len(QUEUE_ITEMS), _qpath))
