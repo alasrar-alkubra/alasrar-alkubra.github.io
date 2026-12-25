@@ -571,7 +571,7 @@ jobs:
                    'fallback guard:', 'payload:', 'index:', 'archive', 'edition file skipped (stale):', 'edition: skipped part', 'edition filter:', 'image gate:', 'edition: row kept (evergreen):',
                    'egyptian frames', 'photo restore:', 'edition:',
                    'feeds failed', 'feeds read:', 'feed contribution:', 'feed failed',
-                   'wire no page:', 'editorial only:', 'wire dup collapsed:', 'hero pool:', 'build duration:', 'api read', 'front photos:', 'front dup dedupe:', 'poster check:')
+                   'wire no page:', 'editorial only:', 'wire dup collapsed:', 'hero pool:', 'build duration:', 'api read', 'front photos:', 'front dup dedupe:', 'poster check:', 'home images:')
           _keep = [_l.strip() for _l in _out if _l.strip().startswith(_want)]
           # credit guard فوق الملف (main 22/12 18:49): صورة منافس منشورة مش سطر في النص،
           # لازم تبان أول حاجة بعد الهيدر عشان محدش يقرا الملف ويعدي عليها.
