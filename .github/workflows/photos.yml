@@ -107,21 +107,23 @@ jobs:
           PYPRIO
       - name: Fetch source photos
         if: ${{ !inputs.prune_batch }}
-        timeout-minutes: 24
+        timeout-minutes: 40
         continue-on-error: true
         env:
           FULL: ${{ inputs.full }}
-          # أرضية الحجم نزلت لـ٤٨٠×٢٧٠ (main 23/12 13:53): البوابة بالعين بقت موجودة، و٦٥٪ من الرفض كان بسبب الحجم.
-          SOURCE_MIN_W: '480'
-          SOURCE_MIN_H: '270'
+          # أرضية الحجم ٤٠٠×٢٢٥ (main 25/12 20:38): أقل من ٤٠٠ بكسل عرض تترفض،
+          # وباقي الفلاتر (لوجو/واترمارك/share/default/placeholder) زي ما هي.
+          SOURCE_MIN_W: '400'
+          SOURCE_MIN_H: '225'
           # وضع الطابور (main 23/12 10:28): الفيتشر بيجيب ويوقف في assets/news-queue،
           # والصور ما تدخلش assets/news غير بمانيفست موافق عليه من الديسك.
           PHOTO_QUEUE: '1'
         run: |
           timeout 120 python3 -m pip install --quiet --disable-pip-version-check pillow || echo "no pillow"
-          LIMIT=15
-          BUDGET=1000
-          if [ "$FULL" = "true" ]; then LIMIT=60; fi
+          # ٦٠ مقال في الجولة بدل ١٥ (main 25/12 20:38): ١١ من ١٤١ كان تغطية يوم كامل.
+          LIMIT=60
+          BUDGET=1500
+          if [ "$FULL" = "true" ]; then LIMIT=120; BUDGET=2400; fi
           echo "limit=$LIMIT budget=$BUDGET"
           PYTHONIOENCODING=utf-8 timeout $((BUDGET + 60)) python3 tools/fetch_source_images.py --limit $LIMIT --budget $BUDGET
       # تنظيف دفعة منتهية (main 23/12 11:32): كوميت واحد بدل حذف ملف ملف.
