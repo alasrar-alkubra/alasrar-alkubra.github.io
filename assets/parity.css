@@ -178,12 +178,13 @@
   .plead a,.pitem a{gap:12px}
   .plead .pimg--43{width:120px;height:68px}
   .pitem .pimg--sq{width:120px;height:68px}
-  /* أول مادة في صفحة القسم = صف، مش كارت كبير (main 23/12 13:19) */
-  .pblock--lead .pgrid--2>.pcarditem:first-child a{display:flex;gap:12px;align-items:flex-start}
-  .pblock--lead .pgrid--2>.pcarditem:first-child .pimg--16x9{width:120px;height:68px;flex:0 0 120px}
-  .pblock--lead .pgrid--2>.pcarditem:first-child .pimg--16x9 img{width:100%;height:100%;object-fit:cover;border-radius:6px}
-  .pblock--lead .pgrid--2>.pcarditem:first-child .ptxt{padding:0}
-  .pblock--lead .pgrid--2>.pcarditem:first-child .pimg-cap{display:none}
+  /* كل مواد صف القيادة في صفحة القسم = صفوف، مش كروت كبيرة (main 25/12 13:14):
+     القارئ على الموبايل كان شايف مادتين بس فوق الطية. */
+  .pblock--lead .pcarditem a{display:flex;gap:12px;align-items:flex-start}
+  .pblock--lead .pcarditem .pimg--16x9{width:120px;height:68px;flex:0 0 120px}
+  .pblock--lead .pcarditem .pimg--16x9 img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+  .pblock--lead .pcarditem .ptxt{padding:0}
+  .pblock--lead .pcarditem .pimg-cap{display:none}
   .plead h3,.pitem h3,.prow2 .pitem h3,.pgrid--4 .pitem h3{font-size:16px;line-height:25px;-webkit-line-clamp:3}
   .phero{padding:14px 0}
   .phero .hero-slide h2{font-size:18px;line-height:28px;padding:14px 16px 0}
