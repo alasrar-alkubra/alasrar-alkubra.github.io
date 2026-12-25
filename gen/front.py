@@ -868,13 +868,19 @@ def _cap_seals(h, sec_slug):
         _kind = _cls.group(1) if _cls else 'pimg pimg--16x9'
         _name = _R.e(_chip.group(1)) if _chip else ''
         _words = _R.e(' '.join(re.sub(r'<[^>]+>', '', _h3.group(1)).split()[:3])) if _h3 else ''
-        _typo = ('<span class="%s pimg--none" data-section="%s">'
-                 '<span class="pimg-c"><span class="pimg-c-s">%s</span>'
-                 '<span class="pimg-c-h">%s</span></span></span>'
-                 % (_kind, _R.e(sec_slug), _name, _words))
-        _seg2 = re.sub(r'<span class="(pimg[^"]*)"><img src="/assets/lib/neutral\.jpg"[^>]*></span>',
-                       _typo, _seg, count=1)
-        _seg2 = _seg2.replace('<span class="pimg-cap">صورة تعبيرية</span>', '')
+        _inner = ('<span class="pimg-c"><span class="pimg-c-s">%s</span>'
+                  '<span class="pimg-c-h">%s</span></span>' % (_name, _words))
+        # استبدال وسم الصورة وحده (مش البلوك كله): بعض الكروت جواها عناصر متداخلة،
+        # فمطابقة البلوك بالكامل كانت بتفشل ويفضل الختم. الشرط: الصورة تختفي والكلاس
+        # ياخد pimg--none، والباقي في مكانه.
+        _seg2 = re.sub(r'<img src="/assets/lib/neutral\.jpg"[^>]*>', _inner, _seg, count=1)
+        if _seg2 != _seg:
+            _seg2 = re.sub(r'<span class="(pimg[^"]*)">', r'<span class="\1 pimg--none">', _seg2, count=1)
+            _seg2 = re.sub(r'(<span class="[^"]*pimg--none"[^>]*)>',
+                           r'\1 data-section="%s">' % _R.e(sec_slug), _seg2, count=1)
+            _seg2 = _seg2.replace('<span class="pimg-cap">صورة تعبيرية</span>', '')
+        else:
+            continue
         _out.append(h[_last:_m.start()])
         _out.append(_seg2)
         _last = _m.end()
