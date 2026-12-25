@@ -3161,6 +3161,7 @@ def section_frame(it, used):
 PHOTO_RIGHTS = {}  # slug -> {'licence': ..., 'source': ...} يُملأ فقط بعد التحقق
 # صور المصادر الحقيقية (قرار المالك 18 Dec 10:21): تُربط بالسلاج من خريطة الديسك،
 # لا يُخمَّن مسار من اسم السلاج. السجل الداخلي في content/photo-provenance.json.
+_SP_AT_USE = [0]
 SOURCE_PHOTOS = {}
 # عدّاد الربط التلقائي (main 24/12 21:27): بيتطبع في آخر البناء عشان يفضل في build-notes.
 _PH_AUTO = [0, 0]
@@ -6590,6 +6591,26 @@ def main():
         _sl_hit = SOURCE_LINES.get(it.get('slug') or '')
         if _sl_hit:
             it['src_line'] = _sl_hit
+        # صورة المصدر عند نقطة الاستخدام (main 25/12 07:51): التمريرات اللي فوق بتتنادى
+        # على قوائم مختلفة، وصفحة الخبر كانت تطلع بالختم. هنا، قبل الريندر مباشرة،
+        # الصورة الحقيقية وكريدتها من نفس الخريطة اللي og:image بيقراها.
+        _sl_sp = (it.get('slug') or '').strip()
+        _sp_img = SOURCE_PHOTOS.get(_sl_sp)
+        if _sp_img:
+            it['image'] = _sp_img
+            it['thumb'] = _sp_img
+            it['page_image'] = _sp_img
+            it['img_local'] = True
+            it['img_source_photo'] = True
+            it['img_none'] = False
+            it['img_caption'] = ''
+            _sp_cr = SOURCE_CREDITS.get(_sl_sp)
+            if _sp_cr:
+                it['img_credit'] = _sp_cr
+            _sp_cu = str(SOURCE_CREDIT_URLS.get(_sl_sp) or '')
+            if _sp_cu:
+                it['img_credit_url'] = _sp_cu
+            _SP_AT_USE[0] += 1
         b = R.p_story(it, NOW, rel_items, _most, ar_tags(it), _note)
         if it.get('slug') in _CLEARED:
             # العدّاد من الصفحة نفسها مش من الفهرس (main 22/12 18:24).
@@ -7753,6 +7774,7 @@ def main():
             _fh.write(json.dumps(ED_MERGED, ensure_ascii=False))
         os.replace(_ep + '.tmp', _ep)
         print('edition.json written: %d rows' % ED_MERGED.get('count', 0))
+        print('source photos applied at point of use: %d rows' % _SP_AT_USE[0])
 
     # تقرير الطبعة (main 20/12 02:50): مفيش صمت. كل ملف طبعة وكل صف — صفحة أو سبب مكتوب،
     # وعلامة لو الطبعة قديمة. الحادثة: دفعات المحرر بعد ٢٠:٥٠ ما وصلتش للريبو ومحدش عرف.
