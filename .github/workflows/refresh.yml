@@ -739,6 +739,14 @@ jobs:
           fi
       # الفحص مايقفلش النشر: لو مقدرناش نقرا الهاش (ملف فاضي، رد مش 200، شبكة)
       # ننشر ونسجّل تحذير - مرآة قديمة أسوأ من نشر زيادة (قرار المالك 16/12 15:33).
+      # سقف الختم كآخر خطوة بتلمس الصفحات (main 25/12 02:13): حارس الفريمات وتمريرات
+      # إزالة الصور بيشتغلوا بعد build.py وبيقدروا يرجّعوا ختم على كارت. الخطوة دي
+      # بتطبّق السقف: ختم واحد لكل ٨ كروت في الصفحة، والباقي كارت نصي.
+      - name: Seal cap (last image step)
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python3 tools/seal_cap.py docs 2>&1 | tee -a /tmp/build.out
       - name: Validate the final Pages artifact after repository writes
         shell: bash
         run: python3 "$RUNNER_TEMP/asrar-validate-publish.py"
