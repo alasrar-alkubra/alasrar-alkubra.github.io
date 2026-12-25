@@ -1,9 +1,9 @@
 {
  "version": 2,
- "generated_at": "2026-12-24T09:58:25+02:00",
+ "generated_at": "2026-12-25T09:16:07+02:00",
  "coverage": {
-  "from": "2026-12-24",
-  "to": "2026-12-31",
+  "from": "2026-12-25",
+  "to": "2027-01-01",
   "timezone": "Africa/Cairo"
  },
  "identity": {
@@ -33,65 +33,18 @@
   "المسابقات المغطاة: الدوري المصري، الدوري الإنجليزي، الدوري البرتغالي.",
   "مفيش مباريات لأبطال أفريقيا أو الكونفدرالية في النافذة، والدوريات الإسباني والألماني والإيطالي في عطلة شتوية.",
   "أسماء الأندية موحّدة على الرسمي، والاختلافات الإملائية مسجلة في content/club-aliases.json.",
-  "yesterday_fill فيه نتايج 23 ديسمبر."
+  "yesterday_fill فيه نتايج 24 ديسمبر."
  ],
  "gaps": [
   "قنوات النقل مش متاحة من مصدر مقروء.",
   "أي مباراة في مسابقة بره القايمة مش داخلة الملف.",
-  "قمم الأسبوع: بيراميدز × الزمالك 27 ديسمبر 8 مساءً، والأهلي × الاتحاد السكندري 28 ديسمبر 8 مساءً."
+  "قمم الأسبوع مش محددة في الملف؛ كل مباراة في النافذة موجودة بمعرفاتها وملعبها."
  ],
  "duplicate_audit": {
-  "checked": 43,
+  "checked": 41,
   "duplicates": []
  },
  "yesterday_fill": [
-  {
-   "match_id": "m-4804818",
-   "date": "2026-12-23",
-   "time_cairo": "17:00",
-   "competition": "الدوري المصري",
-   "round": "الجولة 12",
-   "home_id": 8303,
-   "home": "المصري",
-   "away_id": 8308,
-   "away": "الجونة",
-   "venue": " السويس",
-   "status": "final",
-   "score": "5-2",
-   "source": "365scores"
-  },
-  {
-   "match_id": "m-4804819",
-   "date": "2026-12-23",
-   "time_cairo": "20:00",
-   "competition": "الدوري المصري",
-   "round": "الجولة 12",
-   "home_id": 8309,
-   "home": "سموحة",
-   "away_id": 22143,
-   "away": "بيراميدز",
-   "venue": "ستاد برج العرب",
-   "status": "final",
-   "score": "0-0",
-   "source": "365scores"
-  },
-  {
-   "match_id": "m-4804820",
-   "date": "2026-12-23",
-   "time_cairo": "20:00",
-   "competition": "الدوري المصري",
-   "round": "الجولة 12",
-   "home_id": 8201,
-   "home": "الزمالك",
-   "away_id": 8306,
-   "away": "طلائع الجيش",
-   "venue": "ستاد هيئة قناة السويس",
-   "status": "final",
-   "score": "1-0",
-   "source": "365scores"
-  }
- ],
- "matches": [
   {
    "match_id": "m-4804821",
    "date": "2026-12-24",
@@ -103,8 +56,8 @@
    "away_id": 29732,
    "away": "زد",
    "venue": "استاد الإسكندرية",
-   "status": "upcoming",
-   "score": null,
+   "status": "final",
+   "score": "2-0",
    "source": "365scores"
   },
   {
@@ -117,9 +70,9 @@
    "home": "منتخب السويس بتروجيت",
    "away_id": 50877,
    "away": "مودرن سبورت",
-   "venue": "استاد السويس الجديد",
-   "status": "upcoming",
-   "score": null,
+   "venue": " السويس",
+   "status": "final",
+   "score": "0-1",
    "source": "365scores"
   },
   {
@@ -133,10 +86,12 @@
    "away_id": 8200,
    "away": "الأهلي",
    "venue": "استاد المقاولون العرب",
-   "status": "upcoming",
-   "score": null,
+   "status": "final",
+   "score": "2-2",
    "source": "365scores"
-  },
+  }
+ ],
+ "matches": [
   {
    "match_id": "m-4741941",
    "date": "2026-12-26",
@@ -688,6 +643,21 @@
    "away_id": 53811,
    "away": "ألفيركا",
    "venue": "ملعب أنتونيو كويمبرا دا موتا",
+   "status": "upcoming",
+   "score": null,
+   "source": "365scores"
+  },
+  {
+   "match_id": "m-4741916",
+   "date": "2027-01-01",
+   "time_cairo": "22:00",
+   "competition": "الدوري الإنجليزي",
+   "round": "الجولة 19",
+   "home_id": 36,
+   "home": "ليدز يونايتد",
+   "away_id": 107,
+   "away": "إيفرتون",
+   "venue": "ملعب إيلاند روود",
    "status": "upcoming",
    "score": null,
    "source": "365scores"
