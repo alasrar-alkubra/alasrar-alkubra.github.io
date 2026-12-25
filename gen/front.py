@@ -848,6 +848,7 @@ def _cap_seals(h, sec_slug):
     """سقف الختم (main 25/12 02:13): ختم/لوجو واحد لكل ٨ كروت في الصفحة.
     الكروت الزيادة بتتحول كارت نصي (pimg--none) بلون القسم واسمه وأول ٣ كلمات،
     بدل ما الختم يتكرر. الترتيب ثابت: جدول القسم، بعدين الختم، بعدين الكارت النصي."""
+    import html as _h
     _arts = list(re.finditer(r'<article\b.*?</article>', h, re.S))
     if not _arts:
         return h
@@ -866,8 +867,8 @@ def _cap_seals(h, sec_slug):
         _chip = re.search(r'class="pchip">([^<]*)<', _seg)
         _cls = re.search(r'class="(pimg[^"]*)"', _seg)
         _kind = _cls.group(1) if _cls else 'pimg pimg--16x9'
-        _name = _R.e(_chip.group(1)) if _chip else ''
-        _words = _R.e(' '.join(re.sub(r'<[^>]+>', '', _h3.group(1)).split()[:3])) if _h3 else ''
+        _name = _h.escape(_chip.group(1) or '', quote=True) if _chip else ''
+        _words = _h.escape(' '.join(re.sub(r'<[^>]+>', '', _h3.group(1)).split()[:3]), quote=True) if _h3 else ''
         _inner = ('<span class="pimg-c"><span class="pimg-c-s">%s</span>'
                   '<span class="pimg-c-h">%s</span></span>' % (_name, _words))
         # استبدال وسم الصورة وحده (مش البلوك كله): بعض الكروت جواها عناصر متداخلة،
@@ -877,7 +878,7 @@ def _cap_seals(h, sec_slug):
         if _seg2 != _seg:
             _seg2 = re.sub(r'<span class="(pimg[^"]*)">', r'<span class="\1 pimg--none">', _seg2, count=1)
             _seg2 = re.sub(r'(<span class="[^"]*pimg--none"[^>]*)>',
-                           r'\1 data-section="%s">' % _R.e(sec_slug), _seg2, count=1)
+                           r'\1 data-section="%s">' % _h.escape(sec_slug or '', quote=True), _seg2, count=1)
             _seg2 = _seg2.replace('<span class="pimg-cap">صورة تعبيرية</span>', '')
         else:
             continue
