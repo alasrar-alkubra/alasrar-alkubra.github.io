@@ -8508,10 +8508,16 @@ def post_build_checks():
                 _i3 = [x for x in re.findall(r'<img[^>]+src="([^"]+)"', _h3)
                        if '/assets/news/' in x]
                 if _i3:
-                    _use.setdefault(_i3[0], []).append(_dn3)
-            _dup_imgs = {k: v for k, v in _use.items() if len(v) > 1}
+                    _m4 = re.search(r'class="pchip"[^>]*>([^<]+)<', _h3)
+                    _use.setdefault(_i3[0], []).append(
+                        (_dn3, (_m4.group(1).strip() if _m4 else '?')))
+            # المقياس الصح (main 26/12 20:14): صورة واحدة على أخبار من **أقسام مختلفة**.
+            # صورتين لنفس الحدث/الشخص في نفس القسم سليمة. وصورة على ٣٠+ صفحة مش
+            # صورة مصدر — دي فريم افتراضي متخزن في assets/news، فبنستثنيه.
+            _dup_imgs = {k: v for k, v in _use.items()
+                         if len(v) > 1 and len(v) <= 30 and len({s for _sl, s in v}) > 1}
             _dup_pages = sum(len(v) for v in _dup_imgs.values())
-            print('photo dup pages: %d page(s) share an image with another story (%d image(s))'
+            print('photo dup across sections: %d page(s) (%d image(s))'
                   % (_dup_pages, len(_dup_imgs)), file=sys.stderr)
         except Exception as _dx:
             print('photo dup pages: SKIPPED (%r)' % (_dx,), file=sys.stderr)
