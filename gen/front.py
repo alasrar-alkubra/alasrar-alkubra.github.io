@@ -565,7 +565,7 @@ def build(now):
         main_col.append(_section(slug, title, picked, used))
     if main_col:
         if most:
-            side.append('<div class="f2-side-c"><h2>مختارات المحرر</h2><ol class="f2-most">'
+            side.append('<div class="f2-side-c"><h2>%s</h2><ol class="f2-most">' % _R.MOST_TITLE
                         + ''.join('<li><a href="/news/%s/"><b>%s</b><span>%s</span></a></li>'
                                   % (i['slug'], _R.ar(n + 1), _R.e(i['headline']))
                                   for n, i in enumerate(most[:6])) + '</ol></div>')

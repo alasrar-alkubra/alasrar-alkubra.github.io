@@ -1298,7 +1298,7 @@ def p_side(vid, most):
                    '<span class="play"></span>%s</a></div>'
                    % (vid['slug'], p_media(vid, '16x9'), '<h3>%s</h3>' % e(vid['headline'])))
     if most:
-        out.append('<div class="pside-card"><h2>مختارات المحرر</h2>'
+        out.append('<div class="pside-card"><h2>%s</h2>' % MOST_TITLE
                    + ''.join(p_item(i) for i in most[:4]) + '</div>')
     out.append(ad_slot('home-sidebar', 'ad-slot--box'))
     out.append('</aside>')
@@ -1336,6 +1336,11 @@ def _svg(key):
     parts = ''.join('<path d="%s"/>' % p for p in d.split('|'))
     return ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
             'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">%s</svg>' % parts)
+
+
+# عنوان صندوق المختارات: «الأكثر قراءة» لما يكون فيه عدّاد حقيقي،
+# و«مختارات المحرر» لما الأرقام مش متاحة (main 26/12 16:42).
+MOST_TITLE = 'مختارات المحرر'
 
 
 def p_most_item(it):
@@ -1497,7 +1502,7 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
                % (it['section'], e(SECNAME.get(it['section']) or it['section'])))
     out.append('</article><aside class="pside pside--story">')
     if most:
-        out.append('<div class="pside-card"><h2>مختارات المحرر</h2>'
+        out.append('<div class="pside-card"><h2>%s</h2>' % MOST_TITLE
                    + ''.join(p_most_item(i) for i in most[:8]) + '</div>')
     out.append(ad_slot('article-sidebar', 'ad-slot--box'))
     out.append('</aside></div>')
