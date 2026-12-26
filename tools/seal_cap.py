@@ -325,6 +325,114 @@ def dedupe_images(root):
     return total
 
 
+_ARD = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+
+
+def alt_digits(root):
+    """الـalt بيتولّد من العنوان، والعنوان ممكن يوصل بأرقام لاتينية (main 26/12 05:33).
+    الموقع append-only، فالتصحيح لازم يمر على الصفحات المنشورة نفسها."""
+    n = 0
+    for base, _dirs, files in os.walk(root):
+        for fn in files:
+            if not fn.endswith('.html'):
+                continue
+            p = os.path.join(base, fn)
+            try:
+                t = open(p, encoding='utf-8').read()
+            except OSError:
+                continue
+            if 'alt="' not in t:
+                continue
+            box = [0]
+
+            def _fx(m):
+                v = m.group(1)
+                if re.search(r'[0-9]', v) and re.search(r'[\u0600-\u06FF]', v):
+                    box[0] += 1
+                    return 'alt="%s"' % v.translate(_ARD)
+                return m.group(0)
+            t2 = re.sub(r'alt="([^"]*)"', _fx, t)
+            if t2 != t:
+                n += box[0]
+                try:
+                    open(p, 'w', encoding='utf-8').write(t2)
+                except OSError:
+                    pass
+    if n:
+        sys.stderr.write('alt digits: %d alt(s) fixed\n' % n)
+    return n
+
+
+def wrong_photos(root):
+    """content/wrong-photos.json: صورة غلط على خبر بعينه (main 26/12 موافق على الآلية).
+
+    الملف: {"<slug>": {"image": "/assets/news/xxx.jpg", "why": "..."}}
+    بتشيل الصورة من أي صفحة منشورة فيها، ومعاها سطر الكريديت اللي بيوصفها —
+    كريديت تحت صورة غلط أسوأ من مفيش كريديت.
+    """
+    fp = 'content/wrong-photos.json'
+    try:
+        data = json.load(open(fp, encoding='utf-8'))
+    except Exception:
+        return 0
+    if not isinstance(data, dict):
+        return 0
+    imgs = []
+    for _slug, rec in data.items():
+        if isinstance(rec, str):
+            imgs.append(rec)
+        elif isinstance(rec, dict):
+            for k in ('image', 'images', 'src'):
+                v = rec.get(k)
+                if isinstance(v, str) and v:
+                    imgs.append(v)
+                elif isinstance(v, list):
+                    imgs += [x for x in v if isinstance(x, str) and x]
+    imgs = sorted({i.strip() for i in imgs if i.strip()})
+    if not imgs:
+        return 0
+    dropped = pages = 0
+    for base, _dirs, files in os.walk(root):
+        for fn in files:
+            if not fn.endswith('.html'):
+                continue
+            p = os.path.join(base, fn)
+            try:
+                t = open(p, encoding='utf-8').read()
+            except OSError:
+                continue
+            orig = t
+            hit = 0
+            for im in imgs:
+                key = im.split('?')[0]
+                pat = re.compile(r'<img\b[^>]*src="[^"]*%s[^"]*"[^>]*>' % re.escape(key))
+                while True:
+                    m = pat.search(t)
+                    if not m:
+                        break
+                    hit += 1
+                    tail = t[m.end():m.end() + 900]
+                    cm = re.search(r'<span class="f2-cred">[^<]*</span>', tail)
+                    if cm:
+                        t = t[:m.start()] + t[m.end():m.end() + cm.start()] + t[m.end() + cm.end():]
+                    else:
+                        t = t[:m.start()] + t[m.end():]
+                # og:image بيفضل بيوري الصورة الغلط في المشاركة — بيتبدل بلوجو الموقع
+                og = re.compile(r'(property="og:image" content="[^"]*)%s' % re.escape(key))
+                if og.search(t):
+                    t = og.sub(lambda mm: mm.group(1) + '/assets/lib/neutral.jpg', t)
+            if t != orig:
+                pages += 1
+                dropped += hit
+                try:
+                    open(p, 'w', encoding='utf-8').write(t)
+                except OSError:
+                    pass
+    if dropped:
+        sys.stderr.write('wrong-photos: %d image(s) dropped on %d page(s)\n' % (dropped, pages))
+    return dropped
+
+
 def main(root):
     cap = _load_cap()
     if not cap:
@@ -408,6 +516,14 @@ def main(root):
         dedupe_images(root)
     except Exception as exc:  # pragma: no cover
         sys.stderr.write('image dedupe failed: %r\n' % (exc,))
+    try:
+        wrong_photos(root)
+    except Exception as exc:  # pragma: no cover
+        sys.stderr.write('wrong-photos failed: %r\n' % (exc,))
+    try:
+        alt_digits(root)
+    except Exception as exc:  # pragma: no cover
+        sys.stderr.write('alt digits failed: %r\n' % (exc,))
     return 0
 
 
