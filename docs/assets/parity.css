@@ -273,6 +273,10 @@
   border:1px solid #f0f0f0;border-radius:14px;background:var(--parity-band-2);font-family:var(--kufi);
   font-size:14px;color:#000;white-space:nowrap}
 .pby-a{font-weight:500}
+/* «آخر تحديث» تحت وقت النشر: أصغر وأهدى من سطر التوقيع (main 26/12 14:55) */
+.pby-upd{display:flex;align-items:center;gap:6px;margin:6px 0 0;font-size:12px;line-height:1.6;
+  color:#6b7280;font-weight:400}
+.pby-upd time{color:#6b7280}
 .pby-d{font-weight:600}
 .pby-b{cursor:pointer;font-weight:500}
 .pby-a svg,.pby-d svg,.pby-b svg{width:16px;height:16px;flex:none;color:var(--parity-accent)}
