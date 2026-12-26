@@ -555,7 +555,7 @@ def build(now):
         _reserve += [i for i in hero_items if isinstance(i, dict) and i.get('slug')]
         _reserve += [i for i in ticker if isinstance(i, dict) and i.get('slug')]
         _bys = {}
-        for _i in _fresh(_reserve, now):
+        for _i in _reserve:
             if _i['slug'] in seen:
                 continue
             seen.add(_i['slug'])
