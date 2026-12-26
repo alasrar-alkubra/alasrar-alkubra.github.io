@@ -5353,6 +5353,63 @@ def write_ed_source_log():
           % (len(_with), len(_without), len(_auth)), file=sys.stderr)
 
 
+GOAT_CACHE = os.path.join(ROOT, 'content/goat-hits.json')
+GOAT_URL = 'https://alasrar.goatcounter.com/counter/%s.json?start=week'
+
+
+def goat_hits(slugs):
+    """عدّاد GoatCounter لكل مسار خبر (main 26/12 16:42).
+
+    404 = صفر مش خطأ. `?start=day` بيرجع ٤٠٠ فبنستخدم week دايمًا. كاش ٤ ساعات.
+    أي فشل = None، والصندوق يرجع لاختيارات المحرر — الصندوق مايوقفش النشر أبدًا.
+    """
+    import urllib.request as _ur
+    import urllib.error as _ue
+    _now = time.time()
+    try:
+        _cache = json.load(open(GOAT_CACHE, encoding='utf-8'))
+    except Exception:
+        _cache = {}
+    hits = dict(_cache.get('hits') or {})
+    _age = _now - float(_cache.get('at') or 0)
+    _missing = [x for x in slugs if x not in hits]
+    if _age <= 4 * 3600 and not _missing:
+        return hits or None
+
+    def _one(_s):
+        _u = GOAT_URL % ('/news/%s/' % _s)
+        try:
+            _req = _ur.Request(_u, headers={'User-Agent': 'alasrar-build/1.0'})
+            with _ur.urlopen(_req, timeout=8) as _r:
+                _d = json.loads(_r.read().decode('utf-8', 'replace'))
+            return _s, int(_d.get('count') or 0)
+        except _ue.HTTPError as _e:
+            return _s, (0 if _e.code == 404 else None)
+        except Exception:
+            return _s, None
+    fresh = {}
+    try:
+        with ThreadPoolExecutor(max_workers=6) as _ex:
+            for _s, _v in _ex.map(_one, list(slugs)[:30]):
+                if _v is not None:
+                    fresh[_s] = _v
+    except Exception as _exc:
+        print('goatcounter: read failed (%r) - editor picks stay' % (_exc,), file=sys.stderr)
+        return None
+    if not fresh:
+        print('goatcounter: no numbers (offline or blocked) - editor picks stay', file=sys.stderr)
+        return None
+    hits.update(fresh)
+    try:
+        json.dump({'at': _now, 'hits': hits}, open(GOAT_CACHE, 'w', encoding='utf-8'),
+                  ensure_ascii=False)
+    except Exception:
+        pass
+    print('goatcounter: %d path(s) read, top %s' % (len(fresh), sorted(fresh.items(), key=lambda kv: -kv[1])[:3]),
+          file=sys.stderr)
+    return hits
+
+
 def main():
     _guard_state_files()
     check = '--check' in sys.argv
@@ -6230,6 +6287,22 @@ def main():
         _t = it['dt'].timestamp() if isinstance(it.get('dt'), datetime.datetime) else 0
         return (_p, -_t)
     most = sorted(_sel, key=_rank)[:6]
+    # عدّاد حقيقي = الاسم الحقيقي (main 26/12 16:42). الأرقام ما بتتعرضش على الواجهة:
+    # الترتيب لوحده كفاية، ورقم صغير جنب عنوان بيضعّف الصفحة.
+    try:
+        _cand = [i['slug'] for i in sorted(shown, key=lambda x: x['dt'], reverse=True)[:30]]
+        _hits = goat_hits(_cand)
+    except Exception as _exc:
+        _hits = None
+        print('goatcounter skipped: %r' % (_exc,), file=sys.stderr)
+    if _hits:
+        _by = {i['slug']: i for i in shown}
+        _top = sorted([s for s in _cand if (_hits.get(s) or 0) > 0],
+                      key=lambda s: -(_hits.get(s) or 0))[:6]
+        _goat_most = [_by[s] for s in _top if s in _by and s not in used]
+        if len(_goat_most) >= 3:
+            most = _goat_most
+            R.MOST_TITLE = 'الأكثر قراءة'
     used |= {i['slug'] for i in most}
     # الصفحة الأولى: صورتها الخاصة، بلا إطار مرتين على الشاشة نفسها
     front_seq = hero_items + secondary + rest[4:8] + [p for _s, _pk in home_blocks for p in _pk]
