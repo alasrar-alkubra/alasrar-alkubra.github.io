@@ -106,7 +106,7 @@ def page_path(slug):
 def inject_pages(rows):
     done = already = missing = 0
     for r in rows:
-        if not r.get('inject'):
+        if r.get('kind') == 'slug':
             continue
         p = page_path(r['slug'])
         if not os.path.exists(p):
@@ -115,7 +115,12 @@ def inject_pages(rows):
             continue
         with open(p, encoding='utf-8') as f:
             h = f.read()
-        if 'class="pcorr"' in h:
+        # main 27/12 00:47: السطر بيتحط بالكود. visible=yes سجل تاريخي للي حصل
+        # وقت النشر، مش تعليمات. لو الجملة مش على الصفحة، البناء يحقنها — والحقن
+        # عمره ما يفشل عشان البيانات؛ لو فشل يبقى العيب في الكود.
+        # كل سطر بيتقاس لوحده: صفحة واحدة ممكن يكون عليها أكتر من تصحيح.
+        _txt = str(r.get('note') or '').strip()
+        if _txt and _txt in h:
             already += 1
             continue
         block = ('<div class="pcorr"><b>تصحيح %s</b> <span>%s</span></div>'
