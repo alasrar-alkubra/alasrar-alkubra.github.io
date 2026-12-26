@@ -697,6 +697,27 @@ else:
     _sys.stderr.write('publish-time patch 5: anchor missing\n')
 
 try:
+    # main 26/12 06:44: صيغة تاريخ واحدة بايثون يرفضها (+0200 بدل +02:00) وقّفت
+    # الطبعة كلها (١٥٦٦ صف → صفر). التطبيع هنا بيغطي كل مواضع القراءة في البناء.
+    _ISO_HELPER = (
+        "def _iso_safe(v):\n"
+        "    import re as _re\n"
+        "    t = str(v or '').strip()\n"
+        "    try:\n"
+        "        return datetime.datetime.fromisoformat(t)\n"
+        "    except Exception:\n"
+        "        pass\n"
+        "    t = t.replace('Z', '+00:00')\n"
+        "    t = _re.sub(r'([+-]\\d{2})(\\d{2})$', r'\\1:\\2', t)\n"
+        "    t = _re.sub(r'(\\d{2}:\\d{2}:\\d{2})\\.\\d+', r'\\1', t)\n"
+        "    return datetime.datetime.fromisoformat(t)\n"
+        "\n")
+    try:
+        _n_iso = _src.count('datetime.datetime.fromisoformat(')
+        _src = _ISO_HELPER + _src.replace('datetime.datetime.fromisoformat(', '_iso_safe(')
+        _sys.stderr.write('iso guard: %d date parse(s) normalized\n' % (_n_iso,))
+    except Exception as _eiso:
+        _sys.stderr.write('iso guard skipped: %r\n' % (_eiso,))
     exec(compile(_src, '17-build.py', 'exec'))
 finally:
     import os as _os
@@ -1631,3 +1652,32 @@ try:
                        % (_sw9, _pg9, _ty9))
 except Exception as _e9:
     _sys9.stderr.write('own-section frames skipped: %r\n' % (_e9,))
+
+
+# main 26/12 06:44: ممنوع نشر رئيسية فاضية. لو البلوكات أقل من ٦٠، نرجّع آخر رئيسية
+# منشورة من git ونطبع تحذير.
+try:
+    import re as _rg10
+    import subprocess as _sp10
+    _hp10 = _os.path.join('docs', 'index.html')
+    _now10 = open(_hp10, encoding='utf-8').read()
+    _b10 = len(_rg10.findall(r'class="f2-card', _now10))
+    if _b10 < 60:
+        _old10 = ''
+        try:
+            _old10 = _sp10.run(['git', 'show', 'HEAD:docs/index.html'],
+                               capture_output=True, text=True).stdout
+        except Exception:
+            _old10 = ''
+        _ob10 = len(_rg10.findall(r'class="f2-card', _old10)) if _old10 else 0
+        if _ob10 >= 60:
+            open(_hp10, 'w', encoding='utf-8').write(_old10)
+            _sys9.stderr.write('home guard: built home had %d block(s) — kept the last published home (%d)\n'
+                               % (_b10, _ob10))
+        else:
+            _sys9.stderr.write('home guard: WARNING built home has %d block(s) and no good previous home\n'
+                               % (_b10,))
+    else:
+        _sys9.stderr.write('home guard: %d block(s) on the home page\n' % (_b10,))
+except Exception as _e10:
+    _sys9.stderr.write('home guard skipped: %r\n' % (_e10,))
