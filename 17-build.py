@@ -2657,6 +2657,11 @@ def assign_pick(it):
     _sec_frames = fb_map().get(_ar) or []
     if _sec_frames and _name not in _sec_frames:
         return None
+    # توزيع الديسك القديم لحوادث: الفريم لازم يطابق نوع الحادث (main 26/12 13:35)
+    if _ar == 'حوادث':
+        _hw = hw_frames(it)
+        if not _hw or _name not in _hw:
+            return None
     if _name.startswith('eg-') and not story_is_eg(it or {}):
         return None
     if not os.path.exists(os.path.join(ROOT, 'assets', 'fallback', 'neutral-%s.jpg' % _name)):
@@ -2909,6 +2914,43 @@ def fb_usage_flush():
 _FB_BY_SLUG = {}
 
 
+# فريم الحادث بيتختار بنوع الحادث مش بالقسم (main 26/12 13:35): عربية إسعاف على
+# سرقة كوبري عيب ظاهر. النوع اللي مالهوش فريم مطابق (الحرائق) ماياخدش فريم خالص —
+# صفر صورة أحسن من صورة مضلِّلة (قرار أشرف).
+_HW_KINDS = (
+    ('fire', r'حريق|النيران|الحماية المدنية|اشتعال'),
+    ('court', r'محكمة|جنايات|النيابة|حبس|جلسة|قضية|حكم|استئناف|الإحالة|المحاكمة|المؤبد|السجن|المفتي'),
+    ('roads', r'تصادم|دهس|انقلاب|حادث طريق|سيارة ملاكي|ميكروباص|أتوبيس|دراجة|موتوسيكل|الطريق الدائري|اصطدام|طريق'),
+    ('work', r'مصنع|ورشة|انهيار|سقوط جدار|سقالة|مكبس|عقار|بناية'),
+    ('injury', r'مصرع|وفاة|جثة|إصابة|مصاب|طعن|طلق ناري|غرق|مسموم|اعتداء|تحرش|مشاجرة|ضرب|تعدى|بلطجة'),
+    ('police', r'سرقة|سرق|تشكيل عصابي|استيلاء|نصب|اختلاس|مسروقات|مخدرات|حشيش|هيروين|أسلحة|سلاح|ذخيرة|ترويج|ضبط|مخالفات|حملة|حملات|متهم'),
+)
+_HW_FRAMES = {
+    'fire': (),
+    'court': ('eg-government-building', 'egypt-institutional-facade'),
+    'roads': ('egypt-elevated-highway', 'city-traffic', 'infra-road-2', 'eg-nile-bridge', 'egypt-rail-metro-city'),
+    'work': ('factory-egypt', 'factory-machine', 'econ-factory-plant', 'egypt-dense-blocks-street'),
+    'injury': ('ambulance-egypt', 'health-ambulance', 'hospital-emergency', 'hospital-corridor',
+               'hospital-egypt', 'hospital-egypt-2'),
+    'police': ('police-car-egypt', 'police-car-egypt-2', 'eg-cairo-street', 'eg-alexandria-street'),
+}
+HW_STATS = {}
+
+
+def hw_kind(it):
+    """نوع الحادث من العنوان والملخص. فاضي = النوع مش معروف."""
+    _t = str((it or {}).get('headline') or '') + ' ' + str((it or {}).get('standfirst') or '')
+    for _k, _p in _HW_KINDS:
+        if re.search(_p, _t):
+            return _k
+    return ''
+
+
+def hw_frames(it):
+    """فرامات نوع الحادث. () = النوع مالوش فريم مطابق، فالكارت يبقى بلا صورة."""
+    return _HW_FRAMES.get(hw_kind(it), ())
+
+
 def fb_map_pick(it, used):
     """كادر القسم من خريطة الديسك: بالترتيب، بلا تكرار في البناء، وبحد ٣ في اليوم.
 
@@ -2934,6 +2976,13 @@ def fb_map_pick(it, used):
     _list = _m.get(_ar) or []
     if not _list:
         return None
+    # حوادث: النوع بيحكم، مش جدول القسم (main 26/12 13:35)
+    if _ar == 'حوادث':
+        _k = hw_kind(it) or 'unknown'
+        HW_STATS[_k] = HW_STATS.get(_k, 0) + 1
+        _list = list(hw_frames(it))
+        if not _list:
+            return None
     _eg_ok = story_is_eg(it or {})
     _sc = story_country(it or {})
     _cap = fb_cap_for(it)
@@ -7891,6 +7940,10 @@ def main():
     try:
         print('photos: %d auto-wired by slug, %d with no matching slug'
               % (_PH_AUTO[0], _PH_AUTO[1]), file=sys.stderr)
+        # أنواع الحوادث في هذا البناء: الرقم اللي بيحكم إن الفريم يطابق النوع
+        if HW_STATS:
+            print('hawadeth frames: ' + ', '.join('%s=%d' % (_k, HW_STATS[_k]) for _k in sorted(HW_STATS)),
+                  file=sys.stderr)
         _q = _run_queue_seconds()
         print('build duration: %.1fs (queue=%s wait=%.1fs feeds=%.1fs rest=%.1fs)' % (
             time.time() - _BUILD_T0, ('%.0fs' % _q) if _q is not None else 'unmeasured',
