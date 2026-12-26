@@ -8491,6 +8491,30 @@ def post_build_checks():
                 _seal_n += 1
         print('seal as fallback: %d of %d (%.1f%%)'
               % (_seal_n, _seal_tot, 100.0 * _seal_n / max(1, _seal_tot)), file=sys.stderr)
+        # صورة واحدة على أكتر من خبر (main 26/12 20:11): الصورة اللي على خبر تاني
+        # مش صورة للخبر ده. العدّاد ده بيورّي اللي دخل قبل الحارس.
+        try:
+            _use = {}
+            for _dn3 in os.listdir(nd):
+                _p3 = os.path.join(nd, _dn3, 'index.html')
+                if not os.path.isfile(_p3):
+                    continue
+                try:
+                    _h3 = open(_p3, encoding='utf-8').read()
+                except OSError:
+                    continue
+                # صور المصادر بس: فريم المكتبة بطبيعته بيخدم كذا خبر، والممنوع
+                # إن صورة مصدر واحدة تتحط على أخبار ملهاش علاقة.
+                _i3 = [x for x in re.findall(r'<img[^>]+src="([^"]+)"', _h3)
+                       if '/assets/news/' in x]
+                if _i3:
+                    _use.setdefault(_i3[0], []).append(_dn3)
+            _dup_imgs = {k: v for k, v in _use.items() if len(v) > 1}
+            _dup_pages = sum(len(v) for v in _dup_imgs.values())
+            print('photo dup pages: %d page(s) share an image with another story (%d image(s))'
+                  % (_dup_pages, len(_dup_imgs)), file=sys.stderr)
+        except Exception as _dx:
+            print('photo dup pages: SKIPPED (%r)' % (_dx,), file=sys.stderr)
     except Exception as _sx:
         print('seal as fallback: SKIPPED (%r)' % (_sx,), file=sys.stderr)
     # سطر العدّاد في آخر البناء (main 26/12 17:30): السطر اللي جوه main() بيقع بره
