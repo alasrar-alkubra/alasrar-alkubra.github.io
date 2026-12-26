@@ -196,6 +196,11 @@ def _to_typo(blk, chip):
     return _CAP.sub('', blk)
 
 
+_NEAR = re.compile(r'href="/section/([a-z0-9\-]+)/"[^>]*>([^<]{2,20})<')
+
+_EXAMINED = [0]
+
+
 def _own_section_pass(path, tbl, max_seals=None):
     """main 26/12 04:40: كل فريم من جدول قسم الكارت، وبعدها الختم، وممنوع مكتبة قسم تاني.
 
@@ -220,6 +225,7 @@ def _own_section_pass(path, tbl, max_seals=None):
                re.findall(r'/assets/fallback/(neutral-[^"\']+\.jpg)', t))
     changed = [0]
     left = [0]
+    seen = [0]
 
     def fix(m):
         blk = m.group(0)
@@ -227,10 +233,19 @@ def _own_section_pass(path, tbl, max_seals=None):
         if not mi:
             return blk
         src = mi.group(1)
-        if not src.startswith('/assets/fallback/neutral-') or src == SEAL:
+        # main 26/12 06:57: أي كارت فريمه من /assets/fallback/ بيتحكم — مش الـneutral- بس.
+        if not src.startswith('/assets/fallback/') or src == SEAL:
             return blk
+        if 'neutral-' not in src:
+            seen[0] += 1
         chip = _CHIPCARD.search(blk)
-        frames = _card_frames(tbl, chip.group(1) if chip else '')
+        _cname = chip.group(1) if chip else ''
+        if not _cname:
+            # main 26/12 06:57: كارت بلا شيب على الرئيسية — القسم أقرب عنوان قسم قبله.
+            _ms = list(_NEAR.finditer(t[:m.start()]))
+            if _ms:
+                _cname = _ms[-1].group(2)
+        frames = _card_frames(tbl, _cname)
         if not frames:
             return blk  # قسم مش في الخريطة: ما بنحكمش
         if src in frames:
@@ -242,7 +257,7 @@ def _own_section_pass(path, tbl, max_seals=None):
         if repl is None:
             # مفيش فريم حر في جدول القسم ومفيش خانة ختم: كارت تايبوجرافي (مش فريم قسم تاني).
             left[0] += 1
-            return _to_typo(blk, chip.group(1) if chip else '')
+            return _to_typo(blk, _cname)
         used.add(repl)
         changed[0] += 1
         return blk.replace(src, repl, 1)
@@ -253,6 +268,7 @@ def _own_section_pass(path, tbl, max_seals=None):
             open(path, 'w', encoding='utf-8').write(t2)
         except OSError:
             return 0, left[0]
+    _EXAMINED[0] += seen[0]
     return changed[0], left[0]
 
 
@@ -459,8 +475,8 @@ def main(root):
         if n:
             own_pages += 1
             own_fixed += n
-    sys.stderr.write('own-section frames: %d frame(s) swapped on %d page(s), %d made typographic\n'
-                     % (own_fixed, own_pages, own_left))
+    sys.stderr.write('own-section frames: %d frame(s) swapped on %d page(s), %d made typographic, %d legacy frame(s) examined\n'
+                     % (own_fixed, own_pages, own_left, _EXAMINED[0]))
     pages = 0
     trimmed = 0
     for p in targets:
