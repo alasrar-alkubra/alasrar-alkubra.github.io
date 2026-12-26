@@ -1660,6 +1660,7 @@ def _saved_editorial():
 ED_MERGED = {}
 # وقت تركيب كل سلَغ: أحدث ملف طبعة فيه (main 20/12 02:35) — لترتيب الأقسام فقط
 ED_INST = {}
+ED_BODY_LATEST = {}
 
 
 SECTION_SLOTS = set(SEC_SLUG.values()) | {'akhbar'}
@@ -1715,6 +1716,27 @@ def _merge_edition_parts(raw):
         ED_FUT['parts'] = -1
         ED_FUT['lead'] = -1
     _loaded.sort(key=lambda x: (x[0], x[1]))
+    # أحدث نص لكل سلَغ من كل الملفات، حتى القديمة (main 26/12 19:31): تخطّي الملف
+    # القديم قرار «إيه اللي يتنشر جديد»، مش قرار «نص الصفحة المنشورة إيه». من غير
+    # الخريطة دي، صفحة قصة جارية بترجع لنص أقدم من اللي عندنا.
+    global ED_BODY_LATEST
+    ED_BODY_LATEST = {}
+    for _gL, _nL, _pdL in _loaded:
+        for _eL in (_pdL.get('entries') or _pdL.get('rows') or []):
+            if not isinstance(_eL, dict):
+                continue
+            _sL = str(_eL.get('slug') or '').strip()
+            if not _sL or not (_eL.get('body') or []):
+                continue
+            _curL = ED_BODY_LATEST.get(_sL)
+            if _curL is None:
+                ED_BODY_LATEST[_sL] = (_gL, _eL)
+                continue
+            if _iso_later(_gL, _curL[0]):
+                ED_BODY_LATEST[_sL] = (_gL, _eL)
+            elif not _iso_later(_curL[0], _gL) and _iso_later(
+                    str(_eL.get('updated_at') or ''), str(_curL[1].get('updated_at') or '')):
+                ED_BODY_LATEST[_sL] = (_gL, _eL)
     # ملف بطابع مستقبل بيتخطى هو لوحده، وباقي الملفات تتدمج عادي (main 23/12 10:39).
     _kept = []
     for _g0, _n0, _pd0 in _loaded:
@@ -1878,6 +1900,29 @@ def _merge_edition_parts(raw):
         ED_DUP['slugs'] = -1
         ED_DUP['rows'] = -1
         ED_DUP['max'] = -1
+    # صفحة موجودة نصّها = أحدث صف للسلَغ من أي ملف، بأي عمر (main 26/12 19:31).
+    # ممنوع يخلق صفحة جديدة من ملف قديم: السلَغ لازم يكون في الدمج أو ليه صفحة على القرص.
+    _n_body_fixed = 0
+    for _sB, (_gB, _rowB) in (ED_BODY_LATEST or {}).items():
+        _curB = next((_eB for _eB in base.values() if str(_eB.get('slug') or '').strip() == _sB), None)
+        _hasB = os.path.exists(os.path.join(DIST, 'news', _sB, 'index.html'))
+        if _curB is None:
+            if not _hasB:
+                continue
+            _newB = dict(_rowB)
+            _newB['_pgen'] = _gB
+            base[(_slot_key(_newB.get('slot')), _sB)] = _newB
+            _n_body_fixed += 1
+            continue
+        if not _iso_later(_gB, str(_curB.get('_pgen') or '')):
+            continue
+        for _k2 in ('body', 'headline', 'standfirst', 'updated_at'):
+            if _rowB.get(_k2):
+                _curB[_k2] = _rowB.get(_k2)
+        _curB['_pgen'] = _gB
+        _n_body_fixed += 1
+    if _n_body_fixed:
+        print('edition body from newest row (any age): %d slug(s)' % _n_body_fixed, file=sys.stderr)
     raw['entries'] = list(base.values())
     raw['generated_at'] = newest
     raw['parts'] = parts
