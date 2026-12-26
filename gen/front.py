@@ -575,7 +575,9 @@ def build(now):
     # main 26/12 05:17 (بلان ب): الطبعة الأساس أقدم من ٢٤ ساعة → الرئيسية تتغذى
     # من الواير الطازة بدل مواد الطبعة القديمة.
     _stale = _edition_stale(now)
-    _wire = _wire_recent(now) if _stale else []
+    # main 26/12 05:17: الواير الطازة متاحة دايمًا كاحتياطي — بلوك «أحدث» أو بلوك
+    # قسم مالقاش مواد من الطبعة من آخر ٢٤ ساعة بيتغذى من الواير، مش من مواد قديمة.
+    _wire = _wire_recent(now)
     if _wire:
         _have = set(i['slug'] for i in pool if isinstance(i, dict) and i.get('slug'))
         for _w in _wire:
@@ -608,6 +610,11 @@ def build(now):
         picked = [i for i in items if i['slug'] not in seen]
         # main 26/12 04:57: بلوك القسم على الرئيسية من آخر ٢٤ ساعة بس
         picked = _fresh(picked, now)
+        if len(picked) < 4 and _wire:
+            _fill = [w for w in _wire if w['section'] == slug and w['slug'] not in seen]
+            for _w in _fill[:4 - len(picked)]:
+                picked.append(_w)
+                seen.add(_w['slug'])
         if not picked:
             continue
         seen |= {i['slug'] for i in picked[:4]}
@@ -635,9 +642,8 @@ def build(now):
                 _reserve += [i for i in _b[3] if isinstance(i, dict) and i.get('slug')]
         _reserve += [i for i in hero_items if isinstance(i, dict) and i.get('slug')]
         _reserve += [i for i in ticker if isinstance(i, dict) and i.get('slug')]
-        if _stale and _wire:
-            # main 26/12 05:17: أرضية الكروت من الواير الطازة، مش مواد الطبعة القديمة
-            _reserve = list(_wire)
+        # main 26/12 05:17: أرضية الكروت من مواد طازة بس — الطبعة إن كانت طازة، والواير دايمًا
+        _reserve = _fresh(_reserve, now) + list(_wire)
         _bys = {}
         for _i in _reserve:
             if _i['slug'] in seen:
