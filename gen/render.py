@@ -792,12 +792,18 @@ def upd_time(it):
     if not v:
         return None
     d = it.get('dt')
-    if not isinstance(d, datetime.datetime):
-        return None
+    if isinstance(d, str):
+        try:
+            d = datetime.datetime.fromisoformat(d.replace('Z', '+00:00'))
+        except Exception:
+            d = None
     try:
         u = datetime.datetime.fromisoformat(str(v).replace('Z', '+00:00'))
     except Exception:
         return None
+    if not isinstance(d, datetime.datetime):
+        # مفيش وقت نشر نقدر نقارن بيه: الحقل موثّق من المحرر، فبيتعرض زي ما هو.
+        return u
     if u.tzinfo is None:
         u = u.replace(tzinfo=d.tzinfo)
     if d.tzinfo is None:
@@ -1422,13 +1428,15 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
     out.append('<div class="pbyline">'
                '<span class="pby-a">%sهيئة تحرير الأسرار</span>'
                '<span class="pby-d">%s</span>'
-               '%s'
                '<button class="pby-b" type="button" data-fav="%s">%sأضف للمفضلة</button>'
                '<button class="pby-b" type="button" data-share>%sشارك</button>'
                '</div>' % (_svg('pen'), pub_time_html(it, _svg('clock')),
-                           ('<span class="pby-u">آخر تحديث <time datetime="%s">%s</time></span>'
-                            % (iso(upd_time(it)), clock(upd_time(it)))) if upd_time(it) else '',
                            it['slug'], _svg('mark'), _svg('share')))
+    # «آخر تحديث» سطر أصغر بخط رمادي تحت وقت النشر (main 26/12 14:55). وقت النشر
+    # الأصلي ما بيتغيّرش، والحقل ما بيتخترعش: مفيش updated_at = مفيش سطر.
+    if upd_time(it):
+        out.append('<p class="pby-upd">آخر تحديث: <time datetime="%s">%s</time></p>'
+                   % (iso(upd_time(it)), clock(upd_time(it))))
     out.append('<div class="pbody">')
     if it['kind'] == 'video':
         out.append(video_figure(it))
