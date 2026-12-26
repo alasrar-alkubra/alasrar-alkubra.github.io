@@ -6267,13 +6267,13 @@ def main():
             while _bi < len(_ch):
                 _seg = _ch[_bi:_bi + 5]
                 if _bn == 0:
+                    # أول مادة في القسم بعرض الصفحة كامل (main 26/12 13:21): كانت بتقاسم
+                    # الصف مع مادة تانية، فمفيش خبر بيقود القسم. زي القاهرة ٢٤: واحدة كبيرة
+                    # فوق، وبعدها الباقي بنفس الإيقاع.
+                    _inner = '<div class="pgrid pgrid--1">' + R.p_card(_seg[0], True) + '</div>'
                     if len(_seg) > 1:
-                        _inner = ('<div class="pgrid pgrid--2">' + R.p_card(_seg[0], True) + R.p_card(_seg[1], True) + '</div>')
-                    else:
-                        _inner = '<div class="pgrid pgrid--1">' + R.p_card(_seg[0], True) + '</div>'
-                    if len(_seg) > 2:
                         _inner += ('<div class="pgrid pgrid--3 pgrid--mt">'
-                                   + ''.join(R.p_item(x, True) for x in _seg[2:]) + '</div>')
+                                   + ''.join(R.p_item(x, True) for x in _seg[1:4]) + '</div>')
                 elif len(_seg) >= 5:
                     _inner = ('<div class="pgrid pgrid--2">' + R.p_card(_seg[0], True) + R.p_card(_seg[1], True) + '</div>'
                               + '<div class="pgrid pgrid--3 pgrid--mt">'
@@ -6285,7 +6285,8 @@ def main():
                 # تبقى صف بصورة ١٢٠×٦٨ جنب العنوان بدل الكارت الكبير.
                 _pcls = 'pblock pblock--lead' if _bn == 0 else 'pblock'
                 sbody += R.p_band('a', '<div class="%s"><div class="pcard">' % _pcls + _inner + '</div></div>', gray=(_bn % 2 == 1))
-                _bi += 5
+                # الباند الأول بقى ٤ مواد (واحدة كبيرة + ٣ صغار) بدل ٥
+                _bi += (4 if _bn == 0 else 5)
                 _bn += 1
                 if _bn == 1:
                     # مساحة داخل القسم بعد أول خمس مواد، ومفيش HTML لو مفيش حملة
