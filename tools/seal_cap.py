@@ -379,7 +379,7 @@ def alt_digits(root):
     return n
 
 
-def wrong_photos(root):
+def wrong_photos(root, tbl=None):
     """content/wrong-photos.json: صورة غلط على خبر بعينه (main 26/12 موافق على الآلية).
 
     الملف: {"<slug>": {"image": "/assets/news/xxx.jpg", "why": "..."}}
@@ -422,6 +422,14 @@ def wrong_photos(root):
                 continue
             orig = t
             hit = 0
+            _psec = ''
+            try:
+                _ms = re.search(r'href="/section/([a-z0-9\-]+)/"', t)
+                if _ms:
+                    _slug2ar = {v: k for k, v in SECNAME.items()}
+                    _psec = _slug2ar.get(_ms.group(1), '')
+            except Exception:
+                _psec = ''
             for im in imgs:
                 key = im.split('?')[0]
                 if key in og_map:
@@ -429,6 +437,19 @@ def wrong_photos(root):
                     if og.search(t):
                         t = og.sub(lambda mm: mm.group(1) + og_map[key], t)
                         hit += 1
+                    if tbl is not None:
+                        def _card(m):
+                            blk = m.group(0)
+                            if key not in blk:
+                                return blk
+                            mi = _IMG.search(blk)
+                            if not mi:
+                                return blk
+                            chip = _CHIPCARD.search(blk)
+                            frames = _card_frames(tbl, chip.group(1) if chip else _psec)
+                            repl = next((f for f in frames if f not in t), None) or SEAL
+                            return blk.replace(mi.group(1), repl, 1)
+                        t = _ART.sub(_card, t)
                     continue
                 pat = re.compile(r'<img\b[^>]*src="[^"]*%s[^"]*"[^>]*>' % re.escape(key))
                 while True:
@@ -592,7 +613,7 @@ def main(root):
     except Exception as exc:  # pragma: no cover
         sys.stderr.write('image dedupe failed: %r\n' % (exc,))
     try:
-        wrong_photos(root)
+        wrong_photos(root, _frame_table(root))
     except Exception as exc:  # pragma: no cover
         sys.stderr.write('wrong-photos failed: %r\n' % (exc,))
     try:
