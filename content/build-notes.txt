@@ -1,58 +1,58 @@
-built_at: 2026-12-26T18:21+02:00
-items: 2402
-sitemap urls: 3127
+built_at: 2026-12-26T18:25+02:00
+items: 2397
+sitemap urls: 3132
 feeds skipped: 0
 last build failure: 2026-12-24T13:49:54Z | run 51597840225 | event workflow_dispatch | sha 364f10e6233a955d50cf6f5921caa45b76cc3f9b | the run page holds the log
-edition stale parts skipped: 920 (1610.json age=242.2h; 1630.json age=241.9h; 1640.json age=241.9h)
+edition stale parts skipped: 921 (1610.json age=242.3h; 1630.json age=242.0h; 1640.json age=241.9h)
 edition files: content/editorial.json plus EVERY content/ed/*.json part, merged in generated_at order; a part older than 24h is skipped — content/ed/ is not an archive (main 24/12 10:52)
 rule: read EVERY row of a slug in editorial_not_applied before judging it — rejected and no_effect are different causes, and a slug can carry both (main 24/12 09:52)
-credit guard: 3119 page(s) with outlet credit (count only, nothing changed)
-credit guard: 3119 page(s) with outlet credit (count only, nothing changed)
-hero diag: lead=astsharya-mnaaa-tlwth-alhwa-yhdd-mrda-alhsasya-baarad-hada-6753 | sec=sihha | tier=3 | age=0.2h | pin=none | pin_age=none | pool=122 | in24=122
-hero diag lead times: pub=2026-12-26T18:08+02:00 first=None dt=2026-12-26 18:08:00+02:00
+credit guard: 3124 page(s) with outlet credit (count only, nothing changed)
+credit guard: 3124 page(s) with outlet credit (count only, nothing changed)
+hero diag: lead=ywfntws-wrwma-ytsaraan-ala-dm-dwrjw-mn-manshstr-ywnaytd-b309 | sec=riyada | tier=4 | age=0.0h | pin=none | pin_age=none | pool=124 | in24=124
+hero diag lead times: pub=None first=None dt=2026-12-26 18:25:52.776542+02:00
 hero cand: mzahrat-anyfa-fy-bnghladysh-qbl-awda-mhtmla-llshykha-hsyna-e379 | alami | tier=0 | age=4.1h | pub=2026-12-26T14:17+02:00 | first=None | dt=2026-12-26 14:17:00+02:00
-hero cand: jamaa-aldwl-alarbya-trfd-tsryhat-alreys-alarjntyny-bhq-alsha-c22a | arabi | tier=0 | age=10.3h | pub=2026-12-26T08:02+02:00 | first=None | dt=2026-12-26 08:02:00+02:00
+hero cand: jamaa-aldwl-alarbya-trfd-tsryhat-alreys-alarjntyny-bhq-alsha-c22a | arabi | tier=0 | age=10.4h | pub=2026-12-26T08:02+02:00 | first=None | dt=2026-12-26 08:02:00+02:00
 hero cand: rwsya-taln-tdmyr-msyra-wsfyna-shhn-wmhta-khrba-awkranya-lyla-1e17 | alami | tier=0 | age=10.4h | pub=2026-12-26T08:00+02:00 | first=None | dt=2026-12-26 08:00:00+02:00
 hero cand: amryka-tkshf-hqyqa-alawdaa-fy-bhr-alkaryby-wqaada-jwantanamw-0b46 | alami | tier=0 | age=10.9h | pub=2026-12-26T07:29+02:00 | first=None | dt=2026-12-26 07:29:00+02:00
-hero cand: balasma-aljyl-aljdyd-lqada-aalm-aljryma-fy-almksyk-9a84 | alami | tier=0 | age=11.0h | pub=2026-12-26T07:19+02:00 | first=None | dt=2026-12-26 07:19:00+02:00
+hero cand: balasma-aljyl-aljdyd-lqada-aalm-aljryma-fy-almksyk-9a84 | alami | tier=0 | age=11.1h | pub=2026-12-26T07:19+02:00 | first=None | dt=2026-12-26 07:19:00+02:00
 hero rendered: slug=mzahrat-anyfa-fy-bnghladysh-qbl-awda-mhtmla-llshykha-hsyna-e379 | img=yes | src=index.html
 sitemap: recent 500 url(s) (cap 500) at /sitemap-recent.xml
-sitemap: news 650 url(s) in the last 48h (cap 1000)
+sitemap: news 655 url(s) in the last 48h (cap 1000)
 sitemap: index 3 sitemap(s) at /sitemap_index.xml (sitemap.xml, news-sitemap.xml, sitemap-recent.xml)
-sitemap: feed 50 item(s), newest Sat, 26 Dec 2026 16:21:22 +0000
-wire recent: newest_source_item_at=2026-12-26T18:20+02:00 age=0.0h rows=103 official=https://alasrar-alkubra.github.io/wire-recent.json (from wire-state)
-wire recent: newest_source_item_at=2026-12-26T18:20+02:00 rows=103 source=wire-state dst=/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/docs/wire-recent.json
+sitemap: feed 50 item(s), newest Sat, 26 Dec 2026 16:25:52 +0000
+wire recent: newest_source_item_at=2026-12-26T18:25+02:00 age=0.0h rows=101 official=https://alasrar-alkubra.github.io/wire-recent.json (from wire-state)
+wire recent: newest_source_item_at=2026-12-26T18:25+02:00 rows=101 source=wire-state dst=/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/docs/wire-recent.json
 photos: 3 auto-wired by slug, 13 with no matching slug
-hawadeth frames: court=515, fire=167, injury=392, police=656, roads=413, unknown=113, work=71
-build duration: 95.3s (queue=73s wait=0.4s feeds=6.0s rest=89.0s)
-ed slug not live: 0 of 2071 slug(s) from 1025 ed file(s) in the last 24h
+hawadeth frames: court=504, fire=165, injury=391, police=661, roads=407, unknown=117, work=75
+build duration: 103.9s (queue=88s wait=0.4s feeds=5.4s rest=98.2s)
+ed slug not live: 0 of 2076 slug(s) from 1026 ed file(s) in the last 24h
 update not shown: 0 page(s) older than their updated_at
 update not applied: 0 stale desk update(s)
 goatcounter: 30 path(s) in cache, 0 with views, top []
 goatcounter: home box = مختارات المحرر
-onerror: 34 distinct fallbacks across 3034 pages (of 3153 news pages)
+onerror: 34 distinct fallbacks across 3039 pages (of 3158 news pages)
 image gate: no missing images
-photo guard: 584 page(s) got a generic photo, 48 caption(s) unified
+photo guard: 588 page(s) got a generic photo, 43 caption(s) unified
 front dup dedupe: 0 library photo(s) swapped for another from the same section
-home images: source=30 frame=8 seal=2 other=6
+home images: source=31 frame=9 seal=1 other=6
 poster check: 4 image(s) flagged for review (manual, nothing rejected)
-own-section frames: 156 frame(s) swapped on 71 page(s), 16 made typographic
-home guard: 80 block(s) on the home page
-home rows: wire items=2402, edition rows=331, applied=1889 -> blocks before=80, after=80
+own-section frames: 154 frame(s) swapped on 70 page(s), 15 made typographic
+home guard: 84 block(s) on the home page
+home rows: wire items=2397, edition rows=331, applied=1889 -> blocks before=84, after=84
 payload: 0 empty files removed
-fallback guard: 3055 page(s) cleaned
+fallback guard: 3061 page(s) cleaned
 fallback guard: 0 element(s) failed and were left as-is
 photo restore: 1 page(s) got their source photo back
-fallback guard: 2615 frames replaced from outside the section table / 38 cards set to the seal
-fallback guard: 3037 pages section-matched / 82 on default set / 0 mismatched
+fallback guard: 5294 frames replaced from outside the section table / 607 cards set to the seal
+fallback guard: 3042 pages section-matched / 82 on default set / 0 mismatched
 fallback guard: 0 page(s) with an Egyptian frame on a non-Egyptian story (9 swapped to the seal: the section table had no non-EG frame)
 fallback guard: seal instead of an Egyptian frame: 2-8-mlywn-talb-ydrswn-albrmja-wzyr-altalym-ybhth-ma-wzyra-ya-7ac2(misr), tnqyb-ghyr-mshrwa-an-alathar-fy-alSf-ynt-hy-bmasat(tarikh), alsysy-ysl-ala-mqr-anaqad-qma-mjmwaa-alashryn-bmyamy-2b83(misr), mthf-njyb-mhfwz-yhtfy-bdhkra-rhyl-yhya-hqy-db66(tarikh), msr-tdyn-asthdaf-alqwat-alammya-wtjdd-rfdha-llaatdaat-alasra-e6a5(misr), reys-mkhabrat-msr-wsdam-hftr-yshddan-ala-twhyd-mossat-lybya-27c2(misr), hwnda-wjnral-mwtwrz-twqfan-almshrwa-almushtrk-fy-alkhlya(sayarat), alqaem-baamal-alsfyr-alamryky-athywbya-mtalba-btnfydh-tahdat-6a98(misr)
 front dup dedupe: 2 library photo(s) swapped for another from the same section
 front dup dedupe: 0 library photo(s) swapped for another from the same section
-front photos: 29 source, 10 section, 2 typographic
+front photos: 30 source, 10 section, 3 typographic
 fallback guard: 2 page(s) cleaned
 fallback guard: 0 element(s) failed and were left as-is
-fallback guard: 17 frames replaced from outside the section table / 0 cards set to the seal
-fallback guard: 3037 pages section-matched / 82 on default set / 0 mismatched
+fallback guard: 15 frames replaced from outside the section table / 0 cards set to the seal
+fallback guard: 3042 pages section-matched / 82 on default set / 0 mismatched
 fallback guard: 0 page(s) with an Egyptian frame on a non-Egyptian story (0 swapped to the seal: the section table had no non-EG frame)
 front dup dedupe: 0 library photo(s) swapped for another from the same section
