@@ -3154,6 +3154,14 @@ def fb_map_pick(it, used):
     _eg_ok = story_is_eg(it or {})
     _sc = story_country(it or {})
     _cap = fb_cap_for(it)
+    # main 26/12 20:37: «أول فريم يعدّي الحارس» معناه فريم واحد فعّال لكل قسم،
+    # والمكتبة كلها ميتة. الترتيب بقى بالأقل استخدامًا النهاردة، والتعادل بترتيب
+    # الخريطة (مستقر). الحارس بيتطبق جوه اللوب بعد الترتيب — مش قبله.
+    try:
+        _list = [n for _, n in sorted(enumerate(_list),
+                                      key=lambda p: (fb_frame_count(p[1]), p[0]))]
+    except Exception as _sexc:
+        print('frame order failed: %r' % (_sexc,), file=sys.stderr)
     for _name in _list:
         _fid = 'map:' + _name
         if frame_retired(_name):
@@ -6823,7 +6831,13 @@ def main():
             _alt = None
             try:
                 _eg0 = story_is_eg(it or {})
-                for _nm0 in (_SETS.get(str(it.get('section') or '')) or []):
+                _pool0 = list(_SETS.get(str(it.get('section') or '')) or [])
+                try:
+                    _pool0 = [n for _, n in sorted(enumerate(_pool0),
+                                                   key=lambda p: (fb_frame_count(p[1]), p[0]))]
+                except Exception:
+                    pass
+                for _nm0 in _pool0:
                     _egf = (str(_nm0).startswith('neutral-eg-')
                             or any(_h in str(_nm0).lower() for _h in
                                    ('egypt', 'giza', 'cairo', 'alexandria', 'nile', 'suez',
@@ -8499,13 +8513,6 @@ def post_build_checks():
                 _lib_n += 1
                 _ln0 = os.path.basename(_i0)
                 _lib_use[_ln0] = _lib_use.get(_ln0, 0) + 1
-        print('seal as fallback: %d of %d (%.1f%%)'
-              % (_seal_n, _seal_tot, 100.0 * _seal_n / max(1, _seal_tot)), file=sys.stderr)
-        print('library frame: %d of %d (%.1f%%)'
-              % (_lib_n, _seal_tot, 100.0 * _lib_n / max(1, _seal_tot)), file=sys.stderr)
-        _ltop = max(_lib_use.values()) if _lib_use else 0
-        print('library frame diversity: %d distinct, top frame used %d times (%.1f%% of library pages)'
-              % (len(_lib_use), _ltop, 100.0 * _ltop / max(1, _lib_n)), file=sys.stderr)
         # صورة واحدة على أكتر من خبر (main 26/12 20:11): الصورة اللي على خبر تاني
         # مش صورة للخبر ده. العدّاد ده بيورّي اللي دخل قبل الحارس.
         try:
