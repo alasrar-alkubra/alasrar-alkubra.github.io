@@ -8,6 +8,7 @@
 
 بيرجع 0 لو الطباعة تمت. الفحص نفسه في `tools/promises_check.py` (وعد «سجل التصحيحات»).
 """
+import datetime
 import json
 import os
 import re
@@ -16,6 +17,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.environ.get('DIST_DIR') or os.path.join(ROOT, 'docs')
 LOG = os.path.join(ROOT, 'content/corrections-log.json')
+BODIES = os.path.join(ROOT, 'content/page-bodies.json')
 WLOG = os.path.join(ROOT, 'content/window-log.tsv')
 
 AR = '٠١٢٣٤٥٦٧٨٩'
@@ -99,6 +101,41 @@ def load_rows():
     return merged
 
 
+# ---------- كشف المحو (main 27/12 00:55) ----------
+# الوعد مش «كل تعديل يتسجل» — الوعد «لا حذف صامت ولا تعديل يمحو الأثر». فاللي بيتقاس
+# هو المحو: جملة كانت منشورة ومش موجودة في النص الجديد = محو → سطر تصحيح.
+_DIAC = re.compile(r'[\u064B-\u0652\u0670\u06D6-\u06ED]')
+_SENT = re.compile(r'[.؟!\n]+')
+
+
+def norm_sent(t):
+    t = _DIAC.sub('', str(t or ''))
+    t = re.sub(r'[«»"\'\-–—،,؛:()\[\]]+', ' ', t)
+    return re.sub(r'\s+', ' ', t).strip()
+
+
+def sentences(text):
+    out = []
+    for part in _SENT.split(str(text or '')):
+        n = norm_sent(part)
+        if len(n) >= 20:
+            out.append(n)
+    return out
+
+
+def body_text(html):
+    m = re.search(r'<div class="pbody">([\s\S]*?)<p class="pnote">', html)
+    if not m:
+        return ''
+    t = re.sub(r'<[^>]+>', ' ', m.group(1))
+    return re.sub(r'\s+', ' ', t).strip()
+
+
+def sent_hashes(text):
+    import hashlib
+    return sorted(hashlib.sha1(x.encode('utf-8')).hexdigest()[:10] for x in sentences(text))
+
+
 def page_path(slug):
     return os.path.join(DIST, 'news', slug, 'index.html')
 
@@ -175,13 +212,97 @@ def rebuild_log(rows):
     return len(gen)
 
 
+def load_baseline():
+    try:
+        d = json.load(open(BODIES, encoding='utf-8'))
+    except (OSError, ValueError):
+        return {}
+    bodies = d.get('bodies') or {}
+    if bodies and isinstance(next(iter(bodies.values())), str):
+        return {}          # نسخة قديمة (بصمة نص كامل) — مفيش جمل بعد
+    return bodies
+
+
+def all_pages():
+    out = {}
+    nd = os.path.join(DIST, 'news')
+    if not os.path.isdir(nd):
+        return out
+    for slug in os.listdir(nd):
+        p = os.path.join(nd, slug, 'index.html')
+        if os.path.isfile(p):
+            out[slug] = p
+    return out
+
+
+def erasures(pages, base):
+    """جملة كانت منشورة ومش موجودة في النص الجديد = محو."""
+    out = {}
+    for slug, pth in pages.items():
+        old = (base.get(slug) or {}).get('s')
+        if not old:
+            continue
+        new = set(sent_hashes(body_text(open(pth, encoding='utf-8').read())))
+        if not new:
+            continue
+        miss = [x for x in old if x not in new]
+        if miss:
+            out[slug] = len(miss)
+    return out
+
+
+def write_baseline(pages):
+    bodies = {}
+    for slug, pth in pages.items():
+        h = open(pth, encoding='utf-8').read()
+        txt = body_text(h)
+        if not txt:
+            continue
+        bodies[slug] = {'n': len(txt), 's': sent_hashes(txt)}
+    json.dump({'generated_at': datetime.datetime.now().astimezone().replace(microsecond=0).isoformat(),
+               'note': 'جمل كل مادة (بصمة) — أساس كشف المحو. الوعد: لا حذف صامت ولا تعديل يمحو الأثر.',
+               'bodies': bodies},
+              open(BODIES, 'w', encoding='utf-8'), ensure_ascii=False)
+    return len(bodies)
+
+
 def main():
     rows = load_rows()
+    pages = all_pages()
+    base = load_baseline()
+    gone = erasures(pages, base)
+    if gone:
+        have = {r.get('id') for r in rows}
+        today = datetime.datetime.now().astimezone().replace(microsecond=0).isoformat()
+        doc = json.load(open(LOG, encoding='utf-8'))
+        added = 0
+        for slug, n in sorted(gone.items()):
+            _rid = 'auto-%s-%s' % (slug[:24], today[:10])
+            if _rid in have:
+                continue
+            row = {'id': _rid,
+                   'at': today,
+                   'slug': slug,
+                   'headline': '',
+                   'wrong': '%d جملة منشورة اتشالت أو اتغيّرت' % n,
+                   'right': 'المادة معروضة في صورتها الحالية',
+                   'note': ('حُذف من هذه المادة نص كان منشورًا بعد نشرها (%d جملة)، والمادة معروضة '
+                            'في صورتها الحالية. التغيير مسجّل هنا بتاريخه.' % n),
+                   'inject': True,
+                   'visible_on_page_at_publish': False,
+                   'source': 'auto: كشف المحو بين بناءين'}
+            doc.setdefault('rows', []).append(row)
+            rows.append(row)
+            added += 1
+        if added:
+            json.dump(doc, open(LOG, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+            print('corrections: %d erasure(s) detected, %d row(s) added to the journal' % (len(gone), added))
     done, already, missing = inject_pages(rows)
     inplace = sum(1 for r in rows if not r.get('inject'))
     logged = rebuild_log(rows)
-    print('corrections: %d row(s) · %d injected · %d already · %d in place at publish · %d logged on /corrections/ · %d problem(s)'
-          % (len(rows), done, already, inplace, logged, missing))
+    nb = write_baseline(pages)
+    print('corrections: %d row(s) · %d injected · %d already · %d in place at publish · %d logged on /corrections/ · %d erased page(s) · baseline %d · %d problem(s)'
+          % (len(rows), done, already, inplace, logged, len(gone), nb, missing))
     return 1 if missing else 0
 
 

@@ -95,28 +95,25 @@ def check_corrections(p, journal, pages):
     for r in rows:
         if ('data-corr="%s"' % r.get('id')) not in corr_page:
             bad.append('%s: not in /corrections/' % r.get('slug'))
-    base = load_json(BODIES).get('bodies') or {}
-    silent = []
-    new_base = {}
-    for slug, pth in pages.items():
-        h = read(pth)
-        if '<p class="pnote">' not in h:
-            continue
-        bh = body_hash(h)
-        new_base[slug] = bh
-        old = base.get(slug)
-        if old and old != bh and not any(r.get('slug') == slug for r in rows):
-            silent.append(slug)
-    if base and silent:
-        bad.append('%d page(s) edited with no correction line: %s'
-                   % (len(silent), ', '.join(sorted(silent)[:8])))
-    if not bad and new_base:
-        with open(BODIES, 'w', encoding='utf-8') as f:
-            json.dump({'generated_at': datetime.datetime.now().astimezone().replace(microsecond=0).isoformat(),
-                       'note': 'بصمة نص كل مادة — أساس كشف التعديل الصامت',
-                       'bodies': new_base}, f, ensure_ascii=False)
-        return [], 'baseline: %d page(s)' % len(new_base), False
-    return bad, '', False
+    # المحو (main 27/12 00:55): جملة كانت منشورة ومش موجودة = محو، ولازم يكون عليها سطر.
+    # البناء بيحقن السطر (corrections_apply)؛ لو لسه ناقص فده عيب في الكود والفحص بيقف.
+    try:
+        import corrections_apply as _CA
+        base = _CA.load_baseline()
+        gone = _CA.erasures(_CA.all_pages(), base)
+        missing_lines = []
+        for slug in gone:
+            pth = pages.get(slug)
+            if pth and 'class="pcorr"' not in read(pth):
+                missing_lines.append(slug)
+        if missing_lines:
+            bad.append('%d page(s) had text erased and carry no correction line: %s'
+                       % (len(missing_lines), ', '.join(sorted(missing_lines)[:8])))
+        note = '%d page(s) with erased text, all carrying a line' % len(gone) if gone else ''
+    except Exception as exc:
+        bad.append('erasure check crashed: %r' % (exc,))
+        note = ''
+    return bad, note, False
 
 
 def check_privacy(p, pages):
