@@ -588,7 +588,8 @@ def image_credits(root):
 # ===== نوع الحادث وكريدت الفريم (main 26/12 13:56) =====
 # قاعدة حمراء: ممنوع «الصورة: X» على كارت صورته فريم محايد — نسبة كاذبة لجهة.
 # والقاعدة التانية: فريم الحادث من مجموعة نوعه، من نفس ملف الجدول (مصدر واحد).
-_HW_CAP = re.compile(r'<span class="pimg-cap">(.*?)</span>', re.S)
+# كابشن الكارت في القسم pimg-cap وفي الرئيسية f2-cap — الاتنين لازم يتظبطوا
+_HW_CAP = re.compile(r'<span class="(?:pimg-cap|f2-cap)">(.*?)</span>', re.S)
 
 
 def _hw_groups(root):
@@ -648,8 +649,15 @@ def _fix_block(b, root, groups, pats, credits, stat):
     want = credits.get(key) or 'صورة تعبيرية'
     # alt الفريم «صورة تعبيرية» دايمًا (main 26/12 14:07): «شعار الأسرار» على صورة
     # حريق كذب على القارئ وعلى screen reader وعلى بحث الصور، وعنوان الخبر برضه غلط.
-    b = re.sub(r'(<img[^>]*src="/assets/fallback/[^"]*"[^>]*?)alt="[^"]*"',
-               r'\1alt="صورة تعبيرية"', b, count=1)
+    # alt الفريم = «صورة تعبيرية» في أي ترتيب خصائص (main 26/12 14:09)
+    def _altfix(mm):
+        tag = mm.group(0)
+        if re.search(r'\balt="', tag):
+            return re.sub(r'\balt="[^"]*"', 'alt="صورة تعبيرية"', tag, count=1)
+        if tag.endswith('/>'):
+            return tag[:-2] + ' alt="صورة تعبيرية"/>'
+        return tag[:-1] + ' alt="صورة تعبيرية">'
+    b = re.sub(r'<img[^>]*src="/assets/fallback/[^"]*"[^>]*>', _altfix, b)
     cap = _HW_CAP.search(b)
     if cap:
         cur = re.sub(r'<[^>]+>', '', cap.group(1)).strip()
@@ -659,7 +667,8 @@ def _fix_block(b, root, groups, pats, credits, stat):
     else:
         # كل فريم ليه كابشن (main 26/12 14:07): «صورة تعبيرية» أو كريدت الرخصة.
         # الكريدت لازم يظهر على أي عرض للصورة، مش في صفحة الخبر وحدها.
-        b = b.replace('</article>', '<span class="pimg-cap">%s</span></article>' % want, 1)
+        _cls = 'f2-cap' if 'class="f2-card' in b else 'pimg-cap'
+        b = b.replace('</article>', '<span class="%s">%s</span></article>' % (_cls, want), 1)
         stat['credit'] += 1
     if not groups:
         return b
@@ -706,7 +715,8 @@ def frame_type_credit(root):
                 scanned += 1
                 nb = _fix_block(b, root, groups, pats, credits, stat)
                 if nb != b:
-                    t = t.replace(b, nb, 1)
+                    # نفس الكارت بيتكرر في الصفحة (هيرو + كارت): التبديل لكلهم
+                    t = t.replace(b, nb)
                     changed = True
             if changed:
                 try:
@@ -714,14 +724,27 @@ def frame_type_credit(root):
                 except OSError:
                     pass
             for b in re.findall(r'(?s)<article\b.*?</article>', t):
-                im = re.search(r'<img[^>]+src="/assets/fallback/([A-Za-z0-9_.\-]+\.(?:jpg|jpeg|png|webp))"', b)
+                # صورة الكارت الأولى هي الحكم: البلوك ممكن يحتوي كروت «مواد متعلقة»
+                # أو onerror لفريم، والبحث الحر كان بيحاسب صورة الختم على فريم مش بتاعها.
+                _first = re.search(r'<img[^>]*>', b)
+                im = re.search(r'src="/assets/fallback/([A-Za-z0-9_.\-]+\.(?:jpg|jpeg|png|webp))"',
+                               _first.group(0)) if _first else None
                 if not im:
+                    continue
+                # alt الفريم لازم يكون «صورة تعبيرية» أو كريدت الرخصة (main 26/12 14:09)
+                _alt = re.search(r'<img[^>]*\balt="([^"]*)"', b)
+                # alt الفريم: «شعار الأسرار» أو عنوان خبر = خطأ (main 26/12 14:09)
+                if (not _alt) or (not _alt.group(1).strip()) \
+                        or _alt.group(1).strip() == 'شعار الأسرار' or len(_alt.group(1).strip()) > 60:
+                    bad += 1
                     continue
                 cap = _HW_CAP.search(b)
                 if not cap:
                     continue
                 cur = re.sub(r'<[^>]+>', '', cap.group(1)).strip()
-                if cur != (credits.get(_frame_key(im.group(1))) or 'صورة تعبيرية'):
+                # الكريدت الكاذب: «الصورة: X» على فريم = فشل. كريدت الرخصة أو
+                # «صورة تعبيرية» أو اسم مصوّر Pexels مقبول.
+                if cur.startswith('الصورة:') and cur != (credits.get(_frame_key(im.group(1))) or ''):
                     bad += 1
     sys.stderr.write('frame type/credit: %d card(s) scanned, %d credit fixed, %d re-typed, %d still wrong\n'
                      % (scanned, stat['credit'], stat['retyped'], bad))
