@@ -253,7 +253,7 @@ _NEAR = re.compile(r'href="/section/([a-z0-9\-]+)/"[^>]*>([^<]{2,20})<')
 _EXAMINED = [0]
 
 
-def _own_section_pass(path, tbl, max_seals=None):
+def _own_section_pass(path, tbl, max_seals=None, page_sec=''):
     """main 26/12 04:40: كل فريم من جدول قسم الكارت، وبعدها الختم، وممنوع مكتبة قسم تاني.
 
     فريم رياضة على خبر سياسي هو نفس غلط الفريم المصري على خبر أجنبي. المرور ده على
@@ -297,6 +297,10 @@ def _own_section_pass(path, tbl, max_seals=None):
             _ms = list(_NEAR.finditer(t[:m.start()]))
             if _ms:
                 _cname = _ms[-1].group(2)
+        if not _cname and page_sec:
+            # main 26/12 20:50: كارت بلا شيب ومفيش عنوان قسم قبله كان بيتخطى بصمت،
+            # فبقى فريم قسم تاني عايش على صفحة القسم. الخلفية: قسم الصفحة نفسها.
+            _cname = page_sec
         frames = _card_frames(tbl, _cname)
         if not frames:
             return blk  # قسم مش في الخريطة: ما بنحكمش
@@ -1081,10 +1085,12 @@ def main(root):
     for p in targets:
         if not os.path.exists(p):
             continue
-        # الرئيسية: سقف الختم عليها ٢ (seal_naming بيسقط كارت الختم الزيادة) — فمفيش
+        # الرئيسية: سقف الختم عليها ١ (main 26/12 20:50: نفس الصورة مرتين في نفس الشاشة
         # ختم جديد عليها، الفريم الحر من جدول القسم وبعده الفريم زي ما هو.
         _is_home = os.path.dirname(os.path.abspath(p)).rstrip('/') == os.path.abspath(root).rstrip('/')
-        n, left = _own_section_pass(p, tbl, max_seals=2 if _is_home else None)
+        _rel = os.path.relpath(p, root).split(os.sep)
+        _psec = SECNAME.get(_rel[1], '') if len(_rel) > 2 and _rel[0] == 'section' else ''
+        n, left = _own_section_pass(p, tbl, max_seals=1 if _is_home else None, page_sec=_psec)
         own_left += left
         if n:
             own_pages += 1
@@ -1139,7 +1145,7 @@ def main(root):
     sys.stderr.write('seal cap: %d page(s) scanned, %d trimmed, %d still over the cap\n'
                      % (pages, trimmed, over))
     try:
-        seal_naming(root)
+        seal_naming(root, max_home=1)
     except Exception as exc:  # pragma: no cover
         sys.stderr.write('seal naming failed: %r\n' % (exc,))
     try:
