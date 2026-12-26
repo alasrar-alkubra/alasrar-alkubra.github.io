@@ -435,7 +435,7 @@ def head(title, desc, path, now, jsonld='', og_type='website', og_image='/assets
 </head>
 <body>
 <a class="sr" href="#main">تجاوز إلى المحتوى</a>
-<div class="top"><div class="wrap top-in"><span class="top-live"><i class="top-dot"></i>تغطية مستمرة</span><span class="top-date"><time class="jsclock" datetime="{iso(now)}">{day(now)} · آخر تحديث {clock(now)}</time></span><span class="top-links"><a href="/feed.xml">RSS</a><a href="{YT_URL}" rel="noopener">يوتيوب</a></span></div></div>
+<div class="top"><div class="wrap top-in"><span class="top-live"><i class="top-dot"></i>تغطية مستمرة</span><span class="top-date"><time class="jsclock" datetime="{iso(now)}">{day(now)}</time></span><span class="top-links"><a href="/feed.xml">RSS</a><a href="{YT_URL}" rel="noopener">يوتيوب</a></span></div></div>
 <header class="mast mast-bar">
   <div class="wrap pmast">
     <a class="pmast-logo" href="/"><img src="/assets/10-al-asrar-logo-phone-3x.png" alt="الأسرار" width="250" height="67"></a>
@@ -529,7 +529,7 @@ def foot(now):
   <div class="fbrand"><b>{e(SITE['agency'])}</b></div>
   <nav aria-label="روابط">{links}</nav>
 </div>
-<div class="fine">{e(SITE['agency'])} — تُبنى هذه الصفحة آليًا، ووقت آخر تحديث مذكور أعلى الصفحة. <span dir="ltr">© {ar(now.year)}</span></div>
+<div class="fine">{e(SITE['agency'])} — تُبنى هذه الصفحة آليًا. <span dir="ltr">© {ar(now.year)}</span></div>
 </div></footer>
 <script src="/assets/app.js?v={CSS_V}" defer></script>
 </body></html>'''
