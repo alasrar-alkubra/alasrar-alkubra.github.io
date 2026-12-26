@@ -1007,7 +1007,8 @@ def render_index(doc, now, base, stale=False):
                 parts.append('<div class="lv-daylabel">%s</div>' % e(label))
                 parts += [_row(m, now, _has_page(m)) for m in day_group]
 
-    if done:
+    # main 26/12 08:48: ملف النتايج واقف = مفيش نتايج قديمة على الصفحة خالص.
+    if done and not _warn:
         parts.append('<h2 class="lv-h2">نتايج</h2>')
         for m in sorted(done, key=lambda x: (_dt(x.get('kickoff')) or now), reverse=True):
             parts.append(_row(m, now, _has_page(m)))
