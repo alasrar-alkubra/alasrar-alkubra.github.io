@@ -33,6 +33,71 @@ def _pw_get(url, timeout=8):
     return json.loads(urllib.request.urlopen(req, timeout=timeout).read().decode('utf-8'))
 
 
+_PW_WORDS = ('طقس', 'الأرصاد', 'الحرارة', 'العظمى', 'الصغرى')
+
+
+def _ar2en(v):
+    return str(v).translate(str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789'))
+
+
+def _pw_official(now):
+    """عظمى/صغرى القاهرة من خبر الطقس المنشور النهاردة من بيان الأرصاد (main 26/12 08:34).
+    مفيش خبر رسمي = مفيش رقمين. ممنوع نحط أرقام موديل عالمي جنب خبر رسمي."""
+    import glob as _glob
+    import time as _time
+    root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'docs', 'news')
+    today = now.date().isoformat()
+    found = []
+    try:
+        for f in _glob.glob(os.path.join(root, '*', 'index.html')):
+            try:
+                if os.path.getmtime(f) < _time.time() - 48 * 3600:
+                    continue
+                t = open(f, encoding='utf-8', errors='ignore').read()
+            except Exception:
+                continue
+            m = re.search(r'<time datetime="([^"]+)"', t)
+            if not m or not m.group(1).startswith(today):
+                continue
+            h1 = re.search(r'<h1[^>]*>(.*?)</h1>', t, re.S)
+            head = re.sub(r'<[^>]+>', ' ', h1.group(1)) if h1 else ''
+            if not any(x in head for x in _PW_WORDS):
+                continue
+            body = _ar2en(re.sub(r'<[^>]+>', ' ', re.sub(r'(?s)<(script|style).*?</\1>', ' ', t)))
+            body = re.sub(r'\s+', ' ', body)
+            hi = _pw_pick(body, r'(?:العظمى|الحرارة العظمى)')
+            lo = _pw_pick(body, r'(?:الصغرى|الحرارة الصغرى)')
+            if hi is not None or lo is not None:
+                found.append({'high': hi, 'low': lo, 'slug': f.split(os.sep)[-2]})
+    except Exception as exc:
+        print('official weather read failed: %r' % (exc,), file=sys.stderr)
+        return None
+    if not found:
+        return None
+    found.sort(key=lambda r: r['slug'])
+    return found[0]
+
+
+def _pw_pick(text, label):
+    """أول رقم (أو مدى) بعد كلمة العظمى/الصغرى في سياق القاهرة."""
+    best = None
+    for m in re.finditer(label + r'[^0-9]{0,70}?(\d{1,2})(?:\s*(?:و|إلى|-|–)\s*(\d{1,2}))?\s*درج(?:ة|ات|ةً)', text):
+        win = text[max(0, m.start() - 60):m.end()]
+        near = ('القاهرة' in win)
+        vals = [int(g) for g in m.groups() if g]
+        if not vals:
+            continue
+        cand = (0 if near else 1, -m.start(), vals)
+        if best is None or cand[:2] < best[:2]:
+            best = cand
+    if not best:
+        return None
+    vals = best[2]
+    if 'العظمى' in label:
+        return max(vals)
+    return min(vals)
+
+
 def _pw_fetch(now):
     out = {'city': _PW_CITY['name'], 'date': now.date().isoformat(),
            'fetched_at': now.strftime('%Y-%m-%dT%H:%M'), 'prayers': {}, 'weather': {}}
@@ -52,13 +117,17 @@ def _pw_fetch(now):
                     '&timezone=Africa%%2FCairo&forecast_days=1'
                     % (_PW_CITY['lat'], _PW_CITY['lon']))
         cur = (w.get('current') or {}).get('temperature_2m')
-        d = w.get('daily') or {}
         if cur is not None:
-            hi = (d.get('temperature_2m_max') or [None])[0]
-            lo = (d.get('temperature_2m_min') or [None])[0]
-            out['weather'] = {'now': round(float(cur)),
-                              'high': round(float(hi)) if hi is not None else None,
-                              'low': round(float(lo)) if lo is not None else None}
+            ww = {'now': round(float(cur)), 'high': None, 'low': None}
+            off = _pw_official(now)
+            if off and (off.get('high') is not None or off.get('low') is not None):
+                ww['high'] = off.get('high')
+                ww['low'] = off.get('low')
+                ww['source'] = 'bulletin'
+                ww['src_slug'] = off.get('slug') or ''
+            else:
+                ww['estimate'] = True
+            out['weather'] = ww
     except Exception as exc:
         out['weather_error'] = str(exc)[:80]
     return out
@@ -137,6 +206,8 @@ def _pw_bar():
            '.pwb-i{white-space:nowrap}.pwb-i b{font-weight:700}'
            '.pwb-next{background:#101a24;color:#fff;border-radius:10px;padding:1px 8px;white-space:nowrap}'
            '.pwb-w .pwb-mm{font-weight:400;color:#555;margin-inline-start:6px}'
+           '.pwb-src{font-size:11px;color:#888;margin-inline-start:5px}'
+           '.pwb-est{font-size:11px;color:#888;margin-inline-start:4px}'
            '.pwb-t{color:#777;font-size:12px}'
            '@media(max-width:640px){.pwb{font-size:12px;line-height:1.7}'
            '.pwb-in{gap:2px 10px;padding:5px 0}.pwb-t{display:none}}</style>')
@@ -148,11 +219,18 @@ def _pw_bar():
         out.append('<span class="pwb-grp">مواقيت الصلاة · %s</span>%s%s'
                    % (st.get('city') or _PW_CITY['name'], items, _pw_next(now)))
     if w:
-        hi = (' %s°' % _pw_ar(w['high'])) if w.get('high') is not None else ''
-        lo = (' %s°' % _pw_ar(w['low'])) if w.get('low') is not None else ''
-        out.append('<span class="pwb-grp pwb-w">الطقس · %s <span class="pwb-now">%s°</span>'
-                   '<span class="pwb-mm">عظمى%s صغرى%s</span></span>'
-                   % (st.get('city') or _PW_CITY['name'], _pw_ar(w['now']), hi, lo))
+        if w.get('high') is not None or w.get('low') is not None:
+            parts = []
+            if w.get('high') is not None:
+                parts.append('عظمى %s°' % _pw_ar(w['high']))
+            if w.get('low') is not None:
+                parts.append('صغرى %s°' % _pw_ar(w['low']))
+            mm = ('<span class="pwb-mm">%s'
+                  '<span class="pwb-src">بيان الأرصاد</span></span>' % ' '.join(parts))
+        else:
+            mm = '<span class="pwb-mm pwb-est">تقدير</span>'
+        out.append('<span class="pwb-grp pwb-w">الطقس · %s <span class="pwb-now">%s°</span>%s</span>'
+                   % (st.get('city') or _PW_CITY['name'], _pw_ar(w['now']), mm))
     stamp = st.get('fetched_at') or ''
     if stamp and (st.get('prayers_from') or st.get('weather_from')):
         out.append('<span class="pwb-t">آخر قراءة محفوظة %s</span>'
@@ -167,9 +245,6 @@ def _pw_bar():
         '.then(function(j){var w=document.querySelector(".pwb-w");if(!w||!j.current)return;'
         'var n=w.querySelector(".pwb-now");'
         'if(n)n.textContent=AR(Math.round(j.current.temperature_2m))+"°";'
-        'var mm=w.querySelector(".pwb-mm");'
-        'if(mm&&j.daily)mm.textContent="عظمى "+AR(Math.round(j.daily.temperature_2m_max[0]))'
-        '+"° صغرى "+AR(Math.round(j.daily.temperature_2m_min[0]))+"°";'
         '}).catch(function(){});}catch(e){}})();</script>'
         % (_PW_CITY['lat'], _PW_CITY['lon']))
     return ''.join(out)
