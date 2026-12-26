@@ -1,0 +1,25 @@
+{
+ "batch_id": "pq-2026-12-26-2334",
+ "created_at": "2026-12-26T23:50:28+00:00",
+ "filter": "floor 600 + stamp/logo/watermark (unchanged)",
+ "items": [
+  {
+   "n": 1,
+   "slug": "ywfntws-wrwma-ytsaraan-ala-dm-dwrjw-mn-manshstr-ywnaytd-b309",
+   "image_path": "pq-2026-12-26-2334/001.jpg",
+   "w": 1200,
+   "h": 675,
+   "source_page": "https://www.cairo24.com/2554357",
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/198/7/1200x675o/999.webp",
+   "source_host": "www.cairo24.com",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "9f087ee1d04a496160e41d36d66dd6c7c3cca077",
+   "from": "img",
+   "alt": "رياضة  \r\nباتريك دورجو وماتياس دي ليخت",
+   "match": "alt/title",
+   "dup_of": null
+  }
+ ],
+ "sheets": []
+}
