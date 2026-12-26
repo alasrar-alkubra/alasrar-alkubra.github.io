@@ -1464,7 +1464,10 @@ def _pbody_empty(html):
     _m = _re.search(r'<div class="pbody">(.*?)</div>', html or '', _re.S)
     if _m is None:
         return False
-    return not _re.search(r'<p[ >]', _m.group(1) or '')
+    # المقدمة بقت أول فقرة في المتن (main 26/12 13:05): صفحة عندها مقدمة بس ومانها
+    # فاضية في نظر القارئ، فالفحص بيتجاهل فقرة المقدمة ويحكم على فقرات المتن.
+    _inner = _re.sub(r'<p><span class="pbody-lead">.*?</span></p>', '', _m.group(1) or '', flags=_re.S)
+    return not _re.search(r'<p[ >]', _inner)
 
 def _will_write(it, published=None):
     """هل ستُكتب لهذه المادة صفحة في هذا البناء؟ نفس شرط حلقة الصفحات."""
