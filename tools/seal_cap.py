@@ -155,6 +155,107 @@ def _dedupe_page(path, sec, table):
     return changed[0]
 
 
+_CHIPCARD = re.compile(r'<span class="(?:f2-chip|pchip)[^"]*">([^<]+)</span>')
+_IMG_TAG = re.compile(r'<img\b[^>]*>')
+_CHIP_ALIAS = {'أخبار': 'أحدث الأخبار', 'محافظات': 'مصر', 'تاريخ وجغرافيا': 'تاريخ',
+               'سيارات': 'أحدث الأخبار'}
+
+
+def _card_frames(tbl, chip):
+    """فريمات قسم الكارت من جدول القسم (بأسماء عربية زي ما الخريطة مكتوبة)."""
+    name = _CHIP_ALIAS.get(str(chip or '').strip(), str(chip or '').strip())
+    frames = tbl.get(name)
+    if not frames:
+        return None
+    return ['/assets/fallback/neutral-%s.jpg' % f for f in frames]
+
+
+_SLUG_OF = {v: k for k, v in SECNAME.items()}
+
+
+def _to_typo(blk, chip):
+    """كارت بلا فريم من جدول قسمه وبلا خانة ختم: كارت تايبوجرافي (لون القسم واسمه).
+
+    نفس شكل _cap_seals: الصورة تتشال والكارت يفضل — ممنوع نشيل كارت من الصفحة.
+    """
+    name = str(chip or '').strip() or 'أخبار'
+    slug = _SLUG_OF.get(name, 'akhbar')
+    mi = _IMG_TAG.search(blk)
+    if not mi:
+        return blk
+    if 'f2-card-m' in blk:
+        inner = '<span class="f2-typo" data-sec="%s"><b>%s</b></span>' % (slug, name)
+        blk = blk.replace(mi.group(0), inner, 1)
+        return _CAP.sub('', blk)
+    h3 = re.search(r'<h[23][^>]*>(.*?)</h[23]>', blk, re.S)
+    words = ' '.join(re.sub(r'<[^>]+>', '', h3.group(1)).split()[:3]) if h3 else ''
+    inner = ('<span class="pimg-c"><span class="pimg-c-s">%s</span>'
+             '<span class="pimg-c-h">%s</span></span>' % (name, words))
+    blk = blk.replace(mi.group(0), inner, 1)
+    blk = re.sub(r'<span class="(pimg[^"]*)">', r'<span class="\1 pimg--none">', blk, count=1)
+    return _CAP.sub('', blk)
+
+
+def _own_section_pass(path, tbl, max_seals=None):
+    """main 26/12 04:40: كل فريم من جدول قسم الكارت، وبعدها الختم، وممنوع مكتبة قسم تاني.
+
+    فريم رياضة على خبر سياسي هو نفس غلط الفريم المصري على خبر أجنبي. المرور ده على
+    الصفحات المنشورة (ومنها الرئيسية) هو اللي بيضمن القاعدة فعلًا، لأن الصفحة
+    المنشورة ما بتتبنيش تاني.
+
+    الترتيب: فريم حر من جدول قسم الكارت، وبعدها الختم في حدود سقفه، ولو السقف اتملى
+    الفريم زي ما هو (مش بنشيل كارت ومش بنكسر الصفحة) — والعدد المتبقي بيتطبع في اللوج.
+    """
+    try:
+        t = open(path, encoding='utf-8').read()
+    except OSError:
+        return 0, 0
+    cards = _ART.findall(t)
+    allowed = max(1, len(cards) // 8)
+    if max_seals is not None:
+        allowed = min(allowed, max_seals)
+    seals = len(re.findall(r'src="/assets/lib/neutral\.jpg"', t))
+    slots = [max(0, allowed - seals)]
+    used = set('/assets/fallback/%s' % n for n in
+               re.findall(r'/assets/fallback/(neutral-[^"\']+\.jpg)', t))
+    changed = [0]
+    left = [0]
+
+    def fix(m):
+        blk = m.group(0)
+        mi = _IMG.search(blk)
+        if not mi:
+            return blk
+        src = mi.group(1)
+        if not src.startswith('/assets/fallback/neutral-') or src == SEAL:
+            return blk
+        chip = _CHIPCARD.search(blk)
+        frames = _card_frames(tbl, chip.group(1) if chip else '')
+        if not frames:
+            return blk  # قسم مش في الخريطة: ما بنحكمش
+        if src in frames:
+            return blk
+        repl = next((f for f in frames if f not in used), None)
+        if repl is None and slots[0] > 0:
+            repl = SEAL
+            slots[0] -= 1
+        if repl is None:
+            # مفيش فريم حر في جدول القسم ومفيش خانة ختم: كارت تايبوجرافي (مش فريم قسم تاني).
+            left[0] += 1
+            return _to_typo(blk, chip.group(1) if chip else '')
+        used.add(repl)
+        changed[0] += 1
+        return blk.replace(src, repl, 1)
+
+    t2 = _ART.sub(fix, t)
+    if t2 != t:
+        try:
+            open(path, 'w', encoding='utf-8').write(t2)
+        except OSError:
+            return 0, left[0]
+    return changed[0], left[0]
+
+
 def _frame_table(root):
     """{اسم القسم: [أسماء فريمات موجودة على الديسك]}.
 
@@ -229,15 +330,40 @@ def main(root):
     if not cap:
         sys.stderr.write('seal cap: _cap_seals missing, nothing applied\n')
         return 0
+    # main 26/12 04:40: قاعدة «فريم القسم بس، وبعدها الختم» بتمر على الصفحات المنشورة
+    # كلها — ومنها الرئيسية، اللي مكانتش بتتمر على أي مرور قبل كده.
+    tbl = _frame_table(root)
+    own_fixed = 0
+    own_pages = 0
+    targets = [os.path.join(root, 'index.html')]
+    for r, _d, files in os.walk(os.path.join(root, 'section')):
+        if 'index.html' in files:
+            targets.append(os.path.join(r, 'index.html'))
+    own_left = 0
+    for p in targets:
+        if not os.path.exists(p):
+            continue
+        # الرئيسية: سقف الختم عليها ٢ (seal_naming بيسقط كارت الختم الزيادة) — فمفيش
+        # ختم جديد عليها، الفريم الحر من جدول القسم وبعده الفريم زي ما هو.
+        _is_home = os.path.dirname(os.path.abspath(p)).rstrip('/') == os.path.abspath(root).rstrip('/')
+        n, left = _own_section_pass(p, tbl, max_seals=2 if _is_home else None)
+        own_left += left
+        if n:
+            own_pages += 1
+            own_fixed += n
+    sys.stderr.write('own-section frames: %d frame(s) swapped on %d page(s), %d made typographic\n'
+                     % (own_fixed, own_pages, own_left))
     pages = 0
     trimmed = 0
-    for r, _d, files in os.walk(os.path.join(root, 'section')):
-        if 'index.html' not in files:
+    for p in targets:
+        if not os.path.exists(p):
             continue
-        p = os.path.join(r, 'index.html')
-        sec = os.path.basename(r.rstrip('/'))
+        _dir = os.path.dirname(p)
+        sec = os.path.basename(_dir.rstrip('/'))
         if sec.isdigit():
-            sec = os.path.basename(os.path.dirname(r.rstrip('/')))
+            sec = os.path.basename(os.path.dirname(_dir.rstrip('/')))
+        if _dir.rstrip('/') == os.path.abspath(root).rstrip('/'):
+            sec = ''
         try:
             t = open(p, encoding='utf-8').read()
         except OSError:
@@ -256,10 +382,9 @@ def main(root):
                 pass
     arts = 0
     over = 0
-    for r, _d, files in os.walk(os.path.join(root, 'section')):
-        if 'index.html' not in files:
+    for p in targets:
+        if not os.path.exists(p):
             continue
-        p = os.path.join(r, 'index.html')
         try:
             t = open(p, encoding='utf-8').read()
         except OSError:
