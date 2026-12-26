@@ -1339,7 +1339,7 @@ def _svg(key):
 
 
 def p_most_item(it):
-    """عنصر «الأكثر مشاهدة»: صورة مربعة وعنوان سطرين، بلا وقت ولا وسم."""
+    """عنصر «مختارات المحرر»: صورة مربعة وعنوان سطرين، بلا وقت ولا وسم."""
     return ('<a class="pmr" href="/news/%s/">%s<h3>%s</h3></a>'
             % (it['slug'], p_media(it, 'sq'), e(it['headline'])))
 
@@ -1354,7 +1354,7 @@ def pub_time_html(it, svg):
 
 def p_story(it, now, rel=(), most=(), tags=(), note=''):
     """صفحة الخبر بترتيب القاهرة 24: عنوان، صورة وشريط تعليق، صف توقيع، متن،
-    ثم «تابعوا» والكلمات المفتاحية و«مواد متعلقة»، وبجانبها «الأكثر مشاهدة»."""
+    ثم «تابعوا» والكلمات المفتاحية و«مواد متعلقة»، وبجانبها «مختارات المحرر»."""
     # شيب القسم: اسم عربي حقيقي أو مفيش شيب (main 24/12 12:46). اسم خانة داخلي زي
     # «front» مش قسم، ومايتعرضش للقارئ — الشيب الداخلي كان بيطلع للجمهور.
     _sec_key = str(it.get('section') or '')
@@ -1497,7 +1497,7 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
                % (it['section'], e(SECNAME.get(it['section']) or it['section'])))
     out.append('</article><aside class="pside pside--story">')
     if most:
-        out.append('<div class="pside-card"><h2>الأكثر مشاهدة</h2>'
+        out.append('<div class="pside-card"><h2>مختارات المحرر</h2>'
                    + ''.join(p_most_item(i) for i in most[:8]) + '</div>')
     out.append(ad_slot('article-sidebar', 'ad-slot--box'))
     out.append('</aside></div>')
