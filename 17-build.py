@@ -915,6 +915,30 @@ def _load_retract():
     return out
 
 
+def _alias_map():
+    """سلَغ قديم → سلَغ حي: من slug-aliases.json + من أي redirect_to في ملفات السحب.
+
+    main 26/12 15:44: أي redirect_to في content/retract يتكتب alias أوتوماتيك وقت البناء.
+    خطوة يدوية بتتنسى، والنسيان هنا = سلَغ قديم يتعاد استخدامه بصفحة تانية (هرمز).
+    """
+    out = {}
+    try:
+        out.update(json.load(open(os.path.join(ROOT, 'content/slug-aliases.json'), encoding='utf-8')) or {})
+    except Exception:
+        pass
+    try:
+        for _s, _t in (UNPUBLISH_TARGETS or {}).items():
+            _n = str(_t or '').strip().strip('/')
+            if _n.startswith('news/'):
+                _n = _n[len('news/'):]
+            _n = _n.strip('/')
+            if _s and _n and _n != _s:
+                out.setdefault(str(_s).strip().strip('/'), _n)
+    except Exception:
+        pass
+    return out
+
+
 def _load_unpublish():
     p = os.path.join(ROOT, 'content', 'unpublish.json')
     try:
@@ -1335,7 +1359,7 @@ def _redirect_slugs():
     except Exception:
         pass
     try:
-        _al = json.load(open(os.path.join(ROOT, 'content/slug-aliases.json'), encoding='utf-8'))
+        _al = _alias_map()
         out |= {str(k).strip().strip('/') for k in (_al or {}) if k and _al[k] and k != _al[k]}
     except Exception:
         pass
@@ -1722,7 +1746,7 @@ def _merge_edition_parts(raw):
     # سلاج متقفل له صفحة حيّة (slug-aliases.json): الصف يُنقل لسلاج الصفحة الحيّة قبل
     # الدمج، فما يبقاش صفّين لنفس الخبر في الخانة، والطبعة تعرض الصفحة اللي موجودة.
     try:
-        _al = json.load(open(os.path.join(ROOT, 'content/slug-aliases.json'), encoding='utf-8'))
+        _al = _alias_map()
     except Exception:
         _al = {}
     _al = {str(k): str(v) for k, v in (_al or {}).items() if k and v and str(k) != str(v)}
@@ -1876,7 +1900,7 @@ def _apply_overrides(rows):
     if not _ovrows or not isinstance(rows, list):
         return rows
     try:
-        _alm = json.load(open(os.path.join(ROOT, 'content', 'slug-aliases.json'), encoding='utf-8')) or {}
+        _alm = _alias_map() or {}
     except Exception:
         _alm = {}
     _idx = {}
@@ -1963,7 +1987,7 @@ def _load_editorial_raw():
     # صفحة بُدّلت بصفحة أخرى للخبر نفسه (slug-aliases.json): الصف يُنقل لسلاج الصفحة
     # الحيّة قبل الدمج، فلا يبقى صفّان لنفس الخبر في الخانة ولا خانة بلا صفحة.
     try:
-        _al = json.load(open(os.path.join(ROOT, 'content/slug-aliases.json'), encoding='utf-8'))
+        _al = _alias_map()
     except Exception:
         _al = {}
     _al = {str(k): str(v) for k, v in (_al or {}).items()
@@ -4498,7 +4522,7 @@ def apply_editorial(items, older):
         slots = [_fmt_slot_text(e) for e in slots]
         # صفحة بُدّلت بأخرى (slug-aliases.json) لا تُعاد بناؤها من الخانات المحفوظة
         try:
-            _al = json.load(open(os.path.join(ROOT, 'content/slug-aliases.json'), encoding='utf-8'))
+            _al = _alias_map()
             _gone = {k for k, v in _al.items() if k and v and k != v}
         except Exception:
             _gone = set()
@@ -5393,7 +5417,7 @@ def main():
         print('published index rescue skipped: %r' % (_exc,), file=sys.stderr)
     # صفحة بُدّلت بصفحة أخرى للخبر نفسه (slug-aliases.json): لا تُبنى ولا تُعرض
     try:
-        _gone = json.load(open(os.path.join(ROOT, 'content/slug-aliases.json'), encoding='utf-8'))
+        _gone = _alias_map()
         _gone = {k for k, v in _gone.items() if k and v and k != v}
     except Exception:
         _gone = set()
@@ -5503,7 +5527,7 @@ def main():
     except Exception:
         pass
     try:
-        _al0 = json.load(open(os.path.join(ROOT, 'content/slug-aliases.json'), encoding='utf-8'))
+        _al0 = _alias_map()
         if isinstance(_al0, dict):
             _redir_slugs |= {str(k).strip().strip('/') for k in _al0}
     except Exception:
@@ -7111,7 +7135,7 @@ def main():
         except Exception:
             pass
         try:
-            _al3 = json.load(open(os.path.join(ROOT, 'content/slug-aliases.json'), encoding='utf-8'))
+            _al3 = _alias_map()
             if isinstance(_al3, dict):
                 _redir_now |= {str(k).strip().strip('/') for k in _al3}
         except Exception:
@@ -7177,7 +7201,7 @@ def main():
                 write('news/%s/index.html' % _old, redirect_page(BASE + '/news/%s/' % _slug))
 
     try:
-        _alias = json.load(open(os.path.join(ROOT, 'content/slug-aliases.json'), encoding='utf-8'))
+        _alias = _alias_map()
     except Exception:
         _alias = {}
     try:
