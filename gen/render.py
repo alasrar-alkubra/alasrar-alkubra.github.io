@@ -1361,8 +1361,8 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
     out.append('<div class="pcrumbs"><a href="/">الرئيسية</a><span>›</span>'
                '<a href="/section/%s/">%s</a></div>' % (it['section'], e(SECNAME.get(it['section']) or it['section'])))
     out.append('<h1 class="ph1">%s</h1>' % e(it['headline']))
-    if it.get('standfirst'):
-        out.append('<p class="pdek">%s</p>' % e(it['standfirst']))
+    # المقدمة أول فقرة في المتن، لا بلوك ملخص منفصل (main 26/12 13:05): المتن بيفتح
+    # بـ«وقال/وأوضح» وهو استمرار طبيعي للجملة اللي قبلها، فالسطرين لازم يبقوا مقال واحد.
     # صورة الباكدج تغلب الختم (main 25/12 07:51): لو الأيتم جاي من حارس صور المصادر
     # وصورته الحقيقية /assets/news/… لكن page_image فاضل فيه الختم/الفريم، نستخدم
     # الحقيقية — كريدتها img_credit بتاع صورة المصدر نفسه، مش كريدت ناشر.
@@ -1435,12 +1435,17 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
     # فقرة بتبدأ بفاصلة أو نقطة بتبان كخطأ مطبعي لكل قارئ (main 23/12 20:01):
     # التنضيف في الرندر، لأن الصف في الطبعة سليم والتقسيم هو اللي بيسيب الفاصلة.
     _paras = []
+    _sf = str(it.get('standfirst') or '').strip()
+    if _sf:
+        # نفس نوع ومقاس فقرات المتن بالظبط: الحارس بيميّزها بالكلاس، والقارئ مايفرقش.
+        _paras.append('<span class="pbody-lead">%s</span>' % e(_sf.lstrip(' \u060c,.\u061b:!?\u2026-\u2013\u2014')))
     for _p in (it.get('ed_body') or []):
         _clean = str(_p).lstrip(' \u060c,.\u061b:!?\u2026-\u2013\u2014')
         _paras.append(e(_clean))
     for _i, _p in enumerate(_paras):
         out.append('<p>%s</p>' % _p)
-        if _i == 2:
+        # موضع الإعلان بعد ثالث فقرة متن (المقدمة بقت أول فقرة، فالفهرس اتحرك واحد)
+        if _i == 3:
             out.append(ad_slot('article-inline', 'ad-slot--inline'))
     out.append('</div>')
     out.append(ad_slot('article-footer', 'ad-slot--leaderboard'))
