@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""يطبّق مجلة التصحيحات على البناء (main 27/12 00:31).
+
+المجلة `content/corrections-log.json` هي المصدر الوحيد:
+- كل سطر فيه بيتطبع في `/corrections/` (append-only، مفيش حذف).
+- كل سطر عليه `inject` بيتحط سطر «تصحيح» ظاهر في الصفحة نفسها.
+- السطر اللي اتحط ساعة النشر (`inject: false`) بيتأكد بس إن جملته لسه على الصفحة.
+
+بيرجع 0 لو الطباعة تمت. الفحص نفسه في `tools/promises_check.py` (وعد «سجل التصحيحات»).
+"""
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DIST = os.environ.get('DIST_DIR') or os.path.join(ROOT, 'docs')
+LOG = os.path.join(ROOT, 'content/corrections-log.json')
+
+AR = '٠١٢٣٤٥٦٧٨٩'
+MONTHS = {1: 'يناير', 2: 'فبراير', 3: 'مارس', 4: 'أبريل', 5: 'مايو', 6: 'يونيو',
+          7: 'يوليو', 8: 'أغسطس', 9: 'سبتمبر', 10: 'أكتوبر', 11: 'نوفمبر', 12: 'ديسمبر'}
+
+
+def ar(s):
+    return str(s).translate(str.maketrans('0123456789', AR))
+
+
+def esc(s):
+    return (str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;'))
+
+
+def when(iso):
+    m = re.match(r'(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})', str(iso or ''))
+    if not m:
+        return ''
+    y, mo, d, hh, mm = (int(x) for x in m.groups())
+    return '%s %s %s، %s:%s' % (ar(d), MONTHS.get(mo, ''), ar(y), ar('%02d' % hh), ar('%02d' % mm))
+
+
+def load_rows():
+    with open(LOG, encoding='utf-8') as f:
+        doc = json.load(f)
+    return doc.get('rows') or []
+
+
+def page_path(slug):
+    return os.path.join(DIST, 'news', slug, 'index.html')
+
+
+def inject_pages(rows):
+    done = already = missing = 0
+    for r in rows:
+        if not r.get('inject'):
+            continue
+        p = page_path(r['slug'])
+        if not os.path.exists(p):
+            missing += 1
+            print('corrections: MISSING page %s' % r['slug'], file=sys.stderr)
+            continue
+        with open(p, encoding='utf-8') as f:
+            h = f.read()
+        if 'class="pcorr"' in h:
+            already += 1
+            continue
+        block = ('<div class="pcorr"><b>تصحيح %s</b> <span>%s</span></div>'
+                 % (esc(when(r['at']).split('،')[0]), esc(r.get('note') or r.get('right') or '')))
+        if '</div><p class="pnote">' in h:
+            h = h.replace('</div><p class="pnote">', '</div>' + block + '<p class="pnote">', 1)
+        elif '</div><div class="pfollow">' in h:
+            h = h.replace('</div><div class="pfollow">', '</div>' + block + '<div class="pfollow">', 1)
+        else:
+            missing += 1
+            print('corrections: NO INSERT POINT %s' % r['slug'], file=sys.stderr)
+            continue
+        with open(p, 'w', encoding='utf-8') as f:
+            f.write(h)
+        done += 1
+    return done, already, missing
+
+
+def rebuild_log(rows):
+    p = os.path.join(DIST, 'corrections', 'index.html')
+    if not os.path.exists(p):
+        print('corrections: NO /corrections/ page', file=sys.stderr)
+        return 0
+    with open(p, encoding='utf-8') as f:
+        h = f.read()
+    # نشيل السطور المولّدة من تشغيلة سابقة (idempotent) وبنسيب سطور pages.json زي ما هي
+    h = re.sub(r'<article data-corr="[^"]*">[\s\S]*?</article>', '', h)
+    gen = []
+    for r in sorted(rows, key=lambda x: str(x.get('at') or ''), reverse=True):
+        tail = ('<a href="/news/%s/">صفحة الخبر</a>' % esc(r['slug'])) if r.get('slug') else ''
+        gen.append('<article data-corr="%s"><div class="when">%s</div><h3>%s</h3>'
+                   '<p>%s</p><p class="corr-was">كان مكتوبًا: %s</p>%s</article>'
+                   % (esc(r.get('id') or ''), esc(when(r.get('at')).split('،')[0]),
+                      esc(r.get('headline') or ''), esc(r.get('note') or r.get('right') or ''),
+                      esc(r.get('wrong') or ''), tail))
+    if '<div class="log">' in h:
+        h = h.replace('<div class="log">', '<div class="log">' + ''.join(gen), 1)
+    else:
+        print('corrections: NO LOG BLOCK', file=sys.stderr)
+        return 0
+    with open(p, 'w', encoding='utf-8') as f:
+        f.write(h)
+    return len(gen)
+
+
+def main():
+    rows = load_rows()
+    done, already, missing = inject_pages(rows)
+    inplace = sum(1 for r in rows if not r.get('inject'))
+    logged = rebuild_log(rows)
+    print('corrections: %d row(s) · %d injected · %d already · %d in place at publish · %d logged on /corrections/ · %d problem(s)'
+          % (len(rows), done, already, inplace, logged, missing))
+    return 1 if missing else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
