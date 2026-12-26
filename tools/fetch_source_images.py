@@ -1149,6 +1149,36 @@ def queue_batch_id():
     return QUEUE_BATCH
 
 
+# نفس الصورة على أكتر من مقال من نفس المضيف = مرفوضة تلقائيًا (main 26/12 13:49):
+# قاهرة ٢٤ بتخدم نفس رابط الصورة لخمس مقالات ملهاش علاقة (نفس sha1)، فصورة لاعب
+# أهلي كانت هتطلع على خبر الدولار. الرفض هنا قبل الطابور، مش في المراجعة.
+_HOST_IMG = {}
+
+
+def _host_of(url):
+    _u = str(url or '')
+    return _u.split('/')[2].lower() if '//' in _u else ''
+
+
+def host_repeat(out, cand, page_url, slug=''):
+    """يرجّع سبب الرفض لو الرابط أو الـsha1 اتكرر على مقال تاني من نفس المضيف."""
+    import hashlib
+    _h = _host_of(page_url)
+    if not _h:
+        return ''
+    _sha = hashlib.sha1(out).hexdigest()
+    for _k in (('url', str(cand or '').strip()), ('sha', _sha)):
+        if not _k[1]:
+            continue
+        _prev = _HOST_IMG.get((_h,) + _k)
+        if _prev and _prev != slug:
+            return 'same %s on another article from %s (first: %s)' % (_k[0], _h, _prev)
+    for _k in (('url', str(cand or '').strip()), ('sha', _sha)):
+        if _k[1]:
+            _HOST_IMG.setdefault((_h,) + _k, slug)
+    return ''
+
+
 def queue_add(slug, out, w, h, url, cand, alt, cand_src, cap_hit):
     """يحفظ المرشح في قائمة الانتظار بدل ما ينزله الموقع. بيرجع رقمه في الدفعة.
     الصور في مجلد باسم الدفعة (main 23/12 11:00): مفيش تصادم بين دفعتين،
@@ -1726,6 +1756,12 @@ def main():
                 _SMALL[host0] = _SMALL.get(host0, 0) + 1
             continue
         cand, out, w, h, alt, cand_src = picked
+        _hrep = host_repeat(out, cand, url, slug)
+        if _hrep:
+            log_lines.append('%s | %s | %s | - | - | %dx%d | rejected (%s)'
+                             % (slug, url, cand, w, h, _hrep))
+            _rejected += 1
+            continue
         _dup = ph_dup(out, slug)
         if _dup:
             log_lines.append('%s | %s | %s | - | - | %dx%d | rejected (duplicate image): %s'
