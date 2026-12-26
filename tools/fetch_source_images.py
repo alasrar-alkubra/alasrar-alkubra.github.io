@@ -894,7 +894,10 @@ def looks_like_logo(im):
 
 _STOCK_HOSTS = ('pexels.com', 'unsplash.com', 'shutterstock.com', 'istockphoto.com',
                 'gettyimages.com', 'dreamstime.com', 'alamy.com', 'depositphotos.com',
-                '123rf.com', 'adobestock.com', 'stock.adobe.com', 'freepik.com')
+                '123rf.com', 'adobestock.com', 'stock.adobe.com', 'freepik.com',
+                # أسماء ملفات الستوك لما الصورة تتحط على دومين تاني
+                'pexels-photo', 'shutterstock_', 'istockphoto-', 'gettyimages-',
+                'unsplash-photo', 'adobestock-', 'depositphotos_')
 
 
 def stock_host(url):
