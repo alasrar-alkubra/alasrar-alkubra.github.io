@@ -3399,9 +3399,9 @@ _MOUNIR_IDX = [0]
 _MOUNIR_PREV = [None]
 _MOUNIR_IMGS = [
     ("/assets/news/rhyl-mhmd-mnyr-wzara-althqafa-tna-alkynj-bad-msyra-ghyrt-alaghnya-almsrya.jpg",
-     "الصورة: Issam Barhoumi / ويكيميديا كومنز — CC BY-SA 3.0"),
-    ("/assets/news/mounir-2-euku.jpg", "الصورة: Euku / ويكيميديا كومنز — CC BY-SA 3.0"),
-    ("/assets/news/mounir-3-euku.jpg", "الصورة: Euku / ويكيميديا كومنز — CC BY-SA 3.0"),
+     'الصورة: <a href="https://commons.wikimedia.org/wiki/File:Mohamed_Mounir_in_Hammamet_2017.jpg" rel="noopener">'
+     'Issam Barhoumi</a> / ويكيميديا كومنز — <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">'
+     'CC BY-SA 3.0</a>'),
 ]
 
 
