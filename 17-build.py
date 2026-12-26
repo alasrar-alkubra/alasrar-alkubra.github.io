@@ -8471,6 +8471,28 @@ def post_build_checks():
     for s, fn, u, got in _bad_upd[:40]:
         print('update not shown: %s (%s, file %s vs page %s)' % (s, fn, u, got), file=sys.stderr)
     print('update not applied: %d stale desk update(s)' % len(upd), file=sys.stderr)
+    # عدّاد الختم (main 26/12 20:09): الختم مش صورة، والنسبة دي هي المقياس الحقيقي
+    # بدل نسبة «صور المصدر». بيتطبع كل بناء ولو صفر.
+    try:
+        _seal_n = _seal_tot = 0
+        for _dn2 in os.listdir(nd):
+            _pth = os.path.join(nd, _dn2, 'index.html')
+            if not os.path.isfile(_pth):
+                continue
+            try:
+                _hh = open(_pth, encoding='utf-8').read()
+            except OSError:
+                continue
+            _im = [x for x in re.findall(r'<img[^>]+src="([^"]+)"', _hh) if 'logo' not in x]
+            if not _im:
+                continue
+            _seal_tot += 1
+            if 'neutral' in _im[0]:
+                _seal_n += 1
+        print('seal as fallback: %d of %d (%.1f%%)'
+              % (_seal_n, _seal_tot, 100.0 * _seal_n / max(1, _seal_tot)), file=sys.stderr)
+    except Exception as _sx:
+        print('seal as fallback: SKIPPED (%r)' % (_sx,), file=sys.stderr)
     # سطر العدّاد في آخر البناء (main 26/12 17:30): السطر اللي جوه main() بيقع بره
     # نافذة build-notes فمكانش بيوصل. بنقرا الكاش اللي البناء كتبه ونطبع الخلاصة هنا،
     # ومعاها اسم الصندوق اللي طلع فعلًا في الرئيسية.
