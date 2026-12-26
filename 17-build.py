@@ -6425,8 +6425,8 @@ def main():
                     prev = '/section/%s/' % slug if pnum == 2 else '/section/%s/page/%d/' % (slug, pnum - 1)
                     sbody += '<a class="pg pg-prev" href="%s">الصفحة السابقة <span>الأحدث</span></a>' % prev
                 sbody += '<span class="pg-now">صفحة %s من %s</span></nav>' % (ar(pnum), ar(n_pages))
-            sbody += (f'<p class="note">عدد المواد في القسم: {ar(len(lst))}. '
-                      f'آخر تحديث {day(NOW)}، {clock(NOW)} بتوقيت القاهرة.</p>')
+            # وقت البناء مش معلومة للقارئ (main 26/12 15:00): العدد بس، بلا «آخر تحديث».
+            sbody += f'<p class="note">عدد المواد في القسم: {ar(len(lst))}.</p>'
             title = f'{name} — أخبار {name}' + ('' if pnum == 1 else ' — صفحة %s' % ar(pnum))
             write('section/%s/index.html' % slug if pnum == 1 else 'section/%s/page/%d/index.html' % (slug, pnum),
                   R.page(title + ' | ' + R.SITE['agency'], desc, path, sbody, NOW, sections, slug))
@@ -6662,19 +6662,9 @@ def main():
         # «آخر تحديث» بالوقت الحقيقي مش وقت البناء (main 22/12 10:37): خبر قديم مكتوب
         # عليه «آخر تحديث: النهاردة» بيقول للقارئ إننا بنضحك عليه. مفيش تعديل حقيقي =
         # الجملة تختفي بدل ما تتقال غلط.
-        _pnote_mod = _modified_at(it['slug'])
+        # «آخر تحديث» بقى في الهيدر وحده، ومن updated_at بتاع المحرر (main 26/12 15:00):
+        # رقم واحد للصفحة، ومفيش وقت بناء على وش الصفحة. الفوتر ما بيكرّرش السطر.
         _pnote_txt = ''
-        # السطر يظهر بس لو وقت التعديل أحدث فعلاً من وقت النشر (main 22/12 11:02):
-        # «آخر تحديث = نفس وقت النشر» ضوضاء وبيوحي إن حاجة اتغيرت وهي ماجتش.
-        _pnote_pub, _ = _pub_mod(it)
-        if _pnote_mod and _pnote_pub:
-            try:
-                _pmd = datetime.datetime.fromisoformat(str(_pnote_mod).replace('Z', '+00:00'))
-                _ppd = datetime.datetime.fromisoformat(str(_pnote_pub).replace('Z', '+00:00'))
-                if (_pmd - _ppd).total_seconds() > 60:
-                    _pnote_txt = f'آخر تحديث للصفحة {day(_pmd)}، {clock(_pmd)}. '
-            except ValueError:
-                _pnote_txt = ''
         if it.get('time_real') is False and _fsdt is not None:
             # أول مرة رأينا فيها الصفحة: الوقت الحقيقي الوحيد الذي نملكه (main 18 Dec 10:09)
             _note = (f'<p class="pnote">أول نشر لنا لهذه المادة: {day(_fsdt)}، {clock(_fsdt)}. '
@@ -7132,15 +7122,8 @@ def main():
                         'src_blocks': [], 'video_id': _rec.get('video_id'), 'image': _rec.get('image') or '',
                         'kind': _rec.get('kind') or 'text', 'source_name': _rec.get('source_name') or '',
                         'source_url': _rec.get('source_url') or '', 'edited': True}
+                # رقم واحد للـ«آخر تحديث» في الصفحة: الهيدر، ومش وقت بناء (main 26/12 15:00)
                 _pnote3 = ''
-                _m3 = _modified_at(_s)
-                if _m3 and _real3:
-                    try:
-                        _pm3 = datetime.datetime.fromisoformat(str(_m3).replace('Z', '+00:00'))
-                        if (_pm3 - _dt3).total_seconds() > 60:
-                            _pnote3 = 'آخر تحديث للصفحة %s، %s. ' % (day(_pm3), clock(_pm3))
-                    except ValueError:
-                        _pnote3 = ''
                 _note3 = (('<p class="pnote">وقت النشر غير معلوم. ' if not _real3 else
                            '<p class="pnote">نُشرت هذه المادة في %s الساعة %s بتوقيت القاهرة. '
                            % (day(_dt3), clock(_dt3)))
