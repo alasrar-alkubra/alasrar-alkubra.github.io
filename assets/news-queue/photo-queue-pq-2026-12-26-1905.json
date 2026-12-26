@@ -1,0 +1,25 @@
+{
+ "batch_id": "pq-2026-12-26-1905",
+ "created_at": "2026-12-26T19:24:55+00:00",
+ "filter": "floor 600 + stamp/logo/watermark (unchanged)",
+ "items": [
+  {
+   "n": 1,
+   "slug": "alsha-thwyl-mahd-nasr-ala-mdyna-alnyl-altbya-bmdaafa-taqth-a-0486",
+   "image_path": "pq-2026-12-26-1905/001.jpg",
+   "w": 600,
+   "h": 338,
+   "source_page": "https://www.elbalad.news/7232910",
+   "candidate_url": "https://media.elbalad.news/2026/12/large/569132140136620261226115104514.jpg",
+   "source_host": "www.elbalad.news",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "f854e83d3926c6ba5cc66036f17f3891b820780c",
+   "from": "img",
+   "alt": "وزير الصحة: تحديث 30 معملا بالمحافظات لمواكبة تطور المعامل المركزية",
+   "match": "caption",
+   "dup_of": null
+  }
+ ],
+ "sheets": []
+}
