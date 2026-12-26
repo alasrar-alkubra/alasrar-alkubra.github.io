@@ -394,6 +394,7 @@ def wrong_photos(root):
     if not isinstance(data, dict):
         return 0
     imgs = []
+    og_map = {}
     for _slug, rec in data.items():
         if isinstance(rec, str):
             imgs.append(rec)
@@ -402,6 +403,8 @@ def wrong_photos(root):
                 v = rec.get(k)
                 if isinstance(v, str) and v:
                     imgs.append(v)
+                    if rec.get('og'):
+                        og_map[v.strip()] = str(rec['og']).strip()
                 elif isinstance(v, list):
                     imgs += [x for x in v if isinstance(x, str) and x]
     imgs = sorted({i.strip() for i in imgs if i.strip()})
@@ -421,6 +424,12 @@ def wrong_photos(root):
             hit = 0
             for im in imgs:
                 key = im.split('?')[0]
+                if key in og_map:
+                    og = re.compile(r'(property="og:image" content="[^"]*)%s' % re.escape(key))
+                    if og.search(t):
+                        t = og.sub(lambda mm: mm.group(1) + og_map[key], t)
+                        hit += 1
+                    continue
                 pat = re.compile(r'<img\b[^>]*src="[^"]*%s[^"]*"[^>]*>' % re.escape(key))
                 while True:
                     m = pat.search(t)
@@ -447,6 +456,56 @@ def wrong_photos(root):
     if dropped:
         sys.stderr.write('wrong-photos: %d image(s) dropped on %d page(s)\n' % (dropped, pages))
     return dropped
+
+
+def image_credits(root):
+    """main 26/12 08:28: صورة برخصة بتلزم نسبة لازم يبان سطرها على الصفحة."""
+    fp = 'content/image-credits.json'
+    try:
+        data = json.load(open(fp, encoding='utf-8'))
+    except Exception:
+        return 0
+    if not isinstance(data, dict):
+        return 0
+    added = 0
+    for base, _dirs, files in os.walk(root):
+        for fn in files:
+            if not fn.endswith('.html'):
+                continue
+            p = os.path.join(base, fn)
+            try:
+                t = open(p, encoding='utf-8').read()
+            except OSError:
+                continue
+            orig = t
+            for img, rec in data.items():
+                if not isinstance(rec, dict):
+                    continue
+                credit = str(rec.get('credit') or '').strip()
+                key = str(img).strip().split('?')[0]
+                if not credit or not key or key not in t:
+                    continue
+                plain = re.sub(r'<[^>]+>', '', credit)
+                if plain[:40] in t:
+                    continue
+                pos = t.find(key)
+                prel = t.find('class="prel"')
+                if prel > 0 and pos > prel:
+                    continue
+                end = t.find('</span>', pos)
+                if end < 0:
+                    continue
+                end += len('</span>')
+                t = t[:end] + '<span class="pimg-cap">%s</span>' % credit + t[end:]
+                added += 1
+            if t != orig:
+                try:
+                    open(p, 'w', encoding='utf-8').write(t)
+                except OSError:
+                    pass
+    if added:
+        sys.stderr.write('image credits: %d credit line(s) added\n' % added)
+    return added
 
 
 def main(root):
@@ -536,6 +595,10 @@ def main(root):
         wrong_photos(root)
     except Exception as exc:  # pragma: no cover
         sys.stderr.write('wrong-photos failed: %r\n' % (exc,))
+    try:
+        image_credits(root)
+    except Exception as exc:  # pragma: no cover
+        sys.stderr.write('image credits failed: %r\n' % (exc,))
     try:
         alt_digits(root)
     except Exception as exc:  # pragma: no cover
