@@ -879,6 +879,16 @@ def _norm_slug(s):
     return s.strip('/')
 
 
+_SLUG_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_-]{1,120}$')
+
+
+def _slug_ok(s):
+    """سلَغ يصلح يكون URL. main 26/12 17:07: سلَغ فيه حروف عربية أو مسافة أو / مش
+    صفحة على الموقع أصلًا — الصفحة دي تتشال لوحدها بسطر واضح والبناء يكمل.
+    الحروف الكبيرة مسموحة لأن صفحات منشورة بالفعل شايلاها."""
+    return bool(_SLUG_RE.match(s or ''))
+
+
 def _load_retract():
     """سحب سريع للديسك: كل ملف في content/retract/ فيه {"slug","reason"} أو قائمة منهم.
 
@@ -1762,6 +1772,14 @@ def _merge_edition_parts(raw):
             _s = str(_e.get('slug') or '').strip()
             if _s in _al:
                 _e['slug'] = _al[_s]
+            # سلَغ مكسور (main 26/12 17:07): حروف عربية أو رموز مش من [A-Za-z0-9_-]
+            # مستحيل تبقى URL. الصفحة دي تتشال لوحدها بسطر واضح، والبناء يكمل.
+            if _s and not _slug_ok(_s):
+                print('slug invalid: %s - dropped (%d chars outside [A-Za-z0-9_-])'
+                      % (_s[:70], sum(1 for _c in _s if not (('a' <= _c <= 'z') or ('A' <= _c <= 'Z')
+                                                            or ('0' <= _c <= '9') or _c in '-_'))),
+                      file=sys.stderr)
+                continue
             out.append(_e)
         if _al:
             # الصف الأصلي ياخد الخانة: صفوف السلاج المتقفل تتكتب الأول
@@ -8188,11 +8206,107 @@ def merge_content_from_main():
     print('content merged with main')
 
 
+def post_build_checks():
+    """حارسين تحذير بس (main 26/12 17:05): سلَغ في content/ed/ مش لايف بعد البناء،
+    وتحديث في updates عدّى ساعتين والصفحة مش محدثة. الاتنين بيطبعوا سطر في build-notes
+    وبيكمّلوا البناء — الصفحة اللي بتضيع في صمت هي المشكلة، مش اللي بتفشل بصوت."""
+    import glob as _g
+    from datetime import datetime as _dtm
+    nd = os.path.join(DIST, 'news')
+    try:
+        have = set(os.listdir(nd))
+    except OSError:
+        have = set()
+    files = [f for f in sorted(_g.glob(os.path.join(ROOT, 'content/ed/*.json')))
+             if (time.time() - os.path.getmtime(f)) < 24 * 3600]
+    seen, miss = set(), []
+    for f in files:
+        try:
+            d = json.load(open(f, encoding='utf-8'))
+        except Exception:
+            continue
+        rows = []
+        if isinstance(d, dict):
+            for k in ('entries', 'rows', 'items', 'updates'):
+                if isinstance(d.get(k), list):
+                    rows += [r for r in d[k] if isinstance(r, dict)]
+            for pt in (d.get('parts') or []):
+                if isinstance(pt, dict):
+                    for k in ('entries', 'rows'):
+                        if isinstance(pt.get(k), list):
+                            rows += [r for r in pt[k] if isinstance(r, dict)]
+        elif isinstance(d, list):
+            rows = [r for r in d if isinstance(r, dict)]
+        for r in rows:
+            s = str(r.get('slug') or '').strip()
+            if not s or s in seen:
+                continue
+            seen.add(s)
+            if s in UNPUBLISH or not _slug_ok(s):
+                continue
+            if s not in have:
+                miss.append((s, os.path.basename(f)))
+    print('ed slug not live: %d of %d slug(s) from %d ed file(s) in the last 24h'
+          % (len(miss), len(seen), len(files)), file=sys.stderr)
+    for s, f in miss[:60]:
+        print('ed slug not live: %s (%s)' % (s, f), file=sys.stderr)
+    now = _dtm.now()
+    upd = []
+    for f in files:
+        if not os.path.basename(f).startswith('desk-'):
+            continue
+        try:
+            d = json.load(open(f, encoding='utf-8'))
+        except Exception:
+            continue
+        us = d.get('updates') if isinstance(d, dict) else None
+        if not us:
+            continue
+        gen = str(d.get('generated_at') or '')
+        try:
+            g = _dtm.fromisoformat(gen.replace('Z', '+00:00')).replace(tzinfo=None)
+        except Exception:
+            g = _dtm.fromtimestamp(os.path.getmtime(f))
+        age = (now - g).total_seconds() / 3600.0
+        if age < 2:
+            continue
+        for u in us:
+            if not isinstance(u, dict):
+                continue
+            s = str(u.get('slug') or '').strip()
+            if not s or s in UNPUBLISH:
+                continue
+            try:
+                _h = open(os.path.join(nd, s, 'index.html'), encoding='utf-8').read()
+            except OSError:
+                upd.append((s, os.path.basename(f), age, 'page missing'))
+                continue
+            _m = re.search(r'"dateModified"\s*:\s*"([^"]+)"', _h)
+            _mod = ''
+            if _m:
+                try:
+                    _mod = _dtm.fromisoformat(_m.group(1).replace('Z', '+00:00')).replace(tzinfo=None).isoformat()
+                except Exception:
+                    _mod = _m.group(1)
+            if _mod and _mod >= g.isoformat():
+                continue
+            _fact = re.sub(r'\s+', ' ', str(u.get('new_fact') or ''))[:90]
+            upd.append((s, os.path.basename(f), age, _fact))
+    print('update not applied: %d stale desk update(s)' % len(upd), file=sys.stderr)
+    for s, f, age, fact in upd[:40]:
+        print('update not applied: %s (%s, %.1fh) - %s' % (s, f, age, fact), file=sys.stderr)
+
+
 if __name__ == '__main__':
     if '--merge-content' in sys.argv:
         merge_content_from_main()
     else:
         main()
+        # الحارسين التحذيريين بعد البناء (main 26/12 17:05): تحذير بس، عمره ما يوقف بناء
+        try:
+            post_build_checks()
+        except Exception as _pbc:
+            print('ed slug not live: SKIPPED (%r)' % (_pbc,), file=sys.stderr)
         # العدّاد بيقيس صفحات مش تكرارات (main 22/12 2:47): الرقم القديم كان بيعدّ
         # كل onerror في كل ملف فطلع ١٦٨٠٤ على موقع فيه ١٩٢٩ صفحة. الرقم المستحيل
         # أسوأ من مفيش رقم، فلو العدد طلع أكبر من صفحات الموقع البناء بيقول FAILED.
