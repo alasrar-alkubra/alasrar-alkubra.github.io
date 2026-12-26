@@ -422,6 +422,126 @@ def page_image_candidates(html, base):
     return clean
 
 
+GENERIC_ALTS = ('صورة أرشيفية', 'أرشيفية', 'صورة عامة', 'صورة تعبيرية', 'صورة',
+                'photo', 'image', 'news', 'default', 'thumbnail',
+                'أهم الأخبار', 'معرض الصور')
+_QEYE = []
+_PH_HASH = {}
+
+
+def _ph_load():
+    """main 26/12 05:38: كاشف التكرار عبر الأخبار — hash لكل صورة اتربطت بخبر."""
+    global _PH_HASH
+    if _PH_HASH:
+        return _PH_HASH
+    for p in (os.path.join(ROOT, 'content', 'photo-hashes.json'),):
+        try:
+            with open(p, encoding='utf-8') as fh:
+                d = json.load(fh)
+            if isinstance(d, dict):
+                _PH_HASH = {str(k): v for k, v in (d.get('hashes') or {}).items()}
+                break
+        except Exception:
+            continue
+    return _PH_HASH
+
+
+def _ph_save():
+    try:
+        with open(os.path.join(ROOT, 'content', 'photo-hashes.json'), 'w', encoding='utf-8') as fh:
+            json.dump({'note': 'hash لكل صورة مصدر اتربطت بخبر — كاشف التكرار (main 26/12 05:38)',
+                       'hashes': _PH_HASH}, fh, ensure_ascii=False, indent=1)
+            fh.write('\n')
+    except Exception:
+        pass
+
+
+def ph_dup(out, slug):
+    """نفس الصورة على خبر تاني من نفس المصدر في نفس اليوم = صورة عامة/سايدبار."""
+    import hashlib as _hl
+    import datetime as _dt
+    h = _hl.sha1(out or b'').hexdigest()
+    rec = _ph_load().get(h)
+    day = _dt.date.today().isoformat()
+    if isinstance(rec, dict) and rec.get('slug') and rec.get('slug') != slug and rec.get('day') == day:
+        return 'same image already used for %s today' % str(rec.get('slug'))[:36]
+    return ''
+
+
+def ph_record(out, slug):
+    import hashlib as _hl
+    import datetime as _dt
+    h = _hl.sha1(out or b'').hexdigest()
+    _ph_load()[h] = {'slug': slug, 'day': _dt.date.today().isoformat()}
+    _ph_save()
+
+
+def article_scope(html):
+    """نافذة نص المقال: من العنوان لحد نهاية <article> أو ١٢ ألف حرف بعده."""
+    h = str(html or '')
+    m = re.search(r'<h1\b[\s\S]{0,200}?</h1>', h, re.I)
+    start = m.end() if m else 0
+    a = h.find('</article>', start)
+    end = a if a != -1 else min(len(h), start + 12000)
+    return h[start:end]
+
+
+def _file_of(url):
+    return str(url or '').rsplit('/', 1)[-1].split('?')[0]
+
+
+def story_words(headline):
+    stop = {'في', 'من', 'على', 'إلى', 'عن', 'أن', 'إن', 'ما', 'لا', 'مع', 'بعد', 'قبل',
+            'بين', 'هذا', 'هذه', 'الذي', 'التي', 'كما', 'أو', 'ثم', 'قد', 'يوم', 'خلال'}
+    out = []
+    for w in re.split(r'[^\w\u0600-\u06FF]+', str(headline or '')):
+        if len(w) < 3 or w in stop:
+            continue
+        if w.startswith('ال') and len(w) > 4:
+            w = w[2:]
+        out.append(w)
+    return out
+
+
+def calibrated_verdict(html, cand, headline):
+    """main 26/12 05:38: pass / queue / reject لكل صورة آلية.
+
+    pass   = فيه دليل نصي: اسم الملف (أو جذره) في متن المقال، أو figcaption، أو alt
+             متقاطع مع كلمة دالة من العنوان.
+    queue  = مفيش أي دليل نصي → مراجعة بالعين، مش نشر.
+    reject = alt/تعليق عام أو فاضي، أو الصورة مش في الصفحة أصلًا.
+    """
+    h = str(html or '')
+    scope = article_scope(h)
+    fn = _file_of(cand)
+    if not fn:
+        return 'reject', 'no filename'
+    _u = urllib.parse.unquote(fn)
+    variants = {fn, _u, re.sub(r'[-_]\d{2,4}x\d{2,4}$', '',
+                               re.sub(r'\.(jpe?g|png|webp)$', '', _u, flags=re.I))}
+    in_body = any(v and v in scope for v in variants)
+    alt = ''
+    for m in re.finditer(r'<img\b[^>]*>', h, re.I):
+        tag = m.group(0)
+        if any(v and v in tag for v in variants if v):
+            a = re.search(r'alt=["\']([^"\']*)["\']', tag, re.I)
+            if a:
+                alt = a.group(1)
+            break
+    cap = ''
+    for m in re.finditer(r'<figcaption[^>]*>(.*?)</figcaption>', scope, re.S | re.I):
+        cap = re.sub('<[^>]+>', '', m.group(1)).strip()
+        break
+    hay = ' '.join([alt or '', cap or '', ' '.join(v for v in variants if v)])
+    binds = any(w in hay for w in story_words(headline))
+    generic = ((not (alt or cap)) or str(alt or cap).strip().lower() in GENERIC_ALTS)
+    if generic and not binds:
+        return 'reject', 'generic/empty caption'
+    if in_body or binds:
+        return 'pass', 'body=%s binds=%s' % (in_body, binds)
+    return 'queue', 'no textual evidence'
+
+
 def blocked(html):
     if re.search(r'<meta[^>]+name=["\']robots["\'][^>]+content=["\'][^"\']*noimageindex', html, re.I):
         return 'robots noimageindex'
@@ -1306,6 +1426,16 @@ def main():
                     if head and not (_alt_ok or (_t_ok and _canon) or _body_ok or _og_plain):
                         reason = 'no headline match: %s [%s]' % ((alt or 'no alt')[:40], cand_src)
                         continue
+                    # main 26/12 05:36 + 05:38 — النسخة المعايرة: الصورة تنشر بس لو فيه
+                    # دليل نصي. اللي مالهاش دليل تروح مراجعة بالعين والكارت ياخد فريم قسمه.
+                    _verdict, _why_v = calibrated_verdict(html, cand, head3 or '')
+                    if _verdict == 'reject':
+                        reason = 'rejected (%s): %s' % (_why_v, _file_of(cand)[:36])
+                        continue
+                    if _verdict == 'queue':
+                        _QEYE.append({'slug': slug, 'url': cand, 'why': _why_v})
+                        reason = 'needs eye review (no textual evidence): %s' % _file_of(cand)[:36]
+                        continue
                     _bypass = bool(_og_plain and not (_alt_ok or _t_ok))
                     picked = (cand, out, w, h, alt, cand_src)
                     cap_hit = bool(_cap_ok)
@@ -1368,6 +1498,12 @@ def main():
                 _SMALL[host0] = _SMALL.get(host0, 0) + 1
             continue
         cand, out, w, h, alt, cand_src = picked
+        _dup = ph_dup(out, slug)
+        if _dup:
+            log_lines.append('%s | %s | %s | - | - | %dx%d | rejected (duplicate image): %s'
+                             % (slug, url, cand, w, h, _dup))
+            _QEYE.append({'slug': slug, 'url': cand, 'why': _dup})
+            continue
         _egwhy = None
         if QUEUE_MODE and cand_src in AUTO_OK:
             _egwhy = eg_image_suspicion(row, cand, alt, url)
@@ -1385,6 +1521,7 @@ def main():
         rel = '/assets/news/' + slug + '.jpg'
         credit = 'الصورة: ' + credit_for(cand, url)
         _USED[cand] = slug
+        ph_record(out, slug)
         _OK[host0] = _OK.get(host0, 0) + 1
         cards['cards'][slug] = {'image': rel, 'thumb': rel, 'file': slug + '.jpg',
                                 'credit': credit, 'note': 'source photo'}
