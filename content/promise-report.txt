@@ -1,15 +1,15 @@
 === corrections ===
-corrections: 4 row(s) · 3 injected · 0 already · 1 in place at publish · 4 logged on /corrections/ · 0 problem(s)
+corrections: 4 row(s) · 3 injected · 1 already · 1 in place at publish · 4 logged on /corrections/ · 0 erased page(s) · baseline 3126 · 0 problem(s)
 === images ===
-external img: 51 thumb(s) local · 140 rewritten page(s) · 0 page(s) still loading from outside
+external img: 51 thumb(s) local · 260 rewritten page(s) · 0 page(s) still loading from outside
 === live ===
-live: OFF · feed 144.0h old (limit 48h) · 0 page dir(s) removed · 3226 page(s) had the nav link · 1 sitemap url(s) dropped · /live/ 301 → /section/riyada/
+live: OFF · feed 144.3h old (limit 48h) · 0 page dir(s) removed · 3224 page(s) had the nav link · 1 sitemap url(s) dropped · /live/ 301 → /section/riyada/
 === promises ===
-promise corrections-log: ok — baseline: 3126 page(s)
+promise corrections-log: ok
 promise privacy-no-external-hosts: ok — 0 external <img>
-promise live-scores: DEGRADED — feed 144.0h old · section removed, 301 to /section/riyada/
-promise most-read: DEGRADED — curated list 64h old (report after 60h) — needs a fresh pick
-promise prices-freshness: DEGRADED — source 11.0h old (max 1.0h) — degrade to last known + its time
+promise live-scores: DEGRADED — feed 144.3h old · section removed, 301 to /section/riyada/
+promise most-read: DEGRADED — curated list 65h old (report after 60h) — needs a fresh pick
+promise prices-freshness: DEGRADED — source 11.3h old (max 1.0h) — degrade to last known + its time
 promise prayer-weather: DEGRADED — weather shown as «تقدير» (no live source) — honest banner
 promise standards-rules: ok — 10 rule(s)
 promises: 7 checked · 0 failed · 4 degraded
