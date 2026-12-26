@@ -1153,5 +1153,51 @@ def main(root):
     return 0
 
 
+
+def image_counters(root='docs'):
+    """عدّادات الصور بعد التمريرة الأخيرة (main 26/12 20:37): الرقم اللي كان بيتطبع
+    جوه 17-build.py كان بيتقاس قبل seal_cap، فما كانش رقم الموقع. الختم =
+    /assets/lib/neutral.jpg بالظبط، والفريمات = /assets/fallback/ — والاتنين فيهم
+    «neutral»، وده اللي كان بيخلط الرقمين. التلاتة بيتطبعوا كل بناء ولو صفر.
+    """
+    news = os.path.join(root, 'news')
+    seal_n = lib_n = tot = 0
+    lib_use = {}
+    for dn in sorted(os.listdir(news)):
+        p = os.path.join(news, dn, 'index.html')
+        if not os.path.isfile(p):
+            continue
+        try:
+            hh = open(p, encoding='utf-8').read()
+        except OSError:
+            continue
+        im = [x for x in re.findall(r'<img[^>]+src="([^"]+)"', hh) if 'logo' not in x]
+        if not im:
+            continue
+        tot += 1
+        i0 = str(im[0]).split('?')[0].strip()
+        if i0.rstrip('/').endswith('/lib/neutral.jpg'):
+            seal_n += 1
+        elif '/assets/fallback/' in i0:
+            lib_n += 1
+            ln = os.path.basename(i0)
+            lib_use[ln] = lib_use.get(ln, 0) + 1
+    print('seal as fallback: %d of %d (%.1f%%)'
+          % (seal_n, tot, 100.0 * seal_n / max(1, tot)), file=sys.stderr)
+    print('library frame: %d of %d (%.1f%%)'
+          % (lib_n, tot, 100.0 * lib_n / max(1, tot)), file=sys.stderr)
+    ltop = max(lib_use.values()) if lib_use else 0
+    print('library frame diversity: %d distinct, top frame used %d times (%.1f%% of library pages)'
+          % (len(lib_use), ltop, 100.0 * ltop / max(1, lib_n)), file=sys.stderr)
+    return 0
+
+
 if __name__ == '__main__':
-    sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else 'docs'))
+    _root = sys.argv[1] if len(sys.argv) > 1 else 'docs'
+    _rc = main(_root)
+    # العدّادات بتتطبع مهما كان مسار الخروج — الغياب مش معلومة (main 26/12 20:05).
+    try:
+        image_counters(_root)
+    except Exception as _exc:  # pragma: no cover
+        sys.stderr.write('image counters failed: %r\n' % (_exc,))
+    sys.exit(_rc)
