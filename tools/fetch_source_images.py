@@ -21,6 +21,7 @@
     python3 tools/fetch_source_images.py --limit 40
 """
 from collections import Counter
+import datetime
 import glob
 import io
 import json
@@ -584,6 +585,95 @@ def calibrated_verdict(html, cand, headline):
     if in_body or binds:
         return 'pass', 'body=%s binds=%s' % (in_body, binds)
     return 'queue', 'no textual evidence'
+
+
+# ===== قواعد فلتر وكيل الصور (main 26/12 05:48، ملف filter-rules-pq-2026-12-26) =====
+_EN_STOP = ('cyber', 'security', 'breach', 'hack', 'attack', 'warning', 'breaking',
+            'news', 'photo', 'image', 'exclusive')
+_PERSON_HINT = ('الرئيس', 'الوزير', 'وزير', 'اللاعب', 'الفنان', 'الفنانة', 'الدكتور',
+                'الشيخ', 'النجم', 'المدرب', 'النائب', 'السفير', 'القاضي', 'الجنرال',
+                'العقيد', 'المخرج', 'الإعلامي', 'البطل', 'الأمير', 'الملك', 'الشهيد')
+
+
+def image_url_date(url):
+    """تاريخ من مسار الصورة (media.elbalad.news/2026/12/... أو .../2026/9/14/...)."""
+    m = re.search(r'/(20\d{2})[/-](\d{1,2})(?:[/-](\d{1,2}))?/', str(url or ''))
+    if not m:
+        return None
+    try:
+        return datetime.date(int(m.group(1)), int(m.group(2)), int(m.group(3) or 1))
+    except Exception:
+        return None
+
+
+def quant_colors(im, levels=16):
+    """R2/R4: نسبة البكسلات في أعلى ٦ ألوان بعد التكميم."""
+    try:
+        g = im.convert('RGB').resize((120, 68))
+    except Exception:
+        return 0.0, 0
+    px = list(g.getdata())
+    n = len(px) or 1
+    step = 256 // levels
+    q = [((r // step), (gg // step), (b // step)) for r, gg, b in px]
+    from collections import Counter as _C
+    c = _C(q)
+    top6 = sum(k for _, k in c.most_common(6)) / float(n)
+    return top6, len(c)
+
+
+def skin_fraction(im):
+    """R6 (بديل كشف الوش): نسبة بكسلات بلون بشرة في وسط الصورة."""
+    try:
+        g = im.convert('YCbCr').resize((100, 56))
+    except Exception:
+        return 0.0
+    w, h = g.size
+    box = g.crop((int(w * 0.1), int(h * 0.05), int(w * 0.9), int(h * 0.95)))
+    px = list(box.getdata())
+    n = len(px) or 1
+    hit = 0
+    for y, cb, cr in px:
+        if 70 <= y <= 250 and 77 <= cb <= 135 and 133 <= cr <= 180:
+            hit += 1
+    return hit / float(n)
+
+
+def has_person_name(text):
+    """اسم شخص في العنوان/الكابشن: لقب وظيفي أو صيغة «فلان الفلاني».
+
+    main 26/12 05:48 (R6): الوش من غير اسم متحقق = hold. الاعتماد على الألقاب
+    الوظيفية بدل أي كلمتين متتاليتين، لأن أي عنوان عربي فيه كلمتين هيتحسب اسم.
+    """
+    t = str(text or '')
+    return any(w in t for w in _PERSON_HINT)
+
+
+def extra_rules(im, cand, headline, alt, story_date=None, today=None):
+    """ترجع ('pass'|'hold'|'reject', السبب). hold = طابور عين، reject = مرفوضة."""
+    # R5 — تاريخ الصورة أقدم من ٣٠ يوم
+    d = image_url_date(cand)
+    base = story_date or today
+    if d and base:
+        try:
+            if (base - d).days > 30:
+                return 'hold', 'R5 image date %s older than 30 days' % d.isoformat()
+        except Exception:
+            pass
+    top6, ncol = quant_colors(im)
+    # R2/R4 — كارت جرافيك: ≤ ٦ ألوان بتغطي ≥ ٦٠٪
+    if top6 >= 0.60:
+        return 'reject', 'R2 graphic card: top6 colours %.0f%%' % (top6 * 100)
+    if ncol < 5000 and top6 >= 0.55:
+        return 'reject', 'R4 flat stock graphic: %d colours, top6 %.0f%%' % (ncol, top6 * 100)
+    # R6 — وش غير متحقق
+    sk = skin_fraction(im)
+    if sk >= 0.05:
+        h = str(headline or '')
+        a = str(alt or '')
+        if not has_person_name(h) and not has_person_name(a):
+            return 'hold', 'R6 face (skin %.0f%%) with no person name in headline/caption' % (sk * 100)
+    return 'pass', ''
 
 
 def blocked(html):
@@ -1428,6 +1518,17 @@ def main():
                         continue
                     if looks_watermarked(Image.open(io.BytesIO(out))):
                         reason = 'watermark in corner'
+                        continue
+                    # قواعد وكيل الصور (main 26/12 05:48): R2/R4 جرافيك، R5 تاريخ، R6 وش
+                    _xv, _xw = extra_rules(Image.open(io.BytesIO(out)), cand, head3 or '',
+                                           alt_for(html, cand) or '', _sdate)
+                    if _xv == 'reject':
+                        reason = _xw
+                        continue
+                    if _xv == 'hold':
+                        _QEYE.append({'slug': slug, 'url': cand, 'why': _xw})
+                        eye_queue_add(slug, head3 or row.get('headline') or '', cand, url, _xw)
+                        reason = _xw
                         continue
                     # صورة بديلة عامة أو صورة اتقبلت قبل كده لخبر تاني: مش صورة الخبر ده
                     if is_placeholder(cand):
