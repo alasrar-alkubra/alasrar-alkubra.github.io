@@ -5335,7 +5335,21 @@ def main():
     # حالة التحرير كما كانت على الموقع قبل هذا البناء: بها نقارن ما لا صفحة له
     _prev_slots = _saved_editorial()
     _prev_slots = list(_prev_slots) if isinstance(_prev_slots, list) else []
-    items = build_items()
+    # فشل جلب المصادر الحية مايوقفش النشر (main 26/12 15:05): المحتوى اللي عندنا ملكنا،
+    # والصفحات اللي المحرر والديسك كتبوها موجودة. الواير المحفوظ يكفي لبناء ونشر،
+    # والحالة تتسجل wire_fallback: true. الفشل الحقيقي = مفيش واير محفوظ أصلًا.
+    try:
+        items = build_items()
+    except BaseException as _wex:
+        print('WIRE BUILD FAILED: %r - rebuilding from the saved wire (wire_fallback: true)'
+              % (_wex,), file=sys.stderr)
+        WIRE_FALLBACK.append(True)
+        items = merge_recent([])
+        if not items:
+            print('WIRE FALLBACK EMPTY: no saved wire to rebuild from - refusing to publish',
+                  file=sys.stderr)
+            sys.exit(3)
+        print('wire fallback: %d row(s) from content/wire-recent.json' % len(items), file=sys.stderr)
     fix_headlines(items)
     items = [i for i in items if not any(x in i['headline'] for x in EXCLUDE_HEADLINES)]
     # صور: نتحقق ونجلب og:image مرة واحدة لكل رابط، والنتيجة تُحفظ في content/images.json
