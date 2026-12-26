@@ -672,7 +672,7 @@ def extra_rules(im, cand, headline, alt, story_date=None, today=None):
         h = str(headline or '')
         a = str(alt or '')
         if not has_person_name(h) and not has_person_name(a):
-            return 'hold', 'R6 face (skin %.0f%%) with no person name in headline/caption' % (sk * 100)
+            return 'hold', 'R6 possible face (skin %.0f%%) with no person name in headline/caption' % (sk * 100)
     return 'pass', ''
 
 
@@ -1520,14 +1520,15 @@ def main():
                         reason = 'watermark in corner'
                         continue
                     # قواعد وكيل الصور (main 26/12 05:48): R2/R4 جرافيك، R5 تاريخ، R6 وش
-                    _xv, _xw = extra_rules(Image.open(io.BytesIO(out)), cand, head3 or '',
+                    _hl = row.get('title') or ''
+                    _xv, _xw = extra_rules(Image.open(io.BytesIO(out)), cand, _hl,
                                            alt_for(html, cand) or '', _sdate)
                     if _xv == 'reject':
                         reason = _xw
                         continue
                     if _xv == 'hold':
                         _QEYE.append({'slug': slug, 'url': cand, 'why': _xw})
-                        eye_queue_add(slug, head3 or row.get('headline') or '', cand, url, _xw)
+                        eye_queue_add(slug, _hl, cand, url, _xw)
                         reason = _xw
                         continue
                     # صورة بديلة عامة أو صورة اتقبلت قبل كده لخبر تاني: مش صورة الخبر ده
