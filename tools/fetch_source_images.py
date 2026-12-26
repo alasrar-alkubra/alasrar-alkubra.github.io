@@ -622,6 +622,60 @@ def quant_colors(im, levels=16):
     return top6, len(c)
 
 
+def face_like_region(im):
+    """الوش له شكل (main 26/12 06:02): منطقة بشرة متصلة في النص، أبعادها قريبة من ١:١.٣.
+    علم أو حشد أو رمل بيدّي بشرة مفرّقة مش منطقة واحدة مركزية، فبيعدّي."""
+    try:
+        g = im.convert('YCbCr').resize((48, 27))
+    except Exception:
+        return False
+    w, h = g.size
+    px = g.load()
+    skin = []
+    for y in range(h):
+        row = []
+        for x in range(w):
+            Y, cb, cr = px[x, y]
+            row.append(70 <= Y <= 250 and 77 <= cb <= 135 and 133 <= cr <= 180)
+        skin.append(row)
+    seen = [[False] * w for _ in range(h)]
+    total = w * h
+    for y0 in range(h):
+        for x0 in range(w):
+            if not skin[y0][x0] or seen[y0][x0]:
+                continue
+            stack = [(x0, y0)]
+            seen[y0][x0] = True
+            area = 0
+            minx, maxx, miny, maxy = x0, x0, y0, y0
+            while stack:
+                x, y = stack.pop()
+                area += 1
+                if x < minx:
+                    minx = x
+                if x > maxx:
+                    maxx = x
+                if y < miny:
+                    miny = y
+                if y > maxy:
+                    maxy = y
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    nx, ny = x + dx, y + dy
+                    if 0 <= nx < w and 0 <= ny < h and skin[ny][nx] and not seen[ny][nx]:
+                        seen[ny][nx] = True
+                        stack.append((nx, ny))
+            if area / float(total) < 0.05:
+                continue
+            bw = maxx - minx + 1
+            bh = maxy - miny + 1
+            ar = bw / float(bh or 1)
+            cx = (minx + maxx) / 2.0 / w
+            cy = (miny + maxy) / 2.0 / h
+            if 0.55 <= ar <= 1.9 and 0.2 <= cx <= 0.8 and 0.1 <= cy <= 0.85:
+                return True
+    return False
+
+
 def skin_fraction(im):
     """R6 (بديل كشف الوش): نسبة بكسلات بلون بشرة في وسط الصورة."""
     try:
@@ -668,7 +722,7 @@ def extra_rules(im, cand, headline, alt, story_date=None, today=None):
         return 'reject', 'R4 flat stock graphic: %d colours, top6 %.0f%%' % (ncol, top6 * 100)
     # R6 — وش غير متحقق
     sk = skin_fraction(im)
-    if sk >= 0.05:
+    if sk >= 0.05 and face_like_region(im):
         h = str(headline or '')
         a = str(alt or '')
         if not has_person_name(h) and not has_person_name(a):
