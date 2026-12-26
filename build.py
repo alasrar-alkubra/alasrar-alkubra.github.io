@@ -1603,3 +1603,31 @@ try:
         _sys.stderr.write('seal cap (final): _cap_seals missing\n')
 except Exception as _e8:
     _sys.stderr.write('seal cap final skipped: %r\n' % (_e8,))
+
+# main 26/12 04:57: قاعدة «فريم من جدول قسم الكارت، وبعدها الختم» بتمر جوه البناء نفسه
+# (مش بس في seal_cap) عشان السطر يطلع في build-notes ويلقطه فلتر _want.
+try:
+    import sys as _sys9
+    _sys9.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'tools'))
+    import seal_cap as _sc9
+    _tbl9 = _sc9._frame_table('docs')
+    _tg9 = [_os.path.join('docs', 'index.html')]
+    for _r9, _d9, _f9 in _os.walk(_os.path.join('docs', 'section')):
+        if 'index.html' in _f9:
+            _tg9.append(_os.path.join(_r9, 'index.html'))
+    _sw9 = 0
+    _pg9 = 0
+    _ty9 = 0
+    for _p9 in _tg9:
+        if not _os.path.exists(_p9):
+            continue
+        _home9 = _os.path.dirname(_os.path.abspath(_p9)).rstrip('/') == _os.path.abspath('docs').rstrip('/')
+        _n9, _l9 = _sc9._own_section_pass(_p9, _tbl9, max_seals=2 if _home9 else None)
+        _sw9 += _n9
+        _ty9 += _l9
+        if _n9:
+            _pg9 += 1
+    _sys9.stderr.write('own-section frames: %d frame(s) swapped on %d page(s), %d made typographic\n'
+                       % (_sw9, _pg9, _ty9))
+except Exception as _e9:
+    _sys9.stderr.write('own-section frames skipped: %r\n' % (_e9,))
