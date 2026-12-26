@@ -13,6 +13,7 @@ import re
 import sys
 import json
 import hashlib
+import datetime
 
 _R = None
 _D = {}
@@ -72,6 +73,76 @@ def _report_front_photos():
               file=sys.stderr)
     except Exception:
         pass
+
+
+_ED_STALE_H = 24
+
+
+def _as_dt(v, tz=None):
+    if isinstance(v, datetime.datetime):
+        return v if v.tzinfo else v.replace(tzinfo=tz)
+    try:
+        d = datetime.datetime.fromisoformat(str(v).replace('Z', '+00:00'))
+    except Exception:
+        return None
+    return d if d.tzinfo else d.replace(tzinfo=tz)
+
+
+def _edition_stale(now, hours=_ED_STALE_H):
+    """main 26/12 05:17 (بلان ب): الطبعة الأساس أقدم من ٢٤ ساعة؟
+
+    الأساس content/editorial.json هو اللي بلوكات الرئيسية بتتبني منه، ولو عمره
+    فوق ٢٤ ساعة البلوكات بتعرض مواد قديمة — فالرئيسية تتغذى من الواير الطازة.
+    """
+    for p in ('content/editorial.json', os.path.join('docs', 'content', 'editorial.json')):
+        try:
+            d = json.load(open(p, encoding='utf-8'))
+        except Exception:
+            continue
+        gd = _as_dt(d.get('generated_at'), getattr(now, 'tzinfo', None))
+        if gd is None:
+            return True
+        try:
+            return (now - gd).total_seconds() / 3600.0 > hours
+        except Exception:
+            return True
+    return True
+
+
+def _wire_recent(now, hours=_ED_STALE_H):
+    """أخبار الواير الطازة ككروت، لما الطبعة قديمة (بلان ب)."""
+    doc = None
+    for p in ('content/wire-recent.json', os.path.join('docs', 'wire-recent.json')):
+        try:
+            doc = json.load(open(p, encoding='utf-8'))
+            break
+        except Exception:
+            continue
+    if not isinstance(doc, dict):
+        return []
+    tz = getattr(now, 'tzinfo', None)
+    out = []
+    for it in (doc.get('items') or []):
+        if not isinstance(it, dict) or not it.get('slug'):
+            continue
+        dt = _as_dt(it.get('dt') or it.get('published'), tz)
+        if dt is None:
+            continue
+        try:
+            age_h = (now - dt).total_seconds() / 3600.0
+        except Exception:
+            continue
+        if age_h < -1.0 or age_h > hours:
+            continue
+        out.append({'slug': str(it.get('slug')),
+                    'section': str(it.get('section') or 'akhbar'),
+                    'headline': str(it.get('headline') or it.get('title') or ''),
+                    'standfirst': str(it.get('standfirst') or ''),
+                    'dt': dt,
+                    'image': str(it.get('image') or ''),
+                    'url': str(it.get('url') or ''),
+                    'source_url': str(it.get('source_url') or '')})
+    return out
 
 
 _GRAPHIC_CACHE = {}
@@ -501,6 +572,16 @@ def build(now):
             if i['slug'] not in _pool_slugs and i not in pool:
                 pool.append(i)
                 _pool_slugs.add(i['slug'])
+    # main 26/12 05:17 (بلان ب): الطبعة الأساس أقدم من ٢٤ ساعة → الرئيسية تتغذى
+    # من الواير الطازة بدل مواد الطبعة القديمة.
+    _stale = _edition_stale(now)
+    _wire = _wire_recent(now) if _stale else []
+    if _wire:
+        _have = set(i['slug'] for i in pool if isinstance(i, dict) and i.get('slug'))
+        for _w in _wire:
+            if _w['slug'] not in _have:
+                pool.append(_w)
+                _have.add(_w['slug'])
     pool.sort(key=lambda x: x['dt'], reverse=True)
     # main 26/12 04:57: «أحدث الأخبار» من آخر ٢٤ ساعة بس
     latest = _fresh(pool, now)[:4]
@@ -554,6 +635,9 @@ def build(now):
                 _reserve += [i for i in _b[3] if isinstance(i, dict) and i.get('slug')]
         _reserve += [i for i in hero_items if isinstance(i, dict) and i.get('slug')]
         _reserve += [i for i in ticker if isinstance(i, dict) and i.get('slug')]
+        if _stale and _wire:
+            # main 26/12 05:17: أرضية الكروت من الواير الطازة، مش مواد الطبعة القديمة
+            _reserve = list(_wire)
         _bys = {}
         for _i in _reserve:
             if _i['slug'] in seen:
