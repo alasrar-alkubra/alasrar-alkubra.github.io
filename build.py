@@ -1693,3 +1693,39 @@ try:
                           int(_rep10.get('applied') or 0), _b10, _after10))
 except Exception as _e10:
     _sys9.stderr.write('home guard skipped: %r\n' % (_e10,))
+
+# ===== حارس ملفات الفريمات (main 26/12 13:52) =====
+# JSON بيشاور على مسار، والملف ممكن مايكونش موجود: كارت بصورة مكسورة أسوأ من
+# صفحة بلا صورة، وبيعدّي كل الفحوص التانية لأنه شكله سليم. الفحص على المخرَج نفسه:
+# كل /assets/fallback/<file> مذكور في docs لازم يكون ملف موجود على القرص.
+try:
+    _fbroot = _os.path.join('docs', 'assets', 'fallback')
+    _missing = {}
+    _seen = set()
+    for _base, _dirs, _files in _os.walk('docs'):
+        for _fn in _files:
+            if not _fn.endswith('.html'):
+                continue
+            _p = _os.path.join(_base, _fn)
+            try:
+                _txt = open(_p, encoding='utf-8', errors='ignore').read()
+            except OSError:
+                continue
+            for _m in _re2.findall(r'/assets/fallback/([A-Za-z0-9_.\-]+\.(?:jpg|jpeg|png|webp))', _txt):
+                if _m in _seen:
+                    continue
+                _seen.add(_m)
+                if not _os.path.exists(_os.path.join(_fbroot, _m)):
+                    _missing.setdefault(_m, _p)
+    _sys9.stderr.write('frame file guard: %d frame file(s) referenced, %d missing\n'
+                       % (len(_seen), len(_missing)))
+    for _m, _p in list(_missing.items())[:10]:
+        _sys9.stderr.write('frame file guard: MISSING %s (first page %s)\n' % (_m, _p))
+    if _missing:
+        _sys9.stderr.write('frame file guard: FAILED - a card would show a broken image\n')
+        raise SystemExit(3)
+    _sys9.stderr.write('frame file guard: ok\n')
+except SystemExit:
+    raise
+except Exception as _e11:
+    _sys9.stderr.write('frame file guard skipped: %r\n' % (_e11,))
