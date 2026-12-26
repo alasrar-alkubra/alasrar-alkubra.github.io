@@ -130,6 +130,7 @@ def eg_image_suspicion(row, cand, alt, page_url):
 
 QUEUE_DIR = os.path.join(ROOT, 'assets', 'news-queue')
 QUEUE_ITEMS = []
+DUP_EXCLUDED = 0
 QUEUE_SEEN = {}
 QUEUE_BATCH = None
 QUEUE_SEEN_FILE = os.path.join(ROOT, 'content', 'photo-queue-seen.json')
@@ -1198,6 +1199,21 @@ def queue_add(slug, out, w, h, url, cand, alt, cand_src, cap_hit):
             'credit_html': '', 'auto_verdict': 'pass', 'sha1': h_hash,
             'from': cand_src, 'alt': alt, 'match': 'caption' if cap_hit else 'alt/title'}
     item['dup_of'] = QUEUE_SEEN.get(h_hash)
+    if item['dup_of']:
+        # صورة ظهرت على خبر تاني مش صورة للخبر ده (main 26/12 20:11): تخرج من
+        # الطابور تلقائيًا ومتتعرضش للمراجعة — عرضها كمرشّح صالح هو الغلط نفسه.
+        global DUP_EXCLUDED
+        DUP_EXCLUDED += 1
+        try:
+            import datetime as _dt3
+            QUEUE_SEEN_STATE[slug] = {'batch': bid, 'n': n,
+                                      'at': _dt3.datetime.now().astimezone().isoformat(timespec='seconds'),
+                                      'verdict': 'dup', 'w': w, 'h': h,
+                                      'candidate_url': cand, 'source_page': url, 'alt': alt}
+        except Exception:
+            pass
+        queue_flush()
+        return n
     if h_hash not in QUEUE_SEEN:
         QUEUE_SEEN[h_hash] = n
     QUEUE_ITEMS.append(item)
@@ -1870,6 +1886,7 @@ def main():
     if QUEUE_MODE:
         _qpath = queue_flush()
         print('queue: %d item(s) -> %s' % (len(QUEUE_ITEMS), _qpath))
+        print('photo dup excluded: %d' % DUP_EXCLUDED)
         with open(LOG, 'a', encoding='utf-8') as _qfh:
             _qfh.write('- | - | - | - | - | - | queue: %d item(s) waiting for eye review -> %s\n'
                        % (len(QUEUE_ITEMS), os.path.basename(_qpath)))
