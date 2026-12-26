@@ -6202,11 +6202,34 @@ def main():
         home_blocks.append((slug, picks))
     # الأكثر قراءة: عدد المصادر التي حملت الخبر، وهو رقم من عندنا لا من عند غيرنا،
     # ومن غير أن يعود خبر ظاهر على الصفحة مرة ثانية
-    multi = [i for i in shown if len(i.get('src_all') or []) > 1 and i['slug'] not in used
-             and (i.get('slug') or '') not in FRONT_HIDE]
-    most = sorted(multi, key=lambda x: (-len(x['src_all']), x['dt']))[:6]
-    if len(most) < 3:
-        most += [i for i in shown if i['slug'] not in used and i not in most][:3 - len(most)]
+    # «مختارات المحرر» (main 26/12 16:32): مش إحصائية ومش «الأكثر قراءة». القايمة
+    # بتتبني وقت البناء من آخر ٢٤ ساعة بترتيب تحريري (رياضة ← فن ← خدمي بأرقام ←
+    # أخبار ← باقي الأقسام)، وتكمّل من ٤٨ ساعة لو مفيش ٥، وممنوع أي موضوع أقدم من
+    # ٣ أيام. العدد مش مهم — الصدق مهم: ٣ مختارات أحسن من ٥ مليانة قديم.
+    def _pick_window(_pool, _hours):
+        _cut = NOW - datetime.timedelta(hours=_hours)
+        return [i for i in _pool
+                if isinstance(i.get('dt'), datetime.datetime) and i['dt'] >= _cut]
+    _pool = [i for i in shown if i['slug'] not in used and (i.get('slug') or '') not in FRONT_HIDE]
+    _sel = _pick_window(_pool, 24)
+    if len(_sel) < 5:
+        _sel = _pick_window(_pool, 48)
+    if len(_sel) < 3:
+        _sel = _pick_window(_pool, 72)
+
+    def _svc(it):
+        return 2 if re.search(r'[0-9\u0660-\u0669]', str(it.get('headline') or '')) else None
+
+    def _rank(it):
+        _sec = str(it.get('section') or '')
+        _p = {'riyada': 0, 'fan': 1}.get(_sec)
+        if _p is None:
+            _p = _svc(it)
+        if _p is None:
+            _p = 3 if _sec in ('akhbar', 'misr') else 4
+        _t = it['dt'].timestamp() if isinstance(it.get('dt'), datetime.datetime) else 0
+        return (_p, -_t)
+    most = sorted(_sel, key=_rank)[:6]
     used |= {i['slug'] for i in most}
     # الصفحة الأولى: صورتها الخاصة، بلا إطار مرتين على الشاشة نفسها
     front_seq = hero_items + secondary + rest[4:8] + [p for _s, _pk in home_blocks for p in _pk]
