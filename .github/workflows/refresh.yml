@@ -571,7 +571,8 @@ jobs:
                    'fallback guard:', 'payload:', 'index:', 'archive', 'edition file skipped (stale):', 'edition: skipped part', 'edition filter:', 'image gate:', 'edition: row kept (evergreen):',
                    'egyptian frames', 'photo restore:', 'edition:',
                    'feeds failed', 'feeds read:', 'feed contribution:', 'feed failed',
-                   'wire no page:', 'editorial only:', 'wire dup collapsed:', 'hero pool:', 'build duration:', 'api read', 'front photos:', 'front dup dedupe:', 'poster check:', 'home images:', 'own-section frames:', 'seal cap:', 'image dedupe:', 'wrong-photos:', 'alt digits:', 'home rows:', 'home guard:', 'hawadeth frames:')
+                   'wire no page:', 'editorial only:', 'wire dup collapsed:', 'hero pool:', 'build duration:', 'api read', 'front photos:', 'front dup dedupe:', 'poster check:', 'home images:', 'own-section frames:', 'seal cap:', 'image dedupe:', 'wrong-photos:', 'alt digits:', 'home rows:', 'home guard:', 'hawadeth frames:',
+                   'frame type/credit:', 'frame final pass:', 'frame alt pass:', 'frame path guard:')
           _keep = [_l.strip() for _l in _out if _l.strip().startswith(_want)]
           # credit guard فوق الملف (main 22/12 18:49): صورة منافس منشورة مش سطر في النص،
           # لازم تبان أول حاجة بعد الهيدر عشان محدش يقرا الملف ويعدي عليها.
@@ -747,6 +748,32 @@ jobs:
         run: |
           set -o pipefail
           python3 tools/seal_cap.py docs 2>&1 | tee -a /tmp/build.out
+      # البوابة (main 26/12 14:45): خطوة seal_cap نفسها continue-on-error، فحارس جواها
+      # مش قادر يوقف النشر. الخطوة دي بتقفل الباب: أي مسار /assets/fallback/ في docs
+      # مش موجود على القرص = البناء فاشل، ومفيش نشر بصورة مكسورة.
+      - name: Frame path gate (no broken image may publish)
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+          root = 'docs'
+          missing = {}
+          for base, _d, files in os.walk(root):
+              for fn in files:
+                  if not fn.endswith('.html'):
+                      continue
+                  p = os.path.join(base, fn)
+                  try:
+                      t = open(p, encoding='utf-8', errors='ignore').read()
+                  except OSError:
+                      continue
+                  for ref in set(re.findall(r'/assets/fallback/([A-Za-z0-9._\-]+\.(?:jpe?g|png|webp))', t)):
+                      if not os.path.exists(os.path.join(root, 'assets', 'fallback', ref)):
+                          missing.setdefault(ref, p)
+          print('frame path gate: %d missing frame file(s)' % len(missing))
+          for ref, p in list(missing.items())[:10]:
+              print('  MISSING %s (first page %s)' % (ref, p))
+          sys.exit(4 if missing else 0)
+          PY
       - name: Validate the final Pages artifact after repository writes
         shell: bash
         run: python3 "$RUNNER_TEMP/asrar-validate-publish.py"
