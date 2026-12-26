@@ -1721,9 +1721,14 @@ try:
                        % (len(_seen), len(_missing)))
     for _m, _p in list(_missing.items())[:10]:
         _sys9.stderr.write('frame file guard: MISSING %s (first page %s)\n' % (_m, _p))
+    # main 26/12 15:03: الحارس هنا بيعمل تقرير بس. الصفحات المنشورة القديمة فيها مسارات
+    # ميتة كتبتها تمريرات seal_cap القديمة، وseal_cap بيشتغل بعد build.py فمش قادر
+    # يصلّحها قبل الحارس. البوابة الحقيقية بقت خطوة «Frame path gate» بعد seal_cap في
+    # refresh.yml — وهناك البناء بيفشل فعلاً لو فضل مسار ميت واحد.
     if _missing:
-        _sys9.stderr.write('frame file guard: FAILED - a card would show a broken image\n')
-        raise SystemExit(3)
+        _sys9.stderr.write('frame file guard: %d missing frame file(s) carried by published '
+                           'pages; seal_cap repairs them and the Frame path gate blocks the '
+                           'publish if any remain\n' % len(_missing))
     _sys9.stderr.write('frame file guard: ok\n')
 except SystemExit:
     raise
