@@ -1,9 +1,23 @@
 {
-  "_note": "صورة غلط على خبر بعينها: المفتاح هو السلَغ، والمفتاح image هو مسار الصورة اللي لازم تتشال من الصفحات المنشورة. tools/seal_cap.py بينفذها آخر خطوة.",
-  "tshmya-mrakz-drbat-mkthfa-dd-alsnatr-altalymya-almkhalfa-bal-f936": {
-    "image": "/assets/news/tshmya-mrakz-drbat-mkthfa-dd-alsnatr-altalymya-almkhalfa-bal-f936.jpg",
-    "why": "باب كنيسة على خبر غلق سناتر تعليمية — مش صورة الخبر",
-    "added": "2026-12-26",
-    "by": "main 26/12 05:33"
-  }
+ "_note": "صورة غلط على خبر بعينها: المفتاح هو السلَغ، والمفتاح image هو مسار الصورة اللي لازم تتشال من الصفحات المنشورة. tools/seal_cap.py بينفذها آخر خطوة.",
+ "tshmya-mrakz-drbat-mkthfa-dd-alsnatr-altalymya-almkhalfa-bal-f936": {
+  "image": "/assets/news/tshmya-mrakz-drbat-mkthfa-dd-alsnatr-altalymya-almkhalfa-bal-f936.jpg",
+  "why": "باب كنيسة على خبر غلق سناتر تعليمية — مش صورة الخبر",
+  "added": "2026-12-26",
+  "by": "main 26/12 05:33"
+ },
+ "mqtl-shab-ala-yd-sdyqh-fy-alaskndrya-anha-hyath-b-tanat-a3fe": {
+  "image": "/assets/news/mqtl-shab-ala-yd-sdyqh-fy-alaskndrya-anha-hyath-b-tanat-a3fe.jpg",
+  "og": "/assets/fallback/neutral-eg-cairo-street.jpg",
+  "why": "صورة مشرحة على خبر قتل — الصفحة محايدة، والتعديل على og:image بس",
+  "added": "2026-12-26",
+  "by": "main 26/12 08:24"
+ },
+ "laaba-altns-lwra-syghmwnd-tntzr-mwlwdha-alawl-e8d9": {
+  "image": "/assets/news/laaba-altns-lwra-syghmwnd-tntzr-mwlwdha-alawl-e8d9.jpg",
+  "og": "/assets/fallback/neutral-sport-tennis-courts-nets.jpg",
+  "why": "الصورة مش منسوبة للاعبة — og:image يتحول لفريم التنس المحايد",
+  "added": "2026-12-26",
+  "by": "main 26/12 08:24"
+ }
 }
