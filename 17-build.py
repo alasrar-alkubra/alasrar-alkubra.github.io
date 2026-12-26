@@ -5063,7 +5063,16 @@ def _pub_mod(it):
     if isinstance(_src, datetime.datetime):
         _src = iso(_src)
     _src = str(_src) if _src else None
-    _pub = _src or first_seen_cached(it['slug']) or _edition_published(it['slug'])
+    # وقت البناء (first_seen) آخر حل (main 26/12 19:11): قبل ما نطبع وقت البناء،
+    # ناخد وقت ملف الطبعة اللي فيه أحدث صف للسلَغ — ده وقت إنشاء الخبر الحقيقي.
+    _row_g = ''
+    try:
+        _lat = (ED_BODY_LATEST or {}).get(it['slug'])
+        if _lat:
+            _row_g = str(_lat[0] or '')
+    except Exception:
+        _row_g = ''
+    _pub = _src or _row_g or first_seen_cached(it['slug']) or _edition_published(it['slug'])
     # updated_at من صف المحرر هو وقت التعديل الموثّق (main 26/12 14:55): يسبق
     # modified.json، وما بيتخترعش وقت لو الحقل غايب.
     _mod = str(it.get('updated_at') or '').strip() or _modified_at(it['slug'])
