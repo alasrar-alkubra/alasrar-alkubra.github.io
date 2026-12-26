@@ -145,6 +145,29 @@ def _wire_recent(now, hours=_ED_STALE_H):
     return out
 
 
+_AR_DIGITS = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+
+
+def _ard(txt):
+    """main 26/12 05:33: أي رقم في عنوان أو نص عربي يظهر عربي-هندي في العرض."""
+    return str(txt or '').translate(_AR_DIGITS)
+
+
+def _credit(it, src):
+    """main 26/12 05:33: الكريدت على كارت الرئيسية، مش على صفحة الخبر بس."""
+    if not str(src or '').startswith('/assets/news/'):
+        return ''
+    for k in ('img_credit_short', 'img_credit', 'source_name', 'img_source'):
+        v = str(it.get(k) or '').strip()
+        if v:
+            return v[:40]
+    u = str(it.get('source_url') or it.get('url') or '')
+    m = re.match(r'https?://(?:www\.)?([^/]+)', u)
+    if m:
+        return m.group(1)
+    return 'الأسرار'
+
+
 _GRAPHIC_CACHE = {}
 
 
@@ -296,17 +319,21 @@ def _card(it, used, cls='f2-card'):
         _PH_COUNT['section'] += 1
     else:
         _PH_COUNT['source'] += 1
+    _cred = '' if _typo_card else _credit(it, src)
     _m = _typo(it) if _typo_card else _img(src, '', 800, 450)
+    if _cred and not _typo_card:
+        _m = _m.replace('<img ', '<img title="الصورة: %s" ' % _R.e(_cred), 1)
     if _typo_card:
         # كارت تايبوجرافي مالوش صورة: مايتكتبش تحته «صورة تعبيرية»
         caph = ''
+    _credl = ('<span class="f2-cred">الصورة: %s</span>' % _R.e(_cred)) if _cred else ''
     return ('<article class="%s"><a href="/news/%s/">'
             '<span class="f2-card-m">%s</span>'
-            '<h3>%s</h3>%s'
+            '<h3>%s</h3>%s%s'
             '<div class="f2-meta"><span class="f2-chip">%s</span>'
             '<time datetime="%s">%s</time></div></a></article>'
             % (cls, it['slug'], _m,
-               _R.e(it['headline']), caph,
+               _R.e(_ard(it['headline'])), caph, _credl,
                _R.e(_R.secname(it)), _R.iso(it['dt']), _R.when(it['dt'])))
 
 
@@ -506,8 +533,11 @@ def _section(slug, title, items, used):
     if gen or not src:
         # كارت تايبوجرافي مالوش صورة: مايتكتبش تحته «صورة تعبيرية» (main 23/12 17:32)
         caph = ''
+    _cred = '' if (gen or not src) else _credit(lead, src)
+    if _cred:
+        caph += '<span class="f2-cred">الصورة: %s</span>' % _R.e(_cred)
     titles = ''.join('<li><a href="/news/%s/">%s<span class="f2-sec-t">%s</span></a></li>'
-                     % (i['slug'], '<span class="f2-sec-dot"></span>', _R.e(i['headline']))
+                     % (i['slug'], '<span class="f2-sec-dot"></span>', _R.e(_ard(i['headline'])))
                      for i in items[1:4])
     return ('<section class="f2-sec"><div class="f2-sec-h"><h2><a href="/section/%s/">%s</a></h2>'
             '<a class="f2-more" href="/section/%s/">المزيد</a></div>'
@@ -516,8 +546,10 @@ def _section(slug, title, items, used):
             '<div class="f2-meta"><time datetime="%s">%s</time></div></a></article>'
             '<ul class="f2-titles">%s</ul></div></section>'
             % (slug, _R.e(title), slug, lead['slug'],
-               (_typo(lead) if (gen or not src) else _img(src, '', 800, 450)),
-               _R.e(lead['headline']), caph, _R.iso(lead['dt']), _R.when(lead['dt']), titles))
+               (_typo(lead) if (gen or not src) else _img(src, '', 800, 450).replace(
+                   '<img ', '<img title="الصورة: %s" ' % _R.e(_cred), 1) if _cred else
+                (_typo(lead) if (gen or not src) else _img(src, '', 800, 450))),
+               _R.e(_ard(lead['headline'])), caph, _R.iso(lead['dt']), _R.when(lead['dt']), titles))
 
 
 def _vids(vids, used):
