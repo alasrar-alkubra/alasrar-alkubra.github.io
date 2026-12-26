@@ -1067,6 +1067,17 @@ def _parse_publication_time(value):
     return None
 
 
+def _row_time(e):
+    """وقت الخبر من صفّ الطبعة نفسه (main 26/12 19:11): الساعة اللي تحت العنوان وعد
+    للقارئ بقدم الخبر، فلازم تبقى وقت إنشاء الخبر مش وقت البناء. الترتيب: dt الصف →
+    published_at → updated_at → generated_at بتاع ملف الطبعة. مفيش حاجة = None."""
+    for _k in ('dt', 'published_at', 'updated_at'):
+        _t = _parse_publication_time(e.get(_k))
+        if _t is not None:
+            return _t
+    return _parse_publication_time(e.get('_pgen'))
+
+
 def _publication_time(row):
     # An archived legacy dt or a build-time fallback is not evidence of publication.
     if 'published_at' in row:
@@ -1790,6 +1801,9 @@ def _merge_edition_parts(raw):
     _base_gen = str(raw.get('generated_at') or '')
     for e in _remap(raw.get('entries') or []):
         if e.get('slot') and e.get('slug'):
+            # وقت الملف على كل صف (main 26/12 19:11): وقت النشر المطبوع بياخد
+            # generated_at بتاع الملف لما الصف نفسه مالوش وقت.
+            e.setdefault('_pgen', _base_gen)
             base[(_slot_key(e.get('slot')), e.get('slug'))] = e
             _es = str(e.get('slug') or '')
             if _es and _base_gen > ED_INST.get(_es, ''):
@@ -4573,11 +4587,12 @@ def apply_editorial(items, older):
                 _sec = e['slot'].split(':', 1)[1]
             if not _sec:
                 continue
+            _rt_a = _row_time(e)
             _au = {'id': 'e' + hashlib.sha1(_want.encode('utf-8')).hexdigest()[:8],
                    'slug': _want, 'section': _sec, 'headline': _hl,
                    'standfirst': str(e.get('standfirst') or '').strip(),
                    'kind': 'text', 'source_name': '', 'source_url': '',
-                   'dt': NOW, 'time_real': False, 'body': [], 'body_chars': 0,
+                   'dt': _rt_a or NOW, 'time_real': _rt_a is not None, 'body': [], 'body_chars': 0,
                    'sources': [], 'src_all': [], 'src_blocks': [], 'video_id': None, 'image': '',
                    'authored': True}
             known[_want] = _au
@@ -4719,11 +4734,12 @@ def apply_editorial(items, older):
                     _sec0 = 'akhbar'
                     print('row without a section, filed under akhbar: %s' % slug, file=sys.stderr)
                 if _hl0 and _bp0 and _sec0:
+                    _rt_b = _row_time(e)
                     _it0 = {'id': 'e' + hashlib.sha1(slug.encode('utf-8')).hexdigest()[:8],
                             'slug': slug, 'section': _sec0, 'headline': _hl0,
                             'standfirst': str(e.get('standfirst') or '').strip(),
                             'kind': 'text', 'source_name': '', 'source_url': '',
-                            'dt': NOW, 'time_real': False, 'body': [], 'body_chars': 0,
+                            'dt': _rt_b or NOW, 'time_real': _rt_b is not None, 'body': [], 'body_chars': 0,
                             'sources': [], 'src_all': [], 'src_blocks': [], 'video_id': None,
                             'image': ''}
                     known[slug] = _it0
@@ -4743,8 +4759,9 @@ def apply_editorial(items, older):
                     # صدور من الأرشيف: صفّ مؤلَّف بمتن يبقى صفحته قائمة بعد خروج خبره من نافذة الموجة
                     it = dict(it)
                     if not _page_live:
-                        it['dt'] = NOW
-                        it['time_real'] = False
+                        _rt_c = _row_time(e)
+                        it['dt'] = _rt_c or NOW
+                        it['time_real'] = _rt_c is not None
                     known[slug] = it
                     report.append({'slot': slot, 'slug': slug, 'status': 'archive_emitted',
                                    'reason': ('page exists, row accepted past the window'
@@ -4766,11 +4783,12 @@ def apply_editorial(items, older):
                     print('row section %r is not a section, keeping the wire section (%s)'
                           % (_sec1, slug), file=sys.stderr)
                     _sec1 = str((known.get(slug) or {}).get('section') or 'akhbar')
+                _rt_d = _row_time(e)
                 _it1 = {'id': slug, 'slug': slug, 'section': _sec1,
                         'headline': str(e.get('headline') or '').strip(),
                         'standfirst': str(e.get('standfirst') or '').strip(),
                         'kind': 'text', 'source_name': '', 'source_url': '',
-                        'dt': NOW, 'time_real': False,
+                        'dt': _rt_d or NOW, 'time_real': _rt_d is not None,
                         'body': _row_body, 'body_chars': sum(len(x) for x in _row_body),
                         'sources': [], 'src_all': [], 'src_blocks': [], 'video_id': None,
                         'image': str(e.get('image') or '').strip()}
