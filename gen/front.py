@@ -582,17 +582,6 @@ def build(now):
     # ولو بلا صورة مصدر يبقى هيرو نصّي. ممنوع نبدّله بسلايد عنده صورة: ده اللي
     # كان بيرجّع خبر عمره ٣ أيام لوش الصفحة لمجرد إنه مصوّر (main 24/12 03:39).
     lead = hero_items[0]
-    # main 26/12 05:42: الرئيسي كمان ما يبقاش أقدم من ٢٤ ساعة — لو الطبعة قديمة،
-    # أحدث خبر في الواير ياخد الواجهة، والخبر القديم يخرج من الصفحة.
-    try:
-        _wl = _wire_recent(now)
-        if _wl and not _fresh([lead], now):
-            _old_slug = str(lead.get('slug') or '')
-            lead = _wl[0]
-            secondary = [x for x in (secondary or []) if str(x.get('slug') or '') != str(lead.get('slug') or '')]
-            hero_items = [lead] + [x for x in (hero_items or []) if str(x.get('slug') or '') != _old_slug]
-    except Exception:
-        pass
     out = ['<div class="f2">']
     out.append(_ticker(ticker))
     out.append('<div class="f2-lead">%s%s</div>' % (_lead(lead, used), _six(secondary, used))) 
@@ -615,9 +604,11 @@ def build(now):
             if i['slug'] not in _pool_slugs and i not in pool:
                 pool.append(i)
                 _pool_slugs.add(i['slug'])
-    # main 26/12 05:42: الواير هو الأساس الدائم لبلوكات الرئيسية — مش حل مؤقت.
-    # صفوف الطبعة/المحرر تفضل الأولوية وقت ما تكون طازة (آخر ٢٤ ساعة)، والواير
-    # بيكمّل الباقي. مفيش أي اعتماد على content/editorial.json للطزاجة.
+    # main 26/12 05:17 (بلان ب): الطبعة الأساس أقدم من ٢٤ ساعة → الرئيسية تتغذى
+    # من الواير الطازة بدل مواد الطبعة القديمة.
+    _stale = _edition_stale(now)
+    # main 26/12 05:17: الواير الطازة متاحة دايمًا كاحتياطي — بلوك «أحدث» أو بلوك
+    # قسم مالقاش مواد من الطبعة من آخر ٢٤ ساعة بيتغذى من الواير، مش من مواد قديمة.
     _wire = _wire_recent(now)
     if _wire:
         _have = set(i['slug'] for i in pool if isinstance(i, dict) and i.get('slug'))
