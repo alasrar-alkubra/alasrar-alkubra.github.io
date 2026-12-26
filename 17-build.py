@@ -6315,8 +6315,11 @@ def main():
         print('goatcounter skipped: %r' % (_exc,), file=sys.stderr)
     if _hits:
         _by = {i['slug']: i for i in shown}
+        # أعلى ٥ بزيارة واحدة على الأقل (main 26/12 17:15): الموقع بياخد ~٢١ زيارة
+        # في اليوم على ٣٠٠٩ صفحة، فشرط «٣ زيارات للصفحة» كان أصعب من الواقع ومكانش
+        # هيقلب الاسم أبدًا. الاحتياطي بس لو أقل من ٣ صفحات عدّت زيارتها صفر.
         _top = sorted([s for s in _cand if (_hits.get(s) or 0) > 0],
-                      key=lambda s: -(_hits.get(s) or 0))[:6]
+                      key=lambda s: -(_hits.get(s) or 0))[:5]
         _goat_most = [_by[s] for s in _top if s in _by and s not in used]
         if len(_goat_most) >= 3:
             most = _goat_most
