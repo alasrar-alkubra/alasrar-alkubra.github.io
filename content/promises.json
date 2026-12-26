@@ -1,0 +1,176 @@
+{
+ "version": 1,
+ "rule": "لا وعد بلا فحص. وعد بلا فحص يُشال من الصفحة. فحص لا يمكن أن يفشل زينة. الفحص الفاشل يوقف البناء أو ينزّل الوعد لصيغته الصادقة.",
+ "added": "2026-12-27",
+ "owner_default": "site",
+ "notes": "النوع ٥: الأسعار والطقس ومواقيت الصلاة مستثناة من الشيل (بانر صادق فقط) — قرار main 27/12 00:32. الأولوية: الأنواع ٢ و٤ و٥ أولًا. must_be_local=fail من أول يوم (main 27/12 00:32). most-read: 48 ساعة، تنبيه بعد 60 (main 27/12 00:32).",
+ "promises": [
+  {
+   "id": "corrections-log",
+   "text": "كل تصحيح يُنشر في سجله، ولا يُحذف سطر من هذا السجل",
+   "where": [
+    "/corrections/",
+    "footer: تجد سياسة التصحيح في سجل التصحيحات",
+    "/standards/#6"
+   ],
+   "type": 2,
+   "params": {
+    "log_path": "/corrections/",
+    "compare_against": [
+     "content/corrections-log.json (المجلة — المصدر الوحيد)",
+     "content/ed/*.json صف فيه correction",
+     "أي تعديل على مادة منشورة بعد نشرها (بصمة نص الصفحة بين بناءين)"
+    ],
+    "require_visible_note_on_page": true,
+    "max_lag_hours": 24
+   },
+   "on_fail": "fail",
+   "owner": "site",
+   "added": "2026-12-27",
+   "seed_evidence": "السجل آخر سطر 20 ديسمبر؛ 4 تصحيحات بعده (فقر 25/12، اختراق 67 25/12، عاصفة 25/12، إسرائيل 27/12) — 3 منها بلا سطر ظاهر في الصفحة."
+  },
+  {
+   "id": "privacy-no-external-hosts",
+   "text": "الصور تُقدَّم من الموقع نفسه، والفيديو لا يُحمَّل إلا بعد ضغط زر التشغيل",
+   "where": [
+    "/privacy/"
+   ],
+   "type": 4,
+   "params": {
+    "allow_hosts_from": "/privacy/ (كل نطاق مذكور بالاسم في السياسة)",
+    "currently_named": [
+     "alasrar.goatcounter.com",
+     "gc.zgo.at",
+     "youtube-nocookie.com"
+    ],
+    "must_be_local": [
+     "img"
+    ],
+    "known_violation": "i.ytimg.com — 12 صورة من 14 في /section/video/ و4 في الرئيسية",
+    "on_fail_local": "fail"
+   },
+   "on_fail": "fail",
+   "owner": "site",
+   "added": "2026-12-27"
+  },
+  {
+   "id": "live-scores",
+   "text": "مواعيد الماتشات والنتايج — تحديث تلقائي",
+   "where": [
+    "/live/",
+    "nav: المباريات"
+   ],
+   "type": 5,
+   "params": {
+    "data": "content/live.json",
+    "banner_after_hours": 24,
+    "remove_from_nav_after_hours": 48,
+    "exempt_from_removal": false,
+    "current_state": "واقف من 2026-12-21T00:41+02:00"
+   },
+   "on_fail": "fail",
+   "owner": "site",
+   "added": "2026-12-27"
+  },
+  {
+   "id": "most-read",
+   "text": "مختارات المحرر (كانت: الأكثر قراءة / الأكثر مشاهدة)",
+   "where": [
+    "/",
+    "/news/*"
+   ],
+   "type": 3,
+   "params": {
+    "mode": "curated",
+    "max_age_hours": 48,
+    "max_items_from_one_section": 3,
+    "on_stale": "degrade",
+    "report_after_hours": 60
+   },
+   "on_fail": "degrade",
+   "owner": "site",
+   "added": "2026-12-27",
+   "note": "اتصلح 26/12 18:03 — يتسجّل عشان مايرجعش."
+  },
+  {
+   "id": "prices-freshness",
+   "text": "الأسعار تُحدَّث تلقائيًا من مصادرها العالمية",
+   "where": [
+    "/prices/",
+    "home strip"
+   ],
+   "type": 1,
+   "params": {
+    "source_ts": [
+     "api.gold-api.com .updatedAt",
+     "open.er-api.com .time_last_update_utc"
+    ],
+    "max_age_minutes": 60,
+    "degrade_text": "تعذّر الاتصال بالمصدر — آخر قيمة معروفة + وقتها",
+    "exempt_from_removal": true
+   },
+   "on_fail": "degrade",
+   "owner": "site",
+   "added": "2026-12-27",
+   "note": "مطبَّق بالفعل وسليم — يُسجّل كنموذج للنوع 1."
+  },
+  {
+   "id": "prayer-weather",
+   "text": "مواقيت الصلاة والطقس — محسوبة لليوم",
+   "where": [
+    "/",
+    "/news/*",
+    "/prices/"
+   ],
+   "type": 1,
+   "params": {
+    "computed_daily": true,
+    "max_age_hours": 24,
+    "sources": [
+     "حساب محلي",
+     "api.open-meteo.com"
+    ],
+    "exempt_from_removal": true
+   },
+   "on_fail": "degrade",
+   "owner": "site",
+   "added": "2026-12-27"
+  },
+  {
+   "id": "standards-rules",
+   "text": "المعايير التحريرية السبعة — كل قاعدة قابلة للفحص",
+   "where": [
+    "/standards/"
+   ],
+   "type": 6,
+   "params": {
+    "automatable": [
+     "6 (التصحيح)",
+     "5 (الأرقام: رقم بلا سنة/مصدر = فشل)",
+     "3 (الأرشيف موسوم)"
+    ],
+    "manual": {
+     "1": {
+      "owner": "desk",
+      "how": "مراجعة عيّنة أسبوعية: مصدر مفتوح ومقروء قبل النشر"
+     },
+     "2": {
+      "owner": "desk",
+      "how": "مقارنة العنوان والليد بالمصدر في عيّنة أسبوعية"
+     },
+     "4": {
+      "owner": "video",
+      "how": "فحص وصف كل فيديو قبل النشر: هل الرسم المولّد معلَن"
+     },
+     "7": {
+      "owner": "editor",
+      "how": "فحص أي مادة فيها رأي: منشورة كرأي في مادة مستقلة"
+     }
+    }
+   },
+   "on_fail": "fail",
+   "owner": "editor",
+   "added": "2026-12-27"
+  }
+ ]
+}
