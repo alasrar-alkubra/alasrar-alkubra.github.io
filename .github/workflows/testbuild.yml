@@ -1,0 +1,78 @@
+name: testbuild
+# بيلد اختبار على فرع (main 27/12 00:31 و00:32). مايلمسش main وماينشرش Pages:
+# بيبني من الفرع، بيشغّل الفحوص الجديدة، وبيكوميت نتايج التحقق بس — عشان النتيجة
+# تتقرا من الفرع قبل أي مسار نشر.
+on:
+  push:
+    branches:
+      - 'test-*'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: testbuild-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  testbuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Pillow for the logo check
+        continue-on-error: true
+        run: python3 -m pip install --quiet --disable-pip-version-check pillow || echo 'pillow install failed'
+      - name: Build
+        timeout-minutes: 20
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DIST_DIR: docs
+        run: |
+          set -o pipefail
+          python3 build.py 2>&1 | tee /tmp/build.out
+      - name: One numeral system in page text
+        continue-on-error: true
+        run: python3 tools/arabic_digits.py docs 2>&1 | tail -3
+      - name: Seal cap (last image step)
+        continue-on-error: true
+        run: python3 tools/seal_cap.py docs 2>&1 | tail -12
+      - name: Corrections journal → page + visible line
+        run: python3 tools/corrections_apply.py 2>&1 | tee /tmp/corr.out
+      - name: Every image served from our own host
+        run: python3 tools/localize_video_thumbs.py 2>&1 | tee /tmp/img.out
+      - name: Live section gate (feed freshness)
+        run: python3 tools/live_gate.py 2>&1 | tee /tmp/live.out
+      - name: Promise checks
+        run: |
+          set -o pipefail
+          python3 tools/promises_check.py 2>&1 | tee /tmp/promises.out
+          {
+            echo "=== corrections ==="; cat /tmp/corr.out
+            echo "=== images ==="; cat /tmp/img.out
+            echo "=== live ==="; cat /tmp/live.out
+            echo "=== promises ==="; cat /tmp/promises.out
+          } > content/promise-report.txt
+      - name: Keep the verification outputs on the branch
+        if: always()
+        run: |
+          set -o pipefail
+          [ -f content/promise-report.txt ] || { echo 'no report written'; exit 0; }
+          git config user.name 'alasrar-testbuild'
+          git config user.email 'testbuild@users.noreply.github.com'
+          mkdir -p docs/assets/video
+          git add -A content/promise-report.txt content/page-bodies.json assets/video docs/assets/video 2>/dev/null || true
+          git add -A docs/corrections/index.html docs/privacy/index.html docs/standards/index.html docs/index.html docs/sitemap.xml 2>/dev/null || true
+          git add -A docs/news/tl-ayby-ahtjajat-mrtaqba-dad-hkwma-ayznkwt-26-dysmb-2026-h4m7/index.html 2>/dev/null || true
+          git add -A docs/news/alfqr-fy-msr-arqam-ghyr-msbwqa-hsb-almsh-alrsmy-bat-akthr-mn-7b0e/index.html 2>/dev/null || true
+          git add -A docs/news/aasfa-qwya-tshl-hrka-altyran-alamryky-wthdhyrat-mn-astmrarha-63f6/index.html 2>/dev/null || true
+          git add -A docs/news/akhbar-altknwlwjya-qrasna-ykhtrqwn-mwqaa-lsrqa-byanat-btaqat-76f9/index.html 2>/dev/null || true
+          git commit -q -m "testbuild: verification outputs [skip ci]" || echo 'nothing to commit'
+          for i in 1 2 3; do
+            if git push origin HEAD:${GITHUB_REF_NAME}; then echo pushed; break; fi
+            git pull --rebase --quiet origin ${GITHUB_REF_NAME} || true
+            sleep 3
+          done
