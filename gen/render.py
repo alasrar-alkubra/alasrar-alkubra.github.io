@@ -976,27 +976,10 @@ def fb_for(section, slug, day_key):
             pick = f
             break
     if pick is None:
-        # القسم استنفد سقفه اليومي: التوسيع جوه مكتبة القسم نفسها الأول (عالمي→world،
-        # عربي→arab...) وبعدها فريمات محايدة بلا هوية — مش مدينة في بلد تاني.
-        _lib = str(((m.get(_FB_SEC.get(sec, 'أحدث الأخبار')) or {}).get('library')) or '')
-        pool = []
-        for _s2 in (m.values() if _lib else []):
-            if str(_s2.get('library') or '') != _lib:
-                continue
-            for _f in (_s2.get('frames') or []):
-                if _f not in pool and _fb_exists(_f) and (eg_ok or not _f.startswith('eg-')):
-                    pool.append(_f)
-        if not pool:
-            pool = [f for f in (_FB['pool'] or [])
-                    if _fb_exists(f) and (eg_ok or not f.startswith('eg-'))]
-        _order = {f: i for i, f in enumerate(pool)}
-        pool.sort(key=lambda f: (_n(f), _order[f]))
-        if pool:
-            pick = pool[0]
-        elif frames:
-            pick = frames[0]
-        else:
-            return None
+        # القسم استنفد سقفه اليومي (main 26/12 04:40): ممنوع التوسيع لمكتبة قسم تاني.
+        # الترتيب المعتمد: فريمات القسم نفسه، وبعدها الختم، وبعدها الكارت التايبوجرافي.
+        # فريم رياضة على خبر سياسي هو نفس غلط الفريم المصري على خبر أجنبي.
+        return None
     used[(day, pick)] = _n(pick) + 1
     _FB['by_slug'][key] = pick
     return pick
@@ -1044,19 +1027,9 @@ def _fb_photo(it):
     name = fb_for(sec, slug, day)
     if name:
         return '/assets/fallback/neutral-%s.jpg' % name
-    # مفيش خريطة أو ملفات: السلوك القديم، وبلا 404.
-    if sec in _SEC_ARAB:
-        cand = _FB_ARAB
-    elif sec in _SEC_WORLD:
-        cand = _FB_WORLD
-    else:
-        return _sec_frame(sec)
-    base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    for p in (os.path.join(base, 'docs', 'assets', 'fallback', cand.rsplit('/', 1)[-1]),
-              os.path.join(base, 'assets', 'fallback', cand.rsplit('/', 1)[-1])):
-        if os.path.exists(p):
-            return cand
-    return _sec_frame(sec)
+    # main 26/12 04:40: القسم مالقاش فريم حر في جدوله — الختم، مش مكتبة قسم تاني
+    # ولا فريم مرسوم من assets/frames. الترتيب: جدول القسم، الختم، الكارت التايبوجرافي.
+    return '/assets/lib/neutral.jpg'
 
 
 _MISSING_SECTION = [0]

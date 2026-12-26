@@ -87,22 +87,10 @@ class _Used(object):
         return f
 
     def _pool(self, it):
-        # الأولوية: صور القسم الفوتوغرافية، بعدها بقية مكتبة الأقسام، وأخيرًا البدائل العامة.
-        # (main 21/12 03:18: الخبر يجيب صورته، والبديل العام آخر حل — ومينفعش نفس الصورة ٢٠ مرة)
-        cands = ['/assets/fallback/' + f for f in _section_photos(it)]
-        seen = set(cands)
-        for _sec in SECTION_PHOTO:
-            for _f in SECTION_PHOTO[_sec]:
-                p = '/assets/fallback/' + _f
-                if p not in seen:
-                    seen.add(p)
-                    cands.append(p)
-        for _f in GENERIC:
-            p = '/assets/fallback/' + _f
-            if p not in seen:
-                seen.add(p)
-                cands.append(p)
-        return cands
+        # main 26/12 04:40: جدول القسم نفسه وبس. ممنوع مكتبة قسم تاني — فريم رياضة على
+        # خبر سياسي هو نفس غلط الفريم المصري على خبر أجنبي. اللي مفيش له فريم حر في
+        # جدول قسمه بياخد الختم، وبعدها الكارت التايبوجرافي (سقف الختم في _cap_seals).
+        return ['/assets/fallback/' + f for f in _section_photos(it)]
 
     def pick(self, it):
         _eg_ok = _story_eg(it)
@@ -116,12 +104,9 @@ class _Used(object):
         for c in cands:
             if c not in self.imgs:
                 return self._take(c), True
-        # كل المكتبة مستخدمة: الأقل استخدامًا، مش نفس الصورة كل مرة
-        if cands:
-            c = min(cands, key=lambda x: (self.count.get(x, 0), x))
-        else:
-            c = '/assets/fallback/' + GENERIC[0]
-        return self._take(c), True
+        # main 26/12 04:40: جدول القسم، وبعدها الختم — وممنوع مكتبة قسم تاني.
+        # الختم مسموح يتكرر هنا؛ _cap_seals بعدين بتحوّل الزيادة لكارت تايبوجرافي.
+        return '/assets/lib/neutral.jpg', True
 
 
 def _plain(s):
@@ -186,9 +171,8 @@ def _card(it, used, cls='f2-card'):
     src, gen = used.pick(it)
     cap = _cap(it, gen)
     caph = ('<span class="f2-cap">%s</span>' % _R.e(cap)) if cap else ''
-    # main 24/12 23:16: الصورة العامة مقبولة، والكارت الفاضي لأ. الكارت اللي مالهوش
-    # صورة مصدر بياخد صورة عامة من جدول قسمه (used.pick بترتبها: القسم أولًا، وبعدها
-    # بقية المكتبة، ومينفعش نفس الصورة مرتين). الكارت التايبوجرافي بقى آخر حل فقط.
+    # main 26/12 04:40: الترتيب المعتمد: فريم من جدول قسمه، وبعدها الختم، وبعدها الكارت
+    # التايبوجرافي. ممنوع فريم من مكتبة قسم تاني (used.pick بتنفّذ ده).
     _typo_card = not src
     if _typo_card:
         _PH_COUNT['typographic'] += 1
@@ -703,13 +687,8 @@ def _dedupe_fallbacks(h):
         for _n in _names:
             by_name.setdefault(_n, []).append(_sec)
 
-    # كل المكتبة بدائل محتملة، بترتيب: قسم الصورة نفسها، بعدين بقية الأقسام، بعدين
-    # العام (main 25/12 00:22: قسم واحد مش كفاية — البدائل بتخلص والمكرر بيفضل).
-    _all_names = []
-    for _names in SECTION_PHOTO.values():
-        for _n in _names:
-            if _n not in _all_names:
-                _all_names.append(_n)
+    # main 26/12 04:40: المكرر بياخد فريم تاني من جدول قسمه، ولو الجدول خلص بياخد الختم.
+    # مفيش سحب من مكتبة قسم تاني.
 
     def _rep2(m):
         name = m.group(1)
