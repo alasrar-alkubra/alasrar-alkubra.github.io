@@ -429,6 +429,19 @@ _QEYE = []
 EYE_QUEUE = os.path.join(ROOT, 'content', 'photo-eye-queue.json')
 
 
+def eye_queue_init():
+    """الملف بيتكتب من أول الجولة حتى لو فاضي — وإلا git add في الوركفلو بيفشل
+    (تشغيلة 118 فشلت عند git add لملف مش موجود)."""
+    try:
+        if not os.path.exists(EYE_QUEUE):
+            with open(EYE_QUEUE, 'w', encoding='utf-8') as fh:
+                json.dump({'note': 'صور آلية مالهاش دليل نصي — محتاجة عين قبل النشر (main 26/12 05:40)',
+                           'items': []}, fh, ensure_ascii=False, indent=1)
+                fh.write('\n')
+    except Exception:
+        pass
+
+
 def eye_queue_add(slug, headline, image, page, why):
     """main 26/12 05:40: طابور العين لازم يبقى ملف بيتكومّت، وفيه أربعة حقول:
     السلَغ، عنوان الخبر، رابط الصورة، ورابط صفحة المصدر. من غيرهم مش قابل للمراجعة."""
@@ -1278,6 +1291,12 @@ def main():
             queue_seen_save(QUEUE_SEEN_STATE)
             log_lines.append('- | - | - | - | - | - | photo queue: %d approved item(s) moved into source-photos.json' % _qmoved)
     _t0 = time.monotonic()
+    try:
+        eye_queue_init()
+        _ph_load()
+        _ph_save()
+    except Exception:
+        pass
     for row in rows:
         if done >= limit:
             break
