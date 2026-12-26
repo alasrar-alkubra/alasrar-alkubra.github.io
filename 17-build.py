@@ -8356,6 +8356,26 @@ def post_build_checks():
     for s, fn, u, got in _bad_upd[:40]:
         print('update not shown: %s (%s, file %s vs page %s)' % (s, fn, u, got), file=sys.stderr)
     print('update not applied: %d stale desk update(s)' % len(upd), file=sys.stderr)
+    # سطر العدّاد في آخر البناء (main 26/12 17:30): السطر اللي جوه main() بيقع بره
+    # نافذة build-notes فمكانش بيوصل. بنقرا الكاش اللي البناء كتبه ونطبع الخلاصة هنا،
+    # ومعاها اسم الصندوق اللي طلع فعلًا في الرئيسية.
+    try:
+        _gc = json.load(open(GOAT_CACHE, encoding='utf-8'))
+        _gh = _gc.get('hits') or {}
+        _gp = {k: v for k, v in _gh.items() if (v or 0) > 0}
+        print('goatcounter: %d path(s) in cache, %d with views, top %s'
+              % (len(_gh), len(_gp), sorted(_gp.items(), key=lambda kv: -kv[1])[:3]),
+              file=sys.stderr)
+    except FileNotFoundError:
+        print('goatcounter: no cache file - counter not read this build (fallback list)', file=sys.stderr)
+    except Exception as _gce:
+        print('goatcounter: cache unreadable (%r)' % (_gce,), file=sys.stderr)
+    try:
+        _hm = open(os.path.join(DIST, 'index.html'), encoding='utf-8').read()
+        print('goatcounter: home box = %s'
+              % ('الأكثر قراءة' if 'الأكثر قراءة' in _hm else 'مختارات المحرر'), file=sys.stderr)
+    except Exception:
+        pass
     for s, f, age, fact in upd[:40]:
         print('update not applied: %s (%s, %.1fh) - %s' % (s, f, age, fact), file=sys.stderr)
 
