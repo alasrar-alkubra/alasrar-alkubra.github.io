@@ -229,7 +229,13 @@ CHECKS = {
 def main():
     reg = load_json(REG)
     promises = reg.get('promises') or []
-    journal = load_json(os.path.join(ROOT, 'content/corrections-log.json'))
+    try:
+        sys.path.insert(0, os.path.join(ROOT, 'tools'))
+        import corrections_apply as _CA
+        journal = {'rows': _CA.load_rows()}
+    except Exception as _ce:
+        print('corrections rows: SKIPPED merge (%r)' % (_ce,), file=sys.stderr)
+        journal = load_json(os.path.join(ROOT, 'content/corrections-log.json'))
     pages = news_pages()
     failed = degraded = checked = 0
     for p in promises:

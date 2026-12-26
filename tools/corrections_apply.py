@@ -16,6 +16,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.environ.get('DIST_DIR') or os.path.join(ROOT, 'docs')
 LOG = os.path.join(ROOT, 'content/corrections-log.json')
+WLOG = os.path.join(ROOT, 'content/window-log.tsv')
 
 AR = '٠١٢٣٤٥٦٧٨٩'
 MONTHS = {1: 'يناير', 2: 'فبراير', 3: 'مارس', 4: 'أبريل', 5: 'مايو', 6: 'يونيو',
@@ -38,10 +39,64 @@ def when(iso):
     return '%s %s %s، %s:%s' % (ar(d), MONTHS.get(mo, ''), ar(y), ar('%02d' % hh), ar('%02d' % mm))
 
 
+def _norm(s):
+    return re.sub(r'[\s«»"\'\-]+', ' ', str(s or '')).strip()
+
+
+def load_window_log():
+    """سطور الديسك (main 27/12 00:45): المصدر الحقيقي للتعديلات. الأعمدة:
+    at kind slug was now reason visible note"""
+    rows = []
+    if not os.path.exists(WLOG):
+        return rows
+    with open(WLOG, encoding='utf-8') as f:
+        lines = [l.rstrip('\n') for l in f if l.strip()]
+    if not lines:
+        return rows
+    head = [c.strip() for c in lines[0].split('\t')]
+    need = ('at', 'kind', 'slug', 'was', 'now', 'reason', 'visible', 'note')
+    missing = [c for c in need if c not in head]
+    if missing:
+        print('corrections: window-log.tsv is missing column(s): %s' % ', '.join(missing), file=sys.stderr)
+        return rows
+    for ln in lines[1:]:
+        cells = ln.split('\t')
+        if len(cells) < len(head):
+            cells += [''] * (len(head) - len(cells))
+        r = dict(zip(head, cells))
+        kind = (r.get('kind') or 'content').strip()
+        vis = (r.get('visible') or 'no').strip().lower()
+        note = (r.get('note') or '').strip()
+        rows.append({
+            'id': 'wl-%s-%s' % (re.sub(r'\D', '', r.get('at') or '')[:12], (r.get('slug') or '')[:12]),
+            'at': (r.get('at') or '').strip(),
+            'kind': kind,
+            'slug': (r.get('slug') or '').strip(),
+            'headline': '',
+            'wrong': (r.get('was') or '').strip(),
+            'right': (r.get('now') or '').strip(),
+            'note': note or ('كان مكتوبًا %s. والصواب %s.' % (r.get('was') or '', r.get('now') or '')),
+            'inject': (kind == 'content' and vis != 'yes'),
+            'page_marker': note if (kind == 'content' and vis == 'yes') else '',
+            'source': 'content/window-log.tsv',
+        })
+    return rows
+
+
 def load_rows():
+    """المجلة + سطور الديسك، بلا تكرار. سطر الديسك هو الأصل لو الاتنين بيوصفوا نفس التعديل."""
     with open(LOG, encoding='utf-8') as f:
         doc = json.load(f)
-    return doc.get('rows') or []
+    journal = doc.get('rows') or []
+    desk = load_window_log()
+    seen = [_norm(r.get('wrong'))[:15] for r in desk]
+    merged = list(desk)
+    for r in journal:
+        key = _norm(r.get('wrong'))[:15]
+        if key and any(key and (key in s or s in key) for s in seen if s):
+            continue
+        merged.append(r)
+    return merged
 
 
 def page_path(slug):
@@ -90,7 +145,16 @@ def rebuild_log(rows):
     h = re.sub(r'<article data-corr="[^"]*">[\s\S]*?</article>', '', h)
     gen = []
     for r in sorted(rows, key=lambda x: str(x.get('at') or ''), reverse=True):
-        tail = ('<a href="/news/%s/">صفحة الخبر</a>' % esc(r['slug'])) if r.get('slug') else ''
+        if not r.get('headline') and r.get('slug'):
+            _pp = page_path(r['slug'])
+            if os.path.exists(_pp):
+                _m = re.search(r'<h1[^>]*>([\s\S]*?)</h1>', open(_pp, encoding='utf-8').read())
+                if _m:
+                    r['headline'] = re.sub(r'<[^>]+>', '', _m.group(1)).strip()
+        if r.get('kind') == 'slug':
+            tail = ('<code>%s</code> ← <code>%s</code>' % (esc(r.get('right') or ''), esc(r.get('wrong') or '')))
+        else:
+            tail = ('<a href="/news/%s/">صفحة الخبر</a>' % esc(r['slug'])) if r.get('slug') else ''
         gen.append('<article data-corr="%s"><div class="when">%s</div><h3>%s</h3>'
                    '<p>%s</p><p class="corr-was">كان مكتوبًا: %s</p>%s</article>'
                    % (esc(r.get('id') or ''), esc(when(r.get('at')).split('،')[0]),
