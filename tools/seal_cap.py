@@ -289,7 +289,7 @@ def _frame_table(root):
         except Exception:
             continue
     tbl = {}
-    eg_ok = {'مصر', 'محافظات'}
+    eg_ok = {'مصر', 'محافظات', 'حوادث'}
     for name, val in raw.items():
         fr = val.get('frames') if isinstance(val, dict) else val
         keep = []
@@ -411,6 +411,8 @@ def wrong_photos(root, tbl=None):
     if not imgs:
         return 0
     dropped = pages = 0
+    seal_used = [0]
+    frame_used = [0]
     for base, _dirs, files in os.walk(root):
         for fn in files:
             if not fn.endswith('.html'):
@@ -424,10 +426,20 @@ def wrong_photos(root, tbl=None):
             hit = 0
             _psec = ''
             try:
-                _ms = re.search(r'href="/section/([a-z0-9\-]+)/"', t)
+                # قسم الصفحة الحقيقي: articleSection في JSON-LD (main 26/12 09:29)
+                _ms = re.search(r'"articleSection"\s*:\s*"([^"]+)"', t)
                 if _ms:
-                    _slug2ar = {v: k for k, v in SECNAME.items()}
-                    _psec = _slug2ar.get(_ms.group(1), '')
+                    _psec = _ms.group(1).strip()
+                if not _psec:
+                    _mp = re.search(r'/section/([a-z0-9\-]+)/', p.replace(os.sep, '/'))
+                    if _mp:
+                        _slug2ar = {v: k for k, v in SECNAME.items()}
+                        _psec = _slug2ar.get(_mp.group(1), '')
+                if not _psec:
+                    _mh = re.search(r'href="/section/([a-z0-9\-]+)/"', t)
+                    if _mh:
+                        _slug2ar = {v: k for k, v in SECNAME.items()}
+                        _psec = _slug2ar.get(_mh.group(1), '')
             except Exception:
                 _psec = ''
             for im in imgs:
@@ -448,6 +460,10 @@ def wrong_photos(root, tbl=None):
                             chip = _CHIPCARD.search(blk)
                             frames = _card_frames(tbl, chip.group(1) if chip else _psec)
                             repl = next((f for f in frames if f not in t), None) or SEAL
+                            if repl == SEAL:
+                                seal_used[0] += 1
+                            else:
+                                frame_used[0] += 1
                             return blk.replace(mi.group(1), repl, 1)
                         t = _ART.sub(_card, t)
                     continue
@@ -475,7 +491,7 @@ def wrong_photos(root, tbl=None):
                 except OSError:
                     pass
     if dropped:
-        sys.stderr.write('wrong-photos: %d image(s) dropped on %d page(s)\n' % (dropped, pages))
+        sys.stderr.write('wrong-photos: %d image(s) dropped on %d page(s) · card frames: %d from the section, %d the seal\n' % (dropped, pages, frame_used[0], seal_used[0]))
     return dropped
 
 
