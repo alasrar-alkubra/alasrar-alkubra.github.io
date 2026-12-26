@@ -8474,7 +8474,12 @@ def post_build_checks():
     # عدّاد الختم (main 26/12 20:09): الختم مش صورة، والنسبة دي هي المقياس الحقيقي
     # بدل نسبة «صور المصدر». بيتطبع كل بناء ولو صفر.
     try:
-        _seal_n = _seal_tot = 0
+        # main 26/12 20:34: الرقم القديم كان بيخلط الختم بالفريمات، لأن الختم نفسه
+        # مساره /assets/lib/neutral.jpg والفريمات /assets/fallback/neutral-*.jpg —
+        # الاتنين فيهم «neutral». الفصل بقى: الختم = اللوجو بالظبط، والفريمات سطر تاني،
+        # والرقم اللي بنتابعه من دلوقتي هو تنوّع الفريمات مش نسبتهم.
+        _seal_n = _lib_n = _seal_tot = 0
+        _lib_use = {}
         for _dn2 in os.listdir(nd):
             _pth = os.path.join(nd, _dn2, 'index.html')
             if not os.path.isfile(_pth):
@@ -8487,10 +8492,20 @@ def post_build_checks():
             if not _im:
                 continue
             _seal_tot += 1
-            if 'neutral' in _im[0]:
+            _i0 = str(_im[0]).split('?')[0].strip()
+            if _i0.rstrip('/').endswith('/lib/neutral.jpg'):
                 _seal_n += 1
+            elif '/assets/fallback/' in _i0:
+                _lib_n += 1
+                _ln0 = os.path.basename(_i0)
+                _lib_use[_ln0] = _lib_use.get(_ln0, 0) + 1
         print('seal as fallback: %d of %d (%.1f%%)'
               % (_seal_n, _seal_tot, 100.0 * _seal_n / max(1, _seal_tot)), file=sys.stderr)
+        print('library frame: %d of %d (%.1f%%)'
+              % (_lib_n, _seal_tot, 100.0 * _lib_n / max(1, _seal_tot)), file=sys.stderr)
+        _ltop = max(_lib_use.values()) if _lib_use else 0
+        print('library frame diversity: %d distinct, top frame used %d times (%.1f%% of library pages)'
+              % (len(_lib_use), _ltop, 100.0 * _ltop / max(1, _lib_n)), file=sys.stderr)
         # صورة واحدة على أكتر من خبر (main 26/12 20:11): الصورة اللي على خبر تاني
         # مش صورة للخبر ده. العدّاد ده بيورّي اللي دخل قبل الحارس.
         try:
