@@ -151,7 +151,10 @@ jobs:
           # وإلا الصور وملف الانتظار بيضيعوا مع التشغيلة (حصل في تشغيلة 10:42).
           # ذاكرة الطابور كمان (main 23/12 11:45): من غيرها السلَغ المنتظر بيتجاب
           # تاني كل تشغيلة، لأن وضع الطابور مش بيكتب source-photos.json لوحده.
-          git add -- assets/news assets/news-queue content/photo-queue-seen.json content/source-photos.json content/photo-sources.json content/photo-source.log content/priority-slugs.json content/pulse.log content/photo-hashes.json content/photo-eye-queue.json
+          # ملفات الطابور ممكن ما تكونش موجودة في جولة مالهاش صور — git add بيفشل عليها
+          # (تشغيلة 118 فشلت كده). بنضيفها بـ-A وبنسمح بالغياب.
+          git add -A -- assets/news assets/news-queue content/photo-queue-seen.json content/source-photos.json content/photo-sources.json content/photo-source.log content/priority-slugs.json content/pulse.log || true
+          for f in content/photo-hashes.json content/photo-eye-queue.json; do [ -f "$f" ] && git add -- "$f"; done
           if git diff --cached --quiet; then echo 'no new photos'; exit 0; fi
           git commit -m 'photos: source photos for new stories'
           for attempt in 1 2 3; do
