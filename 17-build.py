@@ -2983,18 +2983,38 @@ _HW_FRAMES = {
 HW_STATS = {}
 
 
+def _hw_patterns():
+    """أنماط النوع من content/fallback-map.json — مصدر واحد مع الحارس (main 26/12 13:56)."""
+    try:
+        _d = json.load(open(os.path.join(ROOT, 'content', 'fallback-map.json'), encoding='utf-8'))
+        _p = ((_d.get('sections') or {}).get('حوادث') or {}).get('type_patterns') or {}
+        if _p:
+            return tuple((k, str(v)) for k, v in _p.items())
+    except Exception as _exc:
+        print('hawadeth type patterns unreadable: %r' % (_exc,), file=sys.stderr)
+    return _HW_KINDS
+
+
 def hw_kind(it):
     """نوع الحادث من العنوان والملخص. فاضي = النوع مش معروف."""
     _t = str((it or {}).get('headline') or '') + ' ' + str((it or {}).get('standfirst') or '')
-    for _k, _p in _HW_KINDS:
+    for _k, _p in _hw_patterns():
         if re.search(_p, _t):
             return _k
     return ''
 
 
 def hw_frames(it):
-    """فرامات نوع الحادث. () = النوع مالوش فريم مطابق، فالكارت يبقى بلا صورة."""
-    return _HW_FRAMES.get(hw_kind(it), ())
+    """فرامات نوع الحادث من نفس الملف. () = النوع مالوش فريم مطابق، فالكارت بلا صورة."""
+    _k = hw_kind(it)
+    try:
+        _d = json.load(open(os.path.join(ROOT, 'content', 'fallback-map.json'), encoding='utf-8'))
+        _g = ((_d.get('sections') or {}).get('حوادث') or {}).get('type_frames') or {}
+        if _g:
+            return tuple(str(x) for x in (_g.get(_k) or ()))
+    except Exception:
+        pass
+    return _HW_FRAMES.get(_k, ())
 
 
 def fb_map_pick(it, used):
