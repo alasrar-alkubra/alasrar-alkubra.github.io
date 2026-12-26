@@ -6320,7 +6320,41 @@ def main():
             _p = 3 if _sec in ('akhbar', 'misr') else 4
         _t = it['dt'].timestamp() if isinstance(it.get('dt'), datetime.datetime) else 0
         return (_p, -_t)
-    most = sorted(_sel, key=_rank)[:6]
+
+    def _bucket(it):
+        """نوع المختار مش قسمه (main 26/12 17:50): الصندوق لازم يعكس تركيبة الموقع،
+        والترتيب الأولوي كان بيملا الخمسة رياضة لأن رياضة عندها مادة كتير."""
+        _sec = str(it.get('section') or '')
+        if _sec == 'riyada':
+            return 'sport'
+        if _sec == 'fan':
+            return 'fan'
+        if _svc(it):
+            return 'svc'
+        if _sec in ('akhbar', 'misr', 'alami', 'arabi', 'siyasa', 'iqtisad'):
+            return 'news'
+        return 'other'
+
+    # توزيع مش أولوية (main 26/12 17:50): جولة أولى واحد من كل نوع، وجولة تانية
+    # تكمّل بسقف ٢ لكل نوع. النتيجة: ٢ رياضة بالكتير، ومعاها فن وخدمي وخبر لو موجودين.
+    _cand_ed = sorted(_sel, key=_rank)
+    most = []
+    _bcnt = {}
+    for _pass in (1, 2):
+        for _it in _cand_ed:
+            if len(most) >= 5:
+                break
+            if _it in most:
+                continue
+            _b = _bucket(_it)
+            if _bcnt.get(_b, 0) >= 2:
+                continue
+            if _pass == 1 and _bcnt.get(_b, 0) >= 1:
+                continue
+            most.append(_it)
+            _bcnt[_b] = _bcnt.get(_b, 0) + 1
+        if len(most) >= 5:
+            break
     # عدّاد حقيقي = الاسم الحقيقي (main 26/12 16:42). الأرقام ما بتتعرضش على الواجهة:
     # الترتيب لوحده كفاية، ورقم صغير جنب عنوان بيضعّف الصفحة.
     try:
