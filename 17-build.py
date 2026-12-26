@@ -1921,8 +1921,9 @@ def _merge_edition_parts(raw):
                 _curB[_k2] = _rowB.get(_k2)
         _curB['_pgen'] = _gB
         _n_body_fixed += 1
-    if _n_body_fixed:
-        print('edition body from newest row (any age): %d slug(s)' % _n_body_fixed, file=sys.stderr)
+    # الحارس بيطبع سطره في كل بناء ولو الرقم صفر (main 26/12 20:05): حارس بيختفي
+    # لما كل حاجة تمام مش ممكن تفرّق بينه وبين حارس اتكسر. صفر معلومة، والغياب مش معلومة.
+    print('edition body from newest row (any age): %d slug(s)' % _n_body_fixed, file=sys.stderr)
     raw['entries'] = list(base.values())
     raw['generated_at'] = newest
     raw['parts'] = parts
