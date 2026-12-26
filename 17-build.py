@@ -191,13 +191,9 @@ FEEDS = [
     (GN % 'alaraby.co.uk', 'العربي الجديد'),
     ('https://www.almodon.com/rss', 'المدن'),
     ('https://www.noonpost.com/rss', 'نون بوست'),
-    (GN % 'alarabiya.net', 'العربية'),
     ('https://www.independentarabia.com/rss.xml', 'اندبندنت عربية'),
-    (GN % 'shorouknews.com', 'الشروق'),
     ('https://www.masrawy.com/rss/feed/25/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1', 'مصراوي'),
     (GN % 'youm7.com', 'اليوم السابع'),
-    (GN % 'al-sharq.com', 'الشرق'),
-    (GN % 'aleqt.com', 'الاقتصادية'),
     ('https://www.elbalad.news/rss.aspx', 'صدى البلد'),
     ('https://www.cairo24.com/rss.aspx', 'القاهرة ٢٤'),
 ]
@@ -343,7 +339,7 @@ PER_FEED_CAP = 40
 # كل المصادر تُقرأ في كل تشغيل، بالتوازي، بمهلة قصيرة ثابتة لكل مصدر (main 18 Dec 19:59).
 # لا مصدر يُتخطى لأن غيره كان بطيئًا؛ المصدر البطيء يُقطع عند مهلته ولا يعطّل الباقي.
 FEED_TIMEOUT = 10
-FEED_WORKERS = 12
+FEED_WORKERS = 3
 # ميزانية معالجة الصفوف بعد وصولها (ليست ميزانية جلب): لا تُستخدم لتخطي مصدر.
 WIRE_BUDGET = 900
 FEED_FAILURES = {}
@@ -532,8 +528,9 @@ def _fetch_feed(url):
         except Exception as exc:
             last = str(exc)
             print('feed failed', url, exc, file=sys.stderr)
-            if attempt == 1 and '429' in last:
-                time.sleep(3)
+            if attempt == 1 and ('429' in last or '503' in last):
+                # 503 على ٩ مصادر في دورة واحدة = حجب/تحديد معدل مش عطل (main 26/12 11:24)
+                time.sleep(30 if '503' in last else 3)
                 continue
             break
     return (None, last or 'failed')
@@ -5237,7 +5234,7 @@ def main():
         _prev_items = int(_prev_state.get('items') or 0)
     except Exception:
         _prev_items = 0
-    if _prev_items and SKIPPED_FEEDS and len(items) < 0.7 * _prev_items:
+    if _prev_items and SKIPPED_FEEDS and len(items) < _prev_items:
         print('WIRE GUARD: sweep returned %d items against %d live (%s) - keeping the saved wire and rebuilding from it'
               % (len(items), _prev_items, ', '.join(SKIPPED_FEEDS) or 'no skip list'), file=sys.stderr)
         WIRE_FALLBACK.append(True)
