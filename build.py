@@ -1662,6 +1662,13 @@ try:
     _hp10 = _os.path.join('docs', 'index.html')
     _now10 = open(_hp10, encoding='utf-8').read()
     _b10 = len(_rg10.findall(r'class="f2-card', _now10))
+    # main 26/12 12:06: سطر واحد بعدد الصفوف الداخلة للرئيسية والخارجة منها
+    _rep10 = {}
+    try:
+        _rep10 = __import__('json').load(open(_os.path.join('docs', 'edition-report.json'), encoding='utf-8'))
+    except Exception:
+        _rep10 = {}
+    _after10 = _b10
     if _b10 < 60:
         _old10 = ''
         try:
@@ -1672,6 +1679,7 @@ try:
         _ob10 = len(_rg10.findall(r'class="f2-card', _old10)) if _old10 else 0
         if _ob10 >= 60:
             open(_hp10, 'w', encoding='utf-8').write(_old10)
+            _after10 = _ob10
             _sys9.stderr.write('home guard: built home had %d block(s) — kept the last published home (%d)\n'
                                % (_b10, _ob10))
         else:
@@ -1679,5 +1687,8 @@ try:
                                % (_b10,))
     else:
         _sys9.stderr.write('home guard: %d block(s) on the home page\n' % (_b10,))
+    _sys9.stderr.write('home rows: wire items=%d, edition rows=%d, applied=%d -> blocks before=%d, after=%d\n'
+                       % (int(_rep10.get('items') or 0), int(_rep10.get('rows') or 0),
+                          int(_rep10.get('applied') or 0), _b10, _after10))
 except Exception as _e10:
     _sys9.stderr.write('home guard skipped: %r\n' % (_e10,))
