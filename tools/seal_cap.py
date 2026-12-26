@@ -479,6 +479,46 @@ def wrong_photos(root, tbl=None):
     return dropped
 
 
+def mounir_swap(root):
+    """main 26/12 08:40: صورة واحدة مؤكدة لكل صفحات منير — حمامات ٢٠١٧ (Issam Barhoumi, CC BY-SA 3.0)."""
+    ham = '/assets/news/rhyl-mhmd-mnyr-wzara-althqafa-tna-alkynj-bad-msyra-ghyrt-alaghnya-almsrya.jpg'
+    cred = 'الصورة: <a href="https://commons.wikimedia.org/wiki/File:Mohamed_Mounir_in_Hammamet_2017.jpg" rel="noopener">Issam Barhoumi</a> / ويكيميديا كومنز — <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>'
+    old_imgs = ('/assets/news/mounir-2-euku.jpg', '/assets/news/mounir-3-euku.jpg')
+    seen = changed = cards = creds = 0
+    for base, _dirs, files in os.walk(root):
+        for fn in files:
+            if not fn.endswith('.html'):
+                continue
+            p = os.path.join(base, fn)
+            try:
+                t = open(p, encoding='utf-8').read()
+            except OSError:
+                continue
+            if not any(o in t for o in old_imgs):
+                continue
+            seen += 1
+            orig = t
+            for o in old_imgs:
+                n = t.count(o)
+                if n:
+                    cards += n
+                    t = t.replace(o, ham)
+            t2 = re.sub(r'<span class="pimg-cap">[^<]*Euku[^<]*</span>',
+                        '<span class="pimg-cap">' + cred + '</span>', t)
+            t2 = re.sub(r'<span class="pimg-cap">[^<]*Issam Barhoumi[^<]*</span>',
+                        '<span class="pimg-cap">' + cred + '</span>', t2)
+            if t2 != t:
+                creds += t.count('Euku')
+                t = t2
+            if t != orig:
+                changed += 1
+                with open(p, 'w', encoding='utf-8') as fh:
+                    fh.write(t)
+    print('mounir swap: %d page(s) had the two images, %d card(s) swapped to Hammamet, %d credit line(s) fixed, %d page(s) written'
+          % (seen, cards, creds, changed))
+    return changed
+
+
 def image_credits(root):
     """main 26/12 08:28: صورة برخصة بتلزم نسبة لازم يبان سطرها على الصفحة."""
     fp = 'content/image-credits.json'
@@ -614,6 +654,7 @@ def main(root):
         sys.stderr.write('image dedupe failed: %r\n' % (exc,))
     try:
         wrong_photos(root, _frame_table(root))
+        mounir_swap(root)
     except Exception as exc:  # pragma: no cover
         sys.stderr.write('wrong-photos failed: %r\n' % (exc,))
     try:
