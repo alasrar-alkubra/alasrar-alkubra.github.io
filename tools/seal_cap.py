@@ -25,6 +25,39 @@ def _load_cap():
 
 
 SEAL = '/assets/lib/neutral.jpg'
+_FB_REF = re.compile(r'/assets/fallback/([A-Za-z0-9._\-]+\.(?:jpe?g|png|webp))')
+
+_EG_WORDS = ('eg-', 'egypt', 'cairo', 'alexandria', 'giza', 'nile')
+
+
+def frame_is_eg_name(name):
+    """الفريم مصري؟ بالاسم مش بالبادئة بس (main 26/12 14:45)."""
+    n = str(name or '').lower()
+    return any(w in n for w in _EG_WORDS)
+
+
+def _fb_resolve(root, name):
+    """المسار الموجود فعلاً للفريم: neutral-X.jpg وإلا X.jpg وإلا None (main 26/12 14:45).
+
+    مكتبة الفريمات فيها ملفات بالبادئة وأخرى من غيرها، فأي مسار مش موجود على القرص
+    ممنوع يتكتب في صفحة — التخطّي أرحم من 404.
+    """
+    name = os.path.basename(str(name or '').strip())
+    if not name:
+        return None
+    base = os.path.join(os.path.abspath(root), 'assets', 'fallback')
+    stem, ext = os.path.splitext(name)
+    if not ext:
+        ext = '.jpg'
+    cands = [stem + ext]
+    if stem.startswith('neutral-'):
+        cands.append(stem[len('neutral-'):] + ext)
+    else:
+        cands.append('neutral-' + stem + ext)
+    for c in cands:
+        if os.path.exists(os.path.join(base, c)):
+            return '/assets/fallback/' + c
+    return None
 _CAP_RE = re.compile(r'<span class="(pimg-cap|f2-cap)">([^<]*)</span>')
 _CARD_RE = re.compile(r'<span class="(?:f2-card-m|pimg[^"]*)">(?:(?!</span>)[\s\S])*?</span>'
                       r'(<span class="(?:pimg-cap|f2-cap)">[^<]*</span>)?')
@@ -196,6 +229,25 @@ def _to_typo(blk, chip):
     return _CAP.sub('', blk)
 
 
+def _to_typo_src(blk, chip, src):
+    """كارت تايبوجرافي للصورة المحددة بس (مش أول صورة في الكارت — ممكن تكون صورة مصدر)."""
+    name = str(chip or '').strip() or 'أخبار'
+    slug = _SLUG_OF.get(name, 'akhbar')
+    m = re.search(r'<img[^>]+src="%s"[^>]*>' % re.escape(str(src)), blk)
+    if not m:
+        return blk
+    if 'f2-card-m' in blk:
+        inner = '<span class="f2-typo" data-sec="%s"><b>%s</b></span>' % (slug, name)
+        return _CAP.sub('', blk.replace(m.group(0), inner, 1))
+    h3 = re.search(r'<h[23][^>]*>(.*?)</h[23]>', blk, re.S)
+    words = ' '.join(re.sub(r'<[^>]+>', '', h3.group(1)).split()[:3]) if h3 else ''
+    inner = ('<span class="pimg-c"><span class="pimg-c-s">%s</span>'
+             '<span class="pimg-c-h">%s</span></span>' % (name, words))
+    blk = blk.replace(m.group(0), inner, 1)
+    blk = re.sub(r'<span class="(pimg[^"]*)">', r'<span class="\1 pimg--none">', blk, count=1)
+    return _CAP.sub('', blk)
+
+
 _NEAR = re.compile(r'href="/section/([a-z0-9\-]+)/"[^>]*>([^<]{2,20})<')
 
 _EXAMINED = [0]
@@ -296,11 +348,9 @@ def _frame_table(root):
         for f in (fr or []):
             f = str(f)
             # فريم مصري ممنوع على قسم مش مصري (نفس قاعدة الحارس)
-            if f.startswith('eg-') and str(name) not in eg_ok:
+            if frame_is_eg_name(f) and str(name) not in eg_ok:
                 continue
-            fn = 'neutral-%s.jpg' % f
-            if (os.path.exists(os.path.join(root, 'assets', 'fallback', fn)) or
-                    os.path.exists(os.path.join(os.path.dirname(root), 'assets', 'fallback', fn))):
+            if _fb_resolve(root, f) or _fb_resolve(os.path.dirname(root), f):
                 keep.append(f)
         tbl[str(name)] = keep
     return tbl
@@ -638,7 +688,7 @@ def _frame_key(name):
     return n.rsplit('.', 1)[0]
 
 
-def _fix_block(b, root, groups, pats, credits, stat):
+def _fix_block(b, root, groups, pats, credits, stat, used=None, psec=''):
     # لازم src نفسه يكون الفريم: البحث الحر كان بيمسك onerror بتاع صورة مصدر
     # فيمسح كريدت صحيح (main 26/12 13:56 — خط أحمر على الكريدت).
     im = re.search(r'<img[^>]+src="/assets/fallback/([A-Za-z0-9_.\-]+\.(?:jpg|jpeg|png|webp))"', b)
@@ -679,11 +729,31 @@ def _fix_block(b, root, groups, pats, credits, stat):
     allowed = [re.sub(r'\.(?:jpg|jpeg|png|webp)$', '', str(x)) for x in groups[kind]]
     if key in allowed:
         return b
-    pick = next((a for a in allowed
-                 if os.path.exists(os.path.join(root, 'assets', 'fallback', 'neutral-%s.jpg' % a))), '')
+    # الفريم البديل لازم: (١) موجود على القرص، (٢) مش مستعمل على نفس الصفحة
+    # (وإلا التبديل بيعمل صورة مكررة — main 26/12 14:45)، (٣) مش مصري على خبر مش مصري.
+    _chip = _CHIPCARD.search(b)
+    _cname = _CHIP_ALIAS.get(str(_chip.group(1)).strip(), str(_chip.group(1)).strip()) if _chip else ''
+    _eg_ok = (psec in _EG_SECTIONS) or (_cname in _EG_SECTIONS) or bool(_EG_TEXT.search(txt))
+
+    def _ok(a):
+        pth = _fb_resolve(root, a)
+        if not pth:
+            return ''
+        if used is not None and pth in used:
+            return ''
+        if frame_is_eg_name(a) and not _eg_ok:
+            return ''
+        return pth
+
+    pick = next((a for a in allowed if _ok(a)), '')
     if not pick:
         return b
-    b = b.replace(name, 'neutral-%s.jpg' % pick, 1)
+    _pfile = os.path.basename(_fb_resolve(root, pick) or '')
+    if not _pfile:
+        return b
+    b = b.replace(name, _pfile, 1)
+    if used is not None:
+        used.add('/assets/fallback/' + _pfile)
     stat['retyped'] += 1
     want2 = credits.get(pick) or 'صورة تعبيرية'
     cap2 = _HW_CAP.search(b)
@@ -710,10 +780,13 @@ def frame_type_credit(root):
             blocks = re.findall(r'(?s)<article\b.*?</article>', t)
             if not blocks:
                 continue
+            _rel = os.path.relpath(base, root).split(os.sep)
+            _psec = SECNAME.get(_rel[1], '') if _rel and _rel[0] == 'section' and len(_rel) > 1 else ''
+            used = set(re.findall(r'src="(/assets/fallback/[^"]+)"', t))
             changed = False
             for b in blocks:
                 scanned += 1
-                nb = _fix_block(b, root, groups, pats, credits, stat)
+                nb = _fix_block(b, root, groups, pats, credits, stat, used, _psec)
                 if nb != b:
                     # نفس الكارت بيتكرر في الصفحة (هيرو + كارت): التبديل لكلهم
                     t = t.replace(b, nb)
@@ -749,6 +822,213 @@ def frame_type_credit(root):
     sys.stderr.write('frame type/credit: %d card(s) scanned, %d credit fixed, %d re-typed, %d still wrong\n'
                      % (scanned, stat['credit'], stat['retyped'], bad))
     return bad
+
+
+_EG_TEXT = re.compile(r'مصر|المصرية|القاهرة|الإسكندرية|الاسكندرية|الجيزة|سوهاج|الدقهلية|الشرقية|'
+                      r'أسيوط|اسيوط|المنيا|بني سويف|الفيوم|كفر الشيخ|الغربية|المنوفية|البحيرة|دمياط|'
+                      r'بورسعيد|الإسماعيلية|السويس|سيناء|الأقصر|قنا|أسوان|البحر الأحمر|الوادي الجديد|'
+                      r'مطروح|حلوان|العاصمة الإدارية|طنطا|الزقازيق|شبين|بنها|ملوي|دمنهور')
+_EG_SECTIONS = ('مصر', 'حوادث', 'محافظات')
+
+
+def frame_final_pass(root, tbl):
+    """آخر كلمة على مسارات الفريمات (main 26/12 14:45).
+
+    - مفيش مسار /assets/fallback/ مش موجود على القرص: يتغيّر لفريم من جدول القسم،
+      وإلا الختم في حدود سقفه، وإلا الكارت يبقى تايبوجرافي (نص) — مش صورة مكسورة.
+    - مفيش نفس الصورة على كارتين في نفس الصفحة.
+    - فريم مصري على خبر مش مصري: يتغيّر لفريم غير مصري من جدول القسم.
+    - أي onerror على مسار ميت: يتشال ويخفي الصورة بدل ما يحمّل رابط مكسور.
+    """
+    root = os.path.abspath(root)
+    pages = fixed = 0
+    for base, _d, files in os.walk(root):
+        for fn in files:
+            if not fn.endswith('.html'):
+                continue
+            p = os.path.join(base, fn)
+            try:
+                t = open(p, encoding='utf-8').read()
+            except OSError:
+                continue
+            if '/assets/fallback/' not in t:
+                continue
+            pages += 1
+            rel = os.path.relpath(base, root).split(os.sep)
+            psec = SECNAME.get(rel[1], '') if rel and rel[0] == 'section' and len(rel) > 1 else ''
+            pframes = [x for x in (_fb_resolve(root, f) for f in (tbl.get(psec) or [])) if x]
+            arts = list(_ART.finditer(t))
+            spans = [(a.start(), a.end()) for a in arts]
+            used = set()
+            # كل فريم موجود على الصفحة أصلًا: البديل لازم يكون برّه المجموعة دي كمان،
+            # وإلا التبديل بيعمل مكرر جديد مع كارت لسه ما اتقراش.
+            page_frames = set(re.findall(r'src="(/assets/fallback/[^"]+)"', t))
+            box = [0]
+            seals = len(re.findall(r'src="/assets/lib/neutral\.jpg"', t))
+            allowed = max(1, len(arts) // 8)
+            if not psec:
+                allowed = min(allowed, 2)
+            slots = [max(0, allowed - seals)]
+
+            def _eg_bad(src, pos, blk):
+                if not frame_is_eg_name(os.path.basename(src)):
+                    return False
+                if psec in _EG_SECTIONS:
+                    return False
+                chip = _CHIPCARD.search(blk) if blk else None
+                if chip and _CHIP_ALIAS.get(chip.group(1).strip(), chip.group(1).strip()) in _EG_SECTIONS:
+                    return False
+                txt = re.sub(r'<[^>]+>', ' ', blk) if blk else re.sub(
+                    r'<[^>]+>', ' ', t[max(0, pos - 420):pos + 120])
+                return not _EG_TEXT.search(txt)
+
+            def _replace(src, pos, blk):
+                chip = _CHIPCARD.search(blk) if blk else None
+                cname = chip.group(1) if chip else ''
+                if not cname:
+                    _ms = [x for x in _NEAR.finditer(t[:pos])]
+                    if _ms:
+                        cname = _ms[-1].group(2)
+                key = _CHIP_ALIAS.get(str(cname).strip(), str(cname).strip())
+                fr = [x for x in (_fb_resolve(root, f) for f in (tbl.get(key) or [])) if x]
+                if not fr:
+                    fr = list(pframes)
+                if _eg_bad(src, pos, blk):
+                    fr = [f for f in fr if not frame_is_eg_name(os.path.basename(f))] or fr
+                repl = next((f for f in fr if f not in used and f not in page_frames), None)
+                if repl is None and slots[0] > 0:
+                    repl = SEAL
+                    slots[0] -= 1
+                if repl is not None:
+                    used.add(repl)
+                    page_frames.add(repl)
+                return repl, cname
+
+            edits = []
+            for a in arts:
+                blk = a.group(0)
+                nb = blk
+                for mm in re.finditer(r'<img[^>]+src="(/assets/fallback/[^"]+)"[^>]*>', blk):
+                    src = mm.group(1)
+                    exists = os.path.exists(os.path.join(root, src.lstrip('/')))
+                    if exists and not _eg_bad(src, a.start() + mm.start(), blk) and src not in used:
+                        used.add(src)
+                        continue
+                    repl, cname = _replace(src, a.start() + mm.start(), blk)
+                    box[0] += 1
+                    if repl is None:
+                        nb = _to_typo_src(nb, cname, src)
+                        break
+                    nb = nb.replace(src, repl, 1)
+                if nb != blk:
+                    edits.append((a.start(), a.end(), nb))
+
+            for m in _IMG_TAG.finditer(t):
+                if any(st <= m.start() < en for st, en in spans):
+                    continue
+                mm = re.search(r'src="(/assets/fallback/[^"]+)"', m.group(0))
+                if not mm:
+                    continue
+                src = mm.group(1)
+                exists = os.path.exists(os.path.join(root, src.lstrip('/')))
+                if exists and not _eg_bad(src, m.start(), '') and src not in used:
+                    used.add(src)
+                    continue
+                repl, _c = _replace(src, m.start(), '')
+                box[0] += 1
+                edits.append((m.start(), m.end(), m.group(0).replace(src, repl, 1) if repl else ''))
+
+            t2 = t
+            for st, en, new in reversed(edits):
+                t2 = t2[:st] + new + t2[en:]
+
+            def _oe(m):
+                u = m.group(1)
+                if u.startswith('/assets/fallback/') and not os.path.exists(os.path.join(root, u.lstrip('/'))):
+                    box[0] += 1
+                    return "onerror=\"this.style.display='none'\""
+                return m.group(0)
+            t2 = re.sub(r"onerror=\"this\.onerror=null;this\.src='([^']*)'\"", _oe, t2)
+            # صورة اتشالت: مفيش span فاضي ولا كابشن معلّق
+            t2 = re.sub(r'<span class="(?:f2-card-m|pimg[^"]*)"></span>', '', t2)
+            if t2 != t:
+                try:
+                    open(p, 'w', encoding='utf-8').write(t2)
+                    fixed += box[0]
+                except OSError:
+                    pass
+    sys.stderr.write('frame final pass: %d page(s) scanned, %d card(s) fixed\n' % (pages, fixed))
+    return fixed
+
+
+def frame_alt_pass(root):
+    """alt أي فريم «صورة تعبيرية» — على كل صفحة، مش على الكروت بس (main 26/12 14:07).
+
+    الفريم اللي alt بتاعه «شعار الأسرار» أو عنوان خبر كذب على القارئ وعلى screen reader
+    وعلى بحث الصور — وصفحات الخبر المنشورة مش بتتبني تاني، فالتمريرة دي هي اللي بتصلها.
+    """
+    root = os.path.abspath(root)
+    n = 0
+    for base, _d, files in os.walk(root):
+        for fn in files:
+            if not fn.endswith('.html'):
+                continue
+            p = os.path.join(base, fn)
+            try:
+                t = open(p, encoding='utf-8').read()
+            except OSError:
+                continue
+            if '/assets/fallback/' not in t:
+                continue
+
+            def _a(m):
+                tag = m.group(0)
+                if re.search(r'\balt="صورة تعبيرية"', tag):
+                    return tag
+                if re.search(r'\balt="', tag):
+                    return re.sub(r'\balt="[^"]*"', 'alt="صورة تعبيرية"', tag, count=1)
+                if tag.endswith('/>'):
+                    return tag[:-2] + ' alt="صورة تعبيرية"/>'
+                return tag[:-1] + ' alt="صورة تعبيرية">'
+            t2 = re.sub(r'<img[^>]+src="/assets/fallback/[^"]+"[^>]*>', _a, t)
+            if t2 != t:
+                n += 1
+                try:
+                    open(p, 'w', encoding='utf-8').write(t2)
+                except OSError:
+                    pass
+    sys.stderr.write('frame alt pass: %d page(s) fixed\n' % n)
+    return n
+
+
+def frame_path_guard(root):
+    """مفيش بناء ينجح وفيه صورة مكسورة (main 26/12 14:45): أي مسار /assets/fallback/
+    في docs مش موجود على القرص = فشل بكود ٤."""
+    root = os.path.abspath(root)
+    missing = {}
+    pages = 0
+    for base, _d, files in os.walk(root):
+        for fn in files:
+            if not fn.endswith('.html'):
+                continue
+            p = os.path.join(base, fn)
+            try:
+                t = open(p, encoding='utf-8').read()
+            except OSError:
+                continue
+            pages += 1
+            for ref in set(_FB_REF.findall(t)):
+                if not os.path.exists(os.path.join(root, 'assets', 'fallback', ref)):
+                    missing.setdefault(ref, p)
+    sys.stderr.write('frame path guard: %d page(s) scanned, %d missing frame file(s)\n'
+                     % (pages, len(missing)))
+    for ref, p in list(missing.items())[:10]:
+        sys.stderr.write('frame path guard: MISSING %s (first page %s)\n' % (ref, p))
+    if missing:
+        sys.stderr.write('frame path guard: FAILED - a card would show a broken image\n')
+        return 4
+    sys.stderr.write('frame path guard: ok\n')
+    return 0
 
 
 def main(root):
@@ -847,6 +1127,11 @@ def main(root):
         alt_digits(root)
     except Exception as exc:  # pragma: no cover
         sys.stderr.write('alt digits failed: %r\n' % (exc,))
+    # مسارات الفريمات: مفيش مسار ميت ولا صورة مكررة على نفس الصفحة (main 26/12 14:45)
+    try:
+        frame_final_pass(root, _frame_table(root))
+    except Exception as exc:  # pragma: no cover
+        sys.stderr.write('frame final pass failed: %r\n' % (exc,))
     # آخر تمريرة: الكريدت والنوع على الكروت اللي فيها فريم (main 26/12 13:56)
     try:
         _bad = frame_type_credit(root)
@@ -856,6 +1141,15 @@ def main(root):
     if _bad:
         sys.stderr.write('frame type/credit: FAILED - %d card(s) carry a credit that is not the image owner\n' % _bad)
         return 4
+    # alt الفريم على كل صفحة منشورة، مش على الكروت بس (main 26/12 14:07)
+    try:
+        frame_alt_pass(root)
+    except Exception as exc:  # pragma: no cover
+        sys.stderr.write('frame alt pass failed: %r\n' % (exc,))
+    # البوابة الأخيرة: صورة مكسورة = بناء فاشل، مهما كان السبب (main 26/12 14:45)
+    _gp = frame_path_guard(root)
+    if _gp:
+        return _gp
     return 0
 
 
