@@ -1495,7 +1495,9 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
     # على الهاتف يُخفى العمود الجانبي، فتصل المادة إلى نهايتها بلا شيء يقرأه القارئ بعده.
     # هنا «الأكثر قراءة» ومدخل القسم، وهما مخفيان على الشاشة العريضة حيث العمود قائم.
     if most:
-        out.append('<section class="pmob"><h2>مختارات المحرر</h2><ol class="pmob-l">'
+        # العنوان يتبع المصدر زي باقي الصندوق (main 26/12 18:08): كان مثبّت على
+        # «مختارات المحرر» حتى لما القايمة تبقى من العدّاد.
+        out.append('<section class="pmob"><h2>%s</h2><ol class="pmob-l">' % MOST_TITLE
                    + ''.join('<li><a href="/news/%s/">%s</a></li>' % (i['slug'], e(i['headline']))
                              for i in most[:5]) + '</ol></section>')
     out.append('<a class="pmore pmore--sec" href="/section/%s/"><span>المزيد من قسم %s</span></a>'

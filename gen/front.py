@@ -565,9 +565,15 @@ def build(now):
         main_col.append(_section(slug, title, picked, used))
     if main_col:
         if most:
+            # الترقيم مربوط بمصدر القايمة مش بالصندوق (main 26/12 18:08): رقم في
+            # «الأكثر قراءة» = ترتيب زيارات ومفهوم؛ رقم في «مختارات المحرر» = بلا معنى
+            # وبيوحي بترتيب أهمية إحنا مش بنقوله. فالاحتياطي بلا أرقام.
+            _ord = (_R.MOST_TITLE == 'الأكثر قراءة')
             side.append('<div class="f2-side-c"><h2>%s</h2><ol class="f2-most">' % _R.MOST_TITLE
-                        + ''.join('<li><a href="/news/%s/"><b>%s</b><span>%s</span></a></li>'
-                                  % (i['slug'], _R.ar(n + 1), _R.e(i['headline']))
+                        + ''.join('<li><a href="/news/%s/">%s<span>%s</span></a></li>'
+                                  % (i['slug'],
+                                     ('<b>%s</b>' % _R.ar(n + 1)) if _ord else '',
+                                     _R.e(i['headline']))
                                   for n, i in enumerate(most[:6])) + '</ol></div>')
         # main 26/12 04:57: «حصاد اللحظة» بلوك ثابت بطبيعته وبيعرض أخبار أقدم من ٢٤ ساعة
         # على الرئيسية — اتشال خلاص.
