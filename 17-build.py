@@ -4859,7 +4859,12 @@ def apply_editorial(items, older):
             # وقت تحديث موثّق من المحرر: يُنقل كما هو، ولا يُستنتج ولا يُصحّح هنا.
             _upd = str(e.get('updated_at') or '').strip()
             if _upd:
-                it['updated_at'] = _upd
+                # الأحدث قيمة مش آخر صف اتطبّق (main 26/12 17:21): نفس السلَغ بيجي في
+                # أكتر من ملف طبعة وترتيب التطبيق مش مضمون، فصفّ أقدم كان بيغطي على
+                # الأحدث و«آخر تحديث» يختفي من الصفحة. الأحدث هو اللي يكسب دايمًا.
+                _cur = str(it.get('updated_at') or '').strip()
+                if not _cur or _iso_later(_upd, _cur):
+                    it['updated_at'] = _upd
             if str(e.get('position') or '').strip() == 'second':
                 SECOND_SLOT.add(slug)
             _lab = str(e.get('label') or '').strip()
@@ -4964,6 +4969,17 @@ def _load_modified():
 
 def _modified_at(slug):
     return str((_load_modified().get(slug) or {}).get('at') or '') or None
+
+
+def _iso_later(a, b):
+    """True لو a أحدث من b. مقارنة تاريخ حقيقية مش نصية (المناطق الزمنية بتختلف)،
+    ولو الاتنين مش قابلين للقراءة نرجع للمقارنة النصية بدل ما نرمي استثناء."""
+    try:
+        _a = datetime.datetime.fromisoformat(str(a).replace('Z', '+00:00'))
+        _b = datetime.datetime.fromisoformat(str(b).replace('Z', '+00:00'))
+        return _a > _b
+    except Exception:
+        return str(a) > str(b)
 
 
 def _pub_mod(it):
@@ -8295,6 +8311,50 @@ def post_build_checks():
                 continue
             _fact = re.sub(r'\s+', ' ', str(u.get('new_fact') or ''))[:90]
             upd.append((s, os.path.basename(f), age, _fact))
+    # updated_at مكتوب في ملف طبعة ومالوش أثر على الصفحة (main 26/12 17:21):
+    # ده كان بيحصل لما صفّ أقدم يغطي على الأحدث في الدمج، والصفحة تفضل بتاريخ قديم.
+    _uval = {}
+    for f in files:
+        try:
+            d = json.load(open(f, encoding='utf-8'))
+        except Exception:
+            continue
+        rows = []
+        if isinstance(d, dict):
+            for k in ('entries', 'rows', 'items', 'parts'):
+                v = d.get(k)
+                if isinstance(v, list):
+                    for x in v:
+                        if isinstance(x, dict) and isinstance(x.get('entries'), list):
+                            rows += [r for r in x['entries'] if isinstance(r, dict)]
+                        elif isinstance(x, dict):
+                            rows.append(x)
+        elif isinstance(d, list):
+            rows = [r for r in d if isinstance(r, dict)]
+        for r in rows:
+            s = str(r.get('slug') or '').strip()
+            u = str(r.get('updated_at') or '').strip()
+            if not s or not u:
+                continue
+            if s not in _uval or _iso_later(u, _uval[s][0]):
+                _uval[s] = (u, os.path.basename(f))
+    _bad_upd = []
+    for s, (u, fn) in _uval.items():
+        if s in UNPUBLISH:
+            continue
+        try:
+            _h = open(os.path.join(nd, s, 'index.html'), encoding='utf-8').read()
+        except OSError:
+            continue
+        _m = re.search(r'"dateModified"\s*:\s*"([^"]+)"', _h)
+        if not _m:
+            _bad_upd.append((s, fn, u, 'no dateModified'))
+            continue
+        if _iso_later(u, _m.group(1)):
+            _bad_upd.append((s, fn, u, _m.group(1)))
+    print('update not shown: %d page(s) older than their updated_at' % len(_bad_upd), file=sys.stderr)
+    for s, fn, u, got in _bad_upd[:40]:
+        print('update not shown: %s (%s, file %s vs page %s)' % (s, fn, u, got), file=sys.stderr)
     print('update not applied: %d stale desk update(s)' % len(upd), file=sys.stderr)
     for s, f, age, fact in upd[:40]:
         print('update not applied: %s (%s, %.1fh) - %s' % (s, f, age, fact), file=sys.stderr)
