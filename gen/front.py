@@ -74,6 +74,49 @@ def _report_front_photos():
         pass
 
 
+_GRAPHIC_CACHE = {}
+
+
+def _is_graphic(src):
+    """main 26/12 04:57: صورة المصدر اللي أصلها جرافيك/رسمة مش صورة حقيقية.
+
+    «أشرف» بيرفض الرسمة على الكارت زي ما بيرفض الفريم المصري على خبر أجنبي.
+    القايمة في content/graphic-photos.json بأسماء الملفات.
+    """
+    if 'v' not in _GRAPHIC_CACHE:
+        _files = set()
+        try:
+            _root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+            with open(os.path.join(_root, 'content', 'graphic-photos.json'), encoding='utf-8') as _fh:
+                _files = set(str(x) for x in (json.load(_fh).get('files') or []))
+        except Exception:
+            _files = set()
+        _GRAPHIC_CACHE['v'] = _files
+    return str(src or '').rsplit('/', 1)[-1] in _GRAPHIC_CACHE['v']
+
+
+def _fresh(items, now, hours=24):
+    """main 26/12 04:57: أي بلوك على الرئيسية بيعرض «أحدث» لازم يبقى من آخر ٢٤ ساعة.
+
+    خبر من ٢١ ديسمبر في بلوك «أحدث الأخبار» يوم ٢٦ بيضلّل القارئ. اللي أقدم من ٢٤
+    ساعة بيتشال من البلوك، ولو البلوك فضل فاضي بيتشال خالص.
+    """
+    out = []
+    for i in items or []:
+        if not isinstance(i, dict):
+            continue
+        dt = i.get('dt')
+        if dt is None or now is None:
+            continue
+        try:
+            age_h = (now - dt).total_seconds() / 3600.0
+        except Exception:
+            continue
+        if -1.0 <= age_h <= hours:
+            out.append(i)
+    return out
+
+
 class _Used(object):
     """صور مستخدمة على الصفحة: ممنوع نفس الصورة على كارتين لخبرين مختلفين."""
 
@@ -97,6 +140,8 @@ class _Used(object):
         for k in ('image', 'front_image', 'thumb'):
             v = str(it.get(k) or '')
             if _is_photo(v) and v not in self.imgs:
+                if _is_graphic(v):
+                    continue  # جرافيك مش صورة حقيقية: الكارت ياخد الختم/تايبوجرافي
                 if not _eg_ok and _is_eg_img(v):
                     continue
                 return self._take(v), False
@@ -457,7 +502,8 @@ def build(now):
                 pool.append(i)
                 _pool_slugs.add(i['slug'])
     pool.sort(key=lambda x: x['dt'], reverse=True)
-    latest = pool[:4]
+    # main 26/12 04:57: «أحدث الأخبار» من آخر ٢٤ ساعة بس
+    latest = _fresh(pool, now)[:4]
     if latest:
         seen |= {i['slug'] for i in latest}
         out.append('<section class="f2-latest"><div class="f2-sec-h"><h2>أحدث الأخبار</h2>'
@@ -479,6 +525,8 @@ def build(now):
             _uniq.append(_i)
         items = _uniq
         picked = [i for i in items if i['slug'] not in seen]
+        # main 26/12 04:57: بلوك القسم على الرئيسية من آخر ٢٤ ساعة بس
+        picked = _fresh(picked, now)
         if not picked:
             continue
         seen |= {i['slug'] for i in picked[:4]}
@@ -489,13 +537,8 @@ def build(now):
                         + ''.join('<li><a href="/news/%s/"><b>%s</b><span>%s</span></a></li>'
                                   % (i['slug'], _R.ar(n + 1), _R.e(i['headline']))
                                   for n, i in enumerate(most[:6])) + '</ol></div>')
-        harvest = [i for i in pool if i['slug'] not in seen][:5] or pool[:5]
-        if harvest:
-            side.append('<div class="f2-side-c f2-side-c--gold"><h2>حصاد اللحظة</h2>'
-                        '<ul class="f2-harvest">'
-                        + ''.join('<li><a href="/news/%s/"><time dir="ltr">%s</time>%s</a></li>'
-                                  % (i['slug'], _R.when(i['dt']), _R.e(i['headline']))
-                                  for i in harvest) + '</ul></div>')
+        # main 26/12 04:57: «حصاد اللحظة» بلوك ثابت بطبيعته وبيعرض أخبار أقدم من ٢٤ ساعة
+        # على الرئيسية — اتشال خلاص.
         out.append('<div class="f2-body"><div class="f2-main">%s</div>'
                    '<aside class="f2-side">%s</aside></div>'
                    % (''.join(main_col), ''.join(side)))

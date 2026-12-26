@@ -1013,6 +1013,13 @@ def _fb_photo(it):
         _a = _a.get('onerror') or ''
     if _a:
         _p = str(_a) if str(_a).startswith('/') else '/assets/fallback/neutral-%s.jpg' % str(_a)
+        # main 26/12 04:57: قرار الديسك كمان بيخضع للقاعدة — فريم من جدول قسم الخبر بس،
+        # واللي من قسم تاني بيتشال وياخد الختم.
+        _allow = set(((_fb_frames().get(_FB_SEC.get(sec, 'أحدث الأخبار')) or {}).get('frames')) or [])
+        _nm0 = _p.rsplit('neutral-', 1)[-1][:-4] if _p.startswith('/assets/fallback/neutral-') else ''
+        if _nm0 and _allow and _nm0 not in _allow:
+            _a = ''
+            _p = ''
         _d = day
         _eg_ok = sec in ('misr', 'mohafazat')
         # مسار كامل = قرار ديسك صريح على الفريم نفسه (main 22/12 07:01).
