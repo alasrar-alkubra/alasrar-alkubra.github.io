@@ -426,6 +426,37 @@ GENERIC_ALTS = ('صورة أرشيفية', 'أرشيفية', 'صورة عامة'
                 'photo', 'image', 'news', 'default', 'thumbnail',
                 'أهم الأخبار', 'معرض الصور')
 _QEYE = []
+EYE_QUEUE = os.path.join(ROOT, 'content', 'photo-eye-queue.json')
+
+
+def eye_queue_add(slug, headline, image, page, why):
+    """main 26/12 05:40: طابور العين لازم يبقى ملف بيتكومّت، وفيه أربعة حقول:
+    السلَغ، عنوان الخبر، رابط الصورة، ورابط صفحة المصدر. من غيرهم مش قابل للمراجعة."""
+    try:
+        try:
+            with open(EYE_QUEUE, encoding='utf-8') as fh:
+                doc = json.load(fh)
+        except Exception:
+            doc = {}
+        items = doc.get('items') if isinstance(doc, dict) else None
+        items = items if isinstance(items, list) else []
+        key = (str(slug or ''), str(image or ''))
+        if any((str(i.get('slug')), str(i.get('image'))) == key for i in items if isinstance(i, dict)):
+            return
+        import datetime as _dt
+        items.append({'slug': str(slug or ''),
+                      'headline': str(headline or ''),
+                      'image': str(image or ''),
+                      'page': str(page or ''),
+                      'why': str(why or ''),
+                      'added': _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=2))).isoformat(timespec='minutes')})
+        doc = {'note': 'صور آلية مالهاش دليل نصي — محتاجة عين قبل النشر (main 26/12 05:40)',
+               'items': items[-400:]}
+        with open(EYE_QUEUE, 'w', encoding='utf-8') as fh:
+            json.dump(doc, fh, ensure_ascii=False, indent=1)
+            fh.write('\n')
+    except Exception as exc:
+        print('eye queue write failed: %r' % (exc,), file=sys.stderr)
 _PH_HASH = {}
 
 
@@ -1434,6 +1465,7 @@ def main():
                         continue
                     if _verdict == 'queue':
                         _QEYE.append({'slug': slug, 'url': cand, 'why': _why_v})
+                        eye_queue_add(slug, head3 or row.get('headline') or '', cand, url, _why_v)
                         reason = 'needs eye review (no textual evidence): %s' % _file_of(cand)[:36]
                         continue
                     _bypass = bool(_og_plain and not (_alt_ok or _t_ok))
@@ -1503,6 +1535,7 @@ def main():
             log_lines.append('%s | %s | %s | - | - | %dx%d | rejected (duplicate image): %s'
                              % (slug, url, cand, w, h, _dup))
             _QEYE.append({'slug': slug, 'url': cand, 'why': _dup})
+            eye_queue_add(slug, head3 or row.get('headline') or '', cand, url, _dup)
             continue
         _egwhy = None
         if QUEUE_MODE and cand_src in AUTO_OK:
