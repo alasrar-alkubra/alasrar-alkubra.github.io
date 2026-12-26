@@ -64,7 +64,54 @@
     "factory-machine",
     "news-fire-building-night",
     "news-fire-window-smoke"
-   ]
+   ],
+   "type_frames": {
+    "fire": [
+     "news-fire-building-night",
+     "news-fire-window-smoke"
+    ],
+    "court": [
+     "eg-court-high-court",
+     "eg-government-building",
+     "egypt-institutional-facade"
+    ],
+    "roads": [
+     "egypt-elevated-highway",
+     "city-traffic",
+     "infra-road-2",
+     "eg-nile-bridge",
+     "egypt-rail-metro-city"
+    ],
+    "work": [
+     "factory-egypt",
+     "factory-machine",
+     "econ-factory-plant",
+     "egypt-dense-blocks-street"
+    ],
+    "injury": [
+     "ambulance-egypt",
+     "health-ambulance",
+     "hospital-emergency",
+     "hospital-corridor",
+     "hospital-egypt",
+     "hospital-egypt-2"
+    ],
+    "police": [
+     "police-car-egypt",
+     "police-car-egypt-2",
+     "eg-cairo-street",
+     "eg-alexandria-street"
+    ]
+   },
+   "type_patterns": {
+    "fire": "حريق|النيران|الحماية المدنية|اشتعال",
+    "court": "محكمة|جنايات|النيابة|حبس|جلسة|قضية|حكم|استئناف|الإحالة|المحاكمة|المؤبد|السجن|المفتي",
+    "roads": "تصادم|دهس|انقلاب|حادث طريق|سيارة ملاكي|ميكروباص|أتوبيس|دراجة|موتوسيكل|الطريق الدائري|اصطدام|طريق",
+    "work": "مصنع|ورشة|انهيار|سقوط جدار|سقالة|مكبس|عقار|بناية",
+    "injury": "مصرع|وفاة|جثة|إصابة|مصاب|طعن|طلق ناري|غرق|مسموم|اعتداء|تحرش|مشاجرة|ضرب|تعدى|بلطجة",
+    "police": "سرقة|سرق|تشكيل عصابي|استيلاء|نصب|اختلاس|مسروقات|مخدرات|حشيش|هيروين|أسلحة|سلاح|ذخيرة|ترويج|ضبط|مخالفات|حملة|حملات|متهم"
+   },
+   "note": "فريم الحادث بيتختار من مجموعة نوعه (type_frames) بنمط نوعه (type_patterns). البناء والحارس بيقروا نفس الملف — مصدر واحد للحقيقة (main 26/12 13:56)."
   },
   "اقتصاد": {
    "frames": [
