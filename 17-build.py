@@ -4919,6 +4919,14 @@ def apply_editorial(items, older):
             _editor_pub = _parse_publication_time(e.get('published_at'))
             if _editor_pub is not None and _publication_time(it) is None:
                 it['published_at'] = iso(_editor_pub)
+            # وقت الصف على الصفحة (main 26/12 19:11 و19:38): الخبر اللي جه من الواير
+            # ومالوش وقت نشر حقيقي كان بياخد وقت البناء (first_seen). لو صفّ الطبعة
+            # شايل وقت، هو الأدق وبيغلب وقت البناء.
+            if it.get('time_real') is False and _publication_time(it) is None:
+                _rt_e = _row_time(e)
+                if _rt_e is not None:
+                    it['dt'] = _rt_e
+                    it['time_real'] = True
             # وقت تحديث موثّق من المحرر: يُنقل كما هو، ولا يُستنتج ولا يُصحّح هنا.
             _upd = str(e.get('updated_at') or '').strip()
             if _upd:
