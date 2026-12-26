@@ -4935,7 +4935,9 @@ def _pub_mod(it):
         _src = iso(_src)
     _src = str(_src) if _src else None
     _pub = _src or first_seen_cached(it['slug']) or _edition_published(it['slug'])
-    _mod = _modified_at(it['slug'])
+    # updated_at من صف المحرر هو وقت التعديل الموثّق (main 26/12 14:55): يسبق
+    # modified.json، وما بيتخترعش وقت لو الحقل غايب.
+    _mod = str(it.get('updated_at') or '').strip() or _modified_at(it['slug'])
     if _mod and not _pub:
         return _pub, _mod
     if _mod:
