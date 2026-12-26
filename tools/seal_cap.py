@@ -646,15 +646,19 @@ def _fix_block(b, root, groups, pats, credits, stat):
     name = im.group(1)
     key = _frame_key(name)
     want = credits.get(key) or 'صورة تعبيرية'
+    # alt الفريم «صورة تعبيرية» دايمًا (main 26/12 14:07): «شعار الأسرار» على صورة
+    # حريق كذب على القارئ وعلى screen reader وعلى بحث الصور، وعنوان الخبر برضه غلط.
+    b = re.sub(r'(<img[^>]*src="/assets/fallback/[^"]*"[^>]*?)alt="[^"]*"',
+               r'\1alt="صورة تعبيرية"', b, count=1)
     cap = _HW_CAP.search(b)
     if cap:
         cur = re.sub(r'<[^>]+>', '', cap.group(1)).strip()
         if cur != want:
             b = b.replace(cap.group(0), '<span class="pimg-cap">%s</span>' % want, 1)
             stat['credit'] += 1
-    elif credits.get(key):
-        # كارت بلا كابشن وفريم رخصته بتطلب نسبة (CC BY): الكريدت لازم يظهر
-        # على أي عرض للصورة، مش في صفحة الخبر وحدها (main 26/12 13:42).
+    else:
+        # كل فريم ليه كابشن (main 26/12 14:07): «صورة تعبيرية» أو كريدت الرخصة.
+        # الكريدت لازم يظهر على أي عرض للصورة، مش في صفحة الخبر وحدها.
         b = b.replace('</article>', '<span class="pimg-cap">%s</span></article>' % want, 1)
         stat['credit'] += 1
     if not groups:
