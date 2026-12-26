@@ -920,7 +920,9 @@ jobs:
             # نفس عيب خطوة النشر: git fetch origin main بيحدّث FETCH_HEAD بس، وorigin/main
             # بيفضل قديم فالـrebase بيبني على sha غلط والـpush بيفضل يرفض - والفشل مايتسجلش.
             git fetch --quiet origin "main:refs/remotes/origin/main" || true
-            git rebase origin/main || { git rebase --abort; exit 0; }
+            # --autostash: البناء بيسيب ملفات معدّلة (docs/content) فالـrebase كان بيفشل،
+            # و--abort نفسه كان بيفشل تحت -e فالتسجيل يضيع (main 26/12 15:03).
+            git rebase --autostash origin/main || { git rebase --abort || true; exit 0; }
           done
           exit 0
   deploy:
