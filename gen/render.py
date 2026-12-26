@@ -1291,14 +1291,14 @@ def p_video_band(vids, limit=6):
 
 
 def p_side(vid, most):
-    """العمود الجانبي: بطاقة بث/فيديو، ثم الأكثر قراءة. لا صناديق إعلان فارغة."""
+    """العمود الجانبي: بطاقة بث/فيديو، ثم مختارات المحرر. لا صناديق إعلان فارغة."""
     out = ['<aside class="pside">']
     if vid:
         out.append('<div class="pside-card"><h2>فيديو</h2><a class="pside-vid" href="/news/%s/">%s'
                    '<span class="play"></span>%s</a></div>'
                    % (vid['slug'], p_media(vid, '16x9'), '<h3>%s</h3>' % e(vid['headline'])))
     if most:
-        out.append('<div class="pside-card"><h2>الأكثر قراءة</h2>'
+        out.append('<div class="pside-card"><h2>مختارات المحرر</h2>'
                    + ''.join(p_item(i) for i in most[:4]) + '</div>')
     out.append(ad_slot('home-sidebar', 'ad-slot--box'))
     out.append('</aside>')
@@ -1490,7 +1490,7 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
     # على الهاتف يُخفى العمود الجانبي، فتصل المادة إلى نهايتها بلا شيء يقرأه القارئ بعده.
     # هنا «الأكثر قراءة» ومدخل القسم، وهما مخفيان على الشاشة العريضة حيث العمود قائم.
     if most:
-        out.append('<section class="pmob"><h2>الأكثر قراءة</h2><ol class="pmob-l">'
+        out.append('<section class="pmob"><h2>مختارات المحرر</h2><ol class="pmob-l">'
                    + ''.join('<li><a href="/news/%s/">%s</a></li>' % (i['slug'], e(i['headline']))
                              for i in most[:5]) + '</ol></section>')
     out.append('<a class="pmore pmore--sec" href="/section/%s/"><span>المزيد من قسم %s</span></a>'

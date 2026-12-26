@@ -2,7 +2,7 @@
 
 تُركَّب من طبقة العرض بدل تعديل كود البناء: نلتقط المواد التي يمرّرها البناء
 إلى مكوّنات الواجهة (الخبر الرئيسي، بلوكات الأقسام، شريط العاجل، الفيديو،
-الأكثر قراءة) ثم نرسم الصفحة من جديد عند كتابة index.html.
+مختارات المحرر) ثم نرسم الصفحة من جديد عند كتابة index.html.
 
 قواعد ثابتة: كل كارت بصورة (حقيقية أو عامة)، ممنوع أي رسمة على أي كارت،
 ولا كارت من غير صورة، ولا بلوك فارغ. أي خطأ هنا لا يوقف البناء: الصفحة
@@ -565,7 +565,7 @@ def build(now):
         main_col.append(_section(slug, title, picked, used))
     if main_col:
         if most:
-            side.append('<div class="f2-side-c"><h2>الأكثر قراءة</h2><ol class="f2-most">'
+            side.append('<div class="f2-side-c"><h2>مختارات المحرر</h2><ol class="f2-most">'
                         + ''.join('<li><a href="/news/%s/"><b>%s</b><span>%s</span></a></li>'
                                   % (i['slug'], _R.ar(n + 1), _R.e(i['headline']))
                                   for n, i in enumerate(most[:6])) + '</ol></div>')
