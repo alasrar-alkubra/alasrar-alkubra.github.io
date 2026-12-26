@@ -2672,16 +2672,60 @@ def assign_pick(it):
             'cap': 'صورة تعبيرية', 'kind': 'neutral'}
 
 
+_NEU_CR = None
+
+
+def _neutral_credits():
+    """كريدت الرخصة لكل فريم محايد من content/neutral-images.json (main 26/12 13:42).
+    CC BY بلا نسبة = استخدام غير قانوني، مش نقص تجميلي."""
+    global _NEU_CR
+    if _NEU_CR is None:
+        _NEU_CR = {}
+        try:
+            with open(os.path.join(ROOT, 'content', 'neutral-images.json'), encoding='utf-8') as _fh:
+                _d = json.load(_fh)
+            for _i in (_d.get('images') or []):
+                _n = str((_i or {}).get('name') or '').strip()
+                _c = str((_i or {}).get('credit') or '').strip()
+                if not _n or not _c:
+                    continue
+                _NEU_CR[_n] = {'credit': _c,
+                               'url': str(_i.get('credit_url') or _i.get('source_page') or ''),
+                               'licence': str(_i.get('licence') or ''),
+                               'author': str(_i.get('photographer') or '')}
+        except Exception as _exc:
+            print('neutral credits missing: %r' % (_exc,), file=sys.stderr)
+    return _NEU_CR
+
+
+def _enrich_frame(res):
+    """يحط كريدت الرخصة على الفريم المحايد قبل ما يتركّب في أي مكان."""
+    if not isinstance(res, dict):
+        return res
+    _b = os.path.basename(str(res.get('file') or ''))
+    if not (_b.startswith('neutral-') and _b.endswith('.jpg')):
+        return res
+    _c = _neutral_credits().get(_b[len('neutral-'):-4])
+    if not _c:
+        return res
+    res = dict(res)
+    res['credit_ar'] = _c['credit']
+    res['author'] = _c['author']
+    res['licence'] = _c['licence']
+    res['licence_url'] = _c['url']
+    return res
+
+
 def pick_fallback(it, used):
     """إطار بديل: توزيع main المعتمد، ثم مطابقة مكان صريحة، ثم شيء لا يدّعي مكانًا."""
     _ap = assign_pick(it)
     if _ap:
-        return _ap
+        return _enrich_frame(_ap)
     # خريطة القسم الأول (main 23/12 14:06): الكارت ياخد فريم قسمه قبل أي مطابقة
     # أو مكتبة عامة. المطابقة والمكتبة بعدها لما القسم يخلص سقفه.
     _mp = fb_map_pick(it, used)
     if _mp:
-        return _mp
+        return _enrich_frame(_mp)
     # القسم عنده جدول وسقفه خلص؟ الكارت ياخد الختم. المكتبة العامة هي اللي
     # كانت بتحط سلم مول على حريق محول مياه (main 23/12 14:15).
     if fb_section_mapped(it):
@@ -2926,8 +2970,10 @@ _HW_KINDS = (
     ('police', r'سرقة|سرق|تشكيل عصابي|استيلاء|نصب|اختلاس|مسروقات|مخدرات|حشيش|هيروين|أسلحة|سلاح|ذخيرة|ترويج|ضبط|مخالفات|حملة|حملات|متهم'),
 )
 _HW_FRAMES = {
-    'fire': (),
-    'court': ('eg-government-building', 'egypt-institutional-facade'),
+    # فريم الحريق وصل من ديسك الصور 26/12 13:39: عمارة مولّعة بالليل (Pexels، بلا كريدت)
+    'fire': ('news-fire-building-night', 'news-fire-window-smoke'),
+    # دار القضاء العالي — CC BY 3.0، الكريدت بيتطبع من neutral-images.json
+    'court': ('eg-court-high-court', 'eg-government-building', 'egypt-institutional-facade'),
     'roads': ('egypt-elevated-highway', 'city-traffic', 'infra-road-2', 'eg-nile-bridge', 'egypt-rail-metro-city'),
     'work': ('factory-egypt', 'factory-machine', 'econ-factory-plant', 'egypt-dense-blocks-street'),
     'injury': ('ambulance-egypt', 'health-ambulance', 'hospital-emergency', 'hospital-corridor',
@@ -3780,6 +3826,11 @@ def set_lead_image(it):
         it['image'] = frame['file']
         it['img_local'] = True
         it['img_caption'] = frame.get('cap') or ''
+        _cr = str(frame.get('credit_ar') or '').strip()
+        if _cr:
+            it['img_credit'] = _cr
+            it['img_credit_url'] = str(frame.get('licence_url') or '')
+            it['img_credit_short'] = _cr.replace('الصورة: ', '').strip()
     else:
         it['image'] = None
         it['img_caption'] = ''

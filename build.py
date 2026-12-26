@@ -1263,7 +1263,8 @@ try:
     import re as _re2
     _home2 = _os.path.join('docs', 'index.html')
     _txt2 = open(_home2, encoding='utf-8').read()
-    _egre = _re2.compile(r'/assets/fallback/neutral-eg-[A-Za-z0-9_.-]+\.(?:jpg|jpeg|png|webp)')
+    # الحارس كان بيمسك neutral-eg- بس، و٢٦ فريم من ٣٥ اسمهم neutral-egypt- (main 26/12 13:42)
+    _egre = _re2.compile(r'/assets/fallback/neutral-(?:eg|egypt)-[A-Za-z0-9_.-]+\.(?:jpg|jpeg|png|webp)')
     _pool2 = []
     try:
         _fbdir = _os.path.join('assets', 'fallback')
@@ -1309,7 +1310,7 @@ try:
     _on_fixed = 0
     for _a4 in _re2.findall(r'<article\b.*?</article>', _txt2, _re2.S):
         _m4 = _onerr.search(_a4)
-        if not _m4 or 'neutral-eg-' not in _m4.group(1):
+        if not _m4 or not _re2.search(r'neutral-(?:eg|egypt)-', _m4.group(1)):
             continue
         _flat4 = _re2.sub(r'<[^>]+>', ' ', _a4)
         if any(_w4 in _flat4 for _w4 in ('مصر', 'القاهرة', 'الإسكندرية', 'الجيزة', 'المصري', 'السويس', 'أسوان', 'الأقصر',
@@ -1341,7 +1342,7 @@ try:
         if _egre.search(_a3):
             _left2.append(_slug3)
         _m5 = _onerr.search(_a3)
-        if _m5 and 'neutral-eg-' in _m5.group(1):
+        if _m5 and _re2.search(r'neutral-(?:eg|egypt)-', _m5.group(1)):
             _left2.append(_slug3 + ' (onerror)')
     if _left2:
         # main 20/12 09:26: الحارس ما يوقفش الواير أبدًا. أي كارت فاضل بعد التصليح
