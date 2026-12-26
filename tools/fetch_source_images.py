@@ -892,6 +892,20 @@ def looks_like_logo(im):
     return False
 
 
+_STOCK_HOSTS = ('pexels.com', 'unsplash.com', 'shutterstock.com', 'istockphoto.com',
+                'gettyimages.com', 'dreamstime.com', 'alamy.com', 'depositphotos.com',
+                '123rf.com', 'adobestock.com', 'stock.adobe.com', 'freepik.com')
+
+
+def stock_host(url):
+    """main 26/12 06:59: صورة من موقع ستوك مش صورة الحدث — الرابط بيقولها صريح."""
+    u = str(url or '').lower()
+    for h in _STOCK_HOSTS:
+        if h in u:
+            return h
+    return ''
+
+
 def looks_watermarked(im):
     """علامة قناة مطبوعة في ركن الصورة (زي BBC NEWS عربي): نص فاتح على خلفية داكنة أو
     العكس، في آخر ١٥٪ من العرض والارتفاع. اسم مصدر مطبوع على صورة عندنا ممنوع
@@ -1569,6 +1583,10 @@ def main():
                         continue
                     if flat_logo(Image.open(io.BytesIO(out))):
                         reason = 'flat logo (light background)'
+                        continue
+                    _sh = stock_host(cand)
+                    if _sh:
+                        reason = 'stock photo source (%s)' % _sh
                         continue
                     if looks_watermarked(Image.open(io.BytesIO(out))):
                         reason = 'watermark in corner'
