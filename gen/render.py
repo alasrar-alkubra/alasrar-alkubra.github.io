@@ -1447,7 +1447,16 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
     if _sf:
         # نفس نوع ومقاس فقرات المتن بالظبط: الحارس بيميّزها بالكلاس، والقارئ مايفرقش.
         _paras.append('<span class="pbody-lead">%s</span>' % e(_sf.lstrip(' \u060c,.\u061b:!?\u2026-\u2013\u2014')))
-    for _p in (it.get('ed_body') or []):
+    _body_ps = list(it.get('ed_body') or [])
+    # المقدمة لو هي نفس الفقرة الأولى: الفقرة تتشال من المتن (main 26/12 15:15).
+    # الكاتب بيكتب الملخص بنفس نص أول فقرة كتير، والنتيجة فقرة مكررة ورا المقدمة.
+    # المقارنة بأول ٤٠ حرف بعد تسوية المسافات، ومفيش معلومة بتضيع — النص في المقدمة.
+    if _sf and _body_ps:
+        _key = re.sub(r'\s+', ' ', _sf).strip()[:40]
+        _b0 = re.sub(r'\s+', ' ', str(_body_ps[0])).strip()
+        if _key and _b0[:40] == _key:
+            _body_ps = _body_ps[1:]
+    for _p in _body_ps:
         _clean = str(_p).lstrip(' \u060c,.\u061b:!?\u2026-\u2013\u2014')
         _paras.append(e(_clean))
     for _i, _p in enumerate(_paras):
