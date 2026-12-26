@@ -585,6 +585,145 @@ def image_credits(root):
     return added
 
 
+# ===== نوع الحادث وكريدت الفريم (main 26/12 13:56) =====
+# قاعدة حمراء: ممنوع «الصورة: X» على كارت صورته فريم محايد — نسبة كاذبة لجهة.
+# والقاعدة التانية: فريم الحادث من مجموعة نوعه، من نفس ملف الجدول (مصدر واحد).
+_HW_CAP = re.compile(r'<span class="pimg-cap">(.*?)</span>', re.S)
+
+
+def _hw_groups(root):
+    import json as _j
+    for cand in (os.path.join(os.path.dirname(os.path.abspath(root)), 'content', 'fallback-map.json'),
+                 os.path.join('content', 'fallback-map.json')):
+        try:
+            d = _j.load(open(cand, encoding='utf-8'))
+            hw = ((d.get('sections') or {}).get('حوادث') or {})
+            return (hw.get('type_frames') or {}), (hw.get('type_patterns') or {})
+        except Exception:
+            continue
+    return {}, {}
+
+
+def _neutral_credit_map():
+    import json as _j
+    out = {}
+    for cand in ('content/neutral-images.json', '../content/neutral-images.json'):
+        try:
+            d = _j.load(open(cand, encoding='utf-8'))
+        except Exception:
+            continue
+        for it in (d.get('images') or []):
+            n = str(it.get('name') or '')
+            if n and str(it.get('credit') or '').strip():
+                out[n] = str(it.get('credit')).strip()
+        break
+    return out
+
+
+def _hw_kind(text, pats):
+    for k, p in pats.items():
+        try:
+            if re.search(str(p), text or ''):
+                return k
+        except re.error:
+            continue
+    return ''
+
+
+def _frame_key(name):
+    n = str(name or '')
+    if n.startswith('neutral-'):
+        n = n[len('neutral-'):]
+    return n.rsplit('.', 1)[0]
+
+
+def _fix_block(b, root, groups, pats, credits, stat):
+    # لازم src نفسه يكون الفريم: البحث الحر كان بيمسك onerror بتاع صورة مصدر
+    # فيمسح كريدت صحيح (main 26/12 13:56 — خط أحمر على الكريدت).
+    im = re.search(r'<img[^>]+src="/assets/fallback/([A-Za-z0-9_.\-]+\.(?:jpg|jpeg|png|webp))"', b)
+    if not im:
+        return b
+    name = im.group(1)
+    key = _frame_key(name)
+    want = credits.get(key) or 'صورة تعبيرية'
+    cap = _HW_CAP.search(b)
+    if cap:
+        cur = re.sub(r'<[^>]+>', '', cap.group(1)).strip()
+        if cur != want:
+            b = b.replace(cap.group(0), '<span class="pimg-cap">%s</span>' % want, 1)
+            stat['credit'] += 1
+    elif credits.get(key):
+        # كارت بلا كابشن وفريم رخصته بتطلب نسبة (CC BY): الكريدت لازم يظهر
+        # على أي عرض للصورة، مش في صفحة الخبر وحدها (main 26/12 13:42).
+        b = b.replace('</article>', '<span class="pimg-cap">%s</span></article>' % want, 1)
+        stat['credit'] += 1
+    if not groups:
+        return b
+    txt = re.sub(r'<[^>]+>', ' ', b)
+    kind = _hw_kind(txt, pats)
+    if not kind or kind not in groups:
+        return b
+    allowed = [re.sub(r'\.(?:jpg|jpeg|png|webp)$', '', str(x)) for x in groups[kind]]
+    if key in allowed:
+        return b
+    pick = next((a for a in allowed
+                 if os.path.exists(os.path.join(root, 'assets', 'fallback', 'neutral-%s.jpg' % a))), '')
+    if not pick:
+        return b
+    b = b.replace(name, 'neutral-%s.jpg' % pick, 1)
+    stat['retyped'] += 1
+    want2 = credits.get(pick) or 'صورة تعبيرية'
+    cap2 = _HW_CAP.search(b)
+    if cap2:
+        b = b.replace(cap2.group(0), '<span class="pimg-cap">%s</span>' % want2, 1)
+    return b
+
+
+def frame_type_credit(root):
+    """يمنع كريدت مصدر على فريم، ويحوّل فريم الحادث لمجموعة نوعه. يرجّع عدد الكروت اللي لسه غلط."""
+    groups, pats = _hw_groups(root)
+    credits = _neutral_credit_map()
+    stat = {'credit': 0, 'retyped': 0}
+    scanned = bad = 0
+    for base, _d, files in os.walk(root):
+        for fn in files:
+            if not fn.endswith('.html'):
+                continue
+            p = os.path.join(base, fn)
+            try:
+                t = open(p, encoding='utf-8').read()
+            except OSError:
+                continue
+            blocks = re.findall(r'(?s)<article\b.*?</article>', t)
+            if not blocks:
+                continue
+            changed = False
+            for b in blocks:
+                scanned += 1
+                nb = _fix_block(b, root, groups, pats, credits, stat)
+                if nb != b:
+                    t = t.replace(b, nb, 1)
+                    changed = True
+            if changed:
+                try:
+                    open(p, 'w', encoding='utf-8').write(t)
+                except OSError:
+                    pass
+            for b in re.findall(r'(?s)<article\b.*?</article>', t):
+                im = re.search(r'<img[^>]+src="/assets/fallback/([A-Za-z0-9_.\-]+\.(?:jpg|jpeg|png|webp))"', b)
+                if not im:
+                    continue
+                cap = _HW_CAP.search(b)
+                if not cap:
+                    continue
+                cur = re.sub(r'<[^>]+>', '', cap.group(1)).strip()
+                if cur != (credits.get(_frame_key(im.group(1))) or 'صورة تعبيرية'):
+                    bad += 1
+    sys.stderr.write('frame type/credit: %d card(s) scanned, %d credit fixed, %d re-typed, %d still wrong\n'
+                     % (scanned, stat['credit'], stat['retyped'], bad))
+    return bad
+
+
 def main(root):
     cap = _load_cap()
     if not cap:
@@ -681,6 +820,15 @@ def main(root):
         alt_digits(root)
     except Exception as exc:  # pragma: no cover
         sys.stderr.write('alt digits failed: %r\n' % (exc,))
+    # آخر تمريرة: الكريدت والنوع على الكروت اللي فيها فريم (main 26/12 13:56)
+    try:
+        _bad = frame_type_credit(root)
+    except Exception as exc:  # pragma: no cover
+        sys.stderr.write('frame type/credit failed: %r\n' % (exc,))
+        _bad = 0
+    if _bad:
+        sys.stderr.write('frame type/credit: FAILED - %d card(s) carry a credit that is not the image owner\n' % _bad)
+        return 4
     return 0
 
 
