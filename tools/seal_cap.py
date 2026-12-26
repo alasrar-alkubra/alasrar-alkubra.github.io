@@ -759,6 +759,14 @@ def _fix_block(b, root, groups, pats, credits, stat, used=None, psec=''):
     if not groups:
         return b
     txt = re.sub(r'<[^>]+>', ' ', b)
+    # main 26/12 20:50: جدول نوع الحادث بتاع حوادث، وكان بيشتغل على كل الصفحات —
+    # فخبر سياسة فيه كلمة «وفاة» أو خبر صحة فيه «جراحة» كانوا بياخدوا فريم إسعاف
+    # من جدول حوادث. القاعدة: فريم من جدول قسم الكارت بس. الكارت مش حوادث = مفيش تبديل نوع.
+    _chip0 = _CHIPCARD.search(b)
+    _cname0 = (_CHIP_ALIAS.get(str(_chip0.group(1)).strip(), str(_chip0.group(1)).strip())
+               if _chip0 else '')
+    if not (str(psec or '') == 'حوادث' or _cname0 == 'حوادث'):
+        return b
     kind = _hw_kind(txt, pats)
     if not kind or kind not in groups:
         return b
