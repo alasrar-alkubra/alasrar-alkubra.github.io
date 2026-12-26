@@ -324,6 +324,28 @@ def _own_section_pass(path, tbl, max_seals=None):
     return changed[0], left[0]
 
 
+
+def _doc_frame_usage(root):
+    """عدّ استخدام كل فريم في الصفحات المنشورة (اسم بلا امتداد)."""
+    news = os.path.join(root, 'news')
+    use = {}
+    try:
+        dirs = os.listdir(news)
+    except OSError:
+        return use
+    for dn in dirs:
+        p = os.path.join(news, dn, 'index.html')
+        if not os.path.isfile(p):
+            continue
+        try:
+            h = open(p, encoding='utf-8', errors='ignore').read()
+        except OSError:
+            continue
+        for n in re.findall(r'/assets/fallback/neutral-([^"\']+)\.jpg', h):
+            use[n] = use.get(n, 0) + 1
+    return use
+
+
 def _frame_table(root):
     """{اسم القسم: [أسماء فريمات موجودة على الديسك]}.
 
@@ -353,6 +375,16 @@ def _frame_table(root):
             if _fb_resolve(root, f) or _fb_resolve(os.path.dirname(root), f):
                 keep.append(f)
         tbl[str(name)] = keep
+    # main 26/12 20:41: ترتيب الخريطة معناه إن أول فريم في كل قسم بياخد القسم كله
+    # (١٩ فريم على ١٢٣١ صفحة، وأعلى فريم ١٦٫٢٪). الترتيب بقى بالأقل استخدامًا في
+    # الشجرة الحالية، والتعادل بترتيب الخريطة — وكل التمريرات بتقرا من الجدول ده.
+    try:
+        _use = _doc_frame_usage(root)
+        for _k, _lst in list(tbl.items()):
+            tbl[_k] = [n for _, n in sorted(enumerate(_lst),
+                                            key=lambda q: (_use.get(q[1], 0), q[0]))]
+    except Exception as _exc:  # pragma: no cover
+        sys.stderr.write('frame usage order failed: %r\n' % (_exc,))
     return tbl
 
 
