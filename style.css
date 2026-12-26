@@ -486,3 +486,8 @@ footer.site a{color:var(--ink2)}
 /* خانة بلا صورة: وسم القسم على ورق، لا صندوق فارغ */
 .cell-thumb.tile,.row-thumb.tile{background:var(--paper-2);color:var(--gold);border:1px solid var(--line2);
   font-family:var(--sans);font-weight:700;font-size:11px;line-height:1.4;letter-spacing:0}
+
+/* سطر التصحيح الظاهر في الصفحة (main 27/12 00:31) — التعديل على مادة منشورة ما يعديش صامت */
+.pcorr{border-inline-start:3px solid #b3261e;background:#fdf3f2;padding:10px 12px;margin:14px 0;font-size:14px;line-height:1.9;border-radius:6px}
+.pcorr b{display:block;margin-bottom:4px;color:#8c1d18}
+.corr-was{color:#555;font-size:13px}
