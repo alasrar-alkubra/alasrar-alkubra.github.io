@@ -56,7 +56,26 @@
     "health-pills-blister",
     "neutral-health-hospital-bed",
     "neutral-health-surgical-tray",
-    "neutral-health-stethoscope"
+    "neutral-health-stethoscope",
+    "health-stethoscope-white",
+    "health-stethoscope-yellow",
+    "health-microscope-lens",
+    "health-lab-tubes-blue",
+    "health-lab-tubes-white",
+    "health-instruments-tray",
+    "health-lab-instruments",
+    "health-clinic-specula-tray",
+    "health-bed-rail",
+    "health-masks-blue-grid",
+    "health-masks-stack",
+    "health-corridor-empty",
+    "health-bandage-rolls",
+    "health-crutches",
+    "health-cotton-swabs",
+    "health-cotton-swabs-linen",
+    "health-surgical-instruments",
+    "health-instruments-white",
+    "health-gloves-blue"
    ]
   },
   "حوادث": {
@@ -134,7 +153,27 @@
     "econ-factory-plant",
     "neutral-economy-stocks-screen",
     "neutral-economy-factory-empty",
-    "neutral-economy-factory-line"
+    "neutral-economy-factory-line",
+    "economy-wheat-ears",
+    "economy-wheat-sheaf",
+    "economy-wheat-field",
+    "economy-construction-cranes",
+    "economy-wind-turbines",
+    "economy-packaging-machine",
+    "economy-plant-pipes",
+    "economy-pumpjack",
+    "economy-warehouse-racking",
+    "economy-solar-panels",
+    "economy-coins",
+    "economy-grain-silos-corn",
+    "economy-silo-grassland",
+    "economy-tractor-field",
+    "economy-textile-spools",
+    "economy-grain-silos-wheat",
+    "economy-canning-line",
+    "economy-can-filling",
+    "economy-onions-crate",
+    "economy-market-produce"
    ]
   },
   "مصر": {
@@ -188,7 +227,8 @@
     "neutral-tech-laptop-office",
     "neutral-tech-server-room",
     "neutral-tech-server-rack",
-    "neutral-tech-network-panel"
+    "neutral-tech-network-panel",
+    "tech-laptop-dark-desk"
    ]
   },
   "أحدث الأخبار": {
@@ -201,13 +241,17 @@
   "سيارات": {
    "frames": [
     "neutral-cars-highway-aerial",
-    "neutral-cars-tire-tread"
+    "neutral-cars-tire-tread",
+    "cars-highway-junction"
    ]
   },
   "تاريخ وجغرافيا": {
    "frames": [
     "neutral-history-egypt-temple-edfu",
-    "neutral-history-egypt-temple-karnak"
+    "neutral-history-egypt-temple-karnak",
+    "history-ruins-columns-bw",
+    "history-ruins-columns-desert",
+    "history-old-books-bw"
    ]
   }
  }
