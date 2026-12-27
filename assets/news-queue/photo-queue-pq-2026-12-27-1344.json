@@ -1,0 +1,59 @@
+{
+ "batch_id": "pq-2026-12-27-1344",
+ "created_at": "2026-12-27T14:01:10+00:00",
+ "filter": "floor 600 + stamp/logo/watermark (unchanged)",
+ "items": [
+  {
+   "n": 1,
+   "slug": "ayran-tdyn-alghara-alaty-qtlt-qyady-hzb-allh-blal-abw-aysa-9833",
+   "image_path": "pq-2026-12-27-1344/001.jpg",
+   "w": 850,
+   "h": 478,
+   "source_page": "https://arabic.cnn.com/middle-east/article/2026/12/27/iran-condemns-killing-of-a-hezbollah-commander-israeli",
+   "candidate_url": "https://media.cnn.com/api/v1/images/stellar/prod/cnnarabic-2026-12-04-images-351844.jpg?c=16x9&q=w_850,c_fill",
+   "source_host": "arabic.cnn.com",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "fc0c5c146f4c6cacaefa1a8556356b6b54cf2411",
+   "from": "img",
+   "alt": "لليلة الثالثة.. شاهد أنصار حزب الله يطلقون ألعابًا نارية باتجاه الأمن في بيروت",
+   "match": "caption",
+   "dup_of": null
+  },
+  {
+   "n": 2,
+   "slug": "6-bnwk-ttfawd-ala-mnsa-mwhda-llkhdmat-almsrfya-ma-shrka-bank-41af",
+   "image_path": "pq-2026-12-27-1344/002.jpg",
+   "w": 1200,
+   "h": 675,
+   "source_page": "https://www.cairo24.com/2554736",
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/1200x675o/231.webp",
+   "source_host": "www.cairo24.com",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "d350d1d076248664624c3e6bfe5a29177f947206",
+   "from": "img",
+   "alt": "اقتصاد  \r\nمنصة للخدمات الرقمية الموحدة",
+   "match": "caption",
+   "dup_of": null
+  },
+  {
+   "n": 3,
+   "slug": "aldbyba-yrfd-tqasm-alslta-fy-lybya-dwn-antkhabat-27-dysmb-2026-n8v4",
+   "image_path": "pq-2026-12-27-1344/003.jpg",
+   "w": 1200,
+   "h": 630,
+   "source_page": "https://aawsat.com/node/5357232",
+   "candidate_url": "https://www.skynewsarabia.com/images/v1/2026/12/27/1913883/1200/630/1-1913883.jpeg",
+   "source_host": "aawsat.com",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "589f8cd0e9e84fa1129708e3797a00fb582f0a60",
+   "from": "second",
+   "alt": "",
+   "match": "alt/title",
+   "dup_of": null
+  }
+ ],
+ "sheets": []
+}
