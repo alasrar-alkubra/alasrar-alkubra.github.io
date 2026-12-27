@@ -896,6 +896,33 @@ try:
             _sys.stderr.write('edits layer patch: %s applied\n' % _tag0)
         else:
             _sys.stderr.write('edits layer patch: ANCHOR MISSING (%s)\n' % _tag0)
+    # ---- الواير: صفوفنا معلّمة، وروابط جوجل غير المفكوكة تخرج (main 27/12 17:49) ----
+    _WIRE_PATCHES = [
+        ("                   'kind': 'text', 'source_name': '', 'source_url': '',\n                   'dt': _rt_a or NOW, 'time_real': _rt_a is not None, 'body': [], 'body_chars': 0,",
+         "                   'kind': 'text', 'source_name': '', 'source_url': '', 'ours': True,\n                   'dt': _rt_a or NOW, 'time_real': _rt_a is not None, 'body': [], 'body_chars': 0,",
+         'ours: authored row'),
+        ("                            'kind': 'text', 'source_name': '', 'source_url': '',\n                            'dt': _rt_b or NOW, 'time_real': _rt_b is not None, 'body': [], 'body_chars': 0,",
+         "                            'kind': 'text', 'source_name': '', 'source_url': '', 'ours': True,\n                            'dt': _rt_b or NOW, 'time_real': _rt_b is not None, 'body': [], 'body_chars': 0,",
+         'ours: editorial row without item'),
+        ("                        'kind': 'text', 'source_name': '', 'source_url': '',\n                        'dt': _rt_d or NOW, 'time_real': _rt_d is not None,",
+         "                        'kind': 'text', 'source_name': '', 'source_url': '', 'ours': True,\n                        'dt': _rt_d or NOW, 'time_real': _rt_d is not None,",
+         'ours: row from edition body'),
+        ("                    'source_name': it.get('source_name') or '', 'source_url': it.get('source_url') or '',\n                    'body': (it.get('body') or [])[:8],",
+         "                    'source_name': it.get('source_name') or '', 'source_url': it.get('source_url') or '',\n                    'ours': bool(it.get('ours')),\n                    'body': (it.get('body') or [])[:8],",
+         'wire row: ours flag'),
+        ("            if not _r.get('url'):\n                _r['url'] = _r.get('source_url') or ''",
+         "            if not _r.get('url'):\n                _r['url'] = _r.get('source_url') or ''\n            if _r.get('ours') and not _r.get('url'):\n                _r['url'] = BASE + '/news/' + str(_r.get('slug') or '').strip('/') + '/'",
+         'wire row: ours url'),
+        ("        except Exception as _gnx:\n            print('wire-recent google resolve skipped: %r' % (_gnx,), file=sys.stderr)",
+         "        except Exception as _gnx:\n            print('wire-recent google resolve skipped: %r' % (_gnx,), file=sys.stderr)\n        _gn_left = [r for r in rows if 'news.google.com/rss/articles' in str(r.get('source_url') or '')]\n        if _gn_left:\n            rows = [r for r in rows if 'news.google.com/rss/articles' not in str(r.get('source_url') or '')]\n        print('wire recent google: %d row(s) dropped as unresolved redirect' % len(_gn_left),\n              file=sys.stderr)\n        print('wire recent ours: %d row(s) marked ours of %d'\n              % (sum(1 for r in rows if r.get('ours')), len(rows)), file=sys.stderr)",
+         'wire: drop unresolved google + ours count'),
+    ]
+    for _o1, _n1, _t1 in _WIRE_PATCHES:
+        if _o1 in _src:
+            _src = _src.replace(_o1, _n1, 1)
+            _sys.stderr.write('wire patch: %s applied\n' % _t1)
+        else:
+            _sys.stderr.write('wire patch: ANCHOR MISSING (%s)\n' % _t1)
     exec(compile(_src, '17-build.py', 'exec'))
 finally:
     import os as _os
