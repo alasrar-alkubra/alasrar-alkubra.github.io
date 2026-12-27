@@ -188,23 +188,34 @@ class _Used(object):
         # جدول قسمه بياخد الختم، وبعدها الكارت التايبوجرافي (سقف الختم في _cap_seals).
         return ['/assets/fallback/' + f for f in _section_photos(it)]
 
-    def pick(self, it):
+    def _ok_img(self, v, it):
         _eg_ok = _story_eg(it)
-        for k in ('image', 'front_image', 'thumb'):
+        return (_is_photo(v) and v not in self.imgs and not _is_graphic(v)
+                and (_eg_ok or not _is_eg_img(v)))
+
+    def pick(self, it):
+        # main 28/12 00:25: صورة الكارت = صورة الصفحة. صفحة الخبر بتقرا page_image
+        # قبل image (render.p_story)، والكارت لازم يقرا بنفس الترتيب — وإلا القارئ
+        # بيدخل يلاقي صورة تانية. صورة المصدر الحقيقية تغلب في الحالتين.
+        for k in ('image', 'front_image', 'thumb', 'page_image'):
             v = str(it.get(k) or '')
-            if _is_photo(v) and v not in self.imgs:
-                if _is_graphic(v):
-                    continue  # جرافيك مش صورة حقيقية: الكارت ياخد الختم/تايبوجرافي
-                if not _eg_ok and _is_eg_img(v):
-                    continue
+            if v.startswith('/assets/news/') and self._ok_img(v, it):
                 return self._take(v), False
-        cands = [c for c in self._pool(it) if (_eg_ok or not _is_eg_img(c))]
+        for k in ('page_image', 'image', 'front_image', 'thumb'):
+            v = str(it.get(k) or '')
+            if self._ok_img(v, it):
+                return self._take(v), False
+        cands = [c for c in self._pool(it) if self._ok_img(c, it)]
         for c in cands:
             if c not in self.imgs:
                 return self._take(c), True
         # main 26/12 04:40: جدول القسم، وبعدها الختم — وممنوع مكتبة قسم تاني.
-        # الختم مسموح يتكرر هنا؛ _cap_seals بعدين بتحوّل الزيادة لكارت تايبوجرافي.
-        return '/assets/lib/neutral.jpg', True
+        # main 28/12 00:25: الختم مرة واحدة في الصفحة بس. لو اتاخد قبل كده، الكارت
+        # يبقى تايبوجرافي بلا صورة — مش ختم تاني ولا كابشن بلا صورة تحته.
+        _seal = '/assets/lib/neutral.jpg'
+        if _seal in self.imgs:
+            return '', True
+        return self._take(_seal), True
 
 
 def _plain(s):
@@ -838,7 +849,23 @@ def _dedupe_fallbacks(h):
         return '/assets/lib/neutral.jpg'
 
     h = re.sub(r'/assets/fallback/([^"\'\s>]+)', _rep2, h)
-    return re.sub(r'/assets/news/([^"\'\s>]+)', _rep3, h)
+    h = re.sub(r'/assets/news/([^"\'\s>]+)', _rep3, h)
+    return _no_caption_without_image(h)
+
+
+def _no_caption_without_image(h):
+    """main 28/12 00:25: كابشن «صورة تعبيرية» تحت كارت بلا صورة عيب — سطر بيوصف
+    حاجة مش موجودة. تمريرة أخيرة: أي كارت/فيجر مفيهوش <img> بيتشال منه الكابشن والكريدت."""
+    def _fix(m):
+        seg = m.group(0)
+        if '<img' in seg:
+            return seg
+        seg = re.sub(r'<span class="f2-cap">[\s\S]*?</span>', '', seg)
+        seg = re.sub(r'<span class="f2-cred">[\s\S]*?</span>', '', seg)
+        seg = re.sub(r'<figcaption[^>]*>[\s\S]*?</figcaption>', '', seg)
+        return seg
+    h = re.sub(r'<article\b[\s\S]*?</article>', _fix, h)
+    return re.sub(r'<figure\b[\s\S]*?</figure>', _fix, h)
 
 
 def _fallback_pool():
