@@ -17341,6 +17341,66 @@
    "credit": "الصورة: القاهرة ٢٤",
    "from": "jsonld",
    "match": "alt/title"
+  },
+  "tajyl-mhakma-almthmyn-fy-qdya-mnsa-hwj-bwl-ala-20-fbrayr-3ef9": {
+   "page": "https://www.elbalad.news/7233865",
+   "image": "https://media.elbalad.news/2025/2/large/8686492210120250227022509259.jpg",
+   "alt": "",
+   "fetched": "2026-12-27",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "og",
+   "match": "alt/title"
+  },
+  "alghrbya-dbt-mnshaa-bskwyt-dwn-trkhys-w36-alf-qtaa-mshtbh-fy-fa80": {
+   "page": "https://www.elbalad.news/7233859",
+   "image": "https://media.elbalad.news/2026/12/large/71565982576202612270442454245.jpg",
+   "alt": "محافظ الغربية",
+   "fetched": "2026-12-27",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "alaqsr-dbt-shkhsyn-bthma-trwyj-almwad-almkhdra-fy-alqrna-ce9e": {
+   "page": "https://www.cairo24.com/2554920",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/199/7/800x450o/839.webp",
+   "alt": "مباحث القرنة بالأقصر",
+   "fetched": "2026-12-27",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "mhafz-bnk-israyyl-yaln-altnhy-wyqdr-kulfa-alhrb-78bd": {
+   "page": "https://www.aa.com.tr/ar/اقتصاد/4172550",
+   "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/27/34f869fc74e9b8e996a506164e6748db.jpg",
+   "alt": "",
+   "fetched": "2026-12-27",
+   "resolution": "789x444",
+   "credit": "الصورة: الأناضول",
+   "from": "og",
+   "match": "alt/title"
+  },
+  "almrj-wfyat-wmsabwn-fy-tsmm-bhfl-zfaf-bad-mshrwbat-mshtbh-fy-942a": {
+   "page": "https://www.cairo24.com/2554897",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/199/7/1200x675o/795.webp",
+   "alt": "إسعاف - تعبيرية",
+   "fetched": "2026-12-27",
+   "resolution": "1200x675",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "og",
+   "match": "alt/title"
+  },
+  "swhaj-hmla-mrafq-lazala-alashghalat-bsharay-almhta-walmkhbz-8ed5": {
+   "page": "https://www.elbalad.news/7233799",
+   "image": "https://media.elbalad.news/2026/12/large/695421779487202612270359425942.jpg",
+   "alt": "مدير أمن سوهاج",
+   "fetched": "2026-12-27",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "alt/title"
   }
  }
 }
