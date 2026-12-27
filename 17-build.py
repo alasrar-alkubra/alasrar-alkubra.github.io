@@ -3545,10 +3545,6 @@ PHOTO_RIGHTS = {}  # slug -> {'licence': ..., 'source': ...} يُملأ فقط �
 # لا يُخمَّن مسار من اسم السلاج. السجل الداخلي في content/photo-provenance.json.
 _SP_AT_USE = [0]
 SOURCE_PHOTOS = {}
-# مؤقت (main 27/12 12:40): تشخيص صورة صفحة الخبر — يتشال بعد ما السبب يتحدد.
-_SP_DIAG = {'hal-syty-yfrd-altaadl-ala-lyfrbwl-fy-aldwry-alanjlyzy-a4eb',
-            'amrw-slama-aan-rHyl-mHmd-mnyr-qa-ala-fn-fy-qlwb-alnas',
-            'altalym-alaaly-nhw-138-alf-talb-wafd-mn-119-dwla-baljamaat-a-30f0'}
 # عدّاد الربط التلقائي (main 24/12 21:27): بيتطبع في آخر البناء عشان يفضل في build-notes.
 _PH_AUTO = [0, 0]
 SOURCE_CREDITS = {}
@@ -7070,15 +7066,6 @@ def main():
     _POOL_IDS = set(id(_x) for _x in items)
     for it in items + older:
         apply_source_photos([it])
-        try:
-            if (it.get('slug') or '') in _SP_DIAG:
-                with open(os.path.join(DIST, '_sp-diag.txt'), 'a', encoding='utf-8') as _dg:
-                    _dg.write('%s|in_map=%s|page_image=%r|image=%r|no_photo=%s|source_photo=%s\n'
-                              % (it.get('slug'), (it.get('slug') or '') in SOURCE_PHOTOS,
-                                 it.get('page_image'), it.get('image'),
-                                 bool(R._no_photo(it)), bool(it.get('img_source_photo'))))
-        except Exception as _dge:
-            print('sp diag failed: %r' % (_dge,), file=sys.stderr)
         _tpl_old = _TPL_WAS.get(str(it.get('slug') or ''), None)
         # _before_pages بتتحسب بعد مسح docs/، فبتطلع فاضية دايمًا. المرجع الصح هو نسخة
         # الصفحات القديمة اللي بتتاخد قبل المسح (_prev_news).
