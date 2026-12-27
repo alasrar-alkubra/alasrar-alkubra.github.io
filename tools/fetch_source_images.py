@@ -341,10 +341,11 @@ def date_gap_days(story_date, u):
     return (story_date - d).days
 
 
-def page_image_candidates(html, base):
+def page_image_candidates(html, base, scope=None):
     """يرجّع [(url, source)] بترتيب الأولوية (main 19/12 20:53):
     JSON-LD → og:image بعد upgrade_url → أكبر srcset → twitter:image → أكبر <img>.
-    الـsource بيتسجل في اللوج عشان نعرف أنهي مصدر بينفع مع أنهي موقع."""
+    الـsource بيتسجل في اللوج عشان نعرف أنهي مصدر بينفع مع أنهي موقع.
+    scope=(start,end) بيحدّ صور <img> على نافذة المتن (main 27/12 16:50)."""
     ranked = []
 
     def add(u, source):
@@ -407,13 +408,23 @@ def page_image_candidates(html, base):
     for m in re.finditer(r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)', html, re.I):
         add(upgrade_url(m.group(1)), 'twitter')
 
-    # 5) أكبر <img> في الصفحة (نتخطى اللوجوهات والأيقونات)
-    for m in re.finditer(r'<img[^>]+(?:data-src|data-lazy-src|src)=["\']([^"\']+\.(?:jpe?g|png|webp)[^"\']*)', html, re.I):
+    # 5) <img> — من نافذة المتن بس لو اتبعتت (main 27/12 16:50): صور aside و«ذات صلة»
+    # و«الأكثر قراءة» هي أغلب الرفض. النداء بيرجع للصفحة كلها لو المتن ما رجّعش حاجة.
+    _ih = html
+    if scope:
+        try:
+            _ih = html[int(scope[0]):int(scope[1])]
+        except Exception:
+            _ih = html
+    for m in re.finditer(r'<img[^>]+(?:data-src|data-lazy-src|src)=["\']([^"\']+\.(?:jpe?g|png|webp)[^"\']*)', _ih, re.I):
         u = m.group(1)
         low = u.lower()
         if any(k in low for k in ('logo', '/themes/', 'icon', 'sprite', 'avatar', 'flag')):
             continue
-        add(upgrade_url(u), 'img')
+        _full = upgrade_url(u)
+        if scope and in_related_block(html, _full):
+            continue
+        add(_full, 'img')
 
     seen, clean = set(), []
     for u, source in ranked:
@@ -422,6 +433,37 @@ def page_image_candidates(html, base):
         seen.add(u)
         clean.append((u, source))
     return clean
+
+
+def article_scope_bounds(html):
+    """حدود نافذة المتن كأرقام — نفس قاعدة article_scope بلا قص النص."""
+    h = str(html or '')
+    m = re.search(r'<h1\b[\s\S]{0,200}?</h1>', h, re.I)
+    start = m.end() if m else 0
+    a = h.find('</article>', start)
+    end = a if a != -1 else min(len(h), start + 12000)
+    return start, end
+
+
+BODY_STAT = {'stories': 0, 'body': 0, 'page': 0, 'fallback': 0}
+
+
+def body_first_candidates(html, base):
+    """مرشحي المتن الأول، وبعدهم مرشحي الصفحة كلها (main 27/12 16:50).
+    الدقة من المتن، والتغطية من الصفحة: مفيش خبر بيخسر مرشح كان هيلاقيه."""
+    try:
+        _scope = article_scope_bounds(html)
+    except Exception:
+        _scope = None
+    _body = page_image_candidates(html, base, scope=_scope)
+    _all = page_image_candidates(html, base)
+    _seen = set(u for u, _s in _body)
+    BODY_STAT['stories'] += 1
+    BODY_STAT['body'] += len(_body)
+    BODY_STAT['page'] += len(_all)
+    if not _body:
+        BODY_STAT['fallback'] += 1
+    return _body + [x for x in _all if x[0] not in _seen]
 
 
 GENERIC_ALTS = ('صورة أرشيفية', 'أرشيفية', 'صورة عامة', 'صورة تعبيرية', 'صورة',
@@ -1930,7 +1972,7 @@ def main():
                 cap_hit = False
                 # ١٥ مرشح بدل ٨ (main 20/12 20:43): صفحات البلد وسكاي بتحط أيقونات
                 # ٩٠×٢٣ قبل الصورة الحقيقية، فالقص عند ٨ كان بيخلي الصورة الحقيقية برة المدى.
-                for cand, cand_src in page_image_candidates(html, url)[:15]:
+                for cand, cand_src in body_first_candidates(html, url)[:15]:
                     _tried_cands += 1
                     try:
                         st, data = get(cand, timeout=8)
@@ -2214,6 +2256,14 @@ def main():
         with open(LOG, 'a', encoding='utf-8') as _qfh:
             _qfh.write('- | - | - | - | - | - | queue: %d item(s) waiting for eye review -> %s\n'
                        % (len(QUEUE_ITEMS), os.path.basename(_qpath)))
+    _bstat = ('body scope: %d story(ies), %d candidate(s) in the article window first, '
+              '%d used the whole page' % (BODY_STAT['stories'], BODY_STAT['body'], BODY_STAT['fallback']))
+    print(_bstat)
+    try:
+        with open(LOG, 'a', encoding='utf-8') as _bfh:
+            _bfh.write('- | - | - | - | - | - | %s\n' % _bstat)
+    except Exception as _be:
+        print('body scope log failed %r' % (_be,))
     print('source photos: %d fetched, %d tried' % (done, tried))
     print('pillow: %s' % ('yes' if Image is not None else 'MISSING'))
     return 0
