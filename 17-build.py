@@ -8232,8 +8232,12 @@ def main():
             except OSError as _exc:
                 print('stale note rewrite failed %s: %r' % (_sd, _exc), file=sys.stderr)
         _n0 = _n1 = -1
+        _nfound = -1
         if _drop and _smtxt:
             _n0 = _smtxt.count('<url>')
+            # (main 27/12 11:39) كم واحدة من قائمة الشيل موجودة في الملف فعلًا؟ الفرق بين
+            # «القائمة فيها ١٤١» و«الملف نزل ٥» لازم يبان في السطر نفسه، مش يتفسّر بالتخمين.
+            _nfound = sum(1 for _p in _drop if (BASE + _p) in _smtxt)
             for _p in _drop:
                 _smtxt = re.sub(r'<url><loc>%s</loc>.*?</url>' % re.escape(BASE + _p), '', _smtxt)
             _n1 = _smtxt.count('<url>')
@@ -8243,12 +8247,19 @@ def main():
                         _fh.write(_smtxt)
                 except OSError as _exc:
                     print('sitemap drop failed: %r' % (_exc,), file=sys.stderr)
-                print('sitemap: dropped %d page(s) (redirect stubs + retired)' % (_n0 - _n1,), file=sys.stderr)
+                print('sitemap drop: %d page(s) removed from the map (redirect stubs + retired)'
+                      % (_n0 - _n1,), file=sys.stderr)
+        _disk = -1
+        try:
+            with open(_smpath, encoding='utf-8') as _fh:
+                _disk = _fh.read().count('<loc>')
+        except OSError:
+            _disk = -1
         print('stale pages: %d not built this run, %d note(s) rewritten to their own build stamp, '
               '%d already correct, %d skipped, %d redirect stub(s), %d retired page(s) marked noindex, '
-              'drop list %d, sitemap urls %d -> %d'
+              'drop list %d, in the map %d, urls %d -> %d, on disk %d'
               % (_st['pages'], _st['fixed'], _st['ok'], _st['skipped'], _st['stubs'], _st['retired'],
-                 len(_drop), _n0, _n1),
+                 len(_drop), _nfound, _n0, _n1, _disk),
               file=sys.stderr)
     except Exception as _exc:
         print('stale page pass failed: %r' % (_exc,), file=sys.stderr)
