@@ -736,6 +736,45 @@ finally:
                          '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                          + ''.join(_parts) + '</sitemapindex>\n')
         # robots.txt بيتكتب في 17-build.py بترتيب: الفهرس أول سطر (main 24/12 19:17).
+    # (main 27/12 11:58) شيل صفحات التحويل والمسجّلين في retired.json من الخريطة **بعد**
+    # كل حاجة: التمريرة اللي جوه 17-build بتشيلهم من النص اللي هي كتبته، لكن الملف
+    # النهائي بيرجع فيه الاتنين (in the map 5 يعني مكانوش في النص وقت الشيل). الحل:
+    # تمريرة أخيرة على الملف نفسه، بعد exec، وهي آخر من يلمس sitemap.xml.
+    try:
+        import re as _re6, os as _os6, json as _j6
+        _sp6 = _os6.path.join('docs', 'sitemap.xml')
+        if _os6.path.exists(_sp6):
+            _t6 = open(_sp6, encoding='utf-8').read()
+            _n6 = _t6.count('<loc>')
+            _drop6 = []
+            _nd6 = _os6.path.join('docs', 'news')
+            for _d6 in (_os6.listdir(_nd6) if _os6.path.isdir(_nd6) else []):
+                _f6 = _os6.path.join(_nd6, _d6, 'index.html')
+                try:
+                    with open(_f6, encoding='utf-8') as _fh6:
+                        if 'http-equiv="refresh"' in _fh6.read(800):
+                            _drop6.append('/news/%s/' % _d6)
+                except OSError:
+                    continue
+            try:
+                with open('content/retired.json', encoding='utf-8') as _rh6:
+                    for _r6 in (_j6.load(_rh6).get('slugs') or []):
+                        _s6 = str((_r6 or {}).get('slug') if isinstance(_r6, dict) else _r6 or '').strip()
+                        if _s6:
+                            _drop6.append('/news/%s/' % _s6)
+            except (OSError, ValueError):
+                pass
+            for _p6 in _drop6:
+                _t6 = _re6.sub(r'<url><loc>%s</loc>.*?</url>'
+                               % _re6.escape('https://alasrar-alkubra.github.io' + _p6), '', _t6)
+            _m6 = _t6.count('<loc>')
+            if _m6 != _n6:
+                with open(_sp6, 'w', encoding='utf-8') as _fh6:
+                    _fh6.write(_t6)
+            print('sitemap: dropped %d redirect/retired page(s) after the build (%d -> %d)'
+                  % (_n6 - _m6, _n6, _m6), file=_sys.stderr)
+    except Exception as _e6:
+        print('sitemap drop failed: %r' % (_e6,), file=_sys.stderr)
     # بوابة الصور (main 19/12 03:50): ممنوع أي صفحة تتنشر بمسار صورة مش موجود.
     try:
         import re as _re4, json as _j4, os as _o4
