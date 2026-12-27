@@ -714,6 +714,24 @@ def page_stamp_time(it):
     return NOW
 
 
+def page_updated_time(it):
+    """وقت آخر تعديل من edits.json — يظهر على الصفحة بس لو جاء بعد النشر (main 27/12 18:15)."""
+    _v = str((it or {}).get('_edit_applied') or '')
+    if not _v:
+        try:
+            _e = edits_map().get(str((it or {}).get('slug') or '')) or {}
+            _v = str(_e.get('at') or '')
+        except Exception:
+            _v = ''
+    if not _v:
+        return None
+    try:
+        _d = _parse_publication_time(_v)
+    except Exception:
+        _d = None
+    return _d if isinstance(_d, _dtm.datetime) else None
+
+
 def published_index_cached():
     if not _PUBIDX_CACHE:
         try:
@@ -947,6 +965,12 @@ try:
         ('                _note3 = (\'<p class="pnote">نُشرت هذه المادة في %s الساعة %s بتوقيت القاهرة. \'\n                          % (day(NOW), clock(NOW))',
          '                _stamp3 = page_stamp_time(_it3)\n                _note3 = (\'<p class="pnote">نُشرت هذه المادة في %s الساعة %s بتوقيت القاهرة. \'\n                          % (day(_stamp3), clock(_stamp3))',
          'stamp: revived page'),
+        ("        _stamp = page_stamp_time(it)\n        _pub = f'نُشرت هذه المادة في {day(_stamp)} الساعة {clock(_stamp)} بتوقيت القاهرة. '",
+         "        _stamp = page_stamp_time(it)\n        _pub = f'نُشرت هذه المادة في {day(_stamp)} الساعة {clock(_stamp)} بتوقيت القاهرة. '\n        _upd = page_updated_time(it)\n        if _upd is not None and _upd > _stamp:\n            _pub += f'حُدّثت في {day(_upd)} الساعة {clock(_upd)} بتوقيت القاهرة. '",
+         'stamp: updated line'),
+        ('                _stamp3 = page_stamp_time(_it3)\n                _note3 = (\'<p class="pnote">نُشرت هذه المادة في %s الساعة %s بتوقيت القاهرة. \'\n                          % (day(_stamp3), clock(_stamp3))',
+         '                _stamp3 = page_stamp_time(_it3)\n                _upd3 = page_updated_time(_it3)\n                _note3 = (\'<p class="pnote">نُشرت هذه المادة في %s الساعة %s بتوقيت القاهرة. \'\n                          % (day(_stamp3), clock(_stamp3))\n                          + ((\'حُدّثت في %s الساعة %s بتوقيت القاهرة. \'\n                              % (day(_upd3), clock(_upd3)))\n                             if (_upd3 is not None and _upd3 > _stamp3) else \'\')',
+         'stamp: updated line revive'),
     ]
     for _o1, _n1, _t1 in _WIRE_PATCHES:
         if _o1 in _src:
