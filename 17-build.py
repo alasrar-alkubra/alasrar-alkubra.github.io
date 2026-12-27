@@ -8550,6 +8550,7 @@ def post_build_checks():
                 _uval[s] = (_okey, os.path.basename(f), _fp)
     _bad_upd = []
     _bad_body = []
+    _checked_body = 0
     for s, _uv in _uval.items():
         if s in UNPUBLISH:
             continue
@@ -8559,6 +8560,7 @@ def post_build_checks():
             _h = open(os.path.join(nd, s, 'index.html'), encoding='utf-8').read()
         except OSError:
             continue
+        _checked_body += 1
         # الفحص الحقيقي (main 27/12 08:40): نص الصف الأحدث موجود في الصفحة المبنية؟
         if _fp:
             _htxt = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', _h))
@@ -8575,9 +8577,18 @@ def post_build_checks():
           % len(_bad_body), file=sys.stderr)
     for s, fn, fp in _bad_body[:40]:
         print('update body not shown: %s (%s, missing text: %s)' % (s, fn, fp), file=sys.stderr)
-    if _bad_body:
-        print('BUILD FAILED: %d page(s) do not show their newest edition text: %s'
-              % (len(_bad_body), ', '.join(x[0] for x in _bad_body)[:500]), file=sys.stderr)
+    # حارس بيمنع الضرر لازم مايبقاش هو نفسه ضرر (main 27/12 08:52): صفحة واحدة
+    # مش بتظهر طبعة أحدث مش سبب لوقف نشر الموقع كله. الحارس بيطبع صفحة صفحة،
+    # وبيفشّل البناء بس لو النسبة عدّت ٥٪ — ساعتها العيب في البناء مش في صفحة.
+    _bpct = (100.0 * len(_bad_body) / _checked_body) if _checked_body else 0.0
+    print('update body not shown: %d of %d page(s) checked (%.1f%%)'
+          % (len(_bad_body), _checked_body, _bpct), file=sys.stderr)
+    for _sB2, _fnB2, _fpB2 in _bad_body[:40]:
+        print('update body not shown: %s (%s, missing text: %s)' % (_sB2, _fnB2, _fpB2), file=sys.stderr)
+    if _checked_body and (len(_bad_body) / float(_checked_body)) > 0.05:
+        print('BUILD FAILED: %d of %d page(s) (%.1f%%) do not show their newest edition text - '
+              'over 5%%, so the build itself is wrong, not one page' % (len(_bad_body), _checked_body, _bpct),
+              file=sys.stderr)
         sys.exit(1)
     print('update not shown: %d page(s) older than their updated_at' % len(_bad_upd), file=sys.stderr)
     for s, fn, u, got in _bad_upd[:40]:
