@@ -8168,14 +8168,16 @@ def main():
             _ndirs = []
         for _sd in _ndirs:
             _sf = os.path.join(DIST, 'news', _sd, 'index.html')
-            if not os.path.isfile(_sf) or _sd in WRITTEN:
+            if not os.path.isfile(_sf):
                 continue
-            _st['pages'] += 1
             try:
                 with open(_sf, encoding='utf-8') as _fh:
                     _sh = _fh.read()
             except OSError:
                 continue
+            # (main 27/12 11:11) الفحص بعد الكتابة والتسجيل، وقبل شرط WRITTEN: الصفحة
+            # اللي بتتكتب كـredirect أو بتتسحب في نفس البناء بتتسجل في WRITTEN، وكان
+            # الشرط بيعدّيها فبتفضل في الـsitemap. الشرط بيتخطى سطر النشر بس، مش الفحص.
             if _sd in _RET:
                 _drop.append('/news/%s/' % _sd)
                 if 'content="noindex' not in _sh:
@@ -8195,6 +8197,9 @@ def main():
                 _st['stubs'] += 1
                 _drop.append('/news/%s/' % _sd)
                 continue
+            if _sd in WRITTEN:
+                continue
+            _st['pages'] += 1
             _pm = re.search(r'<p class="pnote">(.*?)</p>', _sh, re.S)
             if not _pm:
                 _st['skipped'] += 1
