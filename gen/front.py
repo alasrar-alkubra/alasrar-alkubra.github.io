@@ -82,19 +82,49 @@ def _ard(txt):
     return str(txt or '').translate(_AR_DIGITS)
 
 
+_SP_CRED = {}
+
+
+def _sp_credit(slug):
+    """كريدت صورة المصدر من content/source-photos.json (main 27/12 10:33)."""
+    if 'v' not in _SP_CRED:
+        _d = {}
+        try:
+            _root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+            with open(os.path.join(_root, 'content', 'source-photos.json'), encoding='utf-8') as _fh:
+                for _k, _v in (json.load(_fh).get('cards') or {}).items():
+                    _c = str((_v or {}).get('credit') or '').strip()
+                    if _c:
+                        _d[str(_k).strip()] = re.sub(r'^الصورة:\s*', '', _c)
+        except Exception:
+            _d = {}
+        _SP_CRED['v'] = _d
+    return _SP_CRED['v'].get(str(slug or '').strip(), '')
+
+
 def _credit(it, src):
-    """main 26/12 05:33: الكريدت على كارت الرئيسية، مش على صفحة الخبر بس."""
+    """main 26/12 05:33: الكريدت على كارت الرئيسية، مش على صفحة الخبر بس.
+    main 27/12 10:33: «الأسرار» ممنوع تبقى كريدت صورة. صورة مش بتاعتنا ما تتكتبش
+    باسمنا: الكارت ياخد كريدت صورة المصدر من source-photos.json، ولو مفيش يسكت.
+    الترتيب: كريدت محرر على الخبر، وبعده كريدت صورة المصدر، وبعده اسم المصدر، وبعده سكوت."""
     if not str(src or '').startswith('/assets/news/'):
         return ''
-    for k in ('img_credit_short', 'img_credit', 'source_name', 'img_source'):
+    for k in ('img_credit_short', 'img_credit'):
         v = str(it.get(k) or '').strip()
         if v:
+            return v[:40]
+    v = _sp_credit(it.get('slug'))
+    if v:
+        return v[:40]
+    for k in ('source_name', 'img_source'):
+        v = str(it.get(k) or '').strip()
+        if v and v not in ('الأسرار', 'قناة الأسرار'):
             return v[:40]
     u = str(it.get('source_url') or it.get('url') or '')
     m = re.match(r'https?://(?:www\.)?([^/]+)', u)
     if m:
         return m.group(1)
-    return 'الأسرار'
+    return ''
 
 
 _GRAPHIC_CACHE = {}
