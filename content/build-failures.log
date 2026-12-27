@@ -27,3 +27,9 @@ Traceback (most recent call last):
   File "<string>", line 1, in <module>
 AttributeError: deliberate real exception test
 --- end of build log ---
+2026-12-27T06:10:34Z | run 52067003618 | event workflow_dispatch | sha c0fea68d0209c98c1eef048f243d3246691f55e1 | log captured below
+--- last 80 lines of the build log ---
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+AttributeError: deliberate real exception test
+--- end of build log ---
