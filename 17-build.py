@@ -5046,7 +5046,15 @@ def _edition_published(slug):
                 _pd = json.load(open(_p, encoding='utf-8'))
             except Exception:
                 continue
-            _t = iso(_parse_publication_time(_pd.get('generated_at')))
+            # (main 27/12 06:56) ملف طبعة بلا وقت نشر كان بيوقع البناء كله:
+            # iso(None) → AttributeError في نص الدالة. الوقت مايتخترعش، والصف يتشال
+            # بالاسم في اللوج بدل ما البناء يموت من غيره.
+            _gt = _parse_publication_time(_pd.get('generated_at'))
+            if _gt is None:
+                print('edition: skipped %s - no publish time'
+                      % os.path.basename(_p), file=sys.stderr)
+                continue
+            _t = iso(_gt)
             if not _t:
                 continue
             for _e in (_pd.get('entries') or []):
