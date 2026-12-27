@@ -1745,8 +1745,20 @@ try:
                     open(_p7, 'w', encoding='utf-8').write(_t7b)
                 except OSError:
                     pass
-    _sys.stderr.write('dup image pass: %d repeated image(s) removed, %d card(s) became text-only\n'
-                      % (_cnt7['n'], _cnt7['cards']))
+    # main 28/12 00:25: الكابشن/الكريدت اللي بيفضل معلّق بعد ما التمريرة اللي فوق شالت
+    # الصورة المكررة بيتشال معاها. سطر بيوصف صورة مش موجودة أسوأ من مفيش سطر.
+    _CAP7 = {'n': 0}
+    try:
+        _p7e = _os7.path.join('docs', 'index.html')
+        _t7e = open(_p7e, encoding='utf-8').read()
+        _t7f = _F._no_caption_without_image(_t7e)
+        _CAP7['n'] = len(_re7.findall(r'class="f2-cap"', _t7e)) - len(_re7.findall(r'class="f2-cap"', _t7f))
+        if _t7f != _t7e:
+            open(_p7e, 'w', encoding='utf-8').write(_t7f)
+    except Exception as _e7e:
+        _sys.stderr.write('orphan caption sweep skipped: %r\n' % (_e7e,))
+    _sys.stderr.write('dup image pass: %d repeated image(s) removed, %d card(s) became text-only, %d orphan caption(s) removed\n'
+                      % (_cnt7['n'], _cnt7['cards'], _CAP7['n']))
     # الختم مش صورة خبر (main 25/12 07:51): أي figure.pfig صورتها الختم/الفريم المحايد
     # بتتشال هي وكريدتها. كريدت ناشر تحت ختم الأسرار بيقول إن اللوجو صورة من مصدر.
     import glob as _glob8, re as _re8
