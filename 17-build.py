@@ -1997,6 +1997,19 @@ def _apply_overrides(rows):
             print('override dropped (slug is a redirect): %s' % _s, file=sys.stderr)
             continue
         if _s in _idx:
+            # (main 27/12 08:40) أوفررايد بلا عمر كان بيغلب طبعة أحدث للأبد، فالصفحة
+            # طابعها بيتجدد وجسمها بيقعد قديم. الصف بيتطبّق بس لو authored_at أحدث من
+            # updated_at بتاع الطبعة؛ ولو الطبعة أحدث بيتشال بالاسم في اللوج.
+            _oa = str(_o.get('authored_at') or '').strip()
+            _et = ''
+            for _i3 in _idx[_s]:
+                _et = max(_et, str((rows[_i3] or {}).get('updated_at') or ''))
+            if _oa and _et and not _iso_later(_oa, _et):
+                print('override skipped: edition is newer: %s (override %s vs edition %s)'
+                      % (_s, _oa, _et), file=sys.stderr)
+                continue
+            if not _oa:
+                print('override without authored_at (applied as before): %s' % _s, file=sys.stderr)
             _touched = 0
             for _i2 in _idx[_s]:
                 _row = dict(rows[_i2] or {})
@@ -8500,22 +8513,49 @@ def post_build_checks():
             u = str(r.get('updated_at') or '').strip()
             if not s or not u:
                 continue
+            # (main 27/12 08:40) الطابع الزمني مش دليل على إن الجسم نزل: صفحة أبو عيسى
+            # كان طابعها محدّث وجسمها قديم والفحص قال «تمام». بنخزّن بصمة نصية من جسم
+            # الصف الأحدث ونقارنها بنص الصفحة المبنية نفسها.
+            _b = r.get('body')
+            if isinstance(_b, list):
+                _bt = ' '.join(str(x) for x in _b if x)
+            else:
+                _bt = str(_b or '')
+            _bt = re.sub(r'\s+', ' ', _bt)
+            _fp = ''
+            for _cand in re.findall(r'[^\d٠-٩]{40,}', _bt):
+                _cand = _cand.strip()
+                if len(_cand) >= 40:
+                    _fp = _cand[:40]
+                    break
             if s not in _uval or _iso_later(u, _uval[s][0]):
-                _uval[s] = (u, os.path.basename(f))
+                _uval[s] = (u, os.path.basename(f), _fp)
     _bad_upd = []
-    for s, (u, fn) in _uval.items():
+    _bad_body = []
+    for s, _uv in _uval.items():
         if s in UNPUBLISH:
             continue
+        u, fn = _uv[0], _uv[1]
+        _fp = _uv[2] if len(_uv) > 2 else ''
         try:
             _h = open(os.path.join(nd, s, 'index.html'), encoding='utf-8').read()
         except OSError:
             continue
+        # الفحص الحقيقي (main 27/12 08:40): نص الصف الأحدث موجود في الصفحة المبنية؟
+        if _fp:
+            _htxt = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', _h))
+            if _fp not in _htxt:
+                _bad_body.append((s, fn, _fp))
         _m = re.search(r'"dateModified"\s*:\s*"([^"]+)"', _h)
         if not _m:
             _bad_upd.append((s, fn, u, 'no dateModified'))
             continue
         if _iso_later(u, _m.group(1)):
             _bad_upd.append((s, fn, u, _m.group(1)))
+    print('update body not shown: %d page(s) whose newest edition text is not in the page'
+          % len(_bad_body), file=sys.stderr)
+    for s, fn, fp in _bad_body[:40]:
+        print('update body not shown: %s (%s, missing text: %s)' % (s, fn, fp), file=sys.stderr)
     print('update not shown: %d page(s) older than their updated_at' % len(_bad_upd), file=sys.stderr)
     for s, fn, u, got in _bad_upd[:40]:
         print('update not shown: %s (%s, file %s vs page %s)' % (s, fn, u, got), file=sys.stderr)
