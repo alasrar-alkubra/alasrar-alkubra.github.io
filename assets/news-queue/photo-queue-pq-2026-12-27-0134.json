@@ -1,0 +1,25 @@
+{
+ "batch_id": "pq-2026-12-27-0134",
+ "created_at": "2026-12-27T01:48:55+00:00",
+ "filter": "floor 600 + stamp/logo/watermark (unchanged)",
+ "items": [
+  {
+   "n": 1,
+   "slug": "albnk-almrkzy-ytda-adhwn-khzanh-130-mlyar-26-dysmb-2026-k9s4",
+   "image_path": "pq-2026-12-27-0134/001.jpg",
+   "w": 1200,
+   "h": 675,
+   "source_page": "https://www.cairo24.com/2554303",
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/198/7/1200x675o/999.webp",
+   "source_host": "www.cairo24.com",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "9f087ee1d04a496160e41d36d66dd6c7c3cca077",
+   "from": "img",
+   "alt": "اقتصاد  \r\nالبنك المركزي",
+   "match": "caption",
+   "dup_of": null
+  }
+ ],
+ "sheets": []
+}
