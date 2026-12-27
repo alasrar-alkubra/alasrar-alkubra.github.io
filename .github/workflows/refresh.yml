@@ -563,11 +563,15 @@ jobs:
           # credit guard فوق الملف (main 22/12 18:49): صورة منافس منشورة مش سطر في النص،
           # لازم تبان أول حاجة بعد الهيدر عشان محدش يقرا الملف ويعدي عليها.
           _cred = [_l for _l in _keep if _l.startswith('credit guard:')]
+          # (main 27/12 11:10) حارس الصفحات المجمّدة كان بيطبع سطره وما بيوصلش للملف:
+          # _rest بيتقص على آخر ٤٠ سطر، وبعده بتيجي سطور مراحل الفريم فالرقم بيقع بره.
+          # حارس ما بيقولش = حارس مش موجود، فبقى ليه قسمه زي credit guard.
+          _sp = [_l for _l in _keep if _l.startswith('stale pages:')]
           _hero = [_l for _l in _keep if _l.startswith('hero diag') or _l.startswith('hero cand') or _l.startswith('hero rendered')]
           # سطور تخطّي الطبعة القديمة كتير (١٠٠+) وبتقع بره آخر ٤٠ سطر، فبتختفي من الملف
           # وتبان كأن الفلتر مشتغلش (main 24/12 11:22). بنجمعهم في سطر واحد فوق.
           _stale = [_l for _l in _keep if _l.startswith('edition file skipped (stale):')]
-          _rest = [_l for _l in _keep if not _l.startswith('credit guard:') and not _l.startswith('hero diag') and not _l.startswith('hero cand') and not _l.startswith('hero rendered') and not _l.startswith('edition file skipped (stale):')]
+          _rest = [_l for _l in _keep if not _l.startswith('credit guard:') and not _l.startswith('stale pages:') and not _l.startswith('hero diag') and not _l.startswith('hero cand') and not _l.startswith('hero rendered') and not _l.startswith('edition file skipped (stale):')]
           _head = ['built_at: %s' % (v.get('built_at') or '-'),
                    'items: %s' % (v.get('items') or 0),
                    'sitemap urls: %d' % sm,
@@ -580,7 +584,7 @@ jobs:
                            % (len(_stale), '; '.join(x.split(': ', 1)[1] for x in _stale[:3])))
           _notes = _head + [
                     'edition files: content/editorial.json plus EVERY content/ed/*.json part, merged in generated_at order; a part older than 24h is skipped — content/ed/ is not an archive (main 24/12 10:52)',
-                    'rule: read EVERY row of a slug in editorial_not_applied before judging it — rejected and no_effect are different causes, and a slug can carry both (main 24/12 09:52)'] + _cred + _hero + _rest[-40:]
+                    'rule: read EVERY row of a slug in editorial_not_applied before judging it — rejected and no_effect are different causes, and a slug can carry both (main 24/12 09:52)'] + _cred + _sp + _hero + _rest[-40:]
           with open('content/build-notes.txt', 'w', encoding='utf-8') as fh:
               fh.write('\n'.join(_notes) + '\n')
           print('build notes: %d line(s)' % len(_notes))
