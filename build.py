@@ -971,6 +971,9 @@ try:
         ('                _stamp3 = page_stamp_time(_it3)\n                _note3 = (\'<p class="pnote">نُشرت هذه المادة في %s الساعة %s بتوقيت القاهرة. \'\n                          % (day(_stamp3), clock(_stamp3))',
          '                _stamp3 = page_stamp_time(_it3)\n                _upd3 = page_updated_time(_it3)\n                _note3 = (\'<p class="pnote">نُشرت هذه المادة في %s الساعة %s بتوقيت القاهرة. \'\n                          % (day(_stamp3), clock(_stamp3))\n                          + ((\'حُدّثت في %s الساعة %s بتوقيت القاهرة. \'\n                              % (day(_upd3), clock(_upd3)))\n                             if (_upd3 is not None and _upd3 > _stamp3) else \'\')',
          'stamp: updated line revive'),
+        ('    for it in items + older:\n        apply_source_photos([it])',
+         "    for it in items + older:\n        # الطبقة فوق كل مصدر بيغذي الصفحة، مش فوق الأرشيف بس (main 27/12 18:17):\n        # متن صفحات الطبعة بييجي من content/ed، فصف الأرشيف مش هو اللي بيتبني.\n        try:\n            apply_edits([it])\n        except Exception as _ee9:\n            print('edits: page-loop apply failed %r' % (_ee9,), file=sys.stderr)\n        apply_source_photos([it])",
+         'edits: page loop'),
     ]
     for _o1, _n1, _t1 in _WIRE_PATCHES:
         if _o1 in _src:
