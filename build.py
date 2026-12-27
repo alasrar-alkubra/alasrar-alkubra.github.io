@@ -1530,9 +1530,17 @@ try:
     except Exception:
         _pc9 = {}
     _sp9 = 0
+    try:
+        _sp9c = json.load(open(os.path.join('content', 'source-photos.json'), encoding='utf-8')).get('cards') or {}
+    except Exception:
+        _sp9c = {}
     for _p9 in _glob9.glob(_os9.path.join('docs', 'news', '*', 'index.html')):
         _slug9 = _os9.path.basename(_os9.path.dirname(_p9))
-        _c9 = _pc9.get(_slug9) or {}
+        # (main 27/12 13:58) مصدرين للكريدت: source-photos.json (ملف الديسك الأحدث) و
+        # photo-credits.json (المفهرس يدويًا). التمريرة كانت بتقرا التاني بس، فصور
+        # الدفعات في الأول كانت بتتخطى. الأسبقية صريحة: source-photos.json يكسب،
+        # وphoto-credits.json احتياطي — عشان الصفوف الشغالة القديمة متخسرش.
+        _c9 = _sp9c.get(_slug9) or _pc9.get(_slug9) or {}
         _ct9 = str(_c9.get('credit') or '').strip()
         _img9 = '/assets/news/%s.jpg' % _slug9
         if not _ct9 or not _os9.path.exists(_img9.lstrip('/')):
@@ -1568,6 +1576,7 @@ try:
             except OSError:
                 pass
     _sys.stderr.write('source photo on published pages: %d page(s) now show the package photo and its credit\n' % _sp9)
+    _pfig_probe('after-source-photo-pass')
     # الختم مش «صورة تعبيرية» (main 25/12 09:09): اللوجو كان بيتطبع تحته «صورة تعبيرية»
     # في الـalt وفي كابشن الكارت. الشعار ليه اسمه: alt="شعار الأسرار" والكابشن «الأسرار».
     # وعلى الرئيسية: الختم على كارتين بالكتير — الباقي كارت نصّي نضيف.
@@ -1678,6 +1687,7 @@ try:
                 except OSError:
                     pass
         _sys.stderr.write('seal cap (final): %d page(s) trimmed\n' % _n8)
+        _pfig_probe('after-sealcap-final')
     else:
         _sys.stderr.write('seal cap (final): _cap_seals missing\n')
 except Exception as _e8:
