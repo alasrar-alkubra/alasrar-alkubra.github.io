@@ -316,7 +316,9 @@ def render_match(m, now, base, doc_updated='', canon=None):
         _pre = '<h2 class="lv-h2">قبل الماتش</h2><div class="lv-pre">%s%s</div>' % (rows, cd)
     _u = _dt(m.get('updated') or doc_updated)
     if _u:
-        head += '<div class="lv-meta lv-stamp" id="lv-stamp">آخر تحديث %s · التوقيت بتوقيت القاهرة</div>' % _clock(_u)
+        # main 27/12 16:35: الوقت لوحده مضلل — التاريخ لازم يبقى جنبه.
+        head += ('<div class="lv-meta lv-stamp" id="lv-stamp">آخر تحديث %s — %s · التوقيت بتوقيت القاهرة</div>'
+                 % (_clock(_u), ar_num(_u.strftime('%Y-%m-%d'))))
     # بلوك المتابعة يختفي خالص لو مفيش تحديثات (main 21/12 14:18): صفحة فاضية أسوأ من بلوك ناقص
     _tl = _updates_html(m)
     # lv-empty = بلوك «مفيش تحديثات» الفاضي، فمالوش لازمة يتعرض خالص
@@ -415,7 +417,7 @@ def render_match(m, now, base, doc_updated='', canon=None):
     if(!d.updated||d.updated===cur) return;
     cur=d.updated; draw(d);
     var st=document.getElementById('lv-stamp');
-    if(st){var t=new Date(d.updated); if(!isNaN(t)) st.textContent='آخر تحديث '+ar(('0'+t.getHours()).slice(-2))+':'+ar(('0'+t.getMinutes()).slice(-2))+' · التوقيت بتوقيت القاهرة';}
+    if(st){var t=new Date(d.updated); if(!isNaN(t)) st.textContent='آخر تحديث '+ar(('0'+t.getHours()).slice(-2))+':'+ar(('0'+t.getMinutes()).slice(-2))+' — '+ar(t.getFullYear())+'-'+ar(('0'+(t.getMonth()+1)).slice(-2))+'-'+ar(('0'+t.getDate()).slice(-2))+' · التوقيت بتوقيت القاهرة';}
   }
   function tick(){
     fetch(RAW+'?t='+Date.now(),{cache:'no-store'})
@@ -968,7 +970,7 @@ def render_index(doc, now, base, stale=False):
     _upd = _dt(doc.get('updated')) or now
     _age = (now - _upd).total_seconds() / 60.0
     _warn = _age > WARN_MIN or _age < -5
-    stamp = 'آخر تحديث للنتايج: %s' % _clock(_upd)
+    stamp = 'آخر تحديث للنتايج: %s — %s' % (_clock(_upd), ar_num(_upd.strftime('%Y-%m-%d')))
 
     parts = ['<h1 class="lv-title">مواعيد الماتشات والنتايج</h1>']
     if _warn:
