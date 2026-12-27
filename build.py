@@ -689,6 +689,24 @@ if _PUB5_OLD in _src:
 else:
     _sys.stderr.write('publish-time patch 5: anchor missing\n')
 
+
+# مؤقت (main 27/12 13:30): تشخيص اختفاء figure.pfig — بيتشال مع الإصلاح.
+def _pfig_probe(_tag):
+    try:
+        import os as _o, sys as _s2
+        for _sl in ('amrw-slama-aan-rHyl-mHmd-mnyr-qa-ala-fn-fy-qlwb-alnas',
+                    'hal-syty-yfrd-altaadl-ala-lyfrbwl-fy-aldwry-alanjlyzy-a4eb',
+                    'altalym-alaaly-nhw-138-alf-talb-wafd-mn-119-dwla-baljamaat-a-30f0'):
+            _p = _o.path.join('docs', 'news', _sl, 'index.html')
+            try:
+                _t = open(_p, encoding='utf-8').read()
+                _h = '<figure class="pfig">' in _t
+            except OSError:
+                _h = 'NOFILE'
+            _s2.stderr.write('PFIG %s %s fig=%s\n' % (_tag, _sl[:24], _h))
+    except Exception:
+        pass
+
 try:
     # main 26/12 06:44: صيغة تاريخ واحدة بايثون يرفضها (+0200 بدل +02:00) وقّفت
     # الطبعة كلها (١٥٦٦ صف → صفر). التطبيع هنا بيغطي كل مواضع القراءة في البناء.
@@ -712,6 +730,7 @@ try:
     except Exception as _eiso:
         _sys.stderr.write('iso guard skipped: %r\n' % (_eiso,))
     exec(compile(_src, '17-build.py', 'exec'))
+    _pfig_probe('after-exec')
 finally:
     import os as _os
     # فهرس خرائط في مسار إضافي (main 18/12 20:44): جوجل مش قادر يجيب /sitemap.xml من
@@ -1477,6 +1496,7 @@ try:
                     pass
     _sys.stderr.write('dup image pass: %d repeated image(s) removed, %d card(s) became text-only\n'
                       % (_cnt7['n'], _cnt7['cards']))
+    _pfig_probe('after-dup')
     # الختم مش صورة خبر (main 25/12 07:51): أي figure.pfig صورتها الختم/الفريم المحايد
     # بتتشال هي وكريدتها. كريدت ناشر تحت ختم الأسرار بيقول إن اللوجو صورة من مصدر.
     import glob as _glob8, re as _re8
@@ -1810,3 +1830,5 @@ try:
                            '%d -> %d url(s) on disk\n' % (len(_d7), _n7, _m7))
 except Exception as _e7:
     _sys7.stderr.write('sitemap stubs (final) failed: %r\n' % (_e7,))
+
+_pfig_probe('end-of-build')
