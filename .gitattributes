@@ -1,12 +1,18 @@
-# main 27/12 15:22: ملفات الحالة ملك التشغيلة، مش ملك أي وكيل.
-# عند التعارض، نسخة الفرع الحالي تكسب، والتعارض مبيوقفش الـpush.
-# الملفات دي مالهاش معنى أدبي: آخر نسخة مكتوبة هي الصح، مش دمج بين نسختين.
+# main 27/12 15:22، مصحّح 15:25 (main): في نوعين من ملفات content/، والفرق مهم.
+#
+# (أ) حالة داخلية بيكتبها الكود = ملك التشغيلة. مفيش وكيل يكتبها.
+#     عند التعارض نسخة الفرع الحالي تكسب، والتعارض مبيوقفش الـpush.
+#     الملفات دي مالهاش معنى أدبي: آخر نسخة مكتوبة هي الصح، مش دمج بين نسختين.
 content/photo-queue-seen.json   merge=ours
 content/photo-url-index.json    merge=ours
-content/photo-approvals.json    merge=ours
 content/photo-eye-queue.json    merge=ours
 content/photo-hashes.json       merge=ours
 content/source-photos.json      merge=ours
 content/photo-sources.json      merge=ours
 content/priority-slugs.json     merge=ours
 content/page-first-seen.json    merge=ours
+#
+# (ب) دَخل: بيتكتب بره الكود (مكتب الصور بيقرر، الوكيل بيحطه)، والكود بيقراه ومش بيعدّله.
+#     ده مسموح للوكيل يكتبه — وإلا قرارات المكتب مش هتوصل أبدًا.
+#     merge=ours هنا مش هتضر لأن الكود مش بيكتب الملف، فمفيش نسختين يتعارضوا.
+content/photo-approvals.json    merge=ours
