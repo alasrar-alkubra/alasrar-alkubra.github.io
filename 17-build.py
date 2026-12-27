@@ -2049,9 +2049,14 @@ def _load_editorial_raw():
                 g = g.replace(tzinfo=D.TZ)
             age = (NOW - g.astimezone(D.TZ)).total_seconds()
             if age > EDITORIAL_STALE_AFTER:
+                # (main 27/12 06:00) الحالة المحفوظة ما تغلبش صف طبعة أحدث منها أبدًا.
+                # البوابة كانت return بترمي كل content/ed/*.json لما editorial.json يقدم،
+                # فصفحة تل أبيب فضلت بمتن 03:20 وصف 05:20 موجود (27/12 06:00).
+                # من هنا: «قديم» تحذير في اللوج، والحالة المحفوظة تبقى للحالات اللي
+                # مالهاش صف طبعة أصلًا (فرع «no entries» تحت).
                 EDIT_STATE['state'] = 'stale'
-                # الخبر الأول لا يسقط لأن الطبعة قديمة: صفحة بلا خبر أول أسوأ من خبر أول متأخر
-                return _saved_editorial()
+                print('editorial: stale (age %.0fm) - using edition rows anyway'
+                      % (age / 60.0), file=sys.stderr)
             if age < -600:
                 EDIT_STATE['state'] = 'future'
                 return _saved_editorial()
