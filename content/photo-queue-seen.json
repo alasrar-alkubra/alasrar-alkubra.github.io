@@ -1,5 +1,5 @@
 {
- "note": "27/12 15:11 — released 106 rows by name: the ones whose image date is present and within 30 days (the dry-run accept set). The 224 small rows and the 15 R5 rows stay untouched.",
+ "note": "سلَغات الطابور: منتظرة أو مرفوضة. بتشيل نفسها لما الصورة تتنقل لـassets/news.",
  "slugs": {
   "zeng-ai-ttbyq-yjm-aadwat-alai-fy-mkan-wahd": {
    "batch": "pq-2026-12-23-0900",
@@ -111,17 +111,6 @@
    "source_page": "https://www.elbalad.news/7229098",
    "alt": "إصابة  11 شخص في تصادم تريلا وسيارة ربع نقل بطريق أسيوط منفلوط"
   },
-  "asywt-Dbt-5-tn-skr-w40-jwal-asmda-bmnflwT": {
-   "batch": "pq-2026-12-23-1310",
-   "n": 3,
-   "at": "2026-12-23T13:10:48+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/694950750531202612230223282328.jpg",
-   "source_page": "https://www.elbalad.news/7229083",
-   "alt": "حملات تموينية باسيوط"
-  },
   "ayn-shams-tdryb-Syfy-mjany-wDwabT-llamtHanat": {
    "batch": "pq-2026-12-23-1310",
    "n": 12,
@@ -155,28 +144,6 @@
    "source_page": "https://www.elbalad.news/7228975",
    "alt": "جانب من الحدث"
   },
-  "Hryq-mHwl-mHtTt-myah-bwlaq-alwady-aljdyd": {
-   "batch": "pq-2026-12-23-1310",
-   "n": 16,
-   "at": "2026-12-23T13:11:14+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/4/800x450o/825.webp",
-   "source_page": "https://www.cairo24.com/2552719",
-   "alt": "جانب من اندلاع حريق"
-  },
-  "Hryq-mSna-mwad-ghdhayya-balbdrsHyn": {
-   "batch": "pq-2026-12-23-1310",
-   "n": 17,
-   "at": "2026-12-23T13:11:15+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/6921829931814202612050550575057.jpg",
-   "source_page": "https://www.elbalad.news/7229026",
-   "alt": "أرشيفية"
-  },
   "tayd-aladam-laml-fy-shbra-alkhyma": {
    "batch": "pq-2026-12-23-1310",
    "n": 19,
@@ -198,28 +165,6 @@
    "candidate_url": "https://img.youm7.com/xlarge/202303141047584758.jpg",
    "source_page": "https://www.youm7.com/story/2026/12/22/%D8%A5%D8%B5%D8%A7%D8%A8%D8%A9-6-%D8%A3%D8%B4%D8%AE%D8%A7%D8%B5-%D9%81%D9%8A-%D8%A7%D9%86%D9%82%D9%84%D8%A7%D8%A8-%D9%85%D9%8A%D9%83%D8%B1%D9%88%D8%A8%D8%A7%D8%B5-%D8%A8%D8%B7%D8%B1%D9%8A%D9%82-%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D8%B5%D8%AD%D8%B1%D8%A7%D9%88%D9%8A/7663885",
    "alt": "إصابة 6 أشخاص في انقلاب ميكروباص بطريق الإسكندرية الصحراوي"
-  },
-  "alsytra-ala-hryq-bshqa-sknya-bawsym-dwn-asabat": {
-   "batch": "pq-2026-12-23-1310",
-   "n": 24,
-   "at": "2026-12-23T13:14:43+00:00",
-   "verdict": "waiting",
-   "w": 550,
-   "h": 289,
-   "candidate_url": "https://img.youm7.com/xlarge/202503250218241824.jpg",
-   "source_page": "https://www.youm7.com/story/2026/12/22/%D8%A7%D9%84%D8%B3%D9%8A%D8%B7%D8%B1%D8%A9-%D8%B9%D9%84%D9%89-%D8%AD%D8%B1%D9%8A%D9%82-%D8%AF%D8%A7%D8%AE%D9%84-%D8%B4%D9%82%D8%A9-%D8%B3%D9%83%D9%86%D9%8A%D8%A9-%D8%A8%D8%A3%D9%88%D8%B3%D9%8A%D9%85-%D8%AF%D9%88%D9%86-%D8%A5%D8%B5%D8%A7%D8%A8%D8%A7%D8%AA/7663870",
-   "alt": "السيطرة على حريق داخل شقة سكنية بأوسيم دون إصابات"
-  },
-  "asaba-5-ashkhas-fy-tsadm-syara-wdraja-narya-bmnyt-sndwb-baldqhlya": {
-   "batch": "pq-2026-12-23-1310",
-   "n": 25,
-   "at": "2026-12-23T13:14:56+00:00",
-   "verdict": "waiting",
-   "w": 550,
-   "h": 289,
-   "candidate_url": "https://img.youm7.com/xlarge/20260706043101311_380.jpg",
-   "source_page": "https://www.youm7.com/story/2026/12/22/%D8%A5%D8%B5%D8%A7%D8%A8%D8%A9-5-%D8%A3%D8%B4%D8%AE%D8%A7%D8%B5-%D8%A5%D8%AB%D8%B1-%D8%AA%D8%B5%D8%A7%D8%AF%D9%85-%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9-%D9%85%D9%84%D8%A7%D9%83%D9%8A-%D9%88%D8%AF%D8%B1%D8%A7%D8%AC%D8%A9-%D9%86%D8%A7%D8%B1%D9%8A%D8%A9-%D9%81%D9%8A/7664414",
-   "alt": "إصابة 5 أشخاص إثر تصادم سيارة ملاكي ودراجة نارية في منية سندوب بالدقهلية"
   },
   "aldakhlya-dbt-saeq-nql-astdm-bsyara-amda-fy-alnzha": {
    "batch": "pq-2026-12-23-1310",
@@ -265,28 +210,6 @@
    "source_page": "https://www.youm7.com/story/2026/12/22/%D8%A7%D9%84%D8%AD%D8%A8%D8%B3-%D8%B3%D9%86%D8%A9-%D9%85%D8%B9-%D8%A7%D9%84%D8%B4%D8%BA%D9%84-%D9%84%D8%B3%D8%A7%D8%A6%D9%82-%D8%AA%D8%B3%D8%A8%D8%A8-%D9%81%D9%89-%D9%88%D9%81%D8%A7%D8%A9-%D9%81%D8%AA%D8%A7%D8%A9-%D8%A8%D8%AD%D8%A7%D8%AF%D8%AB/7665074",
    "alt": "الحبس سنة مع الشغل لسائق تسبب فى وفاة فتاة بحادث مرورى بمدينة بدر"
   },
-  "alqyada-aljnwbya-alamrykya-qtla-fy-qsf-asthdf-mhrby-mkhdrat-332e": {
-   "batch": "pq-2026-12-23-1310",
-   "n": 30,
-   "at": "2026-12-23T13:17:35+00:00",
-   "verdict": "waiting",
-   "w": 615,
-   "h": 330,
-   "candidate_url": "https://media.elbalad.news/2024/10/large/550/3/688.jpg",
-   "source_page": "https://www.elbalad.news/7223793",
-   "alt": ""
-  },
-  "smaa-dwy-5-anfjarat-fy-alaasma-alymnya-snaa-3a10": {
-   "batch": "pq-2026-12-23-1310",
-   "n": 31,
-   "at": "2026-12-23T13:18:09+00:00",
-   "verdict": "waiting",
-   "w": 532,
-   "h": 299,
-   "candidate_url": "https://media.elbalad.news/2024/10/large/1079/5/865.jpg",
-   "source_page": "https://www.elbalad.news/7206384",
-   "alt": "انفجارات"
-  },
   "awbra-alaskndrya-thyy-dhkry-fryd-alatrsh": {
    "batch": "pq-2026-12-23-1600",
    "n": 1,
@@ -297,149 +220,6 @@
    "candidate_url": "https://media.elbalad.news/2026/12/large/8671077347724202612230530383038.jpg",
    "source_page": "https://www.elbalad.news/7229300",
    "alt": "الأوبرا تحيى ذكرى رحيل فريد الأطرش"
-  },
-  "kan-ynea-klynt-aystwwd-jsr-byn-alqnatyin": {
-   "batch": "pq-2026-12-23-1600",
-   "n": 2,
-   "at": "2026-12-23T16:00:40+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/3/large/58119669046802026032703000505.jpg",
-   "source_page": "https://www.elbalad.news/7229299",
-   "alt": "مهرجان كان السينمائي"
-  },
-  "lwHa-mdyya-bmyDan-alaqSr-twda-mHmd-mnyr": {
-   "batch": "pq-2026-12-23-1600",
-   "n": 3,
-   "at": "2026-12-23T16:00:41+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/4/800x450o/989.webp",
-   "source_page": "https://www.cairo24.com/2552850",
-   "alt": "لوحة مضيئة في ميدان"
-  },
-  "kswf-kly-2027-walaqSr-atawl-mda-lhjb-alaqrn": {
-   "batch": "pq-2026-12-23-1600",
-   "n": 5,
-   "at": "2026-12-23T16:00:44+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/182/5/800x450o/65.webp",
-   "source_page": "https://www.cairo24.com/2552867",
-   "alt": "صورة تعبيرية"
-  },
-  "slama-dawwd-yadw-lla-stnhab-hmm-aljamat-ltaryb-alalwm": {
-   "batch": "pq-2026-12-23-1600",
-   "n": 11,
-   "at": "2026-12-23T16:00:59+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/6281478086012202612230511571157.jpg",
-   "source_page": "https://www.elbalad.news/7229284",
-   "alt": "الدكتور سلامة داود"
-  },
-  "njaH-zraah-kla-bmstshfyat-jamaa-alzqazyq": {
-   "batch": "pq-2026-12-23-1600",
-   "n": 12,
-   "at": "2026-12-23T16:01:00+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/716257971529202612230412451245.jpg",
-   "source_page": "https://www.elbalad.news/7229206",
-   "alt": "العم ونجله"
-  },
-  "asywt-almrth-24-arbyan-fy-tsnyf-aljamat-2026": {
-   "batch": "pq-2026-12-23-1600",
-   "n": 13,
-   "at": "2026-12-23T16:01:02+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/694950750531202612230426412641.jpg",
-   "source_page": "https://www.elbalad.news/7229231",
-   "alt": "الدكتور شحاتة غريب رئيس جامعة أسيوط"
-  },
-  "mntkhab-alyd-2010-yhzm-alsaawdya-33-19": {
-   "batch": "pq-2026-12-23-1600",
-   "n": 17,
-   "at": "2026-12-23T16:01:06+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/878237415603202612230449494949.jpg",
-   "source_page": "https://www.elbalad.news/7229266",
-   "alt": "منتخب اليد 2010"
-  },
-  "aadam-saeq-bn-ladn-wzaym-alqaada-alhala-bthma-tfjyr-sfara-ms-02e2": {
-   "batch": "pq-2026-12-23-1600",
-   "n": 20,
-   "at": "2026-12-23T16:01:08+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/79320920436620261223045505555.jpg",
-   "source_page": "https://www.elbalad.news/7229270",
-   "alt": "المستشار محمد سعيد الشربيني"
-  },
-  "altrbya-la-qrar-rSmy-btaTyl-alrasa-ghdan": {
-   "batch": "pq-2026-12-23-1600",
-   "n": 27,
-   "at": "2026-12-23T16:01:28+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/6091208092265202612230334473447.jpg",
-   "source_page": "https://www.elbalad.news/7229194",
-   "alt": "وزير التربية والتعليم"
-  },
-  "mHmd-SbHy-ystaad-dhkryat-antHa-aldrs-ya-ghby": {
-   "batch": "pq-2026-12-23-1600",
-   "n": 28,
-   "at": "2026-12-23T16:01:29+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/726497641467202612230410231023.jpg",
-   "source_page": "https://www.elbalad.news/7229204",
-   "alt": "محمد صبحي"
-  },
-  "lbnan-yftth-thany-mtar-dwly-fy-alblad-brhla-ala-alqahra-af77": {
-   "batch": "pq-2026-12-23-1600",
-   "n": 36,
-   "at": "2026-12-23T16:01:42+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/190/2/800x450o/443.webp",
-   "source_page": "https://www.cairo24.com/2552816",
-   "alt": "طائرة - تعبيرية"
-  },
-  "fyfa-ykhaTb-ateHad-alkrh-bsb-tSryHat-Hkam-sabqyn": {
-   "batch": "pq-2026-12-23-1600",
-   "n": 41,
-   "at": "2026-12-23T16:01:52+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/10/large/18251426276835202610120845424542.jpg",
-   "source_page": "https://www.elbalad.news/7229147",
-   "alt": "اتحاد الكرة"
-  },
-  "mstshfyat-jamaa-qna-nSf-mlywn-mwaTn-2026": {
-   "batch": "pq-2026-12-23-1600",
-   "n": 42,
-   "at": "2026-12-23T16:01:52+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/189/9/800x450o/141.webp",
-   "source_page": "https://www.cairo24.com/2552779",
-   "alt": "وزارة التعليم العالي"
   },
   "alHbs-aqobh-albHth-alyklynyky-dwn-mwafqh": {
    "batch": "pq-2026-12-23-1600",
@@ -452,17 +232,6 @@
    "source_page": "https://www.elbalad.news/7228607",
    "alt": "الحبس"
   },
-  "fwl-tank-ystanf-altswyr-astadadn-lrmDan": {
-   "batch": "pq-2026-12-23-1753",
-   "n": 2,
-   "at": "2026-12-23T17:53:17+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/109.webp",
-   "source_page": "https://www.cairo24.com/2552932",
-   "alt": "أبطال مسلسل فول تانك"
-  },
   "alamat-mbakra-lamraD-alqlb-lda-alsghar": {
    "batch": "pq-2026-12-23-1753",
    "n": 7,
@@ -473,28 +242,6 @@
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/179/3/800x450o/225.webp",
    "source_page": "https://www.cairo24.com/2552925",
    "alt": "تعبيرية"
-  },
-  "hda-alatrby-tshf-awal-swra-shkhSytha-fy-slTan-aldyb": {
-   "batch": "pq-2026-12-23-1753",
-   "n": 8,
-   "at": "2026-12-23T17:53:30+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/8671077347724202612230649114911.jpg",
-   "source_page": "https://www.elbalad.news/7229391",
-   "alt": "هدى الاتربي"
-  },
-  "alfraj-ykshf-kwalkys-khTab-kolyna-lathad-alkra": {
-   "batch": "pq-2026-12-23-1753",
-   "n": 9,
-   "at": "2026-12-23T17:53:31+00:00",
-   "verdict": "waiting",
-   "w": 739,
-   "h": 415,
-   "candidate_url": "https://media.elbalad.news/2024/10/large/1038/0/959.jpeg",
-   "source_page": "https://www.elbalad.news/7229377",
-   "alt": "الفراج"
   },
   "tkhfyf-hbs-mstrYHa-aladwat-almnzlya-ila-shhryn": {
    "batch": "pq-2026-12-23-1753",
@@ -507,39 +254,6 @@
    "source_page": "https://www.elbalad.news/7229384",
    "alt": ""
   },
-  "hd-hna-ashank-alnsja-alarbya-mn-aghnya-mrshHa-lawsKar": {
-   "batch": "pq-2026-12-23-1753",
-   "n": 14,
-   "at": "2026-12-23T17:53:42+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/581196690468020261223060945945.jpg",
-   "source_page": "https://www.elbalad.news/7229340",
-   "alt": "أغنية حد هنا عشانك"
-  },
-  "braaytwn-ymdd-aqd-lwys-dank-Hta-2028": {
-   "batch": "pq-2026-12-23-1753",
-   "n": 16,
-   "at": "2026-12-23T17:53:45+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/6751778284086202612230623532353.jpg",
-   "source_page": "https://www.elbalad.news/7229361",
-   "alt": "برايتون الإنجليزي"
-  },
-  "shay-alznjbyl-fwayd-mHtmla-llhDm-walghthyan": {
-   "batch": "pq-2026-12-23-1753",
-   "n": 17,
-   "at": "2026-12-23T17:53:45+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/86.webp",
-   "source_page": "https://www.cairo24.com/2552911",
-   "alt": "الزنجبيل - تعبيرية"
-  },
   "alahath-mharat-mzayfa-tsthdF-mstkhdmy-wkla-alDhkaa": {
    "batch": "pq-2026-12-23-1753",
    "n": 18,
@@ -550,17 +264,6 @@
    "candidate_url": "https://media.elbalad.news/2026/7/large/619119957901120260713025307537.jpg",
    "source_page": "https://www.elbalad.news/7228970",
    "alt": ""
-  },
-  "kwalkys-mslsl-180-lmrw-ywsf": {
-   "batch": "pq-2026-12-23-1753",
-   "n": 20,
-   "at": "2026-12-23T17:53:51+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/65.webp",
-   "source_page": "https://www.cairo24.com/2552875",
-   "alt": "عمرو يوسف"
   },
   "qSr-thqaf-almnSwra-ySad-16-arDan-msrHya": {
    "batch": "pq-2026-12-23-1753",
@@ -573,17 +276,6 @@
    "source_page": "https://www.youm7.com/story/2026/12/23/%D9%82%D8%B5%D8%B1-%D8%AB%D9%82%D8%A7%D9%81%D8%A9-%D8%A7%D9%84%D9%85%D9%86%D8%B5%D9%88%D8%B1%D8%A9-%D9%8A%D8%B5%D8%B9%D9%91%D8%AF-16-%D8%B9%D8%B1%D8%B6%D8%A7-%D9%85%D8%B3%D8%B1%D8%AD%D9%8A%D8%A7-%D8%B6%D9%85%D9%86-%D8%AE%D8%B7%D8%A9-%D9%86%D9%88%D8%A7%D8%AF%D9%89/7666413",
    "alt": "قصر ثقافة المنصورة يصعّد 16 عرضا مسرحيا ضمن خطة نوادى المسرح 2026/2027"
   },
-  "athad-alkra-yHyyl-alSb-aHy-lla-ljna-alanDbat": {
-   "batch": "pq-2026-12-23-1753",
-   "n": 22,
-   "at": "2026-12-23T17:53:53+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/60.webp",
-   "source_page": "https://www.cairo24.com/2552896",
-   "alt": "محمد الصباحي"
-  },
   "alhlal-alahmr-yHdhr-mn-trdy-jwdh-alhwa": {
    "batch": "pq-2026-12-23-1753",
    "n": 25,
@@ -594,28 +286,6 @@
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/4/800x450o/924.webp",
    "source_page": "https://www.cairo24.com/2552890",
    "alt": "الطقس"
-  },
-  "mdrb-syltk-atmna-bqa-hythm-Hsn": {
-   "batch": "pq-2026-12-23-1753",
-   "n": 30,
-   "at": "2026-12-23T17:54:44+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/57.webp",
-   "source_page": "https://www.cairo24.com/2552894",
-   "alt": "هيثم حسن"
-  },
-  "aswan-tstad-laza-shaby-lmnyr-aljmaa": {
-   "batch": "pq-2026-12-23-1753",
-   "n": 33,
-   "at": "2026-12-23T17:54:49+00:00",
-   "verdict": "waiting",
-   "w": 550,
-   "h": 289,
-   "candidate_url": "https://img.youm7.com/xlarge/20261223032601261_375.jpg",
-   "source_page": "https://www.youm7.com/story/2026/12/23/%D8%B9%D8%B2%D8%A7%D8%A1-%D8%B4%D8%B9%D8%A8%D9%8A-%D9%84%D9%80-%D9%85%D8%AD%D9%85%D8%AF-%D9%85%D9%86%D9%8A%D8%B1-%D9%81%D9%8A-%D8%A3%D8%B3%D9%88%D8%A7%D9%86-%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D8%A9-%D8%B3%D8%B1%D8%A7%D8%AF%D9%82-%D8%B6%D8%AE%D9%85/7666280",
-   "alt": "عزاء شعبي لـ محمد منير في أسوان الجمعة.. سرادق ضخم لاستقبال المعزين من مختلف المحافظات.. تركيب 3 يافطات تحمل اسم الكينج بشارعه الجديد وتحويله إلى متحف مفتوح يوثق رحلته من النوبة إلى العالمية.. صور وفيديو"
   },
   "my-slym-tbd-btswyr-mslsl-mSlHa-alzwajat": {
    "batch": "pq-2026-12-23-1753",
@@ -638,17 +308,6 @@
    "candidate_url": "https://media.elbalad.news/2026/12/large/624167470188420261223080615615.jpg",
    "source_page": "https://www.elbalad.news/7229466",
    "alt": "تلوث الهواء يهدد صحة الأطفال ومرضى الصدر.. نصائح مهمة للتعامل مع الأجواء غير المستقرة"
-  },
-  "twth-twth-tftH-msrH-almwajha-waltjwal-balmnya": {
-   "batch": "pq-2026-12-23-1853",
-   "n": 3,
-   "at": "2026-12-23T18:53:24+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/6921829931814202612230746494649.jpg",
-   "source_page": "https://www.elbalad.news/7229454",
-   "alt": "مسرح المواجهة والتجوال"
   },
   "wzyr-alkharjya-twjyhat-reasya-btwsya-mfhwm-hqwq-alansan-lysh-e905": {
    "batch": "pq-2026-12-23-2050",
@@ -683,28 +342,6 @@
    "source_page": "https://www.cairo24.com/2552019",
    "alt": "محافظات  \r\nأرشيفية"
   },
-  "alkharjya-alamrykya-thdhr-raayaha-fy-alshrq-alawst-mn-tzayd-330a": {
-   "batch": "pq-2026-12-23-2050",
-   "n": 10,
-   "at": "2026-12-23T20:53:52+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/18241058786985202612200952345234.jpg",
-   "source_page": "https://www.elbalad.news/7228217",
-   "alt": "نواف سلام لماكرون: دعم الجيش اللبناني وقوى الأمن الداخلي يتصدر أولوياتنا الملحّة"
-  },
-  "qwnya-sbwr-yatahhl-ldwr-16-fy-kas-trkya": {
-   "batch": "pq-2026-12-23-2050",
-   "n": 11,
-   "at": "2026-12-23T20:53:53+00:00",
-   "verdict": "waiting",
-   "w": 2048,
-   "h": 1152,
-   "candidate_url": "https://cdn-i.pr.trt.com.tr/trtspor/-21771401-0-448-2048-1152.jpeg",
-   "source_page": "https://www.trtspor.com.tr/haber/futbol/konyaspor-son-16da-34648613",
-   "alt": "Konyaspor son 16&#x27;da"
-  },
   "asaba-shkhsyn-bakhtnaq-fy-ibhit-alhjr-balfywm": {
    "batch": "pq-2026-12-23-2050",
    "n": 12,
@@ -726,17 +363,6 @@
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/197/7/1200x675o/594.webp",
    "source_page": "https://www.cairo24.com/2552759",
    "alt": "صحة وطب  \r\nإدارة الغذاء والدواء الأمريكية"
-  },
-  "sr-alTbkh-ywqf-dqyqa-Hdad-ala-rwH-mnyr": {
-   "batch": "pq-2026-12-23-2050",
-   "n": 22,
-   "at": "2026-12-23T20:55:04+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/1809754358455202612210835443544.jpg",
-   "source_page": "https://www.elbalad.news/7229491",
-   "alt": "لفتة إنسانية مؤثرة من فريق عمل مسرحية &#171;سر الطبخة&#187;.. دقيقة حداد على روح النجم  الراحل محمد منير خلال عرض اليوم"
   },
   "alala-lljamat-ywasl-tdryb-almrshHyn-lmnsb-nayb-rys-jamaa": {
    "batch": "pq-2026-12-24-0709",
@@ -760,28 +386,6 @@
    "source_page": "https://www.cairo24.com/2553157",
    "alt": "طارق الأمير"
   },
-  "dwnja-fwz-alzmalk-ala-alTlay-ahm-llmnafsa-w-Trd-ahmd-shryf-Zalm": {
-   "batch": "pq-2026-12-24-0835",
-   "n": 5,
-   "at": "2026-12-24T08:35:35+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2025/10/large/8001041891629202510090940394039.jpg",
-   "source_page": "https://www.elbalad.news/7229947",
-   "alt": "أحمد شريف"
-  },
-  "aljryda-alrsmya-tnshr-qrara-btadyl-akhtsas-nqaba-myt-ghmr-4d17": {
-   "batch": "pq-2026-12-24-0835",
-   "n": 6,
-   "at": "2026-12-24T08:35:36+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/198/0/800x450o/151.webp",
-   "source_page": "https://www.cairo24.com/2553149",
-   "alt": "وزير العدل"
-  },
   "amyr-hsham-ykshf-mwqf-bn-shraqy-mn-tkhfyD-ratbh-wtjdyd-aqdh": {
    "batch": "pq-2026-12-24-0835",
    "n": 21,
@@ -792,50 +396,6 @@
    "candidate_url": "https://media.elbalad.news/2026/12/large/18331179154764202612240848214821.jpg",
    "source_page": "https://www.elbalad.news/7229891",
    "alt": "أشرف بن شرقى"
-  },
-  "wzyr-alatsalat-msthdf-mlyar-wnsf-mn-tsny-wtsdyr-alhwatf-snwya-d426-bbc0": {
-   "batch": "pq-2026-12-24-1243",
-   "n": 1,
-   "at": "2026-12-24T12:43:59+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/671213174934020261224014402442.jpg",
-   "source_page": "https://www.elbalad.news/7230249",
-   "alt": "البرنامج الوطني للتحول الاقتصادي"
-  },
-  "byzws-ykhtT-latlaq-tTbyq-thka-asTnay-lmsaada-alab-ala-tnmya-mharat-alatfal": {
-   "batch": "pq-2026-12-24-1243",
-   "n": 6,
-   "at": "2026-12-24T12:44:18+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/8351016650636202612240156345634.jpg",
-   "source_page": "https://www.elbalad.news/7230271",
-   "alt": "مؤسس &quot;أمازون&quot; يخطط لإطلاق تطبيق للذكاء الاصطناعي لمساعدة الآباء في تربية الأطفال"
-  },
-  "alrqaba-almalya-twafq-larba-shrakat-ala-mzawlt-anstha-baltkntwlgya-almalya-2990": {
-   "batch": "pq-2026-12-24-1243",
-   "n": 15,
-   "at": "2026-12-24T12:44:27+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/6801490964685202612241250365036.jpg",
-   "source_page": "https://www.elbalad.news/7230174",
-   "alt": "الدكتور إسلام عزام رئيس هيئة الرقابة المالية"
-  },
-  "jnwb-syna-tbhth-dam-alastthmar-alsyahy-bshrm-alshykh-350b": {
-   "batch": "pq-2026-12-24-1243",
-   "n": 16,
-   "at": "2026-12-24T12:44:29+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/66180243488202612241020132013.jpg",
-   "source_page": "https://www.elbalad.news/7229986",
-   "alt": "لقاء محافظ جنوب سيناء مع المستثمرين"
   },
   "arbaynya-alshta-tbda-25-dsembr-walmhasyl-alakthr-tathra-bbrwda-alyl-cc8e": {
    "batch": "pq-2026-12-24-1243",
@@ -859,28 +419,6 @@
    "source_page": "https://www.cairo24.com/2553289",
    "alt": "إنستاباي"
   },
-  "wkyL-talym-alqlywbya-ystdy-mdyr-idara-lltHqyq-bsb-tdny-alHDr": {
-   "batch": "pq-2026-12-24-1243",
-   "n": 21,
-   "at": "2026-12-24T12:44:32+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/198/9/800x450o/766.webp",
-   "source_page": "https://www.cairo24.com/2553273",
-   "alt": "وكيل تعليم القليوبية"
-  },
-  "mhmd-mnyr-swt-alnwba-aladhy-sar-alkynj-wrhyl-an-72-ama-285d": {
-   "batch": "pq-2026-12-24-1243",
-   "n": 23,
-   "at": "2026-12-24T12:44:36+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://ichef.bbci.co.uk/ace/ws/800/cpsprodpb/c4da/live/99389bf0-fd24-11f1-adc9-23e6e114da34.jpg.webp",
-   "source_page": "https://www.bbc.com/arabic/articles/cq622rzr00jno",
-   "alt": "المغني المصري محمد منير يحيي الجمهور بعد تسلمه جائزته خلال الدورة الثلاثين لمهرجان الإسكندرية السينمائي في الإسكندرية، مصر، في 10 سبتمبر/ أيلول 2014."
-  },
   "alSHa-tqdm-irshadat-lHmayt-almwaTnn-mn-trdy-jwda-alhwa": {
    "batch": "pq-2026-12-24-1243",
    "n": 24,
@@ -902,61 +440,6 @@
    "candidate_url": "https://media.elbalad.news/2026/12/large/6191199579011202612241044264426.jpg",
    "source_page": "https://www.elbalad.news/7230025",
    "alt": "إغلاق ثغرة خطيرة"
-  },
-  "wzyr-altalym-alaly-yShdd-ala-tTwyr-mnZwmh-alryaDa-aljamya": {
-   "batch": "pq-2026-12-24-1243",
-   "n": 28,
-   "at": "2026-12-24T12:44:55+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/111.webp",
-   "source_page": "https://www.cairo24.com/2553178",
-   "alt": "وزير التعليم العالي"
-  },
-  "astma-alshhwd-alsbt-fy-mhakma-29-mthma-bkhlya-alzawya-alhmra-82c4": {
-   "batch": "pq-2026-12-24-1243",
-   "n": 30,
-   "at": "2026-12-24T12:44:57+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/9/large/86864922101202609300723392339.jpg",
-   "source_page": "https://www.elbalad.news/7229948",
-   "alt": "المستشار وجدي عبد المنعم"
-  },
-  "alahly-yHdd-mSyr-3-laabyn-wmwqf-khaS-yntZr-kbaka": {
-   "batch": "pq-2026-12-24-1243",
-   "n": 31,
-   "at": "2026-12-24T12:44:59+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/85542721595720261224040820820.jpg",
-   "source_page": "https://www.elbalad.news/7229987",
-   "alt": "الأهلي"
-  },
-  "aljryda-alrsmya-tnshr-33-qrara-btkhsys-arad-fy-13-mhafza-lmshroat-khdmya-5a80": {
-   "batch": "pq-2026-12-24-1243",
-   "n": 34,
-   "at": "2026-12-24T12:45:02+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/4/800x450o/760.webp",
-   "source_page": "https://www.cairo24.com/2553162",
-   "alt": "مجلس الوزراء"
-  },
-  "amyr-hsham-ykshf-mwqf-Sfqat-dfa-alahly-wastmr-hady-ryaD": {
-   "batch": "pq-2026-12-24-1243",
-   "n": 37,
-   "at": "2026-12-24T12:45:04+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/18331179154764202612241012211221.jpg",
-   "source_page": "https://www.elbalad.news/7229978",
-   "alt": "هادى رياض"
   },
   "hjmat-mnfsla-btaerat-msyra-fy-kwlwmbya-twdy-bhyaa-6-jnwd-wts-a246": {
    "batch": "pq-2026-12-24-1243",
@@ -980,28 +463,6 @@
    "source_page": "https://www.elbalad.news/7229983",
    "alt": "كيف أصبحت مصر أكبر سوق للطاقة المتجددة في شمال أفريقيا.. خبراء يجيبون"
   },
-  "alSHa-alamlya-la-rwabT-wbayya-byn-3-Halat-mrs-fy-alSyn": {
-   "batch": "pq-2026-12-24-1447",
-   "n": 7,
-   "at": "2026-12-24T14:47:19+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/196/4/800x450o/896.webp",
-   "source_page": "https://www.cairo24.com/2553421",
-   "alt": "صورة تعبيرية"
-  },
-  "al-talym-tnfy-rfa-alghyab-an-Tlab-almdars-Hta-9-ynayr": {
-   "batch": "pq-2026-12-24-1447",
-   "n": 8,
-   "at": "2026-12-24T14:47:20+00:00",
-   "verdict": "waiting",
-   "w": 768,
-   "h": 432,
-   "candidate_url": "https://media.gemini.media/img/large/2026/11/1/2026_11_1_15_28_38_231.webp",
-   "source_page": "https://www.masrawy.com/news/education-schooleducation/details/2026/12/24/3098757",
-   "alt": "وزارة التربية والتعليم والتعليم الفني"
-  },
   "alHmaya-almdnya-tsyt-r-ala-Hryq-shqa-bqrya-bTa-fy-bnha-dwn-aSabat": {
    "batch": "pq-2026-12-24-1447",
    "n": 10,
@@ -1012,28 +473,6 @@
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/195/5/800x450o/979.webp",
    "source_page": "https://www.cairo24.com/2553412",
    "alt": "محل الحريق - أرشيفية"
-  },
-  "aldqhlia-204-mshroat-btaklfa-11-83-mlyar-jnyh-fy-2026-cdb5": {
-   "batch": "pq-2026-12-24-1447",
-   "n": 13,
-   "at": "2026-12-24T14:47:25+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/8351016650636202612240331323132.jpg",
-   "source_page": "https://www.elbalad.news/7230413",
-   "alt": "محافظ الدقهلية"
-  },
-  "aman-althanya-almyan-walawl-aqlymyan-fy-mwshr-albyanat-almftwHa": {
-   "batch": "pq-2026-12-24-1447",
-   "n": 14,
-   "at": "2026-12-24T14:47:31+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/8351016650636202612240314371437.jpg",
-   "source_page": "https://www.elbalad.news/7230386",
-   "alt": "سلطنة عُمان تحصد الثاني عالمياً والأول إقليمياً في مؤشر البيانات المفتوحة"
   },
   "jamaa-alnSwra-alkhams-mHlyan-wal-23-arbyan-fy-altSnyf-alarby-2026": {
    "batch": "pq-2026-12-24-1447",
@@ -1046,17 +485,6 @@
    "source_page": "https://www.cairo24.com/2553372",
    "alt": "شعار جامعة المنصورة"
   },
-  "drasa-alSdaqat-alqnya-tHmy-alqlb-wqd-tTyl-alamr": {
-   "batch": "pq-2026-12-24-1447",
-   "n": 17,
-   "at": "2026-12-24T14:47:53+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/697.webp",
-   "source_page": "https://www.cairo24.com/2553377",
-   "alt": "تعبيرية"
-  },
   "zlynsky-yqwl-anthakat-rwsya-llhdna-wytlb-tdkhwl-amryky-ccac": {
    "batch": "pq-2026-12-24-1447",
    "n": 18,
@@ -1067,17 +495,6 @@
    "candidate_url": "https://media.elbalad.news/2026/12/large/835101665063620261216112605265.jpg",
    "source_page": "https://www.elbalad.news/7230335",
    "alt": "ترامب: الهدنة في أوكرانيا ستكون الأطول خلال الأعياد منذ اندلاع الحرب"
-  },
-  "mdbwly-yjdd-tayn-rsha-sd-shrf-amyna-aaman-lsndwq-tTwyr-altalym": {
-   "batch": "pq-2026-12-24-1655",
-   "n": 2,
-   "at": "2026-12-24T16:55:29+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/853.webp",
-   "source_page": "https://www.cairo24.com/2553494",
-   "alt": "الدكتورة رشا سعد"
   },
   "alsHh-2512-mnsha-sHya-ryisya-msjla-ala-mnSa-slamtk": {
    "batch": "pq-2026-12-24-1655",
@@ -1090,17 +507,6 @@
    "source_page": "https://www.elbalad.news/7230610",
    "alt": "وزاره الصحه"
   },
-  "frnsa-tln-khlwha-mn-infLwnza-alTyur-wtHdhr-mn-awda-altfshy": {
-   "batch": "pq-2026-12-24-1655",
-   "n": 7,
-   "at": "2026-12-24T16:55:33+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/123/3/800x450o/728.webp",
-   "source_page": "https://www.cairo24.com/2553483",
-   "alt": "صورة تعبيرية"
-  },
   "DbT-Tn-w195-kylw-lHwm-fasda-qbl-wSwlha-llmTaam-fy-alfywm": {
    "batch": "pq-2026-12-24-1655",
    "n": 8,
@@ -1111,17 +517,6 @@
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/811.webp",
    "source_page": "https://www.cairo24.com/2553478",
    "alt": "جانب من المضبوطات"
-  },
-  "almrkzy-ydrs-ashra-aldhhb-mn-albnwk-bawzan-mn-rba-gran-ec40": {
-   "batch": "pq-2026-12-24-1655",
-   "n": 9,
-   "at": "2026-12-24T16:55:35+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/11/large/730770149900202611290158425842.jpg",
-   "source_page": "https://www.elbalad.news/7230347",
-   "alt": "الذهب"
   },
   "alkhrba-5-trylwnat-jnyh-astthmarat-w63-jyjawat-qdra-mrkkba-da38": {
    "batch": "pq-2026-12-24-1655",
@@ -1145,39 +540,6 @@
    "source_page": "https://www.elbalad.news/7230569",
    "alt": "صورة من اللقاء"
   },
-  "knyst-alsyda-aladhra-bshbra-tstqbl-almhnyn-bayd-almylad-almjyd": {
-   "batch": "pq-2026-12-24-1655",
-   "n": 13,
-   "at": "2026-12-24T16:55:38+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/765393873487202612240543144314.jpg",
-   "source_page": "https://www.elbalad.news/7230574",
-   "alt": "كنيسة العذراء بشبرا تستقبل المهنئين بعيد الميلاد"
-  },
-  "alsnaa-mnzwmta-lada-tsghyl-almsaana-almtathra-wtswya-mdywnyatha-7a14": {
-   "batch": "pq-2026-12-24-1655",
-   "n": 14,
-   "at": "2026-12-24T16:55:40+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/6712131749340202612240523322332.jpg",
-   "source_page": "https://www.elbalad.news/7230548",
-   "alt": "البرنامج الوطني للتحول الاقتصادي"
-  },
-  "qywd-alSyn-ala-tSdyr-almHrkat-alnfatha-thdd-Snaa-almSyrat-bawkranya": {
-   "batch": "pq-2026-12-24-1655",
-   "n": 15,
-   "at": "2026-12-24T16:55:46+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/18291357323880202612240525232523.jpg",
-   "source_page": "https://www.elbalad.news/7230550",
-   "alt": "صورة أرشيفية"
-  },
   "aHtfalya-tdshyn-slsla-athar-almSryyn-bdar-alktb-walmjls-alaa-llthqafa": {
    "batch": "pq-2026-12-24-1655",
    "n": 17,
@@ -1188,17 +550,6 @@
    "candidate_url": "https://media.elbalad.news/2026/12/large/6821224359301202612240529382938.jpg",
    "source_page": "https://www.elbalad.news/7230554",
    "alt": "فعاليات ثقافية وفنية"
-  },
-  "rsmya-alzmalk-ywajh-almSry-walahly-amam-byramydz-fy-nSf-nhayy-alswbr": {
-   "batch": "pq-2026-12-24-1655",
-   "n": 18,
-   "at": "2026-12-24T16:55:50+00:00",
-   "verdict": "waiting",
-   "w": 768,
-   "h": 432,
-   "candidate_url": "https://media.elbalad.news/2024/10/large/1039/3/922.jpg",
-   "source_page": "https://www.elbalad.news/7230531",
-   "alt": "كأس السوبر المصري"
   },
   "almabd-l-4-ashqa-bthmt-alshrw-fy-qtl-shkhSyn-bswhaj": {
    "batch": "pq-2026-12-24-1655",
@@ -1211,127 +562,6 @@
    "source_page": "https://www.cairo24.com/2553452",
    "alt": "محافظات  \r\nالمؤبد - تعبيرية"
   },
-  "ghlq-6-maabr-shwayya-ala-shryT-alska-alHdyd-bkwm-Hmada-balbyra": {
-   "batch": "pq-2026-12-24-1655",
-   "n": 20,
-   "at": "2026-12-24T16:56:02+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/786.webp",
-   "source_page": "https://www.cairo24.com/2553462",
-   "alt": "غلق معابر غير قانونية"
-  },
-  "alhjra-aldwlya-nzwa-434-alf-shkhS-fy-alymn-mnth-astynaf-almwajhat": {
-   "batch": "pq-2026-12-24-1655",
-   "n": 22,
-   "at": "2026-12-24T16:56:02+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/18291357323880202612240456545654.jpg",
-   "source_page": "https://www.elbalad.news/7230524",
-   "alt": "صورة أرشيفية"
-  },
-  "aby-ahmd-athwbya-ablt-alds-m-al-srye-balabtad-an-alhdwd-6f5a": {
-   "batch": "pq-2026-12-24-1655",
-   "n": 23,
-   "at": "2026-12-24T16:56:04+00:00",
-   "verdict": "waiting",
-   "w": 599,
-   "h": 337,
-   "candidate_url": "https://media.elbalad.news/2024/10/large/910/6/504.jpeg",
-   "source_page": "https://www.elbalad.news/7230536",
-   "alt": "أبي أحمد"
-  },
-  "8-mshroat-lthlya-almwah-wm3alja-alsrf-alsnaay-qbl-2030-c3cf": {
-   "batch": "pq-2026-12-24-1655",
-   "n": 24,
-   "at": "2026-12-24T16:56:05+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/774.webp",
-   "source_page": "https://www.cairo24.com/2553449",
-   "alt": "مشروعات تحلية مياه"
-  },
-  "bldya-trkya-tTlq-asm-mHmd-SlaH-ala-aHd-shwaraha": {
-   "batch": "pq-2026-12-24-1655",
-   "n": 27,
-   "at": "2026-12-24T16:56:25+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/778.webp",
-   "source_page": "https://www.cairo24.com/2553454",
-   "alt": "شارع محمد صلاح"
-  },
-  "shms-alsnaa-mbadra-ltqwya-almsana-alsmsya-wtwfyr-300-mlywn-dwlar-abe9": {
-   "batch": "pq-2026-12-24-1655",
-   "n": 28,
-   "at": "2026-12-24T16:56:28+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/6712131749340202612240427112711.jpg",
-   "source_page": "https://www.elbalad.news/7230501",
-   "alt": ""
-  },
-  "wzyr-alkhrba-la-mkhawf-mn-nqs-alamdadat-wtwsf-fy-altjdd-9ac4": {
-   "batch": "pq-2026-12-24-1655",
-   "n": 29,
-   "at": "2026-12-24T16:56:29+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/67121317493402026122404070575.jpg",
-   "source_page": "https://www.elbalad.news/7230470",
-   "alt": "البرنامج الوطني للتحول الاقتصادي"
-  },
-  "mnsa-alkyanat-alaqtsadya-trbt-90-jha-wtth-468-nwa-mn-altrkhysat-b8fc": {
-   "batch": "pq-2026-12-24-1655",
-   "n": 32,
-   "at": "2026-12-24T16:58:07+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/725110917017220261224060849849.jpg",
-   "source_page": "https://www.elbalad.news/7230602",
-   "alt": "وزيرا التخطيط والتنمية الاقتصادية"
-  },
-  "hyya-aldwa-tkhlD-asaar-nHw-40-mstHDr-lalamraD-almzmna": {
-   "batch": "pq-2026-12-24-1710",
-   "n": 3,
-   "at": "2026-12-24T17:10:57+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/198/0/800x450o/259.webp",
-   "source_page": "https://www.cairo24.com/2553503",
-   "alt": "الأدوية - صورة أرشيفية"
-  },
-  "mSra-shab-waSaab-akhrn-fy-tSadm-syaratyn-babw-almTamy-r-balbHyra": {
-   "batch": "pq-2026-12-24-1710",
-   "n": 4,
-   "at": "2026-12-24T17:10:58+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/836.webp",
-   "source_page": "https://www.cairo24.com/2553496",
-   "alt": "حادث تصادم سيارتين"
-  },
-  "Hrka-tnqlat-mHdwd-byn-mdry-aladarat-altalymya-balshrqya": {
-   "batch": "pq-2026-12-24-1710",
-   "n": 5,
-   "at": "2026-12-24T17:10:59+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/716257971529202612240651355135.jpg",
-   "source_page": "https://www.elbalad.news/7230650",
-   "alt": "محافظ الشرقية"
-  },
   "hyya-aldwa-tsHb-tashghyla-mn-qTra-dyksatwbryn-llayn": {
    "batch": "pq-2026-12-24-1859",
    "n": 1,
@@ -1342,17 +572,6 @@
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/0x0o/915.webp",
    "source_page": "https://www.cairo24.com/2553548",
    "alt": "&nbsp;قطرة ديكساتوبرين &nbsp;"
-  },
-  "aSaba-8-afrad-mn-asra-waHda-bashtbah-tsmm-bswhag": {
-   "batch": "pq-2026-12-24-1859",
-   "n": 2,
-   "at": "2026-12-24T19:00:01+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/141/5/800x450o/578.webp",
-   "source_page": "https://www.cairo24.com/2553549",
-   "alt": "أرشيفية"
   },
   "DbT-3-tjar-mkhdrat-bHwzthm-2-kylw-Hshysh-fy-alqSr": {
    "batch": "pq-2026-12-24-1859",
@@ -1375,17 +594,6 @@
    "candidate_url": "https://media.elbalad.news/2026/12/large/7311535884578202612240630273027.jpg",
    "source_page": "https://www.elbalad.news/7230624",
    "alt": "جراب آيفون جديد"
-  },
-  "SHa-almnwfya-17-mnsha-SHya-tHSl-ala-shhadt-alatmad": {
-   "batch": "pq-2026-12-24-1859",
-   "n": 5,
-   "at": "2026-12-24T19:00:03+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/192/2/800x450o/315.webp",
-   "source_page": "https://www.cairo24.com/2553542",
-   "alt": "وكيل وزارة الصحة"
   },
   "alzraa-astmrar-twryd-alasmda-b4500-jnyh-lltn-wmkhzwn-300-alf-2116": {
    "batch": "pq-2026-12-24-1859",
@@ -1420,17 +628,6 @@
    "source_page": "https://www.cairo24.com/2553541",
    "alt": "تعبيرية"
   },
-  "DbT-4-aTnan-zytwT-Taam-fasda-bmrkz-mTay-qbl-tdawlha-balaswaq": {
-   "batch": "pq-2026-12-24-1859",
-   "n": 9,
-   "at": "2026-12-24T19:00:09+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/897.webp",
-   "source_page": "https://www.cairo24.com/2553537",
-   "alt": "ضبط زيوت طعام فاسدة"
-  },
   "alsawdya-tdyn-hjwm-ast-hdf-Sla-jnaza-fy-aqlym-bbakstan": {
    "batch": "pq-2026-12-24-1859",
    "n": 10,
@@ -1464,17 +661,6 @@
    "source_page": "https://www.elbalad.news/7230745",
    "alt": "تدريب الأئمة والواعظات بقنا"
   },
-  "alahly-wsbrtng-fy-nhayy-dwry-almrbt-lkrt-alsla-sydat": {
-   "batch": "pq-2026-12-24-1859",
-   "n": 14,
-   "at": "2026-12-24T19:00:28+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/183/8/800x450o/764.webp",
-   "source_page": "https://www.cairo24.com/2553533",
-   "alt": "سلة الأهلي وسبورتنج"
-  },
   "kjwk-zyada-120-fy-alayradat-aldrybya-khlal-3-snwat-b1-9-trylwn-215a": {
    "batch": "pq-2026-12-24-1859",
    "n": 15,
@@ -1496,28 +682,6 @@
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/867.webp",
    "source_page": "https://www.cairo24.com/2553520",
    "alt": "المتهمين"
-  },
-  "tashghyl-14-sryr-anya-mrkza-bmstshfa-Sdr-shndwyl-bswhag": {
-   "batch": "pq-2026-12-24-1859",
-   "n": 19,
-   "at": "2026-12-24T19:00:48+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/876.webp",
-   "source_page": "https://www.cairo24.com/2553527",
-   "alt": "صحة سوهاج"
-  },
-  "altalym-alaly-ykhtm-brnamj-tdryby-lmtrshHyn-lmnsb-naib-rais-jama": {
-   "batch": "pq-2026-12-24-1859",
-   "n": 21,
-   "at": "2026-12-24T19:00:49+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/873.webp",
-   "source_page": "https://www.cairo24.com/2553523",
-   "alt": "القاهرة 24"
   },
   "230-mlyar-jnyh-lldm-alsly-hdha-alam-wshbka-alhmaya-alajtmay-c97b": {
    "batch": "pq-2026-12-24-1859",
@@ -1541,39 +705,6 @@
    "source_page": "https://www.elbalad.news/7230678",
    "alt": "وزير البترول"
   },
-  "tajyl-Hfl-twlyt-fy-lbnan-ila-8-aghsts-bsb-alawDa-alamnya": {
-   "batch": "pq-2026-12-24-1859",
-   "n": 27,
-   "at": "2026-12-24T19:01:02+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/195/5/800x450o/536.webp",
-   "source_page": "https://www.cairo24.com/2553514",
-   "alt": "تووليت"
-  },
-  "Hbs-mhnds-amyn-fy-qDya-shrka-btrwl-balaskndrya": {
-   "batch": "pq-2026-12-24-1859",
-   "n": 28,
-   "at": "2026-12-24T19:01:14+00:00",
-   "verdict": "waiting",
-   "w": 640,
-   "h": 360,
-   "candidate_url": "https://media.gemini.media/img/portrait/2026/12/23/2026_12_23_19_15_37_421.webp",
-   "source_page": "https://www.masrawy.com/news/news_regions/details/2026/12/24/3098874/%D8%A3%D8%B9%D9%85%D8%A7%D9%84-%D9%84%D9%85-%D8%AA%D9%86%D9%81%D8%B0-%D9%88%D8%A3%D9%85%D9%88%D8%A7%D9%84-%D8%B5-%D8%B1%D9%81%D8%AA-%D8%AD%D8%A8%D8%B3-%D9%85%D9%87%D9%86%D8%AF%D8%B3-%D9%81%D9%8A-%D9%82%D8%B6%D9%8A%D8%A9-%D8%B4%D8%B1%D9%83%D8%A9-%D8%A8%D8%AA%D8%B1%D9%88%D9%84-%D8%A8%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9",
-   "alt": "قنصل الصين بالإسكندرية: محمد صلاح يحظى بشعبية كبيرة في بلادنا"
-  },
-  "alsyaha-tsthdf-35-ila-40-mlyar-dwlar-iradat-khlal-3-snwat-b12a": {
-   "batch": "pq-2026-12-24-1859",
-   "n": 29,
-   "at": "2026-12-24T19:01:14+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/855.webp",
-   "source_page": "https://www.cairo24.com/2553505",
-   "alt": "وزير السياحة والآثار"
-  },
   "kjwk-hwafz-ltnmya-mward-almhlyat-wthtyz-almhafzat-bjz-minha-7d70": {
    "batch": "pq-2026-12-24-1859",
    "n": 30,
@@ -1584,28 +715,6 @@
    "candidate_url": "https://media.elbalad.news/2024/10/large/1077/7/865.jpeg",
    "source_page": "https://www.elbalad.news/7230640",
    "alt": "أحمد كجوك"
-  },
-  "hyya-aldwa-tHdhr-mn-bwat-mqlda-lmstHDr-kwnfntyn-400": {
-   "batch": "pq-2026-12-24-2052",
-   "n": 2,
-   "at": "2026-12-24T20:52:19+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/198/0/800x450o/364.webp",
-   "source_page": "https://www.cairo24.com/2553588",
-   "alt": "هيئة الدواء"
-  },
-  "SHa-almnya-fHS-7-alaf-mnsha-wadam-aghdhya-mkhalfa-fy-6-ashhr": {
-   "batch": "pq-2026-12-24-2052",
-   "n": 3,
-   "at": "2026-12-24T20:52:21+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/969.webp",
-   "source_page": "https://www.cairo24.com/2553591",
-   "alt": "خلال الحملة"
   },
   "DbT-aatl-bbwrsayd-latthamh-baltady-ala-aaml-bslaH-abyD": {
    "batch": "pq-2026-12-24-2052",
@@ -1618,17 +727,6 @@
    "source_page": "https://www.cairo24.com/2553597",
    "alt": "المتهم"
   },
-  "rsaab-13-Talb-bsbab-shat-jy-by-ty-walmwbayl-fy-almnwfya": {
-   "batch": "pq-2026-12-24-2052",
-   "n": 6,
-   "at": "2026-12-24T20:52:25+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/965.webp",
-   "source_page": "https://www.cairo24.com/2553587",
-   "alt": "الجامعة"
-  },
   "bnwk-knda-tTmy-n-alamla-bad-mwja-shb-naqdy-khwf-hjwm-alyktrwny": {
    "batch": "pq-2026-12-24-2052",
    "n": 7,
@@ -1640,28 +738,6 @@
    "source_page": "https://www.elbalad.news/7230893",
    "alt": "ماكينة ATM"
   },
-  "mard-alwasayl-altalymya-bmdrst-fayd-alrsmya-llghat-balasmaylya": {
-   "batch": "pq-2026-12-24-2052",
-   "n": 12,
-   "at": "2026-12-24T20:52:50+00:00",
-   "verdict": "waiting",
-   "w": 550,
-   "h": 289,
-   "candidate_url": "https://img.youm7.com/xlarge/202612240924492449_375.jpg",
-   "source_page": "https://www.youm7.com/story/2026/12/24/%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9-%D8%A8%D8%A7%D9%84%D8%A5%D8%B3%D9%85%D8%A7%D8%B9%D9%8A%D9%84%D9%8A%D8%A9-%D9%8A%D8%B4%D9%87%D8%AF-%D9%85%D8%B9%D8%B1%D8%B6-%D8%A7%D9%84%D9%88%D8%B3%D8%A7%D8%A6%D9%84-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D8%A9-%D8%A8%D9%85%D8%AF%D8%B1%D8%B3%D8%A9-%D9%81%D8%A7%D9%8A%D8%AF-%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%D8%A9/7667900",
-   "alt": "رئيس المدينة بالإسماعيلية يشهد معرض الوسائل التعليمية بمدرسة فايد الرسمية للغات"
-  },
-  "alhkwma-alhd-aladna-lajwr-alqtaa-alhkwmy-15-alf-jnyh-khlal-3-snwat-7c4a": {
-   "batch": "pq-2026-12-24-2052",
-   "n": 13,
-   "at": "2026-12-24T20:52:51+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/198/9/800x450o/999.webp",
-   "source_page": "https://www.cairo24.com/2553568",
-   "alt": "الحكومة"
-  },
   "wzyr-aldfaa-alsawdy-ybhth-ma-nzyrh-alsyny-tazyz-altaawn-aleskry-9d2b": {
    "batch": "pq-2026-12-24-2052",
    "n": 14,
@@ -1672,28 +748,6 @@
    "candidate_url": "https://media.elbalad.news/2026/12/large/182863463981920261224090825825.jpg",
    "source_page": "https://www.elbalad.news/7230851",
    "alt": "وزير الدفاع الصيني دونج جون يلتقي نظيره السعودي في بكين"
-  },
-  "mtHf-alHdara-yarD-nqshn-lmlk-rmsys-althalth": {
-   "batch": "pq-2026-12-24-2052",
-   "n": 15,
-   "at": "2026-12-24T20:52:52+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/935.webp",
-   "source_page": "https://www.cairo24.com/2553561",
-   "alt": "القطعة الأثرية"
-  },
-  "Hryq-dakhl-shqa-sknya-bkfr-Thrms-fy-aljyza": {
-   "batch": "pq-2026-12-24-2052",
-   "n": 17,
-   "at": "2026-12-24T20:53:11+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/933.webp",
-   "source_page": "https://www.cairo24.com/2553559",
-   "alt": "حريق-أرشيفية"
   },
   "Tayra-tnHrf-an-almdrj-fy-mTar-mynyabwlys-wtthbb-fy-takHyr-alrHlat": {
    "batch": "pq-2026-12-24-2052",
@@ -1718,48 +772,30 @@
    "alt": "الرئيس الأمريكي دونالد ترامب"
   },
   "alsnaaa-mbadra-llalamat-altjarya-15-alf-alam-w25-hadna-khlal-5-snwat-8e2d": {
-   "batch": "pq-2026-12-24-2052",
-   "n": 20,
-   "at": "2026-12-24T20:53:13+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/922.webp",
    "source_page": "https://www.cairo24.com/2553554",
-   "alt": "مساعد وزير الصناعة"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "DbT-mtHm-bastwla-ala-amwal-almwaTnn-bzm-krwt-mshtryat-balqlywbya": {
-   "batch": "pq-2026-12-24-2052",
-   "n": 22,
-   "at": "2026-12-24T20:53:17+00:00",
-   "verdict": "waiting",
-   "w": 1200,
-   "h": 675,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/1200x675o/499.webp",
    "source_page": "https://www.cairo24.com/2553235",
-   "alt": "المتهم"
-  },
-  "aSaba-mzar-b-Tlq-khrTwsh-fy-mshajra-balmnwfya": {
-   "batch": "pq-2026-12-24-2052",
-   "n": 24,
-   "at": "2026-12-24T20:53:21+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/152/9/800x450o/704.webp",
-   "source_page": "https://www.cairo24.com/2553557",
-   "alt": "مستشفى الشهداء المركزي"
-  },
-  "alattHad-alskndry-ytaqd-maa-yasyn-shykhw-larba-mwasm": {
-   "batch": "pq-2026-12-24-2052",
-   "n": 26,
-   "at": "2026-12-24T20:53:23+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/925.webp",
-   "source_page": "https://www.cairo24.com/2553556",
-   "alt": "الاتحاد السكندري"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "alhkwma-aleraqya-khsayr-astahdaf-naqlat-alnft-700-mlywn-dwlar-4b1c": {
    "batch": "pq-2026-12-24-2239",
@@ -1816,17 +852,6 @@
    "source_page": "https://www.elbalad.news/7230919",
    "alt": ""
   },
-  "altmwyn-tkhfydat-600-mnfth-30-slaa-15-25-balmia-hatta-nhaya-rmdan-3d5a": {
-   "batch": "pq-2026-12-24-2239",
-   "n": 11,
-   "at": "2026-12-24T22:42:53+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/96/5/800x450o/742.webp",
-   "source_page": "https://www.cairo24.com/2553652",
-   "alt": "معارض أهلًا رمضان"
-  },
   "mn-Hby-fyk-ywasl-altswyr-astadad-lardh-fy-ramDan-2027": {
    "batch": "pq-2026-12-25-0032",
    "n": 1,
@@ -1872,15 +897,17 @@
    "alt": "أسعار البنزين"
   },
   "swq-alabwr-asaar-alkhdrawat-walfakha-aljm-25-dysmb-2026-9e1c": {
-   "batch": "pq-2026-12-25-0228",
-   "n": 3,
-   "at": "2026-12-25T02:28:10+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/163/8/800x450o/721.webp",
    "source_page": "https://www.cairo24.com/2553374",
-   "alt": "الخضراوات"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "thqyq-ma-mthmyn-bghsl-100-mlywn-jnyh-mn-alatjar-balmwad-almkhdra-6b8d": {
    "batch": "pq-2026-12-25-0228",
@@ -1894,15 +921,17 @@
    "alt": "متهمين - أرشيفية"
   },
   "alywrw-ystqr-amam-aljnyh-ala-sar-llshra-57-58-jnyh-25-dysmb-2026-c4e9": {
-   "batch": "pq-2026-12-25-0420",
-   "n": 1,
-   "at": "2026-12-25T04:20:48+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/184/5/800x450o/282.webp",
    "source_page": "https://www.cairo24.com/2553429",
-   "alt": "اليورو"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "msr-alawla-afryqya-fy-ashtrakat-alantrnt-althabt-sna-8ucy": {
    "batch": "pq-2026-12-25-0420",
@@ -1927,15 +956,17 @@
    "alt": ""
   },
   "altsryH-bdfn-jthman-shab-mSr-h-ala-yd-akhr-fy-almnya": {
-   "batch": "pq-2026-12-25-0530",
-   "n": 3,
-   "at": "2026-12-25T05:30:15+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/35.webp",
    "source_page": "https://www.cairo24.com/2553638",
-   "alt": "مشرحة مستشفى المنيا"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "jwjl-tTlq-mtHdyth-andrwyd-awtw-ydam-ywtywb-fy-alsyara": {
    "batch": "pq-2026-12-25-0530",
@@ -1960,15 +991,17 @@
    "alt": "أحمد شريف"
   },
   "alryal-alsawdy-ystqr-amam-aljnyh-25-dysmb-2026-b7f1": {
-   "batch": "pq-2026-12-25-0530",
-   "n": 7,
-   "at": "2026-12-25T05:30:19+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/121/2/800x450o/547.webp",
    "source_page": "https://www.cairo24.com/2553358",
-   "alt": "سعر الريال السعودي"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "altHalf-yln-aatrad-wtdm-mSyrh-atlaqt-batjah-mnTqa-alryaD": {
    "batch": "pq-2026-12-25-0822",
@@ -1993,26 +1026,30 @@
    "alt": "تعبيرية"
   },
   "mdrb-syramyka-qlaWh-mstmr-mna-lnhayh-almwsm-walqrar-lladara": {
-   "batch": "pq-2026-12-25-0822",
-   "n": 3,
-   "at": "2026-12-25T08:22:47+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/27.webp",
    "source_page": "https://www.cairo24.com/2553691",
-   "alt": "عمرو قلاوة"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "wzyr-alry-khTa-ltahyl-4-qnaTr-ala-bHr-ywsf": {
-   "batch": "pq-2026-12-25-0822",
-   "n": 4,
-   "at": "2026-12-25T08:22:49+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/136.webp",
    "source_page": "https://www.cairo24.com/2553685",
-   "alt": "القاهرة 24"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "nany-sad-aldyn-tnDm-la-srt-mslsl-a-alskh-l-rmDan-2027": {
    "batch": "pq-2026-12-25-0822",
@@ -2026,15 +1063,17 @@
    "alt": "ناني سعد الدين وكاورلين"
   },
   "drasa-admgha-alnsa-akthr-mrwna-fy-alzhaymr-almbkr": {
-   "batch": "pq-2026-12-25-0822",
-   "n": 6,
-   "at": "2026-12-25T08:22:52+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/177/4/800x450o/524.webp",
    "source_page": "https://www.cairo24.com/2553683",
-   "alt": "الزهايمر"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "adw-almjls-alqwmy-llajwr-8500-jnyh-hd-adna-llajwr-alqta-alkhas-mn-ynayr-25-dysmb-2026-d9e2": {
    "batch": "pq-2026-12-25-0822",
@@ -2136,15 +1175,17 @@
    "alt": "المتهم"
   },
   "wfa-shkhSyn-waSAb-14-fy-Drbat-rwsya-khlal-awl-hdna": {
-   "batch": "pq-2026-12-25-0822",
-   "n": 17,
-   "at": "2026-12-25T08:23:14+00:00",
-   "verdict": "waiting",
-   "w": 5601,
-   "h": 3733,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://media.cnn.com/api/v1/images/stellar/prod/353610.jpg?c=original",
    "source_page": "https://arabic.cnn.com/world/article/2026/12/25/ukraine-says-russian-strikes-killed-two-in-24-hours",
-   "alt": "أوكرانيا تكشف عدد ضحايا هجمات روسية منذ بدء وقف إطلاق النار"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "hjm-alktrwny-yarD-byanat-mSrFya-l32-alf-aml-lalam-astralya": {
    "batch": "pq-2026-12-25-0822",
@@ -2156,28 +1197,6 @@
    "candidate_url": "https://media.elbalad.news/2026/12/large/182863463981920261225091104114.jpg",
    "source_page": "https://www.elbalad.news/7231163",
    "alt": "صورة أرشيفية"
-  },
-  "altmwyn-600-mnfth-tqdm-30-slaa-btkhydat-tsl-ila-25-fy-almaya-25-dysmb-2026-a1b2": {
-   "batch": "pq-2026-12-25-0822",
-   "n": 21,
-   "at": "2026-12-25T08:23:21+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/6811152715358202612161016571657.jpg",
-   "source_page": "https://www.elbalad.news/7231136",
-   "alt": "السلع"
-  },
-  "aldm-alsry-yshn-hjwm-ala-mwaqa-aljysh-alswdany-mn-athypya": {
-   "batch": "pq-2026-12-25-0822",
-   "n": 23,
-   "at": "2026-12-25T08:23:25+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/759129037262202612250840204020.jpg",
-   "source_page": "https://www.elbalad.news/7231129",
-   "alt": "ميليشيا الدعم السريع"
   },
   "alyaban-aHtmal-tsrb-byanat-300-alf-shkhS-bad-akhtraQ-bwaba-Hkwmya": {
    "batch": "pq-2026-12-25-0822",
@@ -2191,26 +1210,30 @@
    "alt": "الهوية الوطنية"
   },
   "sma-wywnan-yHzan-jaayztayn-fy-ayam-qrTaj-alsynmayya": {
-   "batch": "pq-2026-12-25-0822",
-   "n": 26,
-   "at": "2026-12-25T08:23:52+00:00",
-   "verdict": "waiting",
-   "w": 1200,
-   "h": 628,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://assets.almodon.com/styles/large_1200x628/public/2026-01/image-1767693125.webp.jpeg?itok=kzw3EjhJ",
    "source_page": "https://www.almodon.com/culture/2026/12/25/%D9%85%D9%8A%D8%AA%D8%A7%D9%81%D9%88%D8%B1%D8%A7-%D8%AA%D8%AD%D8%B5%D8%AF-%D8%AC%D8%A7%D8%A6%D8%B2%D8%AA%D9%8A%D9%86-%D9%81%D9%8A-%D8%A3%D9%8A%D8%A7%D9%85-%D9%82%D8%B1%D8%B7%D8%A7%D8%AC-%D8%A7%D9%84%D8%B3%D9%8A%D9%86%D9%85%D8%A7%D8%A6%D9%8A%D8%A9",
-   "alt": ""
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "wfah-syda-waSaabt-zwjha-wabntha-bsbb-tsrb-ghaz-balmHla": {
-   "batch": "pq-2026-12-25-0822",
-   "n": 28,
-   "at": "2026-12-25T08:23:57+00:00",
-   "verdict": "waiting",
-   "w": 1200,
-   "h": 675,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/4/1200x675o/181.webp",
    "source_page": "https://www.cairo24.com/2553675",
-   "alt": "ارشيفية"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "njAH-jraHa-lastSAl-wrm-khbyth-ballSan-bmstshfy-alzytwn": {
    "batch": "pq-2026-12-25-0822",
@@ -2224,26 +1247,17 @@
    "alt": "الفريق الطبي"
   },
   "drasa-swydya-trbT-aljlws-almHfz-llAql-bankhfaD-khTr-alkhrf": {
-   "batch": "pq-2026-12-25-0822",
-   "n": 31,
-   "at": "2026-12-25T08:24:03+00:00",
-   "verdict": "waiting",
-   "w": 1200,
-   "h": 675,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/1200x675o/848.webp",
    "source_page": "https://www.cairo24.com/2553500",
-   "alt": "صورة تعبيرية"
-  },
-  "alSHa-tnSHr-qSaS-mstfydyn-mn-mbadrt-alqDa-ala-qwaym-alantZar": {
-   "batch": "pq-2026-12-25-0822",
-   "n": 32,
-   "at": "2026-12-25T08:24:03+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/5691321401366202612250810331033.jpg",
-   "source_page": "https://www.elbalad.news/7231115",
-   "alt": "المركز القومي للعيون بروض الفرج"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "tHqyq-mA-sydtyn-w3-ashkhAS-bthmt-Hyazt-mkhdrAt-fy-alAskndrya": {
    "batch": "pq-2026-12-25-0822",
@@ -2267,27 +1281,18 @@
    "source_page": "https://www.elbalad.news/7231106",
    "alt": "احتفالات الكريسماس ورأس السنة"
   },
-  "tSAdm-naqltyn-wtsrb-wqwd-thqyl-qbal-swAHl-kwrya-aljnwbya": {
-   "batch": "pq-2026-12-25-0822",
-   "n": 35,
-   "at": "2026-12-25T08:24:06+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/18321530444914202612250755575557.jpg",
-   "source_page": "https://www.elbalad.news/7231104",
-   "alt": "تسرب نفطي قبالة سواحل كوريا الجنوبية"
-  },
   "tmthAl-awshApty-bmthf-tArykh-alfn-fy-fyynA": {
-   "batch": "pq-2026-12-25-0822",
-   "n": 36,
-   "at": "2026-12-25T08:24:29+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/917.webp",
    "source_page": "https://www.cairo24.com/2553550",
-   "alt": "القطعة الأثرية"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "mzAd-mwmby-yhqq-18-5-mlywn-dwlar-w8-arqAm-qyAsya": {
    "batch": "pq-2026-12-25-0822",
@@ -2301,15 +1306,17 @@
    "alt": "ضم 73 قطعة فنية.. مزاد فى مومباى يحقق 8 أرقام قياسية عالمية"
   },
   "alyaban-ttzm-zyadt-damha-llqwaad-alamrykya-bnHwa-50-balmia": {
-   "batch": "pq-2026-12-25-0822",
-   "n": 40,
-   "at": "2026-12-25T08:24:57+00:00",
-   "verdict": "waiting",
-   "w": 4271,
-   "h": 2847,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://media.cnn.com/api/v1/images/stellar/prod/353602.jpg?c=original",
    "source_page": "https://arabic.cnn.com/world/article/2026/12/25/japan-to-boost-support-for-us-military-bases-by-50",
-   "alt": "اليابان تعتزم زيادة دعمها للقواعد العسكرية الأمريكية بنسبة 50%"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "alska-alHdyd-tghyr-mwaayd-qTarat-balwjh-alqbly-mn-alywm": {
    "batch": "pq-2026-12-25-0822",
@@ -2334,59 +1341,43 @@
    "alt": "منشور الوزارة"
   },
   "ghlq-kwbry-khnyza-bkwm-Hmada-ala-Trq-albHrya-mn-alsbt": {
-   "batch": "pq-2026-12-25-0822",
-   "n": 44,
-   "at": "2026-12-25T08:25:12+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/72.webp",
    "source_page": "https://www.cairo24.com/2553647",
-   "alt": "كوبري خنيزة بكوم"
-  },
-  "qanwn-althrwa-almadnya-hbs-sna-wghrama-mlywn-jnyh-lqama-mhajr-ala-ard-zraaya-25-dysmb-2026-c5d8": {
-   "batch": "pq-2026-12-25-0822",
-   "n": 46,
-   "at": "2026-12-25T08:25:15+00:00",
-   "verdict": "waiting",
-   "w": 570,
-   "h": 320,
-   "candidate_url": "https://media.elbalad.news/2024/10/large/986/7/204.jpg",
-   "source_page": "https://www.elbalad.news/7230676",
-   "alt": "محاجر"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "qnaa-jnazy-bmlamH-waqya-lwjh-rjl-mn-alSr-alywnany-alrwmany": {
-   "batch": "pq-2026-12-25-0822",
-   "n": 47,
-   "at": "2026-12-25T08:25:15+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/923.webp",
    "source_page": "https://www.cairo24.com/2553555",
-   "alt": "القطعة الأثرية"
-  },
-  "alb-b-b-sy-ttqdm-bshkwa-llamam-almtHda-bshan-thdydat-ayranya": {
-   "batch": "pq-2026-12-25-0822",
-   "n": 48,
-   "at": "2026-12-25T08:25:19+00:00",
-   "verdict": "waiting",
-   "w": 700,
-   "h": 394,
-   "candidate_url": "https://media.elbalad.news/2024/10/large/917/8/106.jpg",
-   "source_page": "https://www.elbalad.news/7231101",
-   "alt": ""
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "fy-ayd-myladh-SlaH-jahyn-Sana-albhja-wfylswf-albsTa": {
-   "batch": "pq-2026-12-25-0822",
-   "n": 49,
-   "at": "2026-12-25T08:25:20+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/780.webp",
    "source_page": "https://www.cairo24.com/2553456",
-   "alt": "صلاح جاهين"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "nwr-sghyr-1-8-mlyar-jnyh-llkshf-almbkr-an-srTan-alatfal": {
    "batch": "pq-2026-12-25-1016",
@@ -2400,15 +1391,17 @@
    "alt": "جانب من المؤتمر"
   },
   "Dbt-tshkyl-aSaby-bHzwzh-1-5-Tn-mkhdrAt-balshrqya": {
-   "batch": "pq-2026-12-25-1016",
-   "n": 2,
-   "at": "2026-12-25T10:16:07+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/190.webp",
    "source_page": "https://www.cairo24.com/2553741",
-   "alt": "المتهمين"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "rwsya-ttahm-awkranya-banthak-wqf-atlaq-alnar-3210-mra": {
    "batch": "pq-2026-12-25-1016",
@@ -2422,26 +1415,17 @@
    "alt": "روسيا وأوكرانيا"
   },
   "qaDya-tala-alfHl-tfth-mlf-alnfwdh-alsyasy-fy-aljamat-alswrya": {
-   "batch": "pq-2026-12-25-1016",
-   "n": 4,
-   "at": "2026-12-25T10:16:09+00:00",
-   "verdict": "waiting",
-   "w": 1200,
-   "h": 628,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://assets.almodon.com/styles/large_1200x628/public/2026-06/image-1781942275.jpg.jpeg?itok=sgMMApVJ",
    "source_page": "https://www.almodon.com/media/2026/12/25/%D9%82%D8%B6%D9%8A%D8%A9-%D8%AA%D8%A7%D9%84%D8%A7-%D8%A7%D9%84%D9%81%D8%AD%D9%84-%D8%AA%D9%81%D8%AA%D8%AD-%D9%85%D9%84%D9%81-%D8%A7%D9%84%D9%86%D9%81%D9%88%D8%B0-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B3%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%AC%D8%A7%D9%85%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A%D8%A9",
-   "alt": ""
-  },
-  "wfa-almkhrj-abd-alazyz-alskry-waljnazh-baad-alasr": {
-   "batch": "pq-2026-12-25-1016",
-   "n": 5,
-   "at": "2026-12-25T10:16:09+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/591267310218202612251139173917.jpg",
-   "source_page": "https://www.elbalad.news/7231274",
-   "alt": "عبد العزيز السكري"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "jamh-aldwl-alarbya-tdyn-tfjyr-almzh-fy-dmshq": {
    "batch": "pq-2026-12-25-1016",
@@ -2499,26 +1483,30 @@
    "alt": "تعبيرية"
   },
   "aljardyn-tkhtar-mHmd-SlaH-fy-afDl-100-laab-fy-2026": {
-   "batch": "pq-2026-12-25-1016",
-   "n": 14,
-   "at": "2026-12-25T10:16:52+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/3/800x450o/372.webp",
    "source_page": "https://www.cairo24.com/2553721",
-   "alt": "محمد صلاح"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "mHafZ-alfywm-3486-mstfydan-mn-mbadrh-fywm-alkhyr-ballahwn": {
-   "batch": "pq-2026-12-25-1016",
-   "n": 15,
-   "at": "2026-12-25T10:16:53+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/165.webp",
    "source_page": "https://www.cairo24.com/2553724",
-   "alt": "محافظ الفيوم"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "ahmd-Hatm-wslma-abw-Dyf-Dyfan-sharf-fy-mslsl-a-alskh": {
    "batch": "pq-2026-12-25-1016",
@@ -2543,37 +1531,30 @@
    "alt": "هيئة الثروة المعدنية"
   },
   "mbadratalwaay-alathry-tHwl-alTlab-ala-sfra-lHDAra": {
-   "batch": "pq-2026-12-25-1016",
-   "n": 20,
-   "at": "2026-12-25T10:17:21+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/156.webp",
    "source_page": "https://www.cairo24.com/2553708",
-   "alt": "مبادرات الوعي الأثري"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "albHrya-tHbT-mHawlh-thryb-mkhdrAt-ala-alblad-balbHr-alMHmr": {
-   "batch": "pq-2026-12-25-1016",
-   "n": 21,
-   "at": "2026-12-25T10:17:22+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/154.webp",
    "source_page": "https://www.cairo24.com/2553710",
-   "alt": "القوات البحرية تحبط"
-  },
-  "lyl-fy-alsadrh-akthr-10-mslsat-mshahdh-fy-blad-alsham": {
-   "batch": "pq-2026-12-25-1016",
-   "n": 22,
-   "at": "2026-12-25T10:17:22+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/59126731021820261225035302532.jpg",
-   "source_page": "https://www.elbalad.news/7231074",
-   "alt": "وننسي اللي كان"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "alnft-alkwyty-ynkhfd-231-dwlar-ila-7363-dwlar-llbrmyl-25-dysmb-2026-b3d4": {
    "batch": "pq-2026-12-25-1016",
@@ -2596,17 +1577,6 @@
    "candidate_url": "https://media.elbalad.news/2026/12/large/18241058786985202612251031193119.jpg",
    "source_page": "https://www.elbalad.news/7231216",
    "alt": "هجوم إلكتروني"
-  },
-  "qwat-asrayylya-tatql-10-flsTynyyn-fy-Twlkrm": {
-   "batch": "pq-2026-12-25-1016",
-   "n": 25,
-   "at": "2026-12-25T10:17:27+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/18241058786985202612251030153015.jpg",
-   "source_page": "https://www.elbalad.news/7231215",
-   "alt": "الاحتلال الإسرائيلي"
   },
   "mthwr-byryjwf-yntshr-fy-akthr-mn-30-dwlh": {
    "batch": "pq-2026-12-25-1016",
@@ -2642,59 +1612,17 @@
    "alt": "جورج وسوف ونادر أبو"
   },
   "sfyr-jnwb-afryqya-yzwr-mthf-awaSm-mSr-balqahrh": {
-   "batch": "pq-2026-12-25-1016",
-   "n": 29,
-   "at": "2026-12-25T10:17:32+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/149.webp",
    "source_page": "https://www.cairo24.com/2553704",
-   "alt": "سفير جنوب إفريقيا"
-  },
-  "algham-bhrya-tashtl-alnar-fy-naqlty-nft-bmdyq-hrmz-25-dysmb-2026-e5f1": {
-   "batch": "pq-2026-12-25-1016",
-   "n": 30,
-   "at": "2026-12-25T10:17:34+00:00",
-   "verdict": "waiting",
-   "w": 700,
-   "h": 400,
-   "candidate_url": "https://media.elbalad.news/2024/10/large/941/7/889.jpg",
-   "source_page": "https://www.elbalad.news/7231199",
-   "alt": "الحرس الثوري للأمريكيين: عصر حاملات الطائرات العملاقة ولى"
-  },
-  "mbadr-swa-tfth-bab-alshraka-ltahyl-almdars-bshmal-syna": {
-   "batch": "pq-2026-12-25-1016",
-   "n": 31,
-   "at": "2026-12-25T10:17:41+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/7/large/6921829931814202607261015521552.jpg",
-   "source_page": "https://www.elbalad.news/7231194",
-   "alt": ""
-  },
-  "alawqaf-39-ndwh-an-aDrar-mshrwbat-alTaqa": {
-   "batch": "pq-2026-12-25-1016",
-   "n": 32,
-   "at": "2026-12-25T10:17:42+00:00",
-   "verdict": "waiting",
-   "w": 600,
-   "h": 338,
-   "candidate_url": "https://media.elbalad.news/2026/12/large/628147808601220261225100627627.jpg",
-   "source_page": "https://www.elbalad.news/7231197",
-   "alt": "مراكز الثقافة الإسلامية"
-  },
-  "anTlaq-tSwyr-shqw-2-mn-almghrb-fy-ynayr-bdwn-amrw-ywsf": {
-   "batch": "pq-2026-12-25-1016",
-   "n": 33,
-   "at": "2026-12-25T10:17:42+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/141.webp",
-   "source_page": "https://www.cairo24.com/2553695",
-   "alt": "أبطال فيلم شقو"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "tDamn-alqSr-137-alf-mstfyd-mn-tkAfl-wkramh-fy-2026": {
    "batch": "pq-2026-12-25-1016",
@@ -2729,17 +1657,6 @@
    "source_page": "https://www.elbalad.news/7231085",
    "alt": "تحالف هوندا ونيسان"
   },
-  "mSr-Sghyr-mjhwL-alhwya-asfl-ajlat-qTar-fy-jrja": {
-   "batch": "pq-2026-12-25-1211",
-   "n": 3,
-   "at": "2026-12-25T12:11:14+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/198/0/800x450o/334.webp",
-   "source_page": "https://www.cairo24.com/2553782",
-   "alt": "أرشيفية"
-  },
   "asywT-Dbt-540-kylw-zbdh-ghyr-SalHh-w8-aTnAn-skr": {
    "batch": "pq-2026-12-25-1211",
    "n": 4,
@@ -2761,17 +1678,6 @@
    "candidate_url": "https://media.elbalad.news/2026/12/large/768147680577620261225123409349.jpg",
    "source_page": "https://www.elbalad.news/7231317",
    "alt": "علق عيادة"
-  },
-  "aDah-jbl-abw-alhwa-baswan-bSwrh-mHmd-mnyr": {
-   "batch": "pq-2026-12-25-1211",
-   "n": 6,
-   "at": "2026-12-25T12:11:18+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/221.webp",
-   "source_page": "https://www.cairo24.com/2553765",
-   "alt": "صورة محمد منيرعلى"
   },
   "albaba-twadrws-yhnY-bTryrk-alqbaT-alkathwlyk-balyd-almjyd": {
    "batch": "pq-2026-12-25-1211",
@@ -2796,15 +1702,17 @@
    "alt": "سلع غذائية معروضة في أحد المنافذ"
   },
   "mSr-shab-mn-alfywm-Sdmth-syara-bmntqh-alhaykstb": {
-   "batch": "pq-2026-12-25-1211",
-   "n": 9,
-   "at": "2026-12-25T12:11:41+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/226.webp",
    "source_page": "https://www.cairo24.com/2553768",
-   "alt": "الشاب المتوفي"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "aDrar-tlwth-alhwa-ala-almnah-waljhaz-altnfsy": {
    "batch": "pq-2026-12-25-1211",
@@ -2816,17 +1724,6 @@
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/141/6/800x450o/322.webp",
    "source_page": "https://www.cairo24.com/2553769",
    "alt": "تعبيرية"
-  },
-  "alqwm-llmrah-yTlq-mbadrh-atlamy-wwfry-wakshy": {
-   "batch": "pq-2026-12-25-1211",
-   "n": 12,
-   "at": "2026-12-25T12:11:47+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/232.webp",
-   "source_page": "https://www.cairo24.com/2553773",
-   "alt": "المجلس القومي للمرأة"
   },
   "alyaban-tshs-23-mlyar-dwlar-lastkhraj-alanasr-alnadrat-25-dysmb-2026-a8c2": {
    "batch": "pq-2026-12-25-1211",
@@ -2861,17 +1758,6 @@
    "source_page": "https://www.elbalad.news/7231330",
    "alt": "الصين و الولايات المتحدة"
   },
-  "wfa-khbyrh-altjmyL-halh-ajm-SaHbh-alrySHh-aldhbyh": {
-   "batch": "pq-2026-12-25-1211",
-   "n": 18,
-   "at": "2026-12-25T12:12:12+00:00",
-   "verdict": "waiting",
-   "w": 1200,
-   "h": 675,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/197/5/1200x675o/706.webp",
-   "source_page": "https://www.cairo24.com/2553763",
-   "alt": "فن  \r\nهالة عجم"
-  },
   "bytkwyn-tqtrb-mn-50-alf-dwlar-bartfaa-42-fy-almaya-25-dysmb-2026-f2a7": {
    "batch": "pq-2026-12-25-1211",
    "n": 20,
@@ -2893,17 +1779,6 @@
    "candidate_url": "https://media.elbalad.news/2026/12/large/7311535884578202612251121292129.jpg",
    "source_page": "https://www.elbalad.news/7231267",
    "alt": "Oppo A7 Ultra"
-  },
-  "aSabt-sydh-bTlq-nary-fy-Zrwf-ghamDh-bqna": {
-   "batch": "pq-2026-12-25-1211",
-   "n": 24,
-   "at": "2026-12-25T12:12:40+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/162/8/800x450o/886.webp",
-   "source_page": "https://www.cairo24.com/2553752",
-   "alt": "مديرية أمن قنا"
   },
   "awn-altayf-kht-ahmr-wla-traaj-aan-qrarat-alhkwma-25-dysmb-2026-e9f6": {
    "batch": "pq-2026-12-25-1211",
@@ -2928,15 +1803,17 @@
    "alt": "ت نظارات ميتا الذكية"
   },
   "thqh-aljmhwr-fy-alakhbar-adna-mstwyatha-mn-akthr-mn-aqd": {
-   "batch": "pq-2026-12-25-1211",
-   "n": 30,
-   "at": "2026-12-25T12:12:58+00:00",
-   "verdict": "waiting",
-   "w": 1200,
-   "h": 628,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://assets.almodon.com/styles/large_1200x628/public/69204880-8480-4C22-B6B5-609F93E62658.jpg.jpeg?itok=1qdHvtRd",
    "source_page": "https://www.almodon.com/media/2026/12/25/%D8%AB%D9%82%D8%A9-%D8%A7%D9%84%D8%AC%D9%85%D9%87%D9%88%D8%B1-%D9%81%D9%8A-%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D9%81%D9%8A-%D8%A3%D8%AF%D9%86%D9%89-%D9%85%D8%B3%D8%AA%D9%88%D9%8A%D8%A7%D8%AA%D9%87%D8%A7-%D9%85%D9%86%D8%B0-%D8%A3%D9%83%D8%AB%D8%B1-%D9%85%D9%86-%D8%B9%D9%82%D8%AF",
-   "alt": ""
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "akthr-mn-60-mlywn-shkhs-yHtajwn-ila-msaadat-bafryqya-fy-2027": {
    "batch": "pq-2026-12-25-1211",
@@ -2959,17 +1836,6 @@
    "candidate_url": "https://media.elbalad.news/2026/12/large/182863463981920261225100441441.jpg",
    "source_page": "https://www.elbalad.news/7231196",
    "alt": "فيضانات كينشاسا تقتل 115 شخصاً على الأقل"
-  },
-  "aSabt-Talb-bad-sqwTh-mn-ala-mnzl-bqna": {
-   "batch": "pq-2026-12-25-1211",
-   "n": 36,
-   "at": "2026-12-25T12:16:47+00:00",
-   "verdict": "waiting",
-   "w": 1200,
-   "h": 675,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/4/1200x675o/181.webp",
-   "source_page": "https://www.cairo24.com/2553788",
-   "alt": "صورة أرشيفية"
   },
   "tKrym-rys-jamh-almnSwrh-fy-mwtmr-rabTh-alalmA-almSryn": {
    "batch": "pq-2026-12-25-1211",
@@ -3026,49 +1892,18 @@
    "source_page": "https://www.elbalad.news/7231434",
    "alt": "محمد باقر قاليباف"
   },
-  "fy-thnethm-aqtda-brswl-allh-alafta-yjwz-thnea-almsyhyyn-baay-27bf": {
-   "batch": "pq-2026-12-25-1328",
-   "n": 5,
-   "at": "2026-12-25T13:28:17+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/197/7/800x450o/512.webp",
-   "source_page": "https://www.cairo24.com/2553809",
-   "alt": "تعبيرية"
-  },
-  "bsbb-mbaraa-byramydz-alzmalk-ytfq-ma-mntkhb-alshbab-ala-aafa-aac5": {
-   "batch": "pq-2026-12-25-1328",
-   "n": 6,
-   "at": "2026-12-25T13:28:18+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/195/7/800x450o/236.webp",
-   "source_page": "https://www.cairo24.com/2553807",
-   "alt": "القاهرة 24"
-  },
-  "ayran-tsnf-albhrya-alastralya-mnzma-arhabya-2f9c": {
-   "batch": "pq-2026-12-25-1328",
-   "n": 8,
-   "at": "2026-12-25T13:28:20+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/192/2/800x450o/344.webp",
-   "source_page": "https://www.cairo24.com/2553802",
-   "alt": "إيران"
-  },
   "alaskan-tln-ntyja-tlbat-alhswl-ala-whdat-alayjar-almdawm-b29f": {
-   "batch": "pq-2026-12-25-1328",
-   "n": 10,
-   "at": "2026-12-25T13:28:21+00:00",
-   "verdict": "waiting",
-   "w": 768,
-   "h": 432,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://media.gemini.media/img/large/2026/9/22/2026_9_22_13_19_54_21.webp",
    "source_page": "https://www.masrawy.com/news/realestate-news/details/2026/12/25/3099130/-%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D8%A7%D9%86-%D8%AA%D8%B9%D9%84%D9%86-%D9%86%D8%AA%D9%8A%D8%AC%D8%A9-%D8%B7%D9%84%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%AD%D8%B5%D9%88%D9%84-%D8%B9%D9%84%D9%89-%D9%88%D8%AD%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D8%A5%D9%8A%D8%AC%D8%A7%D8%B1-%D8%A7%D9%84%D9%85%D8%AF%D8%B9%D9%88%D9%85",
-   "alt": "&quot;الإسكان&quot; تعلن نتيجة طلبات الحصول على وحدات الإيجا"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "hatf-bmrwha-mn-aldakhl-hwawy-tjhz-mfajaa-fy-mate-pro-max-32d1": {
    "batch": "pq-2026-12-25-1328",
@@ -3091,28 +1926,6 @@
    "candidate_url": "https://media.elbalad.news/2026/12/large/5691321401366202612250226482648.jpg",
    "source_page": "https://www.elbalad.news/7231436",
    "alt": "بخاخ الأنف"
-  },
-  "qabla-llzyada-yasr-abrahym-yghyb-an-alahly-amam-alathad-walj-1c28": {
-   "batch": "pq-2026-12-25-1328",
-   "n": 14,
-   "at": "2026-12-25T13:28:23+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/81.webp",
-   "source_page": "https://www.cairo24.com/2553799",
-   "alt": "ياسر إبراهيم"
-  },
-  "bad-sqwt-jzey-lmnzl-qdym-azala-aqarat-mjawra-ghyr-mahwla-bal-41ec": {
-   "batch": "pq-2026-12-25-1328",
-   "n": 15,
-   "at": "2026-12-25T13:28:24+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/296.webp",
-   "source_page": "https://www.cairo24.com/2553796",
-   "alt": "حنان مجدي محافظ الوادي"
   },
   "jysh-alahtlal-yzam-tdmyr-anfaq-tht-alard-tabaa-lhzb-allh-d956": {
    "batch": "pq-2026-12-25-1328",
@@ -3159,103 +1972,43 @@
    "alt": ""
   },
   "twzya-drjat-amthanat-alshhada-alaadadya-1fea": {
-   "batch": "pq-2026-12-25-1328",
-   "n": 21,
-   "at": "2026-12-25T13:28:44+00:00",
-   "verdict": "waiting",
-   "w": 1200,
-   "h": 675,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://media.gemini.media/img/large/2026/11/22/2026_11_22_11_21_36_831.webp",
    "source_page": "https://www.masrawy.com/news/education-schooleducation/details/2026/12/25/3099139/%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-%D8%AF%D8%B1%D8%AC%D8%A7%D8%AA-%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%A5%D8%B9%D8%AF%D8%A7%D8%AF%D9%8A%D8%A9-2027",
-   "alt": "امتحانات الشهادة الإعدادية"
-  },
-  "athad-alkra-ytaaqd-ma-shrka-adydas-lraaya-mlabs-almntkhbat-a-4da8": {
-   "batch": "pq-2026-12-25-1328",
-   "n": 22,
-   "at": "2026-12-25T13:28:44+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/196/5/800x450o/284.webp",
-   "source_page": "https://www.cairo24.com/2553784",
-   "alt": "منتخب مصر"
-  },
-  "reys-jamaa-alazhr-yaln-bd-aldrasa-bklya-altjara-llbnyn-alaam-b981": {
-   "batch": "pq-2026-12-25-1328",
-   "n": 23,
-   "at": "2026-12-25T13:34:15+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/318.webp",
-   "source_page": "https://www.cairo24.com/2553818",
-   "alt": "جامعة الأزهر"
-  },
-  "alsha-tdrb-tbyb-asnan-ala-asasyat-lgha-alashara-ltazyz-altwa-43fd": {
-   "batch": "pq-2026-12-25-1328",
-   "n": 24,
-   "at": "2026-12-25T13:34:26+00:00",
-   "verdict": "waiting",
-   "w": 1200,
-   "h": 675,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/1200x675o/81.webp",
-   "source_page": "https://www.cairo24.com/2553820",
-   "alt": "أخبار  \r\n الصحة والسكان"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "dwa-mtah-qd-yhd-mn-antshar-awram-althdy-6cda": {
-   "batch": "pq-2026-12-25-1328",
-   "n": 25,
-   "at": "2026-12-25T13:34:27+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/81/0/800x450o/745.webp",
    "source_page": "https://www.cairo24.com/2553819",
-   "alt": "أورام الثدي - تعبيرية"
-  },
-  "khnaqa-bdat-bmkalma-tlyfwn-asaba-talb-bada-tanat-ala-yd-zmyl-ea39": {
-   "batch": "pq-2026-12-25-1328",
-   "n": 26,
-   "at": "2026-12-25T13:34:29+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/190/9/800x450o/455.webp",
-   "source_page": "https://www.cairo24.com/2553817",
-   "alt": "إسعاف - أرشيفية"
-  },
-  "afdl-ttbyq-lhatf-ayfwn-ttbyq-camera-ytsdr-jwaez-abl-8ebc": {
-   "batch": "pq-2026-12-25-1328",
-   "n": 27,
-   "at": "2026-12-25T13:34:30+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/315.webp",
-   "source_page": "https://www.cairo24.com/2553815",
-   "alt": "تطبيق Camera من شركة"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "mn-altghryda-ala-almqal-aks-ttyh-ktaba-almnshwrat-altwyla-mj-ada0": {
-   "batch": "pq-2026-12-25-1519",
-   "n": 1,
-   "at": "2026-12-25T15:19:02+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/188/8/800x450o/653.webp",
    "source_page": "https://www.cairo24.com/2553833",
-   "alt": "إكس - تعبيرية"
-  },
-  "mhafza-alwady-aljdyd-twfr-alaf-nskha-mjanya-mn-ktab-aljmhwry-c2f7": {
-   "batch": "pq-2026-12-25-1519",
-   "n": 3,
-   "at": "2026-12-25T15:19:09+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/399.webp",
-   "source_page": "https://www.cairo24.com/2553880",
-   "alt": "حنان مجدي محافظ الوادي"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "tramb-ldyna-sytra-kamla-ala-grynland-wasmuha-mlkya-25-dysmb-2026-w9c3": {
    "batch": "pq-2026-12-25-1519",
@@ -3279,27 +2032,18 @@
    "source_page": "https://www.elbalad.news/7231534",
    "alt": "عراقجي"
   },
-  "antshal-jthman-ghryq-mn-traa-alabrahymya-and-kwbry-almnswra-5c40": {
-   "batch": "pq-2026-12-25-1519",
-   "n": 7,
-   "at": "2026-12-25T15:19:13+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/379.webp",
-   "source_page": "https://www.cairo24.com/2553870",
-   "alt": "صورة من الواقعة"
-  },
   "khtha-hkwmya-lrfa-sadrat-alatsalat-ila-12-mlyar-dwlar-bhlwl-2030-25-dysmb-2026-r2w8": {
-   "batch": "pq-2026-12-25-1519",
-   "n": 9,
-   "at": "2026-12-25T15:19:14+00:00",
-   "verdict": "waiting",
-   "w": 768,
-   "h": 432,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://media.gemini.media/img/large/2026/8/6/2026_8_6_22_26_53_377.webp",
    "source_page": "https://www.masrawy.com/news/news_economy/details/2026/12/25/3099189/%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%AA%D8%B3%D8%AA%D9%87%D8%AF%D9%81-%D8%B1%D9%81%D8%B9-%D8%B5%D8%A7%D8%AF%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%AA%D8%B5%D8%A7%D9%84%D8%A7%D8%AA-%D8%A5%D9%84%D9%89-12-%D9%85%D9%84%D9%8A%D8%A7%D8%B1-%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D9%81%D9%8A-2030",
-   "alt": "وزارة الاتصالات"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "sfqa-maly-tlwh-fy-alafq-alahly-ythrk-ldm-sambw-syswkw-5ae1": {
    "batch": "pq-2026-12-25-1519",
@@ -3333,17 +2077,6 @@
    "candidate_url": "https://media.elbalad.news/2026/11/large/6191199579011202611040448414841.jpg",
    "source_page": "https://www.elbalad.news/7231400",
    "alt": "أخبار التكنولوجيا"
-  },
-  "hmlat-mkthfa-ala-mwaqf-alsyarat-balmnwfya-lmna-astghlal-almw-3b72": {
-   "batch": "pq-2026-12-25-1519",
-   "n": 13,
-   "at": "2026-12-25T15:19:18+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/377.webp",
-   "source_page": "https://www.cairo24.com/2553864",
-   "alt": "الجولة على مواقف"
   },
   "tokyw-tqr-mwazna-qyasya-b937-mlyar-dwlar-wzyada-50-fy-alanfaq-aldfay-25-dysmb-2026-t5n2": {
    "batch": "pq-2026-12-25-1519",
@@ -3423,15 +2156,17 @@
    "alt": "مجلس النواب"
   },
   "qswr-althqafa-thtfy-btarykh-bwrsayd-fnana-ywthqwn-hb-almdyna-4b8c": {
-   "batch": "pq-2026-12-25-1519",
-   "n": 24,
-   "at": "2026-12-25T15:19:37+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/349.webp",
    "source_page": "https://www.cairo24.com/2553842",
-   "alt": "المعرض"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "alyaban-taln-tsryb-byanat-alf-shkhs-athr-hjwm-alktrwny-1e3a": {
    "batch": "pq-2026-12-25-1519",
@@ -3478,15 +2213,17 @@
    "alt": "وزير التعليم العالي"
   },
   "raaya-alaqsr-trfa-hala-alastadad-llqswa-ltamyn-ahtfalat-ayd-cf7d": {
-   "batch": "pq-2026-12-25-1519",
-   "n": 30,
-   "at": "2026-12-25T15:19:56+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/338.webp",
    "source_page": "https://www.cairo24.com/2553834",
-   "alt": "رعاية الأقصر ترفع"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "alqbd-ala-trfy-mshajra-balaslha-albyda-fy-albhyra-5f7e": {
    "batch": "pq-2026-12-25-1519",
@@ -3500,15 +2237,17 @@
    "alt": "المتهمين"
   },
   "bsbb-azmty-yasr-abrahym-walmdrb-alahly-yhqq-fy-ahdath-mbaraa-a8af": {
-   "batch": "pq-2026-12-25-1519",
-   "n": 33,
-   "at": "2026-12-25T15:19:58+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/988.webp",
    "source_page": "https://www.cairo24.com/2553825",
-   "alt": "أحداث مباراة الأهلي"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "alsha-alaalmya-twsy-bastkhdam-lqah-kwrwna-lp-wthdhr-mn-mthwr-e133": {
    "batch": "pq-2026-12-25-1519",
@@ -3598,17 +2337,6 @@
    "source_page": "https://www.elbalad.news/7231649",
    "alt": "معسكر منتخب مصر للشباب"
   },
-  "mthdth-alhkwma-25-trlywn-jnyh-astthmarat-w3-mlayyn-wzyfa-25-dysmb-2026-v4k8": {
-   "batch": "pq-2026-12-25-1713",
-   "n": 9,
-   "at": "2026-12-25T17:14:26+00:00",
-   "verdict": "waiting",
-   "w": 768,
-   "h": 432,
-   "candidate_url": "https://media.gemini.media/img/large/2026/9/14/2026_9_14_21_53_6_570.webp",
-   "source_page": "https://www.masrawy.com/news/news_egypt/details/2026/12/25/3099220/%D9%85%D8%AA%D8%AD%D8%AF%D8%AB-%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-2-5-%D8%AA%D8%B1%D9%8A%D9%84%D9%8A%D9%88%D9%86-%D8%AC%D9%86%D9%8A%D9%87-%D8%AE%D9%84%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB-%D8%A7%D9%84%D9%85%D9%82%D8%A8%D9%84%D8%A9",
-   "alt": "المستشار محمد عادل المتحدث باسم مجلس الوزراء"
-  },
   "alashaa-tkshf-wjwd-msmaryn-fy-ras-mryd-dwn-almh-altfasyl-alk-7a06": {
    "batch": "pq-2026-12-25-1713",
    "n": 10,
@@ -3642,27 +2370,18 @@
    "source_page": "https://www.cairo24.com/2553909",
    "alt": "رواية عن العدالة"
   },
-  "fy-rsalth-bmnasba-ayd-almylad-baba-alfatykan-ydaw-ala-ayqaz-eba3": {
-   "batch": "pq-2026-12-25-1713",
-   "n": 13,
-   "at": "2026-12-25T17:14:30+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
-   "candidate_url": "https://media.cnn.com/api/v1/images/stellar/prod/cnnarabic-2026-12-25-images-353650.jpg?c=16x9&q=w_800,c_fill",
-   "source_page": "https://arabic.cnn.com/world/video/2026/12/25/v207660-pope-leos-wake-up-call-needed-on-ai-during-christmas-message",
-   "alt": "في رسالته بمناسبة عيد الميلاد.. بابا الفاتيكان يدعو إلى إيقاظ الضمائر"
-  },
   "ghyabat-llzmalk-amam-byramydz-asabat-wayqafat-wakhtbar-tby-l-c8ca": {
-   "batch": "pq-2026-12-25-1713",
-   "n": 14,
-   "at": "2026-12-25T17:14:34+00:00",
-   "verdict": "waiting",
-   "w": 1200,
-   "h": 675,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/1/1200x675o/683.webp",
    "source_page": "https://www.cairo24.com/2553903",
-   "alt": "القاهرة 24"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "dwl-basya-alwsta-tshdd-alajraat-alshya-ala-alhdwd-thsba-lant-1362": {
    "batch": "pq-2026-12-25-1713",
@@ -3808,37 +2527,43 @@
    "alt": "عملية جراحية"
   },
   "khlal-dbt-alharbyn-mn-alahkam-alqdaeya-msra-ansryn-ajramyyn-5587": {
-   "batch": "pq-2026-12-25-1713",
-   "n": 33,
-   "at": "2026-12-25T17:14:58+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/173/2/800x450o/967.webp",
    "source_page": "https://www.cairo24.com/2553889",
-   "alt": "صورة أرشيفية"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "msdr-balzmalk-frs-lhaq-amr-jabr-bmbaraa-byramydz-dayfa-bsbb-1a0d": {
-   "batch": "pq-2026-12-25-1713",
-   "n": 34,
-   "at": "2026-12-25T17:14:59+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/0/800x450o/892.webp",
    "source_page": "https://www.cairo24.com/2553890",
-   "alt": "القاهرة 24"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "ghlq-kly-ljz-mn-shara-aljla-lmda-ywma-ltnfydh-aamal-twsaa-mt-a81d": {
-   "batch": "pq-2026-12-25-1713",
-   "n": 35,
-   "at": "2026-12-25T17:15:01+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/192/4/800x450o/206.webp",
    "source_page": "https://www.cairo24.com/2553888",
-   "alt": "وزارة الداخلية"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "aktshaf-sr-nwwy-fy-arshyf-nasa-bad-aama-mn-alghmwd-ma-alqsa-ee6d": {
    "batch": "pq-2026-12-25-1845",
@@ -3863,15 +2588,17 @@
    "alt": "القاهرة 24"
   },
   "alahly-yqtrb-mn-hsm-dwry-almrtbt-llkra-altaera-sydat-bthnaey-cf1d": {
-   "batch": "pq-2026-12-25-1913",
-   "n": 1,
-   "at": "2026-12-25T19:13:53+00:00",
-   "verdict": "waiting",
-   "w": 800,
-   "h": 450,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/519.webp",
    "source_page": "https://www.cairo24.com/2553963",
-   "alt": "القاهرة 24"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "khbyr-thqb-alawzwn-thalth-akbr-msaHh-fy-2026": {
    "batch": "pq-2026-12-25-2342",
@@ -3929,15 +2656,17 @@
    "alt": "بعد انتهاء هدنة أعياد الميلاد .. انفجارات قوية تهز كييف عاصمة أوكرانيا"
   },
   "mthf-njyb-mhfwz-yhtfy-bdhkra-rhyl-yhya-hqy-db66": {
-   "batch": "pq-2026-12-26-0528",
-   "n": 2,
-   "at": "2026-12-26T05:28:48+00:00",
-   "verdict": "waiting",
-   "w": 1200,
-   "h": 675,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/197/0/1200x675o/278.webp",
    "source_page": "https://www.cairo24.com/2554071",
-   "alt": "ثقافة  \r\nيحيى حقي"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "shms-albarwdy-trwy-wfaa-waldtha-wtthdth-an-khta-tby-5aa6": {
    "batch": "pq-2026-12-26-0720",
@@ -3962,15 +2691,17 @@
    "alt": "روسيا تفرض قيوداً مؤقتة على حركة الطيران في مطار مدينة تامبوف"
   },
   "bmsharka-alywnydw-antlaq-almrhla-althanya-lmshrwa-dam-twzyf-3b3a": {
-   "batch": "pq-2026-12-26-0720",
-   "n": 3,
-   "at": "2026-12-26T07:22:43+00:00",
-   "verdict": "waiting",
-   "w": 1200,
-   "h": 675,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/0x0o/636.webp",
    "source_page": "https://www.cairo24.com/2554029",
-   "alt": "تعليم الأقصر يشارك في إطلاق المرحلة الثانية من مشروع النمو الأخضر الشامل"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "almstkhdmwn-yawdwn-ala-klmat-almrwr-rghm-dam-alshrkat-lmfaty-a751": {
    "batch": "pq-2026-12-26-0720",
@@ -3995,15 +2726,17 @@
    "alt": "الحرب تقترب .. كوبا تنشر منصات صواريخ بالقرب من القواعد الأمريكية"
   },
   "aldwlar-yastqr-fy-albnwk-almsrya-26-dysmb-2026-k7n4": {
-   "batch": "pq-2026-12-26-0915",
-   "n": 1,
-   "at": "2026-12-26T09:15:51+00:00",
-   "verdict": "waiting",
-   "w": 1200,
-   "h": 675,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/1200x675o/716.webp",
    "source_page": "https://www.cairo24.com/2554086",
-   "alt": "اقتصاد  \r\nالدولار"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "talymat-ltlamydh-awla-wtanya-abtdaey-qbl-alamthanat-qlm-azrq-12f6": {
    "batch": "pq-2026-12-26-0915",
@@ -4149,15 +2882,17 @@
    "alt": "نصائح وتحذيرات.. كيف تعامل البرلمان مع أزمة تلوث الهواء ؟"
   },
   "athar-ayn-shms-tkshf-tfasyl-mbna-skny-mrtbt-baybarshya-dndra-20f0": {
-   "batch": "pq-2026-12-26-1634",
-   "n": 2,
-   "at": "2026-12-26T16:35:01+00:00",
-   "verdict": "waiting",
-   "w": 1200,
-   "h": 900,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/7/0x0o/89.webp",
    "source_page": "https://www.cairo24.com/2554346",
-   "alt": "آثار عين شمس تكشف عن تفاصيل معمارية لمبنى سكني"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "lqa-alkhmysy-tatzm-mqadaa-shkhs-asa-lha-abr-anstjram-0bd7": {
    "batch": "pq-2026-12-26-1634",
@@ -4171,15 +2906,17 @@
    "alt": "فن  \r\nلقاء الخميسي"
   },
   "talym-alaqsr-yrfa-alastadad-qbl-amthanat-nsf-alaam-40e9": {
-   "batch": "pq-2026-12-26-1634",
-   "n": 4,
-   "at": "2026-12-26T16:38:05+00:00",
-   "verdict": "waiting",
-   "w": 1200,
-   "h": 675,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/0x0o/993.webp",
    "source_page": "https://www.cairo24.com/2554283",
-   "alt": "استعدادًا لامتحانات الفصل الدراسي الأول.. تعليم الأقصر يراجع جاهزية المدارس واللجان"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "alahly-ywajh-alathad-alskndry-msa-alathnyn-fy-aldwry-c2ca": {
    "batch": "pq-2026-12-26-1634",
@@ -4215,26 +2952,17 @@
    "alt": "فن  \r\nأصالة ومصطفى كامل وجنات"
   },
   "lghz-qbr-alqdys-nykwlas-yawd-ala-alwajha-bad-tabwt-hjry-fy-d-e87d": {
-   "batch": "pq-2026-12-26-1842",
-   "n": 3,
-   "at": "2026-12-26T18:43:12+00:00",
-   "verdict": "waiting",
-   "w": 1200,
-   "h": 675,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/1200x675o/875.webp",
    "source_page": "https://www.cairo24.com/2554405",
-   "alt": "كايرو لايت  \r\nمقبرة يعتقد أنها للقديس نيكولاس"
-  },
-  "dbt-3-5-tn-mn-altywr-alnafqa-ala-tryq-alkhtatba-qbl-trwyjha-f4bf": {
-   "batch": "pq-2026-12-26-1842",
-   "n": 4,
-   "at": "2026-12-26T18:43:23+00:00",
-   "verdict": "waiting",
-   "w": 640,
-   "h": 360,
-   "candidate_url": "https://media.gemini.media/img/portrait/2026/12/23/2026_12_23_13_49_10_342.webp",
-   "source_page": "https://www.masrawy.com/news/news_regions/details/2026/12/26/3099691/%D8%B6%D8%A8%D8%B7-%D8%B4%D8%AD%D9%86%D8%A9-%D8%AA%D8%B6%D9%85-3-5-%D8%B7%D9%86-%D9%85%D9%86-%D8%A7%D9%84%D8%B7%D9%8A%D9%88%D8%B1-%D8%A7%D9%84%D9%86%D8%A7%D9%81%D9%82%D8%A9-%D9%82%D8%A8%D9%84-%D8%AA%D8%AF%D8%A7%D9%88%D9%84%D9%87%D8%A7-%D8%A8%D8%A7%D9%84%D8%A3%D8%B3%D9%88%D8%A7%D9%82-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D9%86%D9%88%D9%81%D9%8A%D8%A9-%D8%B5%D9%88%D8%B1-",
-   "alt": "القصة الكاملة لحادث ميكروباص كارتة الخطاطبة: انعدام الرؤية على الطريق أوقع"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "mbadra-sha-almraa-akthr-mn-70-mn-halat-srtan-althdy-tktshf-m-ca87": {
    "batch": "pq-2026-12-26-1842",
@@ -4248,37 +2976,30 @@
    "alt": "تطوير منظومة التأمين الصحي لتيسير إجراءات علاج مرضى سرطان الثدي والقلب في مصر"
   },
   "alkharjya-ttab-wfat-msrya-bshzaya-sarwkh-fy-alryad-26-dysmb-2026-m2p9": {
-   "batch": "pq-2026-12-26-1842",
-   "n": 6,
-   "at": "2026-12-26T18:43:48+00:00",
-   "verdict": "waiting",
-   "w": 1200,
-   "h": 675,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/3/1200x675o/606.webp",
    "source_page": "https://www.cairo24.com/2554389",
-   "alt": "سياسة  \r\nالرياض"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "twtnham-yfwz-ala-bwrnmwth-bhdf-madyswn-fy-ghyab-mrmwsh-567d": {
-   "batch": "pq-2026-12-26-1842",
-   "n": 7,
-   "at": "2026-12-26T18:43:57+00:00",
-   "verdict": "waiting",
-   "w": 1200,
-   "h": 675,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/197/4/1200x675o/587.webp",
    "source_page": "https://www.cairo24.com/2554399",
-   "alt": "رياضة  \r\nمباراة توتنهام هوتسبير وبورنموث في الدوري الإنجليزي"
-  },
-  "atsal-byn-wzyry-kharjya-alaraq-wayran-lbhth-tjnb-altsayd-dffa": {
-   "batch": "pq-2026-12-26-1842",
-   "n": 8,
-   "at": "2026-12-26T18:44:11+00:00",
-   "verdict": "waiting",
-   "w": 640,
-   "h": 360,
-   "candidate_url": "https://media.gemini.media/img/portrait/2026/12/26/2026_12_26_13_7_52_444.webp",
-   "source_page": "https://www.masrawy.com/news/news_publicaffairs/details/2026/12/26/3099693/%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-%D9%87%D8%A7%D8%AA%D9%81%D9%8A-%D8%A8%D9%8A%D9%86-%D9%88%D8%B2%D9%8A%D8%B1%D9%8A-%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82-%D9%88%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D9%84%D8%A8%D8%AD%D8%AB-%D8%AA%D8%AC%D9%86%D8%A8-%D8%A7%D9%84%D8%AA%D8%B5%D8%B9%D9%8A%D8%AF-%D9%85%D8%A7%D8%B0%D8%A7-%D8%AF%D8%A7%D8%B1-%D8%A8%D9%8A%D9%86%D9%87%D9%85%D8%A7-",
-   "alt": "قطر تدين استهداف الكويت بمسيّرات وتطالب العراق بمنع تكرار الهجمات"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "alsha-thdhr-mn-aarad-alskry-alawl-lda-alatfal-wtqdm-arshadat-f46c": {
    "batch": "pq-2026-12-26-1842",
@@ -4314,15 +3035,17 @@
    "alt": "هيئة الرعاية الصحية تعلن نجاح جراحة دقيقة لتركيب مفصل فك صناعي بمستشفى أسوان التخصصي"
   },
   "almalya-ttzm-isdar-amla-madnya-fya-2-jnyh-26-dysmb-2026-w5r8": {
-   "batch": "pq-2026-12-26-1842",
-   "n": 12,
-   "at": "2026-12-26T18:46:09+00:00",
-   "verdict": "waiting",
-   "w": 1200,
-   "h": 675,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/193/5/1200x675o/721.webp",
    "source_page": "https://www.cairo24.com/2554371",
-   "alt": "سياسة  \r\nعملة الـ2 جنيه المعدنية الجديدة"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "aldqhlya-ahala-awraq-mthm-bqtl-arys-wwaldh-ala-almfty-9532": {
    "batch": "pq-2026-12-26-1842",
@@ -4358,15 +3081,17 @@
    "alt": "حرب شوارع في تل أبيب"
   },
   "drasa-astesal-alzaeda-fy-alsghr-qd-ydaaf-khtr-amrad-alamaa-a-56d5": {
-   "batch": "pq-2026-12-26-2034",
-   "n": 2,
-   "at": "2026-12-26T20:35:06+00:00",
-   "verdict": "waiting",
-   "w": 1200,
-   "h": 675,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/193/7/1200x675o/359.webp",
    "source_page": "https://www.cairo24.com/2554468",
-   "alt": "صحة وطب  \r\nاستئصال الزائدة - تعبيرية"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "sndrland-yhzm-ayfrtwn-bhdfyn-fy-aldwry-alanjlyzy-wywasl-mfaj-da6b": {
    "batch": "pq-2026-12-26-2034",
@@ -4391,15 +3116,17 @@
    "alt": "محافظات  \r\nإنقاذ مريض بنزيف في المخ"
   },
   "altalym-ttyh-alnmadhj-alastrshadya-ltlab-aldmj-bsygha-pdf-al-ba19": {
-   "batch": "pq-2026-12-26-2034",
-   "n": 5,
-   "at": "2026-12-26T20:36:01+00:00",
-   "verdict": "waiting",
-   "w": 1200,
-   "h": 675,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/7/1200x675o/243.webp",
    "source_page": "https://www.cairo24.com/2554463",
-   "alt": "تعليم  \r\nطلاب الدمج"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "hbs-3-ftyat-bthma-srqa-slsla-dhhbya-mn-rba-mnzl-fy-hlwan-3f54": {
    "batch": "pq-2026-12-26-2034",
@@ -4446,15 +3173,17 @@
    "alt": "يتداول قرب 54 جنيها.. سعر الدولار في البنك المركزي اليوم السبت"
   },
   "sbwrtnj-yfwz-ala-alahly-fy-dhhab-nhaey-dwry-alsla-llsydat-6544": {
-   "batch": "pq-2026-12-26-2229",
-   "n": 3,
-   "at": "2026-12-26T22:30:33+00:00",
-   "verdict": "waiting",
-   "w": 1200,
-   "h": 675,
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
    "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/1200x675o/618.webp",
    "source_page": "https://www.cairo24.com/2554495",
-   "alt": "رياضة  \r\nسبورتنج والأهلي"
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
   },
   "hwnr-tshrh-trq-tfayl-nfc-fy-hwatfha-lldfa-wmsharka-almlfat-6b70": {
    "batch": "pq-2026-12-26-2229",
@@ -4532,6 +3261,1494 @@
    "candidate_url": "https://media.elbalad.news/2026/12/large/6751778284086202612260942424242.jpg",
    "source_page": "https://www.elbalad.news/7233274",
    "alt": "الإمارات: استهداف الحوثيين للرياض يمثل انتهاكا لسيادة المملكة"
+  },
+  "alzydy-astthmarat-alnft-alaraqy-300-mlyar-dwlar-26-dysmb-2026-t7b2": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://aawsat.com/s3/files/styles/1037xauto/public/2026-12/1926275_0.jpeg.webp",
+   "source_page": "https://aawsat.com/node/5357100",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "hal-syty-yfrd-altaadl-ala-lyfrbwl-fy-aldwry-alanjlyzy-a4eb": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://aawsat.com/s3/files/styles/1037xauto/public/2026-12/1926187.jpeg.webp",
+   "source_page": "https://aawsat.com/node/5357219",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "mhkma-alqahra-aljdyda-tsdr-alywm-hkmha-fy-dawa-ataab-dd-mhmd-7304": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/7/1200x675o/150.webp",
+   "source_page": "https://www.cairo24.com/2554471",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "altamyn-alshy-alshaml-ybst-ajraat-alaafa-mn-alashtrakat-lghy-d96c": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "rejected",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/7/1200x675o/349.webp",
+   "source_page": "https://www.cairo24.com/2554385",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "altalym-alaaly-nhw-138-alf-talb-wafd-mn-119-dwla-baljamaat-a-30f0": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://static.srpcdigital.com/2026-12/1926059.jpeg?VersionId=jg03mSb2T3dmZg96N6hU2A_tl.5Koi88",
+   "source_page": "https://aawsat.com/node/5357178",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "alaraq-ywqf-msowlyn-mhlyyn-fy-bghdad-bthm-ttalq-balfsad-18f8": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "rejected",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/26/de5774e9a2552c5848e010bf516bc5e5.jpg",
+   "source_page": "https://www.aa.com.tr/ar/%D8%A7%D9%84%D8%AF%D9%88%D9%84-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "thdhyrat-fy-lbnan-mn-anzlaq-almwajha-ala-sdam-shara-mqabl-sh-e480": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://static.srpcdigital.com/2026-12/1923602.jpeg?VersionId=AFfqvyqYzg8pn_Y8SXh9eySnr6YDvr5j",
+   "source_page": "https://aawsat.com/node/5357088",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "tHAlf-dm-alSHrya-ynSHr-msAhd-astHdAf-alHwthyyn-fy-t3z": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "rejected",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/25/dbabe668d16d1fb1362651b31665558d.jpg",
+   "source_page": "https://www.aa.com.tr/ar/%D8%A7%D9%84%D9%8A%D9%85%D9%86/%D8%AA%D8%AD%D8%A7%D9%84%D9%81-%D8%AF%D8%B9%D9%85-%D8%A7%D9%84%D9%8A%D9%85%D9%86-%D9%8A%D9%86%D8%B4%D8%B1-%D9%85%D8%B4%D8%A7%D9%87%D8%AF-%D9%84%D8%A7%D8%B3%D8%AA%D9%87%D8%AF%D8%A7%D9%81-%D8%A7%D9%84%D8%AD%D9%88%D8%AB%D9%8A%D9%8A%D9%86-%D9%81%D9%8A-%D8%AA%D8%B9%D8%B2/4170544",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "alkwyt-hjmat-almsyrat-ala-aradyna-alkhmys-antlqt-mn-alaraq-cafe": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/25/7125f92205124977abcd32c6947d2661.jpg",
+   "source_page": "https://www.aa.com.tr/ar/%D8%AF%D9%88%D9%84%D9%8A/%D8%AE%D8%A8%D8%B1%D8%A7%D8%A1-%D9%87%D8%AC%D9%85%D8%A7%D8%AA-%D9%86%D8%A7%D9%82%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D9%81%D8%B7-%D8%AA%D9%83%D8%A8%D8%AF-%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82-700-%D9%85%D9%84%D9%8A%D9%88%D9%86-%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D9%88%D8%AA%D9%87%D8%AF%D8%AF-%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%D9%87/4171211",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "nasheat-alhlal-ymtrn-shbak-alahly-b-hdfa-a773": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1925130.jpeg.webp?VersionId=9_j29x1GRZJte2mqf5toGA5nIHAAiM8L",
+   "source_page": "https://aawsat.com/node/5356885",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "mthdth-alhkwma-25-trlywn-jnyh-astthmarat-w3-mlayyn-wzyfa-25-dysmb-2026-v4k8": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://media.gemini.media/img/large/2026/9/14/2026_9_14_21_53_6_570.webp",
+   "source_page": "https://www.masrawy.com/news/news_egypt/details/2026/12/25/3099220/%D9%85%D8%AA%D8%AD%D8%AF%D8%AB-%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-2-5-%D8%AA%D8%B1%D9%8A%D9%84%D9%8A%D9%88%D9%86-%D8%AC%D9%86%D9%8A%D9%87-%D8%AE%D9%84%D8%A7%D9%84-%D8%A7%D9%84%D8%B3%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB-%D8%A7%D9%84%D9%85%D9%82%D8%A8%D9%84%D8%A9",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "fy-rsalth-bmnasba-ayd-almylad-baba-alfatykan-ydaw-ala-ayqaz-eba3": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://media.cnn.com/api/v1/images/stellar/prod/cnnarabic-2026-12-25-images-353650.jpg?c=16x9&q=w_800,c_fill",
+   "source_page": "https://arabic.cnn.com/world/video/2026/12/25/v207660-pope-leos-wake-up-call-needed-on-ai-during-christmas-message",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "amyr-qtr-wreys-wzra-athywbya-yshddan-ala-ahmya-alhwar-ltswya-9378": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/25/thumbs_b_c_5c37db52539edf0b7dd98f6039e52568.jpg",
+   "source_page": "https://www.aa.com.tr/ar/%D8%AF%D9%88%D9%84%D9%8A/%D8%A3%D9%85%D9%8A%D8%B1-%D9%82%D8%B7%D8%B1-%D9%88%D8%B1%D8%A6%D9%8A%D8%B3-%D9%88%D8%B2%D8%B1%D8%A7%D8%A1-%D8%A5%D8%AB%D9%8A%D9%88%D8%A8%D9%8A%D8%A7-%D9%8A%D8%B4%D8%AF%D8%AF%D8%A7%D9%86-%D8%B9%D9%84%D9%89-%D8%A3%D9%87%D9%85%D9%8A%D8%A9-%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D8%B1-%D9%84%D8%AA%D8%B3%D9%88%D9%8A%D8%A9-%D8%A7%D9%84%D9%86%D8%B2%D8%A7%D8%B9%D8%A7%D8%AA/4171210",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "altwaef-almsyhya-fy-swrya-thyy-ayd-almylad-bdawat-an-yam-alb-99d3": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "rejected",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1924945.jpeg.webp?VersionId=i74s8.6KnnKhxZJN_XODP507_NoYHGNU",
+   "source_page": "https://aawsat.com/node/5356863",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "dbt-ansr-jnaey-ghsl-mlywn-jnyh-mn-hsyla-alhjra-ghyr-alshraya-b0cf": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://mediaaws-live.almasryalyoum.com/almasryalyoum/uploads/images/2026/12/25/2191034.webp",
+   "source_page": "https://www.almasryalyoum.com/news/details/4448358",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "ma-qbl-allgha-mard-fn-tshkyly-jdyd-llfnan-ahmd-mhyy-hmza-bmt-1930": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://mediaaws-live.almasryalyoum.com/almasryalyoum/uploads/images/2026/12/25/2190942.webp",
+   "source_page": "https://www.almasryalyoum.com/news/details/4448356",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "alreys-almwrytany-yad-btmyyz-ayjaby-llmnatq-almhmsha-0bec": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1924908.jpeg.webp?VersionId=2IKoRzRYRNRYwX58.1x3l0Z4G57E_uig",
+   "source_page": "https://aawsat.com/node/5356853",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "astnbwl-dawat-llmsharka-fy-msyra-daama-lghza-mtla-3d33": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/25/thumbs_b_c_bad11588b19a28086b4c8ac4c919f309.jpg",
+   "source_page": "https://www.aa.com.tr/ar/%D8%AA%D8%B1%D9%83%D9%8A%D8%A7/%D8%A5%D8%B3%D8%B7%D9%86%D8%A8%D9%88%D9%84-%D8%AF%D8%B9%D9%88%D8%A7%D8%AA-%D9%84%D9%84%D9%85%D8%B4%D8%A7%D8%B1%D9%83%D8%A9-%D9%81%D9%8A-%D9%85%D8%B3%D9%8A%D8%B1%D8%A9-%D8%AF%D8%A7%D8%B9%D9%85%D8%A9-%D9%84%D8%BA%D8%B2%D8%A9-%D9%85%D8%B7%D9%84%D8%B9-2027/4171175",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "mhafza-alwady-aljdyd-twfr-alaf-nskha-mjanya-mn-ktab-aljmhwry-c2f7": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/399.webp",
+   "source_page": "https://www.cairo24.com/2553880",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "tqdm-fy-jhwd-ahtwa-aanf-tfsh-laybwla-fy-alkwnghw-256d": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1924822.jpeg.webp?VersionId=ArqJ5yscmp.pZr3YWdustZDMeFT1kGZr",
+   "source_page": "https://aawsat.com/node/5356837",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "antshal-jthman-ghryq-mn-traa-alabrahymya-and-kwbry-almnswra-5c40": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "rejected",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/379.webp",
+   "source_page": "https://www.cairo24.com/2553870",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "khta-tware-mshdda-ltamyn-mwsm-aayad-almylad-fy-swrya-d8ac": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1924770.jpeg.webp?VersionId=Cpf7FujyG6QrnkWTKyF7fPekWt6AqoE.",
+   "source_page": "https://aawsat.com/node/5356833",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "hmlat-mkthfa-ala-mwaqf-alsyarat-balmnwfya-lmna-astghlal-almw-3b72": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/377.webp",
+   "source_page": "https://www.cairo24.com/2553864",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "qalybaf-bkyn-tody-dwra-fy-almsar-aldblwmasy-byn-thran-washntn-25-dysmb-2026-m7q1": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1924737.jpeg.webp?VersionId=8zYTfwh0u.fLoZliACD_LKCiK5anIVAh",
+   "source_page": "https://aawsat.com/node/5356812",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "akhttafat-hwthya-fy-alhdyda-lrafdy-swr-aljmaaa-wshaaratha-8bfe": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1924636_0.jpeg.webp?VersionId=WDCNdngj9uLCEnfVHSIUUDe5Wr1s9cP3",
+   "source_page": "https://aawsat.com/node/5356815",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "anfjar-almza-fy-dmshq-yqtl-3-wysyb-7-wankra-tdyn-25-dysmb-2026-k3m9": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/25/7f942363dca54b83fee199e71a3fa41c.jpg",
+   "source_page": "https://www.aa.com.tr/ar/%D8%AA%D8%B1%D9%83%D9%8A%D8%A7/%D8%A7%D9%84%D8%AE%D8%A7%D8%B1%D8%AC%D9%8A%D8%A9-%D8%A7%D9%84%D8%AA%D8%B1%D9%83%D9%8A%D8%A9-%D8%AA%D8%AF%D9%8A%D9%86-%D8%A8%D8%A3%D8%B4%D8%AF-%D8%A7%D9%84%D8%B9%D8%A8%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%86%D9%81%D8%AC%D8%A7%D8%B1-%D8%A7%D9%84%D9%85%D8%B2%D8%A9-%D9%81%D9%8A-%D8%AF%D9%85%D8%B4%D9%82/4171029",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "dbt-sahb-mhl-atwr-ydyr-sfha-ltrwyj-almnshtat-mjhwla-almsdr-b-87fe": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://media.gemini.media/img/large/2026/12/25/2026_12_25_15_45_13_322.webp",
+   "source_page": "https://www.masrawy.com/news/news_cases/details/2026/12/25/3099186/%D8%B6%D8%A8%D8%B7-%D8%B5%D8%A7%D8%AD%D8%A8-%D9%85%D8%AD%D9%84-%D8%B9%D8%B7%D9%88%D8%B1-%D9%8A%D8%AF%D9%8A%D8%B1-%D8%B5%D9%81%D8%AD%D8%A9-%D9%84%D8%AA%D8%B1%D9%88%D9%8A%D8%AC-%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%B7%D8%A7%D8%AA-%D9%85%D8%AC%D9%87%D9%88%D9%84%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%AF%D8%B1-%D8%A8%D8%A7%D9%84%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "ghza-flstynywn-yslwn-fy-alkhyam-wyamlwn-baamar-msajdhm-fy-a3bc": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/25/thumbs_b_c_871d8e99ef23766295db64aa856cd04e.jpg",
+   "source_page": "https://www.aa.com.tr/ar/%D8%A7%D9%84%D8%AF%D9%88%D9%84-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/%D8%BA%D8%B2%D8%A9-%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86%D9%8A%D9%88%D9%86-%D9%8A%D8%B5%D9%84%D9%88%D9%86-%D9%81%D9%8A-%D8%A7%D9%84%D8%AE%D9%8A%D8%A7%D9%85-%D9%88%D9%8A%D8%A3%D9%85%D9%84%D9%88%D9%86-%D8%A8%D8%A5%D8%B9%D9%85%D8%A7%D8%B1-%D9%85%D8%B3%D8%A7%D8%AC%D8%AF%D9%87%D9%85-%D9%81%D9%8A-2027/4171050",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "athad-alkra-ytaaqd-ma-shrka-adydas-lraaya-mlabs-almntkhbat-a-4da8": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/196/5/800x450o/284.webp",
+   "source_page": "https://www.cairo24.com/2553784",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "reys-jamaa-alazhr-yaln-bd-aldrasa-bklya-altjara-llbnyn-alaam-b981": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/318.webp",
+   "source_page": "https://www.cairo24.com/2553818",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "alsha-tdrb-tbyb-asnan-ala-asasyat-lgha-alashara-ltazyz-altwa-43fd": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "rejected",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/1200x675o/81.webp",
+   "source_page": "https://www.cairo24.com/2553820",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "khnaqa-bdat-bmkalma-tlyfwn-asaba-talb-bada-tanat-ala-yd-zmyl-ea39": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/190/9/800x450o/455.webp",
+   "source_page": "https://www.cairo24.com/2553817",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "afdl-ttbyq-lhatf-ayfwn-ttbyq-camera-ytsdr-jwaez-abl-8ebc": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "rejected",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/315.webp",
+   "source_page": "https://www.cairo24.com/2553815",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "fy-thnethm-aqtda-brswl-allh-alafta-yjwz-thnea-almsyhyyn-baay-27bf": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/197/7/800x450o/512.webp",
+   "source_page": "https://www.cairo24.com/2553809",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "bsbb-mbaraa-byramydz-alzmalk-ytfq-ma-mntkhb-alshbab-ala-aafa-aac5": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/195/7/800x450o/236.webp",
+   "source_page": "https://www.cairo24.com/2553807",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "amyr-qtr-yokd-lreys-wzra-athywbya-ahmya-tghlyb-lgha-alhwar-w-0f8e": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://media.gemini.media/img/large/2026/12/25/2026_12_25_14_36_53_759.webp",
+   "source_page": "https://www.masrawy.com/news/news_publicaffairs/details/2026/12/25/3099154/%D8%A3%D9%85%D9%8A%D8%B1-%D9%82%D8%B7%D8%B1-%D9%8A%D8%A4%D9%83%D8%AF-%D9%84%D8%B1%D8%A6%D9%8A%D8%B3-%D9%88%D8%B2%D8%B1%D8%A7%D8%A1-%D8%A5%D8%AB%D9%8A%D9%88%D8%A8%D9%8A%D8%A7-%D8%A3%D9%87%D9%85%D9%8A%D8%A9-%D8%AA%D8%BA%D9%84%D9%8A%D8%A8-%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D8%B1-%D9%88%D8%A7%D9%84%D8%AF%D8%A8%D9%84%D9%88%D9%85%D8%A7%D8%B3%D9%8A%D8%A9-",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "ayran-tsnf-albhrya-alastralya-mnzma-arhabya-2f9c": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/192/2/800x450o/344.webp",
+   "source_page": "https://www.cairo24.com/2553802",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "wlayty-yran-ln-tnkhda-btsryhat-tramb-w-ayznkwt-25-dysmb-2026-c6b8": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1924624.jpeg.webp?VersionId=krQf51tgmCCaTe0CVtHxUXKuTEA1VBzB",
+   "source_page": "https://aawsat.com/node/5356797",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "dbt-shkhsyn-aaksa-ftatyn-whawla-srqa-hatf-ahdahma-bdmyat-a6d7": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "rejected",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://mediaaws-live.almasryalyoum.com/almasryalyoum/uploads/images/2026/12/25/2190762.webp",
+   "source_page": "https://www.almasryalyoum.com/news/details/4448234",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "qabla-llzyada-yasr-abrahym-yghyb-an-alahly-amam-alathad-walj-1c28": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/81.webp",
+   "source_page": "https://www.cairo24.com/2553799",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "bad-sqwt-jzey-lmnzl-qdym-azala-aqarat-mjawra-ghyr-mahwla-bal-41ec": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/296.webp",
+   "source_page": "https://www.cairo24.com/2553796",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "dbt-aatl-yrwj-lastkhraj-rkhs-alqyada-abr-mwaqa-altwasl-mqabl-aee4": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "rejected",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://mediaaws-live.almasryalyoum.com/almasryalyoum/uploads/images/2026/12/25/2190714.webp",
+   "source_page": "https://www.almasryalyoum.com/news/details/4448222",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "la-tnswa-ghzh-shhadat-flsTynya-mn-lqa-tDAmny-fy-asTnbol": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/25/thumbs_b_c_be548b889fc4431ce1579f96b4baf3ed.jpg",
+   "source_page": "https://www.aa.com.tr/ar/%D8%AA%D8%B1%D9%83%D9%8A%D8%A7/%D9%84%D8%A7-%D8%AA%D9%86%D8%B3%D9%88%D8%A7-%D8%BA%D8%B2%D8%A9-%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA-%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86%D9%8A%D8%A9-%D9%85%D9%86-%D9%84%D9%82%D8%A7%D8%A1-%D8%AA%D8%B6%D8%A7%D9%85%D9%86%D9%8A-%D9%81%D9%8A-%D8%A5%D8%B3%D8%B7%D9%86%D8%A8%D9%88%D9%84/4170943",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "Dbt-shkhSyn-walathwr-ala-slaH-nary-Zhr-fy-fydyw-balmnya": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "rejected",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://mediaaws-live.almasryalyoum.com/almasryalyoum/uploads/images/2026/12/25/2190623.webp",
+   "source_page": "https://www.almasryalyoum.com/news/details/4448205",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "astwn-fyla-ymdd-aqd-alarjntyny-bwyndya": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1924638.jpeg.webp?VersionId=YfsLo7NGffGWklBIT12IL2XDQuVAHH1A",
+   "source_page": "https://aawsat.com/node/5356791",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "mSr-Sghyr-mjhwL-alhwya-asfl-ajlat-qTar-fy-jrja": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/198/0/800x450o/334.webp",
+   "source_page": "https://www.cairo24.com/2553782",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "aDah-jbl-abw-alhwa-baswan-bSwrh-mHmd-mnyr": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/221.webp",
+   "source_page": "https://www.cairo24.com/2553765",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "wymbatyama-yTard-3-aHlam-kbra-fy-2027": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1924580.jpeg.webp?VersionId=4dOq7HWm4cdwsCMcXL_DAtrj_CYFD4XN",
+   "source_page": "https://aawsat.com/node/5356785",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "alqwm-llmrah-yTlq-mbadrh-atlamy-wwfry-wakshy": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/232.webp",
+   "source_page": "https://www.cairo24.com/2553773",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "amyr-qTr-yhAtf-alshr-wydyn-tfjyr-almzh": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/25/158defe5dace21f33d88b692c3ae2907.jpg",
+   "source_page": "https://www.aa.com.tr/ar/%D9%82%D8%B7%D8%B1/%D8%A3%D9%85%D9%8A%D8%B1-%D9%82%D8%B7%D8%B1-%D9%85%D9%87%D8%A7%D8%AA%D9%81%D8%A7-%D8%A7%D9%84%D8%B4%D8%B1%D8%B9-%D9%86%D8%AF%D8%B9%D9%85-%D9%83%D9%84-%D9%85%D8%A7-%D9%8A%D8%AD%D9%81%D8%B8-%D8%A3%D9%85%D9%86-%D8%B3%D9%88%D8%B1%D9%8A%D8%A7-%D9%88%D8%A7%D8%B3%D8%AA%D9%82%D8%B1%D8%A7%D8%B1%D9%87%D8%A7/4170900",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "Dbt-Talbyn-balasmaaylya-bad-astaradhma-kharj-syara": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://mediaaws-live.almasryalyoum.com/almasryalyoum/uploads/images/2026/12/25/2190588.webp",
+   "source_page": "https://www.almasryalyoum.com/news/details/4448165",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "wfa-khbyrh-altjmyL-halh-ajm-SaHbh-alrySHh-aldhbyh": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/197/5/1200x675o/706.webp",
+   "source_page": "https://www.cairo24.com/2553763",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "kwryndwn-ttlq-rHlat-mbashrh-byn-anTalya-wjdh": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/25/thumbs_b_c_783e8bf48aa42f76c6396d0489beaa53.jpg",
+   "source_page": "https://www.aa.com.tr/ar/%D8%AA%D8%B1%D9%83%D9%8A%D8%A7/%D9%83%D9%88%D8%B1%D9%8A%D9%86%D8%AF%D9%88%D9%86-%D8%A7%D9%84%D8%AA%D8%B1%D9%83%D9%8A%D8%A9-%D8%AA%D8%B7%D9%84%D9%82-%D8%B1%D8%AD%D9%84%D8%A7%D8%AA-%D8%AC%D9%88%D9%8A%D8%A9-%D9%85%D8%A8%D8%A7%D8%B4%D8%B1%D8%A9-%D8%A8%D9%8A%D9%86-%D8%A3%D9%86%D8%B7%D8%A7%D9%84%D9%8A%D8%A7-%D9%88%D8%AC%D8%AF%D8%A9/4170904",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "aaSfh-shtwya-tqT-alqhrabA-wtlghy-myat-alrHlat-fy-amryka": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "rejected",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://www.skynewsarabia.com/images/v1/2026/12/25/1913613/1200/630/1-1913613.JPG",
+   "source_page": "https://www.skynewsarabia.com/world/1913615-%D8%B9%D8%A7%D8%B5%D9%81%D8%A9-%D8%B4%D8%AA%D9%88%D9%8A%D8%A9-%D8%AA%D9%82%D8%B7%D8%B9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1-%D9%88%D8%AA%D9%84%D8%BA%D9%8A-%D9%85%D8%A6%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA-%D8%A3%D9%85%D9%8A%D8%B1%D9%83%D8%A7",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "washnTn-tkshf-shbka-tnql-khbrat-askrya-ghrbya-lbkyn": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "rejected",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://www.skynewsarabia.com/images/v1/2026/12/25/1913602/1200/630/1-1913602.JPG",
+   "source_page": "https://www.skynewsarabia.com/world/1913605-%D9%88%D8%A7%D8%B4%D9%86%D8%B7%D9%86-%D8%AA%D9%83%D8%B4%D9%81-%D8%AE%D9%8A%D9%88%D8%B7-%D8%B4%D8%A8%D9%83%D8%A9-%D8%AA%D9%86%D9%82%D9%84-%D8%AE%D8%A8%D8%B1%D8%A7%D8%AA-%D8%B9%D8%B3%D9%83%D8%B1%D9%8A%D8%A9-%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9-%D9%84%D8%A8%D9%83%D9%8A%D9%86",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "aSabt-sydh-bTlq-nary-fy-Zrwf-ghamDh-bqna": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/162/8/800x450o/886.webp",
+   "source_page": "https://www.cairo24.com/2553752",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "bwabh-dmshq-mnshwr-laaadh-aamar-alahya-almdmrh": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "rejected",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://assets.almodon.com/styles/large_1200x628/public/2026-12/image-1798190613.jpg.jpeg?itok=rkY-om1M",
+   "source_page": "https://www.almodon.com/media/2026/12/25/%D8%A8%D9%88%D8%A7%D8%A8%D8%A9-%D8%AF%D9%85%D8%B4%D9%82%D8%AA%D9%81%D8%A7%D8%A4%D9%84-%D8%B3%D9%88%D8%B1%D9%8A-%D8%A8%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%A5%D8%B9%D9%85%D8%A7%D8%B1-%D8%A7%D9%84%D8%A3%D8%AD%D9%8A%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%AF%D9%85%D8%B1%D8%A9",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "nqyb-mHamy-byrwt-ykshf-kwalys-alqrar-alatham-fy-qDya-almrfa": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://www.skynewsarabia.com/images/v1/2026/12/23/1913216/1200/630/1-1913216.JPG",
+   "source_page": "https://www.skynewsarabia.com/middle-east/1913525-%D9%86%D9%82%D9%8A%D8%A8-%D9%85%D8%AD%D8%A7%D9%85%D9%8A-%D8%A8%D9%8A%D8%B1%D9%88%D8%AA-%D9%8A%D9%83%D8%B4%D9%81-%D9%83%D9%88%D8%A7%D9%84%D9%8A%D8%B3-%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%B1-%D8%A7%D9%84%D8%A7%D8%AA%D9%87%D8%A7%D9%85%D9%8A-%D9%84%D9%82%D8%B6%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B1%D9%81%D8%A3",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "alhatf-bad-iTfa-alanwar-artbaT-mqlq-bSHt-almrahqyn": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "rejected",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://www.skynewsarabia.com/images/v1/2026/12/24/1913433/1200/630/1-1913433.png",
+   "source_page": "https://www.skynewsarabia.com/technology/1913434-%D8%A7%D9%84%D9%87%D8%A7%D8%AA%D9%81-%D8%A5%D8%B7%D9%81%D8%A7%D8%A1-%D8%A7%D9%84%D8%A3%D9%86%D9%88%D8%A7%D8%B1-%D8%A7%D8%B1%D8%AA%D8%A8%D8%A7%D8%B7-%D9%85%D9%82%D9%84%D9%82-%D8%A8%D8%B5%D8%AD%D8%A9-%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D9%87%D9%82%D9%8A%D9%86",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "twywtA-trkya-tHdhr-mn-tdaayAt-astbaad-trkya-mn-Sn-fy-awrwba": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/25/thumbs_b_c_289e7bb0b3af9de577955f603d2347f4.jpg",
+   "source_page": "https://www.aa.com.tr/ar/%D8%AA%D8%B1%D9%83%D9%8A%D8%A7/%D8%AA%D9%88%D9%8A%D9%88%D8%AA%D8%A7-%D8%AA%D8%B1%D9%83%D9%8A%D8%A7-%D8%AA%D8%AD%D8%B0%D8%B1-%D9%85%D9%86-%D8%AA%D8%AF%D8%A7%D8%B9%D9%8A%D8%A7%D8%AA-%D8%A7%D8%B3%D8%AA%D8%A8%D8%B9%D8%A7%D8%AF-%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D8%AF-%D9%85%D9%86-%D8%B5%D9%86%D8%B9-%D9%81%D9%8A-%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D8%A7/4170779",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "dwmpy-ysqT-jyk-bwl-baldrba-alqaDya-fy-dby": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1924533.jpeg.webp?VersionId=S2_8uCuumqJgkt038N8tcYZdklloyQ_q",
+   "source_page": "https://aawsat.com/node/5356748",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "anTlaq-tSwyr-shqw-2-mn-almghrb-fy-ynayr-bdwn-amrw-ywsf": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/6/800x450o/141.webp",
+   "source_page": "https://www.cairo24.com/2553695",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "qmSan-yatdhr-ljmahyr-alahly-wyshky-dhgt-almbaryat": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1924537.jpeg.webp?VersionId=gAYXfCWmxXpb.uvjHjkTGx4ntDql7fHi",
+   "source_page": "https://aawsat.com/node/5356770",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "alswdan-yTalb-bajtma-ajl-lmjls-alamn-lbHth-altdkhl-alathypy": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/25/thumbs_b_c_c80bda3e9a9c68069ff677659364ddca.jpg",
+   "source_page": "https://www.aa.com.tr/ar/%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86/%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86-%D9%8A%D8%B7%D8%A7%D9%84%D8%A8-%D8%A8%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9-%D8%B9%D8%A7%D8%AC%D9%84-%D9%84%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D8%A3%D9%85%D9%86-%D9%84%D8%A8%D8%AD%D8%AB-%D8%A7%D9%84%D8%AA%D8%AF%D8%AE%D9%84-%D8%A7%D9%84%D8%A5%D8%AB%D9%8A%D9%88%D8%A8%D9%8A/4170802",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "zwjan-trkyan-yqTaan-7500-km-baldraja-llamra": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/25/thumbs_b_c_2b5914f958b446f655d194eab0337d33.jpg",
+   "source_page": "https://www.aa.com.tr/ar/%D8%AA%D8%B1%D9%83%D9%8A%D8%A7/%D8%A8%D8%AF%D8%B1%D8%A7%D8%AC%D8%A9-%D9%86%D8%A7%D8%B1%D9%8A%D8%A9-%D8%B2%D9%88%D8%AC%D8%A7%D9%86-%D8%AA%D8%B1%D9%83%D9%8A%D8%A7%D9%86-%D9%8A%D9%82%D8%B7%D8%B9%D8%A7%D9%86-7500-%D9%83%D9%8A%D9%84%D9%88%D9%85%D8%AA%D8%B1-%D9%84%D8%A3%D8%AF%D8%A7%D8%A1-%D8%A7%D9%84%D8%B9%D9%85%D8%B1%D8%A9/4170594",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "alzydy-nml-ala-inha-mlf-alslaH-almnflt-balraq-khlal-6-ashhr": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/25/thumbs_b_c_60f108109f38e7d050f177de3e42b59f.jpg",
+   "source_page": "https://www.aa.com.tr/ar/%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82/%D8%A7%D9%84%D8%B2%D9%8A%D8%AF%D9%8A-%D9%86%D8%B9%D9%85%D9%84-%D8%B9%D9%84%D9%89-%D8%A5%D9%86%D9%87%D8%A7%D8%A1-%D9%85%D9%84%D9%81-%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D8%AD-%D8%A7%D9%84%D9%85%D9%86%D9%81%D9%84%D8%AA-%D8%A8%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82-%D8%AE%D9%84%D8%A7%D9%84-6-%D8%A3%D8%B4%D9%87%D8%B1/4170584",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "tSAad-qyasy-balhjmAt-alalktrwnya-almdaoma-baldhka-alASTnaay": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "rejected",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://www.skynewsarabia.com/images/v1/2026/12/24/1913416/1200/630/1-1913416.png",
+   "source_page": "https://www.skynewsarabia.com/technology/1913417-%D8%AA%D8%B5%D8%A7%D8%B9%D8%AF-%D9%82%D9%8A%D8%A7%D8%B3%D9%8A-%D8%A8%D8%A7%D9%84%D9%87%D8%AC%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%AF%D8%B9%D9%88%D9%85%D8%A9-%D8%A8%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "Hbs-almthm-bqtl-shqyqh-bsbab-khlafat-bynhma-balshykh-zayd": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "rejected",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://mediaaws-live.almasryalyoum.com/almasryalyoum/uploads/images/2026/12/25/2189640.webp",
+   "source_page": "https://www.almasryalyoum.com/news/details/4448024",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "tnqyb-ghyr-mshrwa-an-alathar-fy-alSf-ynt-hy-bmasat": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "rejected",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://www.skynewsarabia.com/images/v1/2026/12/24/1913443/1200/630/1-1913443.jpeg",
+   "source_page": "https://www.skynewsarabia.com/varieties/1913445-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%AA%D9%86%D9%82%D9%8A%D8%A8-%D8%A7%D9%84%D8%A2%D8%AB%D8%A7%D8%B1-%D8%A7%D9%84%D8%B5%D9%81-%D9%8A%D9%86%D8%AA%D9%87%D9%8A-%D8%A8%D9%85%D8%A3%D8%B3%D8%A7%D8%A9",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "mstwTnn-yHrqwn-mrkba-wykhTTwn-sharat-tHryDya-jnwby-nabls": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/25/thumbs_b_c_cfcec4495826fa47afbc1d30df7d76b4.jpg",
+   "source_page": "https://www.aa.com.tr/ar/%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86/%D8%A7%D9%84%D8%B6%D9%81%D8%A9-%D9%85%D8%B3%D8%AA%D9%88%D8%B7%D9%86%D9%88%D9%86-%D9%8A%D8%AD%D8%B1%D9%82%D9%88%D9%86-%D9%85%D8%B1%D9%83%D8%A8%D8%A9-%D9%88%D9%8A%D8%AE%D8%B7%D9%91%D9%88%D9%86-%D8%B4%D8%B9%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D8%AD%D8%B1%D9%8A%D8%B6%D9%8A%D8%A9-%D8%AC%D9%86%D9%88%D8%A8%D9%8A-%D9%86%D8%A7%D8%A8%D9%84%D8%B3/4170540",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "wzyr-alkhrba-astthmarat-alqta-5-trylywnat-jnyh-25-dysmb-2026-a3c2": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://media.elbalad.news/2024/10/large/1071/5/695.jpg",
+   "source_page": "https://www.elbalad.news/7231096",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "alarSad-tHdhr-mn-alshbwra-alkthyfa-wankhfaD-alHrara-Hta-alarbaa": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "rejected",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://media.gemini.media/img/large/2026/12/7/2026_12_7_12_4_25_821.webp",
+   "source_page": "https://www.masrawy.com/news/news_egypt/details/2026/12/25/3099039/%D8%A7%D9%84%D8%A3%D8%B1%D8%B5%D8%A7%D8%AF-%D8%AA%D8%AD%D8%B0%D8%B1-%D9%85%D9%86-%D8%A7%D9%84%D8%B4%D8%A8%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D9%83%D8%AB%D9%8A%D9%81%D8%A9-%D9%88%D8%A7%D9%86%D8%AE%D9%81%D8%A7%D8%B6-%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D8%B1%D8%A9-%D8%AD%D8%AA%D9%89-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "alSHh-tqdm-4-irshadat-lHmayt-almwTnn-mn-tlwth-alhwa": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://media.gemini.media/img/large/2026/12/23/2026_12_23_23_1_55_658.webp",
+   "source_page": "https://www.masrawy.com/news/news_egypt/details/2026/12/25/3099038/%D9%83%D9%8A%D9%81-%D8%AA%D8%AD%D9%85%D9%8A-%D9%86%D9%81%D8%B3%D9%83-%D9%88%D8%A3%D8%B3%D8%B1%D8%AA%D9%83-%D9%85%D9%86-%D8%AA%D9%84%D9%88%D8%AB-%D8%A7%D9%84%D9%87%D9%88%D8%A7%D8%A1-4-%D8%A5%D8%B1%D8%B4%D8%A7%D8%AF%D8%A7%D8%AA-%D9%85%D9%86-%D8%A7%D9%84%D8%B5%D8%AD%D8%A9",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "ntnyahw-ythm-alhkwma-aljdyda-btqwyd-aladmqratya-wyshbha-bayran-wkwrya-alshmalya-8f4a": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1924406.jpeg.webp?VersionId=ZWjQpzFXIIP1oQKYkzuHfde1uz7BL5df",
+   "source_page": "https://aawsat.com/node/5356658",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "tramb-yhdd-ayran-fln-ybqwa-twyla-wshd-alhrb-ala-mdyq-hrmz-2f9b": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "rejected",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://www.skynewsarabia.com/images/v1/2026/12/25/1913499/1200/630/1-1913499.JPG",
+   "source_page": "https://www.skynewsarabia.com/middle-east/1913500-%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D9%8A%D9%87%D8%AF%D8%AF-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D9%84%D9%85-%D9%8A%D8%AD%D8%B3%D9%86%D9%88%D8%A7-%D8%A7%D9%84%D8%AA%D8%B5%D8%B1%D9%81-%D9%81%D9%84%D9%86-%D9%8A%D8%A8%D9%82%D9%88%D8%A7-%D8%B7%D9%88%D9%8A%D9%84%D8%A7",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "hyya-bryTanya-naqla-tardT-lHadth-amny-fy-mDyq-hrmz": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/24/a6c58cefde30a8483a638e2b04627f75.jpg",
+   "source_page": "https://www.aa.com.tr/ar/%D8%AF%D9%88%D9%84%D9%8A/%D9%87%D9%8A%D8%A6%D8%A9-%D8%A8%D8%B1%D9%8A%D8%B7%D8%A7%D9%86%D9%8A%D8%A9-%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D8%AA%D8%B9%D8%B1%D8%B6%D8%AA-%D9%84%D8%AD%D8%A7%D8%AF%D8%AB-%D8%A3%D9%85%D9%86%D9%8A-%D9%81%D9%8A-%D9%85%D8%B6%D9%8A%D9%82-%D9%87%D8%B1%D9%85%D8%B2/4170385",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "altmwyn-tkhfydat-600-mnfth-30-slaa-15-25-balmia-hatta-nhaya-rmdan-3d5a": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/96/5/800x450o/742.webp",
+   "source_page": "https://www.cairo24.com/2553652",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "asraeyl-tsadr-53-mhfza-rmlya-bqyma-6-mlayyn-dwlar-mrtbta-bayran-8b2c": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "rejected",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://www.skynewsarabia.com/images/v1/2026/12/25/1913492/1200/630/1-1913492.jpg",
+   "source_page": "https://www.skynewsarabia.com/middle-east/1913460-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84-%D8%AA%D8%B5%D8%A7%D8%AF%D8%B1-%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D8%B9%D9%85%D9%84%D8%A7%D8%AA-%D8%B1%D9%82%D9%85%D9%8A%D8%A9-%D9%85%D8%B1%D8%AA%D8%A8%D8%B7%D8%A9-%D8%A8%D8%A5%D9%8A%D8%B1%D8%A7%D9%86",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "hyea-thkym-lahay-tlzm-washntn-bdfa-228-518-mlywn-dwlar-lthran-5f3b": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "rejected",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/25/thumbs_b_c_3ec6efa458bf55caef8bad37fefd0197.jpg",
+   "source_page": "https://www.aa.com.tr/ar/%D8%AF%D9%88%D9%84%D9%8A/%D9%87%D9%8A%D8%A6%D8%A9-%D8%AA%D8%AD%D9%83%D9%8A%D9%85-%D9%81%D9%8A-%D9%84%D8%A7%D9%87%D8%A7%D9%8A-%D8%AA%D9%84%D8%B2%D9%85-%D9%88%D8%A7%D8%B4%D9%86%D8%B7%D9%86-%D8%A8%D8%AF%D9%81%D8%B9-2285-%D9%85%D9%84%D9%8A%D9%88%D9%86-%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D9%84%D8%B7%D9%87%D8%B1%D8%A7%D9%86/4170486",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "aljysh-aliraqy-anfjhar-mrkbtyn-fy-jrf-alnSr-bbabl": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/24/thumbs_b_c_ff4ba00360925439d71c712ae7455e82.jpg",
+   "source_page": "https://www.aa.com.tr/ar/%D8%A7%D9%84%D8%AF%D9%88%D9%84-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/%D8%A7%D9%84%D8%AC%D9%8A%D8%B4-%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A-%D8%A7%D9%86%D9%81%D8%AC%D8%A7%D8%B1-%D9%85%D8%B1%D9%83%D8%A8%D8%AA%D9%8A%D9%86-%D9%81%D9%8A-%D8%AC%D8%B1%D9%81-%D8%A7%D9%84%D9%86%D8%B5%D8%B1-%D8%A8%D8%A8%D8%A7%D8%A8%D9%84-/4170449",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "trmp-saSdq-ala-tshry-yshdd-qywd-HSwl-alSyn-ala-rqayq-althka": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1924320.jpeg.webp?VersionId=p6crYgjjzXGIgoW3cHI_Sua04X6jgg8g",
+   "source_page": "https://aawsat.com/node/5356607",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "almiat-ysharkwn-fy-iaadt-aDa-shjrt-almylad-bbyrwt-bad-aHraqha": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/24/thumbs_b_c_f61a31fd17c0ba6b521fbcf863cce48f.jpg",
+   "source_page": "https://www.aa.com.tr/ar/%D8%A7%D9%84%D8%AF%D9%88%D9%84-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9/%D8%A8%D8%B9%D8%AF-%D8%A5%D8%AD%D8%B1%D8%A7%D9%82%D9%87%D8%A7-%D8%A7%D9%84%D9%85%D8%A6%D8%A7%D8%AA-%D9%8A%D8%B4%D8%A7%D8%B1%D9%83%D9%88%D9%86-%D9%81%D9%8A-%D8%A5%D8%B9%D8%A7%D8%AF%D8%A9-%D8%A5%D8%B6%D8%A7%D8%A1%D8%A9-%D8%B4%D8%AC%D8%B1%D8%A9-%D8%A7%D9%84%D9%85%D9%8A%D9%84%D8%A7%D8%AF-%D8%A8%D8%A8%D9%8A%D8%B1%D9%88%D8%AA/4170410",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "alhkwma-alhd-aladna-lajwr-alqtaa-alhkwmy-15-alf-jnyh-khlal-3-snwat-7c4a": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/198/9/800x450o/999.webp",
+   "source_page": "https://www.cairo24.com/2553568",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "mtHf-alHdara-yarD-nqshn-lmlk-rmsys-althalth": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/935.webp",
+   "source_page": "https://www.cairo24.com/2553561",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "qan-altrkya-tblgh-10-alaf-qdm-w230-aqda-fy-awal-rHla": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/24/thumbs_b_c_d3e93887dd38458d6470438ad41ee912.jpg",
+   "source_page": "https://www.aa.com.tr/ar/%D8%AA%D8%B1%D9%83%D9%8A%D8%A7/%D9%82%D8%A2%D9%86-%D8%A7%D9%84%D8%AA%D8%B1%D9%83%D9%8A%D8%A9-%D8%AA%D8%A8%D9%84%D8%BA-10-%D8%A2%D9%84%D8%A7%D9%81-%D9%82%D8%AF%D9%85-%D9%88230-%D8%B9%D9%82%D8%AF%D8%A9-%D8%A8%D8%A3%D9%88%D9%84-%D8%B1%D8%AD%D9%84%D8%A9-%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9/4170388",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "Hftr-yslm-qyadt-aljysh-alwTny-allyby-ila-abnh-Sdam": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1924300.jpeg.webp?VersionId=dZSm5TBmb9mSsAJXCm6h_ozKBc9DGzPV",
+   "source_page": "https://aawsat.com/node/5356599",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "aSaba-mzar-b-Tlq-khrTwsh-fy-mshajra-balmnwfya": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/152/9/800x450o/704.webp",
+   "source_page": "https://www.cairo24.com/2553557",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "alattHad-alskndry-ytaqd-maa-yasyn-shykhw-larba-mwasm": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/925.webp",
+   "source_page": "https://www.cairo24.com/2553556",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "bljyka-tnql-mlkyat-ashr-mqatlat-af-16-ila-awrannya": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://static.srpcdigital.com/styles/1200x600/public/2026-12/1924340.jpeg.webp?VersionId=6UhJET3T_un5.dZwm2NQnclpj_dwF1RM",
+   "source_page": "https://aawsat.com/node/5356615",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "hyya-aldwa-tHdhr-mn-bwat-mqlda-lmstHDr-kwnfntyn-400": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/198/0/800x450o/364.webp",
+   "source_page": "https://www.cairo24.com/2553588",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "SHa-almnya-fHS-7-alaf-mnsha-wadam-aghdhya-mkhalfa-fy-6-ashhr": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/969.webp",
+   "source_page": "https://www.cairo24.com/2553591",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "rsaab-13-Talb-bsbab-shat-jy-by-ty-walmwbayl-fy-almnwfya": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/965.webp",
+   "source_page": "https://www.cairo24.com/2553587",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "aSaba-8-afrad-mn-asra-waHda-bashtbah-tsmm-bswhag": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/141/5/800x450o/578.webp",
+   "source_page": "https://www.cairo24.com/2553549",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "SHa-almnwfya-17-mnsha-SHya-tHSl-ala-shhadt-alatmad": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/192/2/800x450o/315.webp",
+   "source_page": "https://www.cairo24.com/2553542",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "DbT-4-aTnan-zytwT-Taam-fasda-bmrkz-mTay-qbl-tdawlha-balaswaq": {
+   "batch": "approvals",
+   "n": 0,
+   "at": "2026-12-27T15:17+02:00",
+   "verdict": "accepted",
+   "w": 0,
+   "h": 0,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/800x450o/897.webp",
+   "source_page": "https://www.cairo24.com/2553537",
+   "alt": "",
+   "by": "photo-desk",
+   "approved_at": "2026-12-27T15:14:00+02:00"
+  },
+  "wzyr-aldfaa-alasraeyly-antha-zmn-antzar-aldrba-alawla-wsnhaj-c0d7": {
+   "batch": "pq-2026-12-27-1319",
+   "n": 1,
+   "at": "2026-12-27T13:19:06+00:00",
+   "verdict": "waiting",
+   "w": 600,
+   "h": 338,
+   "candidate_url": "https://media.elbalad.news/2026/12/large/18181585788644202612250435503550.jpg",
+   "source_page": "https://www.elbalad.news/7233661",
+   "alt": "ليبرمان يطالب بفتح تحقيق مع نتنياهو بتهمة محاولة شن حرب على إيران عشية تغيير الحكومة"
+  },
+  "aywb-systrz-tqady-shrka-swtya-bsbb-mqtwaa-lamr-khyrt-b166": {
+   "batch": "pq-2026-12-27-1319",
+   "n": 2,
+   "at": "2026-12-27T13:19:27+00:00",
+   "verdict": "waiting",
+   "w": 1200,
+   "h": 675,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/198/5/1200x675o/793.webp",
+   "source_page": "https://www.cairo24.com/2554756",
+   "alt": "حوادث  \r\n أيوب سيسترز"
+  },
+  "bwtyn-athq-btramb-whnak-kymya-bynna-wrwsya-mstada-lastaada-a-12a4": {
+   "batch": "pq-2026-12-27-1319",
+   "n": 3,
+   "at": "2026-12-27T13:19:29+00:00",
+   "verdict": "waiting",
+   "w": 600,
+   "h": 338,
+   "candidate_url": "https://media.elbalad.news/2026/12/large/18241058786985202612250538223822.jpg",
+   "source_page": "https://www.elbalad.news/7233612",
+   "alt": "بوتين يصدر مرسوما بتجنيد 286 ألف مواطن لأداء الخدمة العسكرية الإلزامية في 2027"
+  },
+  "rwsya-tbda-antaj-rwbwt-lanaash-alqlb-yaml-45-dqyqa-mtwasla-5f0b": {
+   "batch": "pq-2026-12-27-1319",
+   "n": 4,
+   "at": "2026-12-27T13:19:58+00:00",
+   "verdict": "waiting",
+   "w": 1500,
+   "h": 1000,
+   "candidate_url": "https://aawsat.com/s3/files/styles/1037xauto/public/2026-12/1926297.jpeg.webp",
+   "source_page": "https://aawsat.com/node/5357313",
+   "alt": "كلمة ذكاء اصطناعي خلف يد روبوت (رويترز)"
+  },
+  "mktba-alaskndrya-twthq-tarykh-wzara-almalya-fy-mthf-llzwar-5f46": {
+   "batch": "pq-2026-12-27-1319",
+   "n": 5,
+   "at": "2026-12-27T13:20:00+00:00",
+   "verdict": "waiting",
+   "w": 600,
+   "h": 338,
+   "candidate_url": "https://media.elbalad.news/2026/12/large/70429526872202612260432313231.jpg",
+   "source_page": "https://www.elbalad.news/7233534",
+   "alt": "توقيع بروتوكول بين المالية ومكتبة الإسكندرية لتوثيق التاريخ المالي لمصر"
+  },
+  "bnjladysh-tda-shrta-lawda-alshykha-hsyna-mn-alhnd-altslym-aw-baa3": {
+   "batch": "pq-2026-12-27-1319",
+   "n": 6,
+   "at": "2026-12-27T13:20:08+00:00",
+   "verdict": "waiting",
+   "w": 600,
+   "h": 338,
+   "candidate_url": "https://media.elbalad.news/2026/12/large/1828634639819202612250950215021.jpg",
+   "source_page": "https://www.elbalad.news/7233560",
+   "alt": "بنك الهند يوقف تحويل الأموال بعد اختراق مشتبه به لبيانات العملاء"
+  },
+  "alsytra-ala-hryq-shqa-bbwlaq-aldkrwr-wasaba-shkhsyn-70ca": {
+   "batch": "pq-2026-12-27-1319",
+   "n": 7,
+   "at": "2026-12-27T13:21:36+00:00",
+   "verdict": "waiting",
+   "w": 1200,
+   "h": 675,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/198/4/1200x675o/86.webp",
+   "source_page": "https://www.cairo24.com/2554655",
+   "alt": "حوادث  \r\nحريق - أرشيفية"
+  },
+  "alahly-yghlq-mlf-rhyl-amam-aashwr-wystbadh-mn-qaema-syramyka-649d": {
+   "batch": "pq-2026-12-27-1319",
+   "n": 8,
+   "at": "2026-12-27T13:22:36+00:00",
+   "verdict": "waiting",
+   "w": 600,
+   "h": 338,
+   "candidate_url": "https://media.elbalad.news/2026/12/large/855427215957202612211219251925.jpg",
+   "source_page": "https://www.elbalad.news/7233314",
+   "alt": "مفاجأة بشأن مستقبل إمام عاشور.. إعلاميون سعوديون يتحدثون عن وجهته المقبلة"
+  },
+  "amyr-slah-aldyn-dyf-shrf-fy-mslsl-180-rmdan-almqbl-dc00": {
+   "batch": "pq-2026-12-27-1319",
+   "n": 9,
+   "at": "2026-12-27T13:22:59+00:00",
+   "verdict": "waiting",
+   "w": 1200,
+   "h": 675,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/1/1200x675o/763.webp",
+   "source_page": "https://www.cairo24.com/2554323",
+   "alt": "فن  \r\nأمير صلاح الدين"
+  },
+  "thtm-mrwhya-mhmla-bmwad-lmshrwa-lltaqa-alkhrwmaeya-wst-nybal-e9f2": {
+   "batch": "pq-2026-12-27-1319",
+   "n": 10,
+   "at": "2026-12-27T13:23:16+00:00",
+   "verdict": "waiting",
+   "w": 600,
+   "h": 338,
+   "candidate_url": "https://media.elbalad.news/2026/12/large/18181585788644202612190432533253.jpg",
+   "source_page": "https://www.elbalad.news/7233339",
+   "alt": "نيبال تطالب بتحقيق أممي مستقل في مقتل 4 من جنودها بسوريا جراء قصف إسرائيلي"
+  },
+  "srbya-ala-aatab-thwl-syasy-antkhabat-reasya-tkhtbr-nfwdh-hrk-d6a8": {
+   "batch": "pq-2026-12-27-1319",
+   "n": 11,
+   "at": "2026-12-27T13:23:22+00:00",
+   "verdict": "waiting",
+   "w": 600,
+   "h": 338,
+   "candidate_url": "https://media.elbalad.news/2026/12/large/8601205650064202612220343344334.jpg",
+   "source_page": "https://www.elbalad.news/7233323",
+   "alt": "ارتفع عدد ضحايا انفجارات المصانع في صربيا إلى 20 قتيلاً"
+  },
+  "22-tayra-tzwyd-amrykya-tntql-ila-floryda-wtramb-ydrs-amla-askrya-dd-kwba-27-dysmb-2026-c7m2": {
+   "batch": "pq-2026-12-27-1319",
+   "n": 12,
+   "at": "2026-12-27T13:23:40+00:00",
+   "verdict": "waiting",
+   "w": 600,
+   "h": 338,
+   "candidate_url": "https://media.elbalad.news/2026/12/large/18181585788644202612260212141214.jpg",
+   "source_page": "https://www.elbalad.news/7233269",
+   "alt": "من كوبا إلى إيران.. هل يشعل ترامب مواجهة عسكرية تعيد رسم خريطة النفوذ في الشرق الأوسط؟"
+  },
+  "ajaza-ayd-almylad-7-ynayr-3-ayam-raha-mtsla-llmwzfyn-1bbb": {
+   "batch": "pq-2026-12-27-1319",
+   "n": 13,
+   "at": "2026-12-27T13:27:47+00:00",
+   "verdict": "waiting",
+   "w": 600,
+   "h": 338,
+   "candidate_url": "https://media.elbalad.news/2026/12/large/730770149900202612230815201520.jpg",
+   "source_page": "https://www.elbalad.news/7232626",
+   "alt": "3 أيام قريبا.. إجازة عيد الميلاد 2027 للموظفين والطلاب"
+  },
+  "reys-albnk-alahly-ynfy-altfawd-ma-alahly-ldm-krym-foad-87de": {
+   "batch": "pq-2026-12-27-1319",
+   "n": 14,
+   "at": "2026-12-27T13:28:04+00:00",
+   "verdict": "waiting",
+   "w": 800,
+   "h": 450,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/171/5/800x450o/812.webp",
+   "source_page": "https://www.cairo24.com/2554265",
+   "alt": "القاهرة 24"
+  },
+  "almalya-tsthdft-zyada-120-fy-alayradat-aldrybya-26-dysmb-2026-n4c8": {
+   "batch": "pq-2026-12-27-1319",
+   "n": 15,
+   "at": "2026-12-27T13:28:43+00:00",
+   "verdict": "waiting",
+   "w": 1280,
+   "h": 719,
+   "candidate_url": "https://media.elbalad.news/ArticleUpload/2026/12/26/WhatsApp%20Image%202026-_725_032346.jpg",
+   "source_page": "https://www.elbalad.news/7232568",
+   "alt": "وزير المالية"
+  },
+  "dmyat-ttaba-mlfat-altsalh-whmlat-alnzafa-fy-mdnha-wqraha-5684": {
+   "batch": "pq-2026-12-27-1319",
+   "n": 16,
+   "at": "2026-12-27T13:30:17+00:00",
+   "verdict": "waiting",
+   "w": 1080,
+   "h": 810,
+   "candidate_url": "https://media.elbalad.news/ArticleUpload/2026/12/26/698076_712_105930.jpg",
+   "source_page": "https://www.elbalad.news/7232259",
+   "alt": "محافظة دمياط"
+  },
+  "balasma-aljyl-aljdyd-lqada-aalm-aljryma-fy-almksyk-9a84": {
+   "batch": "pq-2026-12-27-1319",
+   "n": 17,
+   "at": "2026-12-27T13:32:10+00:00",
+   "verdict": "waiting",
+   "w": 1093,
+   "h": 615,
+   "candidate_url": "https://media.cnn.com/api/v1/images/stellar/prod/cnnarabic-2026-12-26-images-353668.jpg?c=original&q=w_1093,c_fill",
+   "source_page": "https://arabic.cnn.com/world/article/2026/12/26/mexico-drug-cartels-new-generation",
+   "alt": "عصابات"
+  },
+  "mhafz-alshrqya-ytfqd-mwsm-mraqba-altywr-almhajra-bbrka-alnsr-7d0c": {
+   "batch": "pq-2026-12-27-1319",
+   "n": 18,
+   "at": "2026-12-27T13:33:12+00:00",
+   "verdict": "waiting",
+   "w": 1280,
+   "h": 853,
+   "candidate_url": "https://media.elbalad.news/ArticleUpload/2026/12/25/1001236670_716_042010.jpg",
+   "source_page": "https://www.elbalad.news/7231526",
+   "alt": "محافظ الشرقية"
+  },
+  "qtyla-fy-ashtbakat-mslha-fy-nyjyrya-34c7": {
+   "batch": "pq-2026-12-27-1319",
+   "n": 19,
+   "at": "2026-12-27T13:37:51+00:00",
+   "verdict": "waiting",
+   "w": 1500,
+   "h": 994,
+   "candidate_url": "https://aawsat.com/s3/files/styles/1037xauto/public/2026-12/1926023.jpeg.webp",
+   "source_page": "https://aawsat.com/node/5355405",
+   "alt": "سيارة شرطة في ولاية كادونا شمال نيجيريا (رويترز)"
+  },
+  "alsha-alaalmya-afryqya-tsjl-95-mn-wfyat-almlarya-fy-alaalm-098e": {
+   "batch": "pq-2026-12-27-1319",
+   "n": 20,
+   "at": "2026-12-27T13:39:00+00:00",
+   "verdict": "waiting",
+   "w": 1200,
+   "h": 675,
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/4/1200x675o/525.webp",
+   "source_page": "https://www.cairo24.com/2554840",
+   "alt": "صحة وطب  \r\nالملاريا"
+  },
+  "trky-alalshykh-yhdy-almthf-almsry-tsjylat-hward-kartr": {
+   "batch": "pq-2026-12-27-1319",
+   "n": 21,
+   "at": "2026-12-27T13:39:29+00:00",
+   "verdict": "waiting",
+   "w": 645,
+   "h": 423,
+   "candidate_url": "https://static.srpcdigital.com/2026-12/1922421.jpeg?VersionId=AJ.WDpIqmv6AInL5Tdw6BzPErI_djL3h",
+   "source_page": "https://aawsat.com/node/5356030",
+   "alt": "جانب من مقبرة توت عنخ آمون (وزارة السياحة والآثار)"
+  },
+  "alsjn-5-snwat-wghrama-mlywn-jnyh-fy-qdya-altnqyb-an-alathar-bqna": {
+   "batch": "pq-2026-12-27-1319",
+   "n": 22,
+   "at": "2026-12-27T13:39:41+00:00",
+   "verdict": "waiting",
+   "w": 1200,
+   "h": 675,
+   "candidate_url": "https://media.gemini.media/img/large/2026/12/27/2026_12_27_15_28_27_128.webp",
+   "source_page": "https://www.masrawy.com/news/news_regions/details/2026/12/24/3098638",
+   "alt": "تفاصيل إهداء لوحة &quot;حكاية شارع&quot; باسم محمد منير في أسوان"
+  },
+  "reys-arkan-aljysh-alswdany-athywbya-hrkt-lwa-mshaa-nhw-alqla-20ef": {
+   "batch": "pq-2026-12-27-1319",
+   "n": 23,
+   "at": "2026-12-27T13:39:45+00:00",
+   "verdict": "waiting",
+   "w": 600,
+   "h": 338,
+   "candidate_url": "https://media.elbalad.news/2026/12/large/18241058786985202612260255375537.jpg",
+   "source_page": "https://www.elbalad.news/7232635",
+   "alt": "ماكرون: فرنسا تتابع ببالغ الاهتمام تطورات الأوضاع بالسودان وتدعو لوقف القتال"
   }
  }
 }
