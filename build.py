@@ -1840,7 +1840,15 @@ try:
             _h[1] += 1
         else:
             _h[2] += 1
-    _sh.stderr.write('hero photos: %d page(s) show their own photo, %d card-only, %d none, %d error\n'
-                     % (_h[0], _h[1], _h[2], _h[3]))
+    _gl = ('hero photos: %d page(s) show their own photo, %d card-only, %d none, %d error'
+           % (_h[0], _h[1], _h[2], _h[3]))
+    _sh.stderr.write(_gl + '\n')
+    # (main 27/12 14:46) سطور ما بعد exec مش بتوصل لـbuild-notes (الكاتب بياخد
+    # /tmp/build.out اللي بيخلص عند نهاية 17-build)، فالرقم بيتكتب في ملف صغير
+    # والكاتب بيقراه. الرقم في اللوج وفي الملف من نفس الحساب.
+    try:
+        open(_oh.path.join('content', 'hero-guard.txt'), 'w', encoding='utf-8').write(_gl + '\n')
+    except OSError:
+        pass
 except Exception as _eh:
     _sh.stderr.write('hero photos: unmeasured (%r)\n' % (_eh,))
