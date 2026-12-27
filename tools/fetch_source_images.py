@@ -2069,17 +2069,10 @@ def main():
                     else:
                         picked = (_og_u, _o2, _w2, _h2, '', 'og')
                         reason = ''
-        if not picked:
-            # آخر طريق (main 27/12 15:17): نسخة تانية من نفس الحدث عند مخرج تاني،
-            # بتاريخ متحقّق بس. مفيش تاريخ = مفيش صورة، ومش بيدخل طابور العين.
-            try:
-                _sec, _secsrc = second_outlet_image(slug, row.get('title') or '', _sdate, rows, _URLIDX, log_lines, row)
-            except Exception as exc:
-                _sec, _secsrc = None, ''
-                print('second outlet: failed (%r)' % (exc,), file=sys.stderr)
-            if _sec:
-                picked = (_sec[0], _sec[1], _sec[2], _sec[3], '', 'second')
-                reason = ''
+        # مدفون (main 27/12 16:15): قياس ٦٠ خبر على ٦ أقسام بشرط اليومين طلع ١ من ٦٠ = ٢٪.
+        # المخرجين بيحطوا صورة أرشيف على تغطية النهاردة (٢٩ بلا تاريخ، ٣٠ أقدم من أسبوع)،
+        # فالمسار ده مش بينتج صور حدث. الدالة second_outlet_image سايبة في مكانها
+        # للتاريخ، بس مش موصولة بالمسار الرئيسي. ممنوع توصيلها من غير أمر جديد.
         if not picked:
             # سبب الرفض لازم يقول أحسن حاجة اتلقت، مش آخر مرشح اتجرب:
             # «too small: 90x23» كانت بتخفي إن فيه صورة ١٢٠٠×٦٧٥ عليها ووترمارك (main 20/12 20:43).
