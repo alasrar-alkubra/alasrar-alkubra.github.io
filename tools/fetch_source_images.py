@@ -706,13 +706,15 @@ def has_person_name(text):
 
 def extra_rules(im, cand, headline, alt, story_date=None, today=None):
     """ترجع ('pass'|'hold'|'reject', السبب). hold = طابور عين، reject = مرفوضة."""
-    # R5 — تاريخ الصورة أقدم من ٣٠ يوم
+    # R5 — تاريخ الصورة في الرابط أقدم من الخبر بأكتر من ٣٠ يوم = رفض آلي (main 27/12 14:56).
+    # صورة أرشيف على خبر جديد مش عيب شكلي، ده خبر غلط. المنطق تعبير نمطي على الرابط،
+    # ومفيش أي تقدير: لو مفيش تاريخ في الرابط، القاعدة ما بتشتغلش والصورة تكمّل للعين.
     d = image_url_date(cand)
     base = story_date or today
     if d and base:
         try:
             if (base - d).days > 30:
-                return 'hold', 'R5 image date %s older than 30 days' % d.isoformat()
+                return 'reject', 'R5 image date %s older than 30 days' % d.isoformat()
         except Exception:
             pass
     top6, ncol = quant_colors(im)
@@ -721,13 +723,17 @@ def extra_rules(im, cand, headline, alt, story_date=None, today=None):
         return 'reject', 'R2 graphic card: top6 colours %.0f%%' % (top6 * 100)
     if ncol < 5000 and top6 >= 0.55:
         return 'reject', 'R4 flat stock graphic: %d colours, top6 %.0f%%' % (ncol, top6 * 100)
-    # R6 — وش غير متحقق
+    # R6 — وش غير متحقق: تنبيه، مش مانع (main 27/12 14:56).
+    # معظم صور الأخبار فيها وشوش، والعنوان مش بيسمّي اللي في الصورة، فالقاعدة كانت
+    # بتوقف أي صورة فيها إنسان (٣٦٧ من ٤٠٠ صف في قايمة العين). الصورة اللي المصدر
+    # حاططها على الخبر نفسه بتنسب له بالكريدت، والكابشن هو الدليل — مش العنوان.
     sk = skin_fraction(im)
     if sk >= 0.05 and face_like_region(im):
         h = str(headline or '')
         a = str(alt or '')
         if not has_person_name(h) and not has_person_name(a):
-            return 'hold', 'R6 possible face (skin %.0f%%) with no person name in headline/caption' % (sk * 100)
+            print('R6 note (not a hold): possible face skin %.0f%% | %s'
+                  % (sk * 100, h[:50]), file=sys.stderr)
     return 'pass', ''
 
 
