@@ -51,7 +51,6 @@
    "frames": [
     "health-hospital-exterior",
     "health-lab-bench",
-    "health-ambulance",
     "health-stethoscope",
     "health-pills-blister",
     "neutral-health-hospital-bed",
@@ -75,29 +74,30 @@
     "health-cotton-swabs-linen",
     "health-surgical-instruments",
     "health-instruments-white",
-    "health-gloves-blue"
+    "health-gloves-blue",
+    "health-ambulance"
    ]
   },
   "حوادث": {
    "frames": [
     "police-car-egypt",
     "police-car-egypt-2",
-    "eg-cairo-street",
-    "eg-alexandria-street",
     "ambulance-egypt",
-    "health-ambulance",
     "hospital-emergency",
     "hospital-corridor",
     "egypt-elevated-highway",
     "city-traffic",
     "eg-nile-bridge",
     "eg-court-high-court",
-    "eg-government-building",
     "egypt-institutional-facade",
     "factory-egypt",
     "factory-machine",
     "news-fire-building-night",
-    "news-fire-window-smoke"
+    "news-fire-window-smoke",
+    "eg-cairo-street",
+    "eg-alexandria-street",
+    "health-ambulance",
+    "eg-government-building"
    ],
    "type_frames": {
     "fire": [
@@ -149,7 +149,6 @@
   "اقتصاد": {
    "frames": [
     "econ-stock-board",
-    "econ-numbers-screen",
     "econ-factory-plant",
     "neutral-economy-stocks-screen",
     "neutral-economy-factory-empty",
@@ -173,42 +172,43 @@
     "economy-canning-line",
     "economy-can-filling",
     "economy-onions-crate",
-    "economy-market-produce"
+    "economy-market-produce",
+    "econ-numbers-screen"
    ]
   },
   "مصر": {
    "frames": [
-    "eg-cairo-street",
     "eg-cairo-square",
-    "eg-alexandria-street",
     "eg-cairo-rooftops",
-    "eg-government-building",
-    "eg-metro-clock"
+    "eg-metro-clock",
+    "eg-cairo-street",
+    "eg-alexandria-street",
+    "eg-government-building"
    ]
   },
   "سياسة": {
    "frames": [
     "world-government-night",
-    "world-parliament-dome",
-    "world-globe",
-    "eg-government-building",
     "neutral-politics-parliament-empty",
     "neutral-politics-desk-papers",
     "neutral-politics-ballot-box",
     "neutral-politics-gov-building",
     "neutral-politics-conference-room",
-    "neutral-eg-politics-flag"
+    "neutral-eg-politics-flag",
+    "world-parliament-dome",
+    "world-globe",
+    "eg-government-building"
    ]
   },
   "عالمي": {
    "frames": [
-    "world-globe",
     "world-map-ar",
     "world-flags-row",
     "world-city-skyline-eu",
-    "world-parliament-dome",
     "neutral-world-airport",
-    "neutral-world-earth-space"
+    "neutral-world-earth-space",
+    "world-globe",
+    "world-parliament-dome"
    ]
   },
   "عربي": {
@@ -221,7 +221,6 @@
   },
   "تكنولوجيا": {
    "frames": [
-    "econ-numbers-screen",
     "world-airport-terminal",
     "neutral-tech-laptop-desk",
     "neutral-tech-laptop-office",
