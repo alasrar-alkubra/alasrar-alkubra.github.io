@@ -60,3 +60,25 @@ Traceback (most recent call last):
             ^^
 NameError: name 'os' is not defined. Did you mean: '_os'? Or did you forget to import 'os'?
 --- end of build log ---
+2026-12-27T15:10:28Z | run 52127870194 | event workflow_dispatch | sha b5e52d8a28124eae9bd6e4ec660fc06154034b3a | log captured below
+--- last 80 lines of the build log ---
+publish time display: first-seen
+no-unknown-time patch: applied
+pagination patch: applied
+section page counter: applied
+sitemap pagination: anchor missing, skipped
+generic-photo patch: applied
+keep-photo patch: anchor missing, skipped
+keep-photo tail patch: applied
+hero generic-photo patch: anchor missing, skipped
+empty-section patch: applied
+note-pubtime patch: anchor missing, skipped
+one-section patch: applied
+meta description trim: 4 site(s)
+archive month split: injected
+Traceback (most recent call last):
+  File "/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/build.py", line 578, in <module>
+    EDITS = os.path.join(ROOT, 'content', 'edits.json')
+            ^^
+NameError: name 'os' is not defined. Did you mean: '_os'? Or did you forget to import 'os'?
+--- end of build log ---
