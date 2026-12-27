@@ -570,12 +570,16 @@ if _ARCH_OLD in _src:
     _sys.stderr.write('archive month split: injected\n')
 else:
     _sys.stderr.write('archive month split: anchor missing, skipped\n')
+import os as _os_ed
+import json as _json_ed
 
 # ================= طبقة التعديلات (main 27/12 16:55) =================
 # content/edits.json: مفتاحه السلَغ، مش الترتيب. الصف: slug + replace (متن جديد كامل)
 # أو append (فقرات تتضاف في الآخر) + reason + at. الباني بيطبّقه بعد تحميل الأرشيف،
 # فاللي في الملف يغلب اللي في الأرشيف — والأرشيف نفسه ما بيتلمسش (سجل تاريخي).
-EDITS = os.path.join(ROOT, 'content', 'edits.json')
+def edits_path():
+    """ROOT بيتعرّف جوه مصدر 17-build.py، فالمسار بيتحسب وقت النداء مش وقت التحميل."""
+    return _os_ed.path.join(ROOT, 'content', 'edits.json')
 THIN_MIN_CHARS = 400
 THIN_BLOCKED = []
 _EDITS_CACHE = {}
@@ -585,10 +589,10 @@ _PUBIDX_CACHE = []
 def load_edits():
     """قراءة ملف التعديلات. غيابه أو تلفه = صفر تعديلات، والبناء يمشي."""
     try:
-        with open(EDITS, encoding='utf-8') as _fh:
-            _d = json.load(_fh)
+        with open(edits_path(), encoding='utf-8') as _fh:
+            _d = _json_ed.load(_fh)
     except Exception:
-        print('edits: 0 row(s) loaded (no usable %s)' % os.path.basename(EDITS), file=sys.stderr)
+        print('edits: 0 row(s) loaded (no usable %s)' % _os_ed.path.basename(edits_path()), file=sys.stderr)
         return {}
     _rows = _d.get('edits') if isinstance(_d, dict) else _d
     if isinstance(_rows, dict):
