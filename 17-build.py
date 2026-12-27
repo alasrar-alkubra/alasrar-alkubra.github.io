@@ -8231,6 +8231,7 @@ def main():
                 _st['fixed'] += 1
             except OSError as _exc:
                 print('stale note rewrite failed %s: %r' % (_sd, _exc), file=sys.stderr)
+        _n0 = _n1 = -1
         if _drop and _smtxt:
             _n0 = _smtxt.count('<url>')
             for _p in _drop:
@@ -8244,8 +8245,10 @@ def main():
                     print('sitemap drop failed: %r' % (_exc,), file=sys.stderr)
                 print('sitemap: dropped %d page(s) (redirect stubs + retired)' % (_n0 - _n1,), file=sys.stderr)
         print('stale pages: %d not built this run, %d note(s) rewritten to their own build stamp, '
-              '%d already correct, %d skipped, %d redirect stub(s), %d retired page(s) marked noindex'
-              % (_st['pages'], _st['fixed'], _st['ok'], _st['skipped'], _st['stubs'], _st['retired']),
+              '%d already correct, %d skipped, %d redirect stub(s), %d retired page(s) marked noindex, '
+              'drop list %d, sitemap urls %d -> %d'
+              % (_st['pages'], _st['fixed'], _st['ok'], _st['skipped'], _st['stubs'], _st['retired'],
+                 len(_drop), _n0, _n1),
               file=sys.stderr)
     except Exception as _exc:
         print('stale page pass failed: %r' % (_exc,), file=sys.stderr)
