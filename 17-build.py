@@ -2060,8 +2060,94 @@ def _apply_overrides(rows):
     return rows
 
 
+DESK_UPD = {'applied': 0, 'skipped': []}
+
+
+def _upd_norm(s):
+    s = re.sub(r'<[^>]+>', ' ', s or '')
+    s = re.sub(r'[^\w\s\u0600-\u06FF]+', ' ', s)
+    return re.sub(r'\s+', ' ', s).strip()
+
+
+def _upd_fp(s, n=30):
+    t = _upd_norm(s)
+    out = []
+    for w in t.split(' '):
+        if len(w) >= 3:
+            out.append(w)
+        if len(' '.join(out)) >= n:
+            break
+    return ' '.join(out)[:n]
+
+
+def _apply_desk_updates(rows):
+    """تحديثات الديسك (content/ed/desk-*.json → updates[]) كانت بتتكتب وتضيع:
+    مفيش أي كود بيحط new_fact في صفحة. (main 27/12 09:05)
+    القاعدة: فقرة عادية في آخر الجسم، append-only، واللي بيتعارض أو بيعدّي الطبعة
+    بيتسمّى في اللوج ويسيبه للمحرر — البناء مش بيفصل في تعارض تحريري."""
+    DESK_UPD['applied'] = 0
+    DESK_UPD['skipped'] = []
+    if not isinstance(rows, list):
+        return rows
+    try:
+        _d = os.path.join(ROOT, 'content/ed')
+        _names = sorted(n for n in os.listdir(_d)
+                        if n.startswith('desk-') and n.endswith('.json'))
+    except OSError:
+        return rows
+    _idx = {}
+    for _r in rows:
+        _s = str((_r or {}).get('slug') or '').strip()
+        if _s:
+            _idx.setdefault(_s, []).append(_r)
+    for _n in _names:
+        try:
+            _p = json.load(open(os.path.join(_d, _n), encoding='utf-8'))
+        except Exception:
+            continue
+        _gen = str(_p.get('generated_at') or '').strip()
+        for _u in (_p.get('updates') or []):
+            if not isinstance(_u, dict):
+                continue
+            _s = str(_u.get('slug') or '').strip()
+            _fact = str(_u.get('new_fact') or '').strip()
+            if not _s or not _fact:
+                continue
+            _hits = _idx.get(_s) or []
+            if not _hits:
+                DESK_UPD['skipped'].append((_s, _n, 'no row for slug'))
+                continue
+            _fp = _upd_fp(_fact)
+            _body = ' '.join(' '.join(_r.get('body') or []) if isinstance(_r.get('body'), list)
+                             else str(_r.get('body') or '') for _r in _hits)
+            if _fp and _fp in _upd_norm(_body):
+                DESK_UPD['skipped'].append((_s, _n, 'already in page'))
+                continue
+            _ord_row = max((_ord_key(_r, _r.get('_pgen')) for _r in _hits), default='')
+            if _gen and _ord_row and not _iso_later(_gen, _ord_row):
+                DESK_UPD['skipped'].append((_s, _n, 'older than the page edition (%s <= %s)' % (_gen, _ord_row)))
+                continue
+            for _r in _hits:
+                _b = _r.get('body')
+                _b = list(_b) if isinstance(_b, list) else ([_b] if _b else [])
+                if _fact in _b:
+                    continue
+                _b.append(_fact)
+                _r['body'] = _b
+                if _gen:
+                    _r['updated_at'] = _gen
+                if not str(_r.get('source_url') or '').strip() and _u.get('source_url'):
+                    _r['source_url'] = str(_u.get('source_url')).strip()
+            DESK_UPD['applied'] += 1
+    print('desk updates applied: %d of %d'
+          % (DESK_UPD['applied'], DESK_UPD['applied'] + len(DESK_UPD['skipped'])), file=sys.stderr)
+    for _s, _n, _why in DESK_UPD['skipped'][:40]:
+        print('desk update skipped: %s (%s, %s)' % (_s, _n, _why), file=sys.stderr)
+    return rows
+
+
 def load_editorial():
-    return _apply_overrides(_load_editorial_raw())
+    return _apply_desk_updates(_apply_overrides(_load_editorial_raw()))
 
 
 def _load_editorial_raw():
@@ -8596,6 +8682,46 @@ def post_build_checks():
               'over 5%%, so the build itself is wrong, not one page' % (len(_bad_body), _checked_body, _bpct),
               file=sys.stderr)
         sys.exit(1)
+    # (main 27/12 09:05) حقل updates كان بيُكتب وبيضيع بصمت: ٢٣ تحديث، صفر وصلوا من
+    # مساره. السطر ده بيقارن تحديثات آخر ٤٨ ساعة بنص الصفحة المبنية وبيسمّي اللي ضاع.
+    _du_tot = _du_miss = 0
+    try:
+        _dd = os.path.join(ROOT, 'content/ed')
+        for _dn in sorted(os.listdir(_dd)):
+            if not (_dn.startswith('desk-') and _dn.endswith('.json')):
+                continue
+            try:
+                _dp = json.load(open(os.path.join(_dd, _dn), encoding='utf-8'))
+            except Exception:
+                continue
+            _dg = str(_dp.get('generated_at') or '')
+            try:
+                _age_h = (now - _dtm.fromisoformat(_dg.replace('Z', '+00:00')).replace(tzinfo=None)).total_seconds() / 3600.0
+            except Exception:
+                continue
+            if _age_h > 48:
+                continue
+            for _du in (_dp.get('updates') or []):
+                if not isinstance(_du, dict):
+                    continue
+                _ds = str(_du.get('slug') or '').strip()
+                _df = str(_du.get('new_fact') or '').strip()
+                if not _ds or not _df or _ds in UNPUBLISH:
+                    continue
+                _du_tot += 1
+                try:
+                    _dh = open(os.path.join(nd, _ds, 'index.html'), encoding='utf-8').read()
+                except OSError:
+                    _du_miss += 1
+                    print('desk update not shown: %s (%s, page missing)' % (_ds, _dn), file=sys.stderr)
+                    continue
+                _dtxt = _upd_norm(re.sub(r'<[^>]+>', ' ', _dh))
+                if _upd_fp(_df) and _upd_fp(_df) not in _dtxt:
+                    _du_miss += 1
+                    print('desk update not shown: %s (%s, %s)' % (_ds, _dn, _df[:60]), file=sys.stderr)
+    except Exception as _due:
+        print('desk update not shown: SKIPPED (%r)' % (_due,), file=sys.stderr)
+    print('desk update not shown: %d of %d update(s) from the last 48h' % (_du_miss, _du_tot), file=sys.stderr)
     print('update not shown: %d page(s) older than their updated_at' % len(_bad_upd), file=sys.stderr)
     for s, fn, u, got in _bad_upd[:40]:
         print('update not shown: %s (%s, file %s vs page %s)' % (s, fn, u, got), file=sys.stderr)
