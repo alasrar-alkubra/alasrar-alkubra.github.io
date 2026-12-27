@@ -2095,9 +2095,6 @@ def _load_editorial_raw():
             if slug in UNPUBLISH:
                 continue
             key = (_slot_key(slot), slug)
-            if key in seen:
-                continue
-            seen.add(key)
             _body = e.get('body')
             if isinstance(_body, str):
                 _body = [x for x in _body.split('\n')]
@@ -2120,6 +2117,16 @@ def _load_editorial_raw():
                          # صف الطبعة الوارد لازم يحمل رابطه (main 20/12 17:03):
                          # ده المسار اللي الصفوف الجديدة بتدخل منه، وبدونه الرابط بيضيع.
                          'source_url': str(e.get('source_url') or e.get('url') or e.get('source') or '').strip()})
+            # صف واحد لكل (خانة، سلَغ): الأحدث updated_at يكسب، لا أول ملف يُقرأ.
+            # (main 27/12 05:45: صفحة رجعت لورا لأن صف 03:20 غلب صف 05:20)
+            _new = rows[-1]
+            _prev = seen.get(key)
+            if _prev is None:
+                seen[key] = len(rows) - 1
+            else:
+                if (_new.get('updated_at') or '') > (rows[_prev].get('updated_at') or ''):
+                    rows[_prev] = _new
+                rows.pop()
         except Exception:
             continue
     # الدمج بالخانة: خانة يذكرها الملف الوارد تُستبدل بصفوفها كلها، وخانة لا يذكرها
