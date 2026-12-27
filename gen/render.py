@@ -1397,6 +1397,17 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
     # فيجور ولا كريدت. كريدت ناشر تحت ختم الأسرار أسوأ من مفيش كريدت.
     _real_story_img = (bool(_story_img_now) and '/assets/fallback/' not in _story_img_now
                        and '/assets/lib/neutral.jpg' not in _story_img_now)
+    if (it.get('slug') or '') in ('amrw-slama-aan-rHyl-mHmd-mnyr-qa-ala-fn-fy-qlwb-alnas',
+                                   'hal-syty-yfrd-altaadl-ala-lyfrbwl-fy-aldwry-alanjlyzy-a4eb',
+                                   'altalym-alaaly-nhw-138-alf-talb-wafd-mn-119-dwla-baljamaat-a-30f0'):
+        try:
+            with open('docs/_pfig-diag.txt', 'a', encoding='utf-8') as _df:
+                _df.write('%s|page_image=%r|image=%r|real=%s|no_photo=%s|src_photo=%s\n'
+                          % (it.get('slug'), it.get('page_image'), it.get('image'),
+                             bool(_real_story_img), bool(_no_photo(it)),
+                             bool(it.get('img_source_photo'))))
+        except Exception:
+            pass
     if _real_story_img and not _no_photo(it):
         cap = plain(it.get('img_caption'))
         # «صورة تعبيرية» تخص الفريمات البديلة وحدها (main 21/12 13:47): أي صورة حقيقية
