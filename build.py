@@ -690,25 +690,6 @@ else:
     _sys.stderr.write('publish-time patch 5: anchor missing\n')
 
 
-# مؤقت (main 27/12 13:30): تشخيص اختفاء figure.pfig — بيتشال مع الإصلاح.
-def _pfig_probe(_tag):
-    try:
-        import os as _o, sys as _s2
-        for _sl in ('amrw-slama-aan-rHyl-mHmd-mnyr-qa-ala-fn-fy-qlwb-alnas',
-                    'hal-syty-yfrd-altaadl-ala-lyfrbwl-fy-aldwry-alanjlyzy-a4eb',
-                    'altalym-alaaly-nhw-138-alf-talb-wafd-mn-119-dwla-baljamaat-a-30f0'):
-            _p = _o.path.join('docs', 'news', _sl, 'index.html')
-            try:
-                _t = open(_p, encoding='utf-8').read()
-                _h = '<figure class="pfig">' in _t
-            except OSError:
-                _h = 'NOFILE'
-            _s2.stderr.write('PFIG %s %s fig=%s\n' % (_tag, _sl[:24], _h))
-            with open(_o.path.join('docs', '_pfig-diag.txt'), 'a', encoding='utf-8') as _df2:
-                _df2.write('PFIG %s %s fig=%s\n' % (_tag, _sl[:24], _h))
-    except Exception:
-        pass
-
 try:
     # main 26/12 06:44: صيغة تاريخ واحدة بايثون يرفضها (+0200 بدل +02:00) وقّفت
     # الطبعة كلها (١٥٦٦ صف → صفر). التطبيع هنا بيغطي كل مواضع القراءة في البناء.
@@ -732,7 +713,6 @@ try:
     except Exception as _eiso:
         _sys.stderr.write('iso guard skipped: %r\n' % (_eiso,))
     exec(compile(_src, '17-build.py', 'exec'))
-    _pfig_probe('after-exec')
 finally:
     import os as _os
     # فهرس خرائط في مسار إضافي (main 18/12 20:44): جوجل مش قادر يجيب /sitemap.xml من
@@ -1498,7 +1478,6 @@ try:
                     pass
     _sys.stderr.write('dup image pass: %d repeated image(s) removed, %d card(s) became text-only\n'
                       % (_cnt7['n'], _cnt7['cards']))
-    _pfig_probe('after-dup')
     # الختم مش صورة خبر (main 25/12 07:51): أي figure.pfig صورتها الختم/الفريم المحايد
     # بتتشال هي وكريدتها. كريدت ناشر تحت ختم الأسرار بيقول إن اللوجو صورة من مصدر.
     import glob as _glob8, re as _re8
@@ -1576,7 +1555,6 @@ try:
             except OSError:
                 pass
     _sys.stderr.write('source photo on published pages: %d page(s) now show the package photo and its credit\n' % _sp9)
-    _pfig_probe('after-source-photo-pass')
     # الختم مش «صورة تعبيرية» (main 25/12 09:09): اللوجو كان بيتطبع تحته «صورة تعبيرية»
     # في الـalt وفي كابشن الكارت. الشعار ليه اسمه: alt="شعار الأسرار" والكابشن «الأسرار».
     # وعلى الرئيسية: الختم على كارتين بالكتير — الباقي كارت نصّي نضيف.
@@ -1687,7 +1665,6 @@ try:
                 except OSError:
                     pass
         _sys.stderr.write('seal cap (final): %d page(s) trimmed\n' % _n8)
-        _pfig_probe('after-sealcap-final')
     else:
         _sys.stderr.write('seal cap (final): _cap_seals missing\n')
 except Exception as _e8:
@@ -1843,4 +1820,27 @@ try:
 except Exception as _e7:
     _sys7.stderr.write('sitemap stubs (final) failed: %r\n' % (_e7,))
 
-_pfig_probe('end-of-build')
+# حارس صور الأخبار (main 27/12 14:00): الرقم في اللوج كل بناء، من الملفات نفسها.
+# page = الصفحة بتعرض صورة الخبر الحقيقية في figure.pfig، card-only = الصورة مذكورة
+# على الصفحة بس مفيش فيجر، none = مفيش صورة، error = الملف مقروءش.
+try:
+    import glob as _gh, os as _oh, sys as _sh
+    _h = [0, 0, 0, 0]
+    for _ph in _gh.glob(_oh.path.join('docs', 'news', '*', 'index.html')):
+        _slh = _oh.path.basename(_oh.path.dirname(_ph))
+        try:
+            _th = open(_ph, encoding='utf-8').read()
+        except OSError:
+            _h[3] += 1
+            continue
+        _ih = '/assets/news/%s.jpg' % _slh
+        if _ih in _th and '<figure class="pfig">' in _th:
+            _h[0] += 1
+        elif _ih in _th:
+            _h[1] += 1
+        else:
+            _h[2] += 1
+    _sh.stderr.write('hero photos: %d page(s) show their own photo, %d card-only, %d none, %d error\n'
+                     % (_h[0], _h[1], _h[2], _h[3]))
+except Exception as _eh:
+    _sh.stderr.write('hero photos: unmeasured (%r)\n' % (_eh,))
