@@ -597,14 +597,29 @@ _PERSON_HINT = ('الرئيس', 'الوزير', 'وزير', 'اللاعب', 'ا�
 
 
 def image_url_date(url):
-    """تاريخ من مسار الصورة (media.elbalad.news/2026/12/... أو .../2026/9/14/...)."""
-    m = re.search(r'/(20\d{2})[/-](\d{1,2})(?:[/-](\d{1,2}))?/', str(url or ''))
-    if not m:
-        return None
-    try:
-        return datetime.date(int(m.group(1)), int(m.group(2)), int(m.group(3) or 1))
-    except Exception:
-        return None
+    """تاريخ من مسار الصورة أو من اسم الملف.
+
+    (main 27/12 14:59) المسار لوحده كان بيضيع الحالة اللي شفناها بعيننا:
+    img.youm7.com/xlarge/20251022032406246.jpg — تاريخ مضغوط في اسم الملف، مش في
+    مسار /YYYY/MM/. الاتنين بيتقروا هنا.
+    """
+    u = str(url or '')
+    m = re.search(r'/(20\d{2})[/-](\d{1,2})(?:[/-](\d{1,2}))?/', u)
+    if m:
+        try:
+            return datetime.date(int(m.group(1)), int(m.group(2)), int(m.group(3) or 1))
+        except Exception:
+            pass
+    # تاريخ مضغوط yyyymmdd جوه اسم الملف (20261223010950 أو 20251022032406246)
+    m2 = re.search(r'(20\d{2})(\d{2})(\d{2})\d{0,6}', u.rsplit('/', 1)[-1])
+    if m2:
+        try:
+            d = datetime.date(int(m2.group(1)), int(m2.group(2)), int(m2.group(3)))
+            if 2015 <= d.year <= 2030:
+                return d
+        except Exception:
+            pass
+    return None
 
 
 def quant_colors(im, levels=16):
