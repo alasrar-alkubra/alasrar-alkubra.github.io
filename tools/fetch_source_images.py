@@ -507,7 +507,7 @@ def url_index_add(idx, img, slug):
 _SECOND_BAD = ('news.google.com', 'googleusercontent', 'gstatic', 'alasrar-alkubra')
 
 
-def second_outlet_image(slug, title, story_date, rows, idx, log_lines):
+def second_outlet_image(slug, title, story_date, rows, idx, log_lines, row=None):
     """آخر طريق: نسخة تانية من نفس الحدث عند مخرج تاني، بتارِيخ متحقّق بس (main 27/12 15:17).
 
     بيرجع (url, bytes, w, h) أو None. مفيش تاريخ في رابط الصورة = مفيش استخدام،
@@ -554,6 +554,33 @@ def second_outlet_image(slug, title, story_date, rows, idx, log_lines):
                 break
         if not _img or any(_b in _img for _b in _SECOND_BAD):
             continue
+        # main 27/12 15:31 (المكتب): og بيرجع ثمبنيل صغير في بعض الصفحات. بنجرّب
+        # أكبر صورة في متن نفس الصفحة كمان، ونختار الأكبر — بشرط إنها موجودة في الصفحة.
+        _page_imgs = []
+        try:
+            for _c in page_image_candidates(_html, _ru):
+                _u = _c if isinstance(_c, str) else str((_c or {}).get('url') or '')
+                if _u and _u not in _page_imgs:
+                    _page_imgs.append(_u)
+        except Exception:
+            _page_imgs = []
+        _best = None
+        for _u in ([_img] + _page_imgs[:3]):
+            if any(_b in _u for _b in _SECOND_BAD):
+                continue
+            try:
+                _stx, _dx = get(_u, timeout=20)
+                _ox, _wx, _hx, _whyx = prepare(_dx)
+            except Exception:
+                continue
+            if not _ox:
+                continue
+            if _best is None or _wx * _hx > _best[1] * _best[2]:
+                _best = (_u, _wx, _hx, _ox)
+            if _wx >= 900:
+                break
+        if _best is not None:
+            _img = _best[0]
         _d = image_url_date(_img)
         if not _d:
             continue
@@ -565,13 +592,32 @@ def second_outlet_image(slug, title, story_date, rows, idx, log_lines):
         if _prev:
             _dups += 1
             continue
-        try:
-            _st2, _data = get(_img, timeout=25)
-        except Exception:
-            continue
-        _o, _w, _hh, _why = prepare(_data)
+        # main 27/12 15:31 (المكتب): صورة مصرية على خبر مش مصري — الفلتر لازم يشتغل هنا كمان.
+        if row is not None:
+            try:
+                if eg_image_suspicion(row, _img, '', _ru):
+                    continue
+            except Exception:
+                pass
+        if _best is not None and _best[0] == _img:
+            _o, _w, _hh = _best[3], _best[1], _best[2]
+        else:
+            try:
+                _st2, _data = get(_img, timeout=25)
+            except Exception:
+                continue
+            _o, _w, _hh, _why = prepare(_data)
         if not _o or _w < 600 or _hh < 400:
             continue
+        # فحص الأركان والحواف: الستامب ولوحة الإعلان مش بيبانوا في ٩٠٠ بكسل
+        try:
+            _imx = Image.open(io.BytesIO(_o))
+            if looks_watermarked(_imx) or stamp_band(_imx):
+                log_lines.append('%s | %s | %s | %dx%d | second outlet: edge/stamp check held it | - | rejected'
+                                 % (slug, _ru, _img, _w, _hh))
+                continue
+        except Exception:
+            pass
         log_lines.append('%s | %s | %s | %dx%d | second-outlet image (date %s) | - | accepted'
                          % (slug, _ru, _img, _w, _hh, _d.isoformat()))
         return (_img, _o, _w, _hh), _ru
@@ -606,7 +652,7 @@ def apply_approvals(cards, prov, log_lines):
     _ap = approvals_load()
     if not _ap:
         return 0, 0
-    _acc = _rej = _pc = 0
+    _acc = _rej = _pc = _held = 0
     _now = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=2))).isoformat(timespec='minutes')
     for _slug, _rec in _ap.items():
         _slug = str(_slug or '').strip()
@@ -628,13 +674,63 @@ def apply_approvals(cards, prov, log_lines):
             continue
         _dest = os.path.join(NEWS_DIR, _slug + '.jpg')
         if not (os.path.exists(_dest) and os.path.getsize(_dest) > 0):
+            _tmp = _dest + '.part'
             try:
                 _st, _data = get(_img, timeout=25)
                 if not _data:
                     raise Exception('empty body')
-                with open(_dest, 'wb') as fh:
+                # main 27/12 15:31 (المكتب): og ثمبنيل صغير في بعض الصفحات. لو اللي
+                # نزل صغير، بنجرّب أكبر صورة في متن صفحة الخبر قبل ما نقبله.
+                try:
+                    _o, _w, _h, _why = prepare(_data)
+                except Exception:
+                    _o = None
+                if _o and _w < 900 and _page:
+                    try:
+                        _ph, _pb = get(_page, timeout=20)
+                        _phtml = _pb.decode('utf-8', 'replace')
+                        _bestu, _bestw, _besth, _bestb = '', _w, _h, _data
+                        for _c in page_image_candidates(_phtml, _page)[:4]:
+                            _u = _c if isinstance(_c, str) else str((_c or {}).get('url') or '')
+                            if not _u or _u == _img:
+                                continue
+                            try:
+                                _s2, _d2 = get(_u, timeout=20)
+                                _o2, _w2, _h2, _y2 = prepare(_d2)
+                            except Exception:
+                                continue
+                            if _o2 and _w2 * _h2 > _bestw * _besth:
+                                _bestu, _bestw, _besth, _bestb = _u, _w2, _h2, _d2
+                        if _bestu and _bestw >= 900:
+                            _img, _data = _bestu, _bestb
+                            log_lines.append('%s | %s | - | - | - | - | approval: og was %dx%d, took the larger in-page image %dx%d'
+                                             % (_slug, _img, _w, _h, _bestw, _besth))
+                    except Exception:
+                        pass
+                # فحص الأركان والحواف قبل الكتابة — الستامب مش بيبان في ٩٠٠ بكسل
+                try:
+                    _im = Image.open(io.BytesIO(_data))
+                    if looks_watermarked(_im) or stamp_band(_im):
+                        QUEUE_SEEN_STATE[_slug] = {'batch': 'approvals', 'n': 0, 'at': _now,
+                                                   'verdict': 'hold_edge', 'w': 0, 'h': 0,
+                                                   'candidate_url': _img, 'source_page': _page, 'alt': '',
+                                                   'by': str(_rec.get('by') or ''),
+                                                   'approved_at': str(_rec.get('at') or '')}
+                        _held += 1
+                        log_lines.append('%s | %s | - | - | - | - | approval: edge/stamp check held it'
+                                         % (_slug, _img))
+                        continue
+                except Exception:
+                    pass
+                with open(_tmp, 'wb') as fh:
                     fh.write(_data)
+                os.replace(_tmp, _dest)
             except Exception as exc:
+                try:
+                    if os.path.exists(_tmp):
+                        os.remove(_tmp)
+                except Exception:
+                    pass
                 log_lines.append('%s | %s | - | - | - | - | approval: download failed (%s)'
                                  % (_slug, _img, str(exc)[:50]))
                 continue
@@ -664,10 +760,11 @@ def apply_approvals(cards, prov, log_lines):
                                    'by': str(_rec.get('by') or ''),
                                    'approved_at': str(_rec.get('at') or '')}
         _acc += 1
-    if _acc or _rej or _pc:
+    if _acc or _rej or _pc or _held:
         queue_seen_save(QUEUE_SEEN_STATE)
         log_lines.append('- | - | - | - | - | - | photo approvals: %d accepted from the eye office, '
-                         '%d rejected, %d pending credit' % (_acc, _rej, _pc))
+                         '%d rejected, %d pending credit, %d held by the edge check'
+                         % (_acc, _rej, _pc, _held))
     return _acc, _rej
 
 
@@ -1976,7 +2073,7 @@ def main():
             # آخر طريق (main 27/12 15:17): نسخة تانية من نفس الحدث عند مخرج تاني،
             # بتاريخ متحقّق بس. مفيش تاريخ = مفيش صورة، ومش بيدخل طابور العين.
             try:
-                _sec, _secsrc = second_outlet_image(slug, row.get('title') or '', _sdate, rows, _URLIDX, log_lines)
+                _sec, _secsrc = second_outlet_image(slug, row.get('title') or '', _sdate, rows, _URLIDX, log_lines, row)
             except Exception as exc:
                 _sec, _secsrc = None, ''
                 print('second outlet: failed (%r)' % (exc,), file=sys.stderr)
