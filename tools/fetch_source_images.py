@@ -429,6 +429,7 @@ GENERIC_ALTS = ('صورة أرشيفية', 'أرشيفية', 'صورة عامة'
                 'أهم الأخبار', 'معرض الصور')
 _QEYE = []
 EYE_QUEUE = os.path.join(ROOT, 'content', 'photo-eye-queue.json')
+APPROVALS_FILE = os.path.join(ROOT, 'content', 'photo-approvals.json')
 
 
 def eye_queue_init():
@@ -465,14 +466,106 @@ def eye_queue_add(slug, headline, image, page, why):
                       'page': str(page or ''),
                       'why': str(why or ''),
                       'added': _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=2))).isoformat(timespec='minutes')})
+        # main 27/12 15:12: القطع الصامت عند ٤٠٠ صف ممنوع. الملف بيكبر، ومحدش بيقصّ صف
+        # من غير ما يتعامل معاه.
         doc = {'note': 'صور آلية مالهاش دليل نصي — محتاجة عين قبل النشر (main 26/12 05:40)',
-               'items': items[-400:]}
+               'items': items}
         with open(EYE_QUEUE, 'w', encoding='utf-8') as fh:
             json.dump(doc, fh, ensure_ascii=False, indent=1)
             fh.write('\n')
     except Exception as exc:
         print('eye queue write failed: %r' % (exc,), file=sys.stderr)
 _PH_HASH = {}
+
+
+def approvals_load():
+    """قرارات مكتب الصور (main 27/12 15:12): content/photo-approvals.json مفتاحه السلَغ.
+
+    قبل كده الملف ده كان بيتكتب بس ومحدش بيقراه، فقرار المكتب كان بيروح على الأرض.
+    """
+    try:
+        with open(APPROVALS_FILE, encoding='utf-8') as fh:
+            doc = json.load(fh)
+    except Exception:
+        return {}
+    if isinstance(doc, dict) and isinstance(doc.get('items'), dict):
+        items = doc['items']
+    elif isinstance(doc, dict):
+        items = {k: v for k, v in doc.items() if isinstance(v, dict)}
+    else:
+        items = {}
+    return {str(k): v for k, v in (items or {}).items() if isinstance(v, dict)}
+
+
+def apply_approvals(cards, prov, log_lines):
+    """ينفّذ قرارات المكتب: accept = الصورة تتنزّل وتتكتب في الكارت، reject = الحالة تتحفظ."""
+    import datetime as _dt
+    _ap = approvals_load()
+    if not _ap:
+        return 0, 0
+    _acc = _rej = _pc = 0
+    _now = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=2))).isoformat(timespec='minutes')
+    for _slug, _rec in _ap.items():
+        _slug = str(_slug or '').strip()
+        if not _slug:
+            continue
+        _v = str(_rec.get('verdict') or '').strip().lower()
+        _img = str(_rec.get('image') or '').strip()
+        _page = str(_rec.get('page') or '').strip()
+        if _v == 'reject':
+            if _slug not in QUEUE_SEEN_STATE:
+                QUEUE_SEEN_STATE[_slug] = {'batch': 'approvals', 'n': 0, 'at': _now,
+                                           'verdict': 'rejected', 'w': 0, 'h': 0,
+                                           'candidate_url': _img, 'source_page': _page, 'alt': '',
+                                           'by': str(_rec.get('by') or ''),
+                                           'approved_at': str(_rec.get('at') or '')}
+                _rej += 1
+            continue
+        if _v != 'accept' or not _img:
+            continue
+        _dest = os.path.join(NEWS_DIR, _slug + '.jpg')
+        if not (os.path.exists(_dest) and os.path.getsize(_dest) > 0):
+            try:
+                _st, _data = get(_img, timeout=25)
+                if not _data:
+                    raise Exception('empty body')
+                with open(_dest, 'wb') as fh:
+                    fh.write(_data)
+            except Exception as exc:
+                log_lines.append('%s | %s | - | - | - | - | approval: download failed (%s)'
+                                 % (_slug, _img, str(exc)[:50]))
+                continue
+        if not (os.path.exists(_dest) and os.path.getsize(_dest) > 0):
+            log_lines.append('%s | %s | - | - | - | - | approval: file not written' % (_slug, _img))
+            continue
+        # main 27/12 15:14: صورة من غير كريدت متتحطش على صفحة. الكريدت الفاضي = pending_credit.
+        _cr = str(_rec.get('credit') or '').strip()
+        if not _cr:
+            QUEUE_SEEN_STATE[_slug] = {'batch': 'approvals', 'n': 0, 'at': _now,
+                                       'verdict': 'pending_credit', 'w': 0, 'h': 0,
+                                       'candidate_url': _img, 'source_page': _page, 'alt': '',
+                                       'by': str(_rec.get('by') or ''),
+                                       'approved_at': str(_rec.get('at') or '')}
+            _pc += 1
+            continue
+        _rel = '/assets/news/' + _slug + '.jpg'
+        _credit = 'الصورة: ' + _cr
+        cards['cards'][_slug] = {'image': _rel, 'thumb': _rel, 'file': _slug + '.jpg',
+                                 'credit': _credit, 'note': 'source photo (eye approved)'}
+        prov['photos'][_slug] = {'page': _page, 'image': _img, 'alt': '',
+                                 'fetched': _dt.date.today().isoformat(), 'resolution': '',
+                                 'credit': _credit}
+        QUEUE_SEEN_STATE[_slug] = {'batch': 'approvals', 'n': 0, 'at': _now,
+                                   'verdict': 'accepted', 'w': 0, 'h': 0,
+                                   'candidate_url': _img, 'source_page': _page, 'alt': '',
+                                   'by': str(_rec.get('by') or ''),
+                                   'approved_at': str(_rec.get('at') or '')}
+        _acc += 1
+    if _acc or _rej or _pc:
+        queue_seen_save(QUEUE_SEEN_STATE)
+        log_lines.append('- | - | - | - | - | - | photo approvals: %d accepted from the eye office, '
+                         '%d rejected, %d pending credit' % (_acc, _rej, _pc))
+    return _acc, _rej
 
 
 def _ph_load():
@@ -1518,6 +1611,10 @@ def main():
         if _qmoved:
             queue_seen_save(QUEUE_SEEN_STATE)
             log_lines.append('- | - | - | - | - | - | photo queue: %d approved item(s) moved into source-photos.json' % _qmoved)
+    try:
+        apply_approvals(cards, prov, log_lines)
+    except Exception as exc:
+        print('photo approvals: failed (%r)' % (exc,), file=sys.stderr)
     _t0 = time.monotonic()
     try:
         eye_queue_init()
