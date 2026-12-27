@@ -11,3 +11,7 @@
 2026-12-27T04:50:05Z | run 52058499453 | publish validation failed after rebase | see the step log
 2026-12-27T04:52:15Z | run 52058589311 | event push | sha d550eb16c1deb7a2a7e1de09e0e4c5810416b67f | the run page holds the log
 2026-12-27T04:54:41Z | run 52059239791 | event workflow_dispatch | sha 280cc6bf05fbcb31674eae6c3b53b6ed182b023a | the run page holds the log
+2026-12-27T05:19:48Z | run 52061844921 | event push | sha 11e00eff0d7c9ea600df350bb1043107fc6830af | the run page holds the log
+--- last 80 lines of the build log ---
+deliberate build failure for the failure-capture test
+--- end of build log ---
