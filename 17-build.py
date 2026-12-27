@@ -2098,6 +2098,15 @@ def _upd_seen(fact, text):
 
 
 def _apply_desk_updates(rows):
+    """الغلاف: أي استثناء هنا كان بيتلم في except بتاع apply_editorial ويفضل صامت."""
+    try:
+        return _apply_desk_updates_inner(rows)
+    except Exception as _due0:
+        print('desk updates scan failed: %r' % (_due0,), file=sys.stderr)
+        return rows
+
+
+def _apply_desk_updates_inner(rows):
     """تحديثات الديسك (content/ed/desk-*.json → updates[]) كانت بتتكتب وتضيع:
     مفيش أي كود بيحط new_fact في صفحة. (main 27/12 09:05)
     القاعدة: فقرة عادية في آخر الجسم، append-only، واللي بيتعارض أو بيعدّي الطبعة
