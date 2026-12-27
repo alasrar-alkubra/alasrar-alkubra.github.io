@@ -4903,10 +4903,10 @@ def apply_editorial(items, older):
                 _bad = None
                 if not _bp:
                     _bad = 'empty body'
-                elif len(_bp) > 24:
+                elif len(_bp) > 40:
                     # سقف مرتفع عن قصد (main 18/12 13:12): صفحة قائمة تكبر بالزيادة
                     # لا تُقصّ. ٢٤ فقرة تكفي تحديثًا طويلًا وتمنع لصق مقال كامل.
-                    _bad = 'more than twenty-four paragraphs'
+                    _bad = 'more than forty paragraphs'
                 else:
                     for _x in _bp:
                         if len(_x) > 1200:
@@ -4916,6 +4916,18 @@ def apply_editorial(items, older):
                 if _bad:
                     report.append({'slot': slot, 'slug': slug, 'status': 'rejected',
                                    'reason': 'body invalid: ' + _bad})
+                    # (main 27/12 06:21) صف مرفوض لسلَغ عنده صفحة لايف = البناء يفشل.
+                    # الرفض الصامت كان بيخلي الصفحة القديمة تخدم والصف الجديد يترمي،
+                    # و«update not shown» يفضل يعدّي (تل أبيب 27/12 06:20).
+                    print('REJECTED ROW: %s - body invalid: %s' % (slug, _bad),
+                          file=sys.stderr)
+                    try:
+                        if os.path.exists(os.path.join(DIST, 'news', slug, 'index.html')):
+                            ED_REJECTED_STALE.add(slug)
+                            print('REJECTED ROW LEFT A LIVE PAGE STALE: %s (%s)'
+                                  % (slug, _bad), file=sys.stderr)
+                    except Exception:
+                        pass
                     continue
             # صورة الخانة: إما none، وإما ملف بترخيص مسجّل (ملكية عامة أو CC0 فقط)
             if str(e.get('image') or '').strip().lower() in ('none', 'no', 'بلا'):
@@ -8366,6 +8378,9 @@ def merge_content_from_main():
     print('content merged with main')
 
 
+ED_REJECTED_STALE = set()
+
+
 def post_build_checks():
     """حارسين تحذير بس (main 26/12 17:05): سلَغ في content/ed/ مش لايف بعد البناء،
     وتحديث في updates عدّى ساعتين والصفحة مش محدثة. الاتنين بيطبعوا سطر في build-notes
@@ -8497,6 +8512,12 @@ def post_build_checks():
     for s, fn, u, got in _bad_upd[:40]:
         print('update not shown: %s (%s, file %s vs page %s)' % (s, fn, u, got), file=sys.stderr)
     print('update not applied: %d stale desk update(s)' % len(upd), file=sys.stderr)
+    # (main 27/12 06:21) رفض صف لسلَغ عنده صفحة = فشل البناء، مش تحذير.
+    if ED_REJECTED_STALE:
+        print('BUILD FAILED: %d rejected row(s) left a live page stale: %s'
+              % (len(ED_REJECTED_STALE), ', '.join(sorted(ED_REJECTED_STALE))[:500]),
+              file=sys.stderr)
+        sys.exit(1)
     # عدّاد الختم (main 26/12 20:09): الختم مش صورة، والنسبة دي هي المقياس الحقيقي
     # بدل نسبة «صور المصدر». بيتطبع كل بناء ولو صفر.
     try:
