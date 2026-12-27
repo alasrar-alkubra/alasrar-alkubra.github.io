@@ -146,6 +146,8 @@ jobs:
           set -euo pipefail
           git config user.name 'alasrar-alkubra'
           git config user.email 'alasrar-alkubra@users.noreply.github.com'
+          # main 27/12 15:22: merge=ours في .gitattributes محتاج الـdriver ده، وإلا بيتجاهله.
+          git config merge.ours.driver true
           git checkout -- docs 2>/dev/null || true
           # docs/photo-* بيتكتبوا من البناء نفسه، فلو دفعناهم هنا بيحصل تعارض add/add
           # في الريبيس (فشل تشغيل 16:37). البناء بينشرهم من content/ لوحده.
@@ -159,9 +161,22 @@ jobs:
           for f in content/photo-hashes.json content/photo-eye-queue.json; do [ -f "$f" ] && git add -- "$f"; done
           if git diff --cached --quiet; then echo 'no new photos'; exit 0; fi
           git commit -m 'photos: source photos for new stories'
+          # main 27/12 15:22 (فشل #139): تعارض في ملف حالة = ادمجه آليًا، تعارض في كود = وقّف.
+          _STATEFILES='^content/(photo-queue-seen|photo-url-index|photo-approvals|photo-eye-queue|photo-hashes|source-photos|photo-sources|priority-slugs|page-first-seen)\.json$'
           for attempt in 1 2 3; do
             if git push origin HEAD:main; then echo 'photos pushed'; exit 0; fi
             if (( attempt == 3 )); then echo 'photo push failed three times'; exit 1; fi
             sleep 5
-            git pull --rebase --autostash origin main || { git rebase --abort || true; exit 1; }
+            if ! git pull --rebase --autostash origin main; then
+              _conf=$(git diff --name-only --diff-filter=U || true)
+              if [ -n "$_conf" ] && ! echo "$_conf" | grep -qvE "$_STATEFILES"; then
+                echo "state-file conflict only, taking ours: $_conf"
+                echo "$_conf" | while read -r f; do [ -n "$f" ] && git checkout --ours -- "$f" && git add -- "$f"; done
+                GIT_EDITOR=true git rebase --continue || { git rebase --abort || true; exit 1; }
+              else
+                echo "code conflict, stopping: $_conf"
+                git rebase --abort || true
+                exit 1
+              fi
+            fi
           done
