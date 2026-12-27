@@ -430,6 +430,7 @@ GENERIC_ALTS = ('صورة أرشيفية', 'أرشيفية', 'صورة عامة'
 _QEYE = []
 EYE_QUEUE = os.path.join(ROOT, 'content', 'photo-eye-queue.json')
 APPROVALS_FILE = os.path.join(ROOT, 'content', 'photo-approvals.json')
+URL_INDEX_FILE = os.path.join(ROOT, 'content', 'photo-url-index.json')
 
 
 def eye_queue_init():
@@ -476,6 +477,108 @@ def eye_queue_add(slug, headline, image, page, why):
     except Exception as exc:
         print('eye queue write failed: %r' % (exc,), file=sys.stderr)
 _PH_HASH = {}
+
+
+def url_index_load():
+    """فهرس رابط الصورة -> السلَغات اللي استخدمته (main 27/12 15:17).
+
+    القاعدة عامة مش قايمة دومينات: الصورة اللي بتتكرر على أخبار مختلفة من نفس المصدر
+    هي صورة بديلة (بانر الموقع / صورة جوجل الافتراضية)، مش صورة خبر.
+    """
+    try:
+        with open(URL_INDEX_FILE, encoding='utf-8') as fh:
+            doc = json.load(fh)
+    except Exception:
+        return {}
+    it = doc.get('urls') if isinstance(doc, dict) else None
+    return {str(k): list(v) for k, v in (it or {}).items() if isinstance(v, list)}
+
+
+def url_index_add(idx, img, slug):
+    try:
+        lst = idx.setdefault(str(img), [])
+        if str(slug) not in lst:
+            lst.append(str(slug))
+        save_json(URL_INDEX_FILE, {'note': 'رابط الصورة -> السلَغات. أكتر من سلَغ = صورة بديلة مرفوضة (main 27/12 15:17).', 'urls': idx})
+    except Exception:
+        pass
+
+
+_SECOND_BAD = ('news.google.com', 'googleusercontent', 'gstatic', 'alasrar-alkubra')
+
+
+def second_outlet_image(slug, title, story_date, rows, idx, log_lines):
+    """آخر طريق: نسخة تانية من نفس الحدث عند مخرج تاني، بتارِيخ متحقّق بس (main 27/12 15:17).
+
+    بيرجع (url, bytes, w, h) أو None. مفيش تاريخ في رابط الصورة = مفيش استخدام،
+    ومش بيدخل طابور العين — الصورة اللي جاية من مخرج تاني على نفس الحدث أخطر من إننا نستغنى.
+    """
+    import datetime as _dt
+    _T = set(story_words(title or ''))
+    if not _T:
+        return None, ''
+    _host = ''
+    _cands = []
+    for _r in rows:
+        _ru = str(_r.get('url') or '')
+        if not _ru.startswith('http'):
+            continue
+        if any(_b in _ru for _b in _SECOND_BAD):
+            continue
+        if str(_r.get('slug') or '') == slug:
+            continue
+        _ov = len(_T & set(story_words(str(_r.get('title') or ''))))
+        if _ov >= 4:
+            _cands.append((_ov, _ru))
+    _cands.sort(reverse=True)
+    _seen_host = set()
+    _dups = 0
+    for _ov, _ru in _cands[:12]:
+        _h = urllib.parse.urlparse(_ru).netloc.lower().replace('www.', '')
+        if _h in _seen_host:
+            continue
+        _seen_host.add(_h)
+        if len(_seen_host) > 4:
+            break
+        try:
+            _st, _body = get(_ru, timeout=15)
+            _html = _body.decode('utf-8', 'replace')
+        except Exception:
+            continue
+        _img = ''
+        for _pat in (r'<meta[^>]+property=["\']og:image(?::url)?["\'][^>]+content=["\']([^"\']+)',
+                     r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image'):
+            _mm = re.search(_pat, _html, re.I)
+            if _mm:
+                _img = upgrade_url(_mm.group(1))
+                break
+        if not _img or any(_b in _img for _b in _SECOND_BAD):
+            continue
+        _d = image_url_date(_img)
+        if not _d:
+            continue
+        if story_date and (_d - story_date).days > 30:
+            continue
+        if story_date and (story_date - _d).days > 30:
+            continue
+        _prev = [x for x in idx.get(_img, []) if x != slug]
+        if _prev:
+            _dups += 1
+            continue
+        try:
+            _st2, _data = get(_img, timeout=25)
+        except Exception:
+            continue
+        _o, _w, _hh, _why = prepare(_data)
+        if not _o or _w < 600 or _hh < 400:
+            continue
+        log_lines.append('%s | %s | %s | %dx%d | second-outlet image (date %s) | - | accepted'
+                         % (slug, _ru, _img, _w, _hh, _d.isoformat()))
+        return (_img, _o, _w, _hh), _ru
+    if _dups:
+        log_lines.append('%s | - | - | - | - | - | second outlet: %d image(s) rejected as repeated across stories'
+                         % (slug, _dups))
+    return None, ''
 
 
 def approvals_load():
@@ -1622,6 +1725,7 @@ def main():
         _ph_save()
     except Exception:
         pass
+    _URLIDX = url_index_load()
     for row in rows:
         if done >= limit:
             break
@@ -1869,6 +1973,17 @@ def main():
                         picked = (_og_u, _o2, _w2, _h2, '', 'og')
                         reason = ''
         if not picked:
+            # آخر طريق (main 27/12 15:17): نسخة تانية من نفس الحدث عند مخرج تاني،
+            # بتاريخ متحقّق بس. مفيش تاريخ = مفيش صورة، ومش بيدخل طابور العين.
+            try:
+                _sec, _secsrc = second_outlet_image(slug, row.get('title') or '', _sdate, rows, _URLIDX, log_lines)
+            except Exception as exc:
+                _sec, _secsrc = None, ''
+                print('second outlet: failed (%r)' % (exc,), file=sys.stderr)
+            if _sec:
+                picked = (_sec[0], _sec[1], _sec[2], _sec[3], '', 'second')
+                reason = ''
+        if not picked:
             # سبب الرفض لازم يقول أحسن حاجة اتلقت، مش آخر مرشح اتجرب:
             # «too small: 90x23» كانت بتخفي إن فيه صورة ١٢٠٠×٦٧٥ عليها ووترمارك (main 20/12 20:43).
             _why_final = reason or 'no image'
@@ -1920,6 +2035,7 @@ def main():
         rel = '/assets/news/' + slug + '.jpg'
         credit = 'الصورة: ' + credit_for(cand, url)
         _USED[cand] = slug
+        url_index_add(_URLIDX, cand, slug)
         ph_record(out, slug)
         _OK[host0] = _OK.get(host0, 0) + 1
         cards['cards'][slug] = {'image': rel, 'thumb': rel, 'file': slug + '.jpg',
