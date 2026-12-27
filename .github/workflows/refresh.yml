@@ -558,7 +558,7 @@ jobs:
                    'wire no page:', 'editorial only:', 'wire dup collapsed:', 'hero pool:', 'build duration:', 'api read', 'front photos:', 'front dup dedupe:', 'poster check:', 'home images:', 'own-section frames:', 'seal cap:', 'image dedupe:', 'wrong-photos:', 'alt digits:', 'home rows:', 'home guard:', 'hawadeth frames:',
                    'frame type/credit:', 'frame final pass:', 'frame alt pass:', 'frame path guard:',
                    'slug invalid:', 'ed slug not live:', 'update not applied:', 'update not shown:', 'update body not shown:', 'edition rows without authored_at:', 'override skipped: edition is newer:', 'override without authored_at', 'desk updates applied:', 'desk update skipped:', 'desk update not shown:', 'desk updates scan failed:', 'editorial skipped:',
-                   'stale pages:', 'sitemap: dropped', 'goatcounter', 'edition body from newest row', 'seal as fallback:', 'library frame:', 'library frame diversity:', 'photo dup across sections:', 'photo dup excluded:')
+                   'stale pages:', 'sitemap: dropped', 'goatcounter', 'edition body from newest row', 'seal as fallback:', 'library frame:', 'library frame diversity:', 'photo dup across sections:', 'photo dup excluded:', 'edits:', 'thin pages blocked')
           _keep = [_l.strip() for _l in _out if _l.strip().startswith(_want)]
           # credit guard فوق الملف (main 22/12 18:49): صورة منافس منشورة مش سطر في النص،
           # لازم تبان أول حاجة بعد الهيدر عشان محدش يقرا الملف ويعدي عليها.
