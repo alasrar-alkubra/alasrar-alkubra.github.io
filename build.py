@@ -438,16 +438,9 @@ if _EMPTY_OLD in _src:
     _sys.stderr.write('empty-section patch: applied\n')
 else:
     _sys.stderr.write('empty-section patch: anchor missing, skipped\n')
-_NOTE1_OLD = "            _note = (f'<p class=\"pnote\">وقت النشر غير معلوم. '\n"
-_NOTE1_NEW = "            _note = (f'<p class=\"pnote\">'\n"
-_NOTE2_OLD = "(('<p class=\"pnote\">وقت النشر غير معلوم. ' if not _real3 else"
-_NOTE2_NEW = "(('<p class=\"pnote\">' if not _real3 else"
-_NOTE_OK = _NOTE1_OLD in _src and _NOTE2_OLD in _src
-if _NOTE_OK:
-    _src = _src.replace(_NOTE1_OLD, _NOTE1_NEW, 1).replace(_NOTE2_OLD, _NOTE2_NEW, 1)
-    _sys.stderr.write('note-without-unknown patch: applied\n')
-else:
-    _sys.stderr.write('note-without-unknown patch: anchor missing, skipped\n')
+# (main 27/12 10:47) patch «note-without-unknown» اتشال: الفرعين اللي كان بيعدّلهم
+# اتشالوا من 17-build.py نفسه، فمبقاش له لازمة — وسيبه كان بيطبع «anchor missing»
+# في كل بناء للأبد.
 _NOTE3_OLD = "else 'وقت النشر: غير معلوم. ')"
 _NOTE3_NEW = "else '')"
 if _NOTE3_OLD in _src:

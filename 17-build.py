@@ -7142,33 +7142,14 @@ def main():
         # «آخر تحديث» بقى في الهيدر وحده، ومن updated_at بتاع المحرر (main 26/12 15:00):
         # رقم واحد للصفحة، ومفيش وقت بناء على وش الصفحة. الفوتر ما بيكرّرش السطر.
         _pnote_txt = ''
-        if it.get('time_real') is False and _fsdt is not None:
-            # أول مرة رأينا فيها الصفحة: الوقت الحقيقي الوحيد الذي نملكه (main 18 Dec 10:09)
-            _note = (f'<p class="pnote">أول نشر لنا لهذه المادة: {day(_fsdt)}، {clock(_fsdt)}. '
-                     f'{_pnote_txt}تجد سياسة التصحيح في '
-                     '<a href="/corrections/">سجل التصحيحات</a>.</p>')
-        elif it.get('time_real') is False:
-            # وقت النشر غير معروف: لا نطبع ساعة بنيت من وقت البناء
-            _note = (f'<p class="pnote">وقت النشر غير معلوم. '
-                     f'{_pnote_txt}تجد سياسة التصحيح في '
-                     '<a href="/corrections/">سجل التصحيحات</a>.</p>')
-        else:
-            # وقت النشر ≠ وقت المصدر (main 18 Dec 09:28). dt هو وقت الخبر عند المصدر،
-            # وطبعه على أنه «نُشرت» كان يعطي القارئ عمرًا غير حقيقي للخبر.
-            # نُسمّي كل وقت باسمه، ونكتب «غير معلوم» بدل رقم مخترع حتى تعمل خريطة أول نشر.
-            _fs = it.get('first_seen')
-            if isinstance(_fs, str) and _fs.strip():
-                try:
-                    _fs = datetime.datetime.fromisoformat(_fs.strip())
-                except ValueError:
-                    _fs = None
-            # (main 27/12 10:19) «نشر» = وقت نزولنا إحنا، مش وقت المصدر: كتابة وقت
-            # المصدر على أنه «نُشرت» ادعاء أسبقية للقارئ. وقت المصدر يفضل في البيانات
-            # للترتيب والتدقيق، ومش بيتطبع على الصفحة.
-            _pub = f'نُشرت هذه المادة في {day(NOW)} الساعة {clock(NOW)} بتوقيت القاهرة. '
-            _note = (f'<p class="pnote">{_pub}'
-                     f'{_pnote_txt}تجد سياسة التصحيح في '
-                     '<a href="/corrections/">سجل التصحيحات</a>.</p>')
+        # (main 27/12 10:47) قاعدة واحدة في كل الصفحات: «نُشرت» = وقت بناءنا إحنا.
+        # الفرعين «أول نشر لنا لهذه المادة» و«وقت النشر غير معلوم» اتشالوا: أي استثناء
+        # بيخلّي صفحة تقول حاجة غير الباقي، والقارئ بيشك إن فيه غلط. وقت المصدر (dt)
+        # يفضل في البيانات للترتيب والتدقيق، ومش بيتطبع على الصفحة.
+        _pub = f'نُشرت هذه المادة في {day(NOW)} الساعة {clock(NOW)} بتوقيت القاهرة. '
+        _note = (f'<p class="pnote">{_pub}'
+                 f'{_pnote_txt}تجد سياسة التصحيح في '
+                 '<a href="/corrections/">سجل التصحيحات</a>.</p>')
         # نصّنا وحده على الصفحة: لا نص جهة أخرى، ولا إسناد لها، ولا قائمة مصادر
         _ev_val = it.get('event_date') or EVENT_DATES.get(str(it.get('slug') or ''))
         if _ev_val:
@@ -7603,9 +7584,9 @@ def main():
                 # رقم واحد للـ«آخر تحديث» في الصفحة: الهيدر، ومش وقت بناء (main 26/12 15:00)
                 _pnote3 = ''
                 # (main 27/12 10:19) نفس القاعدة في مسار الإحياء: السطر = وقت بناءنا.
-                _note3 = (('<p class="pnote">وقت النشر غير معلوم. ' if not _real3 else
-                           '<p class="pnote">نُشرت هذه المادة في %s الساعة %s بتوقيت القاهرة. '
-                           % (day(NOW), clock(NOW)))
+                # (main 27/12 10:47) مسار الإحياء زي كل مسار: وقت بناءنا، ومفيش «غير معلوم».
+                _note3 = ('<p class="pnote">نُشرت هذه المادة في %s الساعة %s بتوقيت القاهرة. '
+                          % (day(NOW), clock(NOW))
                           + _pnote3 + 'تجد سياسة التصحيح في '
                             '<a href="/corrections/">سجل التصحيحات</a>.</p>')
                 _b3 = R.p_story(_it3, NOW, [], [], ar_tags(_it3), _note3)
@@ -8157,6 +8138,112 @@ def main():
     sm = ''.join(f'<url><loc>{_loc(p)}</loc><lastmod>{_lastmod(d)}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>'
                  for p, d, c, pr in urls)
     write('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
+    # (main 27/12 10:47) تمريرة الصفحات المجمّدة: أي صفحة خبر على القرص ما اتبنتش في
+    # التشغيلة دي (خبر خرج من الواير وصفوف المكتب) بتفضل بنصّها القديم، وسطر نشرها يفضل
+    # بالشكل القديم. التمريرة بتصلّح السطر بس، وبوقت الصفحة هي (بصمة آخر بناء ليها) —
+    # مش وقت التمريرة: كتابة NOW هنا بتقول للقارئ إن الصفحة اتجددت وهي ما اتجددتش.
+    # idempotent: السطر المظبوط بيتساب زي ما هو، فتشغيلها مرتين ما بيغيّرش حاجة.
+    # وبتمسح من الـsitemap صفحات التحويل (noindex) والصفحات المسحوبة بقرار المحرر.
+    try:
+        _RET = {}
+        try:
+            with open(os.path.join(ROOT, 'content/retired.json'), encoding='utf-8') as _rh:
+                for _r in (json.load(_rh).get('slugs') or []):
+                    _rs = str((_r or {}).get('slug') if isinstance(_r, dict) else _r or '').strip()
+                    if _rs:
+                        _RET[_rs] = str((_r or {}).get('reason') or '') if isinstance(_r, dict) else ''
+        except (OSError, ValueError):
+            _RET = {}
+        _st = {'pages': 0, 'fixed': 0, 'ok': 0, 'skipped': 0, 'stubs': 0, 'retired': 0}
+        _smpath = os.path.join(DIST, 'sitemap.xml')
+        try:
+            with open(_smpath, encoding='utf-8') as _fh:
+                _smtxt = _fh.read()
+        except OSError:
+            _smtxt = None
+        _drop = []
+        try:
+            _ndirs = sorted(os.listdir(os.path.join(DIST, 'news')))
+        except OSError:
+            _ndirs = []
+        for _sd in _ndirs:
+            _sf = os.path.join(DIST, 'news', _sd, 'index.html')
+            if not os.path.isfile(_sf) or _sd in WRITTEN:
+                continue
+            _st['pages'] += 1
+            try:
+                with open(_sf, encoding='utf-8') as _fh:
+                    _sh = _fh.read()
+            except OSError:
+                continue
+            if _sd in _RET:
+                _drop.append('/news/%s/' % _sd)
+                if 'content="noindex' not in _sh:
+                    _sh2 = re.sub(r'<meta name="robots" content="[^"]*">',
+                                  '<meta name="robots" content="noindex,follow">', _sh, count=1)
+                    if _sh2 == _sh:
+                        _sh2 = _sh.replace('<meta charset="utf-8">',
+                                           '<meta charset="utf-8"><meta name="robots" content="noindex,follow">', 1)
+                    try:
+                        with open(_sf, 'w', encoding='utf-8') as _fh:
+                            _fh.write(_sh2)
+                        _st['retired'] += 1
+                    except OSError as _exc:
+                        print('retired noindex failed %s: %r' % (_sd, _exc), file=sys.stderr)
+                continue
+            if 'http-equiv="refresh"' in _sh[:800]:
+                _st['stubs'] += 1
+                _drop.append('/news/%s/' % _sd)
+                continue
+            _pm = re.search(r'<p class="pnote">(.*?)</p>', _sh, re.S)
+            if not _pm:
+                _st['skipped'] += 1
+                continue
+            _pt = _pm.group(1)
+            if (_pt.startswith('نُشرت هذه المادة في ')
+                    and 'وقت النشر' not in _pt and 'أول نشر لنا' not in _pt):
+                _st['ok'] += 1
+                continue
+            _tm = re.search(r'<time[^>]*datetime="([^"]+)"', _sh)
+            _sdt = None
+            if _tm:
+                try:
+                    _sdt = datetime.datetime.fromisoformat(_tm.group(1))
+                except ValueError:
+                    _sdt = None
+            if _sdt is None:
+                _st['skipped'] += 1
+                continue
+            _tail = 'تجد سياسة التصحيح في <a href="/corrections/">سجل التصحيحات</a>.'
+            _cut = _pt.find('تجد سياسة التصحيح')
+            if _cut > 0:
+                _tail = _pt[_cut:]
+            _newp = ('<p class="pnote">نُشرت هذه المادة في %s الساعة %s بتوقيت القاهرة. %s</p>'
+                     % (day(_sdt), clock(_sdt), _tail))
+            try:
+                with open(_sf, 'w', encoding='utf-8') as _fh:
+                    _fh.write(_sh.replace(_pm.group(0), _newp, 1))
+                _st['fixed'] += 1
+            except OSError as _exc:
+                print('stale note rewrite failed %s: %r' % (_sd, _exc), file=sys.stderr)
+        if _drop and _smtxt:
+            _n0 = _smtxt.count('<url>')
+            for _p in _drop:
+                _smtxt = re.sub(r'<url><loc>%s</loc>.*?</url>' % re.escape(BASE + _p), '', _smtxt)
+            _n1 = _smtxt.count('<url>')
+            if _n1 != _n0:
+                try:
+                    with open(_smpath, 'w', encoding='utf-8') as _fh:
+                        _fh.write(_smtxt)
+                except OSError as _exc:
+                    print('sitemap drop failed: %r' % (_exc,), file=sys.stderr)
+                print('sitemap: dropped %d page(s) (redirect stubs + retired)' % (_n0 - _n1,), file=sys.stderr)
+        print('stale pages: %d not built this run, %d note(s) rewritten to their own build stamp, '
+              '%d already correct, %d skipped, %d redirect stub(s), %d retired page(s) marked noindex'
+              % (_st['pages'], _st['fixed'], _st['ok'], _st['skipped'], _st['stubs'], _st['retired']),
+              file=sys.stderr)
+    except Exception as _exc:
+        print('stale page pass failed: %r' % (_exc,), file=sys.stderr)
     # سايت ماب مقصوص (main 24/12 11:28): جوجل بيقول على الكبير (٢٣٤٦ رابط) «تعذّر جلب
     # الملف» و«آخر قراءة فاضي». بنجرب نفس المحتوى بآخر ٥٠٠ رابط: لو الصغير اتقرا،
     # المشكلة في الحجم مش في الوصول. أي فشل هنا مايوقفش البناء.
