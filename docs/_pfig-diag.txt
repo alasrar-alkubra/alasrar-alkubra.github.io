@@ -1,7 +1,7 @@
-hal-syty-yfrd-altaadl-ala-lyfrbwl-fy-aldwry-alanjlyzy-a4eb|page_image='/assets/news/hal-syty-yfrd-altaadl-ala-lyfrbwl-fy-aldwry-alanjlyzy-a4eb.jpg'|image='/assets/news/hal-syty-yfrd-altaadl-ala-lyfrbwl-fy-aldwry-alanjlyzy-a4eb.jpg'|real=True|no_photo=False|src_photo=True
-WRITE hal-syty-yfrd-altaadl-ala-lyfrbwl-fy-aldwry-alanjlyzy-a4eb|in_b=True|len_b=9654|page_image='/assets/news/hal-syty-yfrd-altaadl-ala-lyfrbwl-fy-aldwry-alanjlyzy-a4eb.jpg'
 amrw-slama-aan-rHyl-mHmd-mnyr-qa-ala-fn-fy-qlwb-alnas|page_image='/assets/news/amrw-slama-aan-rHyl-mHmd-mnyr-qa-ala-fn-fy-qlwb-alnas.jpg'|image='/assets/news/amrw-slama-aan-rHyl-mHmd-mnyr-qa-ala-fn-fy-qlwb-alnas.jpg'|real=True|no_photo=False|src_photo=True
 WRITE amrw-slama-aan-rHyl-mHmd-mnyr-qa-ala-fn-fy-qlwb-alnas|in_b=True|len_b=9696|page_image='/assets/news/amrw-slama-aan-rHyl-mHmd-mnyr-qa-ala-fn-fy-qlwb-alnas.jpg'
+hal-syty-yfrd-altaadl-ala-lyfrbwl-fy-aldwry-alanjlyzy-a4eb|page_image='/assets/news/hal-syty-yfrd-altaadl-ala-lyfrbwl-fy-aldwry-alanjlyzy-a4eb.jpg'|image='/assets/news/hal-syty-yfrd-altaadl-ala-lyfrbwl-fy-aldwry-alanjlyzy-a4eb.jpg'|real=True|no_photo=False|src_photo=True
+WRITE hal-syty-yfrd-altaadl-ala-lyfrbwl-fy-aldwry-alanjlyzy-a4eb|in_b=True|len_b=9654|page_image='/assets/news/hal-syty-yfrd-altaadl-ala-lyfrbwl-fy-aldwry-alanjlyzy-a4eb.jpg'
 altalym-alaaly-nhw-138-alf-talb-wafd-mn-119-dwla-baljamaat-a-30f0|page_image='/assets/news/altalym-alaaly-nhw-138-alf-talb-wafd-mn-119-dwla-baljamaat-a-30f0.jpg'|image='/assets/news/altalym-alaaly-nhw-138-alf-talb-wafd-mn-119-dwla-baljamaat-a-30f0.jpg'|real=True|no_photo=False|src_photo=True
 WRITE altalym-alaaly-nhw-138-alf-talb-wafd-mn-119-dwla-baljamaat-a-30f0|in_b=True|len_b=10399|page_image='/assets/news/altalym-alaaly-nhw-138-alf-talb-wafd-mn-119-dwla-baljamaat-a-30f0.jpg'
 PFIG after-exec amrw-slama-aan-rHyl-mHmd fig=True
@@ -10,6 +10,12 @@ PFIG after-exec altalym-alaaly-nhw-138-a fig=True
 PFIG after-dup amrw-slama-aan-rHyl-mHmd fig=True
 PFIG after-dup hal-syty-yfrd-altaadl-al fig=True
 PFIG after-dup altalym-alaaly-nhw-138-a fig=True
-PFIG end-of-build amrw-slama-aan-rHyl-mHmd fig=False
-PFIG end-of-build hal-syty-yfrd-altaadl-al fig=False
-PFIG end-of-build altalym-alaaly-nhw-138-a fig=False
+PFIG after-source-photo-pass amrw-slama-aan-rHyl-mHmd fig=True
+PFIG after-source-photo-pass hal-syty-yfrd-altaadl-al fig=True
+PFIG after-source-photo-pass altalym-alaaly-nhw-138-a fig=True
+PFIG after-sealcap-final amrw-slama-aan-rHyl-mHmd fig=True
+PFIG after-sealcap-final hal-syty-yfrd-altaadl-al fig=True
+PFIG after-sealcap-final altalym-alaaly-nhw-138-a fig=True
+PFIG end-of-build amrw-slama-aan-rHyl-mHmd fig=True
+PFIG end-of-build hal-syty-yfrd-altaadl-al fig=True
+PFIG end-of-build altalym-alaaly-nhw-138-a fig=True
