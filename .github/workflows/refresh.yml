@@ -913,6 +913,13 @@ jobs:
           printf '%s | run %s | event %s | sha %s | the run page holds the log\n' \
             "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$GITHUB_RUN_ID" "$GITHUB_EVENT_NAME" "$GITHUB_SHA" \
             >> content/build-failures.log
+          # (main 27/12 07:00) السجل يلتقط السبب بنفسه: آخر ٨٠ سطر من لوج البناء.
+          # «روح اقرا اللوج» مش سجل: اللوج محتاج تسجيل دخول وبيتمسح بعد ٩٠ يوم.
+          {
+            echo '--- last 80 lines of the build log ---'
+            tail -80 /tmp/build.out 2>/dev/null || echo '(no build log captured)'
+            echo '--- end of build log ---'
+          } >> content/build-failures.log
           tail -n 200 content/build-failures.log > content/build-failures.tmp && mv content/build-failures.tmp content/build-failures.log
           git add -- content/build-failures.log
           git commit -m 'build: record the failure so it is readable from the repo [skip ci]' -- content/build-failures.log || exit 0
