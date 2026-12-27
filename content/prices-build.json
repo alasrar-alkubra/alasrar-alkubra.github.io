@@ -1,31 +1,31 @@
 {
- "ts": "2026-12-26T11:42:45.029Z",
- "as_of": "2026-12-26",
- "generated_at": "2026-12-26T11:42:52Z",
+ "ts": "2026-12-27T11:49:47.574Z",
+ "as_of": "2026-12-27",
+ "generated_at": "2026-12-27T11:50:11Z",
  "legs": {
   "xau": {
    "value": 3636.99,
-   "as_of": "2026-12-26T11:42:45.029Z",
+   "as_of": "2026-12-27T11:49:47.574Z",
    "source": "xaus",
    "source_url": "https://xaus.com/api/v1/spot",
    "stale": false
   },
   "xag": {
    "value": 42.622002,
-   "as_of": "2026-12-26T11:42:45.029Z",
+   "as_of": "2026-12-27T11:49:47.574Z",
    "source": "xaus",
    "source_url": "https://xaus.com/api/v1/spot",
    "stale": false
   },
   "egp": {
-   "value": 53.8774,
-   "as_of": "2026-12-26T00:02:31Z",
+   "value": 53.8783,
+   "as_of": "2026-12-27T00:02:31Z",
    "source": "er-api",
    "source_url": "https://open.er-api.com/v6/latest/USD",
    "label": "الدولار (سوق)"
   }
  },
- "egp": 53.8774,
+ "egp": 53.8783,
  "xau": 3636.99,
  "xag": 42.622002
 }
