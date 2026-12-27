@@ -7236,6 +7236,16 @@ def main():
                     print('LEAK %s source url' % it['slug'], file=sys.stderr)
             except Exception as _exc:
                 print('leak check failed', _exc, file=sys.stderr)
+        if (it.get('slug') or '') in ('amrw-slama-aan-rHyl-mHmd-mnyr-qa-ala-fn-fy-qlwb-alnas',
+                                       'hal-syty-yfrd-altaadl-ala-lyfrbwl-fy-aldwry-alanjlyzy-a4eb',
+                                       'altalym-alaaly-nhw-138-alf-talb-wafd-mn-119-dwla-baljamaat-a-30f0'):
+            try:
+                with open(os.path.join(DIST, '_pfig-diag.txt'), 'a', encoding='utf-8') as _wdf:
+                    _wdf.write('WRITE %s|in_b=%s|len_b=%d|page_image=%r\n'
+                               % (it.get('slug'), '<figure class="pfig">' in b, len(b),
+                                  it.get('page_image')))
+            except Exception:
+                pass
         write('news/%s/index.html' % it['slug'],
               R.page(it['headline'] + ' | ' + R.SITE['agency'], (it['standfirst'] or it['headline'])[:155],
                      '/news/%s/' % it['slug'], b, NOW, sections, it['section'],
