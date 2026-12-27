@@ -1661,6 +1661,18 @@ ED_MERGED = {}
 # وقت تركيب كل سلَغ: أحدث ملف طبعة فيه (main 20/12 02:35) — لترتيب الأقسام فقط
 ED_INST = {}
 ED_BODY_LATEST = {}
+ED_NO_AUTHORED = [0]
+
+
+def _ord_key(row, gen):
+    """ترتيب الطبعة = وقت الكتابة (authored_at) لو موجود، وإلا وقت الملف.
+    العرض يفضل updated_at. (main 27/12 08:47): الترتيب بترتيب الكتابة، واللي القارئ
+    بيشوفه حقل تاني — لو خلطت الاتنين، تصحيح صادق بوقت أقدم بيخسر قدام غلط بوقت أحدث."""
+    _a = str((row or {}).get('authored_at') or '').strip()
+    if _a:
+        return _a
+    ED_NO_AUTHORED[0] = int(ED_NO_AUTHORED[0]) + 1
+    return str(gen or '')
 
 
 SECTION_SLOTS = set(SEC_SLUG.values()) | {'akhbar'}
@@ -1728,15 +1740,16 @@ def _merge_edition_parts(raw):
             _sL = str(_eL.get('slug') or '').strip()
             if not _sL or not (_eL.get('body') or []):
                 continue
+            _ordL = _ord_key(_eL, _gL)
             _curL = ED_BODY_LATEST.get(_sL)
             if _curL is None:
-                ED_BODY_LATEST[_sL] = (_gL, _eL)
+                ED_BODY_LATEST[_sL] = (_ordL, _eL, _gL)
                 continue
-            if _iso_later(_gL, _curL[0]):
-                ED_BODY_LATEST[_sL] = (_gL, _eL)
-            elif not _iso_later(_curL[0], _gL) and _iso_later(
+            if _iso_later(_ordL, _curL[0]):
+                ED_BODY_LATEST[_sL] = (_ordL, _eL, _gL)
+            elif not _iso_later(_curL[0], _ordL) and _iso_later(
                     str(_eL.get('updated_at') or ''), str(_curL[1].get('updated_at') or '')):
-                ED_BODY_LATEST[_sL] = (_gL, _eL)
+                ED_BODY_LATEST[_sL] = (_ordL, _eL, _gL)
     # ملف بطابع مستقبل بيتخطى هو لوحده، وباقي الملفات تتدمج عادي (main 23/12 10:39).
     _kept = []
     for _g0, _n0, _pd0 in _loaded:
@@ -1859,8 +1872,8 @@ def _merge_edition_parts(raw):
             _sl = str(_e.get('slug') or '')
             if not _sl or not (_e.get('body') or []):
                 continue
-            _g = str(_e.get('_pgen') or '')
-            if _sl not in _newest or _g > _newest[_sl][0]:
+            _g = _ord_key(_e, _e.get('_pgen'))
+            if _sl not in _newest or _iso_later(_g, _newest[_sl][0]):
                 _newest[_sl] = (_g, _e)
         _conf = 0
         for _k, _e in base.items():
@@ -1903,27 +1916,29 @@ def _merge_edition_parts(raw):
     # صفحة موجودة نصّها = أحدث صف للسلَغ من أي ملف، بأي عمر (main 26/12 19:31).
     # ممنوع يخلق صفحة جديدة من ملف قديم: السلَغ لازم يكون في الدمج أو ليه صفحة على القرص.
     _n_body_fixed = 0
-    for _sB, (_gB, _rowB) in (ED_BODY_LATEST or {}).items():
+    for _sB, (_gB, _rowB, _genB) in (ED_BODY_LATEST or {}).items():
         _curB = next((_eB for _eB in base.values() if str(_eB.get('slug') or '').strip() == _sB), None)
         _hasB = os.path.exists(os.path.join(DIST, 'news', _sB, 'index.html'))
         if _curB is None:
             if not _hasB:
                 continue
             _newB = dict(_rowB)
-            _newB['_pgen'] = _gB
+            _newB['_pgen'] = _genB
             base[(_slot_key(_newB.get('slot')), _sB)] = _newB
             _n_body_fixed += 1
             continue
-        if not _iso_later(_gB, str(_curB.get('_pgen') or '')):
+        if not _iso_later(_gB, _ord_key(_curB, _curB.get('_pgen'))):
             continue
         for _k2 in ('body', 'headline', 'standfirst', 'updated_at'):
             if _rowB.get(_k2):
                 _curB[_k2] = _rowB.get(_k2)
-        _curB['_pgen'] = _gB
+        _curB['_pgen'] = _genB
         _n_body_fixed += 1
     # الحارس بيطبع سطره في كل بناء ولو الرقم صفر (main 26/12 20:05): حارس بيختفي
     # لما كل حاجة تمام مش ممكن تفرّق بينه وبين حارس اتكسر. صفر معلومة، والغياب مش معلومة.
     print('edition body from newest row (any age): %d slug(s)' % _n_body_fixed, file=sys.stderr)
+    print('edition rows without authored_at: %d (ordered by file stamp, old behaviour)'
+          % int(ED_NO_AUTHORED[0]), file=sys.stderr)
     raw['entries'] = list(base.values())
     raw['generated_at'] = newest
     raw['parts'] = parts
@@ -8522,14 +8537,17 @@ def post_build_checks():
             else:
                 _bt = str(_b or '')
             _bt = re.sub(r'\s+', ' ', _bt)
-            _fp = ''
+            _fps = []
             for _cand in re.findall(r'[^\d٠-٩]{40,}', _bt):
                 _cand = _cand.strip()
                 if len(_cand) >= 40:
-                    _fp = _cand[:40]
+                    _fps.append(_cand[:40])
+                if len(_fps) >= 3:
                     break
-            if s not in _uval or _iso_later(u, _uval[s][0]):
-                _uval[s] = (u, os.path.basename(f), _fp)
+            _fp = '|'.join(_fps)
+            _okey = str(r.get('authored_at') or u)
+            if s not in _uval or _iso_later(_okey, _uval[s][0]):
+                _uval[s] = (_okey, os.path.basename(f), _fp)
     _bad_upd = []
     _bad_body = []
     for s, _uv in _uval.items():
@@ -8544,8 +8562,9 @@ def post_build_checks():
         # الفحص الحقيقي (main 27/12 08:40): نص الصف الأحدث موجود في الصفحة المبنية؟
         if _fp:
             _htxt = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', _h))
-            if _fp not in _htxt:
-                _bad_body.append((s, fn, _fp))
+            _hits = [x for x in _fp.split('|') if x and x in _htxt]
+            if not _hits:
+                _bad_body.append((s, fn, _fp.split('|')[0]))
         _m = re.search(r'"dateModified"\s*:\s*"([^"]+)"', _h)
         if not _m:
             _bad_upd.append((s, fn, u, 'no dateModified'))
@@ -8556,6 +8575,10 @@ def post_build_checks():
           % len(_bad_body), file=sys.stderr)
     for s, fn, fp in _bad_body[:40]:
         print('update body not shown: %s (%s, missing text: %s)' % (s, fn, fp), file=sys.stderr)
+    if _bad_body:
+        print('BUILD FAILED: %d page(s) do not show their newest edition text: %s'
+              % (len(_bad_body), ', '.join(x[0] for x in _bad_body)[:500]), file=sys.stderr)
+        sys.exit(1)
     print('update not shown: %d page(s) older than their updated_at' % len(_bad_upd), file=sys.stderr)
     for s, fn, u, got in _bad_upd[:40]:
         print('update not shown: %s (%s, file %s vs page %s)' % (s, fn, u, got), file=sys.stderr)
