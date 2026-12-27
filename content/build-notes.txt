@@ -1,28 +1,28 @@
-built_at: 2026-12-27T06:03+02:00
-items: 3554
+built_at: 2026-12-27T06:09+02:00
+items: 3555
 sitemap urls: 3226
 feeds skipped: 0
 last build failure: 2026-12-24T13:49:54Z | run 51597840225 | event workflow_dispatch | sha 364f10e6233a955d50cf6f5921caa45b76cc3f9b | the run page holds the log
-edition stale parts skipped: 957 (1610.json age=253.9h; 1630.json age=253.7h; 1640.json age=253.6h)
+edition stale parts skipped: 957 (1610.json age=254.0h; 1630.json age=253.8h; 1640.json age=253.7h)
 edition files: content/editorial.json plus EVERY content/ed/*.json part, merged in generated_at order; a part older than 24h is skipped — content/ed/ is not an archive (main 24/12 10:52)
 rule: read EVERY row of a slug in editorial_not_applied before judging it — rejected and no_effect are different causes, and a slug can carry both (main 24/12 09:52)
 credit guard: 3218 page(s) with outlet credit (count only, nothing changed)
 credit guard: 3218 page(s) with outlet credit (count only, nothing changed)
-hero diag: lead=anqtaa-alkhrba-an-dnybrw-alawkranya-wtatl-almtrw-walqtarat-5918 | sec=akhbar | tier=3 | age=0.7h | pin=none | pin_age=none | pool=38 | in24=38
+hero diag: lead=anqtaa-alkhrba-an-dnybrw-alawkranya-wtatl-almtrw-walqtarat-5918 | sec=akhbar | tier=3 | age=0.8h | pin=none | pin_age=none | pool=36 | in24=36
 hero diag lead times: pub=2026-12-27T05:19+02:00 first=None dt=2026-12-27 05:19:00+02:00
-hero cand: thrkat-jwya-wbhrya-amrykya-qrb-kwba-wst-tkhnat-bamlya-askrya-68c9 | alami | tier=0 | age=8.0h | pub=2026-12-26T22:06+02:00 | first=None | dt=2026-12-26 22:06:00+02:00
-hero cand: zylynsky-yhdhr-mn-hjwm-rwsy-wasa-balswarykh-qbl-hlwl-alaam-a-d0a8 | alami | tier=0 | age=9.9h | pub=2026-12-26T20:09+02:00 | first=None | dt=2026-12-26 20:09:00+02:00
-hero cand: mzahrat-anyfa-fy-bnghladysh-qbl-awda-mhtmla-llshykha-hsyna-e379 | alami | tier=0 | age=15.8h | pub=2026-12-26T14:17+02:00 | first=None | dt=2026-12-26 14:17:00+02:00
-hero cand: jamaa-aldwl-alarbya-trfd-tsryhat-alreys-alarjntyny-bhq-alsha-c22a | arabi | tier=0 | age=22.0h | pub=2026-12-26T08:02+02:00 | first=None | dt=2026-12-26 08:02:00+02:00
-hero cand: rwsya-taln-tdmyr-msyra-wsfyna-shhn-wmhta-khrba-awkranya-lyla-1e17 | alami | tier=0 | age=22.1h | pub=2026-12-26T08:00+02:00 | first=None | dt=2026-12-26 08:00:00+02:00
+hero cand: thrkat-jwya-wbhrya-amrykya-qrb-kwba-wst-tkhnat-bamlya-askrya-68c9 | alami | tier=0 | age=8.1h | pub=2026-12-26T22:06+02:00 | first=None | dt=2026-12-26 22:06:00+02:00
+hero cand: zylynsky-yhdhr-mn-hjwm-rwsy-wasa-balswarykh-qbl-hlwl-alaam-a-d0a8 | alami | tier=0 | age=10.0h | pub=2026-12-26T20:09+02:00 | first=None | dt=2026-12-26 20:09:00+02:00
+hero cand: mzahrat-anyfa-fy-bnghladysh-qbl-awda-mhtmla-llshykha-hsyna-e379 | alami | tier=0 | age=15.9h | pub=2026-12-26T14:17+02:00 | first=None | dt=2026-12-26 14:17:00+02:00
+hero cand: jamaa-aldwl-alarbya-trfd-tsryhat-alreys-alarjntyny-bhq-alsha-c22a | arabi | tier=0 | age=22.1h | pub=2026-12-26T08:02+02:00 | first=None | dt=2026-12-26 08:02:00+02:00
+hero cand: rwsya-taln-tdmyr-msyra-wsfyna-shhn-wmhta-khrba-awkranya-lyla-1e17 | alami | tier=0 | age=22.2h | pub=2026-12-26T08:00+02:00 | first=None | dt=2026-12-26 08:00:00+02:00
 hero rendered: slug=thrkat-jwya-wbhrya-amrykya-qrb-kwba-wst-tkhnat-bamlya-askrya-68c9 | img=yes | src=index.html
 sitemap: index 3 sitemap(s) at /sitemap_index.xml (sitemap.xml, news-sitemap.xml, sitemap-recent.xml)
-sitemap: feed 50 item(s), newest Sun, 27 Dec 2026 04:02:00 +0000
-wire recent: newest_source_item_at=2026-12-27T06:02+02:00 age=0.0h rows=27 official=https://alasrar-alkubra.github.io/wire-recent.json (from wire-state)
-wire recent: newest_source_item_at=2026-12-27T06:02+02:00 rows=27 source=wire-state dst=/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/docs/wire-recent.json
+sitemap: feed 50 item(s), newest Sun, 27 Dec 2026 04:05:00 +0000
+wire recent: newest_source_item_at=2026-12-27T06:05+02:00 age=0.1h rows=26 official=https://alasrar-alkubra.github.io/wire-recent.json (from wire-state)
+wire recent: newest_source_item_at=2026-12-27T06:05+02:00 rows=26 source=wire-state dst=/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/docs/wire-recent.json
 photos: 3 auto-wired by slug, 13 with no matching slug
-hawadeth frames: court=542, fire=158, injury=409, police=709, roads=414, unknown=109, work=78
-build duration: 125.9s (queue=141s wait=0.3s feeds=4.2s rest=121.4s)
+hawadeth frames: court=545, fire=159, injury=409, police=708, roads=415, unknown=111, work=78
+build duration: 119.4s (queue=73s wait=0.3s feeds=5.0s rest=114.1s)
 ed slug not live: 0 of 2177 slug(s) from 1073 ed file(s) in the last 24h
 update not shown: 1 page(s) older than their updated_at
 update not shown: tl-ayby-ahtjajat-mrtaqba-dad-hkwma-ayznkwt-26-dysmb-2026-h4m7 (ed-20261227-0520.json, file 2026-12-27T05:20+02:00 vs page 2026-12-27T03:29+02:00)
@@ -38,7 +38,7 @@ home images: source=31 frame=11 seal=2 other=6
 poster check: 4 image(s) flagged for review (manual, nothing rejected)
 own-section frames: 150 frame(s) swapped on 65 page(s), 9 made typographic
 home guard: 83 block(s) on the home page
-home rows: wire items=3554, edition rows=2170, applied=3066 -> blocks before=83, after=83
+home rows: wire items=3555, edition rows=2170, applied=3066 -> blocks before=83, after=83
 payload: 0 empty files removed
 fallback guard: 3213 page(s) cleaned
 fallback guard: 0 element(s) failed and were left as-is
