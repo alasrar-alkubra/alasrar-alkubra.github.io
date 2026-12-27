@@ -265,6 +265,16 @@ def _thumb(it, used, cls='f2-th'):
     return ('<span class="%s">%s</span>' % (cls, _img(src, '', 160, 120)))
 
 
+def _thumb_lead(it, used, cls='f2-th'):
+    """main 28/12 00:11: المصغّر في أول مكانين من الستة لازم يبقى صورة، وفريم جدول
+    القسم مقبول هنا (مش مكتبة قسم تاني). الختم مش صورة كارت — لو مفيش فريم حر
+    نرجع للشريط التايبوجرافي بدل ما نعرض الختم."""
+    src, gen = used.pick(it)
+    if not src or src.endswith('/assets/lib/neutral.jpg'):
+        return '<span class="%s %s--typo">%s</span>' % (cls, cls, _typo(it, small=True))
+    return '<span class="%s">%s</span>' % (cls, _img(src, '', 160, 120))
+
+
 def _card(it, used, cls='f2-card'):
     src, gen = used.pick(it)
     cap = _cap(it, gen)
@@ -438,15 +448,12 @@ def _lead(it, used):
             '<span>%s</span></div></div>'
             % (_R.e(_R.secname(it)), it['slug'], _R.e(it['headline']), dekh,
                _R.iso(it['dt']), _R.clock(it['dt']), _R.e(_R.day(it['dt']))))
-    # الهيرو خبر عنده صورة مصدر أصلية بس (main 21/12 08:09): الخبر اللي ملهوش صورة
-    # ياخد الكارت الكبير نصّي — عنوان وتعريف وساعة — مش صورة قسم بديلة في وش الصفحة.
-    _own = any(str(it.get(k) or '').startswith('/assets/news/')
-               for k in ('image', 'front_image', 'thumb'))
-    # main 23/12 17:01: الرئيسي ما يبقاش بلا صورة. لو مفيش ولا خبر في الصدارة عنده
-    # صورة مصدر، الهيرو ياخد فريم قسمه ويبقى احتياطيًا معلنًا — مش صفحة بلا صورة.
+    # main 28/12 00:11: الكارت النصّي في الصدارة ممنوع. الخبر اللي ملهوش صورة مصدر
+    # ياخد فريم جدول قسمه ويظهر معلنًا «صورة تعبيرية» — زي صفحة الخبر نفسها بالظبط،
+    # بدل ما يفضل عنوان على أبيض في وش الصفحة. الكارت النصّي يبقى آخر ملاذ لو
+    # جدول القسم خلص (ساعتها الفريم بيرجع الختم، والختم مش صورة هيرو).
     src, gen = used.pick(it)
-    if not _own:
-        # الهيرو بلا صورة مصدر: عنوان كبير على أبيض (main 23/12 18:40) — مش بلوك ملوّن
+    if not src or src.endswith('/assets/lib/neutral.jpg'):
         return '<article class="f2-big f2-big--text">%s</article>' % _txt
     cap = _cap(it, gen)
     caph = ('<figcaption class="f2-cap">%s</figcaption>' % _R.e(cap)) if cap else ''
@@ -468,9 +475,13 @@ def _six(items, used):
         _u6.append(_i)
     items = _u6
     lis = []
-    for it in items[:6]:
+    for _n, it in enumerate(items[:6]):
         if _own_photo(it):
             _li_cls, _media = '', _thumb(it, used)
+        elif _n < 2:
+            # main 28/12 00:11: أول مكانين في الستة داخلين في «أول ٣ أماكن» على الرئيسية،
+            # فلازم يكون معاهم صورة. اللي ملهوش صورة مصدر ياخد فريم جدول قسمه.
+            _li_cls, _media = '', _thumb_lead(it, used)
         else:
             _li_cls = ' class="f2-six-i--typo" data-sec="%s"' % _R.e(it['section'])
             _media = ''
