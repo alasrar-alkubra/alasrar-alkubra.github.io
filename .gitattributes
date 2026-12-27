@@ -1,0 +1,12 @@
+# main 27/12 15:22: ملفات الحالة ملك التشغيلة، مش ملك أي وكيل.
+# عند التعارض، نسخة الفرع الحالي تكسب، والتعارض مبيوقفش الـpush.
+# الملفات دي مالهاش معنى أدبي: آخر نسخة مكتوبة هي الصح، مش دمج بين نسختين.
+content/photo-queue-seen.json   merge=ours
+content/photo-url-index.json    merge=ours
+content/photo-approvals.json    merge=ours
+content/photo-eye-queue.json    merge=ours
+content/photo-hashes.json       merge=ours
+content/source-photos.json      merge=ours
+content/photo-sources.json      merge=ours
+content/priority-slugs.json     merge=ours
+content/page-first-seen.json    merge=ours
