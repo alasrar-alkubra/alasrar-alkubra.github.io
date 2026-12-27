@@ -15,3 +15,9 @@
 --- last 80 lines of the build log ---
 deliberate build failure for the failure-capture test
 --- end of build log ---
+2026-12-27T06:08:31Z | run 52066398165 | event push | sha df41c411ec21a6b05a18437522e90506a3516be9 | log captured below
+--- last 80 lines of the build log ---
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+AttributeError: deliberate real exception test
+--- end of build log ---
