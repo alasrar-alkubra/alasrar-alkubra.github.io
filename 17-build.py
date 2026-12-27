@@ -7162,10 +7162,11 @@ def main():
                     _fs = datetime.datetime.fromisoformat(_fs.strip())
                 except ValueError:
                     _fs = None
-            _pub = (f'نُشرت هذه المادة في {day(_fs)} الساعة {clock(_fs)} بتوقيت القاهرة. '
-                    if isinstance(_fs, datetime.datetime) else 'وقت النشر: غير معلوم. ')
-            _src_dt = it.get('dt_src') or it['dt']
-            _note = (f'<p class="pnote">{_pub}وقت النشر {day(_src_dt)} الساعة {clock(_src_dt)} بتوقيت القاهرة. '
+            # (main 27/12 10:19) «نشر» = وقت نزولنا إحنا، مش وقت المصدر: كتابة وقت
+            # المصدر على أنه «نُشرت» ادعاء أسبقية للقارئ. وقت المصدر يفضل في البيانات
+            # للترتيب والتدقيق، ومش بيتطبع على الصفحة.
+            _pub = f'نُشرت هذه المادة في {day(NOW)} الساعة {clock(NOW)} بتوقيت القاهرة. '
+            _note = (f'<p class="pnote">{_pub}'
                      f'{_pnote_txt}تجد سياسة التصحيح في '
                      '<a href="/corrections/">سجل التصحيحات</a>.</p>')
         # نصّنا وحده على الصفحة: لا نص جهة أخرى، ولا إسناد لها، ولا قائمة مصادر
@@ -7601,9 +7602,10 @@ def main():
                         'source_url': _rec.get('source_url') or '', 'edited': True}
                 # رقم واحد للـ«آخر تحديث» في الصفحة: الهيدر، ومش وقت بناء (main 26/12 15:00)
                 _pnote3 = ''
+                # (main 27/12 10:19) نفس القاعدة في مسار الإحياء: السطر = وقت بناءنا.
                 _note3 = (('<p class="pnote">وقت النشر غير معلوم. ' if not _real3 else
                            '<p class="pnote">نُشرت هذه المادة في %s الساعة %s بتوقيت القاهرة. '
-                           % (day(_dt3), clock(_dt3)))
+                           % (day(NOW), clock(NOW)))
                           + _pnote3 + 'تجد سياسة التصحيح في '
                             '<a href="/corrections/">سجل التصحيحات</a>.</p>')
                 _b3 = R.p_story(_it3, NOW, [], [], ar_tags(_it3), _note3)
