@@ -121,7 +121,9 @@ jobs:
         run: |
           timeout 120 python3 -m pip install --quiet --disable-pip-version-check pillow || echo "no pillow"
           # ٦٠ مقال في الجولة بدل ١٥ (main 25/12 20:38): ١١ من ١٤١ كان تغطية يوم كامل.
-          LIMIT=60
+          # (main 27/12 14:50) السقف اترفع لـ١٢٠: الميزانية الزمنية هي القيد الحقيقي،
+          # والسقف كان بيقطع الطابور قبلها. الميزانية زي ما هي عشان ما نتجاوزش timeout الـjob.
+          LIMIT=120
           BUDGET=1500
           if [ "$FULL" = "true" ]; then LIMIT=120; BUDGET=2400; fi
           echo "limit=$LIMIT budget=$BUDGET"
