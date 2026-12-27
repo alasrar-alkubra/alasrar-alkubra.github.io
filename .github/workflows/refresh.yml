@@ -269,7 +269,8 @@ jobs:
           else
             echo "archive-status: no status file yet"
           fi
-          python3 build.py 2>&1 | tee /tmp/build.out
+          # DELIBERATE FAILURE TEST (main 27/12 07:16) - revert follows immediately
+          python3 -c "print('deliberate build failure for the failure-capture test'); raise SystemExit(1)" 2>&1 | tee /tmp/build.out
       - name: Drop empty payload files
         # حِمل بصفر بايت ما بيتطبّقش أبدًا، وبيكسّر محرر جيت هَب (500)، فبيتشال هنا
         # وسطر الإثبات بيتكتب في build-notes (main 22/12 16:54).
