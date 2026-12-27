@@ -704,6 +704,8 @@ def _pfig_probe(_tag):
             except OSError:
                 _h = 'NOFILE'
             _s2.stderr.write('PFIG %s %s fig=%s\n' % (_tag, _sl[:24], _h))
+            with open(_o.path.join('docs', '_pfig-diag.txt'), 'a', encoding='utf-8') as _df2:
+                _df2.write('PFIG %s %s fig=%s\n' % (_tag, _sl[:24], _h))
     except Exception:
         pass
 
