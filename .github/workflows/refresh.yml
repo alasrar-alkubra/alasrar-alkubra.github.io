@@ -582,9 +582,20 @@ jobs:
           if _stale:
               _head.append('edition stale parts skipped: %d (%s)'
                            % (len(_stale), '; '.join(x.split(': ', 1)[1] for x in _stale[:3])))
+          # (main 27/12 11:12) قاعدة: سطر حارس مايقعدش في لوج بيتقصّ. القطع على آخر
+          # ٤٠ سطر كان بياكل سطور حراس كاملة (build duration، feeds read، desk updates
+          # applied، edition rows without authored_at …): ٤٥ من ٧٢ prefix في _want كانوا
+          # غايبين عن الملف. بدل القطع الأعمى: آخر سطرين لكل prefix، والترتيب زي ما جه.
+          _bykey = {}
+          for _l in _rest:
+              _k = next((_w for _w in _want if _l.startswith(_w)), _l[:24])
+              _bykey.setdefault(_k, []).append(_l)
+          _flat = []
+          for _k, _v in _bykey.items():
+              _flat.extend(_v[-2:])
           _notes = _head + [
                     'edition files: content/editorial.json plus EVERY content/ed/*.json part, merged in generated_at order; a part older than 24h is skipped — content/ed/ is not an archive (main 24/12 10:52)',
-                    'rule: read EVERY row of a slug in editorial_not_applied before judging it — rejected and no_effect are different causes, and a slug can carry both (main 24/12 09:52)'] + _cred + _sp + _hero + _rest[-40:]
+                    'rule: read EVERY row of a slug in editorial_not_applied before judging it — rejected and no_effect are different causes, and a slug can carry both (main 24/12 09:52)'] + _cred + _sp + _hero + _flat
           with open('content/build-notes.txt', 'w', encoding='utf-8') as fh:
               fh.write('\n'.join(_notes) + '\n')
           print('build notes: %d line(s)' % len(_notes))
