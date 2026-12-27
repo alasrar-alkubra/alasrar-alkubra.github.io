@@ -689,6 +689,31 @@ def _edit_strip(rec):
     return _c
 
 
+def page_stamp_time(it):
+    """طابع «نُشرت هذه المادة» = وقت مخزّن، مش وقت البناء (main 27/12 18:01).
+    الترتيب: published_at المخزون → أول ظهور عندنا (page-first-seen) → dt → وقت البناء."""
+    _s = str((it or {}).get('slug') or '')
+    _cands = []
+    try:
+        _cands.append(first_seen_cached(_s))
+    except Exception:
+        pass
+    _cands.append((it or {}).get('published_at'))
+    for _v in _cands:
+        if not _v:
+            continue
+        try:
+            _d = _parse_publication_time(_v)
+        except Exception:
+            _d = None
+        if isinstance(_d, _dtm.datetime):
+            return _d
+    _d = (it or {}).get('dt')
+    if isinstance(_d, _dtm.datetime):
+        return _d
+    return NOW
+
+
 def published_index_cached():
     if not _PUBIDX_CACHE:
         try:
@@ -916,6 +941,12 @@ try:
         ("        except Exception as _gnx:\n            print('wire-recent google resolve skipped: %r' % (_gnx,), file=sys.stderr)",
          "        except Exception as _gnx:\n            print('wire-recent google resolve skipped: %r' % (_gnx,), file=sys.stderr)\n        _gn_left = [r for r in rows if 'news.google.com/rss/articles' in str(r.get('source_url') or '')]\n        if _gn_left:\n            rows = [r for r in rows if 'news.google.com/rss/articles' not in str(r.get('source_url') or '')]\n        print('wire recent google: %d row(s) dropped as unresolved redirect' % len(_gn_left),\n              file=sys.stderr)\n        print('wire recent ours: %d row(s) marked ours of %d'\n              % (sum(1 for r in rows if r.get('ours')), len(rows)), file=sys.stderr)",
          'wire: drop unresolved google + ours count'),
+        ("        _pub = f'نُشرت هذه المادة في {day(NOW)} الساعة {clock(NOW)} بتوقيت القاهرة. '",
+         "        _stamp = page_stamp_time(it)\n        _pub = f'نُشرت هذه المادة في {day(_stamp)} الساعة {clock(_stamp)} بتوقيت القاهرة. '",
+         'stamp: story page'),
+        ('                _note3 = (\'<p class="pnote">نُشرت هذه المادة في %s الساعة %s بتوقيت القاهرة. \'\n                          % (day(NOW), clock(NOW))',
+         '                _stamp3 = page_stamp_time(_it3)\n                _note3 = (\'<p class="pnote">نُشرت هذه المادة في %s الساعة %s بتوقيت القاهرة. \'\n                          % (day(_stamp3), clock(_stamp3))',
+         'stamp: revived page'),
     ]
     for _o1, _n1, _t1 in _WIRE_PATCHES:
         if _o1 in _src:
