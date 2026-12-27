@@ -1766,3 +1766,44 @@ except SystemExit:
     raise
 except Exception as _e11:
     _sys9.stderr.write('frame file guard skipped: %r\n' % (_e11,))
+
+# main 27/12 12:35 — final sitemap stub drop (آخر من يلمس sitemap.xml).
+# التمريرة اللي فوق بتشتغل بعد exec مباشرة، لكن تمريرة الدمج بتكتب stubs تحويل
+# بعدها، فالـstub بيوصل للخريطة بعد الشيل. التمريرة دي بتشتغل آخر حاجة في build.py:
+# أي صفحة على القرص فيها http-equiv="refresh" أو أي سلَغ في retired.json بيتشال من
+# sitemap.xml. مفيش كتابة لو مفيش تغيير.
+try:
+    import re as _re7, os as _os7, json as _j7, sys as _sys7
+    _sp7 = _os7.path.join('docs', 'sitemap.xml')
+    if _os7.path.exists(_sp7):
+        _t7 = open(_sp7, encoding='utf-8').read()
+        _n7 = _t7.count('<loc>')
+        _d7 = []
+        _nd7 = _os7.path.join('docs', 'news')
+        if _os7.path.isdir(_nd7):
+            for _s7 in _os7.listdir(_nd7):
+                try:
+                    with open(_os7.path.join(_nd7, _s7, 'index.html'), encoding='utf-8') as _fh7:
+                        if 'http-equiv="refresh"' in _fh7.read(800):
+                            _d7.append('/news/%s/' % _s7)
+                except OSError:
+                    continue
+        try:
+            with open('content/retired.json', encoding='utf-8') as _rh7:
+                for _r7 in (_j7.load(_rh7).get('slugs') or []):
+                    _s7b = str((_r7 or {}).get('slug') if isinstance(_r7, dict) else _r7 or '').strip()
+                    if _s7b:
+                        _d7.append('/news/%s/' % _s7b)
+        except (OSError, ValueError):
+            pass
+        for _p7 in _d7:
+            _t7 = _re7.sub(r'<url><loc>%s</loc>.*?</url>'
+                           % _re7.escape('https://alasrar-alkubra.github.io' + _p7), '', _t7)
+        _m7 = _t7.count('<loc>')
+        if _m7 != _n7:
+            with open(_sp7, 'w', encoding='utf-8') as _fh7:
+                _fh7.write(_t7)
+        _sys7.stderr.write('sitemap stubs (final): %d stub/retired url(s) in the drop list, '
+                           '%d -> %d url(s) on disk\n' % (len(_d7), _n7, _m7))
+except Exception as _e7:
+    _sys7.stderr.write('sitemap stubs (final) failed: %r\n' % (_e7,))
