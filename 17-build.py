@@ -2069,15 +2069,32 @@ def _upd_norm(s):
     return re.sub(r'\s+', ' ', s).strip()
 
 
-def _upd_fp(s, n=30):
-    t = _upd_norm(s)
+_UPD_STOP = set('من في على إلى عن أن إن مع هذا هذه التي الذي قال قالت وكان كان قد لا ما هو هي بعد قبل بين حتى أو ثم كل بعض عند لدى منذ خلال حول ضد دون سوى'.split())
+
+
+def _upd_keys(fact):
+    """كلمات مفتاحية مش بصمة حرفية (main 27/12 09:08): new_fact نص مصدر والصفحة نص
+    منشور، فالتطابق الحرفي بيدّي سلبيات كاذبة. بناخد أرقام + أطول الكلمات."""
+    t = _upd_norm(fact).translate(str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789'))
     out = []
-    for w in t.split(' '):
-        if len(w) >= 3:
+    for n in re.findall(r'\d+', t)[:3]:
+        if n not in out:
+            out.append(n)
+    words = [w for w in t.split(' ') if len(w) >= 5 and w not in _UPD_STOP]
+    words.sort(key=len, reverse=True)
+    for w in words:
+        if w not in out:
             out.append(w)
-        if len(' '.join(out)) >= n:
+        if len(out) >= 5:
             break
-    return ' '.join(out)[:n]
+    return out[:5]
+
+
+def _upd_seen(fact, text):
+    ks = _upd_keys(fact)
+    if not ks:
+        return False
+    return sum(1 for k in ks if k in text) >= 2
 
 
 def _apply_desk_updates(rows):
@@ -2117,10 +2134,9 @@ def _apply_desk_updates(rows):
             if not _hits:
                 DESK_UPD['skipped'].append((_s, _n, 'no row for slug'))
                 continue
-            _fp = _upd_fp(_fact)
             _body = ' '.join(' '.join(_r.get('body') or []) if isinstance(_r.get('body'), list)
                              else str(_r.get('body') or '') for _r in _hits)
-            if _fp and _fp in _upd_norm(_body):
+            if _upd_seen(_fact, _upd_norm(_body)):
                 DESK_UPD['skipped'].append((_s, _n, 'already in page'))
                 continue
             _ord_row = max((_ord_key(_r, _r.get('_pgen')) for _r in _hits), default='')
@@ -8716,7 +8732,7 @@ def post_build_checks():
                     print('desk update not shown: %s (%s, page missing)' % (_ds, _dn), file=sys.stderr)
                     continue
                 _dtxt = _upd_norm(re.sub(r'<[^>]+>', ' ', _dh))
-                if _upd_fp(_df) and _upd_fp(_df) not in _dtxt:
+                if not _upd_seen(_df, _dtxt):
                     _du_miss += 1
                     print('desk update not shown: %s (%s, %s)' % (_ds, _dn, _df[:60]), file=sys.stderr)
     except Exception as _due:
