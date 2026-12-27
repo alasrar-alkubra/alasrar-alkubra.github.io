@@ -1671,6 +1671,12 @@ def _ord_key(row, gen):
     _a = str((row or {}).get('authored_at') or '').strip()
     if _a:
         return _a
+    # (main 27/12 09:01) ممنوع نخلط وقت كتابة حقيقي مع وقت ملف مصطنع: الاتنين بيتقارنوا
+    # كإنهم واحد، فالقديم بيكسب. لو مفيش authored_at نرجع لـupdated_at (وقت مكتوب في
+    # الملف)، ووقت الملف آخر حل خالص.
+    _u = str((row or {}).get('updated_at') or '').strip()
+    if _u:
+        return _u
     ED_NO_AUTHORED[0] = int(ED_NO_AUTHORED[0]) + 1
     return str(gen or '')
 
