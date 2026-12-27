@@ -1,0 +1,59 @@
+{
+ "batch_id": "pq-2026-12-27-0514",
+ "created_at": "2026-12-27T05:36:48+00:00",
+ "filter": "floor 600 + stamp/logo/watermark (unchanged)",
+ "items": [
+  {
+   "n": 1,
+   "slug": "asraeyl-taln-mqtl-mslh-atlq-alnar-ala-mwqa-askry-jnwb-swrya-2c49",
+   "image_path": "pq-2026-12-27-0514/001.jpg",
+   "w": 600,
+   "h": 338,
+   "source_page": "https://www.elbalad.news/7233270",
+   "candidate_url": "https://media.elbalad.news/2026/12/large/1818158578864420261227012402242.jpg",
+   "source_host": "www.elbalad.news",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "3c8b8e87dd1db199b12ff6a88f6b650b7dfedeea",
+   "from": "img",
+   "alt": "الجيش الإسرائيلي يعلن رصد إطلاق نار قرب موقع عسكري جنوب سوريا.. وبدء عمليات تمشيط في المنطقة",
+   "match": "caption",
+   "dup_of": null
+  },
+  {
+   "n": 2,
+   "slug": "altamyn-alshy-alshaml-ybst-ajraat-alaafa-mn-alashtrakat-lghy-d96c",
+   "image_path": "pq-2026-12-27-0514/002.jpg",
+   "w": 1200,
+   "h": 675,
+   "source_page": "https://www.cairo24.com/2554385",
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/7/1200x675o/349.webp",
+   "source_host": "www.cairo24.com",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "3ee1b09f3d844bab6df41ada8077e500be11052e",
+   "from": "img",
+   "alt": "أخبار  \r\nالتأمين الصحي الشامل",
+   "match": "caption",
+   "dup_of": null
+  },
+  {
+   "n": 3,
+   "slug": "byrwt-talq-rhlat-mtarha-sbah-alahd-walgha-36-rhla-d2bf",
+   "image_path": "pq-2026-12-27-0514/003.jpg",
+   "w": 600,
+   "h": 338,
+   "source_page": "https://www.elbalad.news/7233267",
+   "candidate_url": "https://media.elbalad.news/2026/12/large/8671077347724202612261135413541.jpg",
+   "source_host": "www.elbalad.news",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "7ab553f66106e787ef511722f88bcf3ffb3f6fc7",
+   "from": "img",
+   "alt": "بعد الهضبة.. شيرين عبد الوهاب تغني «الليلة يا سمرا» تكريمًا لمحمد منير في حفل لبنان",
+   "match": "alt/title",
+   "dup_of": null
+  }
+ ],
+ "sheets": []
+}
