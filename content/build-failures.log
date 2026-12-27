@@ -38,3 +38,25 @@ Traceback (most recent call last):
 AttributeError: deliberate real exception test
 --- end of build log ---
 2026-12-27T06:49:07Z | run 52070473310 | docs push failed twice | To https://github.com/alasrar-alkubra/alasrar-alkubra.github.io  ! [rejected]        HEAD -> main (fetch first) error: failed to push some refs to 'https://github.com/alasrar-alkubra/alasrar-alkubra.github.io' hint: Updates were rejected because the remote contains work that you do not hint: have lo
+2026-12-27T15:09:19Z | run 52127742786 | event workflow_dispatch | sha b7b105a7aa08599c2e7dd7b00ef1b9c4ba10ee63 | log captured below
+--- last 80 lines of the build log ---
+publish time display: first-seen
+no-unknown-time patch: applied
+pagination patch: applied
+section page counter: applied
+sitemap pagination: anchor missing, skipped
+generic-photo patch: applied
+keep-photo patch: anchor missing, skipped
+keep-photo tail patch: applied
+hero generic-photo patch: anchor missing, skipped
+empty-section patch: applied
+note-pubtime patch: anchor missing, skipped
+one-section patch: applied
+meta description trim: 4 site(s)
+archive month split: injected
+Traceback (most recent call last):
+  File "/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/build.py", line 578, in <module>
+    EDITS = os.path.join(ROOT, 'content', 'edits.json')
+            ^^
+NameError: name 'os' is not defined. Did you mean: '_os'? Or did you forget to import 'os'?
+--- end of build log ---
