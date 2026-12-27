@@ -269,7 +269,8 @@ jobs:
           else
             echo "archive-status: no status file yet"
           fi
-          python3 build.py 2>&1 | tee /tmp/build.out
+          echo '[TEST] deliberate real-exception build failure (revert follows)'
+          python3 -c "raise AttributeError('deliberate real exception test')" 2>&1 | tee /tmp/build.out
       - name: Drop empty payload files
         # حِمل بصفر بايت ما بيتطبّقش أبدًا، وبيكسّر محرر جيت هَب (500)، فبيتشال هنا
         # وسطر الإثبات بيتكتب في build-notes (main 22/12 16:54).
@@ -910,8 +911,10 @@ jobs:
             echo "run ${GITHUB_RUN_ID} is already recorded by the step that failed"
             exit 0
           fi
-          printf '%s | run %s | event %s | sha %s | the run page holds the log\n' \
-            "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$GITHUB_RUN_ID" "$GITHUB_EVENT_NAME" "$GITHUB_SHA" \
+          # (main 27/12 08:03) السطر يقول الحقيقة: اتلقط ولا لأ — مش «روح اقرا اللوج».
+          if [ -s /tmp/build.out ]; then _cap='log captured below'; else _cap='no log captured'; fi
+          printf '%s | run %s | event %s | sha %s | %s\n' \
+            "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$GITHUB_RUN_ID" "$GITHUB_EVENT_NAME" "$GITHUB_SHA" "$_cap" \
             >> content/build-failures.log
           # (main 27/12 07:00) السجل يلتقط السبب بنفسه: آخر ٨٠ سطر من لوج البناء.
           # «روح اقرا اللوج» مش سجل: اللوج محتاج تسجيل دخول وبيتمسح بعد ٩٠ يوم.
