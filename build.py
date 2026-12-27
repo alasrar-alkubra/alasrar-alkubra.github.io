@@ -520,6 +520,10 @@ def load_archive():
             _out.update(_d0.get('stories') or {})
         except Exception as _e0:
             print('archive month unreadable: %s %r' % (os.path.basename(_p0), _e0), file=sys.stderr)
+    try:
+        apply_edits(list(_out.values()))
+    except Exception as _ee0:
+        print('edits: apply failed %r' % (_ee0,), file=sys.stderr)
     return _out
 
 
@@ -527,6 +531,7 @@ def save_archive(stories):
     os.makedirs(ARCHIVE_DIR, exist_ok=True)
     _by = {}
     for _k0, _v0 in (stories or {}).items():
+        _v0 = _edit_strip(_v0)
         _by.setdefault(_arch_month((_v0 or {}).get('dt')), {})[_k0] = _v0
     for _m0, _rows0 in _by.items():
         _p0 = os.path.join(ARCHIVE_DIR, _m0 + '.json')
@@ -565,6 +570,145 @@ if _ARCH_OLD in _src:
     _sys.stderr.write('archive month split: injected\n')
 else:
     _sys.stderr.write('archive month split: anchor missing, skipped\n')
+
+# ================= طبقة التعديلات (main 27/12 16:55) =================
+# content/edits.json: مفتاحه السلَغ، مش الترتيب. الصف: slug + replace (متن جديد كامل)
+# أو append (فقرات تتضاف في الآخر) + reason + at. الباني بيطبّقه بعد تحميل الأرشيف،
+# فاللي في الملف يغلب اللي في الأرشيف — والأرشيف نفسه ما بيتلمسش (سجل تاريخي).
+EDITS = os.path.join(ROOT, 'content', 'edits.json')
+THIN_MIN_CHARS = 400
+THIN_BLOCKED = []
+_EDITS_CACHE = {}
+_PUBIDX_CACHE = []
+
+
+def load_edits():
+    """قراءة ملف التعديلات. غيابه أو تلفه = صفر تعديلات، والبناء يمشي."""
+    try:
+        with open(EDITS, encoding='utf-8') as _fh:
+            _d = json.load(_fh)
+    except Exception:
+        print('edits: 0 row(s) loaded (no usable %s)' % os.path.basename(EDITS), file=sys.stderr)
+        return {}
+    _rows = _d.get('edits') if isinstance(_d, dict) else _d
+    if isinstance(_rows, dict):
+        _rows = [dict((_v or {}), slug=_k) for _k, _v in _rows.items()]
+    _out = {}
+    for _r in (_rows or []):
+        if not isinstance(_r, dict):
+            continue
+        _s = str(_r.get('slug') or '').strip()
+        if not _s:
+            print('edits: row without a slug ignored', file=sys.stderr)
+            continue
+        if not (_r.get('replace') or _r.get('append')):
+            print('edits: row without replace or append ignored: %s' % _s, file=sys.stderr)
+            continue
+        if _s in _out:
+            print('edits: duplicate slug, first row wins: %s' % _s, file=sys.stderr)
+            continue
+        _out[_s] = _r
+    print('edits: %d row(s) loaded' % len(_out), file=sys.stderr)
+    return _out
+
+
+def edits_map():
+    if not _EDITS_CACHE:
+        try:
+            _EDITS_CACHE.update(load_edits())
+        except Exception as _e:
+            print('edits: load failed %r' % (_e,), file=sys.stderr)
+        if not _EDITS_CACHE:
+            _EDITS_CACHE['__none__'] = None
+    return dict((k, v) for k, v in _EDITS_CACHE.items() if k != '__none__')
+
+
+def _edit_paras(v):
+    if isinstance(v, str):
+        return [x.strip() for x in v.replace('\r\n', '\n').split('\n\n') if x.strip()]
+    if isinstance(v, (list, tuple)):
+        return [str(x).strip() for x in v if str(x).strip()]
+    return []
+
+
+def apply_edits(rows):
+    """التعديل يغلب الأرشيف على نسخة القراءة. الأصل بيتحفظ في _edit_orig،
+    وsave_archive بيرجّعه قبل الكتابة — فالأرشيف يفضل زي ما هو."""
+    _ed = edits_map()
+    if not _ed:
+        return 0
+    _n = 0
+    for _r in (rows or []):
+        if not isinstance(_r, dict):
+            continue
+        _s = str(_r.get('slug') or '').strip()
+        _e = _ed.get(_s)
+        if not _e:
+            continue
+        _b0 = [str(x) for x in (_r.get('body') or [])]
+        _e0 = [str(x) for x in (_r.get('ed_body') or [])]
+        _rep = _edit_paras(_e.get('replace'))
+        _app = _edit_paras(_e.get('append'))
+        if _rep:
+            _b1, _e1 = list(_rep), list(_rep)
+        else:
+            _b1 = _b0 + [p for p in _app if p not in _b0]
+            _e1 = (_e0 + [p for p in _app if p not in _e0]) if _e0 else list(_b1)
+        if _b1 == _b0 and _e1 == _e0:
+            continue
+        if '_edit_orig' not in _r:
+            _r['_edit_orig'] = {'body': list(_b0), 'body_chars': _r.get('body_chars'),
+                                'ed_body': (list(_e0) if _e0 else None)}
+        _r['body'] = _b1[:60]
+        _r['body_chars'] = sum(len(x) for x in _r['body'])
+        _r['ed_body'] = _e1[:60]
+        _r['_edit_applied'] = str(_e.get('at') or '')
+        _n += 1
+        print('edit applied (%s): %s' % ('replace' if _rep else 'append', _s), file=sys.stderr)
+    return _n
+
+
+def _edit_strip(rec):
+    """قبل الكتابة في الأرشيف: نرجّع الأصل ونشيل أثر الطبقة."""
+    _o = rec.get('_edit_orig') if isinstance(rec, dict) else None
+    if not isinstance(_o, dict):
+        return rec
+    _c = dict(rec)
+    _c['body'] = list(_o.get('body') or [])
+    _c['body_chars'] = _o.get('body_chars') or 0
+    if _o.get('ed_body'):
+        _c['ed_body'] = list(_o['ed_body'])
+    else:
+        _c.pop('ed_body', None)
+    _c.pop('_edit_orig', None)
+    _c.pop('_edit_applied', None)
+    return _c
+
+
+def published_index_cached():
+    if not _PUBIDX_CACHE:
+        try:
+            _PUBIDX_CACHE.append(load_published_index())
+        except Exception:
+            _PUBIDX_CACHE.append(set())
+    return _PUBIDX_CACHE[0]
+
+
+def thin_body_chars(it):
+    _b = it.get('ed_body') or it.get('body') or []
+    return sum(len(str(x)) for x in _b)
+
+
+def thin_blocked(it, published=None):
+    """قاعدة الـ٤٠٠ حرف (main 27/12 16:55): خبر جديد بمتن أقل من ٤٠٠ حرف مينزلش.
+    المنشور قبل كده ما بيتشالش — القاعدة على النشر الجديد بس."""
+    if it.get('kind') == 'video':
+        return False
+    _pub = published if published is not None else published_index_cached()
+    if (it.get('slug') or '') in _pub:
+        return False
+    return thin_body_chars(it) < THIN_MIN_CHARS
+
 
 # الواجهة تتبع آخر تعيين لا آخر خبر (main 19/12 08:00): صف «front» الأحدث في
 # ملفات الإصدارات هو اللي يتصدّر، مش الخبر الأحدث وقتًا بين كل الصفوف الموسومة.
@@ -712,6 +856,42 @@ try:
         _sys.stderr.write('iso guard: %d date parse(s) normalized\n' % (_n_iso,))
     except Exception as _eiso:
         _sys.stderr.write('iso guard skipped: %r\n' % (_eiso,))
+
+    # ---- طبقة التعديلات وقاعدة الـ٤٠٠ على مصدر 17-build.py ----
+    _ED_PATCHES = [
+        ("    stories.update(live)\n    save_archive(stories)\n    return older",
+         "    try:\n        apply_edits(list(live.values()))\n    except Exception as _ee1:\n"
+         "        print('edits: live apply failed %r' % (_ee1,), file=sys.stderr)\n"
+         "    stories.update(live)\n    save_archive(stories)\n    return older",
+         'live rows'),
+        ("        if it.get('ed_body'):\n            return True\n        return False",
+         "        if it.get('ed_body'):\n            if thin_blocked(it):\n"
+         "                return False\n            return True\n        return False",
+         'has_page 400'),
+        ("            # \u0627\u0644\u0641\u064a\u062f\u064a\u0648 \u0627\u0633\u062a\u062b\u0646\u0627\u0621: \u0645\u0627\u062f\u0629 \u0645\u0646 \u0625\u0646\u062a\u0627\u062c \u0627\u0644\u0648\u0643\u0627\u0644\u0629\u060c \u0648\u0635\u0641\u062d\u062a\u0647\u0627 \u0645\u0634\u063a\u0651\u0644 \u0648\u0645\u0635\u062f\u0631\u0647\u0627 \u0642\u0646\u0627\u062a\u0646\u0627.\n            continue\n        # \u0645\u0648\u0627\u062f \u0645\u062a\u0639\u0644\u0642\u0629 \u0628\u0627\u0644\u0623\u0642\u0631\u0628 \u0632\u0645\u0646\u064a\u064b\u0627 (main 24/12 10:22)",
+         "            # \u0627\u0644\u0641\u064a\u062f\u064a\u0648 \u0627\u0633\u062a\u062b\u0646\u0627\u0621: \u0645\u0627\u062f\u0629 \u0645\u0646 \u0625\u0646\u062a\u0627\u062c \u0627\u0644\u0648\u0643\u0627\u0644\u0629\u060c \u0648\u0635\u0641\u062d\u062a\u0647\u0627 \u0645\u0634\u063a\u0651\u0644 \u0648\u0645\u0635\u062f\u0631\u0647\u0627 \u0642\u0646\u0627\u062a\u0646\u0627.\n            continue\n"
+         "        if not _tpl_stale and thin_blocked(it, PUBLISHED_SLUGS):\n"
+         "            if it.get('slug') not in THIN_BLOCKED:\n"
+         "                THIN_BLOCKED.append(it.get('slug'))\n"
+         "                print('page blocked (under %d chars): %s (%d)'\n"
+         "                      % (THIN_MIN_CHARS, it.get('slug'), thin_body_chars(it)), file=sys.stderr)\n"
+         "            continue\n"
+         "        # \u0645\u0648\u0627\u062f \u0645\u062a\u0639\u0644\u0642\u0629 \u0628\u0627\u0644\u0623\u0642\u0631\u0628 \u0632\u0645\u0646\u064a\u064b\u0627 (main 24/12 10:22)",
+         'page loop 400'),
+        ("    # \u0633\u0637\u0631 \u0627\u0644\u0625\u0633\u0642\u0627\u0637 (main 24/12 16:05): \u0627\u0644\u0631\u0642\u0645 \u0644\u0627\u0632\u0645 \u064a\u0628\u0627\u0646 \u0643\u0644 \u0628\u0646\u0627\u0621\u060c \u0645\u0634 \u064a\u062e\u062a\u0641\u064a.",
+         "    print('thin pages blocked (under %d chars): %d%s'\n"
+         "          % (THIN_MIN_CHARS, len(THIN_BLOCKED),\n"
+         "             (' [' + ', '.join(THIN_BLOCKED[:10]) + ']') if THIN_BLOCKED else ''),\n"
+         "          file=sys.stderr)\n"
+         "    # \u0633\u0637\u0631 \u0627\u0644\u0625\u0633\u0642\u0627\u0637 (main 24/12 16:05): \u0627\u0644\u0631\u0642\u0645 \u0644\u0627\u0632\u0645 \u064a\u0628\u0627\u0646 \u0643\u0644 \u0628\u0646\u0627\u0621\u060c \u0645\u0634 \u064a\u062e\u062a\u0641\u064a.",
+         'thin guard line'),
+    ]
+    for _o0, _n0, _tag0 in _ED_PATCHES:
+        if _o0 in _src:
+            _src = _src.replace(_o0, _n0, 1)
+            _sys.stderr.write('edits layer patch: %s applied\n' % _tag0)
+        else:
+            _sys.stderr.write('edits layer patch: ANCHOR MISSING (%s)\n' % _tag0)
     exec(compile(_src, '17-build.py', 'exec'))
 finally:
     import os as _os
