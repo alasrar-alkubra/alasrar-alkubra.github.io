@@ -981,8 +981,7 @@ try:
             _sys.stderr.write('wire patch: %s applied\n' % _t1)
         else:
             _sys.stderr.write('wire patch: ANCHOR MISSING (%s)\n' % _t1)
-    if __import__('os').environ.get('SKIP_17') != '1':
-        exec(compile(_src, '17-build.py', 'exec'))
+    exec(compile(_src, '17-build.py', 'exec'))
 finally:
     import os as _os
     # فهرس خرائط في مسار إضافي (main 18/12 20:44): جوجل مش قادر يجيب /sitemap.xml من
@@ -2126,71 +2125,3 @@ try:
 except Exception as _eh:
     _sh.stderr.write('hero photos: unmeasured (%r)\n' % (_eh,))
 
-# تمريرة الفريمات الأخيرة (main 28/12 07:40): على الشجرة اللي هتتكومت نفسها، مش على
-# اللي البناء فاكره. الصفحة اللي مالهاش فيجور: صورة المكتبة لو موجودة، وإلا فريم قسمها
-# وتحته «صورة تعبيرية». الحوادث/الوفيات ومالهاش صورة = تسيب زي ما هي.
-try:
-    import glob as _gF, re as _reF, os as _oF
-    try:
-        from gen import front as _FF
-        _SEC_FR = dict(_FF.SECTION_PHOTO)
-    except Exception:
-        _SEC_FR = {}
-    _DEATH = ('قتل', 'مقتل', 'جثة', 'جثث', 'جثمان', 'وفاة', 'وفيات', 'توفي',
-              'حريق', 'حرائق', 'غرق', 'انتحار', 'ضحايا')
-    _lib = _sec = _skip = _had = 0
-    _first = []
-    for _pg in sorted(_gF.glob(_oF.path.join('docs', 'news', '*', 'index.html'))):
-        try:
-            _h = open(_pg, encoding='utf-8').read()
-        except OSError:
-            continue
-        if 'class="pfig"' in _h:
-            _had += 1
-            continue
-        _slug = _oF.path.basename(_oF.path.dirname(_pg))
-        if _oF.path.exists(_oF.path.join('assets', 'news', _slug + '.jpg')):
-            _img = '/assets/news/' + _slug + '.jpg'
-            _lib += 1
-        else:
-            _ms = _reF.search(r'/section/([a-z]+)/', _h)
-            _secn = _ms.group(1) if _ms else ''
-            if not _secn or _secn == 'hawadeth':
-                _skip += 1
-                continue
-            _t0 = _reF.search(r'<title>([^<]*)', _h)
-            _head = _t0.group(1) if _t0 else ''
-            _mb = _reF.search(r'<div class="pbody">([\s\S]{0,400})', _h)
-            _bodytxt = _reF.sub(r'<[^>]+>', ' ', _mb.group(1)) if _mb else ''
-            _txt = (_head + ' ' + _bodytxt)[:400]
-            if any(_r in _txt for _r in _DEATH):
-                _skip += 1
-                continue
-            _names = list(_SEC_FR.get(_secn) or ())
-            if not _names:
-                _skip += 1
-                continue
-            _hv = 0
-            for _c in _slug:
-                _hv = (_hv * 131 + ord(_c)) % 1000003
-            _img = '/assets/fallback/' + _names[_hv % len(_names)]
-            _sec += 1
-        _fig = ('<figure class="pfig"><img src="%s" alt="صورة تعبيرية" width="728" height="410" '
-                'loading="eager" referrerpolicy="no-referrer">'
-                '<figcaption class="pfig-cap">صورة تعبيرية</figcaption></figure>' % _img)
-        _bi = _h.find('<div class="pbyline">')
-        if _bi < 0:
-            _skip += 1
-            continue
-        _h2 = _h[:_bi] + _fig + _h[_bi:]
-        try:
-            open(_pg, 'w', encoding='utf-8').write(_h2)
-        except OSError:
-            continue
-        if len(_first) < 3:
-            _first.append(_slug)
-    print('page frames: final pass gave %d page(s) a figure (%d library, %d section), %d left alone, '
-          '%d already had one%s' % (_lib + _sec, _lib, _sec, _skip, _had,
-                                    (' e.g. ' + ', '.join(_first)) if _first else ''), file=_sh.stderr)
-except Exception as _eF:
-    _sh.stderr.write('page frames: final pass failed %r\n' % (_eF,))
