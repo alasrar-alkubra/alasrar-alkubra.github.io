@@ -954,6 +954,7 @@ def _alias_map():
 
 _REDIR_DISK = None
 _ALIAS_ALL = None
+SLUG_RESCUE = {}
 
 
 def redirect_map_from_disk():
@@ -1267,7 +1268,20 @@ def merge_archive(items):
                 or _hl.get(_norm_headline(it['headline']))
                 or D.slug(it['headline'], _slug_suffix(it['headline'])))
         it['slug'] = slug
-        stamped = stored_dates.get(slug) or _publication_time(it)
+        # (main 28/12 22:36) الخبر الواحد بيبقى له سلَغ قديم وسلَغ حيّ. العنصر نفسه لازم
+        # ياخد السلَغ الحيّ، وإلا كل حاجة بتتكتب باسم السلَغ القديم (لينك الغلاف، الكارت،
+        # الصفحة) بتوصل لصفحة ريدايركت: الرئيسية كانت بتوصل كوبا على …19b5.
+        _old_slug = slug
+        try:
+            _live_it = _live_slug(slug)
+            if _live_it and _live_it != slug:
+                slug = _live_it
+                it['slug'] = _live_it
+                SLUG_RESCUE['items'] = int(SLUG_RESCUE.get('items') or 0) + 1
+        except Exception as _sle:
+            print('item slug alias failed: %r' % (_sle,), file=sys.stderr)
+        stamped = (stored_dates.get(slug) or stored_dates.get(_old_slug)
+                   or _publication_time(it))
         if stamped is None and it.get('edited'):
             # مادة لها صف تحريري بلا وقت نشر: وقتها = أول نشر لنا، وإلا وقت هذا البناء.
             # بدونها كانت تسقط من الرئيسية وهي منشورة (main 18/12 12:11).
@@ -1934,6 +1948,7 @@ def _merge_edition_parts(raw):
         _alm = all_slug_aliases()
         _al = {str(k): _live_slug(str(v), _alm) for k, v in (_alm or {}).items()
                if k and v and str(k) != str(v)}
+        SLUG_RESCUE['rows'] = len(_al)
         print('slug aliases: %d old slug(s) mapped to their live page (json %d + disk %d)'
               % (len(_al), len(_alias_map() or {}), len(redirect_map_from_disk() or {})),
               file=sys.stderr)
@@ -3794,6 +3809,25 @@ try:
             if _cu:
                 SOURCE_CREDIT_URLS[str(_slug).strip()] = _cu
     print('source photos: %d mapped' % len(SOURCE_PHOTOS), file=sys.stderr)
+    # (main 28/12 22:36) صورة الخبر مسجّلة باسم السلَغ القديم: تتسجّل كمان باسم السلَغ
+    # الحيّ، وإلا الصفحة اللي القارئ بيشوفها بتقع على فريم محايد والصورة موجودة على
+    # السلَغ الميت (كوبا ٢٨/١٢: …27ab «صورة تعبيرية» و…19b5 عليها صورة هافانا).
+    try:
+        _n_ph = 0
+        for _pk in list(SOURCE_PHOTOS.keys()):
+            _lk = _live_slug(_pk)
+            if not _lk or _lk == _pk:
+                continue
+            if _lk not in SOURCE_PHOTOS:
+                SOURCE_PHOTOS[_lk] = SOURCE_PHOTOS[_pk]
+                _n_ph += 1
+            if SOURCE_CREDITS.get(_pk) and not SOURCE_CREDITS.get(_lk):
+                SOURCE_CREDITS[_lk] = SOURCE_CREDITS[_pk]
+            if SOURCE_CREDIT_URLS.get(_pk) and not SOURCE_CREDIT_URLS.get(_lk):
+                SOURCE_CREDIT_URLS[_lk] = SOURCE_CREDIT_URLS[_pk]
+        SLUG_RESCUE['photos'] = _n_ph
+    except Exception as _phe:
+        print('source photo slug alias failed: %r' % (_phe,), file=sys.stderr)
     # ربط تلقائي (main 24/12 20:59): الحلقة الناقصة كانت إن الباكدج بتوصل ومحدش بيربطها
     # بالكارت. أي صورة في assets/news اسمها <slug>.<ext> بتربط بالـslug لو له كريدت في
     # content/photo-credits.json. الكريدت إلزامي: صورة بلا كريدت مش تتنشر، وبتتعدّ في
@@ -9000,6 +9034,12 @@ def main():
         if HW_STATS:
             print('hawadeth frames: ' + ', '.join('%s=%d' % (_k, HW_STATS[_k]) for _k in sorted(HW_STATS)),
                   file=sys.stderr)
+        # (main 28/12 22:37) كل مكان في البناء بيعتمد على السلَغ بيقول رقمه كل بناء:
+        # الصفوف والصور والعناصر اللي خريطة السلَغ أنقذتها. من غير الرقم ده، رابعة
+        # زي كوبا بتحصل من غير ما حد ياخد باله (main 26/12 20:05: الغياب مش معلومة).
+        print('slug alias rescue: rows %d photos %d items %d'
+              % (int(SLUG_RESCUE.get('rows') or 0), int(SLUG_RESCUE.get('photos') or 0),
+                 int(SLUG_RESCUE.get('items') or 0)), file=sys.stderr)
         _q = _run_queue_seconds()
         print('build duration: %.1fs (queue=%s wait=%.1fs feeds=%.1fs rest=%.1fs)' % (
             time.time() - _BUILD_T0, ('%.0fs' % _q) if _q is not None else 'unmeasured',
