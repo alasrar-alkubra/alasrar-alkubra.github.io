@@ -951,6 +951,84 @@ def _alias_map():
     return out
 
 
+
+_REDIR_DISK = None
+_ALIAS_ALL = None
+
+
+def redirect_map_from_disk():
+    """سلَغ صفحة ريدايركت على القرص → السلَغ الحيّ اللي بتشاور عليه.
+    الريدايركت بيتولّد من أكتر من مسار في البناء (الأرشيف، التطابق التلقائي،
+    slug-aliases). قراءة الصفحات اللي على القرص بتجمعهم كلهم في خريطة واحدة، فأي مسار
+    بيكتب ريدايركت بيوصل هنا تلقائيًا من غير ما نضيفه في مكان تاني."""
+    global _REDIR_DISK
+    if _REDIR_DISK is not None:
+        return _REDIR_DISK
+    _m = {}
+    try:
+        _d = os.path.join(DIST, 'news')
+        for _n in sorted(os.listdir(_d)):
+            try:
+                with open(os.path.join(_d, _n, 'index.html'), encoding='utf-8') as _fh:
+                    _head = _fh.read(900)
+            except OSError:
+                continue
+            if 'http-equiv="refresh"' not in _head:
+                continue
+            _mt = re.search(r'url=/news/([^/"\'>\s]+)/', _head)
+            if _mt and _mt.group(1) != _n:
+                _m[_n] = _mt.group(1)
+    except OSError as _exc:
+        print('redirect map from disk failed: %r' % (_exc,), file=sys.stderr)
+    _REDIR_DISK = _m
+    return _m
+
+
+def all_slug_aliases():
+    """خريطة سلَغ قديم → سلَغ حيّ من كل المصادر: slug-aliases.json، ريدايركت على
+    القرص، وslugs_seen في الأرشيف. مصدر واحد للريدايركت ونقل الصفوف مع بعض."""
+    global _ALIAS_ALL
+    if _ALIAS_ALL is not None:
+        return _ALIAS_ALL
+    _m = {}
+    try:
+        _m.update({str(k): str(v) for k, v in (_alias_map() or {}).items()
+                   if k and v and str(k) != str(v)})
+    except Exception as _exc:
+        print('slug aliases json failed: %r' % (_exc,), file=sys.stderr)
+    try:
+        _m.update(redirect_map_from_disk() or {})
+    except Exception as _exc:
+        print('slug aliases disk failed: %r' % (_exc,), file=sys.stderr)
+    try:
+        _seen = 0
+        for _sid, _rec in (load_archive() or {}).items():
+            _live = str((_rec or {}).get('slug') or '').strip()
+            if not _live:
+                continue
+            for _old in ((_rec or {}).get('slugs_seen') or []):
+                _old = str(_old or '').strip()
+                if _old and _old != _live and _old not in _m:
+                    _m[_old] = _live
+                    _seen += 1
+        if _seen:
+            print('slug aliases from the archive: %d' % _seen, file=sys.stderr)
+    except Exception as _exc:
+        print('slug aliases archive failed: %r' % (_exc,), file=sys.stderr)
+    _ALIAS_ALL = _m
+    return _m
+
+
+def _live_slug(slug, aliases=None):
+    """السلَغ الحيّ لسلَغ قديم، بفك السلاسل (قديم → قديم → حيّ)."""
+    _s = str(slug or '').strip()
+    _m = aliases if aliases is not None else all_slug_aliases()
+    _guard = 0
+    while _s and _m and _s in _m and _m[_s] and str(_m[_s]) != _s and _guard < 6:
+        _s = str(_m[_s]).strip()
+        _guard += 1
+    return _s
+
 def _load_unpublish():
     p = os.path.join(ROOT, 'content', 'unpublish.json')
     try:
@@ -1674,24 +1752,44 @@ ED_BODY_LATEST = {}
 ED_NO_AUTHORED = [0]
 
 
+def _ord_fp(row):
+    """بصمة نص الصف: آخر كسر تعادل، ومبنية على المحتوى نفسه مش على ترتيب الملفات،
+    فنفس الصفوف بتطلع نفس النتيجة في كل بناء مهما تغيّر ترتيب القراءة."""
+    import hashlib
+    try:
+        _s = json.dumps({'h': (row or {}).get('headline') or '',
+                         'b': (row or {}).get('body') or []},
+                        ensure_ascii=False, sort_keys=True)
+    except Exception:
+        _s = str(row)
+    return hashlib.sha1(_s.encode('utf-8')).hexdigest()[:12]
+
+
 def _ord_key(row, gen):
     """ترتيب الطبعة = وقت الكتابة (authored_at) لو موجود، وإلا وقت الملف.
     العرض يفضل updated_at. (main 27/12 08:47): الترتيب بترتيب الكتابة، واللي القارئ
-    بيشوفه حقل تاني — لو خلطت الاتنين، تصحيح صادق بوقت أقدم بيخسر قدام غلط بوقت أحدث."""
-    _a = str((row or {}).get('authored_at') or '').strip()
+    بيشوفه حقل تاني — لو خلطت الاتنين، تصحيح صادق بوقت أقدم بيخسر قدام غلط بوقت أحدث.
+
+    (main 28/12 22:27) صفّين بنفس authored_at كانوا بيرجعوا نفس المفتاح، فالمكسب يبقى
+    عشوائي. المفتاح بقى tuple بأربع درجات، بيتقارن عنصر عنصر:
+      ١) authored_at — القاعدة القديمة زي ما هي، لسه الأول.
+      ٢) updated_at — كسر التعادل: الأحدث وقتًا يكسب.
+      ٣) وقت الجزء اللي فيه الصف — الجزء اللي اتكتب بعد التاني هو الأحدث.
+      ٤) بصمة نص الصف — ترتيب ثابت مكتوب، مش «اللي يجي الأول».
+    ومش بناخد max للوقتين جوه الصف: الحقل يفضل يعني حاجة واحدة (main 28/12 22:27)."""
+    _r = row or {}
+    _a = str(_r.get('authored_at') or '').strip()
+    _u = str(_r.get('updated_at') or '').strip()
+    _g = str(gen or '')
     if _a:
-        # (main 28/12 22:14) صفّين بنفس authored_at: تحديث بنفس وقت الكتابة ووقت
-        # تحديث أحدث كان بيخسر قدام الصف القديم، فالصفحة تفضل بنصّها القديم.
-        # الترتيب لسه authored_at الأول، وupdated_at كسر التعادل بس.
-        return _a + '|' + str((row or {}).get('updated_at') or '')
+        return (_a, _u, _g, _ord_fp(_r))
     # (main 27/12 09:01) ممنوع نخلط وقت كتابة حقيقي مع وقت ملف مصطنع: الاتنين بيتقارنوا
     # كإنهم واحد، فالقديم بيكسب. لو مفيش authored_at نرجع لـupdated_at (وقت مكتوب في
     # الملف)، ووقت الملف آخر حل خالص.
-    _u = str((row or {}).get('updated_at') or '').strip()
     if _u:
-        return _u
+        return (_u, '', _g, _ord_fp(_r))
     ED_NO_AUTHORED[0] = int(ED_NO_AUTHORED[0]) + 1
-    return str(gen or '')
+    return (_g, '', '', _ord_fp(_r))
 
 
 SECTION_SLOTS = set(SEC_SLUG.values()) | {'akhbar'}
@@ -1756,7 +1854,9 @@ def _merge_edition_parts(raw):
         for _eL in (_pdL.get('entries') or _pdL.get('rows') or []):
             if not isinstance(_eL, dict):
                 continue
-            _sL = str(_eL.get('slug') or '').strip()
+            # (main 28/12 22:30) المفتاح بالسلَغ الحيّ: صف مكتوب على سلَغ قديم لازم
+            # يتنافس على نفس الصفحة اللي القارئ بيشوفها، مش على صفحة ريدايركت.
+            _sL = _live_slug(str(_eL.get('slug') or '').strip())
             if not _sL or not (_eL.get('body') or []):
                 continue
             _ordL = _ord_key(_eL, _gL)
@@ -1825,6 +1925,20 @@ def _merge_edition_parts(raw):
     except Exception:
         _al = {}
     _al = {str(k): str(v) for k, v in (_al or {}).items() if k and v and str(k) != str(v)}
+    # (main 28/12 22:30) الخبر الواحد بيبقى له سلَغ قديم وسلَغ حيّ، والريدايركت بيتولّد
+    # من أكتر من مسار (slug-aliases.json، الأرشيف، التطابق التلقائي). نقل الصفوف كان
+    # بيقرا slug-aliases.json بس، فتحديث بيتكتب على سلَغ قديم ما كانش بيوصل للصفحة
+    # الحيّة (كوبا ٢٨/١٢: التحديث على …19b5 والصفحة اللي القارئ بيشوفها …27ab).
+    # الخريطة الموحّدة بتقرا من نفس المصادر اللي الريدايركت بيتولّد منها.
+    try:
+        _alm = all_slug_aliases()
+        _al = {str(k): _live_slug(str(v), _alm) for k, v in (_alm or {}).items()
+               if k and v and str(k) != str(v)}
+        print('slug aliases: %d old slug(s) mapped to their live page (json %d + disk %d)'
+              % (len(_al), len(_alias_map() or {}), len(redirect_map_from_disk() or {})),
+              file=sys.stderr)
+    except Exception as _swe:
+        print('slug aliases failed: %r' % (_swe,), file=sys.stderr)
 
     def _remap(rows):
         out = []
@@ -1938,6 +2052,14 @@ def _merge_edition_parts(raw):
     for _sB, (_gB, _rowB, _genB) in (ED_BODY_LATEST or {}).items():
         _curB = next((_eB for _eB in base.values() if str(_eB.get('slug') or '').strip() == _sB), None)
         _hasB = os.path.exists(os.path.join(DIST, 'news', _sB, 'index.html'))
+        if _hasB:
+            # (main 28/12 22:30) صفحة ريدايركت مش صفحة خبر: ممنوع نرجّعها بالصف ده.
+            try:
+                with open(os.path.join(DIST, 'news', _sB, 'index.html'), encoding='utf-8') as _fhB:
+                    if 'http-equiv="refresh"' in _fhB.read(800):
+                        _hasB = False
+            except OSError:
+                pass
         if _curB is None:
             if not _hasB:
                 continue
@@ -5308,7 +5430,18 @@ def _modified_at(slug):
 
 def _iso_later(a, b):
     """True لو a أحدث من b. مقارنة تاريخ حقيقية مش نصية (المناطق الزمنية بتختلف)،
-    ولو الاتنين مش قابلين للقراءة نرجع للمقارنة النصية بدل ما نرمي استثناء."""
+    ولو الاتنين مش قابلين للقراءة نرجع للمقارنة النصية بدل ما نرمي استثناء.
+    (main 28/12 22:27) مفاتيح الطبعة بقت tuple (authored_at, updated_at, وقت الجزء,
+    بصمة): بنقارنها عنصر عنصر، وأول عنصر يفرّق هو اللي يحكم."""
+    if isinstance(a, tuple) or isinstance(b, tuple):
+        _at = a if isinstance(a, tuple) else (a,)
+        _bt = b if isinstance(b, tuple) else (b,)
+        for _x, _y in zip(_at, _bt):
+            if _iso_later(_x, _y):
+                return True
+            if _iso_later(_y, _x):
+                return False
+        return len(_at) > len(_bt)
     try:
         _a = datetime.datetime.fromisoformat(str(a).replace('Z', '+00:00'))
         _b = datetime.datetime.fromisoformat(str(b).replace('Z', '+00:00'))
@@ -5336,7 +5469,12 @@ def _pub_mod(it):
     try:
         _lat = (ED_BODY_LATEST or {}).get(it['slug'])
         if _lat:
-            _row_g = str(_lat[0] or '')
+            # (main 28/12 22:27) مفتاح الصف بقى tuple (authored_at, updated_at, وقت
+            # الجزء, بصمة) — وقت النشر بياخد أول عنصر، وهو نفس اللي كان بيرجع قبل كده.
+            _k0 = _lat[0]
+            if isinstance(_k0, tuple):
+                _k0 = _k0[0] if _k0 else ''
+            _row_g = str(_k0 or '')
     except Exception:
         _row_g = ''
     _pub = _src or _row_g or first_seen_cached(it['slug']) or _edition_published(it['slug'])
@@ -8543,10 +8681,20 @@ def main():
                 _tmap[_s5] = _h5
         _cut = NOW - datetime.timedelta(hours=48)
         _ns = []
+        _NS_STUB = [0]
         for _p5, _d5, _c5, _pr5 in urls:
             if not _p5.startswith('/news/'):
                 continue
             _s6 = _p5[len('/news/'):].strip('/')
+            # (main 28/12 22:30) صفحة ريدايركت (noindex) مالهاش لازمة في news-sitemap:
+            # جوجل بياخدها خبر فاضي. الصفحة نفسها ما تتغيّرش، بتتشال من الخريطة بس.
+            try:
+                with open(os.path.join(DIST, 'news', _s6, 'index.html'), encoding='utf-8') as _fh6:
+                    if 'http-equiv="refresh"' in _fh6.read(800):
+                        _NS_STUB[0] = int(_NS_STUB[0]) + 1
+                        continue
+            except OSError:
+                pass
             _h6 = _tmap.get(_s6)
             if not _h6:
                 continue
@@ -8560,6 +8708,7 @@ def main():
             _ns.append((_dd5, _p5, _h6))
         _ns.sort(key=lambda x: x[0], reverse=True)
         _ns = _ns[:1000]
+        print('sitemap: news redirect stubs excluded: %d' % _NS_STUB[0], file=sys.stderr)
 
         def _xesc(v):
             return (str(v).replace('&', '&amp;').replace('<', '&lt;')
