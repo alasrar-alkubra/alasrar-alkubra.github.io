@@ -25,6 +25,7 @@ def _load_cap():
 
 
 SEAL = '/assets/lib/neutral.jpg'
+_FB_ANY = re.compile(r'/assets/fallback/([A-Za-z0-9._\-]+)')
 _FB_REF = re.compile(r'/assets/fallback/([A-Za-z0-9._\-]+\.(?:jpe?g|png|webp))')
 
 _EG_WORDS = ('eg-', 'egypt', 'cairo', 'alexandria', 'giza', 'nile')
@@ -1045,6 +1046,80 @@ def frame_alt_pass(root):
     return n
 
 
+def _repair_one(fbase, name, pool):
+    """أقرب ملف موجود لنفس الفريم: شيل بادئة neutral-، زوّد .jpg، وبعدها فريم القسم."""
+    stem, ext = os.path.splitext(name)
+    cands = []
+    if not ext:
+        cands.append(name + '.jpg')
+    s = stem if ext else name
+    for _i in range(3):
+        if not s.startswith('neutral-'):
+            break
+        s = s[len('neutral-'):]
+        cands.append(s + '.jpg')
+        cands.append('neutral-' + s + '.jpg')
+    for c in cands:
+        if os.path.exists(os.path.join(fbase, c)):
+            return '/assets/fallback/' + c
+    if pool:
+        return pool[0]
+    return '/assets/lib/neutral.jpg'
+
+
+def repair_dead_refs(root):
+    """مسار /assets/fallback/ ميت على صفحة منشورة = لينك مكسور (main 28/12 08:13).
+
+    البوابة بتوقف النشر على المسار الميت وده صح، لكن الصفحة نفسها لازم تتصلّح:
+    الملف الحقيقي من نفس الاسم (شيل بادئة neutral- مرة أو مرتين، أو زوّد .jpg)،
+    وإلا فريم قسم الصفحة، وإلا الختم. البوابة تفضل زي ما هي.
+    """
+    root = os.path.abspath(root)
+    fbase = os.path.join(root, 'assets', 'fallback')
+    try:
+        tbl = _frame_table(root)
+    except Exception:
+        tbl = {}
+    seen = {}
+    pages = 0
+    refs = 0
+    for base, _d, files in os.walk(root):
+        for fn in files:
+            if not fn.endswith('.html'):
+                continue
+            p = os.path.join(base, fn)
+            try:
+                t = open(p, encoding='utf-8').read()
+            except OSError:
+                continue
+            # (main 28/12 08:15) المسار الميت مش بس اللي بامتداد صورة: فيه صفحات
+            # بتشاور على neutral-<name> من غير .jpg، والملف الحقيقي موجود بامتداده.
+            dead = sorted(n for n in set(_FB_ANY.findall(t))
+                          if not os.path.exists(os.path.join(fbase, n)))
+            if not dead:
+                continue
+            _m = re.search(r'class="pmore pmore--sec" href="/section/([a-z]+)/"', t)
+            sec = _m.group(1) if _m else ''
+            pool = [x for x in (_fb_resolve(root, f) for f in (tbl.get(sec) or [])) if x]
+            t2 = t
+            for n in dead:
+                repl = _repair_one(fbase, n, pool)
+                seen[n] = repl
+                t2 = t2.replace('/assets/fallback/' + n, repl)
+                refs += 1
+            if t2 != t:
+                try:
+                    open(p, 'w', encoding='utf-8').write(t2)
+                    pages += 1
+                except OSError:
+                    pass
+    sys.stderr.write('dead frame paths repaired: %d ref(s) on %d page(s), %d distinct name(s)\n'
+                     % (refs, pages, len(seen)))
+    for n in list(seen)[:8]:
+        sys.stderr.write('dead frame path: %s -> %s\n' % (n, seen[n]))
+    return refs
+
+
 def frame_path_guard(root):
     """مفيش بناء ينجح وفيه صورة مكسورة (main 26/12 14:45): أي مسار /assets/fallback/
     في docs مش موجود على القرص = فشل بكود ٤."""
@@ -1192,6 +1267,12 @@ def main(root):
         frame_alt_pass(root)
     except Exception as exc:  # pragma: no cover
         sys.stderr.write('frame alt pass failed: %r\n' % (exc,))
+    # مسارات ميتة على صفحات قديمة (main 28/12 08:13): تتصلّح قبل البوابة، والبوابة
+    # تفضل زي ما هي — مايتعدّاش بناء فيه صورة مكسورة.
+    try:
+        repair_dead_refs(root)
+    except Exception as exc:  # pragma: no cover
+        sys.stderr.write('dead frame path repair failed: %r\n' % (exc,))
     # البوابة الأخيرة: صورة مكسورة = بناء فاشل، مهما كان السبب (main 26/12 14:45)
     _gp = frame_path_guard(root)
     if _gp:
