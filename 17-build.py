@@ -4034,6 +4034,57 @@ except Exception:
 
 
 
+# فريم صفحة الخبر (main 28/12 06:00): قاعدة 23/12 19:48 (مفيش فريم في صفحة الخبر)
+# اتغيّرت بقرار من main. السبب: الحذف كان بيحمي من فريم بيدّعي إنه صورة الحدث، لكنه
+# ساب ٢٦٪ من الصفحات بمكان صورة فاضي. المسموح: فريم **قسم الخبر نفسه** ومكتوب تحته
+# «صورة تعبيرية»، والختم آخر ملاذ لو الجدول فاضي. الممنوع: فريم من قسم تاني، وفريم
+# على خبر فيه قتلى أو وفيات أو حريق أو غرق — والشك يروح ناحية مفيش فريم.
+FRAME_DEATH_ROOTS = ('قتل', 'مقتل', 'جثة', 'جثث', 'جثمان', 'وفاة', 'وفيات', 'توفي', 'حريق', 'حرائق', 'غرق', 'انتحار', 'ضحايا')
+FRAME_STATS = {'frame': 0, 'seal': 0, 'excluded': 0}
+
+
+def _story_is_death(it):
+    """خبر فيه موت أو حريق أو غرق: ممنوع عليه فريم قسم.
+
+    (main 28/12 06:05) الفحص على العنوان + أول ٢٠٠ حرف من المتن — مش على المتن كله.
+    قراءة المتن كانت بتستثني أخبار مالهاش علاقة (اكتشاف كوكبين اتستثنى عشان «غرق»
+    في المتن)، وده فحص بيقرا حاجة غير اللي بيحكم عليها. قسم الحوادث مستثنى بالكامل،
+    وأي جذر في العنوان بيكفي للاستثناء."""
+    _head = str(it.get('headline') or '') + ' ' + str(it.get('standfirst') or '')
+    _b = it.get('ed_body') or it.get('body') or []
+    if isinstance(_b, str):
+        _b = [_b]
+    _body = ' '.join(str(x) for x in _b)[:200]
+    if str(it.get('section') or '') == 'hawadeth':
+        return True
+    if any(_r in _head for _r in FRAME_DEATH_ROOTS):
+        return True
+    return any(_r in _body for _r in FRAME_DEATH_ROOTS)
+
+
+def section_frame_for(it):
+    """فريم من جدول قسم الخبر، أو الختم لو الجدول فاضي. None = مفيش فريم (حوادث/وفيات)."""
+    try:
+        if _story_is_death(it):
+            FRAME_STATS['excluded'] += 1
+            return None
+        from gen import front as _F
+        _sec = str(it.get('section') or '')
+        _names = list(_F.SECTION_PHOTO.get(_sec) or ())
+        if not _names:
+            FRAME_STATS['seal'] += 1
+            return '/assets/lib/neutral.jpg'
+        _slug = str(it.get('slug') or '')
+        _h = 0
+        for _ch in _slug:
+            _h = (_h * 131 + ord(_ch)) % 1000003
+        FRAME_STATS['frame'] += 1
+        return '/assets/fallback/' + _names[_h % len(_names)]
+    except Exception as _ex:
+        print('section frame failed %s: %r' % (it.get('slug'), _ex), file=sys.stderr)
+        return None
+
+
 def explain_for(it):
     """رسم توضيحي لهذا الخبر إن وُجدت. لا تُسأل إلا بعد أن يقول المطابق: بطاقة.
     غياب الملف يعني بطاقة اليوم، لا خطأ في البناء."""
@@ -7201,6 +7252,12 @@ def main():
             if _ex:
                 it['page_image'] = _ex
                 it['img_caption'] = it.get('img_caption') or 'رسم توضيحي'
+            else:
+                _fr0 = section_frame_for(it)
+                if _fr0:
+                    it['page_image'] = _fr0
+                    it['img_caption'] = 'صورة تعبيرية'
+                    it['img_illustrative'] = True
         if it['kind'] == 'video':
             img, og_w, og_h = ('https://i.ytimg.com/vi/%s/hqdefault.jpg' % it['video_id']), 480, 360
         elif ((it.get('slug') or '') in PHOTO_RIGHTS
@@ -8581,6 +8638,8 @@ def main():
         print('wire-recent publish skipped: %r' % (_wrx,), file=sys.stderr)
     if EMPTY_BODY:
         print('EMPTY BODY REFUSED (%d): %s' % (len(EMPTY_BODY), ', '.join(EMPTY_BODY)), file=sys.stderr)
+    print('page frames: %d page(s) took their section frame, %d excluded (crime/death), %d seal (no section table)'
+          % (FRAME_STATS['frame'], FRAME_STATS['excluded'], FRAME_STATS['seal']), file=sys.stderr)
     # بصمة صغيرة تقرأها الصفحة كل دقيقة: تغيّر البناء يعرف من هنا، لا من تحميل الحالة كلها
     write('wire-version.json', json.dumps({'built_at': iso(NOW), 'hash': digest,
                                            'items': len(items),
