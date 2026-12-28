@@ -758,7 +758,7 @@ photo re-pick: /assets/fallback/sport-stadium-2.jpg -> /assets/fallback/city-tra
 assign: /assets/fallback/neutral-world-globe.jpg on /news/alshywn-ymdd-slahyat-mraqba-alatsalat-alajnpya-hty-2027/
 assign: /assets/fallback/neutral-world-map-ar.jpg on /news/takaytshy-tltqy-tramb-ala-hamsh-qma-mjmwaa-alashryn-wtshrh-s-19e8/
 assign: /assets/fallback/neutral-edu-pencils.jpg on /news/talymat-ltlamydh-awla-wtanya-abtdaey-qbl-alamthanat-qlm-azrq-12f6/
-no photo: added /assets/fallback/city-traffic.jpg to /news/tjdyd-hbs-mdyr-wnazr-brj-almraqba-bmhta-alayat-bthma-altsbb-4402/
+photo re-pick: /assets/fallback/belgrade-city.jpg -> /assets/fallback/city-traffic.jpg on /news/tjdyd-hbs-mdyr-wnazr-brj-almraqba-bmhta-alayat-bthma-altsbb-4402/
 assign: /assets/fallback/neutral-world-globe.jpg on /news/rym-bsywna-tnaqsh-tarykh-abw-alabas-almrsa-fa-lqa-thqafa-baw-3599/
 assign: /assets/fallback/neutral-world-un-geneva.jpg on /news/msewla-alsyasa-alkharjya-balathad-alawrwby-tatzm-zyara-asrae-d602/
 assign: /assets/fallback/neutral-world-city-skyline-eu.jpg on /news/alfnana-nwr-alghndwr-atmna-altmthyl-ma-ahmd-hlmy-wahmd-az-wa-cd3f/
@@ -1020,6 +1020,7 @@ photo re-pick: /assets/fallback/belgrade-city.jpg -> /assets/fallback/weather-se
 photo re-pick: /assets/fallback/belgrade-city.jpg -> /assets/fallback/infra-bridge-2.jpg on /news/alsawdya-tdyn-hjwm-ast-hdf-Sla-jnaza-fy-aqlym-bbakstan/
 assign: /assets/fallback/neutral-health-ambulance.jpg on /news/jnayat-alaskndrya-tqdy-bhbs-syad-aama-bthma-aatdaeh-ala-abnt-0ec2/
 assign: /assets/fallback/neutral-eg-cairo-street.jpg on /news/bad-tkhfyd-ras-almal-bnsba-47-6-albwrsa-tqr-astmrar-altaaml-601c/
+photo re-pick: /assets/fallback/belgrade-city.jpg -> /assets/fallback/dam-reservoir.jpg on /news/msabyn-fy-atlaq-nar-dakhl-mabd-llsykh-bkalyfwrnya-0659/
 assign: /assets/fallback/neutral-sport-ball-grass.jpg on /news/byramydz-yfth-abwab-almlab-latfal-mossa-ahlam-astbl-antr-fy-6c77/
 photo re-pick: /assets/fallback/sport-stadium-2.jpg -> /assets/fallback/infra-bridge-2.jpg on /news/aDrar-tlwth-alhwa-ala-almnah-waljhaz-altnfsy/
 assign: /assets/fallback/neutral-world-port-cranes.jpg on /news/altdkhm-alhndy-ytjawz-alntaq-almsthdf-llshhr-althany-wyazz-m-107b/
