@@ -66,7 +66,7 @@ jobs:
     # مجموعة واحدة لكل من يكتب على main: البناء هنا، وedswap، وinstall-files، والمرآة.
     # التصفيح على مستوى الـjob مش الـworkflow، عشان الجدولة ما تتلغاش لما الطابور يمتلئ.
     concurrency:
-      group: publish-${{ github.ref }}
+      group: publish
       cancel-in-progress: false
     runs-on: ubuntu-latest
     # Bound a wedged build: a sweep that hangs on a feed must not sit on the
@@ -503,6 +503,14 @@ jobs:
       - name: Copy the cache headers into the build output
         run: |
           if [ -f _headers ]; then cp _headers docs/_headers; fi
+      # قاعدة الكريدت (main 28/12 13:48): أي صورة في صفحة منشورة مطابقة بالبايت لفريم
+      # في assets/fallback كابشنها «صورة تعبيرية» بس — صفر كريدت ناشر. الخطوة دي في
+      # الآخر بعد كل تمريرات الصور، لأن النداء اللي جوه build.py بيشتغل قبل
+      # final_frames/seal_cap اللي بيرجّعوا الكابشن.
+      - name: Neutral frames carry no publisher credit
+        run: |
+          set -o pipefail
+          python3 tools/neutral_credit.py . 2>&1 | tee -a /tmp/build.out
       - name: Keep the built site in the repo
         shell: bash
         run: |
