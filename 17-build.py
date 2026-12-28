@@ -6409,17 +6409,14 @@ def main():
                  and (i.get('slug') or '') not in FRONT_HIDE
                  and _item_age_h(i) is not None and _item_age_h(i) <= HERO_WINDOW_H]
     if _hero_all:
-        # (main 28/12 10:26) الرئيسي لازم صورة الخبر نفسه: صاحب صورة المصدر بيتقدّم
-        # على الأحدث اللي مالوش صورة. مفيش صورة مصدر في المجموع كله = الرئيسي بلا صورة.
-        _lead = sorted(_hero_all, key=lambda i: (0 if _src_photo_ok(i) else 1,
-                                                _front_tier(i),
-                                                _item_age_h(i), 0 if _real_photo(i) else 1))[0]
+        # (main 28/12 10:36) صورة الخبر الرئيسي بتيجي من مكتب الصور وهو اللي بيحطها،
+        # فما بنغيّرش الرئيسي عشان نلاقي صورة: الترتيب زي ما هو.
+        _lead = sorted(_hero_all, key=lambda i: (_item_age_h(i), 0 if _real_photo(i) else 1))[0]
         print('hero pool: %d desk-written inside %dh, lead age %.1fh, photo=%s'
               % (len(_hero_all), HERO_WINDOW_H, _item_age_h(_lead), bool(_real_photo(_lead))),
               file=sys.stderr)
     else:
-        _lead = (sorted(_lead_pool, key=lambda i: (0 if _src_photo_ok(i) else 1,) + _front_key(i))[0]
-                 if _lead_pool else _newest)
+        _lead = sorted(_lead_pool, key=_front_key)[0] if _lead_pool else _newest
         print('hero pool: none inside %dh, fell back to %d readable row(s)'
               % (HERO_WINDOW_H, len(_lead_pool)), file=sys.stderr)
     # الرئيسي بياخد الترتيب بالأهمية، ولو بلا صورة مصدر يبقى هيرو نصّي.
@@ -6544,9 +6541,7 @@ def main():
                         if (_x.get('slug') or '') == _cslug), None)
             _ca = _item_age_h(_ci) if _ci is not None else None
             if _ci is not None and _ca is not None and _ca <= HERO_WINDOW_H:
-                # (main 28/12 10:26) الثبات مايحميش رئيسي بلا صورة مصدر: ده اللي كان
-                # بيخلّي جلوب الفريم يفضل على الواجهة ساعات.
-                if _front_tier(_ci) <= _front_tier(_lead) and _src_photo_ok(_ci):
+                if _front_tier(_ci) <= _front_tier(_lead):
                     _lead = _ci
                     print('front stable: kept %s (tier %d, held %.1fh)'
                           % (_cslug, _front_tier(_ci), _ch), file=sys.stderr)
