@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""تمريرة الفريمات الأخيرة — خطوة بعد حارس البدائل وقبل كوميت الدوكس (main 28/12 08:00).
+
+الترتيب اللي البناء بقى يمشي عليه: build → ban_old_fallbacks → **final_frames** → commit.
+الحارس بيرمي أي فيجور مصدره /assets/fallback/ على صفحة خبر، فتمريرة جوه build.py كانت
+بتتكتب وتتمسح بعدها بدقايق. هنا بقت بعد الحارس، فالناتج هو اللي بيتنشر.
+
+الترتيب لكل صفحة خبر:
+  1) صورة الخبر نفسها (assets/news/<slug>.jpg) لو الصفحة مالهاش فيجور.
+  2) فريم القسم من جدول gen/front.SECTION_PHOTO لو الصفحة مالهاش صورة.
+  3) الختم (assets/lib/neutral.jpg) اللي على الصفحة يتبدل بفريم قسمها لو القسم مش حوادث.
+الحوادث/الوفيات من غير صورة بتسيب زي ما هي (main 06:05: البحث في العنوان وأول ٢٠٠ حرف بس).
+
+العدّاد بيعدّ اللي اتكتب فعلًا: بعد الكتابة الملف بيتقرا تاني والفيجور لازم يكون جواه
+(main 08:00: عدّاد بيكدب أسوأ من مفيش عدّاد).
+"""
+import glob
+import os
+import re
+import sys
+
+ROOT = sys.argv[1] if len(sys.argv) > 1 else 'docs'
+
+try:
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from gen import front as _F
+    SECTION_PHOTO = dict(getattr(_F, 'SECTION_PHOTO', {}) or {})
+except Exception as _exc:  # pragma: no cover
+    SECTION_PHOTO = {}
+    sys.stderr.write('frames pass: no section table (%r)\n' % (_exc,))
+
+SEAL = '/assets/lib/neutral.jpg'
+DEATH = ('قتل', 'مقتل', 'جثة', 'جثث', 'جثمان', 'وفاة', 'وفيات', 'توفي',
+         'حريق', 'حرائق', 'غرق', 'انتحار', 'ضحايا')
+FIG = re.compile(r'<figure class="pfig"[\s\S]*?</figure>')
+IMG = re.compile(r'<img\b[^>]*src="([^"]+)"')
+CAP = re.compile(r'<figcaption[^>]*>([\s\S]*?)</figcaption>')
+SEC_OWN = re.compile(r'class="pmore pmore--sec" href="/section/([a-z]+)/"')
+SEC_ANY = re.compile(r'/section/([a-z]+)/')
+H1 = re.compile(r'<h1[^>]*>([\s\S]{0,300}?)</h1>')
+BODY = re.compile(r'<div class="pbody">([\s\S]{0,400})')
+
+
+def _text(s):
+    return re.sub(r'<[^>]+>', ' ', s or '')
+
+
+def _section(html):
+    m = SEC_OWN.search(html)
+    if m:
+        return m.group(1)
+    m = SEC_ANY.search(html)
+    return m.group(1) if m else ''
+
+
+def _frame_for(slug, sec):
+    names = list(SECTION_PHOTO.get(sec) or ())
+    if not names:
+        return ''
+    h = 0
+    for ch in slug:
+        h = (h * 131 + ord(ch)) % 1000003
+    return '/assets/fallback/' + names[h % len(names)]
+
+
+def _is_death(html):
+    m = H1.search(html)
+    head = _text(m.group(1)) if m else ''
+    m2 = BODY.search(html)
+    body = _text(m2.group(1)) if m2 else ''
+    txt = (head + ' ' + body)[:400]
+    return any(w in txt for w in DEATH)
+
+
+def _figure(src):
+    return ('<figure class="pfig"><img src="%s" alt="صورة تعبيرية" width="728" height="410" '
+            'loading="eager" referrerpolicy="no-referrer">'
+            '<figcaption class="pfig-cap">صورة تعبيرية</figcaption></figure>' % src)
+
+
+def main():
+    n_lib = n_sec = n_seal = n_skip = n_had = n_anchor = n_fail = 0
+    first = []
+    for pg in sorted(glob.glob(os.path.join(ROOT, 'news', '*', 'index.html'))):
+        try:
+            html = open(pg, encoding='utf-8').read()
+        except OSError:
+            continue
+        slug = os.path.basename(os.path.dirname(pg))
+        sec = _section(html)
+        fig = FIG.search(html)
+        src = ''
+        if fig:
+            m = IMG.search(fig.group(0))
+            src = m.group(1) if m else ''
+        # (٣) الختم يتبدل بفريم القسم — بس لو مفيش صورة خبر حقيقية على الصفحة
+        if fig and src == SEAL and sec and sec != 'hawadeth' and not _is_death(html):
+            new_src = _frame_for(slug, sec)
+            if new_src:
+                html = html[:fig.start()] + fig.group(0).replace(SEAL, new_src, 1) + html[fig.end():]
+                if _write(pg, html):
+                    n_seal += 1
+                    if len(first) < 3:
+                        first.append(slug)
+                else:
+                    n_fail += 1
+            else:
+                n_skip += 1
+            continue
+        if fig:
+            n_had += 1
+            continue
+        # (١) صورة الخبر نفسها
+        own = os.path.join('assets', 'news', slug + '.jpg')
+        if os.path.exists(own):
+            new_src = '/assets/news/' + slug + '.jpg'
+            kind = 'lib'
+        else:
+            # (٢) فريم القسم
+            if not sec or sec == 'hawadeth' or _is_death(html):
+                n_skip += 1
+                continue
+            new_src = _frame_for(slug, sec)
+            if not new_src:
+                n_skip += 1
+                continue
+            kind = 'sec'
+        anchor = html.find('<div class="pbyline">')
+        if anchor < 0:
+            m = H1.search(html)
+            anchor = m.end() if m else -1
+        if anchor < 0:
+            n_anchor += 1
+            continue
+        new_html = html[:anchor] + _figure(new_src) + html[anchor:]
+        if not _write(pg, new_html):
+            n_fail += 1
+            continue
+        if kind == 'lib':
+            n_lib += 1
+        else:
+            n_sec += 1
+        if len(first) < 3:
+            first.append(slug)
+    total = n_lib + n_sec + n_seal
+    sys.stderr.write(
+        'frames pass: %d page(s) written (%d story photo, %d section frame, %d seal swapped '
+        'to a section frame), %d left alone, %d already had one, %d no anchor, %d write failed%s\n'
+        % (total, n_lib, n_sec, n_seal, n_skip, n_had, n_anchor, n_fail,
+           (' e.g. ' + ', '.join(first)) if first else ''))
+
+
+def _write(path, html):
+    try:
+        open(path, 'w', encoding='utf-8').write(html)
+    except OSError:
+        return False
+    try:
+        back = open(path, encoding='utf-8').read()
+    except OSError:
+        return False
+    return 'class="pfig"' in back and len(back) > len(html) - 2
+
+
+if __name__ == '__main__':
+    main()

@@ -516,7 +516,11 @@ def clean(html, sec, sets, default, union, caps=(CAP_TIGHT, CAP_WIDE), st=None, 
                 _fig = _fig.replace(_fimg.group(1), _pool[_ix], 1)
         # الصفحة اللي اختارت تايبوجرافي خلصت قرارها (main 23/12 19:38): مفيش فريم
         # احتياطي عليها، مش فريم محايد مع هيدر تايبوجرافي.
-        if re.search(r'<img\b[^>]*src="/assets/fallback/', _fig):
+        # (main 28/12 08:00) الفريم اللي جواه «صورة تعبيرية» مابيدّعيش إنه صورة الخبر،
+        # فالقاعدة دي مابقالهاش موضوع عليه: الفيجور بيعدّي. اللي لسه بيتشال هو فيجور
+        # /assets/fallback/ من غير الكابشن ده.
+        if (re.search(r'<img\b[^>]*src="/assets/fallback/', _fig)
+                and 'صورة تعبيرية' not in _fig):
             _fig = ''
         res = res.replace('\x01PFIG\x01', _fig, 1)
     return res
