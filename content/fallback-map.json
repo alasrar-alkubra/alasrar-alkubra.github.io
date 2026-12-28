@@ -1,256 +1,273 @@
 {
- "note": "جدول فريمات الأقسام (main 23/12 13:55): فريم من نفس القسم، سقف ٣ في اليوم، ومفيش فريم مدينة أجنبية على خبر مصري محلي. الفريمات المتقاعدة: havana, taiz, aden-port-yemen, supreme-court-us, weather-sea, dam-reservoir, infra-road-2, infra-bridge-2.",
- "max_per_day": 3,
- "retired_frames": [
-  "havana",
-  "taiz",
-  "aden-port-yemen",
-  "supreme-court-us",
-  "weather-sea",
-  "dam-reservoir",
-  "infra-road-2",
-  "infra-bridge-2"
+ "note": "خريطة فريمات الأقسام — نسخة ٢٨ ديسمبر ٢٧:٠٤. اتشال منها كل مرجع لملف مش موجود على الموقع (٨٥ اسم)، واتشال قسم حوادث بقرار المالك، واتضاف ١٦٥ فريم من مكتبة الديسك. max_per_day:3 اتلغي.",
+ "repeat_rule": {
+  "across_days": "allowed",
+  "forbidden": "twice on the same day on the homepage or on cards of the same section",
+  "set_by": "owner 2026-12-28 13:02"
+ },
+ "no_frames_sections": [
+  "حوادث"
  ],
  "sections": {
   "رياضة": {
    "frames": [
-    "sport-pitch-empty",
-    "sport-indoor-hall",
-    "sport-ball-grass",
     "neutral-sport-pitch-aerial",
     "neutral-sport-stadium-empty",
     "neutral-sport-football-grass",
     "neutral-sport-tennis-court",
-    "neutral-sport-running-track"
+    "neutral-sport-running-track",
+    "neutral-sport-athletics-track-curve",
+    "neutral-sport-athletics-track-lanes",
+    "neutral-sport-athletics-track-numbers",
+    "neutral-sport-ball-grass",
+    "neutral-sport-basketball-ball-floor",
+    "neutral-sport-basketball-court-parquet",
+    "neutral-sport-boxing-punching-bags",
+    "neutral-sport-boxing-ring-bags",
+    "neutral-sport-boxing-ring-gym",
+    "neutral-sport-corner-flag",
+    "neutral-sport-football-goal-artificial-pitch",
+    "neutral-sport-football-goal-night",
+    "neutral-sport-football-goal-pitch",
+    "neutral-sport-goal-net",
+    "neutral-sport-pitch-empty",
+    "neutral-sport-pool-lanes",
+    "neutral-sport-stadium-seats-blue",
+    "neutral-sport-stadium-seats-yellow",
+    "neutral-sport-stands-above",
+    "neutral-sport-swim-pool",
+    "neutral-sport-swimming-pool-lanes",
+    "neutral-sport-swimming-starting-block",
+    "neutral-sport-tennis-courts-nets",
+    "neutral-sport-tennis-net-evening"
    ]
   },
   "تعليم": {
    "frames": [
-    "edu-classroom",
-    "edu-textbooks",
-    "edu-pencils",
-    "edu-chair",
     "neutral-education-empty-classroom",
     "neutral-education-desks-rows",
-    "neutral-education-blank-board"
+    "neutral-education-blank-board",
+    "neutral-edu-chair-1200x675",
+    "neutral-edu-classroom-1200x675",
+    "neutral-edu-lab-1200x675",
+    "neutral-edu-pencils-1200x675",
+    "neutral-edu-textbooks-1200x675",
+    "neutral-edu-university-1200x675",
+    "neutral-education-classroom",
+    "neutral-education-classroom-board",
+    "neutral-education-library-books",
+    "neutral-edu-lecture-hall",
+    "neutral-edu-school-exterior",
+    "neutral-edu-lab-bench"
    ]
   },
   "فن": {
    "frames": [
-    "art-curtain",
-    "art-cinema",
-    "art-paper-pencil",
     "neutral-art-theatre-stage",
     "neutral-art-stage-curtain",
     "neutral-art-cinema-seats",
     "neutral-art-guitar",
-    "neutral-art-materials"
+    "neutral-art-materials",
+    "neutral-art-books-1200x675",
+    "neutral-art-cinema-1200x675",
+    "neutral-art-curtain-1200x675",
+    "neutral-art-gallery-1200x675",
+    "neutral-art-gallery-frames",
+    "neutral-art-gallery-ornate",
+    "neutral-art-instruments-1200x675",
+    "neutral-art-museum-1200x675",
+    "neutral-art-palette",
+    "neutral-art-paper-pencil-1200x675",
+    "neutral-art-sculpture-1200x675",
+    "neutral-art-stage-1200x675",
+    "neutral-art-theater-hall",
+    "neutral-art-white-room"
    ]
   },
   "صحة": {
    "frames": [
-    "health-hospital-exterior",
-    "health-lab-bench",
-    "health-stethoscope",
-    "health-pills-blister",
     "neutral-health-hospital-bed",
     "neutral-health-surgical-tray",
     "neutral-health-stethoscope",
-    "health-stethoscope-white",
-    "health-stethoscope-yellow",
-    "health-microscope-lens",
-    "health-lab-tubes-blue",
-    "health-lab-tubes-white",
-    "health-instruments-tray",
-    "health-lab-instruments",
-    "health-clinic-specula-tray",
-    "health-bed-rail",
-    "health-masks-blue-grid",
-    "health-masks-stack",
-    "health-corridor-empty",
-    "health-bandage-rolls",
-    "health-crutches",
-    "health-cotton-swabs",
-    "health-cotton-swabs-linen",
-    "health-surgical-instruments",
-    "health-instruments-white",
-    "health-gloves-blue",
-    "health-ambulance"
+    "neutral-health-bandage-rolls",
+    "neutral-health-bed-rail",
+    "neutral-health-clinic-specula-tray",
+    "neutral-health-corridor",
+    "neutral-health-corridor-empty",
+    "neutral-health-cotton-swabs",
+    "neutral-health-cotton-swabs-linen",
+    "neutral-health-crutches",
+    "neutral-health-gloves-blue",
+    "neutral-health-hospital-corridor",
+    "neutral-health-instruments-tray",
+    "neutral-health-instruments-white",
+    "neutral-health-lab-instruments",
+    "neutral-health-lab-tubes",
+    "neutral-health-lab-tubes-blue",
+    "neutral-health-lab-tubes-white",
+    "neutral-health-masks-blue-grid",
+    "neutral-health-masks-stack",
+    "neutral-health-microscope",
+    "neutral-health-microscope-lens",
+    "neutral-health-pharmacy-shelves",
+    "neutral-health-pills-blister",
+    "neutral-health-stethoscope-white",
+    "neutral-health-stethoscope-yellow",
+    "neutral-health-surgical-instruments",
+    "neutral-health-ward",
+    "neutral-health-xray-room"
    ]
-  },
-  "حوادث": {
-   "frames": [
-    "police-car-egypt",
-    "police-car-egypt-2",
-    "ambulance-egypt",
-    "hospital-emergency",
-    "hospital-corridor",
-    "egypt-elevated-highway",
-    "city-traffic",
-    "eg-nile-bridge",
-    "eg-court-high-court",
-    "egypt-institutional-facade",
-    "factory-egypt",
-    "factory-machine",
-    "news-fire-building-night",
-    "news-fire-window-smoke",
-    "eg-cairo-street",
-    "eg-alexandria-street",
-    "health-ambulance",
-    "eg-government-building"
-   ],
-   "type_frames": {
-    "fire": [
-     "news-fire-building-night",
-     "news-fire-window-smoke"
-    ],
-    "court": [
-     "eg-court-high-court",
-     "eg-government-building",
-     "egypt-institutional-facade"
-    ],
-    "roads": [
-     "egypt-elevated-highway",
-     "city-traffic",
-     "eg-nile-bridge",
-     "egypt-rail-metro-city"
-    ],
-    "work": [
-     "factory-egypt",
-     "factory-machine",
-     "econ-factory-plant",
-     "egypt-dense-blocks-street"
-    ],
-    "injury": [
-     "ambulance-egypt",
-     "health-ambulance",
-     "hospital-emergency",
-     "hospital-corridor",
-     "hospital-egypt",
-     "hospital-egypt-2"
-    ],
-    "police": [
-     "police-car-egypt",
-     "police-car-egypt-2",
-     "eg-cairo-street",
-     "eg-alexandria-street"
-    ]
-   },
-   "type_patterns": {
-    "fire": "حريق|النيران|الحماية المدنية|اشتعال",
-    "court": "محكمة|جنايات|النيابة|حبس|جلسة|قضية|حكم|استئناف|الإحالة|المحاكمة|المؤبد|السجن|المفتي",
-    "roads": "تصادم|دهس|انقلاب|حادث طريق|سيارة ملاكي|ميكروباص|أتوبيس|دراجة|موتوسيكل|الطريق الدائري|اصطدام|طريق",
-    "work": "مصنع|ورشة|انهيار|سقوط جدار|سقالة|مكبس|عقار|بناية",
-    "injury": "مصرع|وفاة|جثة|إصابة|مصاب|طعن|طلق ناري|غرق|مسموم|اعتداء|تحرش|مشاجرة|ضرب|تعدى|بلطجة",
-    "police": "سرقة|سرق|تشكيل عصابي|استيلاء|نصب|اختلاس|مسروقات|مخدرات|حشيش|هيروين|أسلحة|سلاح|ذخيرة|ترويج|ضبط|مخالفات|حملة|حملات|متهم"
-   },
-   "note": "فريم الحادث بيتختار من مجموعة نوعه (type_frames) بنمط نوعه (type_patterns). البناء والحارس بيقروا نفس الملف — مصدر واحد للحقيقة (main 26/12 13:56)."
   },
   "اقتصاد": {
    "frames": [
-    "econ-stock-board",
-    "econ-factory-plant",
     "neutral-economy-stocks-screen",
     "neutral-economy-factory-empty",
     "neutral-economy-factory-line",
-    "economy-wheat-ears",
-    "economy-wheat-sheaf",
-    "economy-wheat-field",
-    "economy-construction-cranes",
-    "economy-wind-turbines",
-    "economy-packaging-machine",
-    "economy-plant-pipes",
-    "economy-pumpjack",
-    "economy-warehouse-racking",
-    "economy-solar-panels",
-    "economy-coins",
-    "economy-grain-silos-corn",
-    "economy-silo-grassland",
-    "economy-tractor-field",
-    "economy-textile-spools",
-    "economy-grain-silos-wheat",
-    "economy-canning-line",
-    "economy-can-filling",
-    "economy-onions-crate",
-    "economy-market-produce",
-    "econ-numbers-screen"
+    "neutral-economy-atm",
+    "neutral-economy-can-filling",
+    "neutral-economy-canning-line",
+    "neutral-economy-coins",
+    "neutral-economy-construction-cranes",
+    "neutral-economy-desk-documents",
+    "neutral-economy-grain-silos",
+    "neutral-economy-grain-silos-corn",
+    "neutral-economy-grain-silos-wheat",
+    "neutral-economy-handshake",
+    "neutral-economy-market-produce",
+    "neutral-economy-office-facade",
+    "neutral-economy-onions-crate",
+    "neutral-economy-packaging-machine",
+    "neutral-economy-plant-pipes",
+    "neutral-economy-pumpjack",
+    "neutral-economy-silo-grassland",
+    "neutral-economy-solar-panels",
+    "neutral-economy-supermarket-shelves",
+    "neutral-economy-textile-spools",
+    "neutral-economy-tractor-field",
+    "neutral-economy-warehouse-racking",
+    "neutral-economy-wheat-ears",
+    "neutral-economy-wheat-field",
+    "neutral-economy-wheat-sheaf",
+    "neutral-economy-wind-turbines",
+    "neutral-economy-workstation",
+    "neutral-economy-workshop-lathe",
+    "neutral-economy-markets-chart",
+    "neutral-economy-bank-hall",
+    "neutral-economy-port-ship"
    ]
   },
   "مصر": {
    "frames": [
-    "eg-cairo-square",
-    "eg-cairo-rooftops",
-    "eg-metro-clock",
-    "eg-cairo-street",
-    "eg-alexandria-street",
-    "eg-government-building"
+    "neutral-eg-court-high-court",
+    "neutral-eg-politics-flag",
+    "neutral-egypt-alexandria-street-cars",
+    "neutral-egypt-cairo-nile-panorama",
+    "neutral-egypt-date-cluster",
+    "neutral-egypt-date-palms-sky",
+    "neutral-egypt-dense-apartments",
+    "neutral-egypt-dense-blocks-street",
+    "neutral-egypt-desert-dunes",
+    "neutral-egypt-dunes-camel-horizon",
+    "neutral-egypt-elevated-highway",
+    "neutral-egypt-historic-facade-palm",
+    "neutral-egypt-institutional-facade",
+    "neutral-egypt-irrigation-canal-farmland",
+    "neutral-egypt-narrow-alley",
+    "neutral-egypt-nile-felucca-sunset",
+    "neutral-egypt-nile-village-boats",
+    "neutral-egypt-palm-canopy",
+    "neutral-egypt-palm-plantation",
+    "neutral-egypt-palm-rows",
+    "neutral-egypt-rail-metro-city",
+    "neutral-egypt-rippled-sand",
+    "neutral-egypt-sahara-dunes",
+    "neutral-egypt-sand-ridge",
+    "neutral-egypt-silos",
+    "neutral-egypt-silos-palm-dusk",
+    "neutral-egypt-suez-tugs"
    ]
   },
   "سياسة": {
    "frames": [
-    "world-government-night",
     "neutral-politics-parliament-empty",
     "neutral-politics-desk-papers",
     "neutral-politics-ballot-box",
     "neutral-politics-gov-building",
     "neutral-politics-conference-room",
     "neutral-eg-politics-flag",
-    "world-parliament-dome",
-    "world-globe",
-    "eg-government-building"
+    "neutral-politics-parliament-hall",
+    "neutral-politics-press-podium"
    ]
   },
   "عالمي": {
    "frames": [
-    "world-map-ar",
-    "world-flags-row",
-    "world-city-skyline-eu",
     "neutral-world-airport",
     "neutral-world-earth-space",
-    "world-globe",
-    "world-parliament-dome"
+    "neutral-world-airport-apron",
+    "neutral-world-european-facade-detail",
+    "neutral-world-european-old-town-street",
+    "neutral-world-hongkong-harbour",
+    "neutral-world-map",
+    "neutral-world-osaka-skyline",
+    "neutral-world-rail-freight-yard",
+    "neutral-world-singapore-skyline",
+    "neutral-world-tbilisi-city-panorama",
+    "neutral-world-wheat-harvest-aerial",
+    "neutral-world-wind-farm-field",
+    "neutral-world-wind-farm-hills"
    ]
   },
   "عربي": {
    "frames": [
-    "arab-amman",
-    "arab-riyadh-skyline",
-    "arab-doha-skyline",
-    "arab-beirut-street"
+    "neutral-arab-amman-dense-hillside",
+    "neutral-arab-amman-residential-blocks",
+    "neutral-arab-amman-street-dusk",
+    "neutral-arab-casablanca-rooftops",
+    "neutral-arab-dubai-creek-old-town",
+    "neutral-arab-dubai-villas-aerial",
+    "neutral-arab-muscat-modern-facade",
+    "neutral-arab-riyadh-skyline",
+    "neutral-arab-tunis-market-alley"
    ]
   },
   "تكنولوجيا": {
    "frames": [
-    "world-airport-terminal",
     "neutral-tech-laptop-desk",
     "neutral-tech-laptop-office",
     "neutral-tech-server-room",
     "neutral-tech-server-rack",
     "neutral-tech-network-panel",
-    "tech-laptop-dark-desk"
+    "neutral-tech-code-screen",
+    "neutral-tech-laptop-dark-desk"
    ]
   },
   "أحدث الأخبار": {
    "frames": [
-    "world-globe",
-    "eg-cairo-street",
-    "econ-numbers-screen"
+    "neutral-news-court-empty-hall",
+    "neutral-news-fire-building-night",
+    "neutral-news-fire-window-smoke"
    ]
   },
   "سيارات": {
    "frames": [
     "neutral-cars-highway-aerial",
     "neutral-cars-tire-tread",
-    "cars-highway-junction"
+    "neutral-cars-dashboard",
+    "neutral-cars-engine-bay",
+    "neutral-cars-highway-junction",
+    "neutral-cars-storage-yard",
+    "neutral-cars-showroom"
    ]
   },
   "تاريخ وجغرافيا": {
    "frames": [
     "neutral-history-egypt-temple-edfu",
     "neutral-history-egypt-temple-karnak",
-    "history-ruins-columns-bw",
-    "history-ruins-columns-desert",
-    "history-old-books-bw"
+    "neutral-history-manuscript",
+    "neutral-history-museum-hall",
+    "neutral-history-old-books-bw",
+    "neutral-history-ruins-columns-bw",
+    "neutral-history-ruins-columns-desert"
    ]
   }
  }
