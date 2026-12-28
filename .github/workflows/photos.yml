@@ -163,9 +163,11 @@ jobs:
           git commit -m 'photos: source photos for new stories'
           # main 27/12 15:22 (فشل #139): تعارض في ملف حالة = ادمجه آليًا، تعارض في كود = وقّف.
           _STATEFILES='^content/(photo-queue-seen|photo-url-index|photo-approvals|photo-eye-queue|photo-hashes|source-photos|photo-sources|priority-slugs|page-first-seen)\.json$'
-          for attempt in 1 2 3; do
+          # (main 28/12 10:42) نفس سباق الدفع اللي وقّف refresh في 08:25Z: كوميتات
+          # بتنزل على main وقت التشغيل بتخلي الـpush يترفض. خمس محاولات بفاصل قصير.
+          for attempt in 1 2 3 4 5; do
             if git push origin HEAD:main; then echo 'photos pushed'; exit 0; fi
-            if (( attempt == 3 )); then echo 'photo push failed three times'; exit 1; fi
+            if (( attempt == 5 )); then echo 'photo push failed five times'; exit 1; fi
             sleep 5
             if ! git pull --rebase --autostash origin main; then
               _conf=$(git diff --name-only --diff-filter=U || true)
