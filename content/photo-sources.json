@@ -18211,6 +18211,76 @@
    "credit": "الصورة: الشرق الأوسط",
    "from": "jsonld",
    "match": "caption"
+  },
+  "mshrwa-qanwn-balnwab-lzyada-tawydat-nza-almlkya-fwq-alqyma-a-132d": {
+   "page": "https://www.cairo24.com/2555517",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/197/5/800x450o/893.webp",
+   "alt": "مجلس النواب",
+   "fetched": "2026-12-28",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "almthf-almsry-alkbyr-yhtfy-baalm-almsryat-alyabany-sakwjy-yw-af5f": {
+   "page": "https://www.elbalad.news/7235028",
+   "image": "https://media.elbalad.news/2026/12/large/674255947712202612280437523752.jpg",
+   "alt": "الدكتور ساكوجي يوشيمورا عالم المصريات الياباني",
+   "fetched": "2026-12-28",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "sha-alnwab-atfaq-faksyra-yhdd-alyat-rqaba-ala-almnha-wykhda-e082": {
+   "page": "https://www.elbalad.news/7235019",
+   "image": "https://media.elbalad.news/2026/12/large/839173872928202612280432223222.jpg",
+   "alt": "",
+   "fetched": "2026-12-28",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "og",
+   "match": "alt/title"
+  },
+  "kamafynja-yftth-mdrsa-wakadymya-lkra-alqdm-fy-anjwla-0ccd": {
+   "page": "https://www.elbalad.news/7235016",
+   "image": "https://media.elbalad.news/2026/12/large/845908238988202612280429422942.jpg",
+   "alt": "كامافينجا",
+   "fetched": "2026-12-28",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "tadyl-hkm-almthm-bqtl-rjl-aamal-fy-altjma-alkhams-mn-almobd-d91c": {
+   "page": "https://m2.youm7.com/story/2026/12/28/%D8%A7%D9%84%D8%B3%D8%AC%D9%86-7-%D8%B3%D9%86%D9%88%D8%A7%D8%AA-%D8%A8%D8%AF%D9%84%D8%A7-%D9%85%D9%86-%D8%A7%D9%84%D9%85%D8%A4%D8%A8%D8%AF-%D9%84%D9%84%D9%85%D8%AA%D9%87%D9%85-%D8%A8%D9%82%D8%AA%D9%84-%D8%B1%D8%AC%D9%84-%D8%A3%D8%B9%D9%85%D8%A7%D9%84/7671897",
+   "image": "https://img.youm7.com/xlarge/20250728031705175.jpg",
+   "alt": "",
+   "fetched": "2026-12-28",
+   "resolution": "550x289",
+   "credit": "الصورة: اليوم السابع",
+   "from": "og",
+   "match": "alt/title"
+  },
+  "fy-hta-tanya-mhmd-fraj-ywajh-rmdan-2027-basra-mn-khmsa-ashqa-3552": {
+   "page": "https://www.cairo24.com/2555467",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/199/8/800x450o/786.webp",
+   "alt": "محمد علي رزق - أحمد",
+   "fetched": "2026-12-28",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "majls-alamn-yaqd-jlsa-tarya-bshan-altsayd-ala-alhdwd-alswdanya-alathywbya-2f7c": {
+   "page": "https://www.skynewsarabia.com/middle-east/1914079",
+   "image": "https://www.skynewsarabia.com/images/v1/2026/12/28/1914078/1200/630/1-1914078.jpg",
+   "alt": "",
+   "fetched": "2026-12-28",
+   "resolution": "1200x630",
+   "credit": "الصورة: سكاي نيوز عربية",
+   "from": "og",
+   "match": "alt/title"
   }
  }
 }
