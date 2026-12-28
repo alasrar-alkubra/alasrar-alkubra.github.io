@@ -797,7 +797,9 @@ def build_items():
                 twin['sources'].append(it['source_url'])
             continue
         it['_w'] = words
-        it['slug'] = D.slug(it['headline'], it['id'][-4:].lower())
+        # (main 28/12 11:07) السلَغ الجديد lowercase دايمًا. الصفحات القديمة اللي سلَغها
+        # فيه حروف كابيتال بتفضل زي ما هي — كسر لينك منشور أسوأ من حرف كبير.
+        it['slug'] = D.slug(it['headline'], it['id'][-4:].lower()).lower()
         out.append(it)
     for it in out:
         it.pop('_w', None)
