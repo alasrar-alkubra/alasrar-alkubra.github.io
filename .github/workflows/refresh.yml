@@ -610,12 +610,12 @@ jobs:
               fh.write('\n'.join(_notes) + '\n')
           print('build notes: %d line(s)' % len(_notes))
           PYBUILDLOG
-          git add -- docs content/published-index.json content/page-first-seen.json content/fallback-usage.json content/modified.json content/source-urls-auto.json content/build-log.tsv content/build-notes.txt content/payloads content/archive
+          git add -- docs content/published-index.json content/page-first-seen.json content/page-status.json content/fallback-usage.json content/modified.json content/source-urls-auto.json content/build-log.tsv content/build-notes.txt content/payloads content/archive
           if git diff --cached --quiet -- docs; then
             echo 'docs unchanged'
             exit 0
           fi
-          if ! git commit -m 'docs: keep the built site in the repo' -- docs content/published-index.json content/page-first-seen.json content/fallback-usage.json content/modified.json content/source-urls-auto.json content/build-log.tsv content/build-notes.txt content/payloads content/archive; then
+          if ! git commit -m 'docs: keep the built site in the repo' -- docs content/published-index.json content/page-first-seen.json content/page-status.json content/fallback-usage.json content/modified.json content/source-urls-auto.json content/build-log.tsv content/build-notes.txt content/payloads content/archive; then
             record_failure 'docs commit failed' 'see the step log' || true
             exit 1
           fi
