@@ -8330,11 +8330,15 @@ def main():
                 _d3 = datetime.datetime.fromisoformat(_fs)
         except ValueError:
             _d3 = None
+        # (main 28/12 18:20) ملف الصفحة بيتكتب من جديد في كل بناء، فـmtime بتاعه
+        # = وقت البناء. كان آخر ملاذ هنا، وده اللي كان بيخلي صفحات ١٥-١٨ ديسمبر
+        # تعلن نفسها جديدة في خريطة الأخبار كل بناء. الترتيب: أول ظهور → وقت الطبعة،
+        # ومفيش mtime خالص. مفيش تاريخ = مفيش lastmod.
         if _d3 is None:
             try:
-                _d3 = datetime.datetime.fromtimestamp(os.path.getmtime(_f2), D.TZ)
-            except OSError:
-                _d3 = _newest_all
+                _d3 = _parse_publication_time(_edition_published(_d2))
+            except Exception:
+                _d3 = None
         urls.append((_p2, _d3, 'daily', '0.6'))
         _sm_paths.add(_p2)
         _added += 1
