@@ -238,13 +238,6 @@ jobs:
       - name: Pillow for the logo check
         continue-on-error: true
         run: python3 -m pip install --quiet --disable-pip-version-check pillow || echo 'pillow install failed; the logo check will log SKIPPED'
-      # بوابة الخريطة (main 28/12 13:07): مرجع في content/fallback-map.json مالوش
-      # ملف على الديسك = البناء يبان فاشل، مش يتخطى. كانت ٨٥ مرجع بيضربوا ٤٠٤ من
-      # غير ما حد ياخد باله، والفحص هنا على المصدر (assets/fallback) مش على docs.
-      - name: Frame map gate (every map ref has a file on disk)
-        run: |
-          set -o pipefail
-          python3 tools/map_gate.py 2>&1 | tee -a /tmp/build.out
       - name: Build the wire from live sources
         timeout-minutes: 15
         # main 24/12 18:28: من غير التوكن، قراءة تشغيلنا من الـAPI بترجع صفر، فسطر
@@ -507,6 +500,13 @@ jobs:
       # في assets/fallback كابشنها «صورة تعبيرية» بس — صفر كريدت ناشر. الخطوة دي في
       # الآخر بعد كل تمريرات الصور، لأن النداء اللي جوه build.py بيشتغل قبل
       # final_frames/seal_cap اللي بيرجّعوا الكابشن.
+      # بوابة الخريطة (main 28/12 13:07، نقلت 14:23): لازم تشتغل بعد خطوة البناء،
+      # لأن خطوة البناء بتعمل `tee /tmp/build.out` من غير -a فبتمسح أي سطر قبلها.
+      # كانت في الأول، وسطرها كان بيتمسح وبيوصل build-notes من غيره.
+      - name: Frame map gate (every map ref has a file on disk)
+        run: |
+          set -o pipefail
+          python3 tools/map_gate.py 2>&1 | tee -a /tmp/build.out
       - name: Neutral frames carry no publisher credit
         run: |
           set -o pipefail
