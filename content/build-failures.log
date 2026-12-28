@@ -1,86 +1,3 @@
-fallback guard: 0 page(s) with an Egyptian frame on a non-Egyptian story (6 swapped to the seal: the section table had no non-EG frame)
-fallback guard: seal instead of an Egyptian frame: 2-8-mlywn-talb-ydrswn-albrmja-wzyr-altalym-ybhth-ma-wzyra-ya-7ac2(misr), alsysy-ysl-ala-mqr-anaqad-qma-mjmwaa-alashryn-bmyamy-2b83(misr), msr-tdyn-asthdaf-alqwat-alammya-wtjdd-rfdha-llaatdaat-alasra-e6a5(misr), reys-mkhabrat-msr-wsdam-hftr-yshddan-ala-twhyd-mossat-lybya-27c2(misr), alqaem-baamal-alsfyr-alamryky-athywbya-mtalba-btnfydh-tahdat-6a98(misr), alqaem-baamal-alsfyr-alamryky-fy-alqahra-khta-tramb-llslam-f-b796(misr)
-front dup dedupe: 1 library photo(s) swapped for another from the same section
-front dup dedupe: 0 library photo(s) swapped for another from the same section
-front photos: 29 source, 10 section, 2 typographic
-fallback guard: 1 page(s) cleaned
-fallback guard: 0 element(s) failed and were left as-is
-credit guard: 3405 page(s) with outlet credit (count only, nothing changed)
-fallback guard: 20 frames replaced from outside the section table / 0 cards set to the seal
-fallback guard: 3407 pages section-matched / 3 on default set / 0 mismatched
-fallback guard: 0 page(s) with an Egyptian frame on a non-Egyptian story (0 swapped to the seal: the section table had no non-EG frame)
-front dup dedupe: 0 library photo(s) swapped for another from the same section
-frames pass: 74 page(s) written (50 story photo, 17 section frame, 7 seal swapped to a section frame), 131 left alone, 3252 already had one, 4 no anchor, 0 write failed e.g. 166-rhla-tyran-alghrdqa-tsjl-aala-madlat-alwswl-khlal-alasbw-6405, 2-8-mlywn-talb-ydrswn-albrmja-wzyr-altalym-ybhth-ma-wzyra-ya-7ac2, 395-rhla-khlal-72-saaa-shahd-kyf-astadt-alghrdqa-lastqbal-mw-f4e9
-own-section frames: 31 frame(s) swapped on 15 page(s), 0 made typographic, 0 legacy frame(s) examined
-seal cap: 98 page(s) scanned, 1 trimmed, 0 still over the cap
-seal naming: 11 alt(s) named, 9 caption(s) renamed, 1 home card(s) made text-only
-image dedupe: 97 page(s) scanned, 72 fixed, 153 repeated image(s) replaced
-frame files: 871 missing src(s) on 524 page(s)
-wrong-photos: 9 image(s) dropped on 17 page(s) · card frames: 10 from the section, 0 the seal
-image credits: 6 credit line(s) added
-alt digits: 3459 alt(s) fixed
-frame final pass: 3412 page(s) scanned, 6012 card(s) fixed
-frame type/credit: 13508 card(s) scanned, 1103 credit fixed, 168 re-typed, 0 still wrong
-frame alt pass: 412 page(s) fixed
-frame path guard: 3601 page(s) scanned, 2 missing frame file(s)
-frame path guard: MISSING neutral-hospital-emergency.jpg (first page /home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/docs/news/alsjn-almshdd-5-snwat-lmthm-balandmam-ljmaaa-arhabya-fy-alta-6448/index.html)
-frame path guard: MISSING neutral-police-car-egypt.jpg (first page /home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/docs/news/dbt-saeq-baljyza-adar-sfha-ltrwyj-alaqaqyr-almkhdra-abr-mwaq-53d5/index.html)
-frame path guard: FAILED - a card would show a broken image
-seal as fallback: 62 of 3365 (1.8%)
-library frame: 1011 of 3365 (30.0%)
-library frame diversity: 95 distinct, top frame used 66 times (6.5% of library pages)
-mounir swap: 0 page(s) had the two images, 0 card(s) swapped to Hammamet, 0 credit line(s) fixed, 0 page(s) written
---- end of build log ---
-2026-12-28T08:33:56Z | run 52256393665 | docs push failed twice | To https://github.com/alasrar-alkubra/alasrar-alkubra.github.io  ! [rejected]        HEAD -> main (fetch first) error: failed to push some refs to 'https://github.com/alasrar-alkubra/alasrar-alkubra.github.io' hint: Updates were rejected because the remote contains work that you do not hint: have lo
-2026-12-28T09:08:15Z | run 52261998240 | event workflow_dispatch | sha 18446faa8e9bf66bb87a4124bb9ab977c4af30f4 | log captured below
---- last 80 lines of the build log ---
-page frames: 773 page(s) took their section frame, 287 excluded (crime/death), 68 seal (no section table)
-photos: 3 auto-wired by slug, 14 with no matching slug
-hawadeth frames: court=584, fire=178, injury=434, police=758, roads=461, unknown=136, work=82
-build duration: 168.3s (queue=87s wait=0.4s feeds=3.9s rest=164.0s)
-ed slug not live: 0 of 2391 slug(s) from 1204 ed file(s) in the last 24h
-update body not shown: 1 page(s) whose newest edition text is not in the page
-update body not shown: tdafd-qbla-hfl-fy-yaondy-wastqbal-almstshfa-11-jthma-9b01 (ed-20261227-1530.json, missing text: وقع تدافع ليل السبت في العاصمة الكاميرون)
-update body not shown: 1 of 80 page(s) checked (1.2%)
-update body not shown: tdafd-qbla-hfl-fy-yaondy-wastqbal-almstshfa-11-jthma-9b01 (ed-20261227-1530.json, missing text: وقع تدافع ليل السبت في العاصمة الكاميرون)
-desk update not shown: 0 of 23 update(s) from the last 48h
-update not shown: 1 page(s) older than their updated_at
-update not shown: stc-alsawdya-tsthwz-ala-96-mn-amnya-alardnya-b575-mlywn-dwlar-27-dysmb-2026-b4n6 (ed-20261227-0850.json, file 2026-12-27T08:48+02:00 vs page 2026-12-27T08:46+02:00)
-update not applied: 0 stale desk update(s)
-photo dup across sections: 118 page(s) (37 image(s))
-goatcounter: 30 path(s) in cache, 1 with views, top [('ybda-ttbyqh-alywm-alreys-alsysy-ysdq-ala-qanwn-tkhsis-arsda-dacf', 1)]
-goatcounter: home box = مختارات المحرر
-onerror: 39 distinct fallbacks across 3330 pages (of 3475 news pages)
-fallback usage: 36 slug(s) with a page today, 28 frame(s) charged
-sitemap: dropped 0 redirect/retired page(s) after the build (3426 -> 3426)
-image gate: no missing images
-photo guard: 74 page(s) got a generic photo, 277 caption(s) unified
-card alt: 3407 page(s) fixed
-duplicate pass: 457 row(s), 5 merged, 30 near
-front egyptian-frame fix: 0 card(s), pool 574
-front dup dedupe: 0 library photo(s) swapped for another from the same section
-dup image pass: 0 repeated image(s) removed, 0 card(s) became text-only
-seal figure pass: 2190 page(s) lost the seal-as-story figure and its credit
-source photo on published pages: 2209 page(s) now show the package photo and its credit
-seal card pass: 911 alt fixed, 902 caption(s) renamed, 0 card(s) on home made text-only
-home images: source=34 frame=9 seal=0 other=6
-poster check: 4 image(s) flagged for review (manual, nothing rejected)
-seal cap (final): 0 page(s) trimmed
-own-section frames skipped: NameError("name 'root' is not defined")
-home guard: 82 block(s) on the home page
-home rows: wire items=3743, edition rows=2385, applied=0 -> blocks before=82, after=82
-frame file guard: 98 frame file(s) referenced, 0 missing
-frame file guard: ok
-sitemap stubs (final): 155 stub/retired url(s) in the drop list, 3426 -> 3421 url(s) on disk
-hero photos: 2214 page(s) show their own photo, 0 card-only, 1261 none, 0 error
-page status: 3475 published, 0 blocked_thin
-slug aliases: 81
-section redirects: 23
-edition.json written: 2385 rows
-source photos applied at point of use: 2208 rows
-{"items": 3743, "sections": {"riyada": 277, "alami": 361, "siyasa": 301, "arabi": 266, "misr": 175, "akhbar": 374, "taelim": 117, "front": 1, "iqtisad": 267, "hawadeth": 456, "sihha": 195, "tarikh": 71, "fan": 169, "teknologia": 167, "sayarat": 21, "video": 12}, "pages": 3765, "base": "https://alasrar-alkubra.github.io", "built": "2026-12-28T11:02:58.030886+02:00", "hash": "5937e40659dadf39", "last_change": "2026-12-28T11:02+02:00"}
-scripts: 11/11 present · 0 missing
-payload: 0 empty files removed
 fallback guard: 3414 page(s) cleaned
 fallback guard: 0 element(s) failed and were left as-is
 credit guard: 3420 page(s) with outlet credit (count only, nothing changed)
@@ -183,6 +100,89 @@ fallback guard: 0 page(s) with an Egyptian frame on a non-Egyptian story (0 swap
 front dup dedupe: 0 library photo(s) swapped for another from the same section
 frames pass: 77 page(s) written (52 story photo, 18 section frame, 7 seal swapped to a section frame), 133 left alone, 3263 already had one, 4 no anchor, 0 write failed e.g. 166-rhla-tyran-alghrdqa-tsjl-aala-madlat-alwswl-khlal-alasbw-6405, 2-8-mlywn-talb-ydrswn-albrmja-wzyr-altalym-ybhth-ma-wzyra-ya-7ac2, 395-rhla-khlal-72-saaa-shahd-kyf-astadt-alghrdqa-lastqbal-mw-f4e9
 live: OFF · feed 178.5h old (limit 48h) · 0 page dir(s) removed · 3424 page(s) had the nav link · 1 sitemap url(s) dropped · /live/ 301 → /section/riyada/
+Traceback (most recent call last):
+  File "/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/tools/seal_cap.py", line 1330, in <module>
+    _rc = main(_root)
+          ^^^^^^^^^^^
+  File "/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/tools/seal_cap.py", line 1182, in main
+    n, left = _own_section_pass(p, tbl, max_seals=1 if _is_home else None, page_sec=_psec)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/tools/seal_cap.py", line 326, in _own_section_pass
+    t2 = _ART.sub(fix, t)
+         ^^^^^^^^^^^^^^^^
+  File "/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/tools/seal_cap.py", line 309, in fix
+    frames = _card_frames(tbl, _cname, root)
+                                       ^^^^
+NameError: name 'root' is not defined. Did you mean: '_root'?
+--- end of build log ---
+2026-12-28T09:18:01Z | run 52263768024 | event workflow_dispatch | sha cb2876d5215d9d4328d3dc26d2e1d8ce5ed2e6ea | log captured below
+--- last 80 lines of the build log ---
+page frames: 774 page(s) took their section frame, 287 excluded (crime/death), 68 seal (no section table)
+photos: 3 auto-wired by slug, 14 with no matching slug
+hawadeth frames: court=575, fire=173, injury=436, police=750, roads=464, unknown=135, work=81
+build duration: 126.9s (queue=93s wait=0.3s feeds=4.2s rest=122.4s)
+ed slug not live: 0 of 2393 slug(s) from 1207 ed file(s) in the last 24h
+update body not shown: 1 page(s) whose newest edition text is not in the page
+update body not shown: tdafd-qbla-hfl-fy-yaondy-wastqbal-almstshfa-11-jthma-9b01 (ed-20261227-1530.json, missing text: وقع تدافع ليل السبت في العاصمة الكاميرون)
+update body not shown: 1 of 81 page(s) checked (1.2%)
+update body not shown: tdafd-qbla-hfl-fy-yaondy-wastqbal-almstshfa-11-jthma-9b01 (ed-20261227-1530.json, missing text: وقع تدافع ليل السبت في العاصمة الكاميرون)
+desk update not shown: 0 of 23 update(s) from the last 48h
+update not shown: 1 page(s) older than their updated_at
+update not shown: stc-alsawdya-tsthwz-ala-96-mn-amnya-alardnya-b575-mlywn-dwlar-27-dysmb-2026-b4n6 (ed-20261227-0850.json, file 2026-12-27T08:48+02:00 vs page 2026-12-27T08:46+02:00)
+update not applied: 0 stale desk update(s)
+photo dup across sections: 118 page(s) (37 image(s))
+goatcounter: 30 path(s) in cache, 0 with views, top []
+goatcounter: home box = مختارات المحرر
+onerror: 39 distinct fallbacks across 3332 pages (of 3477 news pages)
+fallback usage: 36 slug(s) with a page today, 29 frame(s) charged
+sitemap: dropped 0 redirect/retired page(s) after the build (3428 -> 3428)
+image gate: no missing images
+photo guard: 74 page(s) got a generic photo, 279 caption(s) unified
+card alt: 3408 page(s) fixed
+duplicate pass: 453 row(s), 4 merged, 29 near
+front egyptian-frame fix: 0 card(s), pool 574
+front dup dedupe: 0 library photo(s) swapped for another from the same section
+dup image pass: 0 repeated image(s) removed, 0 card(s) became text-only
+seal figure pass: 2191 page(s) lost the seal-as-story figure and its credit
+source photo on published pages: 2208 page(s) now show the package photo and its credit
+seal card pass: 914 alt fixed, 905 caption(s) renamed, 0 card(s) on home made text-only
+home images: source=33 frame=10 seal=1 other=6
+poster check: 4 image(s) flagged for review (manual, nothing rejected)
+seal cap (final): 0 page(s) trimmed
+own-section frames skipped: NameError("name 'root' is not defined")
+home guard: 82 block(s) on the home page
+home rows: wire items=3782, edition rows=2387, applied=0 -> blocks before=82, after=82
+frame file guard: 99 frame file(s) referenced, 0 missing
+frame file guard: ok
+sitemap stubs (final): 154 stub/retired url(s) in the drop list, 3428 -> 3424 url(s) on disk
+hero photos: 2214 page(s) show their own photo, 0 card-only, 1263 none, 0 error
+page status: 3477 published, 0 blocked_thin
+slug aliases: 81
+section redirects: 23
+edition.json written: 2387 rows
+source photos applied at point of use: 2208 rows
+{"items": 3782, "sections": {"riyada": 277, "alami": 361, "siyasa": 301, "arabi": 266, "misr": 175, "akhbar": 373, "taelim": 118, "front": 1, "iqtisad": 267, "hawadeth": 455, "fan": 170, "tarikh": 71, "sihha": 195, "teknologia": 167, "sayarat": 21, "video": 12}, "pages": 3804, "base": "https://alasrar-alkubra.github.io", "built": "2026-12-28T11:14:22.989215+02:00", "hash": "b9dabed3e9443d00", "last_change": "2026-12-28T11:14+02:00"}
+scripts: 11/11 present · 0 missing
+payload: 0 empty files removed
+fallback guard: 3417 page(s) cleaned
+fallback guard: 0 element(s) failed and were left as-is
+credit guard: 3423 page(s) with outlet credit (count only, nothing changed)
+fallback guard: 1264 frames replaced from outside the section table / 15 cards set to the seal
+fallback guard: 3420 pages section-matched / 4 on default set / 0 mismatched
+fallback guard: 0 page(s) with an Egyptian frame on a non-Egyptian story (6 swapped to the seal: the section table had no non-EG frame)
+fallback guard: seal instead of an Egyptian frame: reys-mkhabrat-msr-wsdam-hftr-yshddan-ala-twhyd-mossat-lybya-27c2(misr), alqaem-baamal-alsfyr-alamryky-athywbya-mtalba-btnfydh-tahdat-6a98(misr), alsysy-ysl-ala-mqr-anaqad-qma-mjmwaa-alashryn-bmyamy-2b83(misr), alqaem-baamal-alsfyr-alamryky-fy-alqahra-khta-tramb-llslam-f-b796(misr), 2-8-mlywn-talb-ydrswn-albrmja-wzyr-altalym-ybhth-ma-wzyra-ya-7ac2(misr), msr-tdyn-asthdaf-alqwat-alammya-wtjdd-rfdha-llaatdaat-alasra-e6a5(misr)
+front dup dedupe: 1 library photo(s) swapped for another from the same section
+front dup dedupe: 0 library photo(s) swapped for another from the same section
+front photos: 29 source, 9 section, 3 typographic
+fallback guard: 1 page(s) cleaned
+fallback guard: 0 element(s) failed and were left as-is
+credit guard: 3423 page(s) with outlet credit (count only, nothing changed)
+fallback guard: 24 frames replaced from outside the section table / 0 cards set to the seal
+fallback guard: 3420 pages section-matched / 4 on default set / 0 mismatched
+fallback guard: 0 page(s) with an Egyptian frame on a non-Egyptian story (0 swapped to the seal: the section table had no non-EG frame)
+front dup dedupe: 0 library photo(s) swapped for another from the same section
+frames pass: 77 page(s) written (52 story photo, 18 section frame, 7 seal swapped to a section frame), 132 left alone, 3264 already had one, 4 no anchor, 0 write failed e.g. 166-rhla-tyran-alghrdqa-tsjl-aala-madlat-alwswl-khlal-alasbw-6405, 2-8-mlywn-talb-ydrswn-albrmja-wzyr-altalym-ybhth-ma-wzyra-ya-7ac2, 395-rhla-khlal-72-saaa-shahd-kyf-astadt-alghrdqa-lastqbal-mw-f4e9
+live: OFF · feed 178.6h old (limit 48h) · 0 page dir(s) removed · 3424 page(s) had the nav link · 1 sitemap url(s) dropped · /live/ 301 → /section/riyada/
 Traceback (most recent call last):
   File "/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/tools/seal_cap.py", line 1330, in <module>
     _rc = main(_root)
