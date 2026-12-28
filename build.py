@@ -1813,11 +1813,10 @@ try:
         if 'class="pbyline"' not in _t9:
             continue
         _m9 = _re9.search(r'<figure class="pfig">(?:(?!</figure>)[\s\S])*?</figure>', _t9)
-        # الكابشن جزء من الشرط: صفحة عندها الصورة والكريدت بس من غير كابشن لازم تتكتب
-        # تاني، وإلا الإصلاح ما يوصلش للصفحات القديمة (هافانا كانت كده بالظبط).
-        if (_m9 and ('src="%s"' % _img9) in _m9.group(0) and _ct9 in _m9.group(0)
-                and (not _cap9 or _cap9 in _m9.group(0))):
-            continue
+        # (main 28/12 10:56) حارس «الصفحة مش محتاجة إعادة كتابة» لازم يقارن الفيجور
+        # **كله**، مش حقول مختارة. الشرط القديم كان بيقيس الصورة والكريدت بس، فصفحة
+        # ناقصة الكابشن كانت بتعدّي — نفس عائلة الغلط اللي ضيّعت أيام في live_gate.
+        # فبنبني الفيجور المطلوب الأول، ولو اللي على الصفحة مطابق له بالحرف منلمسهاش.
         _mh9 = _re9.search(r'<h1 class="ph1">([\s\S]*?)</h1>', _t9)
         _alt9 = _re9.sub(r'<[^>]+>', '', _mh9.group(1)).strip() if _mh9 else ''
         _chip9 = ''
@@ -1830,6 +1829,8 @@ try:
         _fig9 = ('<figure class="pfig"><img src="%s" alt="%s" width="728" height="410" loading="eager" '
                  'referrerpolicy="no-referrer"><figcaption class="pfig-cap">%s%sالصورة: %s</figcaption></figure>'
                  % (_h9.escape(_img9), _h9.escape(_alt9[:110]), _chip9, _cap9h, _h9.escape(_ct9)))
+        if _m9 and _m9.group(0) == _fig9:
+            continue
         if _m9:
             _t9b = _t9.replace(_m9.group(0), _fig9, 1)
         else:
