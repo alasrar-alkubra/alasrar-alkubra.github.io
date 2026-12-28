@@ -8217,7 +8217,29 @@ def main():
             return False
     # lastmod = وقت النشر الحقيقي (main 28/12 15:35). لو الوقت مش معروف، None
     # والحقل يتشال من الخريطة بدل ما يعلن وقت البناء كأنه تعديل.
-    urls += [('/news/%s/' % _it['slug'], (_publication_time(_it) or (_it['dt'] if _it.get('time_real') else None)), 'daily', '0.7')
+    # (main 28/12 17:21) lastmod = أول ظهور للصفحة عندنا، لأن ده اللي الصفحة نفسها
+    # بتقوله. القيمة القديمة كانت وقت المصدر، ولما المصدر مالهوش وقت كان الحقل
+    # بيقع على وقت البناء — فخبر من ١٥ ديسمبر بيعلن نفسه جديد كل بناء في خريطة الأخبار.
+    def _lm_time(_it):
+        # (main 28/12 17:22) نفس سلسلة الصفحة بالحرف (`_pub_mod`): dt → أول ظهور →
+        # وقت الطبعة. `published_at` مش مستخدم هنا لأنه بيقع على وقت البناء لما
+        # المصدر مالهوش وقت — وده اللي كان بيخلّي خبر ١٥ ديسمبر يقول «اتعدّل النهاردة».
+        _sl9 = _it.get('slug') or ''
+        _t9 = None
+        if _it.get('time_real') is not False:
+            _t9 = _parse_publication_time(_it.get('dt') or _it.get('dt_src'))
+        if _t9 is None:
+            try:
+                _t9 = _parse_publication_time(first_seen_cached(_sl9))
+            except Exception:
+                _t9 = None
+        if _t9 is None:
+            try:
+                _t9 = _parse_publication_time(_edition_published(_sl9))
+            except Exception:
+                _t9 = None
+        return _t9
+    urls += [('/news/%s/' % _it['slug'], _lm_time(_it), 'daily', '0.7')
              for _it in _su.values()
              if _it['slug'] not in _redir_slugs and not _is_redir_stub(_it['slug'])]
     # الصفحات الثابتة: تاريخ ثابت يتحدّث لما نصّها يتغيّر، مش وقت البناء.
