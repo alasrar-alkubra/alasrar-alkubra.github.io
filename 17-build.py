@@ -4071,6 +4071,20 @@ def section_frame_for(it):
         from gen import front as _F
         _sec = str(it.get('section') or '')
         _names = list(_F.SECTION_PHOTO.get(_sec) or ())
+        # (main 28/12 06:55) الترتيب: صورة الخبر ← فريم قسم غير مصري (لو الخبر أجنبي)
+        # ← فريم قسم مصري (لو الخبر مصري) ← الختم. حارس «فريم مصري على خبر أجنبي» مش
+        # بيتلغى: الفريم المصري بيتبدل بفريم غير مصري من نفس القسم، مش بيتشال ويسيب فراغ.
+        try:
+            _eg_story = bool(story_is_eg(it))
+        except Exception:
+            _eg_story = True
+        if not _eg_story and _names:
+            _non_eg = [n for n in _names if not frame_is_eg({'file': '/assets/fallback/' + n})]
+            if _non_eg:
+                _names = _non_eg
+            else:
+                FRAME_STATS['seal'] += 1
+                return '/assets/lib/neutral.jpg'
         if not _names:
             FRAME_STATS['seal'] += 1
             return '/assets/lib/neutral.jpg'
@@ -7236,7 +7250,9 @@ def main():
             _SP_AT_USE[0] += 1
         # فريم الصفحة لازم يتحدد **قبل** الرندر: p_story بيقرا page_image وقت الكتابة،
         # فأي تعيين بعده بيضيع (main 28/12 06:00 — الفريم يدخل صفحة الخبر).
-        if not it.get('page_image') and not it.get('image'):
+        _cur_pre = str(it.get('page_image') or it.get('image') or '')
+        if (not _cur_pre or '/assets/lib/neutral.jpg' in _cur_pre
+                or '/assets/fallback/' in _cur_pre):
             _fr_pre = section_frame_for(it)
             if _fr_pre:
                 it['page_image'] = _fr_pre
