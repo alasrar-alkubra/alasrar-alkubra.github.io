@@ -621,7 +621,7 @@ jobs:
           except Exception:
               _out = []
           _want = ('hero photos', 'hero diag', 'hero cand', 'hero rendered', 'videos:', 'onerror:', 'retract:', 'photos:', 'live results:', 'fixtures', 'fixture dedup', 'wire recent:', 'WIRE STALE:', 'wire feed stale:',
-                   'modified:', 'tpl:', 'frame guard:', 'photo guard:', 'credit guard:', 'sitemap:',
+                   'modified:', 'tpl:', 'frame guard:', 'photo guard:', 'neutral credit:', 'credit guard:', 'sitemap:',
                    'fallback guard:', 'payload:', 'index:', 'archive', 'edition file skipped (stale):', 'edition: skipped part', 'edition filter:', 'image gate:', 'edition: row kept (evergreen):',
                    'egyptian frames', 'photo restore:', 'edition:',
                    'feeds failed', 'feeds read:', 'feed contribution:', 'feed failed',
