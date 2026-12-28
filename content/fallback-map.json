@@ -1,5 +1,5 @@
 {
- "note": "خريطة فريمات الأقسام — نسخة ٢٨ ديسمبر ٢٧:٠٤. اتشال منها كل مرجع لملف مش موجود على الموقع (٨٥ اسم)، واتشال قسم حوادث بقرار المالك، واتضاف ١٦٥ فريم من مكتبة الديسك. max_per_day:3 اتلغي.",
+ "note": "خريطة فريمات الأقسام — نسخة ٢٨ ديسمبر ١٣:٥٥. اتشال منها كل مرجع لملف مش موجود على الموقع (٨٥ اسم)، واتشال قسم حوادث بقرار المالك، واتضاف ١٦٥ فريم من مكتبة الديسك، و٢٧ فريم جديد (٨ الصبح + ١٩ الظهر).",
  "repeat_rule": {
   "across_days": "allowed",
   "forbidden": "twice on the same day on the homepage or on cards of the same section",
@@ -58,7 +58,10 @@
     "neutral-education-library-books",
     "neutral-edu-lecture-hall",
     "neutral-edu-school-exterior",
-    "neutral-edu-lab-bench"
+    "neutral-edu-lab-bench",
+    "neutral-edu-online-learning",
+    "neutral-edu-graduation-caps",
+    "neutral-edu-bus-interior"
    ]
   },
   "فن": {
@@ -196,7 +199,9 @@
     "neutral-politics-conference-room",
     "neutral-eg-politics-flag",
     "neutral-politics-parliament-hall",
-    "neutral-politics-press-podium"
+    "neutral-politics-press-podium",
+    "neutral-politics-boardroom",
+    "neutral-politics-handshake"
    ]
   },
   "عالمي": {
@@ -214,7 +219,13 @@
     "neutral-world-tbilisi-city-panorama",
     "neutral-world-wheat-harvest-aerial",
     "neutral-world-wind-farm-field",
-    "neutral-world-wind-farm-hills"
+    "neutral-world-wind-farm-hills",
+    "neutral-world-embassy-facade",
+    "neutral-world-us-capitol",
+    "neutral-world-eu-parliament",
+    "neutral-world-african-city-aerial",
+    "neutral-world-asian-skyline",
+    "neutral-world-border-gate"
    ]
   },
   "عربي": {
@@ -227,7 +238,10 @@
     "neutral-arab-dubai-villas-aerial",
     "neutral-arab-muscat-modern-facade",
     "neutral-arab-riyadh-skyline",
-    "neutral-arab-tunis-market-alley"
+    "neutral-arab-tunis-market-alley",
+    "neutral-arab-khartoum-mosque",
+    "neutral-arab-algiers-port",
+    "neutral-arab-baghdad-courtyard"
    ]
   },
   "تكنولوجيا": {
@@ -238,7 +252,10 @@
     "neutral-tech-server-rack",
     "neutral-tech-network-panel",
     "neutral-tech-code-screen",
-    "neutral-tech-laptop-dark-desk"
+    "neutral-tech-laptop-dark-desk",
+    "neutral-tech-phone-hand",
+    "neutral-tech-chip-macro",
+    "neutral-tech-patch-cables"
    ]
   },
   "أحدث الأخبار": {
@@ -256,7 +273,9 @@
     "neutral-cars-engine-bay",
     "neutral-cars-highway-junction",
     "neutral-cars-storage-yard",
-    "neutral-cars-showroom"
+    "neutral-cars-showroom",
+    "neutral-cars-city-road",
+    "neutral-cars-ev-charger"
    ]
   },
   "تاريخ وجغرافيا": {
