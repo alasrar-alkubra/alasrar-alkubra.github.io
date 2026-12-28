@@ -1793,6 +1793,10 @@ try:
         # وphoto-credits.json احتياطي — عشان الصفوف الشغالة القديمة متخسرش.
         _c9 = _sp9c.get(_slug9) or _pc9.get(_slug9) or {}
         _ct9 = str(_c9.get('credit') or '').strip()
+        # (main 28/12 08:06) بعض الصفوف في source-photos.json بتخزّن الكريدت
+        # «الصورة: البلد» بالقيمة، والقايمة اللي تحت بتحط «الصورة: » كمان، فالقارئ
+        # كان بيشوفها مرتين. الشيل هنا idempotent: لو مفيش بادئة مافيش تغيير.
+        _ct9 = _re9.sub(r'^الصورة:\s*', '', _ct9).strip()
         _img9 = '/assets/news/%s.jpg' % _slug9
         if not _ct9 or not _os9.path.exists(_img9.lstrip('/')):
             continue
