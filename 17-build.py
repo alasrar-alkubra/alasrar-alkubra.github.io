@@ -6409,12 +6409,17 @@ def main():
                  and (i.get('slug') or '') not in FRONT_HIDE
                  and _item_age_h(i) is not None and _item_age_h(i) <= HERO_WINDOW_H]
     if _hero_all:
-        _lead = sorted(_hero_all, key=lambda i: (_item_age_h(i), 0 if _real_photo(i) else 1))[0]
+        # (main 28/12 10:26) الرئيسي لازم صورة الخبر نفسه: صاحب صورة المصدر بيتقدّم
+        # على الأحدث اللي مالوش صورة. مفيش صورة مصدر في المجموع كله = الرئيسي بلا صورة.
+        _lead = sorted(_hero_all, key=lambda i: (0 if _src_photo_ok(i) else 1,
+                                                _front_tier(i),
+                                                _item_age_h(i), 0 if _real_photo(i) else 1))[0]
         print('hero pool: %d desk-written inside %dh, lead age %.1fh, photo=%s'
               % (len(_hero_all), HERO_WINDOW_H, _item_age_h(_lead), bool(_real_photo(_lead))),
               file=sys.stderr)
     else:
-        _lead = sorted(_lead_pool, key=_front_key)[0] if _lead_pool else _newest
+        _lead = (sorted(_lead_pool, key=lambda i: (0 if _src_photo_ok(i) else 1,) + _front_key(i))[0]
+                 if _lead_pool else _newest)
         print('hero pool: none inside %dh, fell back to %d readable row(s)'
               % (HERO_WINDOW_H, len(_lead_pool)), file=sys.stderr)
     # الرئيسي بياخد الترتيب بالأهمية، ولو بلا صورة مصدر يبقى هيرو نصّي.
@@ -6539,7 +6544,9 @@ def main():
                         if (_x.get('slug') or '') == _cslug), None)
             _ca = _item_age_h(_ci) if _ci is not None else None
             if _ci is not None and _ca is not None and _ca <= HERO_WINDOW_H:
-                if _front_tier(_ci) <= _front_tier(_lead):
+                # (main 28/12 10:26) الثبات مايحميش رئيسي بلا صورة مصدر: ده اللي كان
+                # بيخلّي جلوب الفريم يفضل على الواجهة ساعات.
+                if _front_tier(_ci) <= _front_tier(_lead) and _src_photo_ok(_ci):
                     _lead = _ci
                     print('front stable: kept %s (tier %d, held %.1fh)'
                           % (_cslug, _front_tier(_ci), _ch), file=sys.stderr)
@@ -6813,19 +6820,26 @@ def main():
     body += R.ad_slot('home-billboard', 'ad-slot--billboard')
     # حارس أخير قبل الرسم: سلايد بلا صورة حقيقية لا يدخل الشريط (main 18/12 13:06).
     # الشرائح كانت تُعاد إضافتها بعد الفلتر الأول، فنتحقق هنا مرة أخرى.
+    # (main 28/12 10:26) الرئيسي عمره ما يبقى بفريم قسم: صورة المصدر بس. بقية الشرائح
+    # زي ما هي (فريم القسم مسموح من الخانة الرابعة، والقاعدة 28/12 00:25).
+    _lead_slug_h = str(_lead.get('slug') or '')
     _hero_final = []
     for _h in hero_items:
-        if _real_photo(_h) or (_lead_pinned and _h.get('slug') == _lead.get('slug')):
+        _is_lead_h = (str(_h.get('slug') or '') == _lead_slug_h)
+        _ok_h = _src_photo_ok(_h) if _is_lead_h else _real_photo(_h)
+        if _ok_h:
             _hero_final.append(_h)
         else:
             print('hero slide dropped (no real photo): %s' % _h.get('slug'), file=sys.stderr)
-    if not _hero_final and hero_items:
-        # الخبر الرئيسي يفضل على الواجهة من غير صورة (main 18/12 11:37)، مش برسمة
-        _lead_np = dict(hero_items[0])
+    if not any(str(_h.get('slug') or '') == _lead_slug_h for _h in _hero_final) and hero_items:
+        # الرئيسي يفضل على الواجهة من غير صورة (main 18/12 11:37)، مش برسمة ولا جلوب
+        _src_np = next((_h for _h in hero_items if str(_h.get('slug') or '') == _lead_slug_h),
+                       hero_items[0])
+        _lead_np = dict(_src_np)
         _lead_np['image'] = None
         _lead_np['thumb'] = None
-        _hero_final = [_lead_np]
-        print('hero lead kept without a picture: %s' % hero_items[0].get('slug'), file=sys.stderr)
+        _hero_final = [_lead_np] + _hero_final
+        print('hero lead kept without a picture: %s' % _lead_np.get('slug'), file=sys.stderr)
     hero_items = _hero_final
     body += R.p_hero(hero_items, secondary, vid=_vid_item, most=most)
     # قسم الرياضة: /live/ ومواعيد ونتايج + صفحة لكل ماتش كبير + شريط على الرئيسية
