@@ -1779,7 +1779,10 @@ try:
         _pc9 = {}
     _sp9 = 0
     try:
-        _sp9c = json.load(open(os.path.join('content', 'source-photos.json'), encoding='utf-8')).get('cards') or {}
+        # (main 28/12 01:30) os مش مستورد في build.py — بييجي بالصدفة من globals الـexec
+        # في 17-build.py. لما الملف اتنفذ في سياق تاني (لوج أعطال البناء) ضرب NameError.
+        # _os مستورد في أول الملف، فالسطر ده مستقل عن اللي بيستدعيه.
+        _sp9c = json.load(open(_os.path.join('content', 'source-photos.json'), encoding='utf-8')).get('cards') or {}
     except Exception:
         _sp9c = {}
     for _p9 in _glob9.glob(_os9.path.join('docs', 'news', '*', 'index.html')):
