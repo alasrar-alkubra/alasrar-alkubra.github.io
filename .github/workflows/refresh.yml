@@ -66,7 +66,7 @@ jobs:
     # مجموعة واحدة لكل من يكتب على main: البناء هنا، وedswap، وinstall-files، والمرآة.
     # التصفيح على مستوى الـjob مش الـworkflow، عشان الجدولة ما تتلغاش لما الطابور يمتلئ.
     concurrency:
-      group: main-writer
+      group: publish
       cancel-in-progress: false
     runs-on: ubuntu-latest
     # Bound a wedged build: a sweep that hangs on a feed must not sit on the
@@ -533,6 +533,31 @@ jobs:
           fi
           git config user.name 'alasrar-alkubra'
           git config user.email 'alasrar-alkubra@users.noreply.github.com'
+          # (main 28/12 13:40) أربعة كتّاب على main في نفس الوقت، والبناء بيفشل في الدفع.
+          # docs/ ناتج بناء مش مصدر حقيقة: أي تعارض فيه بيتحل بنسخة البناء (--theirs في
+          # الـrebase = الكوميت بتاعنا). أي تعارض تاني بيتوقف — مش بنكتب فوق شغل حد.
+          rebase_docs_theirs() {
+            if git rebase origin/main >> "$push_log" 2>&1; then return 0; fi
+            local u n=0
+            while [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; do
+              n=$((n+1))
+              if [ "$n" -gt 60 ]; then git rebase --abort >/dev/null 2>&1 || true; return 1; fi
+              u=$(git diff --name-only --diff-filter=U 2>/dev/null || true)
+              if [ -z "$u" ]; then break; fi
+              if printf '%s\n' "$u" | grep -qv '^docs/'; then
+                git rebase --abort >/dev/null 2>&1 || true
+                return 1
+              fi
+              git checkout --theirs -- docs >/dev/null 2>&1 || true
+              git add -A docs
+              if ! GIT_EDITOR=true git rebase --continue >> "$push_log" 2>&1; then
+                git rebase --abort >/dev/null 2>&1 || true
+                return 1
+              fi
+            done
+            if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then return 1; fi
+            return 0
+          }
           # استرجاع ملفات docs اللي البناء شايفها محذوفة (main 20/12 16:28): بناء بدأ قبل
           # ما ملف جديد يتضاف بيكوميت حذفه، لأن git add بيسجّل الحذف كمان. بنرجّع كل حاجة
           # ما عدا اللي مسجّلة في docs/_deleted.txt (حذف مقصود) — والقائمة بيكتبها البناء.
@@ -668,7 +693,7 @@ jobs:
               # git fetch origin main بيحدث FETCH_HEAD بس، و origin/main بيفضل قديم،
               # فـ push بعده بيرفض بـ cannot lock ref (expected <sha قديم>) — ده سبب فشل
               # 5955 و 5996 (main 24/12 12:50). لازم نحدث الـremote-tracking ref نفسه.
-              if git fetch --quiet origin "main:refs/remotes/origin/main" && git rebase origin/main > "$push_log" 2>&1; then
+              if git fetch --quiet origin "main:refs/remotes/origin/main" && rebase_docs_theirs; then
                 echo 'rebased on origin/main'
                 # بعد rebase ناجح ادفع فورًا واخرج: الرجوع لأول اللوب كان بيعمل rebase
                 # تاني على شجرة مش نضيفة فيفشل البناء (main 22/12 11:27).
@@ -712,9 +737,10 @@ jobs:
               record_failure 'docs push failed (not a divergence)' "$(cat "$push_log")" || true
               exit 1
             fi
-            # فاصل قصير قبل كل إعادة محاولة: السباق على refs/heads/main بيخلص في ثانية
-            sleep 8
-            if ! git pull --rebase --autostash origin main; then
+            # (main 28/12 13:40) backoff متزايد بدل فاصل ثابت: ٥ ١٠ ٢٠ ٤٠ — الكتّاب
+            # التانيين بيدفعوا كوميتات كاملة مش سباق refs بيخلص في ثانية.
+            case "$attempt" in 1) sleep 5 ;; 2) sleep 10 ;; 3) sleep 20 ;; *) sleep 40 ;; esac
+            if ! { git fetch --quiet origin "main:refs/remotes/origin/main" && rebase_docs_theirs; }; then
               if ! git rebase --abort; then
                 echo 'Rebase cleanup failed or no rebase remained to abort.' >&2
               fi
