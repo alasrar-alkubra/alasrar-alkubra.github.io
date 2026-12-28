@@ -104,3 +104,86 @@ Traceback (most recent call last):
             ^^
 NameError: name 'os' is not defined. Did you mean: '_os'? Or did you forget to import 'os'?
 --- end of build log ---
+2026-12-28T06:11:17Z | run 52236792690 | event workflow_dispatch | sha edeadee58b4f7ee6e21ab028ddafb5022f577537 | log captured below
+--- last 80 lines of the build log ---
+photo dup across sections: 173 page(s) (51 image(s))
+goatcounter: 30 path(s) in cache, 0 with views, top []
+goatcounter: home box = مختارات المحرر
+onerror: 34 distinct fallbacks across 3320 pages (of 3461 news pages)
+fallback usage: 30 slug(s) with a page today, 24 frame(s) charged
+sitemap: dropped 0 redirect/retired page(s) after the build (3416 -> 3416)
+image gate: no missing images
+photo guard: 83 page(s) got a generic photo, 259 caption(s) unified
+card alt: 3408 page(s) fixed
+duplicate pass: 489 row(s), 5 merged, 37 near
+front egyptian-frame fix: 0 card(s), pool 574
+front dup dedupe: 0 library photo(s) swapped for another from the same section
+dup image pass: 0 repeated image(s) removed, 0 card(s) became text-only
+seal figure pass: 2191 page(s) lost the seal-as-story figure and its credit
+source photo on published pages: 2202 page(s) now show the package photo and its credit
+seal card pass: 4009 alt fixed, 4385 caption(s) renamed, 0 card(s) on home made text-only
+home images: source=30 frame=11 seal=1 other=6
+poster check: 4 image(s) flagged for review (manual, nothing rejected)
+seal cap (final): 0 page(s) trimmed
+own-section frames: 145 frame(s) swapped on 69 page(s), 4 made typographic
+home guard: 82 block(s) on the home page
+home rows: wire items=3754, edition rows=2370, applied=3259 -> blocks before=82, after=82
+frame file guard: 121 frame file(s) referenced, 20 missing
+frame file guard: MISSING neutral-neutral-world-airport.jpg (first page docs/index.html)
+frame file guard: MISSING neutral-police-car-egypt.jpg (first page docs/index.html)
+frame file guard: MISSING neutral-neutral-tech-laptop-desk.jpg (first page docs/index.html)
+frame file guard: MISSING neutral-neutral-world-earth-space.jpg (first page docs/index.html)
+frame file guard: MISSING neutral-neutral-politics-parliament-empty.jpg (first page docs/index.html)
+frame file guard: MISSING neutral-neutral-tech-laptop-office.jpg (first page docs/index.html)
+frame file guard: MISSING neutral-neutral-tech-server-room.jpg (first page docs/index.html)
+frame file guard: MISSING neutral-neutral-economy-stocks-screen.jpg (first page docs/section/misr/page/4/index.html)
+frame file guard: MISSING neutral-neutral-art-theatre-stage.jpg (first page docs/section/misr/page/7/index.html)
+frame file guard: MISSING neutral-neutral-economy-factory-empty.jpg (first page docs/section/misr/page/6/index.html)
+frame file guard: 20 missing frame file(s) carried by published pages; seal_cap repairs them and the Frame path gate blocks the publish if any remain
+frame file guard: ok
+sitemap stubs (final): 151 stub/retired url(s) in the drop list, 3416 -> 3411 url(s) on disk
+hero photos: 2213 page(s) show their own photo, 0 card-only, 1248 none, 0 error
+slug aliases: 77
+section redirects: 23
+edition.json written: 2370 rows
+source photos applied at point of use: 2208 rows
+{"items": 3754, "sections": {"alami": 361, "siyasa": 300, "arabi": 264, "misr": 176, "taelim": 117, "akhbar": 373, "front": 1, "iqtisad": 268, "hawadeth": 456, "tarikh": 68, "riyada": 277, "sihha": 191, "fan": 172, "teknologia": 167, "sayarat": 21, "video": 12}, "pages": 3776, "base": "https://alasrar-alkubra.github.io", "built": "2026-12-28T08:07:53.849591+02:00", "hash": "262d96ad99bb3888", "last_change": "2026-12-28T08:07+02:00"}
+payload: 0 empty files removed
+fallback guard: 3399 page(s) cleaned
+fallback guard: 0 element(s) failed and were left as-is
+credit guard: 3405 page(s) with outlet credit (count only, nothing changed)
+fallback guard: 1292 frames replaced from outside the section table / 15 cards set to the seal
+fallback guard: 3407 pages section-matched / 3 on default set / 0 mismatched
+fallback guard: 0 page(s) with an Egyptian frame on a non-Egyptian story (6 swapped to the seal: the section table had no non-EG frame)
+fallback guard: seal instead of an Egyptian frame: 2-8-mlywn-talb-ydrswn-albrmja-wzyr-altalym-ybhth-ma-wzyra-ya-7ac2(misr), alsysy-ysl-ala-mqr-anaqad-qma-mjmwaa-alashryn-bmyamy-2b83(misr), msr-tdyn-asthdaf-alqwat-alammya-wtjdd-rfdha-llaatdaat-alasra-e6a5(misr), reys-mkhabrat-msr-wsdam-hftr-yshddan-ala-twhyd-mossat-lybya-27c2(misr), alqaem-baamal-alsfyr-alamryky-athywbya-mtalba-btnfydh-tahdat-6a98(misr), alqaem-baamal-alsfyr-alamryky-fy-alqahra-khta-tramb-llslam-f-b796(misr)
+front dup dedupe: 1 library photo(s) swapped for another from the same section
+front dup dedupe: 0 library photo(s) swapped for another from the same section
+front photos: 29 source, 10 section, 2 typographic
+fallback guard: 1 page(s) cleaned
+fallback guard: 0 element(s) failed and were left as-is
+credit guard: 3405 page(s) with outlet credit (count only, nothing changed)
+fallback guard: 20 frames replaced from outside the section table / 0 cards set to the seal
+fallback guard: 3407 pages section-matched / 3 on default set / 0 mismatched
+fallback guard: 0 page(s) with an Egyptian frame on a non-Egyptian story (0 swapped to the seal: the section table had no non-EG frame)
+front dup dedupe: 0 library photo(s) swapped for another from the same section
+frames pass: 74 page(s) written (50 story photo, 17 section frame, 7 seal swapped to a section frame), 131 left alone, 3252 already had one, 4 no anchor, 0 write failed e.g. 166-rhla-tyran-alghrdqa-tsjl-aala-madlat-alwswl-khlal-alasbw-6405, 2-8-mlywn-talb-ydrswn-albrmja-wzyr-altalym-ybhth-ma-wzyra-ya-7ac2, 395-rhla-khlal-72-saaa-shahd-kyf-astadt-alghrdqa-lastqbal-mw-f4e9
+own-section frames: 31 frame(s) swapped on 15 page(s), 0 made typographic, 0 legacy frame(s) examined
+seal cap: 98 page(s) scanned, 1 trimmed, 0 still over the cap
+seal naming: 11 alt(s) named, 9 caption(s) renamed, 1 home card(s) made text-only
+image dedupe: 97 page(s) scanned, 72 fixed, 153 repeated image(s) replaced
+frame files: 871 missing src(s) on 524 page(s)
+wrong-photos: 9 image(s) dropped on 17 page(s) · card frames: 10 from the section, 0 the seal
+image credits: 6 credit line(s) added
+alt digits: 3459 alt(s) fixed
+frame final pass: 3412 page(s) scanned, 6012 card(s) fixed
+frame type/credit: 13508 card(s) scanned, 1103 credit fixed, 168 re-typed, 0 still wrong
+frame alt pass: 412 page(s) fixed
+frame path guard: 3601 page(s) scanned, 2 missing frame file(s)
+frame path guard: MISSING neutral-hospital-emergency.jpg (first page /home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/docs/news/alsjn-almshdd-5-snwat-lmthm-balandmam-ljmaaa-arhabya-fy-alta-6448/index.html)
+frame path guard: MISSING neutral-police-car-egypt.jpg (first page /home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/docs/news/dbt-saeq-baljyza-adar-sfha-ltrwyj-alaqaqyr-almkhdra-abr-mwaq-53d5/index.html)
+frame path guard: FAILED - a card would show a broken image
+seal as fallback: 62 of 3365 (1.8%)
+library frame: 1011 of 3365 (30.0%)
+library frame diversity: 95 distinct, top frame used 66 times (6.5% of library pages)
+mounir swap: 0 page(s) had the two images, 0 card(s) swapped to Hammamet, 0 credit line(s) fixed, 0 page(s) written
+--- end of build log ---
