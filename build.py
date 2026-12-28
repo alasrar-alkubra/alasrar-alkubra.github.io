@@ -2131,3 +2131,28 @@ try:
 except Exception as _eh:
     _sh.stderr.write('hero photos: unmeasured (%r)\n' % (_eh,))
 
+
+# (main 27/12 20:09) حالة كل صفحة على صفوف الإصدار: published أو blocked_thin.
+# السطر اللي بيطبع «thin pages blocked» بيقول الرقم؛ الملف ده بيقول مين. الصفحة اللي
+# على القرص = published، والصف اللي اتمنع بقاعدة الـ٤٠٠ حرف وملهوش صفحة = blocked_thin.
+# الحقل في ملف منفصل عشان مايتغيّرش شكل صفوف الإصدار اللي المحرر بيقراها.
+try:
+    import json as _jps, os as _ops, glob as _gps
+    _pss = {}
+    for _pg in _gps.glob(_ops.path.join('docs', 'news', '*', 'index.html')):
+        _pss[_ops.path.basename(_ops.path.dirname(_pg))] = 'published'
+    _nthin = 0
+    for _sl in (THIN_BLOCKED or []):
+        _sl = str(_sl or '').strip()
+        if _sl and _sl not in _pss:
+            _pss[_sl] = 'blocked_thin'
+            _nthin += 1
+    _jps.dump({'pages': _pss}, open(_ops.path.join('content', 'page-status.json'), 'w', encoding='utf-8'),
+              ensure_ascii=False, sort_keys=True, separators=(',', ':'))
+    _sh.stderr.write('page status: %d published, %d blocked_thin\n'
+                     % (len(_pss) - _nthin, _nthin))
+except Exception as _eps:
+    try:
+        _sh.stderr.write('page status: unmeasured (%r)\n' % (_eps,))
+    except Exception:
+        pass
