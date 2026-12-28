@@ -1544,7 +1544,7 @@ def guard_probe(items, published=None):
 SECOND_SLOT = set()
 FRONT_SEQ = [0]   # ترقيم تركيب صفوف الواجهة: آخر صف طلب الخانة الأولى يكسب (main 19/12 13:13)
 # صلاحية تثبيت خانة الواجهة بالساعات (main 22/12 00:34): التثبيت مايخلّصش أبد.
-PIN_TTL_H = 3  # ساعات التثبيت التحريري في الصدارة (main 24/12 17:43): سلطة الديسك
+PIN_TTL_H = 6  # (main 28/12 09:16) تثبيت المحرر يفضل نص يوم مش ٣ ساعات
 # محفوظة ٣ ساعات من وقت التثبيت، وبعدها الحداثة تغلب. ١٢ ساعة كانت بتخلي الصدارة
 # تعرض نفس الخبر من الصبح لليل، والموقع يبان واقف.
 # نافذة الهيرو (main 24/12 01:02): الهيرو من آخر ٢٤ ساعة، وآخر ٤٨ كحد أقصى.
@@ -1610,14 +1610,22 @@ def _front_tier(it):
     سياسة وعالمي وعربي أولًا، بعدهم مصر، بعدهم اقتصاد وحوادث ومحافظات،
     والرياضة والفن آخر حاجة — خبر رياضي ميبقاش رئيسي والسلك فيه خبر أهم منه.'''
     _s = str((it or {}).get('section') or '')
-    if _s in ('siyasa', 'alami', 'arabi'):
-        return 0
+    # (main 28/12 09:16) الترتيب الجديد: مصر أولًا، وبعدها الإقليمي، وسياسة/عالمي
+    # بقوا ٢ مش ٠ — حادث خارجي فردي في «عالمي» مايبقاش أهم من خبر مصري.
     if _s == 'misr':
+        return 0
+    if _s == 'arabi':
         return 1
-    if _s in ('iqtisad', 'hawadeth', 'mohafazat'):
+    if _s in ('siyasa', 'alami'):
         return 2
-    if _s in ('riyada', 'fan'):
+    if _s in ('iqtisad', 'hawadeth', 'mohafazat', 'akhbar'):
+        return 3
+    if _s in ('taelim', 'teknologia', 'sihha', 'sayarat'):
         return 4
+    if _s == 'tarikh':
+        return 5
+    if _s in ('riyada', 'fan'):
+        return 6
     return 3
 
 
@@ -6508,6 +6516,43 @@ def main():
     if _front is not None:
         _lead = _front
     _lead_pinned = bool(_front is not None and _lead.get('slug') == _front.get('slug'))
+    # قاعدة الثبات (main 28/12 09:16): الرئيسي الحالي يفضل لحد ما ييجي مرشح بدرجة أفضل
+    # منه بصراحة، أو يعدّي عليه ٣ ساعات. جوّه نفس الدرجة الحالي بيكسب مهما كان الأحدث —
+    # ده اللي يمنع الرئيسية إنها تتنطط بين خبرين كل بناء. التثبيت التحريري فوق القاعدة دي.
+    try:
+        _curp = os.path.join(ROOT, 'content', 'front-current.json')
+        try:
+            _cur = json.load(open(_curp, encoding='utf-8')) or {}
+        except Exception:
+            _cur = {}
+        _cslug = str(_cur.get('slug') or '').strip()
+        _csince = str(_cur.get('since') or '')
+        _ch = None
+        if _csince:
+            try:
+                _cd = _parse_publication_time(_csince)
+                _ch = (NOW - _cd).total_seconds() / 3600.0 if _cd else None
+            except Exception:
+                _ch = None
+        if _cslug and _ch is not None and _ch < 3.0 and not _lead_pinned:
+            _ci = next((_x for _x in list(items) + list(older)
+                        if (_x.get('slug') or '') == _cslug), None)
+            _ca = _item_age_h(_ci) if _ci is not None else None
+            if _ci is not None and _ca is not None and _ca <= HERO_WINDOW_H:
+                if _front_tier(_ci) <= _front_tier(_lead):
+                    _lead = _ci
+                    print('front stable: kept %s (tier %d, held %.1fh)'
+                          % (_cslug, _front_tier(_ci), _ch), file=sys.stderr)
+        _nsince = (_csince if (_cslug and _cslug == str(_lead.get('slug') or '') and _csince)
+                   else NOW.isoformat(timespec='seconds'))
+        try:
+            with open(_curp, 'w', encoding='utf-8') as _cf:
+                json.dump({'slug': _lead.get('slug'), 'since': _nsince}, _cf, ensure_ascii=False)
+        except OSError:
+            pass
+        print('front current: %s since %s' % (_lead.get('slug'), _nsince), file=sys.stderr)
+    except Exception as _fse:
+        print('front stability skipped: %r' % (_fse,), file=sys.stderr)
     # سطر التشخيص (main 24/12 07:20): الرئيسي جاي من الترتيب ولا من تثبيت الطبعة؟
     try:
         _diag_pool = sorted(_lead_pool, key=_front_key)[:5]
