@@ -6806,13 +6806,9 @@ def main():
     _desk_time = 0
     for _it in items + older:
         _it['dt_src'] = _it.get('dt')
-        # (main 28/12 10:51) الخبر اللي الديسك كتبه بنفسه بيعرض وقته هو، مش وقت البناء.
-        # أول ظهور بيوقّت وقت ما البناء شاف الصفحة، فخبرين نزلوا ١٠:٢٠ و١٠:٣٠ كانوا
-        # بيطلعوا الاتنين ١٠:٣٥ — «الموقع بينشر بالعشرات في الدقيقة». وقت المصدر
-        # الخارجي يفضل زي ما هو (أول ظهور)، وده بند مستقل عند main.
-        if _it.get('edited') or _it.get('authored'):
-            _desk_time += 1
-            continue
+        # (main 28/12 11:23) رقم واحد لكل خبر في كل مكان: `dt` = أول ظهور عندنا،
+        # بلا استثناء. الاستثناء اللي كان للديسك خلّى البيبلاين (٩:٣٩ من first_seen)
+        # يخالف الهيرو والـjsonld (٩:٢٢ من وقت المصدر) لنفس الخبر.
         _fs_raw = _FS_DISP.get(_it.get('slug') or '')
         if not (isinstance(_fs_raw, str) and _fs_raw.strip()):
             continue
@@ -6824,6 +6820,8 @@ def main():
         _disp_changed += 1
     print('display time = first seen: %d row(s) · desk time kept: %d row(s)'
           % (_disp_changed, _desk_time), file=sys.stderr)
+    # (main 28/12 11:23) وقت التعديل حقل واحد كمان: `updated_at` بس، وهو اللي بيغذي
+    # «آخر تحديث» في الهيدر وdateModified. `at` في edits.json للترتيب والتدقيق.  
     body = R.urgent_strip(ticker, NOW)
     # مساحة إعلانية أولى: أسفل شريط العاجل، ومفيش HTML لو مفيش حملة
     body += R.ad_slot('home-billboard', 'ad-slot--billboard')
