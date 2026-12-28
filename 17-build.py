@@ -7234,6 +7234,14 @@ def main():
             if _sp_cu:
                 it['img_credit_url'] = _sp_cu
             _SP_AT_USE[0] += 1
+        # فريم الصفحة لازم يتحدد **قبل** الرندر: p_story بيقرا page_image وقت الكتابة،
+        # فأي تعيين بعده بيضيع (main 28/12 06:00 — الفريم يدخل صفحة الخبر).
+        if not it.get('page_image') and not it.get('image'):
+            _fr_pre = section_frame_for(it)
+            if _fr_pre:
+                it['page_image'] = _fr_pre
+                it['img_caption'] = 'صورة تعبيرية'
+                it['img_illustrative'] = True
         b = R.p_story(it, NOW, rel_items, _most, ar_tags(it), _note)
         if it.get('slug') in _CLEARED:
             # العدّاد من الصفحة نفسها مش من الفهرس (main 22/12 18:24).
@@ -7252,12 +7260,7 @@ def main():
             if _ex:
                 it['page_image'] = _ex
                 it['img_caption'] = it.get('img_caption') or 'رسم توضيحي'
-            else:
-                _fr0 = section_frame_for(it)
-                if _fr0:
-                    it['page_image'] = _fr0
-                    it['img_caption'] = 'صورة تعبيرية'
-                    it['img_illustrative'] = True
+
         if it['kind'] == 'video':
             img, og_w, og_h = ('https://i.ytimg.com/vi/%s/hqdefault.jpg' % it['video_id']), 480, 360
         elif ((it.get('slug') or '') in PHOTO_RIGHTS
