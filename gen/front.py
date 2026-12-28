@@ -850,7 +850,22 @@ def _dedupe_fallbacks(h):
 
     h = re.sub(r'/assets/fallback/([^"\'\s>]+)', _rep2, h)
     h = re.sub(r'/assets/news/([^"\'\s>]+)', _rep3, h)
+    h = _dedupe_seal(h)
     return _no_caption_without_image(h)
+
+
+def _dedupe_seal(h):
+    """الختم مرة واحدة في الصفحة (main 28/12 10:26، القاعدة 23/12 17:32: ممنوع نفس
+    الصورة على كارتين). _rep2 و_rep3 بيحطّوا الختم كبديل أخير، فكارتين بلا فريم في
+    قسمهم بياخدوا نفس الصورة. التاني بيتشال منه <img> ويبقى كارت تايبوجرافي —
+    الكابشن بيتشال بعده في _no_caption_without_image."""
+    seen = [0]
+
+    def _rep4(m):
+        seen[0] += 1
+        return m.group(0) if seen[0] == 1 else ''
+
+    return re.sub(r'<img[^>]*/assets/lib/neutral\.jpg[^>]*>', _rep4, h)
 
 
 def _no_caption_without_image(h):
