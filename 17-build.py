@@ -7338,9 +7338,22 @@ def main():
         # فريم الصفحة لازم يتحدد **قبل** الرندر: p_story بيقرا page_image وقت الكتابة،
         # فأي تعيين بعده بيضيع (main 28/12 06:00 — الفريم يدخل صفحة الخبر).
         _cur_pre = str(it.get('page_image') or it.get('image') or '')
+        # (main 28/12 18:41) `no_image` لازم يطلع بلا صورة خالص: لا صورة مصدر،
+        # ولا فريم قسم، ولا كريدت. البوابة كانت بتشيل الصورة هنا بس الفريم كان
+        # بيرجع يتعيّن بعدها، فالصفحة تفضل بصورة.
+        if (it.get('slug') or '').strip() in NO_IMAGE_SLUGS:
+            it['image'] = None
+            it['page_image'] = None
+            it['thumb'] = ''
+            it['img_none'] = True
+            it['img_caption'] = ''
+            it['img_credit'] = ''
+            it['img_credit_url'] = ''
+            it['img_credit_short'] = ''
+            _cur_pre = ''
         if (not _cur_pre or '/assets/lib/neutral.jpg' in _cur_pre
                 or '/assets/fallback/' in _cur_pre):
-            _fr_pre = section_frame_for(it)
+            _fr_pre = section_frame_for(it) if (it.get('slug') or '').strip() not in NO_IMAGE_SLUGS else None
             if _fr_pre:
                 it['page_image'] = _fr_pre
                 it['img_caption'] = 'صورة تعبيرية'
