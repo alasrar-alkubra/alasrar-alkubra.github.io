@@ -7536,6 +7536,7 @@ def main():
     try:
         import glob as _g0, re as _re0
         _frw = 0
+        _frw_ex = []
         for _fp0 in _g0.glob(os.path.join(DIST, 'news', '*', 'index.html')):
             try:
                 _ft0 = open(_fp0, encoding='utf-8').read()
@@ -7543,7 +7544,10 @@ def main():
                 continue
             if _re0.search(r'<figure class="pfig">[\s\S]{0,600}?<img[^>]+src="/assets/fallback/', _ft0):
                 _frw += 1
-        print('page frames: %d page(s) carry a section-frame figure on disk after the page loop' % _frw, file=sys.stderr)
+                if len(_frw_ex) < 3:
+                    _frw_ex.append(os.path.basename(os.path.dirname(_fp0)))
+        print('page frames: %d page(s) carry a section-frame figure on disk after the page loop (e.g. %s)'
+              % (_frw, ', '.join(_frw_ex[:3])), file=sys.stderr)
     except Exception as _e0:
         print('page frames: disk count failed %r' % (_e0,), file=sys.stderr)
     state['written_count'] = len(WRITTEN)
