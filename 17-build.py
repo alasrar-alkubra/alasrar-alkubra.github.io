@@ -8220,6 +8220,8 @@ def main():
     # (main 28/12 17:21) lastmod = أول ظهور للصفحة عندنا، لأن ده اللي الصفحة نفسها
     # بتقوله. القيمة القديمة كانت وقت المصدر، ولما المصدر مالهوش وقت كان الحقل
     # بيقع على وقت البناء — فخبر من ١٥ ديسمبر بيعلن نفسه جديد كل بناء في خريطة الأخبار.
+    _LM_BUILD = [0]
+
     def _lm_time(_it):
         # (main 28/12 17:22) نفس سلسلة الصفحة بالحرف (`_pub_mod`): dt → أول ظهور →
         # وقت الطبعة. `published_at` مش مستخدم هنا لأنه بيقع على وقت البناء لما
@@ -8228,6 +8230,16 @@ def main():
         _t9 = None
         if _it.get('time_real') is not False:
             _t9 = _parse_publication_time(_it.get('dt') or _it.get('dt_src'))
+        # وقت البناء مش وقت نشر (main 28/12 17:44): خطوة لاحقة بتحط dt = NOW
+        # للصفوف اللي ملهاش وقت، فالخريطة كانت بتاخده وتعلن خبر ١٥ ديسمبر جديدًا.
+        if _t9 is not None:
+            try:
+                _age9 = abs((NOW - _t9.astimezone(NOW.tzinfo)).total_seconds())
+            except Exception:
+                _age9 = 10 ** 9
+            if _age9 < 900:
+                _LM_BUILD[0] += 1
+                _t9 = None
         if _t9 is None:
             try:
                 _t9 = _parse_publication_time(first_seen_cached(_sl9))
@@ -8242,6 +8254,8 @@ def main():
     urls += [('/news/%s/' % _it['slug'], _lm_time(_it), 'daily', '0.7')
              for _it in _su.values()
              if _it['slug'] not in _redir_slugs and not _is_redir_stub(_it['slug'])]
+    print('sitemap: %d news url(s) carried a build-time date and were re-dated from the page record'
+          % _LM_BUILD[0], file=sys.stderr)
     # الصفحات الثابتة: تاريخ ثابت يتحدّث لما نصّها يتغيّر، مش وقت البناء.
     # (docs بيتكتب كل بناء، فتاريخ الكوميت بتاعه = وقت البناء عمليًا.)
     _static_dt = datetime.datetime(2026, 12, 16, tzinfo=D.TZ)
