@@ -1,0 +1,42 @@
+{
+ "batch_id": "pq-2026-12-28-0546",
+ "created_at": "2026-12-28T06:01:23+00:00",
+ "filter": "floor 600 + stamp/logo/watermark (unchanged)",
+ "items": [
+  {
+   "n": 1,
+   "slug": "alswdan-ythm-athywbya-bdam-hjwm-hdwdy-b-alaf-mqatl-3b91",
+   "image_path": "pq-2026-12-28-0546/001.jpg",
+   "w": 600,
+   "h": 338,
+   "source_page": "https://www.elbalad.news/7234491",
+   "candidate_url": "https://media.elbalad.news/2026/12/large/860120565006420261228010759759.jpg",
+   "source_host": "www.elbalad.news",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "bf96c68eec5c39e38c1ec738ac1fa639d8a8141a",
+   "from": "img",
+   "alt": "السودان يستدعي سفيره لدى إثيوبيا ويلوّح بنقل مقر الاتحاد الإفريقي",
+   "match": "caption",
+   "dup_of": null
+  },
+  {
+   "n": 2,
+   "slug": "alsha-thdhr-mn-mkhatr-alanymya-athna-alhml-ala-alam-waljnyn-cbfb",
+   "image_path": "pq-2026-12-28-0546/002.jpg",
+   "w": 512,
+   "h": 640,
+   "source_page": "https://www.cairo24.com/2555166",
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/8/0x0o/193.webp",
+   "source_host": "www.cairo24.com",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "840cad021a8ad7f622f68e988f45075cd908ba15",
+   "from": "img",
+   "alt": "وزارة الصحة",
+   "match": "caption",
+   "dup_of": null
+  }
+ ],
+ "sheets": []
+}
