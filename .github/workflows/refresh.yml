@@ -341,6 +341,16 @@ jobs:
         run: |
           set -o pipefail
           python3 tools/ban_old_fallbacks.py docs 2>&1 | tee -a /tmp/build.out || { echo 'fallback guard: FAILED'; exit 1; }
+      # (main 28/12 08:00) تمريرة الفريمات بعد الحارس: حارس البدائل بيرمي أي فيجور
+      # مصدره /assets/fallback/ على صفحة خبر، فتمريرة جوه build.py كانت بتتكتب
+      # وتتمسح بعدها بدقايق. هنا بقت بعد آخر حارس وقبل كوميت الدوكس، فالناتج هو
+      # اللي بيتنشر. الصفحة اللي مالهاش صورة: صورة الخبر لو موجودة، وإلا فريم قسمها
+      # وتحته «صورة تعبيرية»، والختم يتبدل بفريم القسم لو الصفحة مش حوادث.
+      - name: Final frames pass (after the guard, before the commit)
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python3 tools/final_frames.py docs 2>&1 | tee -a /tmp/build.out
       # مجلد docs/ هو ناتج البناء: يُحفظ في الريبو بعد كل بناء حتى تخدم Pages
       # نسخة محدّثة، ولا يبقى في الريبو بناء قديم (قرار المالك 16/12).
       # صفحة سحبها المالك لازم تختفي: البناء مابيكتبهاش، لكن الملف القديم بيفضل في docs/
