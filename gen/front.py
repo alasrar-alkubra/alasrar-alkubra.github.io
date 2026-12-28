@@ -464,7 +464,10 @@ def _lead(it, used):
     # بدل ما يفضل عنوان على أبيض في وش الصفحة. الكارت النصّي يبقى آخر ملاذ لو
     # جدول القسم خلص (ساعتها الفريم بيرجع الختم، والختم مش صورة هيرو).
     src, gen = used.pick(it)
-    if not src or src.endswith('/assets/lib/neutral.jpg'):
+    # (main 28/12 10:26 ثم 10:36) الرئيسي عمره ما يبقى بفريم قسم: صورة الخبر نفسه بس.
+    # لو الصورة جاية من جدول القسم (gen) أو من الختم، الرئيسي يبقى كارت نصّي بلا صورة —
+    # مش جلوب ولا فريم. صورة المصدر لما توصل من مكتب الصور بتظهر لوحدها.
+    if gen or not src or src.endswith('/assets/lib/neutral.jpg'):
         return '<article class="f2-big f2-big--text">%s</article>' % _txt
     cap = _cap(it, gen)
     caph = ('<figcaption class="f2-cap">%s</figcaption>' % _R.e(cap)) if cap else ''
