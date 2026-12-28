@@ -655,8 +655,13 @@ jobs:
             exit 1
           fi
           push_log=$(mktemp)
-          for attempt in 1 2 3; do
+          # (main 28/12 10:40) الفشل بتاع 08:25Z كان سباق دفع: الكوميتات اللي بتنزل على
+          # main وقت البناء (طبعة الديسك، أدوات، تعديلات) بتخلي الـpush يترفض، والتلات
+          # محاولات خلصوا والبناء فشل والـdeploy اتخطّى. خمس محاولات بفاصل قصير بتعدّي
+          # دفعة كوميتات، وأي فشل بعدها بيسيب سطر «last build failure» في build-notes.
+          for attempt in 1 2 3 4 5; do
             if (( attempt > 1 )); then
+              sleep 5
               # تعارض دفع مش سباق refs: التشغيلة بدأت قبل كوميت دخل main (طبعة الديسك مثلًا)،
               # وإعادة المحاولة من غير سحب بتفشل بنفس السبب كل مرة (main 22/12 11:15).
               git stash push --include-untracked --quiet -m push-retry || true
@@ -696,9 +701,9 @@ jobs:
               exit 0
             fi
             cat "$push_log" >&2
-            if (( attempt == 3 )); then
-              echo 'REFUSING TO PUBLISH: the snapshot push failed again after three attempts.' >&2
-              record_failure 'docs push failed twice' "$(cat "$push_log")" || true
+            if (( attempt == 5 )); then
+              echo 'REFUSING TO PUBLISH: the snapshot push failed again after five attempts.' >&2
+              record_failure 'docs push failed after five attempts' "$(cat "$push_log")" || true
               exit 1
             fi
             # cannot lock ref سباق على الخادم لا تعارض فروع: نعيد المحاولة بدل ما نفشل البناء
