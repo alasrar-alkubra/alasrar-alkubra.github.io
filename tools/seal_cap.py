@@ -258,7 +258,7 @@ _NEAR = re.compile(r'href="/section/([a-z0-9\-]+)/"[^>]*>([^<]{2,20})<')
 _EXAMINED = [0]
 
 
-def _own_section_pass(path, tbl, max_seals=None, page_sec=''):
+def _own_section_pass(path, tbl, max_seals=None, page_sec='', root='docs'):
     """main 26/12 04:40: كل فريم من جدول قسم الكارت، وبعدها الختم، وممنوع مكتبة قسم تاني.
 
     فريم رياضة على خبر سياسي هو نفس غلط الفريم المصري على خبر أجنبي. المرور ده على
@@ -1179,7 +1179,7 @@ def main(root):
         _is_home = os.path.dirname(os.path.abspath(p)).rstrip('/') == os.path.abspath(root).rstrip('/')
         _rel = os.path.relpath(p, root).split(os.sep)
         _psec = SECNAME.get(_rel[1], '') if len(_rel) > 2 and _rel[0] == 'section' else ''
-        n, left = _own_section_pass(p, tbl, max_seals=1 if _is_home else None, page_sec=_psec)
+        n, left = _own_section_pass(p, tbl, max_seals=1 if _is_home else None, page_sec=_psec, root=root)
         own_left += left
         if n:
             own_pages += 1
