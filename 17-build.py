@@ -8194,7 +8194,9 @@ def main():
                 return 'http-equiv="refresh"' in _fh.read(800)
         except Exception:
             return False
-    urls += [('/news/%s/' % _it['slug'], _it['dt'], 'daily', '0.7')
+    # lastmod = وقت النشر الحقيقي (main 28/12 15:35). لو الوقت مش معروف، None
+    # والحقل يتشال من الخريطة بدل ما يعلن وقت البناء كأنه تعديل.
+    urls += [('/news/%s/' % _it['slug'], (_publication_time(_it) or (_it['dt'] if _it.get('time_real') else None)), 'daily', '0.7')
              for _it in _su.values()
              if _it['slug'] not in _redir_slugs and not _is_redir_stub(_it['slug'])]
     # الصفحات الثابتة: تاريخ ثابت يتحدّث لما نصّها يتغيّر، مش وقت البناء.
@@ -8205,9 +8207,16 @@ def main():
              ('/corrections/', _static_dt, 'weekly', '0.5'), ('/contact/', _static_dt, 'monthly', '0.4')]
     def _lastmod(dt):
         # lastmod with the time, not just the date: Google uses it for crawl scheduling
+        if dt is None:
+            return None
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=D.TZ)
         return dt.astimezone(D.TZ).isoformat(timespec='seconds')
+
+    def _lmt(dt):
+        # الحقل نفسه: فاضي = ما نكتبوش خالص (main 28/12 15:35)
+        _v = _lastmod(dt)
+        return '<lastmod>%s</lastmod>' % _v if _v else ''
     # السحب في الآخر خالص، والحذف نفسه بقى خطوة الووركفلو بس (main 21/12 02:33).
     # اللي بيفضل هنا حاجتين الووركفلو مش بيعملهم: صفحات التحويل (الووركفلو بيتخطى
     # أي صف فيه redirect_to)، وسطر السجل اللي خطوة الاسترجاع الأخيرة بتقارن بيه.
@@ -8306,7 +8315,7 @@ def main():
         _NONASCII[0] += 1
         return urllib.parse.quote(u, safe=':/')
 
-    sm = ''.join(f'<url><loc>{_loc(p)}</loc><lastmod>{_lastmod(d)}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>'
+    sm = ''.join(f'<url><loc>{_loc(p)}</loc>{_lmt(d)}<changefreq>{c}</changefreq><priority>{pr}</priority></url>'
                  for p, d, c, pr in urls)
     write('sitemap.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
     # (main 27/12 10:47) تمريرة الصفحات المجمّدة: أي صفحة خبر على القرص ما اتبنتش في
@@ -8439,7 +8448,7 @@ def main():
     # المشكلة في الحجم مش في الوصول. أي فشل هنا مايوقفش البناء.
     try:
         _recent = sorted(urls, key=lambda x: str(x[1] or ''), reverse=True)[:500]
-        _rsm = ''.join(f'<url><loc>{_loc(p)}</loc><lastmod>{_lastmod(d)}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>'
+        _rsm = ''.join(f'<url><loc>{_loc(p)}</loc>{_lmt(d)}<changefreq>{c}</changefreq><priority>{pr}</priority></url>'
                        for p, d, c, pr in _recent)
         write('sitemap-recent.xml', f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{_rsm}</urlset>')
         print('sitemap: recent %d url(s) (cap 500) at /sitemap-recent.xml' % len(_recent), file=sys.stderr)
@@ -8465,6 +8474,8 @@ def main():
             if not _h6:
                 continue
             _dd5 = _d5
+            if _dd5 is None:
+                continue
             if getattr(_dd5, 'tzinfo', None) is None:
                 _dd5 = _dd5.replace(tzinfo=D.TZ)
             if _dd5 < _cut:
@@ -8479,11 +8490,11 @@ def main():
         # lastmod لكل رابط (main 24/12 19:17): publication_date هي الأهم في news،
         # بس lastmod بتحسّن الإشارة. نفس تاريخ النشر، مفيش تاريخ تعديل منفصل عندنا.
         _nbody = ''.join(
-            '<url><loc>%s%s</loc><lastmod>%s</lastmod><news:news><news:publication>'
+            '<url><loc>%s%s</loc>%s<news:news><news:publication>'
             '<news:name>الأسرار</news:name><news:language>ar</news:language>'
             '</news:publication><news:publication_date>%s</news:publication_date>'
             '<news:title>%s</news:title></news:news></url>'
-            % (_loc(_pp5), '', _dd6.isoformat(timespec='seconds'), _dd6.isoformat(timespec='seconds'), _xesc(_hh5))
+            % (_loc(_pp5), '', _lmt(_dd6), _dd6.isoformat(timespec='seconds'), _xesc(_hh5))
             for (_dd6, _pp5, _hh5) in _ns)
         write('news-sitemap.xml',
               '<?xml version="1.0" encoding="UTF-8"?>\n'
