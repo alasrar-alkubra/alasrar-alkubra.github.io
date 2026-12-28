@@ -5316,7 +5316,10 @@ def _pub_mod(it):
     """(وقت النشر، وقت التعديل الحقيقي أو None). الترتيب: pubDate → أول ظهور → وقت الطبعة → غياب.
     pubDate بس، ومش بنستخدم وقت مصطنع: time_real False = مفيش وقت نشر.
     مفيش تعديل حقيقي = None مش وقت البناء (main 22/12 10:37 و10:47)."""
-    _src = it.get('dt_src') or it.get('dt')
+    # (main 28/12 11:07) مصدر واحد لوقت النشر: `dt` — نفس الحقل اللي render.py بيقراه
+    # في البيبلاين والهيرو. `dt_src` (وقت المصدر) للترتيب والتدقيق، مش للعرض: كان
+    # بيخلي datePublished ٩:٢٢ والبيبلاين ٩:٣٩ لنفس الخبر.
+    _src = it.get('dt') or it.get('dt_src')
     if it.get('time_real') is False:
         _src = None
     if isinstance(_src, datetime.datetime):
