@@ -7111,6 +7111,7 @@ def main():
     _cleared = 0
     _cleared_with = 0
     _cleared_without = 0
+    _KEPT_DUP = [0]
     _CLEARED = set()
     # مجموعات الأقسام (نفس ملف الحارس content/fallback-sets.json): الفريم الاحتياطي
     # لصفحة اتشال فريمها لازم يكون من مجموعة قسمها وباسم موجود فعلًا.
@@ -7120,6 +7121,20 @@ def main():
             _SETS = (json.load(_sfh) or {}).get('sections') or {}
     except Exception as _sexc:
         print('frame guard: sets unreadable %r' % (_sexc,), file=sys.stderr)
+    # (main 28/12 15:47) الصف ممكن يحمل اسم القسم بالعربي («تكنولوجيا») والمجموعات
+    # مفاتيحها سلَغات إنجليزية (teknologia). من غير التطبيع البحث بيرجع فاضي
+    # والصورة بتتشال — مفتاحين لنفس الحاجة بيتقارنوا كأنهم واحد.
+    _SEC2SLUG = {}
+    try:
+        for _sl9, _nm9 in list(getattr(R, 'SECNAME', {}).items()):
+            _SEC2SLUG[str(_sl9).strip()] = _sl9
+            _SEC2SLUG[str(_nm9).strip()] = _sl9
+    except Exception as _aexc:
+        print('frame guard: section alias failed %r' % (_aexc,), file=sys.stderr)
+
+    def _sec_key(_v):
+        _t9 = str(_v or '').strip()
+        return _SEC2SLUG.get(_t9, _t9)
     _FSMAP = load_first_seen()
     try:
         note_modified(items + older)
@@ -7139,7 +7154,7 @@ def main():
             _alt = None
             try:
                 _eg0 = story_is_eg(it or {})
-                _pool0 = list(_SETS.get(str(it.get('section') or '')) or [])
+                _pool0 = list(_SETS.get(_sec_key(it.get('section'))) or [])
                 try:
                     _pool0 = [n for _, n in sorted(enumerate(_pool0),
                                                    key=lambda p: (fb_frame_count(p[1]), p[0]))]
@@ -7166,6 +7181,12 @@ def main():
                 it['img_credit'] = ''
                 it['img_credit_url'] = ''
                 it['img_credit_short'] = ''
+            elif _sec_key(it.get('section')) != 'hawadeth':
+                # (main 28/12 15:47) صورة مكررة أحسن من مفيش صورة. الحوادث والوفيات
+                # بس هي اللي بتفضل بلا فريم (وحارس الوفاة بيتصرف لوحده).
+                _KEPT_DUP[0] += 1
+                _CLEARED.discard(it.get('slug') or '')
+                continue
             else:
                 it['image'] = None
                 it['img_local'] = False
@@ -7484,8 +7505,8 @@ def main():
         print('edition: dup count unreadable (%r)' % (_dexc,), file=sys.stderr)
 
     if _cleared:
-        print('frame guard: %d page(s) left without any image / %d with fallback removed only / %d item(s) scanned'
-              % (_cleared_without, _cleared_with, _cleared), file=sys.stderr)
+        print('frame guard: %d page(s) left without any image / %d with fallback removed only / %d item(s) scanned / %d duplicate frame(s) kept'
+              % (_cleared_without, _cleared_with, _cleared, _KEPT_DUP[0]), file=sys.stderr)
     # نسخة القالب للصفحات اللي اتكتبت في البناء ده بس — على دفعات، والبناء ما يطولش
     if _TPL_DONE:
         try:
