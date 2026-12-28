@@ -1795,6 +1795,10 @@ try:
         # وphoto-credits.json احتياطي — عشان الصفوف الشغالة القديمة متخسرش.
         _c9 = _sp9c.get(_slug9) or _pc9.get(_slug9) or {}
         _ct9 = str(_c9.get('credit') or '').strip()
+        # (main 28/12 10:52) حقل caption في source-photos.json كان بيتقرا ويترمي:
+        # الفيجكابشن كان بيبني الشريحة والكريدت بس. الكابشن هو اللي بيقول إن الصورة
+        # للمُعلِن مش لموقع الحدث — من غيره الصورة مضللة ولو الكريدت مظبوط.
+        _cap9 = str(_c9.get('caption') or '').strip()
         # (main 28/12 08:06) بعض الصفوف في source-photos.json بتخزّن الكريدت
         # «الصورة: البلد» بالقيمة، والقايمة اللي تحت بتحط «الصورة: » كمان، فالقارئ
         # كان بيشوفها مرتين. الشيل هنا idempotent: لو مفيش بادئة مافيش تغيير.
@@ -1809,7 +1813,10 @@ try:
         if 'class="pbyline"' not in _t9:
             continue
         _m9 = _re9.search(r'<figure class="pfig">(?:(?!</figure>)[\s\S])*?</figure>', _t9)
-        if _m9 and ('src="%s"' % _img9) in _m9.group(0) and _ct9 in _m9.group(0):
+        # الكابشن جزء من الشرط: صفحة عندها الصورة والكريدت بس من غير كابشن لازم تتكتب
+        # تاني، وإلا الإصلاح ما يوصلش للصفحات القديمة (هافانا كانت كده بالظبط).
+        if (_m9 and ('src="%s"' % _img9) in _m9.group(0) and _ct9 in _m9.group(0)
+                and (not _cap9 or _cap9 in _m9.group(0))):
             continue
         _mh9 = _re9.search(r'<h1 class="ph1">([\s\S]*?)</h1>', _t9)
         _alt9 = _re9.sub(r'<[^>]+>', '', _mh9.group(1)).strip() if _mh9 else ''
@@ -1819,9 +1826,10 @@ try:
             _lk9 = _re9.findall(r'<a[^>]*>([^<]+)</a>', _mc9.group(1))
             if _lk9:
                 _chip9 = '<span class="pfig-cat">%s</span>' % _h9.escape(_lk9[-1].strip())
+        _cap9h = ('%s<span class="pfig-sep"> · </span>' % _h9.escape(_cap9)) if _cap9 else ''
         _fig9 = ('<figure class="pfig"><img src="%s" alt="%s" width="728" height="410" loading="eager" '
-                 'referrerpolicy="no-referrer"><figcaption class="pfig-cap">%sالصورة: %s</figcaption></figure>'
-                 % (_h9.escape(_img9), _h9.escape(_alt9[:110]), _chip9, _h9.escape(_ct9)))
+                 'referrerpolicy="no-referrer"><figcaption class="pfig-cap">%s%sالصورة: %s</figcaption></figure>'
+                 % (_h9.escape(_img9), _h9.escape(_alt9[:110]), _chip9, _cap9h, _h9.escape(_ct9)))
         if _m9:
             _t9b = _t9.replace(_m9.group(0), _fig9, 1)
         else:
