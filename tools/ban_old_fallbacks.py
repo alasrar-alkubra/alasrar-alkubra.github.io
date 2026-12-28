@@ -136,8 +136,20 @@ def load_sets():
                 n = str(f).strip()
                 if not n:
                     continue
-                if not (n.startswith('neutral-') or n.endswith('.jpg')):
-                    n = 'neutral-%s.jpg' % n
+                # (main 28/12 11:18) الفريم لازم يكون موجود على القرص بالاسم اللي
+                # هيتكتب. الخريطة فيها أسماء بلا امتداد وأسماء ببادئة وأسماء من غيرها،
+                # والقاعدة القديمة («لو مش neutral- أو مش .jpg ضيف neutral-») كانت
+                # بتطلّع neutral-hospital-emergency.jpg وهو مش موجود — صورة مكسورة
+                # على صفحة الحوادث، وبوابة مسار الفريم وقفت البناء بسببها.
+                if n.endswith(('.jpg', '.jpeg', '.png', '.webp')):
+                    _c = [n, 'neutral-' + n]
+                else:
+                    _c = [n + '.jpg', 'neutral-' + n + '.jpg', n]
+                _pick = next((x for x in _c
+                              if os.path.exists(os.path.join('assets', 'fallback', x))), None)
+                if not _pick:
+                    continue
+                n = _pick
                 if n not in out:
                     out.append(n)
             if out:
