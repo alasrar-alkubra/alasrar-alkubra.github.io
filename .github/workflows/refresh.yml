@@ -507,6 +507,13 @@ jobs:
         run: |
           set -o pipefail
           python3 tools/map_gate.py 2>&1 | tee -a /tmp/build.out
+      # صفر فريم على الحوادث والوفيات (main 28/12 15:19): خبر حادث أو وفاة مش بياخد
+      # فريم — لا من جدول قسمه ولا من المجموعة الافتراضية. الفحص كشف ٤٧ صفحة حوادث
+      # شايلة صورة طريق أو جسر (infra-road-2, city-traffic, weather-sea).
+      - name: No frame on an accident or a death
+        run: |
+          set -o pipefail
+          python3 tools/hawadeth_frames.py . 2>&1 | tee -a /tmp/build.out
       - name: Neutral frames carry no publisher credit
         run: |
           set -o pipefail
@@ -636,7 +643,7 @@ jobs:
           except Exception:
               _out = []
           _want = ('hero photos', 'hero diag', 'hero cand', 'hero rendered', 'videos:', 'onerror:', 'retract:', 'photos:', 'live results:', 'fixtures', 'fixture dedup', 'wire recent:', 'WIRE STALE:', 'wire feed stale:',
-                   'modified:', 'tpl:', 'frame guard:', 'photo guard:', 'neutral credit:', 'map refs:', 'map MISSING:', 'credit guard:', 'sitemap:',
+                   'modified:', 'tpl:', 'frame guard:', 'photo guard:', 'neutral credit:', 'hawadeth frames:', 'map refs:', 'map MISSING:', 'credit guard:', 'sitemap:',
                    'fallback guard:', 'payload:', 'index:', 'archive', 'edition file skipped (stale):', 'edition: skipped part', 'edition filter:', 'image gate:', 'edition: row kept (evergreen):',
                    'egyptian frames', 'photo restore:', 'edition:',
                    'feeds failed', 'feeds read:', 'feed contribution:', 'feed failed',
