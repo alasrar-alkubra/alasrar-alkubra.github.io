@@ -1386,6 +1386,19 @@ finally:
                           % (_nofig5, _recap5))
     except Exception as _pg5:
         _sys.stderr.write('photo guard failed: %r\n' % (_pg5,))
+    # صفر كريدت ناشر على صورة احتياطية (main 28/12 13:48): صورة محايدة اتحفظت في
+    # assets/news باسم السلَغ، فالكابشن بقى «الصورة: البلد» — كريدت مزيّف على جهة مش
+    # مصدر الصورة. المقارنة بالبصمة: أي صورة مطابقة بالبايت لفريم في assets/fallback
+    # كابشنها «صورة تعبيرية» بس. مكان واحد لكل الصفحات، مش إصلاح صفحة صفحة.
+    try:
+        import sys as _ncsys
+        if '.' not in _ncsys.path:
+            _ncsys.path.insert(0, '.')
+        import tools.neutral_credit as _ncmod
+        _ncp, _ncf = _ncmod.run('.', verbose=False)
+        _sys.stderr.write('neutral credit: %d page(s), %d caption(s)\n' % (_ncp, _ncf))
+    except Exception as _nc5:
+        _sys.stderr.write('neutral credit guard failed: %r\n' % (_nc5,))
     # alt الكروت = عنوان الخبر (main 22/12 00:21): «صورة تعبيرية» تخص الفريمات وحدها،
     # والصورة الحقيقية لازم alt بالعنوان — alt الفاضي أسوأ من الغلط لقارئ الشاشة وجودل.
     # تمريرة أخيرة على HTML المنشور، بعد كل اللي بيلمس الصور، عشان مفيش خطوة بعدها ترجّعه.
