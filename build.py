@@ -996,9 +996,11 @@ finally:
             _have = open(_ixp, encoding='utf-8').read()
         except Exception:
             _have = ''
-        if 'news-sitemap.xml' not in _have:
+        # (main 27/12 20:09) الفهرس بيشاور على sitemap.xml بس — والشرط هنا بيقيس
+        # نفس الحاجة، وإلا الاحتياطي كان بيرجّع التلاتة بعد ما 17-build بيشيلهم.
+        if ('<loc>%s/sitemap.xml</loc>' % _BASE) not in _have:
             _parts = []
-            for _f7 in ('sitemap.xml', 'news-sitemap.xml', 'sitemap-recent.xml'):
+            for _f7 in ('sitemap.xml',):
                 if _os.path.exists(_os.path.join('docs', _f7)):
                     _parts.append('  <sitemap>\n    <loc>%s/%s</loc>\n  </sitemap>\n' % (_BASE, _f7))
             with open(_ixp, 'w', encoding='utf-8') as _f:

@@ -8430,7 +8430,10 @@ def main():
     # sitemap_index.xml (main 24/12 19:17): كان ٤٠٤ بمحتوى HTML للخطأ — نقطة دخول واحدة
     # شغالة أحسن من ملف فاشل موجود. بيشاور على الموجود فعلاً على القرص بس.
     try:
-        _smfiles = [_f6 for _f6 in ('sitemap.xml', 'news-sitemap.xml', 'sitemap-recent.xml')
+        # (main 27/12 20:09) الفهرس بيشاور على sitemap.xml بس. news-sitemap.xml
+        # وsitemap-recent.xml بيفضلوا موجودين على القرص زي ما هما — بيتشالوا من
+        # الفهرس بس، مش من الموقع.
+        _smfiles = [_f6 for _f6 in ('sitemap.xml',)
                     if os.path.exists(os.path.join(DIST, _f6))]
         _idx = ''.join('<sitemap><loc>%s/%s</loc><lastmod>%s</lastmod></sitemap>'
                        % (BASE, _f6, NOW.isoformat(timespec='seconds')) for _f6 in _smfiles)
@@ -8481,7 +8484,9 @@ def main():
             print('sitemap: feed %d item(s), newest %s' % (len(_fr), _rfc(_fr[0].get('dt'))), file=sys.stderr)
     except Exception as _fex:
         print('sitemap: feed failed (%r) - the previous feed.xml is untouched' % (_fex,), file=sys.stderr)
-    write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /wire-state.json\nDisallow: /wire-version.json\nDisallow: /assets/search-index.json\n\nSitemap: {BASE}/sitemap_index.xml\nSitemap: {BASE}/sitemap.xml\nSitemap: {BASE}/news-sitemap.xml\nSitemap: {BASE}/sitemap-recent.xml\n')
+    # (main 27/12 20:09) سطر Sitemap واحد في robots: الفهرس. سطور news-sitemap
+    # وsitemap-recent كانت زيادة، والملفين نفسهم لسه موجودين ومخدومين.
+    write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /wire-state.json\nDisallow: /wire-version.json\nDisallow: /assets/search-index.json\n\nSitemap: {BASE}/sitemap_index.xml\n')
     # توثيق Search Console لـpages.dev (main 18/12 01:40): ملف تحقق في الجذر
     write('googlef9f3ecbd3e398a5f.html', 'google-site-verification: googlef9f3ecbd3e398a5f.html\n')
     # حالة طوابير التثبيت: حِمل فشل ثلاث تشغيلات يظهر في التقرير كسطر واضح (قرار المالك 16/12)
