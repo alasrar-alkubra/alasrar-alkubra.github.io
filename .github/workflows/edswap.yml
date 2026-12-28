@@ -21,7 +21,7 @@ jobs:
     # ثانيتين بعد ما edswap 1313 دخل المجموعة — main 19/12 10:23).
     # الانتظار بقى بالكود: edswap بيستنى لحد ما مفيش بناء شغال قبل ما يدفع.
     concurrency:
-      group: publish
+      group: publish-${{ github.ref }}
       cancel-in-progress: false
     runs-on: ubuntu-latest
     steps:
