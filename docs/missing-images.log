@@ -1,5 +1,6 @@
 missing image: /assets/news/tabwt-kahn-amwn-amnmhat-mn-alasra-alhadya-walashryn-marwd-fy-a890.jpg -> /assets/fallback/alexandria-2.jpg on /index.html
 missing image: /assets/news/tabwt-kahn-amwn-amnmhat-mn-alasra-alhadya-walashryn-marwd-fy-a890.jpg -> /assets/fallback/alexandria-2.jpg on /section/tarikh/index.html
+missing image: /assets/news/tabwt-kahn-amwn-amnmhat-mn-alasra-alhadya-walashryn-marwd-fy-a890.jpg -> /assets/fallback/alexandria-2.jpg on /news/afttah-almthf-alatwny-balmnya-nhaya-2027-wthdyth-tamyn-mthfy-bd30/index.html
 missing image: /assets/news/tabwt-kahn-amwn-amnmhat-mn-alasra-alhadya-walashryn-marwd-fy-a890.jpg -> /assets/fallback/alexandria-2.jpg on /news/mthf-almtrwbwlytan-yayd-qraa-alfn-alywnany-kharj-hdwdh-fy-ma-0432/index.html
 missing image: /assets/news/tabwt-kahn-amwn-amnmhat-mn-alasra-alhadya-walashryn-marwd-fy-a890.jpg -> /assets/fallback/alexandria-2.jpg on /news/mqabr-alhwawysh-bswhaj-akthr-mn-800-mqbra-mnhwta-fy-aljbl-al-246b/index.html
 missing image: /assets/news/tabwt-kahn-amwn-amnmhat-mn-alasra-alhadya-walashryn-marwd-fy-a890.jpg -> /assets/fallback/alexandria-2.jpg on /news/mthf-alfn-alaslamy-yhtfl-bmrwr-123-aama-ala-afttahh-fy-bab-a-001f/index.html
@@ -138,6 +139,7 @@ assign: /assets/fallback/neutral-health-hospital-exterior.jpg on /news/mstshfa-b
 assign: /assets/fallback/neutral-sport-ball-grass.jpg on /news/blbaw-yqlb-takhkhurh-wyfwx-ala-bytys-2-1-btsaa-laabyn/
 assign: /assets/fallback/neutral-arab-riyadh-skyline.jpg on /news/amyrka-tnhy-adraj-alswdan-dmn-brnamj-alhmaya-almoqta-103c/
 photo re-pick: /assets/fallback/belgrade-city.jpg -> /assets/fallback/city-traffic.jpg on /news/wzyr-altalym-alaaly-ynaa-aldktwr-ahmd-amyn-hmza-reys-jamaa-a-cd01/
+photo re-pick: /assets/fallback/alexandria-2.jpg -> /assets/fallback/city-traffic.jpg on /news/afttah-almthf-alatwny-balmnya-nhaya-2027-wthdyth-tamyn-mthfy-bd30/
 photo re-pick: /assets/fallback/sport-stadium-2.jpg -> /assets/fallback/infra-bridge-2.jpg on /news/alSHa-tqdm-irshadat-lHmayt-almwaTnn-mn-trdy-jwda-alhwa/
 assign: /assets/fallback/neutral-world-government-night.jpg on /news/lawl-mra-mndh-2023-alsfdy-ywajh-wzyr-alkharjya-alasraeyly-bm-50a4/
 no photo: added /assets/fallback/infra-bridge-2.jpg to /news/njAH-jraHa-lastSAl-wrm-khbyth-ballSan-bmstshfy-alzytwn/
