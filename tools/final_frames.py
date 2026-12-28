@@ -78,8 +78,21 @@ def _figure(src):
             '<figcaption class="pfig-cap">صورة تعبيرية</figcaption></figure>' % src)
 
 
+def _no_image_slugs():
+    """(main 28/12 18:43) قايمة no_image: الصفحة تطلع بلا صورة خالص. من غير السطر ده
+    التمريرة كانت بتحطّ فريم قسم بعد ما البناء يشيل الصورة، فالصفحة تفضل بصورة."""
+    try:
+        import json
+        d = json.load(open(os.path.join('content', 'photo-exclusions.json'), encoding='utf-8'))
+        return {str(x if isinstance(x, str) else (x or {}).get('slug') or '').strip()
+                for x in (d.get('no_image') or [])} - {''}
+    except (OSError, ValueError):
+        return set()
+
+
 def main():
-    n_lib = n_sec = n_seal = n_skip = n_had = n_anchor = n_fail = 0
+    n_lib = n_sec = n_seal = n_skip = n_had = n_anchor = n_fail = n_noimg = 0
+    NO_IMAGE = _no_image_slugs()
     first = []
     for pg in sorted(glob.glob(os.path.join(ROOT, 'news', '*', 'index.html'))):
         try:
@@ -87,6 +100,21 @@ def main():
         except OSError:
             continue
         slug = os.path.basename(os.path.dirname(pg))
+        if slug in NO_IMAGE:
+            # `_write` بيتأكد من وجود pfig — وده عكس المطلوب هنا، فبنكتب ونتحقق
+            # من الغياب (main 28/12 18:44: عدّاد بيقول صفر وهو شغال = عدّاد بيكدب).
+            if FIG.search(html):
+                _clean = FIG.sub('', html, count=1)
+                try:
+                    open(pg, 'w', encoding='utf-8').write(_clean)
+                    _back = open(pg, encoding='utf-8').read()
+                    if 'class="pfig"' not in _back:
+                        n_noimg += 1
+                    else:
+                        n_fail += 1
+                except OSError:
+                    n_fail += 1
+            continue
         sec = _section(html)
         fig = FIG.search(html)
         src = ''
@@ -145,8 +173,9 @@ def main():
     total = n_lib + n_sec + n_seal
     sys.stderr.write(
         'frames pass: %d page(s) written (%d story photo, %d section frame, %d seal swapped '
-        'to a section frame), %d left alone, %d already had one, %d no anchor, %d write failed%s\n'
-        % (total, n_lib, n_sec, n_seal, n_skip, n_had, n_anchor, n_fail,
+        'to a section frame), %d left alone, %d already had one, %d no anchor, %d write failed, '
+        '%d no_image figure(s) removed%s\n'
+        % (total, n_lib, n_sec, n_seal, n_skip, n_had, n_anchor, n_fail, n_noimg,
            (' e.g. ' + ', '.join(first)) if first else ''))
 
 
