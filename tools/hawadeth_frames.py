@@ -25,8 +25,24 @@ def page_section(html):
 
 
 def is_death(html):
-    h = re.sub(r'<[^>]+>', ' ', html)
-    return any(w in h for w in DEATH)
+    """الوفاة من عنوان الخبر أو أول فقرة منه — مش من أي كلمة في الصفحة.
+
+    (تصحيح 28/12 15:34) أول نسخة كانت بتقرا الصفحة كلها، فشالت فريم ٢٥٥ صفحة
+    مالهاش علاقة: خبر ترامب وزيلينسكي والبنك المركزي والزمالك، لمجرد إن كلمة
+    «وفاة» موجودة في لينك جانبي. العيّنة قالت ٣ من ٢٤ بس عنوانهم فيه وفاة.
+    """
+    parts = []
+    m = re.search(r'<h1[^>]*>([\s\S]*?)</h1>', html)
+    if m:
+        parts.append(m.group(1))
+    # أول فقرة من المتن بس — أول نسخة خدت ١٢٠٠ حرف بعد الـdiv فشالت كلام
+    # الـaside اللي جنبه (28/12 15:34).
+    p = re.search(r'<div class="pbody"[^>]*>[\s\S]{0,200}?<p[^>]*>([\s\S]{0,500}?)</p>', html) or \
+        re.search(r'<p[^>]*>([\s\S]{0,500}?)</p>', html)
+    if p:
+        parts.append(p.group(1))
+    text = re.sub(r'<[^>]+>', ' ', ' '.join(parts))
+    return any(w in text for w in DEATH)
 
 
 def run(root='.', verbose=False):
