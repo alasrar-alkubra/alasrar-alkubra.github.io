@@ -254,6 +254,30 @@ jobs:
             echo "archive-status: no status file yet"
           fi
           python3 build.py 2>&1 | tee /tmp/build.out
+      # (main 28/12 10:15) أي خطوة بتنادي سكربت: هل السكربت موجود في الريبو؟ سكربت ناقص
+      # بيفشل بنفس شكل شرط سليم - صفر أثر - فالحارس بيبقى مش موجود ومحدش عارف. الخطوة دي
+      # بتعدّ الملفات اللي الـworkflow بيناديها وبتوقف البناء لو واحد ناقص.
+      - name: Every script this workflow calls is in the repo
+        run: |
+          set -o pipefail
+          total=0; missing=0
+          for f in build.py 17-build.py gen/render.py \
+                   tools/install_lib.py tools/install_pending.py tools/ban_old_fallbacks.py \
+                   tools/front_photos.py tools/arabic_digits.py tools/final_frames.py \
+                   tools/live_gate.py tools/seal_cap.py; do
+            total=$((total+1))
+            if [ -f "$f" ]; then
+              :
+            else
+              echo "scripts: MISSING $f"
+              missing=$((missing+1))
+            fi
+          done
+          echo "scripts: $((total-missing))/$total present · $missing missing" | tee -a /tmp/build.out
+          if [ "$missing" -ne 0 ]; then
+            echo "scripts: a step calls a file that is not in the repo - stopping before any guard runs"
+            exit 1
+          fi
       - name: Drop empty payload files
         # حِمل بصفر بايت ما بيتطبّقش أبدًا، وبيكسّر محرر جيت هَب (500)، فبيتشال هنا
         # وسطر الإثبات بيتكتب في build-notes (main 22/12 16:54).
@@ -356,7 +380,9 @@ jobs:
       # ٤٨ ساعة: /live/ و/match/ بيتشالوا ويبقى مكانهم تحويل للرياضة، واللينك بيتشال
       # من التنقل والسايت ماب. أول ما الديسك يكتب الفيد، القسم يرجع لوحده في أول بناء.
       - name: Live section freshness gate
-        continue-on-error: true
+        # (main 28/12 10:15) بوابة بـcontinue-on-error مش بوابة: الملف كان ناقص من
+        # الريبو ٧ أيام والخطوة كانت بتفشل بهدوء وصفر أثر. الأداة بترجع 0 على أي حالة
+        # بتعالجها، فالفشل هنا معناه إن الأداة نفسها مش موجودة أو وقعت - والبناء يقف.
         run: |
           set -o pipefail
           python3 tools/live_gate.py 2>&1 | tee -a /tmp/build.out
@@ -576,7 +602,7 @@ jobs:
                    'feeds failed', 'feeds read:', 'feed contribution:', 'feed failed',
                    'wire no page:', 'editorial only:', 'wire dup collapsed:', 'hero pool:', 'build duration:', 'api read', 'front photos:', 'front dup dedupe:', 'poster check:', 'home images:', 'own-section frames:', 'seal cap:', 'image dedupe:', 'wrong-photos:', 'alt digits:', 'home rows:', 'home guard:', 'hawadeth frames:',
                    'frame type/credit:', 'frame final pass:', 'frame alt pass:', 'frame path guard:',
-                   'slug invalid:', 'ed slug not live:', 'update not applied:', 'update not shown:', 'update body not shown:', 'edition rows without authored_at:', 'override skipped: edition is newer:', 'override without authored_at', 'desk updates applied:', 'desk update skipped:', 'desk update not shown:', 'desk updates scan failed:', 'editorial skipped:',
+                   'live:', 'scripts:', 'slug invalid:', 'ed slug not live:', 'update not applied:', 'update not shown:', 'update body not shown:', 'edition rows without authored_at:', 'override skipped: edition is newer:', 'override without authored_at', 'desk updates applied:', 'desk update skipped:', 'desk update not shown:', 'desk updates scan failed:', 'editorial skipped:',
                    'dup image pass:', 'page frames:', 'stale pages:', 'sitemap: dropped', 'goatcounter', 'edition body from newest row', 'seal as fallback:', 'library frame:', 'library frame diversity:', 'photo dup across sections:', 'photo dup excluded:', 'edits:', 'thin pages blocked', 'wire recent ours:', 'wire recent google:')
           _keep = [_l.strip() for _l in _out if _l.strip().startswith(_want)]
           # credit guard فوق الملف (main 22/12 18:49): صورة منافس منشورة مش سطر في النص،
