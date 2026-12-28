@@ -756,7 +756,7 @@ photo re-pick: /assets/fallback/belgrade-city.jpg -> /assets/fallback/city-traff
 assign: /assets/fallback/neutral-world-globe.jpg on /news/alshywn-ymdd-slahyat-mraqba-alatsalat-alajnpya-hty-2027/
 assign: /assets/fallback/neutral-world-map-ar.jpg on /news/takaytshy-tltqy-tramb-ala-hamsh-qma-mjmwaa-alashryn-wtshrh-s-19e8/
 assign: /assets/fallback/neutral-edu-pencils.jpg on /news/talymat-ltlamydh-awla-wtanya-abtdaey-qbl-alamthanat-qlm-azrq-12f6/
-photo re-pick: /assets/fallback/belgrade-city.jpg -> /assets/fallback/city-traffic.jpg on /news/tjdyd-hbs-mdyr-wnazr-brj-almraqba-bmhta-alayat-bthma-altsbb-4402/
+no photo: added /assets/fallback/city-traffic.jpg to /news/tjdyd-hbs-mdyr-wnazr-brj-almraqba-bmhta-alayat-bthma-altsbb-4402/
 assign: /assets/fallback/neutral-world-globe.jpg on /news/rym-bsywna-tnaqsh-tarykh-abw-alabas-almrsa-fa-lqa-thqafa-baw-3599/
 assign: /assets/fallback/neutral-world-un-geneva.jpg on /news/msewla-alsyasa-alkharjya-balathad-alawrwby-tatzm-zyara-asrae-d602/
 assign: /assets/fallback/neutral-world-city-skyline-eu.jpg on /news/alfnana-nwr-alghndwr-atmna-altmthyl-ma-ahmd-hlmy-wahmd-az-wa-cd3f/
@@ -889,7 +889,7 @@ assign: /assets/fallback/neutral-world-city-skyline-eu.jpg on /news/lma-yshydwn-
 assign: /assets/fallback/neutral-econ-numbers-screen.jpg on /news/alkharjya-alayranya-nql-askryyn-amrykyyn-lfnadq-wmban-mdnya-6bd4/
 assign: /assets/fallback/neutral-health-ambulance.jpg on /news/hbs-mnada-syarat-4-ayam-lathamh-bfrd-mbalgh-malya-ala-qaed-s-4ef7/
 photo re-pick: /assets/fallback/sport-stadium-2.jpg -> /assets/fallback/dam-reservoir.jpg on /news/gharat-jwya-ala-mwaqa-alhwthyyn-fy-taz-washtbakat-ala-jbhat-797c/
-photo re-pick: /assets/fallback/sport-stadium-2.jpg -> /assets/fallback/dam-reservoir.jpg on /news/asaba-rjal-amn-fy-byrwt-bsbb-qnbla-alqaha-ansar-hzb-allh-0592/
+photo re-pick: /assets/fallback/belgrade-city.jpg -> /assets/fallback/dam-reservoir.jpg on /news/asaba-rjal-amn-fy-byrwt-bsbb-qnbla-alqaha-ansar-hzb-allh-0592/
 photo re-pick: /assets/fallback/sport-stadium-2.jpg -> /assets/fallback/dam-reservoir.jpg on /news/alahath-mharat-mzayfa-tsthdF-mstkhdmy-wkla-alDhkaa/
 photo re-pick: /assets/fallback/belgrade-city.jpg -> /assets/fallback/weather-sea.jpg on /news/bktyrya-fy-alamaa-qd-tsrq-dhakrtk-ma-altqdm-fy-alamr-d220/
 assign: /assets/fallback/neutral-world-flags-row.jpg on /news/haynan-tfth-abwabha-l-dwla-jdyda-bla-tashyra-722e/
