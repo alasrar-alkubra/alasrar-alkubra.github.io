@@ -706,7 +706,7 @@ assign: /assets/fallback/neutral-world-map-ar.jpg on /news/almsrywn-yashqwn-alfr
 photo re-pick: /assets/fallback/sport-stadium-2.jpg -> /assets/fallback/infra-road-2.jpg on /news/alamat-mbakra-lamraD-alqlb-lda-alsghar/
 assign: /assets/fallback/neutral-eg-cairo-square.jpg on /news/albnk-alafryqy-lltnmya-yqdm-100-mlywn-dwlar-lmshrwa-ltkhzyn-db42/
 photo re-pick: /assets/fallback/belgrade-city.jpg -> /assets/fallback/infra-bridge-2.jpg on /news/akthr-mn-60-mlywn-shkhs-yHtajwn-ila-msaadat-bafryqya-fy-2027/
-photo re-pick: /assets/fallback/sport-stadium-2.jpg -> /assets/fallback/dam-reservoir.jpg on /news/majls-alamn-yaqd-jlsa-tarya-bshan-altsayd-ala-alhdwd-alswdanya-alathywbya-2f7c/
+photo re-pick: /assets/fallback/belgrade-city.jpg -> /assets/fallback/dam-reservoir.jpg on /news/majls-alamn-yaqd-jlsa-tarya-bshan-altsayd-ala-alhdwd-alswdanya-alathywbya-2f7c/
 photo re-pick: /assets/fallback/belgrade-city.jpg -> /assets/fallback/infra-road-2.jpg on /news/aHtfalya-tdshyn-slsla-athar-almSryyn-bdar-alktb-walmjls-alaa-llthqafa/
 photo re-pick: /assets/fallback/belgrade-city.jpg -> /assets/fallback/infra-road-2.jpg on /news/fnlnda-tokd-asqat-sarwkh-krwz-rwsy-yhml-mtfjrat-82b6/
 photo re-pick: /assets/fallback/belgrade-city.jpg -> /assets/fallback/dam-reservoir.jpg on /news/bwtyn-ywqa-mrswm-lastdaa-286-alf-shkhs-llkhdma-2027-25-dysmb-2026-f8g9/
@@ -726,6 +726,7 @@ assign: /assets/fallback/neutral-world-flags-row.jpg on /news/aalan-dwral-twafq-
 assign: /assets/fallback/neutral-world-globe.jpg on /news/jy-by-ty-6-3-astra-idrak-llswt-walfydyw-wwda-amal-ymtd-lsaat/
 assign: /assets/fallback/neutral-arab-amman.jpg on /news/alawla-mn-nwaha-alamyn-alaam-lljamaa-alarbya-ybda-zyara-rsmy-9cf8/
 assign: /assets/fallback/neutral-world-globe.jpg on /news/thdyth-ios-27-3-yjlb-thsynat-l-iphone-duo-wmyzat-dhka-astnaa-1569/
+photo re-pick: /assets/fallback/belgrade-city.jpg -> /assets/fallback/city-traffic.jpg on /news/nwr-fy-kl-alfswl-ard-msrhy-lakadymya-alfnwn-ynaqsh-altnmr-a760/
 assign: /assets/fallback/neutral-world-railway-station.jpg on /news/shrktan-tyran-amrkyttan-ttlban-dma-akbr-lrhalt-almnatq-alnayya/
 photo re-pick: /assets/fallback/sport-stadium-2.jpg -> /assets/fallback/jerusalem-walls.jpg on /news/alathad-ykhtf-taadla-4-4-amam-alshbab-fy-mbaraa-mthyra/
 assign: /assets/fallback/neutral-world-map-ar.jpg on /news/shywnyfrsal-tqtrb-mn-fylm-five-decembers-bshalama-wakhraj-jw-f3b6/
@@ -935,6 +936,7 @@ assign: /assets/fallback/neutral-world-bridge-city.jpg on /news/dbt-105-alaf-mkh
 photo re-pick: /assets/fallback/sport-stadium-2.jpg -> /assets/fallback/infra-road-2.jpg on /news/mdboly-la-zyada-fy-asaa-albnzyn-ynayr-2027-wljt-ialasir-tjtm-akhir-mars-5c2d/
 assign: /assets/fallback/neutral-sport-ball-grass.jpg on /news/bad-taafyh-mn-alsrtan-mrtyn-wttwyjh-btla-lawrwba-alaytaly-at-c597/
 assign: /assets/fallback/neutral-world-bridge-city.jpg on /news/tjdyd-hbs-sanaa-mhtwa-nshrt-fydywhat-ttdmn-alfaza-kharja-bal-3f40/
+photo re-pick: /assets/fallback/sport-stadium-2.jpg -> /assets/fallback/weather-sea.jpg on /news/thran-thdhr-bghdad-mn-mwajha-alfsael-f133/
 assign: /assets/fallback/neutral-arab-casablanca-street.jpg on /news/alsawdya-aldfaa-aljwy-aatrd-wdmr-sarwkha-balystya-atlqth-alm-46fd/
 assign: /assets/fallback/neutral-world-globe.jpg on /news/alkharjya-alrwsya-49-qtyla-mdnya-fy-hjmat-awkranya-khlal-asb-070e/
 assign: /assets/fallback/neutral-health-hospital-exterior.jpg on /news/aljamaa-alarbya-tda-10-mhawr-ltazyz-sha-alyafayn-wmwajha-thd-fad8/
@@ -1001,7 +1003,7 @@ no photo: added /assets/fallback/infra-road-2.jpg to /news/asywt-11-mSaban-fy-tS
 photo re-pick: /assets/fallback/belgrade-city.jpg -> /assets/fallback/city-traffic.jpg on /news/qymtha-Sfr-ywr-lmadha-ajzt-asbanya-an-tsayr-lwaHat-bykasw/
 assign: /assets/fallback/neutral-health-ambulance.jpg on /news/dbt-syda-qadt-syartha-aks-alatjah-bmdyna-nsr-lakhtsar-altryq-b51a/
 photo re-pick: /assets/fallback/belgrade-city.jpg -> /assets/fallback/weather-sea.jpg on /news/amh-anqdhh-bklyth-shab-mn-alshrqya-rja-lhyath-bad-fshl-klwy-1c1e/
-photo re-pick: /assets/fallback/belgrade-city.jpg -> /assets/fallback/infra-bridge-2.jpg on /news/alsawdya-tdyn-hjwm-ast-hdf-Sla-jnaza-fy-aqlym-bbakstan/
+photo re-pick: /assets/fallback/sport-stadium-2.jpg -> /assets/fallback/infra-bridge-2.jpg on /news/alsawdya-tdyn-hjwm-ast-hdf-Sla-jnaza-fy-aqlym-bbakstan/
 assign: /assets/fallback/neutral-health-ambulance.jpg on /news/jnayat-alaskndrya-tqdy-bhbs-syad-aama-bthma-aatdaeh-ala-abnt-0ec2/
 assign: /assets/fallback/neutral-eg-cairo-street.jpg on /news/bad-tkhfyd-ras-almal-bnsba-47-6-albwrsa-tqr-astmrar-altaaml-601c/
 photo re-pick: /assets/fallback/belgrade-city.jpg -> /assets/fallback/dam-reservoir.jpg on /news/msabyn-fy-atlaq-nar-dakhl-mabd-llsykh-bkalyfwrnya-0659/
@@ -1009,6 +1011,7 @@ assign: /assets/fallback/neutral-sport-ball-grass.jpg on /news/byramydz-yfth-abw
 photo re-pick: /assets/fallback/sport-stadium-2.jpg -> /assets/fallback/infra-bridge-2.jpg on /news/aDrar-tlwth-alhwa-ala-almnah-waljhaz-altnfsy/
 assign: /assets/fallback/neutral-world-port-cranes.jpg on /news/altdkhm-alhndy-ytjawz-alntaq-almsthdf-llshhr-althany-wyazz-m-107b/
 assign: /assets/fallback/neutral-arab-amman.jpg on /news/aldfaa-alymnya-taln-mqtl-31-mn-qwatha-fy-mwajhat-ma-alhwthyy-3af2/
+no photo: added /assets/fallback/city-traffic.jpg to /news/alnyaba-tamr-barsal-tqryr-almaml-alkymyaey-fy-waqaa-tsmm-hfl-0f0a/
 photo re-pick: /assets/fallback/belgrade-city.jpg -> /assets/fallback/dam-reservoir.jpg on /news/althqafa-tln-khrayT-Salat-aldwra-58-lmarD-alktab/
 assign: /assets/fallback/neutral-world-map-ar.jpg on /news/yhtwa-ala-1800-qtah-athrya-fwz-mthf-alaskndrya-alqwmy-bjaeza-6f47/
 assign: /assets/fallback/neutral-world-globe.jpg on /news/hyea-alktab-tjry-qraa-twzya-dwr-alnshr-almsharka-bmard-alqah-0566/
