@@ -1,76 +1,3 @@
-2026-12-23T12:18:33Z | run 51329946763 | event push | sha 87c3f0a3f5f20ee35a2d15850b8c14ba7fac1062 | the run page holds the log
-2026-12-23T12:19:51Z | run 51330424323 | event workflow_dispatch | sha 44445e299d6a19c8b14285b9c86619e99c0ae103 | the run page holds the log
-2026-12-23T19:10:38Z | run 51414767035 | event push | sha b439e6d9b46b27c2c27dff997f8486e11fc86cdf | the run page holds the log
-2026-12-23T19:12:56Z | run 51415589795 | event push | sha c60002c791b7ed2f06f4f43ace1ec87751e29108 | the run page holds the log
-2026-12-23T19:16:49Z | run 51416108007 | event push | sha ff16460cc5d168f0efe7054a5311753704f5f938 | the run page holds the log
-2026-12-24T08:40:36Z | run 51547089881 | event push | sha 04007f784802a9a4dd6174fe702e0872cde1d2f5 | the run page holds the log
-2026-12-24T10:05:51Z | run 51561320687 | docs push failed twice | To https://github.com/alasrar-alkubra/alasrar-alkubra.github.io  ! [rejected]        HEAD -> main (fetch first) error: failed to push some refs to 'https://github.com/alasrar-alkubra/alasrar-alkubra.github.io' hint: Updates were rejected because the remote contains work that you do not hint: have lo
-2026-12-24T10:48:25Z | run 51567606200 | docs push failed twice | To https://github.com/alasrar-alkubra/alasrar-alkubra.github.io  ! [rejected]        HEAD -> main (fetch first) error: failed to push some refs to 'https://github.com/alasrar-alkubra/alasrar-alkubra.github.io' hint: Updates were rejected because the remote contains work that you do not hint: have lo
-2026-12-24T13:46:42Z | run 51597377172 | event push | sha 3eec8fce5046c15cc209e78b12d80710da0405ac | the run page holds the log
-2026-12-24T13:49:54Z | run 51597840225 | event workflow_dispatch | sha 364f10e6233a955d50cf6f5921caa45b76cc3f9b | the run page holds the log
-2026-12-27T04:50:05Z | run 52058499453 | publish validation failed after rebase | see the step log
-2026-12-27T04:52:15Z | run 52058589311 | event push | sha d550eb16c1deb7a2a7e1de09e0e4c5810416b67f | the run page holds the log
-2026-12-27T04:54:41Z | run 52059239791 | event workflow_dispatch | sha 280cc6bf05fbcb31674eae6c3b53b6ed182b023a | the run page holds the log
-[TEST] deliberate failure written to prove the log captures the build output - not a real build failure
-2026-12-27T05:19:48Z | run 52061844921 | event push | sha 11e00eff0d7c9ea600df350bb1043107fc6830af | the run page holds the log
---- last 80 lines of the build log ---
-deliberate build failure for the failure-capture test
---- end of build log ---
-[TEST] deliberate failure written to prove the log captures the build output - not a real build failure
-2026-12-27T06:08:31Z | run 52066398165 | event push | sha df41c411ec21a6b05a18437522e90506a3516be9 | log captured below
---- last 80 lines of the build log ---
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-AttributeError: deliberate real exception test
---- end of build log ---
-[TEST] deliberate failure written to prove the log captures the build output - not a real build failure
-2026-12-27T06:09:32Z | run 52066903764 | event workflow_dispatch | sha fd30805a04020a3adc8af1bb608961dd349d0e78 | log captured below
---- last 80 lines of the build log ---
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-AttributeError: deliberate real exception test
---- end of build log ---
-[TEST] deliberate failure written to prove the log captures the build output - not a real build failure
-2026-12-27T06:10:34Z | run 52067003618 | event workflow_dispatch | sha c0fea68d0209c98c1eef048f243d3246691f55e1 | log captured below
---- last 80 lines of the build log ---
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-AttributeError: deliberate real exception test
---- end of build log ---
-2026-12-27T06:49:07Z | run 52070473310 | docs push failed twice | To https://github.com/alasrar-alkubra/alasrar-alkubra.github.io  ! [rejected]        HEAD -> main (fetch first) error: failed to push some refs to 'https://github.com/alasrar-alkubra/alasrar-alkubra.github.io' hint: Updates were rejected because the remote contains work that you do not hint: have lo
-2026-12-27T15:09:19Z | run 52127742786 | event workflow_dispatch | sha b7b105a7aa08599c2e7dd7b00ef1b9c4ba10ee63 | log captured below
---- last 80 lines of the build log ---
-publish time display: first-seen
-no-unknown-time patch: applied
-pagination patch: applied
-section page counter: applied
-sitemap pagination: anchor missing, skipped
-generic-photo patch: applied
-keep-photo patch: anchor missing, skipped
-keep-photo tail patch: applied
-hero generic-photo patch: anchor missing, skipped
-empty-section patch: applied
-note-pubtime patch: anchor missing, skipped
-one-section patch: applied
-meta description trim: 4 site(s)
-archive month split: injected
-Traceback (most recent call last):
-  File "/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/build.py", line 578, in <module>
-    EDITS = os.path.join(ROOT, 'content', 'edits.json')
-            ^^
-NameError: name 'os' is not defined. Did you mean: '_os'? Or did you forget to import 'os'?
---- end of build log ---
-2026-12-27T15:10:28Z | run 52127870194 | event workflow_dispatch | sha b5e52d8a28124eae9bd6e4ec660fc06154034b3a | log captured below
---- last 80 lines of the build log ---
-publish time display: first-seen
-no-unknown-time patch: applied
-pagination patch: applied
-section page counter: applied
-sitemap pagination: anchor missing, skipped
-generic-photo patch: applied
-keep-photo patch: anchor missing, skipped
-keep-photo tail patch: applied
-hero generic-photo patch: anchor missing, skipped
 empty-section patch: applied
 note-pubtime patch: anchor missing, skipped
 one-section patch: applied
@@ -188,3 +115,86 @@ library frame diversity: 95 distinct, top frame used 66 times (6.5% of library p
 mounir swap: 0 page(s) had the two images, 0 card(s) swapped to Hammamet, 0 credit line(s) fixed, 0 page(s) written
 --- end of build log ---
 2026-12-28T08:33:56Z | run 52256393665 | docs push failed twice | To https://github.com/alasrar-alkubra/alasrar-alkubra.github.io  ! [rejected]        HEAD -> main (fetch first) error: failed to push some refs to 'https://github.com/alasrar-alkubra/alasrar-alkubra.github.io' hint: Updates were rejected because the remote contains work that you do not hint: have lo
+2026-12-28T09:08:15Z | run 52261998240 | event workflow_dispatch | sha 18446faa8e9bf66bb87a4124bb9ab977c4af30f4 | log captured below
+--- last 80 lines of the build log ---
+page frames: 773 page(s) took their section frame, 287 excluded (crime/death), 68 seal (no section table)
+photos: 3 auto-wired by slug, 14 with no matching slug
+hawadeth frames: court=584, fire=178, injury=434, police=758, roads=461, unknown=136, work=82
+build duration: 168.3s (queue=87s wait=0.4s feeds=3.9s rest=164.0s)
+ed slug not live: 0 of 2391 slug(s) from 1204 ed file(s) in the last 24h
+update body not shown: 1 page(s) whose newest edition text is not in the page
+update body not shown: tdafd-qbla-hfl-fy-yaondy-wastqbal-almstshfa-11-jthma-9b01 (ed-20261227-1530.json, missing text: وقع تدافع ليل السبت في العاصمة الكاميرون)
+update body not shown: 1 of 80 page(s) checked (1.2%)
+update body not shown: tdafd-qbla-hfl-fy-yaondy-wastqbal-almstshfa-11-jthma-9b01 (ed-20261227-1530.json, missing text: وقع تدافع ليل السبت في العاصمة الكاميرون)
+desk update not shown: 0 of 23 update(s) from the last 48h
+update not shown: 1 page(s) older than their updated_at
+update not shown: stc-alsawdya-tsthwz-ala-96-mn-amnya-alardnya-b575-mlywn-dwlar-27-dysmb-2026-b4n6 (ed-20261227-0850.json, file 2026-12-27T08:48+02:00 vs page 2026-12-27T08:46+02:00)
+update not applied: 0 stale desk update(s)
+photo dup across sections: 118 page(s) (37 image(s))
+goatcounter: 30 path(s) in cache, 1 with views, top [('ybda-ttbyqh-alywm-alreys-alsysy-ysdq-ala-qanwn-tkhsis-arsda-dacf', 1)]
+goatcounter: home box = مختارات المحرر
+onerror: 39 distinct fallbacks across 3330 pages (of 3475 news pages)
+fallback usage: 36 slug(s) with a page today, 28 frame(s) charged
+sitemap: dropped 0 redirect/retired page(s) after the build (3426 -> 3426)
+image gate: no missing images
+photo guard: 74 page(s) got a generic photo, 277 caption(s) unified
+card alt: 3407 page(s) fixed
+duplicate pass: 457 row(s), 5 merged, 30 near
+front egyptian-frame fix: 0 card(s), pool 574
+front dup dedupe: 0 library photo(s) swapped for another from the same section
+dup image pass: 0 repeated image(s) removed, 0 card(s) became text-only
+seal figure pass: 2190 page(s) lost the seal-as-story figure and its credit
+source photo on published pages: 2209 page(s) now show the package photo and its credit
+seal card pass: 911 alt fixed, 902 caption(s) renamed, 0 card(s) on home made text-only
+home images: source=34 frame=9 seal=0 other=6
+poster check: 4 image(s) flagged for review (manual, nothing rejected)
+seal cap (final): 0 page(s) trimmed
+own-section frames skipped: NameError("name 'root' is not defined")
+home guard: 82 block(s) on the home page
+home rows: wire items=3743, edition rows=2385, applied=0 -> blocks before=82, after=82
+frame file guard: 98 frame file(s) referenced, 0 missing
+frame file guard: ok
+sitemap stubs (final): 155 stub/retired url(s) in the drop list, 3426 -> 3421 url(s) on disk
+hero photos: 2214 page(s) show their own photo, 0 card-only, 1261 none, 0 error
+page status: 3475 published, 0 blocked_thin
+slug aliases: 81
+section redirects: 23
+edition.json written: 2385 rows
+source photos applied at point of use: 2208 rows
+{"items": 3743, "sections": {"riyada": 277, "alami": 361, "siyasa": 301, "arabi": 266, "misr": 175, "akhbar": 374, "taelim": 117, "front": 1, "iqtisad": 267, "hawadeth": 456, "sihha": 195, "tarikh": 71, "fan": 169, "teknologia": 167, "sayarat": 21, "video": 12}, "pages": 3765, "base": "https://alasrar-alkubra.github.io", "built": "2026-12-28T11:02:58.030886+02:00", "hash": "5937e40659dadf39", "last_change": "2026-12-28T11:02+02:00"}
+scripts: 11/11 present · 0 missing
+payload: 0 empty files removed
+fallback guard: 3414 page(s) cleaned
+fallback guard: 0 element(s) failed and were left as-is
+credit guard: 3420 page(s) with outlet credit (count only, nothing changed)
+fallback guard: 1294 frames replaced from outside the section table / 15 cards set to the seal
+fallback guard: 3417 pages section-matched / 4 on default set / 0 mismatched
+fallback guard: 0 page(s) with an Egyptian frame on a non-Egyptian story (6 swapped to the seal: the section table had no non-EG frame)
+fallback guard: seal instead of an Egyptian frame: 2-8-mlywn-talb-ydrswn-albrmja-wzyr-altalym-ybhth-ma-wzyra-ya-7ac2(misr), alsysy-ysl-ala-mqr-anaqad-qma-mjmwaa-alashryn-bmyamy-2b83(misr), msr-tdyn-asthdaf-alqwat-alammya-wtjdd-rfdha-llaatdaat-alasra-e6a5(misr), reys-mkhabrat-msr-wsdam-hftr-yshddan-ala-twhyd-mossat-lybya-27c2(misr), alqaem-baamal-alsfyr-alamryky-athywbya-mtalba-btnfydh-tahdat-6a98(misr), alqaem-baamal-alsfyr-alamryky-fy-alqahra-khta-tramb-llslam-f-b796(misr)
+front dup dedupe: 0 library photo(s) swapped for another from the same section
+front dup dedupe: 0 library photo(s) swapped for another from the same section
+front photos: 30 source, 8 section, 3 typographic
+fallback guard: 1 page(s) cleaned
+fallback guard: 0 element(s) failed and were left as-is
+credit guard: 3420 page(s) with outlet credit (count only, nothing changed)
+fallback guard: 23 frames replaced from outside the section table / 0 cards set to the seal
+fallback guard: 3417 pages section-matched / 4 on default set / 0 mismatched
+fallback guard: 0 page(s) with an Egyptian frame on a non-Egyptian story (0 swapped to the seal: the section table had no non-EG frame)
+front dup dedupe: 0 library photo(s) swapped for another from the same section
+frames pass: 76 page(s) written (52 story photo, 17 section frame, 7 seal swapped to a section frame), 132 left alone, 3263 already had one, 4 no anchor, 0 write failed e.g. 166-rhla-tyran-alghrdqa-tsjl-aala-madlat-alwswl-khlal-alasbw-6405, 2-8-mlywn-talb-ydrswn-albrmja-wzyr-altalym-ybhth-ma-wzyra-ya-7ac2, 395-rhla-khlal-72-saaa-shahd-kyf-astadt-alghrdqa-lastqbal-mw-f4e9
+live: OFF · feed 178.4h old (limit 48h) · 0 page dir(s) removed · 3421 page(s) had the nav link · 1 sitemap url(s) dropped · /live/ 301 → /section/riyada/
+Traceback (most recent call last):
+  File "/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/tools/seal_cap.py", line 1330, in <module>
+    _rc = main(_root)
+          ^^^^^^^^^^^
+  File "/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/tools/seal_cap.py", line 1182, in main
+    n, left = _own_section_pass(p, tbl, max_seals=1 if _is_home else None, page_sec=_psec)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/tools/seal_cap.py", line 326, in _own_section_pass
+    t2 = _ART.sub(fix, t)
+         ^^^^^^^^^^^^^^^^
+  File "/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/tools/seal_cap.py", line 309, in fix
+    frames = _card_frames(tbl, _cname, root)
+                                       ^^^^
+NameError: name 'root' is not defined. Did you mean: '_root'?
+--- end of build log ---
