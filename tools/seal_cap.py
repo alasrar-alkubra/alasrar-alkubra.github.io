@@ -133,13 +133,16 @@ _SPAN = re.compile(r'<span class="(?:pimg|f2-card-m|cell-thumb)[^"]*">(?:(?!</sp
 _CAP = re.compile(r'<span class="(?:pimg-cap|f2-cap)">[^<]*</span>')
 
 
-def _dedupe_page(path, sec, table):
+def _dedupe_page(path, sec, table, root):
     """ممنوع نفس الصورة على كارتين في نفس الصفحة (main 25/12 13:23): المتكرر ياخد
     فريم تاني من نفس القسم، ولو القسم خلص فريماته الكارت يبقى نصّي. الختم مسموح
     يتكرر بشرط مايكونش كارتين ورا بعض."""
     t = open(path, encoding='utf-8').read()
     used = set()
-    frames = ['/assets/fallback/neutral-%s.jpg' % f for f in table.get(SECNAME.get(sec, ''), [])]
+    # (main 28/12 11:00) المسار بيتحل على القرص قبل ما يتكتب: الجدول فيه أسماء
+    # بالبادئة وأخرى من غيرها، و«neutral-» + الاسم كان بيطلّع ملف مش موجود
+    # (neutral-hospital-emergency.jpg) — صورة مكسورة على صفحة لايف.
+    frames = [p for p in (_fb_resolve(root, f) for f in table.get(SECNAME.get(sec, ''), [])) if p]
     valid = set(frames) | {SEAL}
     changed = [0]
     prev = ['']
@@ -195,13 +198,14 @@ _CHIP_ALIAS = {'أخبار': 'أحدث الأخبار', 'محافظات': 'مص�
                'سيارات': 'أحدث الأخبار'}
 
 
-def _card_frames(tbl, chip):
+def _card_frames(tbl, chip, root):
     """فريمات قسم الكارت من جدول القسم (بأسماء عربية زي ما الخريطة مكتوبة)."""
     name = _CHIP_ALIAS.get(str(chip or '').strip(), str(chip or '').strip())
     frames = tbl.get(name)
     if not frames:
         return None
-    return ['/assets/fallback/neutral-%s.jpg' % f for f in frames]
+    # نفس القاعدة: الموجود على القرص بس. اسم مش موجود = فريم مش موجود = 404 على الصفحة.
+    return [p for p in (_fb_resolve(root, f) for f in frames) if p]
 
 
 _SLUG_OF = {v: k for k, v in SECNAME.items()}
@@ -302,7 +306,7 @@ def _own_section_pass(path, tbl, max_seals=None, page_sec=''):
             # main 26/12 20:50: كارت بلا شيب ومفيش عنوان قسم قبله كان بيتخطى بصمت،
             # فبقى فريم قسم تاني عايش على صفحة القسم. الخلفية: قسم الصفحة نفسها.
             _cname = page_sec
-        frames = _card_frames(tbl, _cname)
+        frames = _card_frames(tbl, _cname, root)
         if not frames:
             return blk  # قسم مش في الخريطة: ما بنحكمش
         if src in frames:
@@ -401,7 +405,7 @@ def dedupe_images(root):
             continue
         rel = os.path.relpath(base, os.path.join(root, 'section')).split(os.sep)
         pages += 1
-        n = _dedupe_page(os.path.join(base, 'index.html'), rel[0], tbl)
+        n = _dedupe_page(os.path.join(base, 'index.html'), rel[0], tbl, root)
         if n:
             fixed += 1
             total += n
@@ -545,7 +549,7 @@ def wrong_photos(root, tbl=None):
                             if not mi:
                                 return blk
                             chip = _CHIPCARD.search(blk)
-                            frames = _card_frames(tbl, chip.group(1) if chip else _psec)
+                            frames = _card_frames(tbl, chip.group(1) if chip else _psec, root)
                             repl = next((f for f in frames if f not in t), None) or SEAL
                             if repl == SEAL:
                                 seal_used[0] += 1
