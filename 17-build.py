@@ -7515,6 +7515,21 @@ def main():
     # الحالة تُكتب في آخر البناء: نحدّثها هنا بعد أن صارت الصفحات معروفة
     state['orphan_slots'] = list(ORPHAN_SLOTS)
     state['empty_body_refused'] = list(EMPTY_BODY)
+    # عدّاد الفريمات على القرص بعد حلقة الصفحات (main 28/12 06:40): الفريم بيتعين قبل
+    # الرندر، والسؤال هل وصل للملف. الرقم ده من الصفحات نفسها، مش من عدّاد التعيين.
+    try:
+        import glob as _g0, re as _re0
+        _frw = 0
+        for _fp0 in _g0.glob(os.path.join(DIST, 'news', '*', 'index.html')):
+            try:
+                _ft0 = open(_fp0, encoding='utf-8').read()
+            except OSError:
+                continue
+            if _re0.search(r'<figure class="pfig">[\s\S]{0,600}?<img[^>]+src="/assets/fallback/', _ft0):
+                _frw += 1
+        print('page frames: %d page(s) carry a section-frame figure on disk after the page loop' % _frw, file=sys.stderr)
+    except Exception as _e0:
+        print('page frames: disk count failed %r' % (_e0,), file=sys.stderr)
     state['written_count'] = len(WRITTEN)
     _pub_keep = save_published_index(WRITTEN, _prev_news)
     save_source_urls()
