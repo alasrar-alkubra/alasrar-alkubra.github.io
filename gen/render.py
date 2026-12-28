@@ -1403,7 +1403,9 @@ def p_story(it, now, rel=(), most=(), tags=(), note=''):
     _story_img_now = str(it.get('page_image') or it.get('image') or '')
     # الختم مش صورة خبر (main 25/12 07:51): لو الحقل لسه الختم، مفيش صورة خبر — ولا
     # فيجور ولا كريدت. كريدت ناشر تحت ختم الأسرار أسوأ من مفيش كريدت.
-    _real_story_img = (bool(_story_img_now) and '/assets/fallback/' not in _story_img_now
+    # (main 28/12 06:00) فريم قسم الخبر بقى صورة الصفحة: بيتعرض فيجور تحته «صورة تعبيرية».
+    # الختم لسه مش صورة خبر (main 25/12 07:51) — هو شعار، مش صورة.
+    _real_story_img = (bool(_story_img_now)
                        and '/assets/lib/neutral.jpg' not in _story_img_now)
     if (it.get('slug') or '') in ('amrw-slama-aan-rHyl-mHmd-mnyr-qa-ala-fn-fy-qlwb-alnas',
                                    'hal-syty-yfrd-altaadl-ala-lyfrbwl-fy-aldwry-alanjlyzy-a4eb',
