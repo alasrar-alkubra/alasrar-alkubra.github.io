@@ -1136,7 +1136,9 @@ def frame_path_guard(root):
             except OSError:
                 continue
             pages += 1
-            for ref in set(_FB_REF.findall(t)):
+            # (main 28/12 08:19) البوابة تشوف المسار الميت بامتداد وبغير امتداد:
+            # الإصلاح فوق بيغطي الحالتين، فلو فضل واحد منهم البناء يفشل — وده الصح.
+            for ref in set(_FB_ANY.findall(t)):
                 if not os.path.exists(os.path.join(root, 'assets', 'fallback', ref)):
                     missing.setdefault(ref, p)
     sys.stderr.write('frame path guard: %d page(s) scanned, %d missing frame file(s)\n'
