@@ -171,6 +171,7 @@ def main():
     fire_swapped = 0
     logo_removed = 0
     logo_card_removed = 0
+    logo_onerr_fixed = 0
     police_spread = 0
     rep = {}
     badnames = {}
@@ -270,9 +271,20 @@ def main():
         # الكابشن: على فيجور الفريم بس — كابشن صورة المصدر بيفضل زي ما هو
         # الـonerror لازم يغيّر الكابشن مع الصورة
         def _onerr(m7):
-            nonlocal onerr_guarded
+            nonlocal onerr_guarded, logo_onerr_fixed
             onerr_guarded += 1
-            return ONERR_NEW % m7.group(1)
+            _tgt = m7.group(1)
+            if _tgt.startswith('/assets/lib/'):
+                # (main 29/12 13:04) احتياطي الصورة المكسورة لازم يبقى فريم القسم، مش شعار
+                # الموقع — الشعار على كارت بيبان زي «الصورة مش نزلت»، وهو نفس اللي بنحاربه.
+                _fpick = ''
+                for _f in pool:
+                    _fpick = _f
+                    break
+                if _fpick:
+                    _tgt = '/assets/fallback/' + _fpick
+                    logo_onerr_fixed += 1
+            return ONERR_NEW % _tgt
         new = ONERR.sub(_onerr, new)
 
         # كارت الصورة: فريم من عندنا ← «صورة تعبيرية» بدون أي كريدت ناشر
@@ -423,7 +435,7 @@ def main():
     print('frame hero verify: real articles without a figure = %d' % left)
     print('frame hero verify: redirect stubs (no article) = %d' % stubs)
     print('frame fire guard: %d page(s) had a fire frame with no fire in the story (swapped)' % fire_swapped)
-    print('frame logo guard: %d figure(s) + %d card image(s) showing the site logo removed' % (logo_removed, logo_card_removed))
+    print('frame logo guard: %d figure(s) + %d card image(s) showing the site logo removed + %d broken-image fallback(s) moved off the logo' % (logo_removed, logo_card_removed, logo_onerr_fixed))
     print('frame police spread: %d page(s) moved to another police-pool frame' % police_spread)
     # (main 29/12 09:28) assets/ هو المصدر، وdocs/ مرآة. لو اختلفوا، البناء هو الصح.
     _fsrc = os.path.join(ROOT, 'assets', 'fixtures.json')
