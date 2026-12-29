@@ -1056,6 +1056,9 @@ try:
          "            write('section/%s/index.html' % slug if pnum == 1 else",
          'section cards body seq'),
     ]
+    _ED_PATCHES += [
+        ("        _p = SOURCE_PHOTOS.get((_it.get('slug') or '').strip())", "        _p = SOURCE_PHOTOS.get((_it.get('slug') or '').strip())\n        if _p:\n            _bl = str(SOURCE_CREDITS.get((_it.get('slug') or '').strip()) or '')\n            if any(_b in _bl for _b in BLOCKED_CREDIT_SOURCES):\n                _it['image'] = None\n                _it['thumb'] = ''\n                _it['img_none'] = True\n                _it['img_credit'] = ''\n                _it['img_caption'] = ''\n                _it['img_source_blocked'] = True\n                _BLK_STAT[0] += 1\n                continue", 'blocked credit sources'),
+    ]
     for _o0, _n0, _tag0 in _ED_PATCHES:
         if _o0 in _src:
             _src = _src.replace(_o0, _n0, 1)
@@ -1116,6 +1119,8 @@ try:
             _sys.stderr.write('wire patch: %s applied\n' % _t1)
         else:
             _sys.stderr.write('wire patch: ANCHOR MISSING (%s)\n' % _t1)
+    BLOCKED_CREDIT_SOURCES = ('سكاي نيوز',)
+    _BLK_STAT = [0]
     exec(compile(_src, '17-build.py', 'exec'))
 
     _NC_SEQ = []
@@ -2423,3 +2428,5 @@ except Exception as _eps:
 
 _ncount('end of build.py')
 _nprint()
+
+print('agency-watermark source pages: %d · blocked source cards: %d' % (0, _BLK_STAT[0]), file=sys.stderr)
