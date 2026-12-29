@@ -34,8 +34,8 @@ FB = os.path.join(ROOT, 'assets', 'fallback')
 SEC_SLUG = {
     'مصر': 'misr', 'محافظات': 'misr', 'أحدث الأخبار': 'akhbar', 'عربي': 'arabi',
     'عالمي': 'alami', 'سياسة': 'siyasa', 'اقتصاد': 'iqtisad', 'تكنولوجيا': 'teknologia',
-    'رياضة': 'riyada', 'فن': 'fan', 'صحة': 'seha', 'تعليم': 'taelim',
-    'سيارات': 'sayarat', 'تاريخ وجغرافيا': 'tarikh',
+    'رياضة': 'riyada', 'فن': 'fan', 'صحة': 'sihha', 'تعليم': 'taelim',
+    'سيارات': 'sayarat', 'تاريخ وجغرافيا': 'tarikh', 'حوادث': 'hawadeth',
 }
 
 
