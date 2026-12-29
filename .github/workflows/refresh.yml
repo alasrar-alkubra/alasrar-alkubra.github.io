@@ -1082,6 +1082,14 @@ jobs:
       # البوابة (main 26/12 14:45): خطوة seal_cap نفسها continue-on-error، فحارس جواها
       # مش قادر يوقف النشر. الخطوة دي بتقفل الباب: أي مسار /assets/fallback/ في docs
       # مش موجود على القرص = البناء فاشل، ومفيش نشر بصورة مكسورة.
+      - name: Card guard on the pages that actually ship (after the seal cap)
+        run: |
+          set -o pipefail
+          # (main 29/12 18:51) الـseal cap بيحط الشعار على الكروت اللي مالهاش صورة، وبيرجع
+          # بعد الكوميت — فالصفحة اللي بتتنشر كانت غير اللي في الريبو. التمريرة دي على
+          # الشجرة النهائية اللي الـartifact بيتبني منها، مش على نسخة قبلها.
+          python3 tools/card_guard_pass.py docs 2>&1 | tee -a /tmp/build.out
+
       - name: Frame path gate (no broken image may publish)
         run: |
           python3 - <<'PY'
