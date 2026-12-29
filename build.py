@@ -1010,6 +1010,10 @@ try:
          "            _ln = 'section cards photo: %d of %d have a source photo (%s)\\n' % (_sn, len(lst), slug)\n"
          "            print(_ln.strip(), file=sys.stderr)\n"
          "            open('content/section-guard.txt', 'a', encoding='utf-8').write(_ln)\n"
+         "            _rn = sbody.count('/assets/news/')\n"
+         "            _rl2 = 'section cards rendered: %d source photo(s) in the rendered body (%s page %d)\\n' % (_rn, slug, pnum)\n"
+         "            print(_rl2.strip(), file=sys.stderr)\n"
+         "            open('content/section-guard.txt', 'a', encoding='utf-8').write(_rl2)\n"
          "        except Exception as _sg:\n"
          "            print('section cards guard failed: %r' % (_sg,), file=sys.stderr)\n"
          "        _ed = SECTION_LEAD_X.get(slug) or SECTION_LEAD.get(slug)",
