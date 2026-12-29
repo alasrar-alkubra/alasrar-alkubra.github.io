@@ -406,6 +406,7 @@ def main():
 
     # تحقق بعد الكتابة: الصفحات اللي لسه فيها اسم متشال
     left = {}
+    left_pages = {}
     left_refs = 0
     for root, _dirs, files in os.walk(os.path.join(ROOT, DOCS)):
         if 'index.html' not in files:
@@ -418,6 +419,11 @@ def main():
             if (_stems(name) & retired) or not (_stems(name) & allowed):
                 left[name] = left.get(name, 0) + 1
                 left_refs += 1
+                # (main 29/12 22:12) الرقم من غير اسم الصفحة مش إجابة: «remaining_refs=1»
+                # كان بيفضل أسبوع ومحدش يعرف هو فين. كل مرجع بيتسجل بمساره.
+                left_pages.setdefault(name, [])
+                if len(left_pages[name]) < 5:
+                    left_pages[name].append(os.path.relpath(root, DOCS))
 
     print('frame retire pass: pages=%d refs=%d bad_refs=%d bad_names=%d replaced=%d removed=%d seal=%d captions=%d'
           % (pages, refs, bad, bad_names, replaced, removed, unresolved, captions))
@@ -505,6 +511,7 @@ def main():
     print('frame retire verify: remaining_refs=%d remaining_names=%d' % (left_refs, len(left)))
     for n, c in sorted(left.items(), key=lambda x: -x[1])[:20]:
         print('frame still on page: %s on %d page(s)' % (n, c))
+        print('frame still on page: %s at %s' % (n, ' · '.join(left_pages.get(n, []) or ['?'])))
     return 0
 
 
