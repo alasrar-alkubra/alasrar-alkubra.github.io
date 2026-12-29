@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""بلوكين روابط داخلية في كل صفحة خبر (main 29/12 20:37).
+
+المصدر: content/internal-links.csv — صفوف page_url,section,block,rank,target_url
+جاهزة من وكيل الفهرسة. مفيش حساب هنا: بنقرا ونبني.
+
+القواعد:
+  - «ذات صلة» و«أحدث في القسم»، ٥ روابط لكل بلوك بالترتيب من rank.
+  - مفيش تكرار، مفيش رابط للصفحة نفسها.
+  - هدف مش موجود على القرص = بيتشال (مفيش رابط ميت).
+  - بلوك من غير ولا رابط = مايظهرش خالص.
+  - التمريرة idempotent: لو البلوك موجود، مش بتتضاف تاني.
+"""
+import os, sys, csv, html, re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DOCS = sys.argv[1] if len(sys.argv) > 1 else 'docs'
+CSV = os.path.join(ROOT, 'content', 'internal-links.csv')
+BASE = 'https://alasrar-alkubra.github.io'
+BLOCKS = ('ذات صلة', 'أحدث في القسم')
+MARK = 'class="pinl"'
+STYLE = ('<style>.pinl{margin:26px 0 6px}.pinl h2{font-size:1.05rem;margin:0 0 10px;'
+         'padding-inline-start:10px;border-inline-start:3px solid #b8860b}'
+         '.pinl ul{list-style:none;margin:0;padding:0}'
+         '.pinl li{padding:7px 0;border-bottom:1px solid rgba(0,0,0,.07)}'
+         '.pinl li:last-child{border-bottom:0}'
+         '.pinl a{text-decoration:none;font-size:.95rem;line-height:1.6}</style>')
+
+
+def load():
+    per = {}
+    with open(CSV, encoding='utf-8') as fh:
+        for r in csv.DictReader(fh):
+            page = (r.get('page_url') or '').strip()
+            blk = (r.get('block') or '').strip()
+            tgt = (r.get('target_url') or '').strip()
+            if not page or not tgt or blk not in BLOCKS:
+                continue
+            try:
+                rank = int(r.get('rank') or 0)
+            except ValueError:
+                rank = 0
+            per.setdefault(page, {}).setdefault(blk, []).append((rank, tgt))
+    for page in per:
+        for blk in per[page]:
+            per[page][blk].sort()
+    return per
+
+
+def path_of(url):
+    p = url.replace(BASE, '', 1).strip('/')
+    return p
+
+
+def exists(p):
+    return os.path.isfile(os.path.join(ROOT, DOCS, p, 'index.html'))
+
+
+def build_block(title, targets, page_path, used=None):
+    items = []
+    seen = used if used is not None else set()
+    for _r, t in targets:
+        tp = path_of(t)
+        if not tp or tp == page_path or tp in seen:
+            continue
+        if not exists(tp):
+            continue
+        seen.add(tp)
+        # العنوان من الصفحة الهدف نفسها (h1) — مفيش عناوين مخترعة
+        try:
+            b = open(os.path.join(ROOT, DOCS, tp, 'index.html'), encoding='utf-8', errors='replace').read()
+            m = re.search(r'<h1[^>]*>([\s\S]*?)</h1>', b)
+            name = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', m.group(1))).strip() if m else ''
+        except OSError:
+            name = ''
+        if not name:
+            name = tp.split('/')[-1]
+        items.append('<li><a href="/%s/">%s</a></li>' % (tp, html.escape(name)))
+        if len(items) >= 5:
+            break
+    if not items:
+        return ''
+    return ('<section class="pinl"><h2>%s</h2><ul>%s</ul></section>'
+            % (html.escape(title), ''.join(items)))
+
+
+def main():
+    per = load()
+    pages = 0
+    inserted = 0
+    links = 0
+    skipped_pages = []
+    for page_url, blocks in per.items():
+        p = path_of(page_url)
+        if not p:
+            continue
+        fp = os.path.join(ROOT, DOCS, p, 'index.html')
+        if not os.path.isfile(fp):
+            skipped_pages.append(p)
+            continue
+        try:
+            body = open(fp, encoding='utf-8', errors='replace').read()
+        except OSError:
+            continue
+        if MARK in body:
+            continue
+        html_blocks = []
+        used = set()
+        for title in BLOCKS:
+            b = build_block(title, blocks.get(title) or [], p, used)
+            if b:
+                html_blocks.append(b)
+                links += b.count('<li>')
+        if not html_blocks:
+            continue
+        pos = body.find('</article>')
+        if pos < 0:
+            continue
+        pos += len('</article>')
+        body = body[:pos] + STYLE + ''.join(html_blocks) + body[pos:]
+        open(fp, 'w', encoding='utf-8').write(body)
+        pages += 1
+        inserted += len(html_blocks)
+    line = ('internal links: %d page(s) · %d block(s) · %d link(s) · %d page(s) in the csv without a file'
+            % (pages, inserted, links, len(skipped_pages)))
+    print(line)
+    if skipped_pages:
+        print('internal links: no file for %s' % ' · '.join(skipped_pages[:10]))
+    try:
+        with open(os.path.join(ROOT, 'content', 'build-notes.txt'), 'a', encoding='utf-8') as fh:
+            fh.write(line + '\n')
+    except OSError:
+        pass
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
