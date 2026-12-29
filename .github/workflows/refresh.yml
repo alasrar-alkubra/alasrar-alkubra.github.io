@@ -247,6 +247,13 @@ jobs:
       - name: Pillow for the logo check
         continue-on-error: true
         run: python3 -m pip install --quiet --disable-pip-version-check pillow || echo 'pillow install failed; the logo check will log SKIPPED'
+      # (main 29/12 21:35) حقيقة الـnoindex قبل البناء: خريطة الموقع بتستثني صفحات
+      # الـnoindex، فشيله لازم يحصل قبل خطوة الخريطة مش بعدها. والسطر بيتحفظ في
+      # content/noindex-pass.txt لأن build-notes بيتكتب من الأول بعد البناء.
+      - name: One answer for noindex, before the build
+        run: |
+          set -o pipefail
+          python3 tools/noindex_fix.py docs
       - name: Build the wire from live sources
         timeout-minutes: 15
         # main 24/12 18:28: من غير التوكن، قراءة تشغيلنا من الـAPI بترجع صفر، فسطر
@@ -272,6 +279,7 @@ jobs:
           total=0; missing=0
           for f in build.py 17-build.py gen/render.py \
                    tools/install_lib.py tools/install_pending.py tools/ban_old_fallbacks.py \
+                   tools/noindex_fix.py tools/index_gate.py tools/internal_links_pass.py \
                    tools/front_photos.py tools/arabic_digits.py tools/final_frames.py \
                    tools/live_gate.py tools/seal_cap.py; do
             total=$((total+1))
@@ -719,6 +727,9 @@ jobs:
               fh.write('\n'.join(_notes) + '\n')
           print('build notes: %d line(s)' % len(_notes))
           PYBUILDLOG
+          # سطر تمريرة الـnoindex اتكتب قبل البناء، وbuild-notes اتعاد كتابته بعده —
+          # فبننقله هنا قبل فحص السطور الإلزامية، وإلا الحارس هيفشل على سطر موجود.
+          if [ -f content/noindex-pass.txt ]; then cat content/noindex-pass.txt >> content/build-notes.txt; fi
           # (main 29/12 15:50) الهيرو بصورة محايدة أو باللوجو = بناء أحمر: الفريم المحايد
           # على الهيرو بيكدب على القارئ، والهيرو النصّي شكل مقصود مش عيب.
           python3 - <<'PYHERO'
@@ -927,14 +938,14 @@ jobs:
           # (main 29/12 15:37) سطر الحارس الناقص = بناء فاشل، مش تحذير: بناء أخضر بتمريرة
           # واقعة بينشر عيب، والفشل بيوقف. القايمة دي إلزامية كل بناء.
           miss=""
-          for _p in 'frame retire pass:' 'frame logo guard:' 'frame card typographic:' 'assets mirror:' 'assets pruned:' 'frames by section:' 'hero image guard:' 'sitemap pages guard:' 'slug suffix guard:' 'card guard:' 'frame retire guard:' 'internal links:' 'search index:'; do
+          for _p in 'frame retire pass:' 'frame logo guard:' 'frame card typographic:' 'assets mirror:' 'assets pruned:' 'frames by section:' 'hero image guard:' 'sitemap pages guard:' 'slug suffix guard:' 'card guard:' 'frame retire guard:' 'internal links:' 'search index:' 'noindex pass:'; do
             grep -qF "$_p" content/build-notes.txt || miss="$miss $_p"
           done
           if [ -n "$miss" ]; then
             echo "build notes guard: MISSING:$miss" | tee -a content/build-notes.txt
             exit 1
           fi
-          echo "build notes guard: 13 of 13 required line(s) present"
+          echo "build notes guard: 14 of 14 required line(s) present"
           git add -- docs content/published-index.json content/page-first-seen.json content/page-status.json content/front-current.json content/fallback-usage.json content/modified.json content/source-urls-auto.json content/build-log.tsv content/build-notes.txt content/payloads content/archive
           if git diff --cached --quiet -- docs; then
             echo 'docs unchanged'
