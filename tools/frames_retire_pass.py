@@ -37,6 +37,10 @@ HAW_COURT = ('محكمة', 'المحكمة', 'حكم', 'أحكام', 'قضت', '
              'استئناف', 'مؤبد', 'براءة', 'غرامة', 'جلسة', 'قضائي')
 HAW_POLICE = ('ضبط', 'ضبطت', 'القبض', 'قبض', 'أمن', 'الأمن', 'شرطة', 'مخدرات', 'متهم',
               'متهمين', 'تشكيل عصابي', 'مباحث', 'كمين', 'تفتيش')
+# (main 29/12 09:23) خبر الشارع: حادث/تصادم/دهس = شرطة. و«طريق» لوحدها مش كفاية —
+# «طريق الأوتوستراد» بتيجي في أخبار ملهاش علاقة بالحوادث، فبتتحسب بس مع كلمة حادث.
+HAW_TRAFFIC = ('حادث', 'حوادث', 'تصادم', 'دهس')
+HAW_ROAD = ('طريق', 'طرق')
 # الأقوى الأول عند التعادل: النار أقوى صورة، فمتحطش على خبر ملهوش علاقة بالنار
 HAW_ORDER = (('fire', HAW_FIRE, 'neutral-news-fire-building-night.jpg'),
              ('ambulance', HAW_AMB, 'ambulance-egypt.jpg'),
@@ -71,6 +75,11 @@ def _pick_frame(sec, slug, text, fire_ok, by_sec):
         scores = []
         for name, words, img in HAW_ORDER:
             hits = [w for w in words if w in text]
+            if name == 'police':
+                thits = [w for w in HAW_TRAFFIC if w in text]
+                hits += thits
+                if thits and any(w in text for w in HAW_ROAD):
+                    hits.append('road')
             if hits and (name != 'fire' or fire_ok):
                 scores.append((len(hits), -len(scores), name, img))
         if scores:
@@ -146,6 +155,7 @@ def main():
     hero_skipped = 0
     haw_why = {}
     fire_swapped = 0
+    rep = {}
     badnames = {}
     still = {}
 
@@ -283,6 +293,9 @@ def main():
                                       '/assets/fallback/' + pick2, 1)
                     fire_swapped += 1
 
+        fm2 = re.search(r'<figure class="pfig"><img src="/assets/fallback/([^"]+)"', new)
+        if fm2:
+            rep[(sec, fm2.group(1))] = rep.get((sec, fm2.group(1)), 0) + 1
         if new != html:
             open(path, 'w', encoding='utf-8').write(new)
 
@@ -317,6 +330,22 @@ def main():
             left += 1
     print('frame hero verify: news pages without a figure = %d' % left)
     print('frame fire guard: %d page(s) had a fire frame with no fire in the story (swapped)' % fire_swapped)
+    # (main 29/12 09:28) assets/ هو المصدر، وdocs/ مرآة. لو اختلفوا، البناء هو الصح.
+    _fsrc = os.path.join(ROOT, 'assets', 'fixtures.json')
+    _fdst = os.path.join(ROOT, DOCS, 'assets', 'fixtures.json')
+    if os.path.isfile(_fsrc):
+        try:
+            with open(_fsrc, 'rb') as f1, open(_fdst, 'rb') as f2:
+                _same = f1.read() == f2.read()
+        except OSError:
+            _same = False
+        print('fixtures mirror: %s' % ('identical' if _same else 'differs'))
+    else:
+        print('fixtures mirror: source missing (assets/fixtures.json)')
+    if rep:
+        (wsec, wname), wn = max(rep.items(), key=lambda kv: kv[1])
+        print('frame repeat guard: max repeats of one frame in a section = %d (%s in %s)'
+              % (wn, wname, wsec))
     if haw_why:
         print('frame hero hawadeth match: %s (من كلام الخبر)'
               % ' '.join('%s=%d' % (k, haw_why[k]) for k in ('fire', 'ambulance', 'court', 'police', 'neutral') if k in haw_why))
