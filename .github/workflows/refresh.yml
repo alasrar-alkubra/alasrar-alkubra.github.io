@@ -737,6 +737,31 @@ jobs:
               fh.write(line + '\n')
           raise SystemExit(1 if bad else 0)
           PYHERO
+          # (main 29/12 17:09) كل رابط في السايتماب لازم يكون ليه ملف في docs — رابط واحد
+          # من غير ملف = ٤٠٤ بيتبعت لجوجل، وبناء أحمر باسم الرابط.
+          python3 - <<'PYSMAP'
+          import os, re
+          try:
+              t = open('docs/sitemap.xml', encoding='utf-8').read()
+          except OSError:
+              t = ''
+          urls = re.findall(r'<loc>([^<]+)</loc>', t)
+          orph = []
+          for u in urls:
+              p = u.split('alasrar-alkubra.github.io', 1)[-1].strip('/')
+              cand = os.path.join('docs', p, 'index.html') if p else os.path.join('docs', 'index.html')
+              if os.path.exists(cand) or os.path.exists(os.path.join('docs', p)):
+                  continue
+              orph.append(p or '/')
+          line = ('sitemap pages guard: %d urls · %d orphan(s)' % (len(urls), len(orph))
+                  if not orph else
+                  'sitemap pages guard: FAIL: %d of %d url(s) have no file: %s'
+                  % (len(orph), len(urls), ' · '.join(orph[:20])))
+          print(line)
+          with open('content/build-notes.txt', 'a', encoding='utf-8') as fh:
+              fh.write(line + '\n')
+          raise SystemExit(1 if orph else 0)
+          PYSMAP
           # (main 29/12 14:20) البناء بيضيف ومابيمسحش: docs بتترجّع من git بعد بناء سابق،
           # فأي صورة اتحذفت من assets/news تفضل معروضة على الموقع للأبد. التمريرة دي
           # بتمسح من docs/assets/news كل ملف مش موجود في assets/news، وبتسجّل الرقم.
@@ -772,14 +797,14 @@ jobs:
           # (main 29/12 15:37) سطر الحارس الناقص = بناء فاشل، مش تحذير: بناء أخضر بتمريرة
           # واقعة بينشر عيب، والفشل بيوقف. القايمة دي إلزامية كل بناء.
           miss=""
-          for _p in 'frame retire pass:' 'frame logo guard:' 'frame card typographic:' 'assets mirror:' 'assets pruned:' 'frames by section:' 'hero image guard:'; do
+          for _p in 'frame retire pass:' 'frame logo guard:' 'frame card typographic:' 'assets mirror:' 'assets pruned:' 'frames by section:' 'hero image guard:' 'sitemap pages guard:'; do
             grep -qF "$_p" content/build-notes.txt || miss="$miss $_p"
           done
           if [ -n "$miss" ]; then
             echo "build notes guard: MISSING:$miss" | tee -a content/build-notes.txt
             exit 1
           fi
-          echo "build notes guard: 7 of 7 required line(s) present"
+          echo "build notes guard: 8 of 8 required line(s) present"
           git add -- docs content/published-index.json content/page-first-seen.json content/page-status.json content/front-current.json content/fallback-usage.json content/modified.json content/source-urls-auto.json content/build-log.tsv content/build-notes.txt content/payloads content/archive
           if git diff --cached --quiet -- docs; then
             echo 'docs unchanged'
