@@ -193,6 +193,19 @@
     "constraint": null,
     "section": "أحدث الأخبار",
     "added": "2026-12-29"
+   },
+   {
+    "frame": "neutral-news-auditorium-seats",
+    "file": "neutral-news-auditorium-seats.jpg",
+    "w": 1200,
+    "h": 675,
+    "country": null,
+    "place": null,
+    "depicts": null,
+    "licence": "Pexels License",
+    "author": null,
+    "source_file": null,
+    "constraint": null
    }
   ],
   "اقتصاد": [
@@ -5246,23 +5259,6 @@
     "added": "2026-12-29"
    },
    {
-    "frame": "neutral-accidents-ramp-empty",
-    "file": "neutral-accidents-ramp-empty.jpg",
-    "w": 1600,
-    "h": 1060,
-    "country": null,
-    "place": null,
-    "depicts": "Entrance to underground parking with empty spaces under concrete roof at night time S",
-    "licence": "Pexels License",
-    "licence_url": "https://www.pexels.com/license/",
-    "author": "",
-    "source_file": "https://www.pexels.com/photo/5269678/",
-    "source_cdn": "https://images.pexels.com/photos/5269678/pexels-photo-5269678.jpeg",
-    "constraint": null,
-    "section": "حوادث",
-    "added": "2026-12-29"
-   },
-   {
     "frame": "neutral-accidents-parking-barriers",
     "file": "neutral-accidents-parking-barriers.jpg",
     "w": 1600,
@@ -5363,6 +5359,32 @@
     "constraint": null,
     "section": "حوادث",
     "added": "2026-12-29"
+   },
+   {
+    "frame": "neutral-accidents-guardrail-fog",
+    "file": "neutral-accidents-guardrail-fog.jpg",
+    "w": 1200,
+    "h": 675,
+    "country": null,
+    "place": null,
+    "depicts": null,
+    "licence": "Pexels License",
+    "author": null,
+    "source_file": null,
+    "constraint": null
+   },
+   {
+    "frame": "neutral-accidents-landslide-road",
+    "file": "neutral-accidents-landslide-road.jpg",
+    "w": 1200,
+    "h": 675,
+    "country": null,
+    "place": null,
+    "depicts": null,
+    "licence": "Pexels License",
+    "author": null,
+    "source_file": null,
+    "constraint": null
    }
   ]
  },
