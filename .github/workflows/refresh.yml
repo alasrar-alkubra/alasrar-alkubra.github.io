@@ -888,6 +888,10 @@ jobs:
           # (main 29/12 20:41) والروابط كمان على الشجرة اللي بتتنشر: التمريرة idempotent
           # (بصمة `pinl`)، فتشغيلها مرتين مش بيكرر بلوك.
           python3 tools/internal_links_pass.py docs
+          # (main 29/12 21:34) فهرس البحث = الصفحات المنشورة اللي على الديسك، مش ناتج
+          # الجولة: الستَب وnoindex بره الفهرس، وأي published على الديسك جوّه، والقسم
+          # من صفحة الخبر نفسها. سطره إلزامي وبيفشل لو فضل ستَب أو noindex.
+          python3 tools/index_gate.py docs
           # (main 29/12 14:20) البناء بيضيف ومابيمسحش: docs بتترجّع من git بعد بناء سابق،
           # فأي صورة اتحذفت من assets/news تفضل معروضة على الموقع للأبد. التمريرة دي
           # بتمسح من docs/assets/news كل ملف مش موجود في assets/news، وبتسجّل الرقم.
@@ -923,14 +927,14 @@ jobs:
           # (main 29/12 15:37) سطر الحارس الناقص = بناء فاشل، مش تحذير: بناء أخضر بتمريرة
           # واقعة بينشر عيب، والفشل بيوقف. القايمة دي إلزامية كل بناء.
           miss=""
-          for _p in 'frame retire pass:' 'frame logo guard:' 'frame card typographic:' 'assets mirror:' 'assets pruned:' 'frames by section:' 'hero image guard:' 'sitemap pages guard:' 'slug suffix guard:' 'card guard:' 'frame retire guard:' 'internal links:'; do
+          for _p in 'frame retire pass:' 'frame logo guard:' 'frame card typographic:' 'assets mirror:' 'assets pruned:' 'frames by section:' 'hero image guard:' 'sitemap pages guard:' 'slug suffix guard:' 'card guard:' 'frame retire guard:' 'internal links:' 'search index:'; do
             grep -qF "$_p" content/build-notes.txt || miss="$miss $_p"
           done
           if [ -n "$miss" ]; then
             echo "build notes guard: MISSING:$miss" | tee -a content/build-notes.txt
             exit 1
           fi
-          echo "build notes guard: 12 of 12 required line(s) present"
+          echo "build notes guard: 13 of 13 required line(s) present"
           git add -- docs content/published-index.json content/page-first-seen.json content/page-status.json content/front-current.json content/fallback-usage.json content/modified.json content/source-urls-auto.json content/build-log.tsv content/build-notes.txt content/payloads content/archive
           if git diff --cached --quiet -- docs; then
             echo 'docs unchanged'
