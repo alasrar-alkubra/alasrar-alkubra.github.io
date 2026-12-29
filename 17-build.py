@@ -6601,10 +6601,8 @@ def main():
         _hero_photo = [i for i in _hero_all if _real_photo(i)]
         _hero_pick = _hero_photo or _hero_all
         _lead = sorted(_hero_pick, key=lambda i: (_item_age_h(i), 0 if _real_photo(i) else 1))[0]
-        # (main 29/12 18:05) السطر كان على stderr فماوصلش build-notes: الحارس اللي
-        # رقمه مش في الملف مالوش وجود.
         print('hero photo pool: %d of %d hero candidate(s) have a real photo'
-              % (len(_hero_photo), len(_hero_all)))
+              % (len(_hero_photo), len(_hero_all)), file=sys.stderr)
         print('hero pool: %d desk-written inside %dh, lead age %.1fh, photo=%s'
               % (len(_hero_all), HERO_WINDOW_H, _item_age_h(_lead), bool(_real_photo(_lead))),
               file=sys.stderr)
@@ -7577,7 +7575,18 @@ def main():
                 it['page_image'] = _ex
                 it['img_caption'] = it.get('img_caption') or 'رسم توضيحي'
 
-        if it['kind'] == 'video':
+        # (main 29/12 18:37) صورة الخبر الحقيقية هي الـog:image؛ ثمبنيل يوتيوب آخر حل.
+        # قبل كده أي خبر kind=video كان بياخد الثمبنيل بلا شرط، فالصفحة صورتها حقيقية
+        # ولما حد يشارك اللينك يطلع ثمبنيل ٤٨٠×٣٦٠ بكتابة محروقة.
+        _og_real = ''
+        for _k in ('page_image', 'image'):
+            _v = str(it.get(_k) or '')
+            if _v and '/assets/lib/neutral.jpg' not in _v and '/assets/og/' not in _v:
+                _og_real = _v
+                break
+        if _og_real:
+            img, og_w, og_h = _og_real, None, None
+        elif it['kind'] == 'video':
             img, og_w, og_h = ('https://i.ytimg.com/vi/%s/hqdefault.jpg' % it['video_id']), 480, 360
         elif ((it.get('slug') or '') in PHOTO_RIGHTS
               or (it.get('img_library') and it.get('img_licence') and it.get('img_credit_url'))) and it.get('image'):
