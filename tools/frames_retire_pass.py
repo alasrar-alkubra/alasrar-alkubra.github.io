@@ -106,6 +106,15 @@ CAP = re.compile(r'(<figcaption[^>]*>)([\s\S]*?)(</figcaption>)')
 # (main 29/12 08:26) الفريم على الكارت كان بيقول «الصورة: الشرق الأوسط» — نسبة غلط لقارئ.
 # (main 29/12 08:28) الـonerror بيسقط على فريم من مكتبتنا، والكابشن بيفضل كريدت الناشر.
 # فبنجبر الـhandler نفسه يغيّر الكابشن في نفس اللحظة — البحث من فوق (closest) مش من الجنب.
+# (main 29/12 12:45) حارس الشعار على المسار مش على العنصر: أي <img src="/assets/lib/...">
+# بره الهيدر ممنوع. الكارت في الرئيسية <span class="f2-card-m"> مش فيجور، فحارس الفيجور عدّاه.
+LOGO_ANY = re.compile(r'<img[^>]*src="/assets/lib/[^"]+"[^>]*>')
+AR2SEC = {'حوادث': 'hawadeth', 'رياضة': 'riyada', 'فن': 'fan', 'عالمي': 'alami', 'عربي': 'arabi',
+          'اقتصاد': 'iqtisad', 'سياسة': 'siyasa', 'محافظات': 'mohafazat', 'أخبار': 'akhbar',
+          'مصر': 'misr', 'تعليم': 'taelim', 'صحة': 'sihha', 'سيارات': 'sayarat',
+          'تكنولوجيا': 'teknologia', 'تاريخ': 'tarikh'}
+CHIP = re.compile(r'<span class="f2-chip">([^<]{1,20})</span>')
+
 ONERR = re.compile(r"onerror=\"this\.onerror=null;this\.src='(/assets/(?:fallback|lib)/[^']+)'\"")
 ONERR_NEW = ("onerror=\"this.onerror=null;this.src='%s';"
              "var c=this.closest('a')||this.parentNode;if(c){var k=c.querySelector('.pimg-cap');"
@@ -161,6 +170,7 @@ def main():
     haw_why = {}
     fire_swapped = 0
     logo_removed = 0
+    logo_card_removed = 0
     police_spread = 0
     rep = {}
     badnames = {}
@@ -229,6 +239,34 @@ def main():
                 if '/assets/lib/neutral.jpg' in m9.group(0):
                     new = new.replace(m9.group(0), '')
                     logo_removed += 1
+        # (main 29/12 12:45) الشعار بره الهيدر: بيتشال من أي كارت، والكارت بياخد فريم قسمه.
+        if '/assets/lib/' in new:
+            _hm = re.search(r'<header[\s\S]*?</header>', new)
+            _hs, _he = (_hm.start(), _hm.end()) if _hm else (-1, -1)
+
+            def _logo_card(m10):
+                nonlocal logo_card_removed
+                if _hs <= m10.start() < _he:
+                    return m10.group(0)
+                logo_card_removed += 1
+                _chip = None
+                for _c in CHIP.finditer(new[max(0, m10.start() - 1200):m10.start()]):
+                    _chip = _c.group(1).strip()
+                _csec = AR2SEC.get(_chip or '', sec)
+                _cpool = list(by_sec.get(_csec) or []) or list(by_sec.get(sec) or []) or list(pool_all)
+                _cpick = ''
+                for _f in _cpool:
+                    if _f not in used:
+                        _cpick = _f
+                        used.add(_f)
+                        break
+                if not _cpick:
+                    return ''
+                _tag = m10.group(0).replace('/assets/lib/', '/assets/fallback/').replace(
+                    re.search(r'src="/assets/lib/([^"]+)"', m10.group(0)).group(1), _cpick)
+                _tag = re.sub(r'alt="[^"]*"', 'alt=""', _tag)
+                return _tag
+            new = LOGO_ANY.sub(_logo_card, new)
         # الكابشن: على فيجور الفريم بس — كابشن صورة المصدر بيفضل زي ما هو
         # الـonerror لازم يغيّر الكابشن مع الصورة
         def _onerr(m7):
@@ -385,7 +423,7 @@ def main():
     print('frame hero verify: real articles without a figure = %d' % left)
     print('frame hero verify: redirect stubs (no article) = %d' % stubs)
     print('frame fire guard: %d page(s) had a fire frame with no fire in the story (swapped)' % fire_swapped)
-    print('frame logo guard: %d figure(s) showing the site logo removed' % logo_removed)
+    print('frame logo guard: %d figure(s) + %d card image(s) showing the site logo removed' % (logo_removed, logo_card_removed))
     print('frame police spread: %d page(s) moved to another police-pool frame' % police_spread)
     # (main 29/12 09:28) assets/ هو المصدر، وdocs/ مرآة. لو اختلفوا، البناء هو الصح.
     _fsrc = os.path.join(ROOT, 'assets', 'fixtures.json')
