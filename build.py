@@ -1012,7 +1012,8 @@ try:
          "            open('content/section-guard.txt', 'a', encoding='utf-8').write(_ln)\n"
 
          "        except Exception as _sg:\n"
-         "            print('section cards guard failed: %r' % (_sg,), file=sys.stderr)\n"
+         "            import traceback as _tb7\n"
+         "            print('section cards guard failed: %s' % (_tb7.format_exc().strip().replace(chr(10), ' | ')[-300:],), file=sys.stderr)\n"
          "        _ed = SECTION_LEAD_X.get(slug) or SECTION_LEAD.get(slug)",
          'section cards photo'),
         # (main 29/12 11:27) عدّ الصور في المتن النهائي قبل الكتابة: الفرق بين «القايمة فيها صور»
@@ -1023,8 +1024,11 @@ try:
          "                _rl2 = ('section cards rendered: %d source photo(s) in the body (%s page %d)\\n' % (_rn, slug, pnum)) if (slug == 'hawadeth' and pnum == 1) else ''\n"
          "                print(_rl2.strip(), file=sys.stderr)\n"
          "                open('content/section-guard.txt', 'a', encoding='utf-8').write(_rl2)\n"
-         "            except Exception:\n"
-         "                pass\n"
+         "            except Exception as _re9:\n"
+         "                import traceback as _tb9\n"
+         "                _msg9 = 'section cards rendered guard failed (%s page %d): %s' % (slug, pnum, _tb9.format_exc().strip().replace(chr(10), ' | ')[-300:])\n"
+         "                print(_msg9, file=sys.stderr)\n"
+         "                open('content/section-guard.txt', 'a', encoding='utf-8').write(_msg9 + chr(10))\n"
          "            write('section/%s/index.html' % slug if pnum == 1 else",
          'section cards rendered'),
         # (main 29/12 10:08) هدف التحويل لازم مسار كامل /news/<slug>/ — سلَغ لوحده كان بيودّي 404
@@ -1098,6 +1102,18 @@ try:
         else:
             _sys.stderr.write('wire patch: ANCHOR MISSING (%s)\n' % _t1)
     exec(compile(_src, '17-build.py', 'exec'))
+    # (29/12 12:00) العدد من الملف المكتوب على القرص، مش من المتن في الذاكرة
+    try:
+        _wo = __import__('os')
+        for _ws in ('hawadeth', 'akhbar', 'misr'):
+            _wp = _wo.path.join('docs', 'section', _ws, 'index.html')
+            _wh = open(_wp, encoding='utf-8').read()
+            _wl = ('section cards rendered: %d source photo(s) in the written file (%s page 1)'
+                   % (_wh.count('/assets/news/'), _ws))
+            print(_wl, file=sys.stderr)
+            open('content/section-guard.txt', 'a', encoding='utf-8').write(_wl + '\n')
+    except Exception as _we:
+        print('section cards rendered: written file check failed: %r' % (_we,), file=sys.stderr)
 finally:
     import os as _os
     # فهرس خرائط في مسار إضافي (main 18/12 20:44): جوجل مش قادر يجيب /sitemap.xml من
@@ -2360,3 +2376,19 @@ except Exception as _eps:
         _sh.stderr.write('page status: unmeasured (%r)\n' % (_eps,))
     except Exception:
         pass
+
+# (29/12 12:12) عدّاد صور المصدر على صفحة حوادث في نقاط محددة من البناء:
+# الرقم في المتن مش دليل على الملف، والفرق بين النقطتين هو التمريرة اللي بتشيلهم.
+def _ncount(_tag):
+    try:
+        import os as _no, sys as _ns
+        _np = _no.path.join('docs', 'section', 'hawadeth', 'index.html')
+        _nt = open(_np, encoding='utf-8').read()
+        _nl = 'section cards rendered: %d source photo(s) in the file (%s)' % (_nt.count('/assets/news/'), _tag)
+        print(_nl, file=_ns.stderr)
+        open('content/section-guard.txt', 'a', encoding='utf-8').write(_nl + '\n')
+    except Exception as _ne:
+        print('section cards rendered: counter failed (%s): %r' % (_tag, _ne), file=sys.stderr)
+
+
+_ncount('end of build.py')
