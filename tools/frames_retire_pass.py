@@ -160,6 +160,7 @@ def main():
     hero_skipped = 0
     haw_why = {}
     fire_swapped = 0
+    logo_removed = 0
     police_spread = 0
     rep = {}
     badnames = {}
@@ -212,7 +213,9 @@ def main():
                 if gone:
                     removed += 1
                 else:
-                    new = new.replace('/assets/fallback/' + name, '/assets/lib/neutral.jpg')
+                    # (main 29/12 09:51) الشعار مش صورة خبر: لو الفيجور مش قابل للحذف،
+                    # بنحذف الصورة نفسها من الفيجور والتعبئة بعدها بتديله فريم قسمه.
+                    new = re.sub(r'<img[^>]*src="/assets/fallback/' + re.escape(name) + r'"[^>]*>', '', new)
                     unresolved += 1
         for name, c in page_bad.items():
             bad += c
@@ -220,6 +223,12 @@ def main():
             badnames[name] = badnames.get(name, 0) + 1
             still[name] = still.get(name, 0) + 1
 
+        # (main 29/12 09:51) شعار الموقع دخل كصورة خبر على صفحات: بيتشال والفيجور يتعاد تعبئته
+        if '/assets/lib/neutral.jpg' in new:
+            for m9 in list(FIG.finditer(new)):
+                if '/assets/lib/neutral.jpg' in m9.group(0):
+                    new = new.replace(m9.group(0), '')
+                    logo_removed += 1
         # الكابشن: على فيجور الفريم بس — كابشن صورة المصدر بيفضل زي ما هو
         # الـonerror لازم يغيّر الكابشن مع الصورة
         def _onerr(m7):
@@ -376,6 +385,7 @@ def main():
     print('frame hero verify: real articles without a figure = %d' % left)
     print('frame hero verify: redirect stubs (no article) = %d' % stubs)
     print('frame fire guard: %d page(s) had a fire frame with no fire in the story (swapped)' % fire_swapped)
+    print('frame logo guard: %d figure(s) showing the site logo removed' % logo_removed)
     print('frame police spread: %d page(s) moved to another police-pool frame' % police_spread)
     # (main 29/12 09:28) assets/ هو المصدر، وdocs/ مرآة. لو اختلفوا، البناء هو الصح.
     _fsrc = os.path.join(ROOT, 'assets', 'fixtures.json')
