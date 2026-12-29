@@ -2588,6 +2588,18 @@ SEAL_FRAME = {'id': 'seal', 'file': '/assets/lib/neutral.jpg'}
 # من أي مسار: لا الخريطة ولا التوزيع المعتمد ولا المكتبة ولا تمريرة الفريم المصري.
 RETIRED_FRAMES = {'havana', 'taiz', 'aden-port-yemen', 'supreme-court-us',
                   'weather-sea', 'dam-reservoir', 'infra-road-2', 'infra-bridge-2'}
+# مصدر واحد للحقيقة (main 29/12 21:11): القايمة اللي فوق كانت ٨ أسماء بس، و
+# content/frames-retired.json فيه ٧٣. الفريم اللي مش في القايمة دي الباني بيحطه،
+# وبعدين تمريرة الفريم بتشيله — يعني لو التمريرة وقعت بيرجع. بنقرا الملف هنا
+# كمان عشان الفريم المتقاعد مايتحطش من الأصل، مش يتنضف بعدين.
+try:
+    with open(os.path.join(ROOT, 'content/frames-retired.json'), encoding='utf-8') as _rfh:
+        for _rx in (json.load(_rfh).get('retired') or []):
+            _rn = str((_rx or {}).get('frame') or '').strip().lower()
+            if _rn:
+                RETIRED_FRAMES.add(_rn)
+except Exception as _re:
+    print('retired frames list unreadable: %r' % (_re,), file=sys.stderr)
 
 
 _DBG_IMG_N = [0]
