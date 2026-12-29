@@ -747,20 +747,42 @@ jobs:
               t = ''
           urls = re.findall(r'<loc>([^<]+)</loc>', t)
           orph = []
+          twin = []
           for u in urls:
               p = u.split('alasrar-alkubra.github.io', 1)[-1].strip('/')
+              # (main 29/12 17:30) الصفحة = index.html جوه المجلد، أو ملف .html باسمها.
+              # المجلد الفاضي مش صفحة.
               cand = os.path.join('docs', p, 'index.html') if p else os.path.join('docs', 'index.html')
-              if os.path.exists(cand) or os.path.exists(os.path.join('docs', p)):
+              if not os.path.exists(cand) and os.path.exists(os.path.join('docs', p + '.html')):
+                  cand = os.path.join('docs', p + '.html')
+              if not os.path.exists(cand):
+                  orph.append(p or '/')
                   continue
+              # (main 29/12 17:32) صفحة حقيقية = فيها h1، ومش noindex، ومش stub تحويل.
+              # الـstub اللي بترجع ٢٠٠ ومش في السايتماب سلوك صح؛ الـstub اللي في السايتماب عيب.
+              try:
+                  h = open(cand, encoding='utf-8', errors='replace').read()
+              except OSError:
+                  h = ''
+              if not re.search(r'<h1[\s>]', h):
+                  twin.append('%s (no h1)' % (p or '/'))
+              elif 'noindex' in h:
+                  twin.append('%s (noindex)' % (p or '/'))
+              elif re.search(r'http-equiv="refresh"', h):
+                  twin.append('%s (redirect stub)' % (p or '/'))
               orph.append(p or '/')
-          line = ('sitemap pages guard: %d urls · %d orphan(s)' % (len(urls), len(orph))
-                  if not orph else
-                  'sitemap pages guard: FAIL: %d of %d url(s) have no file: %s'
-                  % (len(orph), len(urls), ' · '.join(orph[:20])))
+          line = 'sitemap pages guard: %d urls · %d orphan(s) · %d not-a-real-page' % (
+              len(urls), len(orph), len(twin))
+          if orph:
+              line = ('sitemap pages guard: FAIL: %d of %d url(s) have no file: %s'
+                      % (len(orph), len(urls), ' · '.join(orph[:20])))
+          elif twin:
+              line = ('sitemap pages guard: FAIL: %d url(s) in the sitemap are not real pages: %s'
+                      % (len(twin), ' · '.join(twin[:10])))
           print(line)
           with open('content/build-notes.txt', 'a', encoding='utf-8') as fh:
               fh.write(line + '\n')
-          raise SystemExit(1 if orph else 0)
+          raise SystemExit(1 if (orph or twin) else 0)
           PYSMAP
           # (main 29/12 14:20) البناء بيضيف ومابيمسحش: docs بتترجّع من git بعد بناء سابق،
           # فأي صورة اتحذفت من assets/news تفضل معروضة على الموقع للأبد. التمريرة دي
