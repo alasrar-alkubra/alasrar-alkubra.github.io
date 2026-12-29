@@ -999,6 +999,12 @@ try:
          "        _ed = SECTION_LEAD_X.get(slug) or SECTION_LEAD.get(slug)",
          "        lst = sorted(_lst0, key=lambda _i: (_sec_age(_i), 0 if _src_photo_ok(_i) else 1))\n"
          "        apply_source_photos(lst); apply_edits(lst, force_image=True)\n"
+         "        try:\n"
+         "            _sn = sum(1 for _i in lst if str(_i.get('image') or '').startswith('/assets/news/'))\n"
+         "            print('section cards photo: %d of %d have a source photo (%s)'\n"
+         "                  % (_sn, len(lst), slug), file=sys.stderr)\n"
+         "        except Exception:\n"
+         "            pass\n"
          "        _ed = SECTION_LEAD_X.get(slug) or SECTION_LEAD.get(slug)",
          'section cards photo'),
         # (main 29/12 10:08) هدف التحويل لازم مسار كامل /news/<slug>/ — سلَغ لوحده كان بيودّي 404
@@ -2242,6 +2248,67 @@ try:
         pass
 except Exception as _eh:
     _sh.stderr.write('hero photos: unmeasured (%r)\n' % (_eh,))
+
+
+# (main 29/12 10:27) التحويلات: الهدف لازم يكون صفحة حقيقية (موجودة + فيها h1)،
+# والسلسلة تتقصّر للهدف النهائي. التحويل لسلَغ مالوش صفحة = لينك ميت في صمت.
+try:
+    import glob as _rg, os as _ro, re as _re2
+
+    def _rd_target(_t):
+        _m = _re2.search(r'<meta http-equiv="refresh" content="0;url=([^"]+)"', _t)
+        return _m.group(1).strip() if _m else ''
+
+    _rd_n = _rd_bad = _rd_chain = _rd_fix = 0
+    for _rp in _rg.glob('docs/**/index.html', recursive=True):
+        try:
+            _rh = open(_rp, encoding='utf-8').read()
+        except OSError:
+            continue
+        _t0 = _rd_target(_rh)
+        if not _t0:
+            continue
+        _rd_n += 1
+        if not _t0.startswith('/'):
+            _rd_bad += 1
+            print('redirect target is not absolute: %s -> %s' % (_rp, _t0), file=sys.stderr)
+            continue
+        _t, _hop = _t0, 0
+        while _hop < 6:
+            _nf = _ro.path.join('docs', _t.lstrip('/').rstrip('/'), 'index.html')
+            if not _ro.path.exists(_nf):
+                break
+            try:
+                _nh = open(_nf, encoding='utf-8').read()
+            except OSError:
+                break
+            _n1 = _rd_target(_nh)
+            if not _n1 or _n1 == _t:
+                break
+            _t, _hop = _n1, _hop + 1
+        if _hop:
+            _rd_chain += 1
+            print('redirect chain: %d hop(s) %s -> %s' % (_hop, _rp, _t), file=sys.stderr)
+            if _t != _t0:
+                try:
+                    open(_rp, 'w', encoding='utf-8').write(_rh.replace(_t0, _t))
+                    _rd_fix += 1
+                except OSError:
+                    pass
+        _ff = _ro.path.join('docs', _t.lstrip('/').rstrip('/'), 'index.html')
+        _ok = _ro.path.exists(_ff)
+        if _ok:
+            try:
+                _ok = '<h1' in open(_ff, encoding='utf-8').read()
+            except OSError:
+                _ok = False
+        if not _ok:
+            _rd_bad += 1
+            print('redirect target missing: %s -> %s' % (_rp, _t), file=sys.stderr)
+    print('redirect guard: %d stub(s) · %d bad target(s) · %d chain(s) · %d shortened'
+          % (_rd_n, _rd_bad, _rd_chain, _rd_fix), file=sys.stderr)
+except Exception as _re3:
+    _sh.stderr.write('redirect guard failed: %r\n' % (_re3,))
 
 
 # (main 27/12 20:09) حالة كل صفحة على صفوف الإصدار: published أو blocked_thin.
