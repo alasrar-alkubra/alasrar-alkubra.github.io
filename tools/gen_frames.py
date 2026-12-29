@@ -185,6 +185,45 @@ def main():
               {'generated': 'from content/frames-index.json', 'images': neutral})
     _say('frames neutral: queued %d (list %s)' % (len(neutral), 'written' if neutral else 'kept'))
 
+    # التوزيع يتولّد من المرجع (main 29/12 08:46): أي صف بفريم مش في المرجع بيتشال،
+    # وأي صف لسلَغ مالهاش صفحة بيتشال. التوزيع مش المفروض يبقى فيه حاجة مش موجودة.
+    try:
+        asg_path = os.path.join(ROOT, 'content', 'fallback-assign.json')
+        asg = json.load(open(asg_path, encoding='utf-8'))
+        items = asg.get('items') or {}
+        ok_names = set()
+        for f in frames:
+            ok_names.add(str(f['id']))
+            ok_names.add(str(f['file']))
+            ok_names.add(str(f['file'])[:-4] if str(f['file']).endswith('.jpg') else str(f['file']))
+        pages = set()
+        try:
+            pi = json.load(open(os.path.join(ROOT, 'content', 'published-index.json'), encoding='utf-8'))
+            pages = set(str(x) for x in (pi.get('slugs') or []))
+        except Exception:
+            pages = set()
+        kept = {}
+        dropped_frame = 0
+        dropped_page = 0
+        for slug, val in items.items():
+            v = str(val)
+            base = v.rsplit('neutral-', 1)[-1].rsplit('.', 1)[0] if v.startswith('/') else v
+            if not (base in ok_names or base + '.jpg' in ok_names
+                    or 'neutral-' + base + '.jpg' in ok_names):
+                dropped_frame += 1
+                continue
+            if pages and slug not in pages:
+                dropped_page += 1
+                continue
+            kept[slug] = val
+        asg['items'] = kept
+        asg['generated_note'] = 'filtered against content/frames-index.json + published-index.json at build time'
+        _dump(asg_path, asg)
+        _say('frames assign: rows=%d kept=%d dropped_frame=%d dropped_no_page=%d'
+             % (len(items), len(kept), dropped_frame, dropped_page))
+    except Exception as exc:  # noqa: BLE001
+        _say('frames assign: SKIPPED (%r)' % (exc,))
+
     _say('frames: source=content/frames-index.json total=%d retired=%d place_specific=%d missing=%d'
           % (total_names, len(ret_rows), len(place_specific), len(missing)))
     _say('frames lib: files=%d sections=%d retired_in_source=%d'
