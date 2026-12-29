@@ -719,6 +719,31 @@ jobs:
               fh.write('\n'.join(_notes) + '\n')
           print('build notes: %d line(s)' % len(_notes))
           PYBUILDLOG
+          # (main 29/12 14:20) البناء بيضيف ومابيمسحش: docs بتترجّع من git بعد بناء سابق،
+          # فأي صورة اتحذفت من assets/news تفضل معروضة على الموقع للأبد. التمريرة دي
+          # بتمسح من docs/assets/news كل ملف مش موجود في assets/news، وبتسجّل الرقم.
+          python3 - <<'PYPRUNE'
+          import os
+          src = 'assets/news'
+          dst = os.path.join('docs', 'assets', 'news')
+          have = set(os.listdir(src)) if os.path.isdir(src) else set()
+          total = len(os.listdir(dst)) if os.path.isdir(dst) else 0
+          pruned = 0
+          if os.path.isdir(dst):
+              for f in sorted(os.listdir(dst)):
+                  if f in have:
+                      continue
+                  try:
+                      os.remove(os.path.join(dst, f))
+                      pruned += 1
+                  except OSError:
+                      pass
+          left = len(os.listdir(dst)) if os.path.isdir(dst) else 0
+          line = 'assets mirror: %d in source · %d pruned · %d left in docs' % (len(have), pruned, left)
+          print(line)
+          with open('content/build-notes.txt', 'a', encoding='utf-8') as fh:
+              fh.write(line + '\n')
+          PYPRUNE
           git add -- docs content/published-index.json content/page-first-seen.json content/page-status.json content/front-current.json content/fallback-usage.json content/modified.json content/source-urls-auto.json content/build-log.tsv content/build-notes.txt content/payloads content/archive
           if git diff --cached --quiet -- docs; then
             echo 'docs unchanged'
