@@ -90,46 +90,70 @@ def main():
     pages = 0
     inserted = 0
     links = 0
-    skipped_pages = []
+    nofile = []
+    noarticle = []
+    readerr = []
+    emptyblock = []
+    done = 0
     for page_url, blocks in per.items():
         p = path_of(page_url)
         if not p:
+            emptyblock.append(page_url)
             continue
         fp = os.path.join(ROOT, DOCS, p, 'index.html')
         if not os.path.isfile(fp):
-            skipped_pages.append(p)
+            nofile.append(p)
             continue
         try:
             body = open(fp, encoding='utf-8', errors='replace').read()
         except OSError:
+            readerr.append(p)
             continue
         if MARK in body:
+            done += 1
+            continue
+        pos = body.find('</article>')
+        if pos < 0:
+            noarticle.append(p)
             continue
         html_blocks = []
+        page_links = 0
         used = set()
         for title in BLOCKS:
             b = build_block(title, blocks.get(title) or [], p, used)
             if b:
                 html_blocks.append(b)
-                links += b.count('<li>')
+                page_links += b.count('<li>')
         if not html_blocks:
-            continue
-        pos = body.find('</article>')
-        if pos < 0:
+            emptyblock.append(p)
             continue
         pos += len('</article>')
         body = body[:pos] + STYLE + ''.join(html_blocks) + body[pos:]
         open(fp, 'w', encoding='utf-8').write(body)
         pages += 1
         inserted += len(html_blocks)
+        links += page_links
     line = ('internal links: %d page(s) · %d block(s) · %d link(s) · %d page(s) in the csv without a file'
-            % (pages, inserted, links, len(skipped_pages)))
+            ' · %d with no </article> · %d read error(s) · %d already done · %d with empty blocks'
+            % (pages, inserted, links, len(nofile), len(noarticle), len(readerr), done, len(emptyblock)))
     print(line)
-    if skipped_pages:
-        print('internal links: no file for %s' % ' · '.join(skipped_pages[:10]))
+    if nofile:
+        print('internal links: no file for %s' % ' · '.join(nofile[:10]))
+    if noarticle:
+        print('internal links: no </article> for %s' % ' · '.join(noarticle[:10]))
+    if readerr:
+        print('internal links: read error for %s' % ' · '.join(readerr[:10]))
+    if emptyblock:
+        print('internal links: empty blocks for %s' % ' · '.join(emptyblock[:10]))
     try:
         with open(os.path.join(ROOT, 'content', 'build-notes.txt'), 'a', encoding='utf-8') as fh:
             fh.write(line + '\n')
+            if noarticle:
+                fh.write('internal links: no </article> for %s\n' % ' · '.join(noarticle[:10]))
+            if readerr:
+                fh.write('internal links: read error for %s\n' % ' · '.join(readerr[:10]))
+            if emptyblock:
+                fh.write('internal links: empty blocks for %s\n' % ' · '.join(emptyblock[:10]))
     except OSError:
         pass
     return 0
