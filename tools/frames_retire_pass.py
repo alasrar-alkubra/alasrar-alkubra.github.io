@@ -48,11 +48,16 @@ HAW_ORDER = (('fire', HAW_FIRE, 'neutral-news-fire-building-night.jpg'),
              ('police', HAW_POLICE, 'police-car-egypt.jpg'))
 # مفيش ولا كلمة من دول: أنعم فريم، مش حريق
 HAW_NEUTRAL = ('neutral-news-court-empty-hall.jpg', 'police-car-egypt-2.jpg')
+# (main 29/12 09:46) پول الشرطة: عربية شرطة + تقاطع طرق + ساحة عربيات.
+# الفريم بيقول «مكان» مش «فعل» — مفيش حريق ولا إسعاف على خبر ضبط.
+POLICE_POOL = ('police-car-egypt.jpg', 'police-car-egypt-2.jpg',
+               'neutral-cars-highway-junction.jpg', 'neutral-cars-storage-yard.jpg')
 SEC_ALIAS = {'sihha': 'seha', 'seha': 'seha', 'mohafazat': 'misr'}
 FIG_TPL = ('<figure class="pfig"><img src="/assets/fallback/%s" alt="صورة تعبيرية" width="728" '
            'height="410" loading="eager" referrerpolicy="no-referrer">'
            '<figcaption class="pfig-cap"><span class="pfig-cat">%s</span>صورة تعبيرية</figcaption></figure>')
 
+FIG_FB = re.compile(r'<figure class="pfig"[\s\S]{0,400}?/assets/fallback/([^"\']+)')
 FIRE_FRAMES = ('neutral-news-fire-building-night.jpg', 'neutral-news-fire-window-smoke.jpg')
 
 
@@ -155,6 +160,7 @@ def main():
     hero_skipped = 0
     haw_why = {}
     fire_swapped = 0
+    police_spread = 0
     rep = {}
     badnames = {}
     still = {}
@@ -285,7 +291,7 @@ def main():
                 hero_skipped += 1
         else:
             # حارس النار: فريم حريق على خبر مفيهوش ولا كلمة نار = بيقول للقارئ إن ده خبر حريق
-            fm = re.search(r'<figure class="pfig"><img src="/assets/fallback/([^"]+)"', new)
+            fm = FIG_FB.search(new)
             if fm and fm.group(1) in FIRE_FRAMES and not fire_ok:
                 pick2, _kind2 = _pick_frame(sec, slug, stext, False, by_sec)
                 if pick2 and pick2 not in FIRE_FRAMES:
@@ -293,7 +299,7 @@ def main():
                                       '/assets/fallback/' + pick2, 1)
                     fire_swapped += 1
 
-        fm2 = re.search(r'<figure class="pfig"><img src="/assets/fallback/([^"]+)"', new)
+        fm2 = FIG_FB.search(new)
         if fm2:
             rep[(sec, fm2.group(1))] = rep.get((sec, fm2.group(1)), 0) + 1
         if new != html:
@@ -320,6 +326,39 @@ def main():
     print('frame onerror guard: %d handler(s) set the caption too' % onerr_guarded)
     print('frame hero: %d page(s) given a section frame (hawadeth=%d, skipped=%d)'
           % (hero_added, hero_hawadeth, hero_skipped))
+    # (main 29/12 09:46) توزيع صفحات الحوادث على پول الشرطة — تمريرة مستقلة على الملفات
+    # المكتوبة، بترتيب ثابت حسب السلَغ (نفس الصفحة تاخد نفس الفريم في كل بناء).
+    police_spread = 0
+    for root3, _d3, files3 in os.walk(os.path.join(DOCS, 'news')):
+        if 'index.html' not in files3:
+            continue
+        pth = os.path.join(root3, 'index.html')
+        with open(pth, encoding='utf-8', errors='replace') as fh:
+            body = fh.read()
+        if SEC_OWN.search(body) and SEC_OWN.search(body).group(1) != 'hawadeth':
+            continue
+        fmm = FIG_FB.search(body)
+        if not fmm or fmm.group(1) not in POLICE_POOL:
+            continue
+        slug3 = os.path.basename(root3)
+        npick = POLICE_POOL[int(hashlib.md5(slug3.encode()).hexdigest(), 16) % len(POLICE_POOL)]
+        if npick != fmm.group(1):
+            body = body.replace('/assets/fallback/' + fmm.group(1), '/assets/fallback/' + npick, 1)
+            with open(pth, 'w', encoding='utf-8') as fh:
+                fh.write(body)
+            police_spread += 1
+    # الحارس بيتقاس على الحالة النهائية بعد التوزيع، مش على اللي قبلها
+    rep = {}
+    for root4, _d4, files4 in os.walk(os.path.join(DOCS, 'news')):
+        if 'index.html' not in files4:
+            continue
+        with open(os.path.join(root4, 'index.html'), encoding='utf-8', errors='replace') as fh:
+            body4 = fh.read()
+        f4 = FIG_FB.search(body4)
+        if not f4:
+            continue
+        s4 = SEC_OWN.search(body4)
+        rep[((s4.group(1) if s4 else '?'), f4.group(1))] = rep.get(((s4.group(1) if s4 else '?'), f4.group(1)), 0) + 1
     left = 0
     stubs = 0
     for root2, _d, files2 in os.walk(os.path.join(DOCS, 'news')):
@@ -334,9 +373,10 @@ def main():
             stubs += 1
         else:
             left += 1
-    print('frame hero verify: news pages without a figure = %d (real articles=%d, redirect stubs=%d)'
-          % (left + stubs, left, stubs))
+    print('frame hero verify: real articles without a figure = %d' % left)
+    print('frame hero verify: redirect stubs (no article) = %d' % stubs)
     print('frame fire guard: %d page(s) had a fire frame with no fire in the story (swapped)' % fire_swapped)
+    print('frame police spread: %d page(s) moved to another police-pool frame' % police_spread)
     # (main 29/12 09:28) assets/ هو المصدر، وdocs/ مرآة. لو اختلفوا، البناء هو الصح.
     _fsrc = os.path.join(ROOT, 'assets', 'fixtures.json')
     _fdst = os.path.join(ROOT, DOCS, 'assets', 'fixtures.json')
