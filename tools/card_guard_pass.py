@@ -73,7 +73,7 @@ def main():
         print('card guard: frames-by-section.json missing or empty')
         return 0
     pages = cards = 0
-    logo_fixed = banned_fixed = typo_added = empty_left = 0
+    logo_fixed = banned_fixed = typo_added = empty_left = missing_fixed = 0
     names = []
     for root, _d, files in os.walk(os.path.join(ROOT, DOCS)):
         if 'index.html' not in files:
@@ -83,13 +83,17 @@ def main():
             html = open(path, encoding='utf-8', errors='replace').read()
         except OSError:
             continue
-        if '<article class="pitem"' not in html and '<article class="pcarditem"' not in html:
+        # (main 29/12 22:28) البوابة دي كانت بتعدّي أي صفحة مالهاش pitem/pcarditem —
+        # والرئيسية كلها f2-card، فكانت بتتخطى **قبل** أي فحص. البوابة لازم تعرف نفس
+        # الأشكال اللي CARD بيعرفها، وإلا الإصلاح بيبقى على الورق.
+        if ('<article class="pitem"' not in html and '<article class="pcarditem"' not in html
+                and '<article class="f2-card' not in html):
             continue
         pages += 1
         changed = [False]
 
         def fix(m):
-            nonlocal cards, logo_fixed, banned_fixed, typo_added, empty_left
+            nonlocal cards, logo_fixed, banned_fixed, typo_added, empty_left, missing_fixed
             blk = m.group(0)
             cards += 1
             chip = re.search(r'class="(?:pchip|f2-chip)">([^<]+)<', blk)
@@ -109,7 +113,15 @@ def main():
                 src = sm.group(1) if sm else ''
             bad_cap = any(b in capt.lower() for b in BANNED)
             is_logo = '/assets/lib/' in src
-            need_frame = (is_logo or bad_cap) or (not src)
+            # (main 29/12 22:27) الـsrc اللي بيوصل لـ٤٠٤ أسوأ من مكان فاضي: الزائر
+            # بيشوف أيقونة مكسورة. بنتأكد إن الملف موجود في الشجرة اللي بتتنشر أو في
+            # المصدر (النسخ لـdocs بيحصل بعد التمريرة، فالحكم على الاتنين مش على واحد).
+            missing_file = False
+            if src.startswith('/'):
+                _rel = src.lstrip('/')
+                missing_file = not (os.path.isfile(os.path.join(ROOT, DOCS, _rel))
+                                    or os.path.isfile(os.path.join(ROOT, _rel)))
+            need_frame = (is_logo or bad_cap or missing_file) or (not src)
             death = any(w in head for w in DEATH) or sec == 'hawadeth'
             pick = ''
             if need_frame and not death:
@@ -118,7 +130,7 @@ def main():
                         pick = f
                         _USED.add(f)
                         break
-            if is_logo or bad_cap:
+            if is_logo or bad_cap or missing_file:
                 if pick:
                     blk = re.sub(r'<img[^>]*>', '<img src="/assets/fallback/%s" alt="" loading="lazy" '
                                  'width="800" height="450" referrerpolicy="no-referrer">' % pick,
@@ -127,6 +139,8 @@ def main():
                         logo_fixed += 1
                     if bad_cap:
                         banned_fixed += 1
+                    if missing_file:
+                        missing_fixed += 1
                 else:
                     blk = re.sub(r'<span class="pimg[^"]*">[\s\S]*?</span>', '', blk, count=1)
                     blk = CAP.sub('', blk)
@@ -135,6 +149,8 @@ def main():
                         logo_fixed += 1
                     if bad_cap:
                         banned_fixed += 1
+                    if missing_file:
+                        missing_fixed += 1
                 # (main 29/12 18:20) كابشن الفريم «صورة تعبيرية»، ومش بيفضل كريدت
                 # الشعار ولا كريدت المصدر الممنوع.
                 if CAP.search(blk):
@@ -159,7 +175,8 @@ def main():
         if new != html:
             open(path, 'w', encoding='utf-8').write(new)
     line = ('card guard: %d page(s) · %d card(s) · logo %d · banned-credit %d · typographic %d · empty %d'
-            % (pages, cards, logo_fixed, banned_fixed, typo_added, empty_left))
+            ' · missing-file %d'
+            % (pages, cards, logo_fixed, banned_fixed, typo_added, empty_left, missing_fixed))
     print(line)
     try:
         with open(os.path.join(ROOT, 'content', 'build-notes.txt'), 'a', encoding='utf-8') as fh:
