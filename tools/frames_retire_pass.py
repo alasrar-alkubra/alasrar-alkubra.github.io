@@ -171,6 +171,9 @@ def main():
     fire_swapped = 0
     logo_removed = 0
     logo_card_removed = 0
+    logo_card_empty = [0]
+    typo_cards = 0
+    orphan_caps = 0
     logo_onerr_fixed = 0
     police_spread = 0
     rep = {}
@@ -262,12 +265,49 @@ def main():
                         used.add(_f)
                         break
                 if not _cpick:
+                    # (main 29/12 14:55) مش بنكرر فريم مستعمل: الصورة تتشال، والتمريرة
+                    # اللي بعدها بتحوّل الكارت تايبوجرافي نضيف (pimg--none) — مش سبان فاضي.
+                    logo_card_empty[0] += 1
                     return ''
                 _tag = m10.group(0).replace('/assets/lib/', '/assets/fallback/').replace(
                     re.search(r'src="/assets/lib/([^"]+)"', m10.group(0)).group(1), _cpick)
                 _tag = re.sub(r'alt="[^"]*"', 'alt=""', _tag)
                 return _tag
             new = LOGO_ANY.sub(_logo_card, new)
+
+        # (main 29/12 14:55) كارت من غير صورة = كارت تايبوجرافي نضيف، مش سبان فاضي
+        # وكابشن يتيم تحته. الصورة والسبان والكابشن بيتشالوا مع بعض، والكارت بياخد
+        # pimg--none بعنوانه وقسمه — نفس شكل _cap_seals بالظبط.
+        _EMPTY11 = re.compile(r'<span class="(pimg[^"]*)">\s*</span>'
+                              r'(\s*<span class="(?:pimg-cap|f2-cap)">[^<]*</span>)?')
+        _ART11 = re.compile(r'<article\b[\s\S]*?</article>')
+
+        def _art11(m12):
+            nonlocal typo_cards, orphan_caps
+            blk = m12.group(0)
+
+            def _rep11(m13):
+                nonlocal typo_cards
+                typo_cards += 1
+                _cm = CHIP.search(blk)
+                _nm = _cm.group(1).strip() if _cm else ''
+                _nm = _nm or (SECNAME.get(sec) if isinstance(SECNAME, dict) else '') or sec
+                _slug11 = AR2SEC.get(_nm, sec) if isinstance(AR2SEC, dict) else sec
+                _h3m = re.search(r'<h[23][^>]*>([\s\S]*?)</h[23]>', blk)
+                _w11 = ' '.join(re.sub(r'<[^>]+>', '', _h3m.group(1)).split()[:3]) if _h3m else ''
+                _cls11 = m13.group(1)
+                if 'pimg--none' not in _cls11:
+                    _cls11 += ' pimg--none'
+                return ('<span class="%s" data-section="%s"><span class="pimg-c">'
+                        '<span class="pimg-c-s">%s</span><span class="pimg-c-h">%s</span>'
+                        '</span></span>' % (_cls11, _slug11, _nm, _w11))
+            blk = _EMPTY11.sub(_rep11, blk)
+            if '<img' not in blk and 'pimg-cap' in blk:
+                _n_before = blk.count('pimg-cap')
+                blk = re.sub(r'<span class="(?:pimg-cap|f2-cap)">[^<]*</span>', '', blk)
+                orphan_caps += _n_before - blk.count('pimg-cap')
+            return blk
+        new = _ART11.sub(_art11, new)
         # الكابشن: على فيجور الفريم بس — كابشن صورة المصدر بيفضل زي ما هو
         # الـonerror لازم يغيّر الكابشن مع الصورة
         def _onerr(m7):
@@ -436,6 +476,7 @@ def main():
     print('frame hero verify: redirect stubs (no article) = %d' % stubs)
     print('frame fire guard: %d page(s) had a fire frame with no fire in the story (swapped)' % fire_swapped)
     print('frame logo guard: %d figure(s) + %d card image(s) showing the site logo removed + %d broken-image fallback(s) moved off the logo' % (logo_removed, logo_card_removed, logo_onerr_fixed))
+    print('frame card typographic: %d card(s) with no frame made typographic + %d orphan caption(s) removed · %d logo card(s) had no free frame' % (typo_cards, orphan_caps, logo_card_empty[0]))
     print('frame police spread: %d page(s) moved to another police-pool frame' % police_spread)
     # (main 29/12 09:28) assets/ هو المصدر، وdocs/ مرآة. لو اختلفوا، البناء هو الصح.
     _fsrc = os.path.join(ROOT, 'assets', 'fixtures.json')
