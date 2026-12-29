@@ -605,8 +605,11 @@ def load_edits():
         if not _s:
             print('edits: row without a slug ignored', file=sys.stderr)
             continue
-        if not (_r.get('replace') or _r.get('append')):
-            print('edits: row without replace or append ignored: %s' % _s, file=sys.stderr)
+        # (main 29/12 10:01) صف الديسك اللي فيه صورة الخبر الحقيقية بس كان بيتشال هنا،
+        # فالصورة اللي إنسان شافها وقال «دي هي» ما كانتش بتوصل للبناء أصلًا.
+        if not (_r.get('replace') or _r.get('append')
+                or _r.get('image') or _r.get('image_credit')):
+            print('edits: row without replace, append or image ignored: %s' % _s, file=sys.stderr)
             continue
         if _s in _out:
             print('edits: duplicate slug, first row wins: %s' % _s, file=sys.stderr)
@@ -635,7 +638,7 @@ def _edit_paras(v):
     return []
 
 
-def apply_edits(rows):
+def apply_edits(rows, force_image=False):
     """التعديل يغلب الأرشيف على نسخة القراءة. الأصل بيتحفظ في _edit_orig،
     وsave_archive بيرجّعه قبل الكتابة — فالأرشيف يفضل زي ما هو."""
     _ed = edits_map()
@@ -658,7 +661,11 @@ def apply_edits(rows):
         else:
             _b1 = _b0 + [p for p in _app if p not in _b0]
             _e1 = (_e0 + [p for p in _app if p not in _e0]) if _e0 else list(_b1)
-        if _b1 == _b0 and _e1 == _e0:
+        # (main 29/12 10:01) صورة الصف البشري: الترتيب صف ← source-photos ← فريم القسم.
+        # الصف بيكسب لأنه إنسان شاف الصورة. force_image بيخليها تغلب الخريطة كمان.
+        _img_row = str(_e.get('image') or '').strip()
+        _img_set = bool(_img_row) and (force_image or str(_r.get('image') or '') != _img_row)
+        if _b1 == _b0 and _e1 == _e0 and not _img_set:
             continue
         if '_edit_orig' not in _r:
             _r['_edit_orig'] = {'body': list(_b0), 'body_chars': _r.get('body_chars'),
@@ -667,6 +674,20 @@ def apply_edits(rows):
         _r['body_chars'] = sum(len(x) for x in _r['body'])
         _r['ed_body'] = _e1[:60]
         _r['_edit_applied'] = str(_e.get('at') or '')
+        if _img_set:
+            _r['image'] = _img_row
+            _r['thumb'] = _img_row
+            _r['img_none'] = False
+            _r['img_local'] = _img_row.startswith('/assets/news/')
+            _r['img_source_photo'] = _img_row.startswith('/assets/news/')
+            _cr = str(_e.get('image_credit') or '').strip()
+            if _cr:
+                _r['img_credit'] = _cr if 'الصورة' in _cr else ('الصورة: ' + _cr)
+            _cu = str(_e.get('image_credit_url') or '').strip()
+            if _cu:
+                _r['img_credit_url'] = _cu
+            _r['img_alt'] = str(_r.get('headline') or '')
+            print('edit image applied: %s -> %s' % (_s, _img_row), file=sys.stderr)
         _n += 1
         print('edit applied (%s): %s' % ('replace' if _rep else 'append', _s), file=sys.stderr)
     return _n
@@ -933,6 +954,25 @@ try:
          "    # \u0633\u0637\u0631 \u0627\u0644\u0625\u0633\u0642\u0627\u0637 (main 24/12 16:05): \u0627\u0644\u0631\u0642\u0645 \u0644\u0627\u0632\u0645 \u064a\u0628\u0627\u0646 \u0643\u0644 \u0628\u0646\u0627\u0621\u060c \u0645\u0634 \u064a\u062e\u062a\u0641\u064a.",
          'thin guard line'),
     ]
+    _ED_PATCHES += [
+        # (main 29/12 10:08) صفحات الأقسام كانت بتترسم من lst من غير apply_source_photos،
+        # فصورة المصدر اللي الخبر بياخدها في صفحته ما كانتش بتوصل لكارت القسم.
+        ("        lst = sorted(_lst0, key=lambda _i: (_sec_age(_i), 0 if _src_photo_ok(_i) else 1))\n"
+         "        _ed = SECTION_LEAD_X.get(slug) or SECTION_LEAD.get(slug)",
+         "        lst = sorted(_lst0, key=lambda _i: (_sec_age(_i), 0 if _src_photo_ok(_i) else 1))\n"
+         "        apply_source_photos(lst); apply_edits(lst, force_image=True)\n"
+         "        _ed = SECTION_LEAD_X.get(slug) or SECTION_LEAD.get(slug)",
+         'section cards photo'),
+        # (main 29/12 10:08) هدف التحويل لازم مسار كامل /news/<slug>/ — سلَغ لوحده كان بيودّي 404
+        ("def redirect_page(target):\n    return ('<!doctype html>",
+         "def redirect_page(target):\n"
+         "    _t = str(target or '').strip()\n"
+         "    if _t and not _t.startswith(('http://', 'https://', '/')):\n"
+         "        _t = '/news/' + _t.strip('/') + '/'\n"
+         "    target = _t\n"
+         "    return ('<!doctype html>",
+         'redirect target /news/'),
+    ]
     for _o0, _n0, _tag0 in _ED_PATCHES:
         if _o0 in _src:
             _src = _src.replace(_o0, _n0, 1)
@@ -975,6 +1015,18 @@ try:
          "    for it in items + older:\n        # الطبقة فوق كل مصدر بيغذي الصفحة، مش فوق الأرشيف بس (main 27/12 18:17):\n        # متن صفحات الطبعة بييجي من content/ed، فصف الأرشيف مش هو اللي بيتبني.\n        try:\n            apply_edits([it])\n        except Exception as _ee9:\n            print('edits: page-loop apply failed %r' % (_ee9,), file=sys.stderr)\n        apply_source_photos([it])",
          'edits: page loop'),
     ]
+    # ---- صورة الصف البشري تغلب الخريطة بعدها (main 29/12 10:01) ----
+    _img_calls = 0
+    for _c0, _a0 in (('apply_source_photos(lst)', 'lst'),
+                     ('apply_source_photos(front_seq)', 'front_seq'),
+                     ('apply_source_photos(items + older)', 'items + older'),
+                     ('apply_source_photos([items[0]])', '[items[0]]'),
+                     ('apply_source_photos([it])', '[it]')):
+        if _c0 in _src:
+            _img_calls += _src.count(_c0)
+            _src = _src.replace(_c0, _c0 + '; apply_edits(%s, force_image=True)' % _a0)
+    _sys.stderr.write('edits image layer: %d call site(s) re-applied\n' % _img_calls)
+
     for _o1, _n1, _t1 in _WIRE_PATCHES:
         if _o1 in _src:
             _src = _src.replace(_o1, _n1, 1)
