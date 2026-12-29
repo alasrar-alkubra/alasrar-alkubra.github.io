@@ -15,6 +15,7 @@
 
 السطر بيطلع في كل بناء، ومعاه سطر لكل فريم لسه ظاهر: `<frame> on <n> page(s)`.
 """
+import hashlib
 import json
 import os
 import re
@@ -24,6 +25,66 @@ ROOT = '.'
 DOCS = sys.argv[1] if len(sys.argv) > 1 else 'docs'
 FIG = re.compile(r'<figure class="pfig"[\s\S]*?</figure>')
 ANYREF = re.compile(r'/assets/fallback/([^"\'\s>)]+)')
+# (main 29/12 09:13) صفحات الأخبار اللي مالهاش فيجور خالص: بتاخد فريم قسمها.
+# والحوادث بتاخد فريم محايد ليه علاقة بالحادث ومفيهوش وش حد — عربية شرطة، إسعاف، محكمة، حريق.
+# الاتنين اتشافوا بالعين قبل ما يدخلوا القائمة.
+# (main 29/12 09:17) الفريم بيتطابق مع **كلام الخبر**، مش مع القسم ولا بالتساوي.
+# حريق على خبر مخدرات = نفس عيب SECTION_PHOTO. والفريم الأنعم لما مفيش ولا كلمة من دول.
+HAW_FIRE = ('حريق', 'اشتعل', 'احتراق', 'النيران', 'نيران', 'التهمت', 'حريق هائل')
+HAW_AMB = ('وفاة', 'وفيات', 'متوفى', 'متوفاة', 'توفي', 'توفيت', 'جثة', 'جثامين', 'جثمان',
+           'مصرع', 'لقى مصرعه', 'قتيل', 'قتلى', 'إصابة', 'اصابة', 'مصاب', 'مصابين', 'إصابات')
+HAW_COURT = ('محكمة', 'المحكمة', 'حكم', 'أحكام', 'قضت', 'إحالة', 'النيابة', 'نيابة', 'حبس',
+             'استئناف', 'مؤبد', 'براءة', 'غرامة', 'جلسة', 'قضائي')
+HAW_POLICE = ('ضبط', 'ضبطت', 'القبض', 'قبض', 'أمن', 'الأمن', 'شرطة', 'مخدرات', 'متهم',
+              'متهمين', 'تشكيل عصابي', 'مباحث', 'كمين', 'تفتيش')
+# الأقوى الأول عند التعادل: النار أقوى صورة، فمتحطش على خبر ملهوش علاقة بالنار
+HAW_ORDER = (('fire', HAW_FIRE, 'neutral-news-fire-building-night.jpg'),
+             ('ambulance', HAW_AMB, 'ambulance-egypt.jpg'),
+             ('court', HAW_COURT, 'neutral-eg-court-high-court.jpg'),
+             ('police', HAW_POLICE, 'police-car-egypt.jpg'))
+# مفيش ولا كلمة من دول: أنعم فريم، مش حريق
+HAW_NEUTRAL = ('neutral-news-court-empty-hall.jpg', 'police-car-egypt-2.jpg')
+SEC_ALIAS = {'sihha': 'seha', 'seha': 'seha', 'mohafazat': 'misr'}
+FIG_TPL = ('<figure class="pfig"><img src="/assets/fallback/%s" alt="صورة تعبيرية" width="728" '
+           'height="410" loading="eager" referrerpolicy="no-referrer">'
+           '<figcaption class="pfig-cap"><span class="pfig-cat">%s</span>صورة تعبيرية</figcaption></figure>')
+
+FIRE_FRAMES = ('neutral-news-fire-building-night.jpg', 'neutral-news-fire-window-smoke.jpg')
+
+
+def _story_text(html):
+    """كلام الخبر نفسه: العنوان + المتن لحد آخر البلوك (مش الصفحة كلها)."""
+    h1 = re.search(r'<h1 class="ph1">([\s\S]*?)</h1>', html)
+    head = h1.group(1) if h1 else ''
+    body = html.split('<div class="pbody">')
+    tail = body[1] if len(body) > 1 else ''
+    for stop in ('<div class="pfollow"', '<div class="ptags"', '</article>'):
+        cut = tail.find(stop)
+        if cut > 0:
+            tail = tail[:cut]
+    return re.sub(r'<[^>]+>', ' ', head + ' ' + tail)
+
+
+def _pick_frame(sec, slug, text, fire_ok, by_sec):
+    """الفريم من كلام الخبر. النار متتحطش على خبر مفيهوش نار، حتى في قسم الحوادث."""
+    if sec == 'hawadeth':
+        scores = []
+        for name, words, img in HAW_ORDER:
+            hits = [w for w in words if w in text]
+            if hits and (name != 'fire' or fire_ok):
+                scores.append((len(hits), -len(scores), name, img))
+        if scores:
+            scores.sort(reverse=True)
+            return scores[0][3], scores[0][2]
+        return HAW_NEUTRAL[int(hashlib.md5(slug.encode()).hexdigest(), 16) % len(HAW_NEUTRAL)], 'neutral'
+    base = list(by_sec.get(SEC_ALIAS.get(sec, sec)) or [])
+    pool = [f for f in base if fire_ok or f not in FIRE_FRAMES] or \
+           [f for f in base if f not in FIRE_FRAMES]
+    if not pool:
+        return '', ''
+    return pool[int(hashlib.md5(slug.encode()).hexdigest(), 16) % len(pool)], 'section'
+
+
 SEC_OWN = re.compile(r'class="pmore pmore--sec" href="/section/([a-z]+)/"')
 SEC_ANY = re.compile(r'/section/([a-z]+)/')
 CAP = re.compile(r'(<figcaption[^>]*>)([\s\S]*?)(</figcaption>)')
@@ -80,6 +141,11 @@ def main():
     bad_names = 0
     cards_before = cards_after = 0
     onerr_guarded = 0
+    hero_added = 0
+    hero_hawadeth = 0
+    hero_skipped = 0
+    haw_why = {}
+    fire_swapped = 0
     badnames = {}
     still = {}
 
@@ -178,6 +244,45 @@ def main():
                 return fig
             return CAP.sub(_cap, fig, count=1)
         new = FIG.sub(_fig, new)
+        # صفحة خبر مالهاش فيجور خالص: بتاخد فريم قسمها، والحوادث فريم محايد للحادث
+        # الحصر في البلوك نفسه: مفيش فيجور في المقال خالص. البحث المفتوح في الصفحة
+        # بيلاقي كروت الشريط الجانبي ويحسبها صورة الخبر (نفس غلط عدّ الـ٢٧٠).
+        slug = os.path.basename(root)
+        stext = _story_text(new)
+        fire_ok = any(w in stext for w in HAW_FIRE)
+        if not FIG.search(new) and '<figure' not in new.split('<div class="pbody">')[0]:
+            pick, kind = _pick_frame(sec, slug, stext, fire_ok, by_sec)
+            if pick:
+                # نفس مكان الفيجور في كل صفحة موجودة: بعد العنوان وقبل سطر التوقيع
+                pos = -1
+                h1 = new.find('<h1 class="ph1"')
+                if h1 >= 0:
+                    endh = new.find('</h1>', h1)
+                    if endh >= 0:
+                        pos = endh + len('</h1>')
+                if pos < 0:
+                    anchor = '<div class="pbody">'
+                    pos = new.find(anchor) if anchor in new else -1
+                if pos >= 0:
+                    new = new[:pos] + FIG_TPL % (pick, sec) + new[pos:]
+                    hero_added += 1
+                    if sec == 'hawadeth':
+                        hero_hawadeth += 1
+                        haw_why[kind] = haw_why.get(kind, 0) + 1
+                else:
+                    hero_skipped += 1
+            else:
+                hero_skipped += 1
+        else:
+            # حارس النار: فريم حريق على خبر مفيهوش ولا كلمة نار = بيقول للقارئ إن ده خبر حريق
+            fm = re.search(r'<figure class="pfig"><img src="/assets/fallback/([^"]+)"', new)
+            if fm and fm.group(1) in FIRE_FRAMES and not fire_ok:
+                pick2, _kind2 = _pick_frame(sec, slug, stext, False, by_sec)
+                if pick2 and pick2 not in FIRE_FRAMES:
+                    new = new.replace('/assets/fallback/' + fm.group(1),
+                                      '/assets/fallback/' + pick2, 1)
+                    fire_swapped += 1
+
         if new != html:
             open(path, 'w', encoding='utf-8').write(new)
 
@@ -200,6 +305,21 @@ def main():
           % (pages, refs, bad, bad_names, replaced, removed, unresolved, captions))
     print('frame card credits: publisher_credit_removed=%d caption_normalised=%d' % (cards_before, cards_after))
     print('frame onerror guard: %d handler(s) set the caption too' % onerr_guarded)
+    print('frame hero: %d page(s) given a section frame (hawadeth=%d, skipped=%d)'
+          % (hero_added, hero_hawadeth, hero_skipped))
+    left = 0
+    for root2, _d, files2 in os.walk(os.path.join(DOCS, 'news')):
+        if 'index.html' not in files2:
+            continue
+        with open(os.path.join(root2, 'index.html'), encoding='utf-8', errors='replace') as fh:
+            body = fh.read()
+        if '<figure class="pfig"' not in body:
+            left += 1
+    print('frame hero verify: news pages without a figure = %d' % left)
+    print('frame fire guard: %d page(s) had a fire frame with no fire in the story (swapped)' % fire_swapped)
+    if haw_why:
+        print('frame hero hawadeth match: %s (من كلام الخبر)'
+              % ' '.join('%s=%d' % (k, haw_why[k]) for k in ('fire', 'ambulance', 'court', 'police', 'neutral') if k in haw_why))
     for n, c in sorted(still.items(), key=lambda x: -x[1]):
         why = 'retired' if (_stems(n) & retired) else 'outside reference'
         print('frame outside reference: %s on %d page(s) (%s)' % (n, c, why))
