@@ -1,0 +1,457 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""تمريرة التقاعد — بعد البناء، على كل صفحة منشورة (main 29/12 07:56 و07:59).
+
+الملف المرجعي لوحده ديكور لو البناء سايب صفحات من بناء قديم. التمريرة دي بتقرا
+المكتبة المولّدة من المرجع (assets/fallback/index.json + content/frames-by-section.json)
+وتمشي على **كل** صفحة في docs، مش على اللي البناء كتبها بس:
+
+  فريم مش في المرجع أو متشال → بيتبدّل بفريم من قسم الصفحة نفسه من المرجع.
+  القسم مالهوش فريم في المرجع (حوادث/وفيات) → الفيجور بيتشال، الصفحة تفضل بدون صورة.
+  الكابشن على أي فيجور مصدره /assets/fallback/: «صورة تعبيرية» وصفر كريدت ناشر.
+
+الاسم بيتغيّر في كل مكان في الصفحة: src بمقاسين الاقتباس، srcset، وonerror
+(`this.src='/assets/fallback/x.jpg'`) — اللي كان بيخلّي العدّاد يقول ٤٠٦٩ والتمريرة تشوف ١٧٠.
+
+السطر بيطلع في كل بناء، ومعاه سطر لكل فريم لسه ظاهر: `<frame> on <n> page(s)`.
+"""
+import hashlib
+import json
+import os
+import re
+import sys
+
+ROOT = '.'
+DOCS = sys.argv[1] if len(sys.argv) > 1 else 'docs'
+FIG = re.compile(r'<figure class="pfig"[\s\S]*?</figure>')
+ANYREF = re.compile(r'/assets/fallback/([^"\'\s>)]+)')
+# (main 29/12 09:13) صفحات الأخبار اللي مالهاش فيجور خالص: بتاخد فريم قسمها.
+# والحوادث بتاخد فريم محايد ليه علاقة بالحادث ومفيهوش وش حد — عربية شرطة، إسعاف، محكمة، حريق.
+# الاتنين اتشافوا بالعين قبل ما يدخلوا القائمة.
+# (main 29/12 09:17) الفريم بيتطابق مع **كلام الخبر**، مش مع القسم ولا بالتساوي.
+# حريق على خبر مخدرات = نفس عيب SECTION_PHOTO. والفريم الأنعم لما مفيش ولا كلمة من دول.
+HAW_FIRE = ('حريق', 'اشتعل', 'احتراق', 'النيران', 'نيران', 'التهمت', 'حريق هائل')
+HAW_AMB = ('وفاة', 'وفيات', 'متوفى', 'متوفاة', 'توفي', 'توفيت', 'جثة', 'جثامين', 'جثمان',
+           'مصرع', 'لقى مصرعه', 'قتيل', 'قتلى', 'إصابة', 'اصابة', 'مصاب', 'مصابين', 'إصابات')
+HAW_COURT = ('محكمة', 'المحكمة', 'حكم', 'أحكام', 'قضت', 'إحالة', 'النيابة', 'نيابة', 'حبس',
+             'استئناف', 'مؤبد', 'براءة', 'غرامة', 'جلسة', 'قضائي')
+HAW_POLICE = ('ضبط', 'ضبطت', 'القبض', 'قبض', 'أمن', 'الأمن', 'شرطة', 'مخدرات', 'متهم',
+              'متهمين', 'تشكيل عصابي', 'مباحث', 'كمين', 'تفتيش')
+# (main 29/12 09:23) خبر الشارع: حادث/تصادم/دهس = شرطة. و«طريق» لوحدها مش كفاية —
+# «طريق الأوتوستراد» بتيجي في أخبار ملهاش علاقة بالحوادث، فبتتحسب بس مع كلمة حادث.
+HAW_TRAFFIC = ('حادث', 'حوادث', 'تصادم', 'دهس')
+HAW_ROAD = ('طريق', 'طرق')
+# الأقوى الأول عند التعادل: النار أقوى صورة، فمتحطش على خبر ملهوش علاقة بالنار
+HAW_ORDER = (('fire', HAW_FIRE, 'neutral-news-fire-building-night.jpg'),
+             ('ambulance', HAW_AMB, 'ambulance-egypt.jpg'),
+             ('court', HAW_COURT, 'neutral-eg-court-high-court.jpg'),
+             ('police', HAW_POLICE, 'police-car-egypt.jpg'))
+# مفيش ولا كلمة من دول: أنعم فريم، مش حريق
+HAW_NEUTRAL = ('neutral-news-court-empty-hall.jpg', 'police-car-egypt-2.jpg')
+# (main 29/12 09:46) پول الشرطة: عربية شرطة + تقاطع طرق + ساحة عربيات.
+# الفريم بيقول «مكان» مش «فعل» — مفيش حريق ولا إسعاف على خبر ضبط.
+POLICE_POOL = ('police-car-egypt.jpg', 'police-car-egypt-2.jpg',
+               'neutral-cars-highway-junction.jpg', 'neutral-cars-storage-yard.jpg')
+SEC_ALIAS = {'sihha': 'seha', 'seha': 'seha', 'mohafazat': 'misr'}
+FIG_TPL = ('<figure class="pfig"><img src="/assets/fallback/%s" alt="صورة تعبيرية" width="728" '
+           'height="410" loading="eager" referrerpolicy="no-referrer">'
+           '<figcaption class="pfig-cap"><span class="pfig-cat">%s</span>صورة تعبيرية</figcaption></figure>')
+
+FIG_FB = re.compile(r'<figure class="pfig"[\s\S]{0,400}?/assets/fallback/([^"\']+)')
+FIRE_FRAMES = ('neutral-news-fire-building-night.jpg', 'neutral-news-fire-window-smoke.jpg')
+
+
+def _story_text(html):
+    """كلام الخبر نفسه: العنوان + المتن لحد آخر البلوك (مش الصفحة كلها)."""
+    h1 = re.search(r'<h1 class="ph1">([\s\S]*?)</h1>', html)
+    head = h1.group(1) if h1 else ''
+    body = html.split('<div class="pbody">')
+    tail = body[1] if len(body) > 1 else ''
+    for stop in ('<div class="pfollow"', '<div class="ptags"', '</article>'):
+        cut = tail.find(stop)
+        if cut > 0:
+            tail = tail[:cut]
+    return re.sub(r'<[^>]+>', ' ', head + ' ' + tail)
+
+
+def _pick_frame(sec, slug, text, fire_ok, by_sec):
+    """الفريم من كلام الخبر. النار متتحطش على خبر مفيهوش نار، حتى في قسم الحوادث."""
+    if sec == 'hawadeth':
+        scores = []
+        for name, words, img in HAW_ORDER:
+            hits = [w for w in words if w in text]
+            if name == 'police':
+                thits = [w for w in HAW_TRAFFIC if w in text]
+                hits += thits
+                if thits and any(w in text for w in HAW_ROAD):
+                    hits.append('road')
+            if hits and (name != 'fire' or fire_ok):
+                scores.append((len(hits), -len(scores), name, img))
+        if scores:
+            scores.sort(reverse=True)
+            return scores[0][3], scores[0][2]
+        return HAW_NEUTRAL[int(hashlib.md5(slug.encode()).hexdigest(), 16) % len(HAW_NEUTRAL)], 'neutral'
+    base = list(by_sec.get(SEC_ALIAS.get(sec, sec)) or [])
+    pool = [f for f in base if fire_ok or f not in FIRE_FRAMES] or \
+           [f for f in base if f not in FIRE_FRAMES]
+    if not pool:
+        return '', ''
+    return pool[int(hashlib.md5(slug.encode()).hexdigest(), 16) % len(pool)], 'section'
+
+
+SEC_OWN = re.compile(r'class="pmore pmore--sec" href="/section/([a-z]+)/"')
+SEC_ANY = re.compile(r'/section/([a-z]+)/')
+CAP = re.compile(r'(<figcaption[^>]*>)([\s\S]*?)(</figcaption>)')
+# كارت الصورة في القوائم: <span class="pimg...">...img...</span><span class="pimg-cap">نص</span>
+# (main 29/12 08:26) الفريم على الكارت كان بيقول «الصورة: الشرق الأوسط» — نسبة غلط لقارئ.
+# (main 29/12 08:28) الـonerror بيسقط على فريم من مكتبتنا، والكابشن بيفضل كريدت الناشر.
+# فبنجبر الـhandler نفسه يغيّر الكابشن في نفس اللحظة — البحث من فوق (closest) مش من الجنب.
+# (main 29/12 12:45) حارس الشعار على المسار مش على العنصر: أي <img src="/assets/lib/...">
+# بره الهيدر ممنوع. الكارت في الرئيسية <span class="f2-card-m"> مش فيجور، فحارس الفيجور عدّاه.
+LOGO_ANY = re.compile(r'<img[^>]*src="/assets/lib/[^"]+"[^>]*>')
+AR2SEC = {'حوادث': 'hawadeth', 'رياضة': 'riyada', 'فن': 'fan', 'عالمي': 'alami', 'عربي': 'arabi',
+          'اقتصاد': 'iqtisad', 'سياسة': 'siyasa', 'محافظات': 'mohafazat', 'أخبار': 'akhbar',
+          'مصر': 'misr', 'تعليم': 'taelim', 'صحة': 'sihha', 'سيارات': 'sayarat',
+          'تكنولوجيا': 'teknologia', 'تاريخ': 'tarikh'}
+CHIP = re.compile(r'<span class="f2-chip">([^<]{1,20})</span>')
+
+ONERR = re.compile(r"onerror=\"this\.onerror=null;this\.src='(/assets/(?:fallback|lib)/[^']+)'\"")
+ONERR_NEW = ("onerror=\"this.onerror=null;this.src='%s';"
+             "var c=this.closest('a')||this.parentNode;if(c){var k=c.querySelector('.pimg-cap');"
+             "if(k)k.textContent='صورة تعبيرية'}\"")
+CARD = re.compile(r'(<span class="pimg[^"]*">[\s\S]{0,800}?</span>\s*<span class="pimg-cap">)([\s\S]{0,160}?)(</span>)')
+
+
+def _load(p, key=None):
+    try:
+        d = json.load(open(os.path.join(ROOT, p), encoding='utf-8'))
+    except Exception:
+        return {}
+    return (d.get(key) or {}) if key else d
+
+
+def _stems(name):
+    """مطابقة بالاسم نفسه بس (main 29/12 08:02): شيل fb-/neutral- كان بيخلّي الفريم
+    الصح (fb-x) يتحسب نسخة من الاسم الغلط المتشال (x) فيتشال بالغلط."""
+    n = os.path.basename(str(name or '')).strip()
+    out = {n}
+    if n.endswith('.jpg'):
+        out.add(n[:-4])
+    else:
+        out.add(n + '.jpg')
+    return out
+
+
+def main():
+    lib = _load('assets/fallback/index.json')
+    by_sec = _load('content/frames-by-section.json', 'sections')
+    retired = set()
+    for x in (_load('content/frames-retired.json').get('retired') or []):
+        n = str((x or {}).get('frame') or '').strip()
+        if n:
+            retired |= _stems(n)
+
+    allowed = set()
+    for f in (lib.get('frames') or []):
+        allowed |= _stems(f.get('file'))
+        allowed |= _stems(f.get('id'))
+    if not allowed:
+        print('frame retire pass: NO LIBRARY - nothing checked')
+        return 1
+
+    pool_all = [f for v in by_sec.values() for f in (v or [])]
+    pages = refs = bad = replaced = removed = unresolved = captions = 0
+    bad_names = 0
+    cards_before = cards_after = 0
+    onerr_guarded = 0
+    hero_added = 0
+    hero_hawadeth = 0
+    hero_skipped = 0
+    haw_why = {}
+    fire_swapped = 0
+    logo_removed = 0
+    logo_card_removed = 0
+    police_spread = 0
+    rep = {}
+    badnames = {}
+    still = {}
+
+    for root, _dirs, files in os.walk(os.path.join(ROOT, DOCS)):
+        if 'index.html' not in files:
+            continue
+        path = os.path.join(root, 'index.html')
+        try:
+            html = open(path, encoding='utf-8', errors='replace').read()
+        except OSError:
+            continue
+        pages += 1
+        names = ANYREF.findall(html)
+        if not names:
+            continue
+        refs += len(names)
+        sec = ''
+        m = SEC_OWN.search(html) or SEC_ANY.search(html)
+        if m:
+            sec = m.group(1)
+        pool = list(by_sec.get(sec) or []) or list(pool_all)
+        used = set(os.path.basename(n) for n in names if _stems(n) & allowed)
+        new = html
+        page_bad = {}
+        for name in names:
+            if not (_stems(name) & retired) and (_stems(name) & allowed):
+                continue
+            page_bad[name] = page_bad.get(name, 0) + 1
+            if new.count('/assets/fallback/' + name) == 0:
+                continue  # اتبدّل خلاص في نفس الصفحة
+            pick = ''
+            for c in pool:
+                if c not in used:
+                    pick = c
+                    used.add(c)
+                    break
+            if pick:
+                new = new.replace('/assets/fallback/' + name, '/assets/fallback/' + pick)
+                replaced += 1
+            else:
+                # مفيش فريم في القسم: الفيجور كله بيتشال
+                gone = False
+                for m2 in FIG.finditer(new):
+                    if '/assets/fallback/' + name in m2.group(0):
+                        new = new.replace(m2.group(0), '')
+                        gone = True
+                        break
+                if gone:
+                    removed += 1
+                else:
+                    # (main 29/12 09:51) الشعار مش صورة خبر: لو الفيجور مش قابل للحذف،
+                    # بنحذف الصورة نفسها من الفيجور والتعبئة بعدها بتديله فريم قسمه.
+                    new = re.sub(r'<img[^>]*src="/assets/fallback/' + re.escape(name) + r'"[^>]*>', '', new)
+                    unresolved += 1
+        for name, c in page_bad.items():
+            bad += c
+            bad_names += 1
+            badnames[name] = badnames.get(name, 0) + 1
+            still[name] = still.get(name, 0) + 1
+
+        # (main 29/12 09:51) شعار الموقع دخل كصورة خبر على صفحات: بيتشال والفيجور يتعاد تعبئته
+        if '/assets/lib/neutral.jpg' in new:
+            for m9 in list(FIG.finditer(new)):
+                if '/assets/lib/neutral.jpg' in m9.group(0):
+                    new = new.replace(m9.group(0), '')
+                    logo_removed += 1
+        # (main 29/12 12:45) الشعار بره الهيدر: بيتشال من أي كارت، والكارت بياخد فريم قسمه.
+        if '/assets/lib/' in new:
+            _hm = re.search(r'<header[\s\S]*?</header>', new)
+            _hs, _he = (_hm.start(), _hm.end()) if _hm else (-1, -1)
+
+            def _logo_card(m10):
+                nonlocal logo_card_removed
+                if _hs <= m10.start() < _he:
+                    return m10.group(0)
+                logo_card_removed += 1
+                _chip = None
+                for _c in CHIP.finditer(new[max(0, m10.start() - 1200):m10.start()]):
+                    _chip = _c.group(1).strip()
+                _csec = AR2SEC.get(_chip or '', sec)
+                _cpool = list(by_sec.get(_csec) or []) or list(by_sec.get(sec) or []) or list(pool_all)
+                _cpick = ''
+                for _f in _cpool:
+                    if _f not in used:
+                        _cpick = _f
+                        used.add(_f)
+                        break
+                if not _cpick:
+                    return ''
+                _tag = m10.group(0).replace('/assets/lib/', '/assets/fallback/').replace(
+                    re.search(r'src="/assets/lib/([^"]+)"', m10.group(0)).group(1), _cpick)
+                _tag = re.sub(r'alt="[^"]*"', 'alt=""', _tag)
+                return _tag
+            new = LOGO_ANY.sub(_logo_card, new)
+        # الكابشن: على فيجور الفريم بس — كابشن صورة المصدر بيفضل زي ما هو
+        # الـonerror لازم يغيّر الكابشن مع الصورة
+        def _onerr(m7):
+            nonlocal onerr_guarded
+            onerr_guarded += 1
+            return ONERR_NEW % m7.group(1)
+        new = ONERR.sub(_onerr, new)
+
+        # كارت الصورة: فريم من عندنا ← «صورة تعبيرية» بدون أي كريدت ناشر
+        def _card(m5):
+            nonlocal cards_before, cards_after
+            head, body, tail = m5.group(1), m5.group(2), m5.group(3)
+            # الصورة اللي الكارت بيعرضها فعلاً (src) — مش onerror. صورة المصدر كارت الـonerror
+            # بتاعها فيه فريم، ومسح كريدت الناشر عنها كان هيمسح ١٤ ألف كريدت حقيقي.
+            mi = re.search(r'<img[^>]*\bsrc="([^"]+)"', head)
+            src = mi.group(1) if mi else ''
+            if not (src.startswith('/assets/fallback/') or src == '/assets/lib/neutral.jpg'):
+                return m5.group(0)
+            if 'الصورة' in body or 'المصدر' in body:
+                cards_before += 1
+                return head + 'صورة تعبيرية' + tail
+            if 'صورة تعبيرية' not in body:
+                cards_after += 1
+                return head + 'صورة تعبيرية' + tail
+            return m5.group(0)
+        new = CARD.sub(_card, new)
+
+        def _cap(m3):
+            nonlocal captions
+            body = m3.group(2)
+            if 'صورة تعبيرية' in body and 'الصورة:' not in body:
+                return m3.group(0)
+            captions += 1
+            return m3.group(1) + 'صورة تعبيرية' + m3.group(3)
+        def _fig(m4):
+            fig = m4.group(0)
+            if '/assets/fallback/' not in fig:
+                return fig
+            return CAP.sub(_cap, fig, count=1)
+        new = FIG.sub(_fig, new)
+        # صفحة خبر مالهاش فيجور خالص: بتاخد فريم قسمها، والحوادث فريم محايد للحادث
+        # الحصر في البلوك نفسه: مفيش فيجور في المقال خالص. البحث المفتوح في الصفحة
+        # بيلاقي كروت الشريط الجانبي ويحسبها صورة الخبر (نفس غلط عدّ الـ٢٧٠).
+        slug = os.path.basename(root)
+        stext = _story_text(new)
+        fire_ok = any(w in stext for w in HAW_FIRE)
+        if not FIG.search(new) and '<figure' not in new.split('<div class="pbody">')[0]:
+            pick, kind = _pick_frame(sec, slug, stext, fire_ok, by_sec)
+            if pick:
+                # نفس مكان الفيجور في كل صفحة موجودة: بعد العنوان وقبل سطر التوقيع
+                pos = -1
+                h1 = new.find('<h1 class="ph1"')
+                if h1 >= 0:
+                    endh = new.find('</h1>', h1)
+                    if endh >= 0:
+                        pos = endh + len('</h1>')
+                if pos < 0:
+                    anchor = '<div class="pbody">'
+                    pos = new.find(anchor) if anchor in new else -1
+                if pos >= 0:
+                    new = new[:pos] + FIG_TPL % (pick, sec) + new[pos:]
+                    hero_added += 1
+                    if sec == 'hawadeth':
+                        hero_hawadeth += 1
+                        haw_why[kind] = haw_why.get(kind, 0) + 1
+                else:
+                    hero_skipped += 1
+            else:
+                hero_skipped += 1
+        else:
+            # حارس النار: فريم حريق على خبر مفيهوش ولا كلمة نار = بيقول للقارئ إن ده خبر حريق
+            fm = FIG_FB.search(new)
+            if fm and fm.group(1) in FIRE_FRAMES and not fire_ok:
+                pick2, _kind2 = _pick_frame(sec, slug, stext, False, by_sec)
+                if pick2 and pick2 not in FIRE_FRAMES:
+                    new = new.replace('/assets/fallback/' + fm.group(1),
+                                      '/assets/fallback/' + pick2, 1)
+                    fire_swapped += 1
+
+        fm2 = FIG_FB.search(new)
+        if fm2:
+            rep[(sec, fm2.group(1))] = rep.get((sec, fm2.group(1)), 0) + 1
+        if new != html:
+            open(path, 'w', encoding='utf-8').write(new)
+
+    # تحقق بعد الكتابة: الصفحات اللي لسه فيها اسم متشال
+    left = {}
+    left_refs = 0
+    for root, _dirs, files in os.walk(os.path.join(ROOT, DOCS)):
+        if 'index.html' not in files:
+            continue
+        try:
+            html = open(os.path.join(root, 'index.html'), encoding='utf-8', errors='replace').read()
+        except OSError:
+            continue
+        for name in ANYREF.findall(html):
+            if (_stems(name) & retired) or not (_stems(name) & allowed):
+                left[name] = left.get(name, 0) + 1
+                left_refs += 1
+
+    print('frame retire pass: pages=%d refs=%d bad_refs=%d bad_names=%d replaced=%d removed=%d seal=%d captions=%d'
+          % (pages, refs, bad, bad_names, replaced, removed, unresolved, captions))
+    print('frame card credits: publisher_credit_removed=%d caption_normalised=%d' % (cards_before, cards_after))
+    print('frame onerror guard: %d handler(s) set the caption too' % onerr_guarded)
+    print('frame hero: %d page(s) given a section frame (hawadeth=%d, skipped=%d)'
+          % (hero_added, hero_hawadeth, hero_skipped))
+    # (main 29/12 09:46) توزيع صفحات الحوادث على پول الشرطة — تمريرة مستقلة على الملفات
+    # المكتوبة، بترتيب ثابت حسب السلَغ (نفس الصفحة تاخد نفس الفريم في كل بناء).
+    police_spread = 0
+    for root3, _d3, files3 in os.walk(os.path.join(DOCS, 'news')):
+        if 'index.html' not in files3:
+            continue
+        pth = os.path.join(root3, 'index.html')
+        with open(pth, encoding='utf-8', errors='replace') as fh:
+            body = fh.read()
+        if SEC_OWN.search(body) and SEC_OWN.search(body).group(1) != 'hawadeth':
+            continue
+        fmm = FIG_FB.search(body)
+        if not fmm or fmm.group(1) not in POLICE_POOL:
+            continue
+        slug3 = os.path.basename(root3)
+        npick = POLICE_POOL[int(hashlib.md5(slug3.encode()).hexdigest(), 16) % len(POLICE_POOL)]
+        if npick != fmm.group(1):
+            body = body.replace('/assets/fallback/' + fmm.group(1), '/assets/fallback/' + npick, 1)
+            with open(pth, 'w', encoding='utf-8') as fh:
+                fh.write(body)
+            police_spread += 1
+    # الحارس بيتقاس على الحالة النهائية بعد التوزيع، مش على اللي قبلها
+    rep = {}
+    for root4, _d4, files4 in os.walk(os.path.join(DOCS, 'news')):
+        if 'index.html' not in files4:
+            continue
+        with open(os.path.join(root4, 'index.html'), encoding='utf-8', errors='replace') as fh:
+            body4 = fh.read()
+        f4 = FIG_FB.search(body4)
+        if not f4:
+            continue
+        s4 = SEC_OWN.search(body4)
+        rep[((s4.group(1) if s4 else '?'), f4.group(1))] = rep.get(((s4.group(1) if s4 else '?'), f4.group(1)), 0) + 1
+    left = 0
+    stubs = 0
+    for root2, _d, files2 in os.walk(os.path.join(DOCS, 'news')):
+        if 'index.html' not in files2:
+            continue
+        with open(os.path.join(root2, 'index.html'), encoding='utf-8', errors='replace') as fh:
+            body = fh.read()
+        if '<figure class="pfig"' in body:
+            continue
+        # صفحات الريدايركت مش مقالات: مالهاش متن ولا عنوان، فمالهاش صورة أصلًا
+        if 'http-equiv="refresh"' in body or 'انتقلت المادة' in body:
+            stubs += 1
+        else:
+            left += 1
+    print('frame hero verify: real articles without a figure = %d' % left)
+    print('frame hero verify: redirect stubs (no article) = %d' % stubs)
+    print('frame fire guard: %d page(s) had a fire frame with no fire in the story (swapped)' % fire_swapped)
+    print('frame logo guard: %d figure(s) + %d card image(s) showing the site logo removed' % (logo_removed, logo_card_removed))
+    print('frame police spread: %d page(s) moved to another police-pool frame' % police_spread)
+    # (main 29/12 09:28) assets/ هو المصدر، وdocs/ مرآة. لو اختلفوا، البناء هو الصح.
+    _fsrc = os.path.join(ROOT, 'assets', 'fixtures.json')
+    _fdst = os.path.join(ROOT, DOCS, 'assets', 'fixtures.json')
+    if os.path.isfile(_fsrc):
+        try:
+            with open(_fsrc, 'rb') as f1, open(_fdst, 'rb') as f2:
+                _same = f1.read() == f2.read()
+        except OSError:
+            _same = False
+        print('fixtures mirror: %s' % ('identical' if _same else 'differs'))
+    else:
+        print('fixtures mirror: source missing (assets/fixtures.json)')
+    if rep:
+        (wsec, wname), wn = max(rep.items(), key=lambda kv: kv[1])
+        print('frame repeat guard: max repeats of one frame in a section = %d (%s in %s)'
+              % (wn, wname, wsec))
+    if haw_why:
+        print('frame hero hawadeth match: %s (من كلام الخبر)'
+              % ' '.join('%s=%d' % (k, haw_why[k]) for k in ('fire', 'ambulance', 'court', 'police', 'neutral') if k in haw_why))
+    for n, c in sorted(still.items(), key=lambda x: -x[1]):
+        why = 'retired' if (_stems(n) & retired) else 'outside reference'
+        print('frame outside reference: %s on %d page(s) (%s)' % (n, c, why))
+    print('frame retire verify: remaining_refs=%d remaining_names=%d' % (left_refs, len(left)))
+    for n, c in sorted(left.items(), key=lambda x: -x[1])[:20]:
+        print('frame still on page: %s on %d page(s)' % (n, c))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
