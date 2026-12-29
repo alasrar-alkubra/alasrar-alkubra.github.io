@@ -734,6 +734,18 @@ SECTION_PHOTO = {
     'tarikh': ('street-market-egypt.jpg', 'aleppo-city.jpg', 'baghdad-city.jpg'),
 }
 
+# (main 29/12 07:50 و07:56) جدول القسم مش مكتوب بالإيد تاني: بيتولّد من الملف المرجعي
+# الواحد content/frames-index.json وقت البناء. الجدول اللي فوق بقى احتياطي بس لو
+# الملف المولّد مش موجود. ده اللي كان بيحط بلجراد على ٧٤٨ صفحة والعلم الأمريكي على ٣٤٥.
+try:
+    _sp_gen = json.load(open(os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+        'content', 'frames-by-section.json'), encoding='utf-8')).get('sections') or {}
+    if _sp_gen:
+        SECTION_PHOTO = dict((_k, tuple(_v)) for _k, _v in _sp_gen.items() if _v)
+except Exception:
+    pass
+
 # أي صورة معلم سياحي أو معبد تتشال من البدائل خالص: أسوأ من مفيش صورة (main 19/12 18:13)
 LANDMARK = ('abu-simbel', 'pyramid', 'sphinx', 'karnak', 'luxor', 'temple',
             'eiffel', 'colosseum', 'taj-mahal', 'al-azhar', 'brooklyn-bridge',
