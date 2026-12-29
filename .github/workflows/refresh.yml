@@ -746,10 +746,22 @@ jobs:
           with open('content/build-notes.txt', 'a', encoding='utf-8') as fh:
               fh.write(line + '\n')
               # (main 29/12 14:44) الأسماء قبل/مع المسح: الفحص بالعين مش بالرقم.
-              if names:
-                  fh.write('assets pruned: %s%s\n' % (' · '.join(names[:60]),
-                                                       '' if len(names) <= 60 else ' · … %d more' % (len(names) - 60)))
+              # (main 29/12 15:37) السطر ده إلزامي: الغياب معناه إن المسح ما اشتغلش.
+              fh.write('assets pruned: %s\n' % ((' · '.join(names[:60])
+                                                 + ('' if len(names) <= 60 else ' · … %d more' % (len(names) - 60)))
+                                                if names else 'none'))
           PYPRUNE
+          # (main 29/12 15:37) سطر الحارس الناقص = بناء فاشل، مش تحذير: بناء أخضر بتمريرة
+          # واقعة بينشر عيب، والفشل بيوقف. القايمة دي إلزامية كل بناء.
+          miss=""
+          for _p in 'frame retire pass:' 'frame logo guard:' 'frame card typographic:' 'assets mirror:' 'assets pruned:' 'frames by section:'; do
+            grep -qF "$_p" content/build-notes.txt || miss="$miss $_p"
+          done
+          if [ -n "$miss" ]; then
+            echo "build notes guard: MISSING:$miss" | tee -a content/build-notes.txt
+            exit 1
+          fi
+          echo "build notes guard: 6 of 6 required line(s) present"
           git add -- docs content/published-index.json content/page-first-seen.json content/page-status.json content/front-current.json content/fallback-usage.json content/modified.json content/source-urls-auto.json content/build-log.tsv content/build-notes.txt content/payloads content/archive
           if git diff --cached --quiet -- docs; then
             echo 'docs unchanged'
