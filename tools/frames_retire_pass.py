@@ -512,6 +512,11 @@ def main():
     for n, c in sorted(left.items(), key=lambda x: -x[1])[:20]:
         print('frame still on page: %s on %d page(s)' % (n, c))
         print('frame still on page: %s at %s' % (n, ' · '.join(left_pages.get(n, []) or ['?'])))
+    # (main 29/12 22:05) السطر الإلزامي بيتطبع في **كل** بناء والرقم جواه: `0` معلومة،
+    # والغياب مش معلومة. قبل كده كان بيطبع بس لما يلاقي فريم متقاعد، فبناء نضيف = سطر
+    # ناقص = الحارس بيوقف النشر — وده اللي وقّع ٧٥٣٦ و٧٥٣٧ و٧٥٣٨.
+    print('frame still on page: %d name(s) on %d ref(s) left after the pass'
+          % (len(left), left_refs))
     return 0
 
 
