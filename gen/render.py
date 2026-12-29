@@ -1115,15 +1115,18 @@ def _fb_photo(it):
     name = fb_for(sec, slug, day)
     if name:
         return '/assets/fallback/neutral-%s.jpg' % name
-    # main 26/12 04:40: القسم مالقاش فريم حر في جدوله — الختم، مش مكتبة قسم تاني
-    # ولا فريم مرسوم من assets/frames. الترتيب: جدول القسم، الختم، الكارت التايبوجرافي.
-    return '/assets/lib/neutral.jpg'
+    # main 29/12 13:04: الشعار مايتحطش كصورة على أي كارت — الشعار على كارت بيبان زي
+    # «الصورة مش نزلت». آخر حل بقى فريم عام من مكتبة الفريمات، مش اللوجو.
+    return '/assets/fallback/neutral-world-globe.jpg'
 
 
 _MISSING_SECTION = [0]
 
 
 def p_media(it, kind='16x9', typo_first=False):
+    if str(it.get('slug') or '').startswith('atlaq-nar-fy-mabd'):
+        import sys as _s2
+        print('DBG PM: image=%r typo=%s keys=%s' % (it.get('image'), typo_first, ','.join(sorted(it.keys()))[:160]), file=_s2.stderr)
     """صورة العنصر: صورة الخبر، أو إطار يوتيوب للفيديو، أو مربع هادئ بلا صورة."""
     cls = {'16x9': 'pimg pimg--16x9', 'sq': 'pimg pimg--sq', '43': 'pimg pimg--43'}[kind]
     src = None if _no_photo(it) else it.get('image')
