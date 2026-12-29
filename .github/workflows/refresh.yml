@@ -673,7 +673,7 @@ jobs:
                    'fallback guard:', 'payload:', 'index:', 'archive', 'edition file skipped (stale):', 'edition: skipped part', 'edition filter:', 'image gate:', 'edition: row kept (evergreen):',
                    'egyptian frames', 'photo restore:', 'edition:',
                    'feeds failed', 'feeds read:', 'feed contribution:', 'feed failed',
-                   'wire no page:', 'editorial only:', 'wire dup collapsed:', 'hero pool:', 'hero photo pool:', 'build duration:', 'slug suffix guard:', 'api read', 'front photos:', 'front dup dedupe:', 'poster check:', 'home images:', 'own-section frames:', 'seal cap:', 'image dedupe:', 'wrong-photos:', 'alt digits:', 'home rows:', 'home guard:', 'hawadeth frames:',
+                   'wire no page:', 'editorial only:', 'wire dup collapsed:', 'hero pool:', 'hero photo pool:', 'build duration:', 'slug suffix guard:', 'card guard:', 'api read', 'front photos:', 'front dup dedupe:', 'poster check:', 'home images:', 'own-section frames:', 'seal cap:', 'image dedupe:', 'wrong-photos:', 'alt digits:', 'home rows:', 'home guard:', 'hawadeth frames:',
                    'frame type/credit:', 'frame final pass:', 'frame alt pass:', 'frame path guard:',
                    'live:', 'scripts:', 'display time', 'slug invalid:', 'slug alias rescue:', 'slug aliases:', 'ed slug not live:', 'update not applied:', 'update not shown:', 'update body not shown:', 'edition rows without authored_at:', 'override skipped: edition is newer:', 'override without authored_at', 'desk updates applied:', 'desk update skipped:', 'desk update not shown:', 'desk updates scan failed:', 'editorial skipped:',
                    'frames:', 'frames lib:', 'frames map:', 'frames by section:', 'frames neutral:', 'frames MISSING', 'frame retire pass:', 'frame retire verify:', 'frame outside reference:', 'frame hero:', 'frame hero verify:', 'frame hero hawadeth match:', 'frame fire guard:', 'frame repeat guard:', 'fixtures mirror:', 'frame card credits:', 'frame onerror guard:', 'frame logo guard:', 'frame card typographic:', 'assets mirror:', 'assets pruned:', 'section cards photo:', 'section cards rendered:', 'redirect guard:', 'rows with image:', 'row image is', 'edits layer patch:', 'edits image layer:', 'section cards guard failed',
@@ -826,6 +826,10 @@ jobs:
               _fh.write(_line + '\n')
           raise SystemExit(1 if _newbad else 0)
           PYSLUG
+          # (main 29/12 18:20) الكارت على الـHTML النهائي: صورة المصدر ← فريم القسم ←
+          # تايبوجرافي (لخبر موت/إصابة أو قسم بلا فريم). وبيشيل شعار الموقع من أي كارت،
+          # وكابشن مصدر ممنوع (سكاي نيوز). السطر بيطبع عدّاداته وبيتسجّل في build-notes.
+          python3 tools/card_guard_pass.py docs
           # (main 29/12 14:20) البناء بيضيف ومابيمسحش: docs بتترجّع من git بعد بناء سابق،
           # فأي صورة اتحذفت من assets/news تفضل معروضة على الموقع للأبد. التمريرة دي
           # بتمسح من docs/assets/news كل ملف مش موجود في assets/news، وبتسجّل الرقم.
@@ -861,14 +865,14 @@ jobs:
           # (main 29/12 15:37) سطر الحارس الناقص = بناء فاشل، مش تحذير: بناء أخضر بتمريرة
           # واقعة بينشر عيب، والفشل بيوقف. القايمة دي إلزامية كل بناء.
           miss=""
-          for _p in 'frame retire pass:' 'frame logo guard:' 'frame card typographic:' 'assets mirror:' 'assets pruned:' 'frames by section:' 'hero image guard:' 'sitemap pages guard:' 'slug suffix guard:'; do
+          for _p in 'frame retire pass:' 'frame logo guard:' 'frame card typographic:' 'assets mirror:' 'assets pruned:' 'frames by section:' 'hero image guard:' 'sitemap pages guard:' 'slug suffix guard:' 'card guard:'; do
             grep -qF "$_p" content/build-notes.txt || miss="$miss $_p"
           done
           if [ -n "$miss" ]; then
             echo "build notes guard: MISSING:$miss" | tee -a content/build-notes.txt
             exit 1
           fi
-          echo "build notes guard: 9 of 9 required line(s) present"
+          echo "build notes guard: 10 of 10 required line(s) present"
           git add -- docs content/published-index.json content/page-first-seen.json content/page-status.json content/front-current.json content/fallback-usage.json content/modified.json content/source-urls-auto.json content/build-log.tsv content/build-notes.txt content/payloads content/archive
           if git diff --cached --quiet -- docs; then
             echo 'docs unchanged'
