@@ -1,7 +1,7 @@
 {
  "version": 4,
  "generated": "2026-12-17",
- "count": 200,
+ "count": 218,
  "rule": "Accepted: Public domain, CC0, CC BY, CC BY-SA, Unsplash License, Pexels License. Never a photo from a news outlet or a site that does not allow reuse. A rights credit in Arabic prints under any frame whose licence requires attribution.",
  "matching": {
   "place": "the frame place must equal a place the story names",
@@ -710,44 +710,6 @@
    "match_terms": [
     "ميناء حاويات",
     "أرصفة"
-   ],
-   "subject_specific": true
-  },
-  {
-   "id": "infra-road-2",
-   "file": "infra-road-2.jpg",
-   "thumb": "infra-road-2-thumb.jpg",
-   "kind": "object",
-   "place": null,
-   "place_ar": null,
-   "country": null,
-   "depicts": "Motorway at night with long-exposure light trails",
-   "people": [],
-   "event": null,
-   "subject_date": null,
-   "section": "infrastructure",
-   "subjects": [
-    "road",
-    "highway",
-    "night"
-   ],
-   "aliases": [
-    "طريق",
-    "طريق سريع",
-    "motorway",
-    "highway"
-   ],
-   "licence": "CC0",
-   "licence_url": "https://commons.wikimedia.org/wiki/File:Jette_highway_traffic_at_night_(Unsplash).jpg",
-   "author": null,
-   "verified": "2026-12-13",
-   "verified_how": "picture checked against its caption; licence claim carried from the 2026-12-12 pass, re-check pending",
-   "wide": false,
-   "w": 800,
-   "h": 450,
-   "bytes_in_repo": true,
-   "match_terms": [
-    "طريق سريع"
    ],
    "subject_specific": true
   },
@@ -5710,50 +5672,6 @@
    "frame_sha256": "ea905ecdc193880cf65a6a6e18b40870e468fe23dc8433341007cd7d9928d8c1",
    "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
    "wide_view": true,
-   "category": "egypt"
-  },
-  {
-   "id": "giza-street",
-   "file": "giza-street.jpg",
-   "thumb": "giza-street-thumb.jpg",
-   "w": 1200,
-   "h": 675,
-   "kind": "place",
-   "place": "Giza",
-   "country": "Egypt",
-   "depicts": "طريق دائري في الجيزة بسيارات ولوحات إعلانية",
-   "people": [],
-   "event": null,
-   "subject_date": "",
-   "section": "any",
-   "subjects": [
-    "giza"
-   ],
-   "aliases": [
-    "giza"
-   ],
-   "match_terms": [
-    "الجيزة",
-    "الجيزه"
-   ],
-   "licence": "CC BY 4.0",
-   "licence_url": "https://creativecommons.org/licenses/by/4.0",
-   "licence_note": "https://commons.wikimedia.org/wiki/File%3ACairo_Ring_Road_in_Giza%2C_Egypt.jpg",
-   "author": "Quintin Soloviev",
-   "source_file": "https://commons.wikimedia.org/wiki/File%3ACairo_Ring_Road_in_Giza%2C_Egypt.jpg",
-   "credit_ar": "الصورة: Quintin Soloviev / ويكيميديا كومنز، CC BY 4.0",
-   "verified": "2026-12-15",
-   "verified_how": "Commons API metadata read (CC BY 4.0); picture viewed before indexing; 16:9 crop, 1200x675, q86; source and frame sha256 recorded",
-   "wide": false,
-   "general_view": true,
-   "wide_view": true,
-   "caption_ar": "الجيزة، صورة عامة",
-   "file_url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Cairo_Ring_Road_in_Giza%2C_Egypt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-   "source_sha256": "2c0707f970d62089c87d654cf72bc51c35d61d71cf10948842fb6fec2d2f315b",
-   "source_bytes": 1641246,
-   "frame_sha256": "f3987561f548bbe80d4a330044c4226e1d1cde93fffd611c7d3124d80ed92b60",
-   "treatment": "16:9 crop, resized to 1200x675, JPEG q86",
-   "credit_source": "commons-api",
    "category": "egypt"
   },
   {
