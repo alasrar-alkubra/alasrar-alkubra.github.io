@@ -611,12 +611,47 @@ def load_edits():
                 or _r.get('image') or _r.get('image_credit')):
             print('edits: row without replace, append or image ignored: %s' % _s, file=sys.stderr)
             continue
+        # (main 29/12 10:15) صورة الصف: مسار محلي /assets/news/ هو المقبول. رابط https
+        # بيترفض بسطر صريح — البناء مالوش إنترنت موثوق، والتنزيل شغل الديسك.
+        _im0 = str(_r.get('image') or '').strip()
+        if _im0:
+            _ROW_IMG['rows'] += 1
+            if _im0.lower().startswith(('http://', 'https://')):
+                _ROW_IMG['rejected'] += 1
+                _ROW_IMG['external'].append(_s)
+                print('row image is external, not downloaded: %s' % _s, file=sys.stderr)
+                _r['image'] = ''
+            elif not _im0.startswith('/assets/'):
+                _ROW_IMG['rejected'] += 1
+                _ROW_IMG['external'].append(_s)
+                print('row image is not a local /assets/ path, ignored: %s' % _s, file=sys.stderr)
+                _r['image'] = ''
         if _s in _out:
             print('edits: duplicate slug, first row wins: %s' % _s, file=sys.stderr)
             continue
         _out[_s] = _r
     print('edits: %d row(s) loaded' % len(_out), file=sys.stderr)
     return _out
+
+
+_ROW_IMG = {'rows': 0, 'applied': 0, 'rejected': 0, 'external': []}
+
+
+def _row_img_line():
+    """(main 29/12 10:15) سطر الحارس: صفوف فيها صورة، اطّبقت، اترفضت — والرفض بسببه.
+    الصمت هو العيب: صف صورة خارجية كان بيعدي من غير ما حد يعرف."""
+    if _ROW_IMG['rows']:
+        _why = (' (external: ' + ', '.join(_ROW_IMG['external'][:5]) + ')') if _ROW_IMG['external'] else ''
+        print('rows with image: %d · applied: %d · rejected: %d%s'
+              % (_ROW_IMG['rows'], _ROW_IMG['applied'], _ROW_IMG['rejected'], _why),
+              file=sys.stderr)
+
+
+try:
+    import atexit as _atexit
+    _atexit.register(_row_img_line)
+except Exception:
+    pass
 
 
 def edits_map():
@@ -675,6 +710,9 @@ def apply_edits(rows, force_image=False):
         _r['ed_body'] = _e1[:60]
         _r['_edit_applied'] = str(_e.get('at') or '')
         if _img_set:
+            if not _r.get('_row_img_applied'):
+                _ROW_IMG['applied'] += 1
+                _r['_row_img_applied'] = True
             _r['image'] = _img_row
             _r['thumb'] = _img_row
             _r['img_none'] = False
