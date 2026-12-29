@@ -1108,6 +1108,28 @@ try:
         else:
             _sys.stderr.write('wire patch: ANCHOR MISSING (%s)\n' % _t1)
     exec(compile(_src, '17-build.py', 'exec'))
+
+    _NC_SEQ = []
+    _NC_FIRST = [True]
+
+    def _ncount(_tag):
+        try:
+            import os as _no
+            _h = open(_no.path.join('docs', 'section', 'hawadeth', 'index.html'), encoding='utf-8').read()
+            _a = open(_no.path.join('docs', 'section', 'akhbar', 'index.html'), encoding='utf-8').read()
+            _NC_SEQ.append((_tag, _h.count('/assets/news/'), _a.count('/assets/news/')))
+        except Exception as _ne:
+            _NC_SEQ.append((_tag, -1, -1))
+
+    def _nprint():
+        try:
+            import sys as _ns
+            _line = ('section cards rendered: seq=' + ','.join('%s=%d/%d' % (t, h, a) for t, h, a in _NC_SEQ)
+                     + ' (hawadeth/akhbar, in order)')
+            print(_line, file=_ns.stderr)
+            open('content/section-guard.txt', 'a', encoding='utf-8').write(_line + '\n')
+        except Exception:
+            pass
     # (29/12 12:00) العدد من الملف المكتوب على القرص، مش من المتن في الذاكرة
     try:
         _wo = __import__('os')
@@ -2072,6 +2094,7 @@ try:
         _pf = _json_pc.load(open('content/poster-flags.json', encoding='utf-8'))
         _n_pc = len(_pf.get('flagged') or [])
         _sys.stderr.write('poster check: %d image(s) flagged for review (manual, nothing rejected)\n' % _n_pc)
+        _ncount('after poster')
     except Exception as _epc:
         _sys.stderr.write('poster check: no flags file (%r)\n' % (_epc,))
 except Exception as _e7:
@@ -2103,6 +2126,7 @@ try:
                 except OSError:
                     pass
         _sys.stderr.write('seal cap (final): %d page(s) trimmed\n' % _n8)
+        _ncount('after seal cap')
     else:
         _sys.stderr.write('seal cap (final): _cap_seals missing\n')
 except Exception as _e8:
@@ -2133,6 +2157,7 @@ try:
             _pg9 += 1
     _sys9.stderr.write('own-section frames: %d frame(s) swapped on %d page(s), %d made typographic\n'
                        % (_sw9, _pg9, _ty9))
+    _ncount('after own-section')
 except Exception as _e9:
     _sys9.stderr.write('own-section frames skipped: %r\n' % (_e9,))
 
@@ -2170,6 +2195,7 @@ try:
                                % (_b10,))
     else:
         _sys9.stderr.write('home guard: %d block(s) on the home page\n' % (_b10,))
+        _ncount('after home guard')
     _sys9.stderr.write('home rows: wire items=%d, edition rows=%d, applied=%d -> blocks before=%d, after=%d\n'
                        % (int(_rep10.get('items') or 0), int(_rep10.get('rows') or 0),
                           int(_rep10.get('applied') or 0), _b10, _after10))
@@ -2385,16 +2411,6 @@ except Exception as _eps:
 
 # (29/12 12:12) عدّاد صور المصدر على صفحة حوادث في نقاط محددة من البناء:
 # الرقم في المتن مش دليل على الملف، والفرق بين النقطتين هو التمريرة اللي بتشيلهم.
-def _ncount(_tag):
-    try:
-        import os as _no, sys as _ns
-        _np = _no.path.join('docs', 'section', 'hawadeth', 'index.html')
-        _nt = open(_np, encoding='utf-8').read()
-        _nl = 'section cards rendered: %d source photo(s) in the file (%s)' % (_nt.count('/assets/news/'), _tag)
-        print(_nl, file=_ns.stderr)
-        open('content/section-guard.txt', 'a', encoding='utf-8').write(_nl + '\n')
-    except Exception as _ne:
-        print('section cards rendered: counter failed (%s): %r' % (_tag, _ne), file=sys.stderr)
-
 
 _ncount('end of build.py')
+_nprint()
