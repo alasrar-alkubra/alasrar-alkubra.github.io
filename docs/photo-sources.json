@@ -18601,6 +18601,56 @@
    "credit": "الصورة: الأناضول",
    "from": "jsonld",
    "match": "alt/title"
+  },
+  "mrajaa-tqarn-kamyrat-4-hwatf-mwtwrwla-signature-27-alkhyar-a-fe8c": {
+   "page": "https://www.elbalad.news/7235415",
+   "image": "https://media.elbalad.news/2026/12/large/6112092248255202612280915541554.jpg",
+   "alt": "",
+   "fetched": "2026-12-28",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "og",
+   "match": "alt/title"
+  },
+  "wqf-tswyr-mslsl-wns-moqta-bad-asabat-kwrwna-byn-fryq-alaml-6d3b": {
+   "page": "https://www.cairo24.com/2555773",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/196/1/800x450o/917.webp",
+   "alt": "كواليس مسلسل ونس",
+   "fetched": "2026-12-28",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "alymn-asaba-mdnya-bynhm-tflan-w-nsa-fy-qsf-alahya-alsknya-bt-76ac": {
+   "page": "https://www.elbalad.news/7235658",
+   "image": "https://media.elbalad.news/2026/12/large/18291357323880202612291235123512.jpg",
+   "alt": "",
+   "fetched": "2026-12-28",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "og",
+   "match": "alt/title"
+  },
+  "naeb-reys-aldraeb-alaqarya-rfa-hd-aafa-alskn-alkhas-ala-mlay-95cf": {
+   "page": "https://www.cairo24.com/2555777",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/175/4/800x450o/43.webp",
+   "alt": "الضرائب العقارية",
+   "fetched": "2026-12-28",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "aljysh-alawkrany-yaln-qsf-mnshaa-dfaa-jwy-jnwby-rwsya-wqaada-d5ad": {
+   "page": "https://www.elbalad.news/7235585",
+   "image": "https://media.elbalad.news/2026/12/large/1828634639819202612281126232623.jpg",
+   "alt": "انفجار جراء قصف أوكراني، صورة أرشيفية",
+   "fetched": "2026-12-28",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
   }
  }
 }
