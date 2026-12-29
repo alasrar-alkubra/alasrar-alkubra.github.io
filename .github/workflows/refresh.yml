@@ -793,15 +793,30 @@ jobs:
               fh.write(line + '\n')
           raise SystemExit(1 if twin else 0)
           PYSMAP
-          # (main 29/12 18:12) الدفاع التاني: السلَغ اللي مش جاي من الواير (المحرر بيكتبه
-          # بالإيد لما يعمل خبر من غير صف) مالوش تحقق لاحقة. الفلتر عند المحرر بس؛
-          # الحارس ده عند الباني: أي صفحة جديدة لاحقتها مش ٤ hex على الأقل = بناء أحمر.
-          # السلَغات القديمة اللي مالهاش لاحقة بتتعدّ وتتطبع برقمها ومش بتوقف البناء.
+          # (main 29/12 18:35) نطاق الحارس: صفحات الأخبار المنشورة بس (اللي في السايتماب)،
+          # مش أي مجلد تحت docs/news. الصفحات الثابتة زي advertise مش في السايتماب فبتتشال
+          # من الفحص خالص. والقواعد على السلَغ الجديد بس (مش في git HEAD):
+          #   سلَغ فيه حرف مش لاتيني = FAIL · حرف كبير = FAIL · لاحقة أقل من ٤ hex = FAIL
+          # القديم بيتعدّ ويتطبع برقمه ومش بيوقف البناء.
           python3 - <<'PYSLUG'
           import os, re, subprocess
+          try:
+              from urllib.parse import urlparse as _up
+          except Exception:
+              _up = None
+          _pub = set()
+          try:
+              _sm = open(os.path.join('docs', 'sitemap.xml'), encoding='utf-8').read()
+              for _u in re.findall(r'<loc>([^<]+)</loc>', _sm):
+                  _path = (_up(_u).path if _up else _u).strip('/')
+                  if _path.startswith('news/'):
+                      _pub.add(_path.split('/')[1])
+          except OSError:
+              _pub = set()
           _root = os.path.join('docs', 'news')
           try:
-              _cur = set(n for n in os.listdir(_root) if os.path.isdir(os.path.join(_root, n)))
+              _cur = set(n for n in os.listdir(_root)
+                         if os.path.isdir(os.path.join(_root, n)) and n in _pub)
           except OSError:
               _cur = set()
           _prev = set()
@@ -814,20 +829,27 @@ jobs:
                       _prev.add(_p[2])
           except Exception:
               _prev = set(_cur)
-          _bad = sorted(_s for _s in _cur if not re.search(r'-[0-9a-f]{4,}$', _s))
-          _newbad = [_s for _s in _bad if _s not in _prev]
-          _line = 'slug suffix guard: %d page(s) · %d without a 4-char suffix · %d new' % (
+
+          def _why(_s):
+              if re.search(r'[^\x00-\x7F]', _s):
+                  return 'non-latin'
+              if re.search(r'[A-Z]', _s):
+                  return 'uppercase'
+              if not re.search(r'-[0-9a-f]{4,}$', _s):
+                  return 'short-suffix'
+              return ''
+
+          _bad = [(x, _why(x)) for x in sorted(_cur) if _why(x)]
+          _newbad = [(x, w) for x, w in _bad if x not in _prev]
+          _line = 'slug suffix guard: %d page(s) · %d old without a clean slug · %d new' % (
               len(_cur), len(_bad), len(_newbad))
-          # (main 29/12 18:31) النشر قبل الحارس: الحارس بيبلّغ بالاسم ومش بيوقف البناء
-          # لحد ما سلَغات المحرر اللي بلا لاحقة تتنضف. الأربعة اللي وقّفوا 7503:
-          # advertise · aldakhlya-…-24-saaa · ftwH-…-baldwry · trmp-…-llSyn
           if _newbad:
-              _line = ('slug suffix guard: WARN: %d new page(s) with a suffix shorter than 4: %s'
-                       % (len(_newbad), ' · '.join(_newbad[:10])))
+              _line = ('slug suffix guard: FAIL: %d new page(s) with a bad slug: %s'
+                       % (len(_newbad), ' · '.join('%s (%s)' % (x, w) for x, w in _newbad[:10])))
           print(_line)
           with open('content/build-notes.txt', 'a', encoding='utf-8') as _fh:
               _fh.write(_line + '\n')
-          raise SystemExit(0)
+          raise SystemExit(1 if _newbad else 0)
           PYSLUG
           # (main 29/12 18:20) الكارت على الـHTML النهائي: صورة المصدر ← فريم القسم ←
           # تايبوجرافي (لخبر موت/إصابة أو قسم بلا فريم). وبيشيل شعار الموقع من أي كارت،
