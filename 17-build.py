@@ -4004,7 +4004,11 @@ def apply_source_photos(seq):
         # البوابة في خطوة الصور كانت بتتغلب هنا (main 24/12 12:11): apply_source_photos
         # بتتنادى عند نقطة الاستخدام وبتحطّ صورة المصدر من جديد، فالصفحة كانت تفضل
         # بصورة بعد ما البوابة شالتها. الحاجز بقى هنا كمان.
-        if (_it.get('slug') or '').strip() in NO_IMAGE_SLUGS:
+        if ((_it.get('slug') or '').strip() in NO_IMAGE_SLUGS
+                or (_it.get('slug') or '').strip() in EXCLUDED_PHOTOS):
+            # main 29/12 07:10: القايمة `reject` في photo-exclusions.json كانت بتسقط
+            # الصورة من الخريطة بس، والصف بيجي من الطبعة وفيه image جاهز، فالصورة
+            # المرفوضة تفضل على الصفحة. البوابة بقت تشملها هنا كمان.
             _it['image'] = None
             _it['thumb'] = ''
             _it['img_none'] = True
@@ -7512,6 +7516,15 @@ def main():
             _SP_AT_USE[0] += 1
         # فريم الصفحة لازم يتحدد **قبل** الرندر: p_story بيقرا page_image وقت الكتابة،
         # فأي تعيين بعده بيضيع (main 28/12 06:00 — الفريم يدخل صفحة الخبر).
+        if (it.get('slug') or '').strip() in EXCLUDED_PHOTOS:
+            # main 29/12 06:53: صورة مرفوضة على الصفحة تتشال، والصفحة تاخد فريم قسمها.
+            it['image'] = None
+            it['page_image'] = None
+            it['thumb'] = ''
+            it['img_credit'] = ''
+            it['img_caption'] = ''
+            it['img_credit_url'] = ''
+            it['img_credit_short'] = ''
         _cur_pre = str(it.get('page_image') or it.get('image') or '')
         # (main 28/12 18:41) `no_image` لازم يطلع بلا صورة خالص: لا صورة مصدر،
         # ولا فريم قسم، ولا كريدت. البوابة كانت بتشيل الصورة هنا بس الفريم كان
