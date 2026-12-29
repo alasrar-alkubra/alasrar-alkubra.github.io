@@ -182,6 +182,15 @@ jobs:
       # والبناء بيقراها من الشيك أوت. مفيش شبكة ولا جلب في مسار النشر (main 19/12 16:58).
       # صور البدائل المحايدة (main 19/12 20:58): الووركفلو بينزّلها من Pexels كل بناء،
       # مش بتتكوميت. الموجود بيتخطى، والفاشل بيتسجل في اللوج والبناء بيكمل.
+      # (main 29/12 07:50) المكتبة بتتولّد من ملف مرجعي واحد قبل أي خطوة بتقرا فريمات:
+      # assets/fallback/index.json + index-extra*.json + content/fallback-map.json +
+      # content/frames-by-section.json + content/neutral-images.json كلهم مخرجات،
+      # والمصدر الوحيد content/frames-index.json. أي تحرير بإيد على المخرج بيتمسح هنا.
+      - name: Frames library from the one reference
+        run: |
+          set -o pipefail
+          rm -f /tmp/frames.out
+          python3 tools/gen_frames.py 2>&1 | tee -a /tmp/frames.out
       - name: Neutral fallback images
         continue-on-error: true
         run: |
@@ -375,6 +384,17 @@ jobs:
         run: |
           set -o pipefail
           python3 tools/final_frames.py docs 2>&1 | tee -a /tmp/build.out
+
+      # (main 29/12 07:56) المرجع لوحده ديكور لو البناء سايب صفحات من بناء قديم.
+      # التمريرة دي على **كل** صفحة في docs، مش على اللي البناء كتبها بس: أي فريم متشال
+      # أو برّه المرجع بيتبدّل بفريم من قسم الصفحة نفسه، والقسم اللي مالهوش فريم في
+      # المرجع (حوادث/وفيات) الفيجور بيتشال والصفحة تفضل بدون صورة. الكابشن على أي
+      # فريم «صورة تعبيرية» بصفر كريدت ناشر.
+      - name: Retire frames that left the reference
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python3 tools/frames_retire_pass.py docs 2>&1 | tee -a /tmp/build.out
       # بوابة حداثة قسم النتايج (main 28/12 09:49): الأداة كانت مكتوبة من ٢٧ ديسمبر
       # وعمرها ما اتنادت، فالقسم فضل في التنقل ٧ أيام بفيد واقف. لو الفيد أقدم من
       # ٤٨ ساعة: /live/ و/match/ بيتشالوا ويبقى مكانهم تحويل للرياضة، واللينك بيتشال
@@ -642,6 +662,12 @@ jobs:
               _out = open('/tmp/build.out', encoding='utf-8', errors='replace').read().splitlines()
           except Exception:
               _out = []
+          # (main 29/12 07:50) سطر المكتبة بيتطبع قبل البناء، وtee البناء بيمسح /tmp/build.out،
+          # فبنجمعه من ملفه الخاص بدل ما الرقم يضيع.
+          try:
+              _out = open('/tmp/frames.out', encoding='utf-8', errors='replace').read().splitlines() + _out
+          except Exception:
+              pass
           _want = ('hero photos', 'hero diag', 'hero cand', 'hero rendered', 'videos:', 'onerror:', 'retract:', 'photos:', 'live results:', 'fixtures', 'fixture dedup', 'wire recent:', 'WIRE STALE:', 'wire feed stale:',
                    'modified:', 'tpl:', 'frame guard:', 'photo guard:', 'neutral credit:', 'hawadeth frames:', 'map refs:', 'map MISSING:', 'credit guard:', 'sitemap:',
                    'fallback guard:', 'payload:', 'index:', 'archive', 'edition file skipped (stale):', 'edition: skipped part', 'edition filter:', 'image gate:', 'edition: row kept (evergreen):',
@@ -650,6 +676,7 @@ jobs:
                    'wire no page:', 'editorial only:', 'wire dup collapsed:', 'hero pool:', 'build duration:', 'api read', 'front photos:', 'front dup dedupe:', 'poster check:', 'home images:', 'own-section frames:', 'seal cap:', 'image dedupe:', 'wrong-photos:', 'alt digits:', 'home rows:', 'home guard:', 'hawadeth frames:',
                    'frame type/credit:', 'frame final pass:', 'frame alt pass:', 'frame path guard:',
                    'live:', 'scripts:', 'display time', 'slug invalid:', 'slug alias rescue:', 'slug aliases:', 'ed slug not live:', 'update not applied:', 'update not shown:', 'update body not shown:', 'edition rows without authored_at:', 'override skipped: edition is newer:', 'override without authored_at', 'desk updates applied:', 'desk update skipped:', 'desk update not shown:', 'desk updates scan failed:', 'editorial skipped:',
+                   'frames:', 'frames lib:', 'frames map:', 'frames by section:', 'frames neutral:', 'frames MISSING', 'frame retire pass:', 'frame outside reference:',
                    'dup image pass:', 'page frames:', 'stale pages:', 'sitemap: dropped', 'goatcounter', 'edition body from newest row', 'seal as fallback:', 'library frame:', 'library frame diversity:', 'photo dup across sections:', 'photo dup excluded:', 'edits:', 'thin pages blocked', 'wire recent ours:', 'wire recent google:')
           _keep = [_l.strip() for _l in _out if _l.strip().startswith(_want)]
           # credit guard فوق الملف (main 22/12 18:49): صورة منافس منشورة مش سطر في النص،
