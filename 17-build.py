@@ -6595,7 +6595,14 @@ def main():
     if _hero_all:
         # (main 28/12 10:36) صورة الخبر الرئيسي بتيجي من مكتب الصور وهو اللي بيحطها،
         # فما بنغيّرش الرئيسي عشان نلاقي صورة: الترتيب زي ما هو.
-        _lead = sorted(_hero_all, key=lambda i: (_item_age_h(i), 0 if _real_photo(i) else 1))[0]
+        # (main 29/12 15:50) الهيرو بيتختار من الأخبار اللي ليها صورة حقيقية الأول:
+        # مش «اختار الأهم وبعدين شوف صورته». لو مفيش ولا خبر بصورة حقيقية، يرجع للكل
+        # والهيرو يبقى نصّي — والفريم المحايد ممنوع على الهيرو في كل الأحوال.
+        _hero_photo = [i for i in _hero_all if _real_photo(i)]
+        _hero_pick = _hero_photo or _hero_all
+        _lead = sorted(_hero_pick, key=lambda i: (_item_age_h(i), 0 if _real_photo(i) else 1))[0]
+        print('hero photo pool: %d of %d hero candidate(s) have a real photo'
+              % (len(_hero_photo), len(_hero_all)), file=sys.stderr)
         print('hero pool: %d desk-written inside %dh, lead age %.1fh, photo=%s'
               % (len(_hero_all), HERO_WINDOW_H, _item_age_h(_lead), bool(_real_photo(_lead))),
               file=sys.stderr)
@@ -7141,6 +7148,8 @@ def main():
         def _sec_age(_i):
             _a = _item_age_h(_i)
             return _a if _a is not None else 9999.0
+        if os.environ.get('ASRAR_ONLY') and slug != os.environ.get('ASRAR_ONLY'):
+            continue
         lst = sorted(_lst0, key=lambda _i: (_sec_age(_i), 0 if _src_photo_ok(_i) else 1))
         _ed = SECTION_LEAD_X.get(slug) or SECTION_LEAD.get(slug)
         if _ed is None:
@@ -7209,6 +7218,7 @@ def main():
             # وقت البناء مش معلومة للقارئ (main 26/12 15:00): العدد بس، بلا «آخر تحديث».
             sbody += f'<p class="note">عدد المواد في القسم: {ar(len(lst))}.</p>'
             title = f'{name} — أخبار {name}' + ('' if pnum == 1 else ' — صفحة %s' % ar(pnum))
+            print('DBG R: sbody_news=%d (%s p%d)' % (sbody.count('/assets/news/'), slug, pnum), file=sys.stderr)
             write('section/%s/index.html' % slug if pnum == 1 else 'section/%s/page/%d/index.html' % (slug, pnum),
                   R.page(title + ' | ' + R.SITE['agency'], desc, path, sbody, NOW, sections, slug))
 
@@ -7610,6 +7620,8 @@ def main():
                                   it.get('page_image')))
             except Exception:
                 pass
+        if os.environ.get('ASRAR_FAST') == '1':
+            continue
         write('news/%s/index.html' % it['slug'],
               R.page(it['headline'] + ' | ' + R.SITE['agency'], (it['standfirst'] or it['headline'])[:155],
                      '/news/%s/' % it['slug'], b, NOW, sections, it['section'],
