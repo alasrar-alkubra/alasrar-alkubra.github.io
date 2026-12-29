@@ -27,6 +27,9 @@ ANYREF = re.compile(r'/assets/fallback/([^"\'\s>)]+)')
 SEC_OWN = re.compile(r'class="pmore pmore--sec" href="/section/([a-z]+)/"')
 SEC_ANY = re.compile(r'/section/([a-z]+)/')
 CAP = re.compile(r'(<figcaption[^>]*>)([\s\S]*?)(</figcaption>)')
+# كارت الصورة في القوائم: <span class="pimg...">...img...</span><span class="pimg-cap">نص</span>
+# (main 29/12 08:26) الفريم على الكارت كان بيقول «الصورة: الشرق الأوسط» — نسبة غلط لقارئ.
+CARD = re.compile(r'(<span class="pimg[^"]*">[\s\S]{0,800}?</span>\s*<span class="pimg-cap">)([\s\S]{0,160}?)(</span>)')
 
 
 def _load(p, key=None):
@@ -38,12 +41,14 @@ def _load(p, key=None):
 
 
 def _stems(name):
+    """مطابقة بالاسم نفسه بس (main 29/12 08:02): شيل fb-/neutral- كان بيخلّي الفريم
+    الصح (fb-x) يتحسب نسخة من الاسم الغلط المتشال (x) فيتشال بالغلط."""
     n = os.path.basename(str(name or '')).strip()
     out = {n}
     if n.endswith('.jpg'):
         out.add(n[:-4])
-    out.add(n.replace('fb-', ''))
-    out.add(n.replace('neutral-', ''))
+    else:
+        out.add(n + '.jpg')
     return out
 
 
@@ -66,6 +71,8 @@ def main():
 
     pool_all = [f for v in by_sec.values() for f in (v or [])]
     pages = refs = bad = replaced = removed = unresolved = captions = 0
+    bad_names = 0
+    cards_before = cards_after = 0
     badnames = {}
     still = {}
 
@@ -120,10 +127,30 @@ def main():
                     unresolved += 1
         for name, c in page_bad.items():
             bad += c
+            bad_names += 1
             badnames[name] = badnames.get(name, 0) + 1
             still[name] = still.get(name, 0) + 1
 
         # الكابشن: على فيجور الفريم بس — كابشن صورة المصدر بيفضل زي ما هو
+        # كارت الصورة: فريم من عندنا ← «صورة تعبيرية» بدون أي كريدت ناشر
+        def _card(m5):
+            nonlocal cards_before, cards_after
+            head, body, tail = m5.group(1), m5.group(2), m5.group(3)
+            # الصورة اللي الكارت بيعرضها فعلاً (src) — مش onerror. صورة المصدر كارت الـonerror
+            # بتاعها فيه فريم، ومسح كريدت الناشر عنها كان هيمسح ١٤ ألف كريدت حقيقي.
+            mi = re.search(r'<img[^>]*\bsrc="([^"]+)"', head)
+            src = mi.group(1) if mi else ''
+            if not (src.startswith('/assets/fallback/') or src == '/assets/lib/neutral.jpg'):
+                return m5.group(0)
+            if 'الصورة' in body or 'المصدر' in body:
+                cards_before += 1
+                return head + 'صورة تعبيرية' + tail
+            if 'صورة تعبيرية' not in body:
+                cards_after += 1
+                return head + 'صورة تعبيرية' + tail
+            return m5.group(0)
+        new = CARD.sub(_card, new)
+
         def _cap(m3):
             nonlocal captions
             body = m3.group(2)
@@ -155,8 +182,9 @@ def main():
                 left[name] = left.get(name, 0) + 1
                 left_refs += 1
 
-    print('frame retire pass: pages=%d refs=%d bad=%d replaced=%d removed=%d seal=%d captions=%d'
-          % (pages, refs, bad, replaced, removed, unresolved, captions))
+    print('frame retire pass: pages=%d refs=%d bad_refs=%d bad_names=%d replaced=%d removed=%d seal=%d captions=%d'
+          % (pages, refs, bad, bad_names, replaced, removed, unresolved, captions))
+    print('frame card credits: publisher_credit_removed=%d empty_filled=%d' % (cards_before, cards_after))
     for n, c in sorted(still.items(), key=lambda x: -x[1]):
         why = 'retired' if (_stems(n) & retired) else 'outside reference'
         print('frame outside reference: %s on %d page(s) (%s)' % (n, c, why))
