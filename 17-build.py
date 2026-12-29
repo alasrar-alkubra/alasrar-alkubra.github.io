@@ -6601,8 +6601,10 @@ def main():
         _hero_photo = [i for i in _hero_all if _real_photo(i)]
         _hero_pick = _hero_photo or _hero_all
         _lead = sorted(_hero_pick, key=lambda i: (_item_age_h(i), 0 if _real_photo(i) else 1))[0]
+        # (main 29/12 18:05) السطر كان على stderr فماوصلش build-notes: الحارس اللي
+        # رقمه مش في الملف مالوش وجود.
         print('hero photo pool: %d of %d hero candidate(s) have a real photo'
-              % (len(_hero_photo), len(_hero_all)), file=sys.stderr)
+              % (len(_hero_photo), len(_hero_all)))
         print('hero pool: %d desk-written inside %dh, lead age %.1fh, photo=%s'
               % (len(_hero_all), HERO_WINDOW_H, _item_age_h(_lead), bool(_real_photo(_lead))),
               file=sys.stderr)
