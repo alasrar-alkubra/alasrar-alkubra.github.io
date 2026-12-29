@@ -458,7 +458,9 @@ def main():
             continue
         s4 = SEC_OWN.search(body4)
         rep[((s4.group(1) if s4 else '?'), f4.group(1))] = rep.get(((s4.group(1) if s4 else '?'), f4.group(1)), 0) + 1
-    left = 0
+    # (main 29/12 17:50) الاسم left كان محجوز لديكت الفريمات الباقية فوق، والعدّاد ده
+    # كان بيصفّره، فالسطر الأخير كان بيقع على int. عدّاد مستقل باسمه.
+    hero_no_fig = 0
     stubs = 0
     for root2, _d, files2 in os.walk(os.path.join(DOCS, 'news')):
         if 'index.html' not in files2:
@@ -471,8 +473,8 @@ def main():
         if 'http-equiv="refresh"' in body or 'انتقلت المادة' in body:
             stubs += 1
         else:
-            left += 1
-    print('frame hero verify: real articles without a figure = %d' % left)
+            hero_no_fig += 1
+    print('frame hero verify: real articles without a figure = %d' % hero_no_fig)
     print('frame hero verify: redirect stubs (no article) = %d' % stubs)
     print('frame fire guard: %d page(s) had a fire frame with no fire in the story (swapped)' % fire_swapped)
     print('frame logo guard: %d figure(s) + %d card image(s) showing the site logo removed + %d broken-image fallback(s) moved off the logo' % (logo_removed, logo_card_removed, logo_onerr_fixed))
