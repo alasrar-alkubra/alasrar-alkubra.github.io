@@ -1,0 +1,25 @@
+{
+ "batch_id": "pq-2026-12-29-0921",
+ "created_at": "2026-12-29T09:37:54+00:00",
+ "filter": "floor 600 + stamp/logo/watermark (unchanged)",
+ "items": [
+  {
+   "n": 1,
+   "slug": "qtr-taln-asaba-naqla-ghaz-msal-b-ajsam-mjhwla-fy-mdyq-hrmz-ffdc",
+   "image_path": "pq-2026-12-29-0921/001.jpg",
+   "w": 1920,
+   "h": 1080,
+   "source_page": "https://arabic.cnn.com/middle-east/article/2026/12/29/qatar-liquefied-natural-gas-struck-the-strait-of-hormuz",
+   "candidate_url": "https://media.cnn.com/api/v1/images/stellar/prod/cnnarabic-2026-12-14-images-352725.jpg?c=16x9",
+   "source_host": "arabic.cnn.com",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "9f75ff67e96a1f458391c11758d35ff62bad5033",
+   "from": "img",
+   "alt": "بالأقمار الصناعية وشهادة ناجٍ.. تحقيق لـCNN يكشف تفاصيل هجوم إيراني مروع بمضيق هرمز",
+   "match": "alt/title",
+   "dup_of": null
+  }
+ ],
+ "sheets": []
+}
