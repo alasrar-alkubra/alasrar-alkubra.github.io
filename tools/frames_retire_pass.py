@@ -321,14 +321,21 @@ def main():
     print('frame hero: %d page(s) given a section frame (hawadeth=%d, skipped=%d)'
           % (hero_added, hero_hawadeth, hero_skipped))
     left = 0
+    stubs = 0
     for root2, _d, files2 in os.walk(os.path.join(DOCS, 'news')):
         if 'index.html' not in files2:
             continue
         with open(os.path.join(root2, 'index.html'), encoding='utf-8', errors='replace') as fh:
             body = fh.read()
-        if '<figure class="pfig"' not in body:
+        if '<figure class="pfig"' in body:
+            continue
+        # صفحات الريدايركت مش مقالات: مالهاش متن ولا عنوان، فمالهاش صورة أصلًا
+        if 'http-equiv="refresh"' in body or 'انتقلت المادة' in body:
+            stubs += 1
+        else:
             left += 1
-    print('frame hero verify: news pages without a figure = %d' % left)
+    print('frame hero verify: news pages without a figure = %d (real articles=%d, redirect stubs=%d)'
+          % (left + stubs, left, stubs))
     print('frame fire guard: %d page(s) had a fire frame with no fire in the story (swapped)' % fire_swapped)
     # (main 29/12 09:28) assets/ هو المصدر، وdocs/ مرآة. لو اختلفوا، البناء هو الصح.
     _fsrc = os.path.join(ROOT, 'assets', 'fixtures.json')
