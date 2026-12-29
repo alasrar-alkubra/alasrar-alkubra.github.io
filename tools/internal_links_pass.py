@@ -11,6 +11,10 @@
   - هدف مش موجود على القرص = بيتشال (مفيش رابط ميت).
   - بلوك من غير ولا رابط = مايظهرش خالص.
   - التمريرة idempotent: لو البلوك موجود، مش بتتضاف تاني.
+
+(main 29/12 21:51) الملف الثابت مش حل: بننشر ١٥–٢٥ صفحة في اليوم، فالـCSV بيبقى
+قديم بعد ساعة. فأي صفحة مش في الـCSV بتحسب بلوكاتها بنفسها من الصفحات اللي على
+الديسك: نفس القسم، الأقرب بالتاريخ (٥)، وأحدث ٥ في القسم بعد استبعادهم.
 """
 import os, sys, csv, html, re
 
@@ -85,6 +89,62 @@ def build_block(title, targets, page_path, used=None):
             % (html.escape(title), ''.join(items)))
 
 
+DATE_RE = re.compile(r'"datePublished"\s*:\s*"([^"]+)"')
+SEC_LINK = re.compile(r'<a[^>]+href="/section/([a-z0-9\-]+)/"')
+STUB_RE = re.compile(r'http-equiv=["\']refresh', re.I)
+
+
+def scan_pages():
+    """كل صفحة خبر على الديسك: (قسمها، تاريخها) — الستَب والـnoindex بره."""
+    out = {}
+    news = os.path.join(ROOT, DOCS, 'news')
+    if not os.path.isdir(news):
+        return out
+    for slug in sorted(os.listdir(news)):
+        fp = os.path.join(news, slug, 'index.html')
+        if not os.path.isfile(fp):
+            continue
+        try:
+            with open(fp, encoding='utf-8', errors='replace') as fh:
+                b = fh.read()
+        except OSError:
+            continue
+        if STUB_RE.search(b) or 'content="noindex' in b or '</article>' not in b:
+            continue
+        dm = DATE_RE.search(b)
+        sm = SEC_LINK.search(b)
+        out[slug] = (sm.group(1) if sm else '', dm.group(1) if dm else '')
+    return out
+
+
+def compute_targets(slug, facts):
+    """بلوكات صفحة مش في الـCSV: نفس القسم، الأقرب بالتاريخ، وأحدث ٥ بعده."""
+    sec, when = facts.get(slug) or ('', '')
+    if not sec:
+        return {}
+    pool = [(d, s) for s, (sc, d) in facts.items() if sc == sec and s != slug and d]
+    if not pool:
+        return {}
+    pool.sort(reverse=True)
+    near = sorted(pool, key=lambda x: abs(_gap(x[0], when)))[:5]
+    near_slugs = {s for _d, s in near}
+    newest = [s for _d, s in pool if s not in near_slugs][:5]
+    out = {}
+    if near:
+        out['ذات صلة'] = [(i + 1, '/news/%s/' % s) for i, (_d, s) in enumerate(near)]
+    if newest:
+        out['أحدث في القسم'] = [(i + 1, '/news/%s/' % s) for i, s in enumerate(newest)]
+    return out
+
+
+def _gap(a, b):
+    """فرق تقريبي بالأيام بين تاريخين ISO — للترتيب بس، مش حساب وقت."""
+    def num(x):
+        d = re.sub(r'\D', '', str(x or ''))[:8]
+        return int(d) if len(d) == 8 else 0
+    return num(a) - num(b)
+
+
 def main():
     per = load()
     pages = 0
@@ -133,9 +193,48 @@ def main():
         pages += 1
         inserted += len(html_blocks)
         links += page_links
+    # (main 29/12 21:51) الصفحات اللي مش في الـCSV (اتنشرت بعده) بتحسب بلوكاتها بنفسها.
+    facts = scan_pages()
+    in_csv = {path_of(u) for u in per}
+    computed = 0
+    for slug in sorted(facts):
+        p = 'news/' + slug
+        if p in in_csv:
+            continue
+        fp = os.path.join(ROOT, DOCS, p, 'index.html')
+        try:
+            body = open(fp, encoding='utf-8', errors='replace').read()
+        except OSError:
+            readerr.append(p)
+            continue
+        if MARK in body:
+            continue
+        pos = body.find('</article>')
+        if pos < 0:
+            noarticle.append(p)
+            continue
+        targets = compute_targets(slug, facts)
+        html_blocks = []
+        page_links = 0
+        used = set()
+        for title in BLOCKS:
+            b = build_block(title, targets.get(title) or [], p, used)
+            if b:
+                html_blocks.append(b)
+                page_links += b.count('<li>')
+        if not html_blocks:
+            continue
+        pos += len('</article>')
+        body = body[:pos] + STYLE + ''.join(html_blocks) + body[pos:]
+        open(fp, 'w', encoding='utf-8').write(body)
+        pages += 1
+        computed += 1
+        inserted += len(html_blocks)
+        links += page_links
     line = ('internal links: %d page(s) · %d block(s) · %d link(s) · %d page(s) in the csv without a file'
             ' · %d with no </article> · %d read error(s) · %d already done · %d with empty blocks'
-            % (pages, inserted, links, len(nofile), len(noarticle), len(readerr), done, len(emptyblock)))
+            ' · %d computed (not in the csv)'
+            % (pages, inserted, links, len(nofile), len(noarticle), len(readerr), done, len(emptyblock), computed))
     print(line)
     if nofile:
         print('internal links: no file for %s' % ' · '.join(nofile[:10]))
