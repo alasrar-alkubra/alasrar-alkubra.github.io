@@ -29,6 +29,12 @@ SEC_ANY = re.compile(r'/section/([a-z]+)/')
 CAP = re.compile(r'(<figcaption[^>]*>)([\s\S]*?)(</figcaption>)')
 # كارت الصورة في القوائم: <span class="pimg...">...img...</span><span class="pimg-cap">نص</span>
 # (main 29/12 08:26) الفريم على الكارت كان بيقول «الصورة: الشرق الأوسط» — نسبة غلط لقارئ.
+# (main 29/12 08:28) الـonerror بيسقط على فريم من مكتبتنا، والكابشن بيفضل كريدت الناشر.
+# فبنجبر الـhandler نفسه يغيّر الكابشن في نفس اللحظة — البحث من فوق (closest) مش من الجنب.
+ONERR = re.compile(r"onerror=\"this\.onerror=null;this\.src='(/assets/(?:fallback|lib)/[^']+)'\"")
+ONERR_NEW = ("onerror=\"this.onerror=null;this.src='%s';"
+             "var c=this.closest('a')||this.parentNode;if(c){var k=c.querySelector('.pimg-cap');"
+             "if(k)k.textContent='صورة تعبيرية'}\"")
 CARD = re.compile(r'(<span class="pimg[^"]*">[\s\S]{0,800}?</span>\s*<span class="pimg-cap">)([\s\S]{0,160}?)(</span>)')
 
 
@@ -73,6 +79,7 @@ def main():
     pages = refs = bad = replaced = removed = unresolved = captions = 0
     bad_names = 0
     cards_before = cards_after = 0
+    onerr_guarded = 0
     badnames = {}
     still = {}
 
@@ -132,6 +139,13 @@ def main():
             still[name] = still.get(name, 0) + 1
 
         # الكابشن: على فيجور الفريم بس — كابشن صورة المصدر بيفضل زي ما هو
+        # الـonerror لازم يغيّر الكابشن مع الصورة
+        def _onerr(m7):
+            nonlocal onerr_guarded
+            onerr_guarded += 1
+            return ONERR_NEW % m7.group(1)
+        new = ONERR.sub(_onerr, new)
+
         # كارت الصورة: فريم من عندنا ← «صورة تعبيرية» بدون أي كريدت ناشر
         def _card(m5):
             nonlocal cards_before, cards_after
@@ -184,7 +198,8 @@ def main():
 
     print('frame retire pass: pages=%d refs=%d bad_refs=%d bad_names=%d replaced=%d removed=%d seal=%d captions=%d'
           % (pages, refs, bad, bad_names, replaced, removed, unresolved, captions))
-    print('frame card credits: publisher_credit_removed=%d empty_filled=%d' % (cards_before, cards_after))
+    print('frame card credits: publisher_credit_removed=%d caption_normalised=%d' % (cards_before, cards_after))
+    print('frame onerror guard: %d handler(s) set the caption too' % onerr_guarded)
     for n, c in sorted(still.items(), key=lambda x: -x[1]):
         why = 'retired' if (_stems(n) & retired) else 'outside reference'
         print('frame outside reference: %s on %d page(s) (%s)' % (n, c, why))
