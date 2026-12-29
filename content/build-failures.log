@@ -1,86 +1,3 @@
-fixtures mirror: identical
-frame repeat guard: max repeats of one frame in a section = 38 (neutral-sport-pitch-empty.jpg in riyada)
-frame hero hawadeth match: ambulance=2 court=1 (من كلام الخبر)
-frame outside reference: united-states-state-department.jpg on 3476 page(s) (retired)
-frame outside reference: belgrade-city.jpg on 3220 page(s) (retired)
-frame outside reference: sport-stadium-2.jpg on 27 page(s) (retired)
-frame outside reference: aleppo-city.jpg on 24 page(s) (retired)
-frame outside reference: school-classroom.jpg on 11 page(s) (retired)
-frame outside reference: infra-road-2.jpg on 2 page(s) (retired)
-frame outside reference: giza-street.jpg on 2 page(s) (retired)
-frame retire verify: remaining_refs=11 remaining_names=2
-frame still on page: belgrade-city.jpg on 9 page(s)
-frame still on page: united-states-state-department.jpg on 2 page(s)
-live: OFF · feed 209.8h old (limit 48h) · 0 page dir(s) removed · 3862 page(s) had the nav link · 1 sitemap url(s) dropped · /live/ 301 → /section/riyada/
-map refs: 234/234 on disk
-hawadeth frames: 243 page(s), 243 figure(s) removed
-neutral credit removed: ./docs/news/fylm-flstyny-qsyr-ydkhl-alqaema-alqsyra-llawskar-761c/index.html (1 figure(s))
-neutral credit removed: ./docs/news/alsha-thdhr-mn-mkhatr-alanymya-athna-alhml-ala-alam-waljnyn-cbfb/index.html (1 figure(s))
-neutral credit removed: ./docs/news/wzyr-althqafa-ybhth-ttwyr-qsry-thqafa-alkharja-waltfl-fy-alw-5442/index.html (1 figure(s))
-neutral credit removed: ./docs/news/alsha-thwyl-mahd-nasr-ala-mdyna-alnyl-altbya-bmdaafa-taqth-a-0486/index.html (1 figure(s))
-neutral credit removed: ./docs/news/sabalynka-twajh-andryyfa-fy-nhaey-btwla-dha-syks-lltns-bkwry-3b50/index.html (1 figure(s))
-neutral credit removed: ./docs/news/albtrol-hrka-tnqlat-wastdad-ltrh-9-mnatq-astkshaf-26-dysmb-2026-k6v3/index.html (1 figure(s))
-neutral credit removed: ./docs/news/mbadra-sha-almraa-akthr-mn-70-mn-halat-srtan-althdy-tktshf-m-ca87/index.html (1 figure(s))
-neutral credit removed: ./docs/news/mshrwa-qanwn-yhdd-alastqtaat-b35-wymn-5-snwat-lthwyl-aldyon-25-dysmb-2026-p8r4/index.html (1 figure(s))
-neutral credit removed: ./docs/news/fyrws-jdry-amrh-4-alaf-aam-fy-azm-bshry-balmjr-cc5c/index.html (1 figure(s))
-neutral credit removed: ./docs/news/rwsya-tshgyl-mdat-jdyda-fy-msafy-alnft-lzyada-alamdadat-25-dysmb-2026-q7d2/index.html (1 figure(s))
-neutral credit removed: ./docs/news/altmwyn-la-qrar-bilgha-dam-alkhbz-walrghyf-20-qrsha-2b1d/index.html (1 figure(s))
-neutral credit removed: ./docs/news/tahlil-asear-aldhhb-fy-ynayr-almyl-waltwarykh-walntaqat-9c4e/index.html (1 figure(s))
-neutral credit removed: ./docs/news/alsha-thdhr-mn-aarad-alskry-alawl-lda-alatfal-wtqdm-arshadat-f46c/index.html (1 figure(s))
-neutral credit removed: ./docs/news/sndrland-yhzm-ayfrtwn-bhdfyn-fy-aldwry-alanjlyzy-wywasl-mfaj-da6b/index.html (1 figure(s))
-neutral credit removed: ./docs/news/antlaq-maskr-mntkhb-msr-mwalyd-astadada-lamm-afryqya-fy-ghan-7062/index.html (1 figure(s))
-neutral credit removed: ./docs/news/qba-alghwry-thtfy-baltrath-alghnaey-wnjyb-mhfwz-hdha-alasbwa-80f9/index.html (1 figure(s))
-neutral credit: 16 page(s), 16 caption(s)
---- end of build log ---
-2026-12-29T16:35:47Z | run 52564262268 | event workflow_dispatch | sha 660e34c20b1799c921c0dbe8b97fff759a3f6636 | log captured below
---- last 80 lines of the build log ---
-redirect target is not absolute: docs/news/alathwr-ala-jthman-ahd-dhaya-hadth-ghrq-3-ashkhas-fy-myah-al-c27e/index.html -> https://alasrar-alkubra.github.io/news/5-ayam-mn-alwja-walantzar-alnyl-ylfz-akhr-dhaya-masaa-qarb-a-2a51/
-redirect target is not absolute: docs/news/bynha-msr-8-dwl-arbya-waslamya-tarb-an-qlqha-bshan-hshwd-ask-2969/index.html -> https://alasrar-alkubra.github.io/news/hshwd-askrya-shrq-alswdan-8-dwl-mnha-6-arbya-tsdr-byana-beb1/
-redirect target is not absolute: docs/news/asthdaf-sfyntyn-fy-mdyq-hrmz-wandlaa-hraeq-ala-mtnyhma-4966/index.html -> https://alasrar-alkubra.github.io/news/hyea-brytanya-mqdhwfat-mjhwla-tsthdf-sfyntyn-fy-mdyq-hrmz-042f/
-redirect target is not absolute: docs/news/wzaef-wzara-alaml-2026-9355-frsa-aml-jdyda-fy-65-shrka-4-trq-d61c/index.html -> https://alasrar-alkubra.github.io/news/9355-frsa-aml-fy-15-mhafza-wzara-alaml-taln-tfasyl-nshra-alt-1cb0/
-redirect target is not absolute: docs/news/ghza-mqtl-flstynyyn-wasaba-bqsf-asraeyly-6da3/index.html -> https://alasrar-alkubra.github.io/news/astshhad-flstyny-wasaba-akhryn-athr-qsf-asraeyly-ala-mdyna-g-6a7e/
-redirect target is not absolute: docs/news/alhbs-sna-lmthm-baltady-ala-abnth-basa-khshbya-wskyn-wkhla-a-fb45/index.html -> https://alasrar-alkubra.github.io/news/jnayat-alaskndrya-tqdy-bhbs-syad-aama-bthma-aatdaeh-ala-abnt-0ec2/
-redirect target is not absolute: docs/news/ghla-alwqwd-ydfa-shrkat-tyran-amrykya-llmtalba-bdam-hkwmy-ak-cd44/index.html -> https://alasrar-alkubra.github.io/news/shrktan-tyran-amrkyttan-ttlban-dma-akbr-lrhalt-almnatq-alnayya/
-redirect target is not absolute: docs/news/ayran-anfjar-naqla-nft-athr-astdamha-blghm-bhry-fy-mdyq-hrmz-3ee6/index.html -> https://alasrar-alkubra.github.io/news/ayran-anfjar-naqlty-nft-jra-astdamhma-balgham-fy-hrmz-47dc/
-redirect target is not absolute: docs/news/mdboly-ytfqd-almaaml-almrkzya-aljdyda-bbdr-tshgyl-kaml-mtla-alam/index.html -> https://alasrar-alkubra.github.io/news/mdbwly-yftth-mdyna-nwr-wytfqd-mshrwaat-shya-wsknya-wsnaaya-f-99e7/
-redirect guard: 155 stub(s) · 148 bad target(s) · 0 chain(s) · 0 shortened
-page status: 3700 published, 0 blocked_thin
-section cards rendered: seq=after poster=5/4,after seal cap=5/4,after own-section=5/4,after home guard=5/4,end of build.py=5/4 (hawadeth/akhbar, in order)
-agency-watermark source pages: 0 · blocked source cards: 30 · given a replacement frame: 4
-hero photo pool: 171 of 172 hero candidate(s) have a real photo
-slug aliases: 81
-section redirects: 26
-edition.json written: 2524 rows
-source photos applied at point of use: 2345 rows
-{"items": 3998, "sections": {"sayarat": 22, "siyasa": 312, "alami": 385, "riyada": 312, "iqtisad": 282, "arabi": 279, "misr": 180, "taelim": 121, "akhbar": 385, "front": 1, "hawadeth": 486, "sihha": 212, "fan": 200, "tarikh": 82, "teknologia": 183, "video": 12}, "pages": 4020, "base": "https://alasrar-alkubra.github.io", "built": "2026-12-29T18:31:37.558880+02:00", "hash": "7ba39c59ac9e5868", "last_change": "2026-12-29T18:31+02:00"}
-scripts: 11/11 present · 0 missing
-payload: 0 empty files removed
-fallback guard: 3795 page(s) cleaned
-fallback guard: 0 element(s) failed and were left as-is
-credit guard: 3863 page(s) with outlet credit (count only, nothing changed)
-fallback guard: 2324 frames replaced from outside the section table / 20 cards set to the seal
-fallback guard: 3859 pages section-matched / 5 on default set / 0 mismatched
-fallback guard: 0 page(s) with an Egyptian frame on a non-Egyptian story (1 swapped to the seal: the section table had no non-EG frame)
-fallback guard: seal instead of an Egyptian frame: mthdth-alkharjya-alamrykya-alreysan-almsry-walamryky-akda-al-4065(misr)
-front dup dedupe: 1 library photo(s) swapped for another from the same section
-front dup dedupe: 0 library photo(s) swapped for another from the same section
-front photos: 28 source, 7 section, 8 typographic
-fallback guard: 12 page(s) cleaned
-fallback guard: 0 element(s) failed and were left as-is
-credit guard: 3863 page(s) with outlet credit (count only, nothing changed)
-fallback guard: 79 frames replaced from outside the section table / 0 cards set to the seal
-fallback guard: 3859 pages section-matched / 5 on default set / 0 mismatched
-fallback guard: 0 page(s) with an Egyptian frame on a non-Egyptian story (0 swapped to the seal: the section table had no non-EG frame)
-front dup dedupe: 1 library photo(s) swapped for another from the same section
-frames pass: 71 page(s) written (53 story photo, 13 section frame, 5 seal swapped to a section frame), 97 left alone, 3509 already had one, 5 no anchor, 0 write failed, 17 no_image figure(s) removed e.g. 166-rhla-tyran-alghrdqa-tsjl-aala-madlat-alwswl-khlal-alasbw-6405, 2-8-mlywn-talb-ydrswn-albrmja-wzyr-altalym-ybhth-ma-wzyra-ya-7ac2, 395-rhla-khlal-72-saaa-shahd-kyf-astadt-alghrdqa-lastqbal-mw-f4e9
-frame retire pass: pages=4027 refs=58498 bad_refs=8675 bad_names=5140 replaced=5140 removed=0 seal=0 captions=0
-frame card credits: publisher_credit_removed=24 caption_normalised=311
-frame onerror guard: 41196 handler(s) set the caption too
-frame hero: 19 page(s) given a section frame (hawadeth=3, skipped=318)
-frame hero verify: real articles without a figure = 1
-frame hero verify: redirect stubs (no article) = 101
-frame fire guard: 0 page(s) had a fire frame with no fire in the story (swapped)
-frame logo guard: 1 figure(s) + 312 card image(s) showing the site logo removed + 251 broken-image fallback(s) moved off the logo
 frame card typographic: 489 card(s) with no frame made typographic + 476 orphan caption(s) removed · 0 logo card(s) had no free frame
 frame police spread: 0 page(s) moved to another police-pool frame
 fixtures mirror: identical
@@ -196,5 +113,88 @@ neutral credit removed: ./docs/news/alsha-thdhr-mn-aarad-alskry-alawl-lda-alatfa
 neutral credit removed: ./docs/news/sndrland-yhzm-ayfrtwn-bhdfyn-fy-aldwry-alanjlyzy-wywasl-mfaj-da6b/index.html (1 figure(s))
 neutral credit removed: ./docs/news/antlaq-maskr-mntkhb-msr-mwalyd-astadada-lamm-afryqya-fy-ghan-7062/index.html (1 figure(s))
 neutral credit removed: ./docs/news/qba-alghwry-thtfy-baltrath-alghnaey-wnjyb-mhfwz-hdha-alasbwa-80f9/index.html (1 figure(s))
+neutral credit: 16 page(s), 16 caption(s)
+--- end of build log ---
+2026-12-29T20:46:12Z | run 52609254513 | event workflow_dispatch | sha 11dd4feba0e5040fab10a9386d62d11a6dcfe868 | log captured below
+--- last 80 lines of the build log ---
+redirect target is not absolute: docs/news/bynha-msr-8-dwl-arbya-waslamya-tarb-an-qlqha-bshan-hshwd-ask-2969/index.html -> https://alasrar-alkubra.github.io/news/hshwd-askrya-shrq-alswdan-8-dwl-mnha-6-arbya-tsdr-byana-beb1/
+redirect target is not absolute: docs/news/asthdaf-sfyntyn-fy-mdyq-hrmz-wandlaa-hraeq-ala-mtnyhma-4966/index.html -> https://alasrar-alkubra.github.io/news/hyea-brytanya-mqdhwfat-mjhwla-tsthdf-sfyntyn-fy-mdyq-hrmz-042f/
+redirect target is not absolute: docs/news/wzaef-wzara-alaml-2026-9355-frsa-aml-jdyda-fy-65-shrka-4-trq-d61c/index.html -> https://alasrar-alkubra.github.io/news/9355-frsa-aml-fy-15-mhafza-wzara-alaml-taln-tfasyl-nshra-alt-1cb0/
+redirect target is not absolute: docs/news/ghza-mqtl-flstynyyn-wasaba-bqsf-asraeyly-6da3/index.html -> https://alasrar-alkubra.github.io/news/astshhad-flstyny-wasaba-akhryn-athr-qsf-asraeyly-ala-mdyna-g-6a7e/
+redirect target is not absolute: docs/news/alhbs-sna-lmthm-baltady-ala-abnth-basa-khshbya-wskyn-wkhla-a-fb45/index.html -> https://alasrar-alkubra.github.io/news/jnayat-alaskndrya-tqdy-bhbs-syad-aama-bthma-aatdaeh-ala-abnt-0ec2/
+redirect target is not absolute: docs/news/ghla-alwqwd-ydfa-shrkat-tyran-amrykya-llmtalba-bdam-hkwmy-ak-cd44/index.html -> https://alasrar-alkubra.github.io/news/shrktan-tyran-amrkyttan-ttlban-dma-akbr-lrhalt-almnatq-alnayya/
+redirect target is not absolute: docs/news/ayran-anfjar-naqla-nft-athr-astdamha-blghm-bhry-fy-mdyq-hrmz-3ee6/index.html -> https://alasrar-alkubra.github.io/news/ayran-anfjar-naqlty-nft-jra-astdamhma-balgham-fy-hrmz-47dc/
+redirect target is not absolute: docs/news/mdboly-ytfqd-almaaml-almrkzya-aljdyda-bbdr-tshgyl-kaml-mtla-alam/index.html -> https://alasrar-alkubra.github.io/news/mdbwly-yftth-mdyna-nwr-wytfqd-mshrwaat-shya-wsknya-wsnaaya-f-99e7/
+redirect guard: 156 stub(s) · 148 bad target(s) · 0 chain(s) · 0 shortened
+page status: 3755 published, 0 blocked_thin
+section cards rendered: seq=after poster=3/3,after seal cap=3/3,after own-section=3/3,after home guard=3/3,end of build.py=3/3 (hawadeth/akhbar, in order)
+agency-watermark source pages: 0 · blocked source cards: 0 · given a replacement frame: 0
+slug aliases: 81
+section redirects: 26
+edition.json written: 2577 rows
+source photos applied at point of use: 2366 rows
+{"items": 4049, "sections": {"alami": 381, "riyada": 321, "iqtisad": 282, "misr": 183, "akhbar": 388, "hawadeth": 504, "arabi": 284, "taelim": 122, "siyasa": 314, "front": 1, "fan": 202, "teknologia": 187, "tarikh": 85, "sihha": 219, "sayarat": 22, "video": 12}, "pages": 4071, "base": "https://alasrar-alkubra.github.io", "built": "2026-12-29T22:41:43.681594+02:00", "hash": "af3b2068996793a4", "last_change": "2026-12-29T22:41+02:00"}
+scripts: 14/14 present · 0 missing
+payload: 0 empty files removed
+fallback guard: 3857 page(s) cleaned
+fallback guard: 0 element(s) failed and were left as-is
+credit guard: 3921 page(s) with outlet credit (count only, nothing changed)
+fallback guard: 5887 frames replaced from outside the section table / 938 cards set to the seal
+fallback guard: 3917 pages section-matched / 5 on default set / 0 mismatched
+fallback guard: 0 page(s) with an Egyptian frame on a non-Egyptian story (1 swapped to the seal: the section table had no non-EG frame)
+fallback guard: seal instead of an Egyptian frame: mthdth-alkharjya-alamrykya-alreysan-almsry-walamryky-akda-al-4065(misr)
+front dup dedupe: 0 library photo(s) swapped for another from the same section
+front dup dedupe: 0 library photo(s) swapped for another from the same section
+front photos: 29 source, 7 section, 6 typographic
+fallback guard: 16 page(s) cleaned
+fallback guard: 0 element(s) failed and were left as-is
+credit guard: 3921 page(s) with outlet credit (count only, nothing changed)
+fallback guard: 77 frames replaced from outside the section table / 0 cards set to the seal
+fallback guard: 3917 pages section-matched / 5 on default set / 0 mismatched
+fallback guard: 0 page(s) with an Egyptian frame on a non-Egyptian story (0 swapped to the seal: the section table had no non-EG frame)
+front dup dedupe: 0 library photo(s) swapped for another from the same section
+frames pass: 81 page(s) written (53 story photo, 22 section frame, 6 seal swapped to a section frame), 126 left alone, 3524 already had one, 6 no anchor, 0 write failed, 17 no_image figure(s) removed e.g. 166-rhla-tyran-alghrdqa-tsjl-aala-madlat-alwswl-khlal-alasbw-6405, 2-8-mlywn-talb-ydrswn-albrmja-wzyr-altalym-ybhth-ma-wzyra-ya-7ac2, 395-rhla-khlal-72-saaa-shahd-kyf-astadt-alghrdqa-lastqbal-mw-f4e9
+frame retire pass: pages=4086 refs=60052 bad_refs=9226 bad_names=5100 replaced=5100 removed=0 seal=0 captions=0
+frame card credits: publisher_credit_removed=13 caption_normalised=226
+frame onerror guard: 41797 handler(s) set the caption too
+frame hero: 48 page(s) given a section frame (hawadeth=24, skipped=322)
+frame hero verify: real articles without a figure = 1
+frame hero verify: redirect stubs (no article) = 102
+frame fire guard: 0 page(s) had a fire frame with no fire in the story (swapped)
+frame logo guard: 1 figure(s) + 1141 card image(s) showing the site logo removed + 354 broken-image fallback(s) moved off the logo
+frame card typographic: 528 card(s) with no frame made typographic + 513 orphan caption(s) removed · 2 logo card(s) had no free frame
+frame police spread: 10 page(s) moved to another police-pool frame
+fixtures mirror: identical
+frame repeat guard: max repeats of one frame in a section = 38 (neutral-sport-pitch-empty.jpg in riyada)
+frame hero hawadeth match: fire=1 ambulance=2 court=4 police=16 neutral=1 (من كلام الخبر)
+frame outside reference: belgrade-city.jpg on 3294 page(s) (retired)
+frame outside reference: united-states-state-department.jpg on 1740 page(s) (retired)
+frame outside reference: sport-stadium-2.jpg on 27 page(s) (retired)
+frame outside reference: aleppo-city.jpg on 25 page(s) (retired)
+frame outside reference: school-classroom.jpg on 11 page(s) (retired)
+frame outside reference: infra-road-2.jpg on 2 page(s) (retired)
+frame outside reference: giza-street.jpg on 1 page(s) (retired)
+frame retire verify: remaining_refs=1 remaining_names=1
+frame still on page: neutral-news-fire-building-night.jpg on 1 page(s)
+frame still on page: neutral-news-fire-building-night.jpg at news/alsytra-ala-hryq-ashtal-bjraj-fy-abw-alnmrs-dwn-asabat-90a7
+live: OFF · feed 214.1h old (limit 48h) · 0 page dir(s) removed · 3920 page(s) had the nav link · 1 sitemap url(s) dropped · /live/ 301 → /section/riyada/
+map refs: 234/234 on disk
+hawadeth frames: 251 page(s), 251 figure(s) removed
+neutral credit removed: ./docs/news/alsha-thdhr-mn-aarad-alskry-alawl-lda-alatfal-wtqdm-arshadat-f46c/index.html (1 figure(s))
+neutral credit removed: ./docs/news/alsha-thwyl-mahd-nasr-ala-mdyna-alnyl-altbya-bmdaafa-taqth-a-0486/index.html (1 figure(s))
+neutral credit removed: ./docs/news/antlaq-maskr-mntkhb-msr-mwalyd-astadada-lamm-afryqya-fy-ghan-7062/index.html (1 figure(s))
+neutral credit removed: ./docs/news/wzyr-althqafa-ybhth-ttwyr-qsry-thqafa-alkharja-waltfl-fy-alw-5442/index.html (1 figure(s))
+neutral credit removed: ./docs/news/sndrland-yhzm-ayfrtwn-bhdfyn-fy-aldwry-alanjlyzy-wywasl-mfaj-da6b/index.html (1 figure(s))
+neutral credit removed: ./docs/news/alsha-thdhr-mn-mkhatr-alanymya-athna-alhml-ala-alam-waljnyn-cbfb/index.html (1 figure(s))
+neutral credit removed: ./docs/news/tahlil-asear-aldhhb-fy-ynayr-almyl-waltwarykh-walntaqat-9c4e/index.html (1 figure(s))
+neutral credit removed: ./docs/news/qba-alghwry-thtfy-baltrath-alghnaey-wnjyb-mhfwz-hdha-alasbwa-80f9/index.html (1 figure(s))
+neutral credit removed: ./docs/news/albtrol-hrka-tnqlat-wastdad-ltrh-9-mnatq-astkshaf-26-dysmb-2026-k6v3/index.html (1 figure(s))
+neutral credit removed: ./docs/news/mbadra-sha-almraa-akthr-mn-70-mn-halat-srtan-althdy-tktshf-m-ca87/index.html (1 figure(s))
+neutral credit removed: ./docs/news/altmwyn-la-qrar-bilgha-dam-alkhbz-walrghyf-20-qrsha-2b1d/index.html (1 figure(s))
+neutral credit removed: ./docs/news/fyrws-jdry-amrh-4-alaf-aam-fy-azm-bshry-balmjr-cc5c/index.html (1 figure(s))
+neutral credit removed: ./docs/news/mshrwa-qanwn-yhdd-alastqtaat-b35-wymn-5-snwat-lthwyl-aldyon-25-dysmb-2026-p8r4/index.html (1 figure(s))
+neutral credit removed: ./docs/news/sabalynka-twajh-andryyfa-fy-nhaey-btwla-dha-syks-lltns-bkwry-3b50/index.html (1 figure(s))
+neutral credit removed: ./docs/news/fylm-flstyny-qsyr-ydkhl-alqaema-alqsyra-llawskar-761c/index.html (1 figure(s))
+neutral credit removed: ./docs/news/rwsya-tshgyl-mdat-jdyda-fy-msafy-alnft-lzyada-alamdadat-25-dysmb-2026-q7d2/index.html (1 figure(s))
 neutral credit: 16 page(s), 16 caption(s)
 --- end of build log ---
