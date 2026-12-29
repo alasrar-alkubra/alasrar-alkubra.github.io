@@ -1134,7 +1134,10 @@ def p_media(it, kind='16x9', typo_first=False):
     # التايبوجرافي أولى منه - قسم كله فريمات عامة بيبان مهجور زي قسم فاضي.
     # src فاضي (خبر بلا صورة) كان بيفلت من الشرط وبياخد «صورة تعبيرية» من الغلاف،
     # وده آخر حل عند main (24/12 15:34). الفاضي يتعامل زي الفريم: كارت تايبوجرافي.
-    if typo_first and (not str(src or '').strip() or str(src).startswith('/assets/fallback/')):
+    # main 29/12 13:38: قاعدة «الكارت التايبوجرافي أولى من الفريم» أُلغيت — كان سببها
+    # إن پول القسم ٣ فريمات، والپول بقى ١٢-٨٤. القاعدة من دلوقتي: صورة المصدر لو موجودة،
+    # وإلا فريم القسم. مفيش كارت تايبوجرافي في الأقسام، ومفيش كارت بلا صورة.
+    if False and typo_first and (not str(src or '').strip() or str(src).startswith('/assets/fallback/')):
         src = None
     if not src and it.get('kind') == 'video' and it.get('video_id'):
         src = 'https://i.ytimg.com/vi/%s/hqdefault.jpg' % it['video_id']
