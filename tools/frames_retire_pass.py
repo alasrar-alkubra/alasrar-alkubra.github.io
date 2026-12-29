@@ -289,9 +289,9 @@ def main():
             def _rep11(m13):
                 nonlocal typo_cards
                 typo_cards += 1
-                _cm = CHIP.search(blk)
+                _cm = CHIP.search(blk) or re.search(r'class="pchip">([^<]+)<', blk)
                 _nm = _cm.group(1).strip() if _cm else ''
-                _nm = _nm or (SECNAME.get(sec) if isinstance(SECNAME, dict) else '') or sec
+                _nm = _nm or {_v: _k for _k, _v in AR2SEC.items()}.get(sec, sec)
                 _slug11 = AR2SEC.get(_nm, sec) if isinstance(AR2SEC, dict) else sec
                 _h3m = re.search(r'<h[23][^>]*>([\s\S]*?)</h[23]>', blk)
                 _w11 = ' '.join(re.sub(r'<[^>]+>', '', _h3m.group(1)).split()[:3]) if _h3m else ''
