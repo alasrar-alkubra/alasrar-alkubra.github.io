@@ -75,7 +75,7 @@ def main():
         n = str((x or {}).get('frame') or '').strip()
         if n:
             retired.add(n)
-            retired.add(n.replace('fb-', ''))
+            retired.add(n + '.jpg')
 
     frames = []
     seen = set()
@@ -90,7 +90,7 @@ def main():
                 continue
             seen.add(name)
             total_names += 1
-            if name in retired or name.replace('fb-', '') in retired:
+            if name in retired or (name + '.jpg') in retired:
                 retired_hit += 1
                 continue
             fn = _resolve(str(f.get('file') or ''))
@@ -140,7 +140,7 @@ def main():
         keep = []
         for f in (lst or []):
             name = str(f.get('frame') or '').strip()
-            if not name or name in retired or name.replace('fb-', '') in retired:
+            if not name or name in retired or (name + '.jpg') in retired:
                 continue
             if name in place_specific:
                 continue
@@ -180,9 +180,10 @@ def main():
         if not url.startswith('http'):
             continue
         neutral.append({'name': fn[len('neutral-'):-4], 'url': url})
-    _dump(os.path.join(ROOT, 'content', 'neutral-images.json'),
-          {'generated': 'from content/frames-index.json', 'images': neutral})
-    _say('frames neutral: queued %d' % len(neutral))
+    if neutral:
+        _dump(os.path.join(ROOT, 'content', 'neutral-images.json'),
+              {'generated': 'from content/frames-index.json', 'images': neutral})
+    _say('frames neutral: queued %d (list %s)' % (len(neutral), 'written' if neutral else 'kept'))
 
     _say('frames: source=content/frames-index.json total=%d retired=%d place_specific=%d missing=%d'
           % (total_names, len(ret_rows), len(place_specific), len(missing)))
