@@ -945,8 +945,9 @@ def frame_final_pass(root, tbl):
                 if _eg_bad(src, pos, blk):
                     fr = [f for f in fr if not frame_is_eg_name(os.path.basename(f))] or fr
                 repl = next((f for f in fr if f not in used and f not in page_frames), None)
+                # (main 29/12 18:52) شعار الموقع مش صورة خبر: الكارت اللي مفيش له فريم
+                # قسم فاضي بيفضل من غير صورة، والتمريرة اللي بعده بتحوّله تايبوجرافي.
                 if repl is None and slots[0] > 0:
-                    repl = SEAL
                     slots[0] -= 1
                 if repl is not None:
                     used.add(repl)
