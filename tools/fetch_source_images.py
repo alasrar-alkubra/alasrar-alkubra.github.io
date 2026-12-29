@@ -2068,7 +2068,7 @@ def main():
                         continue
                     if _verdict == 'queue':
                         _QEYE.append({'slug': slug, 'url': cand, 'why': _why_v})
-                        eye_queue_add(slug, head3 or row.get('headline') or '', cand, url, _why_v)
+                        eye_queue_add(slug, row.get('title') or row.get('headline') or '', cand, url, _why_v)
                         reason = 'needs eye review (no textual evidence): %s' % _file_of(cand)[:36]
                         continue
                     _bypass = bool(_og_plain and not (_alt_ok or _t_ok))
@@ -2148,7 +2148,7 @@ def main():
             log_lines.append('%s | %s | %s | - | - | %dx%d | rejected (duplicate image): %s'
                              % (slug, url, cand, w, h, _dup))
             _QEYE.append({'slug': slug, 'url': cand, 'why': _dup})
-            eye_queue_add(slug, head3 or row.get('headline') or '', cand, url, _dup)
+            eye_queue_add(slug, row.get('title') or row.get('headline') or '', cand, url, _dup)
             continue
         _egwhy = None
         if QUEUE_MODE and cand_src in AUTO_OK:
