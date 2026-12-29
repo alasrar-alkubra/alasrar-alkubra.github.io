@@ -5011,6 +5011,7 @@ def apply_editorial(items, older):
     try:
         slots = load_editorial()
         if not slots:
+            print('editorial apply: 0 row(s) - no edition rows', file=sys.stderr)
             return
         slots = [_fmt_slot_text(e) for e in slots]
         # صفحة بُدّلت بأخرى (slug-aliases.json) لا تُعاد بناؤها من الخانات المحفوظة
@@ -5340,9 +5341,11 @@ def apply_editorial(items, older):
                 else:
                     report.append({'slot': slot, 'slug': slug, 'status': 'note',
                                    'reason': 'image licence not accepted: %s' % (_type or 'missing')})
-            if e['headline']:
+            # (main 30/12 01:23) صف تحديث مش ليه عنوان كان بيرمي KeyError('headline')
+            # فيقتل **كل** صفوف الطبعة في البناء كله، والحالة تتكتب error وتتقري من حد.
+            if e.get('headline'):
                 it['headline'] = e['headline']
-            if e['standfirst']:
+            if e.get('standfirst'):
                 it['standfirst'] = e['standfirst']
             _editor_pub = _parse_publication_time(e.get('published_at'))
             if _editor_pub is not None and _publication_time(it) is None:
@@ -5407,7 +5410,16 @@ def apply_editorial(items, older):
             print('---- %d of %d applied' % (ok, len(report)))
             sys.exit(0)
     except Exception as exc:
-        print('editorial skipped:', exc, file=sys.stderr)
+        # (main 30/12 01:23) الخطأ ده كان بيبلع كل صفوف الطبعة ويسيب أثر واحد:
+        # `editorial.state = error` في wire-state، ومحدش بيقراه. دلوقتي بيتطبع بسطر
+        # ثابت الاسم في build-notes، ومعه مكان الخطأ بالاسم.
+        import traceback as _tb
+        _where = ''
+        for _fr in reversed(_tb.extract_tb(exc.__traceback__)):
+            _where = '%s:%d in %s' % (os.path.basename(_fr.filename), _fr.lineno, _fr.name)
+            break
+        print('editorial apply: FAILED %r at %s' % (exc, _where), file=sys.stderr)
+        print(_tb.format_exc(), file=sys.stderr)
         EDIT_STATE['state'] = 'error'
         EDIT_STATE['applied'] = []
 
