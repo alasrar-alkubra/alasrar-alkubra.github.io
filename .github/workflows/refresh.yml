@@ -676,7 +676,7 @@ jobs:
                    'wire no page:', 'editorial only:', 'wire dup collapsed:', 'hero pool:', 'build duration:', 'api read', 'front photos:', 'front dup dedupe:', 'poster check:', 'home images:', 'own-section frames:', 'seal cap:', 'image dedupe:', 'wrong-photos:', 'alt digits:', 'home rows:', 'home guard:', 'hawadeth frames:',
                    'frame type/credit:', 'frame final pass:', 'frame alt pass:', 'frame path guard:',
                    'live:', 'scripts:', 'display time', 'slug invalid:', 'slug alias rescue:', 'slug aliases:', 'ed slug not live:', 'update not applied:', 'update not shown:', 'update body not shown:', 'edition rows without authored_at:', 'override skipped: edition is newer:', 'override without authored_at', 'desk updates applied:', 'desk update skipped:', 'desk update not shown:', 'desk updates scan failed:', 'editorial skipped:',
-                   'frames:', 'frames lib:', 'frames map:', 'frames by section:', 'frames neutral:', 'frames MISSING', 'frame retire pass:', 'frame outside reference:', 'frame hero:', 'frame hero verify:', 'frame hero hawadeth match:', 'frame fire guard:', 'frame repeat guard:', 'fixtures mirror:', 'frame card credits:', 'frame onerror guard:', 'section cards photo:', 'section cards rendered:', 'redirect guard:', 'rows with image:', 'row image is', 'edits layer patch:', 'edits image layer:', 'section cards guard failed',
+                   'frames:', 'frames lib:', 'frames map:', 'frames by section:', 'frames neutral:', 'frames MISSING', 'frame retire pass:', 'frame outside reference:', 'frame hero:', 'frame hero verify:', 'frame hero hawadeth match:', 'frame fire guard:', 'frame repeat guard:', 'fixtures mirror:', 'frame card credits:', 'frame onerror guard:', 'frame logo guard:', 'frame card typographic:', 'assets mirror:', 'assets pruned:', 'section cards photo:', 'section cards rendered:', 'redirect guard:', 'rows with image:', 'row image is', 'edits layer patch:', 'edits image layer:', 'section cards guard failed',
                    'dup image pass:', 'page frames:', 'stale pages:', 'sitemap: dropped', 'goatcounter', 'edition body from newest row', 'seal as fallback:', 'library frame:', 'library frame diversity:', 'photo dup across sections:', 'photo dup excluded:', 'edits:', 'thin pages blocked', 'wire recent ours:', 'wire recent google:')
           _keep = [_l.strip() for _l in _out if _l.strip().startswith(_want)]
           # credit guard فوق الملف (main 22/12 18:49): صورة منافس منشورة مش سطر في النص،
@@ -729,6 +729,7 @@ jobs:
           have = set(os.listdir(src)) if os.path.isdir(src) else set()
           total = len(os.listdir(dst)) if os.path.isdir(dst) else 0
           pruned = 0
+          names = []
           if os.path.isdir(dst):
               for f in sorted(os.listdir(dst)):
                   if f in have:
@@ -736,6 +737,7 @@ jobs:
                   try:
                       os.remove(os.path.join(dst, f))
                       pruned += 1
+                      names.append(f)
                   except OSError:
                       pass
           left = len(os.listdir(dst)) if os.path.isdir(dst) else 0
@@ -743,6 +745,10 @@ jobs:
           print(line)
           with open('content/build-notes.txt', 'a', encoding='utf-8') as fh:
               fh.write(line + '\n')
+              # (main 29/12 14:44) الأسماء قبل/مع المسح: الفحص بالعين مش بالرقم.
+              if names:
+                  fh.write('assets pruned: %s%s\n' % (' · '.join(names[:60]),
+                                                       '' if len(names) <= 60 else ' · … %d more' % (len(names) - 60)))
           PYPRUNE
           git add -- docs content/published-index.json content/page-first-seen.json content/page-status.json content/front-current.json content/fallback-usage.json content/modified.json content/source-urls-auto.json content/build-log.tsv content/build-notes.txt content/payloads content/archive
           if git diff --cached --quiet -- docs; then
