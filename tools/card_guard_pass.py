@@ -23,8 +23,12 @@ AR2SEC = {'حوادث': 'hawadeth', 'رياضة': 'riyada', 'فن': 'fan', 'عا
           'تعليم': 'taelim', 'صحة': 'sihha', 'سيارات': 'sayarat', 'تاريخ': 'tarikh',
           'تكنولوجيا': 'teknologia', 'أحدث الأخبار': 'akhbar'}
 SECNAME = {v: k for k, v in AR2SEC.items()}
-CARD = re.compile(r'<article class="(?:pitem|pcarditem)"[\s\S]*?</article>')
-CAP = re.compile(r'<span class="(?:pimg-cap|f2-cap)">([\s\S]*?)</span>')
+# (main 29/12 21:50) كروت الرئيسية بتتكتب بـ`f2-card`، والكريدت في `f2-cred` وعلى
+# `title` الصورة — والتمريرة كانت بتقرا `pitem/pcarditem` و`pimg-cap` بس، فكانت
+# بتعدّي الرئيسية كلها. الرئيسية هي اللي بيتقاس عليها الموقع، فبتدخل من هنا.
+CARD = re.compile(r'<article class="(?:pitem|pcarditem|f2-card[^"]*)"[\s\S]*?</article>')
+CAP = re.compile(r'<span class="(?:pimg-cap|f2-cap|f2-cred)">([\s\S]*?)</span>')
+HERO = re.compile(r'<article class="f2-big[\s\S]*?</article>')
 
 
 def load_pool():
@@ -88,7 +92,7 @@ def main():
             nonlocal cards, logo_fixed, banned_fixed, typo_added, empty_left
             blk = m.group(0)
             cards += 1
-            chip = re.search(r'class="pchip">([^<]+)<', blk)
+            chip = re.search(r'class="(?:pchip|f2-chip)">([^<]+)<', blk)
             _cname = plain(chip.group(1)) if chip else ''
             sec = AR2SEC.get(_cname, '')
             if not sec and _cname and _cname.isascii():
