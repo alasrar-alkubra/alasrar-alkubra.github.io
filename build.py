@@ -1041,6 +1041,12 @@ try:
          "    return ('<!doctype html>",
          'redirect target /news/'),
     ]
+    _ED_PATCHES += [
+        ('\'<a href="%s" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" alt="%s" width="480" height="360" loading="lazy" style="width:100%%;height:auto;display:block"></a>\'',
+         '\'<a href="%s" target="_blank" rel="noopener"><img src="/assets/news/yt-%s.jpg" alt="%s" width="480" height="360" loading="lazy" style="width:100%%;height:auto;display:block" onerror="this.onerror=null;this.src=\\\'https://i.ytimg.com/vi/%s/hqdefault.jpg\\\'"></a>\'',
+         'video thumbs local'),
+        ("% (_vu, _v.get('id'), _vt, _vu, _vt, _vdate))", "% (_vu, _v.get('id'), _vt, _v.get('id'), _vu, _vt, _vdate))", 'video thumbs local tuple'),
+    ]
     for _o0, _n0, _tag0 in _ED_PATCHES:
         if _o0 in _src:
             _src = _src.replace(_o0, _n0, 1)
@@ -1102,17 +1108,6 @@ try:
         else:
             _sys.stderr.write('wire patch: ANCHOR MISSING (%s)\n' % _t1)
     exec(compile(_src, '17-build.py', 'exec'))
-
-    def _ncount(_tag):
-        try:
-            import os as _no
-            _np = _no.path.join('docs', 'section', 'hawadeth', 'index.html')
-            _nt = open(_np, encoding='utf-8').read()
-            _nl = 'section cards rendered: %d source photo(s) in the file (after %s)' % (_nt.count('/assets/news/'), _tag)
-            print(_nl, file=sys.stderr)
-            open('content/section-guard.txt', 'a', encoding='utf-8').write(_nl + '\n')
-        except Exception as _ne:
-            print('section cards rendered: counter failed (%s): %r' % (_tag, _ne), file=sys.stderr)
     # (29/12 12:00) العدد من الملف المكتوب على القرص، مش من المتن في الذاكرة
     try:
         _wo = __import__('os')
@@ -2077,7 +2072,6 @@ try:
         _pf = _json_pc.load(open('content/poster-flags.json', encoding='utf-8'))
         _n_pc = len(_pf.get('flagged') or [])
         _sys.stderr.write('poster check: %d image(s) flagged for review (manual, nothing rejected)\n' % _n_pc)
-        _ncount('poster check')
     except Exception as _epc:
         _sys.stderr.write('poster check: no flags file (%r)\n' % (_epc,))
 except Exception as _e7:
@@ -2109,7 +2103,6 @@ try:
                 except OSError:
                     pass
         _sys.stderr.write('seal cap (final): %d page(s) trimmed\n' % _n8)
-        _ncount('seal cap final')
     else:
         _sys.stderr.write('seal cap (final): _cap_seals missing\n')
 except Exception as _e8:
@@ -2140,7 +2133,6 @@ try:
             _pg9 += 1
     _sys9.stderr.write('own-section frames: %d frame(s) swapped on %d page(s), %d made typographic\n'
                        % (_sw9, _pg9, _ty9))
-    _ncount('own-section frames')
 except Exception as _e9:
     _sys9.stderr.write('own-section frames skipped: %r\n' % (_e9,))
 
@@ -2178,7 +2170,6 @@ try:
                                % (_b10,))
     else:
         _sys9.stderr.write('home guard: %d block(s) on the home page\n' % (_b10,))
-        _ncount('home guard')
     _sys9.stderr.write('home rows: wire items=%d, edition rows=%d, applied=%d -> blocks before=%d, after=%d\n'
                        % (int(_rep10.get('items') or 0), int(_rep10.get('rows') or 0),
                           int(_rep10.get('applied') or 0), _b10, _after10))
@@ -2405,7 +2396,5 @@ def _ncount(_tag):
     except Exception as _ne:
         print('section cards rendered: counter failed (%s): %r' % (_tag, _ne), file=sys.stderr)
 
-
-_ncount('end of build.py')
 
 _ncount('end of build.py')
