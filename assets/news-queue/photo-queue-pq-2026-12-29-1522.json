@@ -1,0 +1,25 @@
+{
+ "batch_id": "pq-2026-12-29-1522",
+ "created_at": "2026-12-29T15:41:27+00:00",
+ "filter": "floor 600 + stamp/logo/watermark (unchanged)",
+ "items": [
+  {
+   "n": 1,
+   "slug": "afshal-hjmat-hwthya-ala-aljbha-alshrqya-mn-mdyna-taz-0fe3",
+   "image_path": "pq-2026-12-29-1522/001.jpg",
+   "w": 2000,
+   "h": 1333,
+   "source_page": "https://aawsat.com/node/5358110",
+   "candidate_url": "https://static.srpcdigital.com/2026-12/1928891.jpeg?VersionId=YnmLvBdMiusCA3nl8lLQl2i.nmvyYyE_",
+   "source_host": "aawsat.com",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "1f82c8e105184dd102925b62a5586bc67b1f4413",
+   "from": "img",
+   "alt": "مواجهات متواصلة بين القوات الحكومية والحوثيين في الجبهة الشرقية لمدينة تعز (إعلام عسكري)",
+   "match": "caption",
+   "dup_of": null
+  }
+ ],
+ "sheets": []
+}
