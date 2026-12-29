@@ -963,6 +963,12 @@ try:
     except Exception as _eiso:
         _sys.stderr.write('iso guard skipped: %r\n' % (_eiso,))
 
+    # (main 29/12 10:32) ملف حارس كارت القسم بيتفضّى قبل البناء عشان الأرقام تبقى للبناء الحالي
+    try:
+        if _os.path.exists('content/section-guard.txt'):
+            _os.remove('content/section-guard.txt')
+    except OSError:
+        pass
     # ---- طبقة التعديلات وقاعدة الـ٤٠٠ على مصدر 17-build.py ----
     _ED_PATCHES = [
         ("    stories.update(live)\n    save_archive(stories)\n    return older",
@@ -1001,10 +1007,11 @@ try:
          "        apply_source_photos(lst); apply_edits(lst, force_image=True)\n"
          "        try:\n"
          "            _sn = sum(1 for _i in lst if str(_i.get('image') or '').startswith('/assets/news/'))\n"
-         "            print('section cards photo: %d of %d have a source photo (%s)'\n"
-         "                  % (_sn, len(lst), slug), file=sys.stderr)\n"
-         "        except Exception:\n"
-         "            pass\n"
+         "            _ln = 'section cards photo: %d of %d have a source photo (%s)\\n' % (_sn, len(lst), slug)\n"
+         "            print(_ln.strip(), file=sys.stderr)\n"
+         "            open('content/section-guard.txt', 'a', encoding='utf-8').write(_ln)\n"
+         "        except Exception as _sg:\n"
+         "            print('section cards guard failed: %r' % (_sg,), file=sys.stderr)\n"
          "        _ed = SECTION_LEAD_X.get(slug) or SECTION_LEAD.get(slug)",
          'section cards photo'),
         # (main 29/12 10:08) هدف التحويل لازم مسار كامل /news/<slug>/ — سلَغ لوحده كان بيودّي 404
@@ -2305,8 +2312,13 @@ try:
         if not _ok:
             _rd_bad += 1
             print('redirect target missing: %s -> %s' % (_rp, _t), file=sys.stderr)
-    print('redirect guard: %d stub(s) · %d bad target(s) · %d chain(s) · %d shortened'
-          % (_rd_n, _rd_bad, _rd_chain, _rd_fix), file=sys.stderr)
+    _rl = ('redirect guard: %d stub(s) · %d bad target(s) · %d chain(s) · %d shortened'
+           % (_rd_n, _rd_bad, _rd_chain, _rd_fix))
+    print(_rl, file=sys.stderr)
+    try:
+        open('content/redirect-guard.txt', 'w', encoding='utf-8').write(_rl + '\n')
+    except OSError:
+        pass
 except Exception as _re3:
     _sh.stderr.write('redirect guard failed: %r\n' % (_re3,))
 
