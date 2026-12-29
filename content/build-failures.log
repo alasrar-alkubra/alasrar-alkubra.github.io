@@ -1,86 +1,3 @@
-credit guard: 3423 page(s) with outlet credit (count only, nothing changed)
-fallback guard: 1264 frames replaced from outside the section table / 15 cards set to the seal
-fallback guard: 3420 pages section-matched / 4 on default set / 0 mismatched
-fallback guard: 0 page(s) with an Egyptian frame on a non-Egyptian story (6 swapped to the seal: the section table had no non-EG frame)
-fallback guard: seal instead of an Egyptian frame: reys-mkhabrat-msr-wsdam-hftr-yshddan-ala-twhyd-mossat-lybya-27c2(misr), alqaem-baamal-alsfyr-alamryky-athywbya-mtalba-btnfydh-tahdat-6a98(misr), alsysy-ysl-ala-mqr-anaqad-qma-mjmwaa-alashryn-bmyamy-2b83(misr), alqaem-baamal-alsfyr-alamryky-fy-alqahra-khta-tramb-llslam-f-b796(misr), 2-8-mlywn-talb-ydrswn-albrmja-wzyr-altalym-ybhth-ma-wzyra-ya-7ac2(misr), msr-tdyn-asthdaf-alqwat-alammya-wtjdd-rfdha-llaatdaat-alasra-e6a5(misr)
-front dup dedupe: 1 library photo(s) swapped for another from the same section
-front dup dedupe: 0 library photo(s) swapped for another from the same section
-front photos: 29 source, 9 section, 3 typographic
-fallback guard: 1 page(s) cleaned
-fallback guard: 0 element(s) failed and were left as-is
-credit guard: 3423 page(s) with outlet credit (count only, nothing changed)
-fallback guard: 24 frames replaced from outside the section table / 0 cards set to the seal
-fallback guard: 3420 pages section-matched / 4 on default set / 0 mismatched
-fallback guard: 0 page(s) with an Egyptian frame on a non-Egyptian story (0 swapped to the seal: the section table had no non-EG frame)
-front dup dedupe: 0 library photo(s) swapped for another from the same section
-frames pass: 77 page(s) written (52 story photo, 18 section frame, 7 seal swapped to a section frame), 132 left alone, 3264 already had one, 4 no anchor, 0 write failed e.g. 166-rhla-tyran-alghrdqa-tsjl-aala-madlat-alwswl-khlal-alasbw-6405, 2-8-mlywn-talb-ydrswn-albrmja-wzyr-altalym-ybhth-ma-wzyra-ya-7ac2, 395-rhla-khlal-72-saaa-shahd-kyf-astadt-alghrdqa-lastqbal-mw-f4e9
-live: OFF · feed 178.6h old (limit 48h) · 0 page dir(s) removed · 3424 page(s) had the nav link · 1 sitemap url(s) dropped · /live/ 301 → /section/riyada/
-Traceback (most recent call last):
-  File "/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/tools/seal_cap.py", line 1330, in <module>
-    _rc = main(_root)
-          ^^^^^^^^^^^
-  File "/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/tools/seal_cap.py", line 1182, in main
-    n, left = _own_section_pass(p, tbl, max_seals=1 if _is_home else None, page_sec=_psec)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/tools/seal_cap.py", line 326, in _own_section_pass
-    t2 = _ART.sub(fix, t)
-         ^^^^^^^^^^^^^^^^
-  File "/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/tools/seal_cap.py", line 309, in fix
-    frames = _card_frames(tbl, _cname, root)
-                                       ^^^^
-NameError: name 'root' is not defined. Did you mean: '_root'?
---- end of build log ---
-2026-12-28T11:35:50Z | run 52285706237 | repository rebase failed | see the step log
-2026-12-29T12:27:38Z | run 52518961016 | docs push failed after five attempts | To https://github.com/alasrar-alkubra/alasrar-alkubra.github.io  ! [rejected]        HEAD -> main (fetch first) error: failed to push some refs to 'https://github.com/alasrar-alkubra/alasrar-alkubra.github.io' hint: Updates were rejected because the remote contains work that you do not hint: have lo
-2026-12-29T15:39:36Z | run 52553816776 | event workflow_dispatch | sha ab52866708948c590e02b8aa943fb044d25cb860 | log captured below
---- last 80 lines of the build log ---
-redirect target is not absolute: docs/news/aljzyra-llfnwn-mard-astady-lkamal-abyd/index.html -> https://alasrar-alkubra.github.io/news/mard-astrady-kmal-abyd-aljzyra-llfnon/
-redirect target is not absolute: docs/news/alkwsta-brafa-ykhnq-byrwt-alnfayat-ttkds-fy-alshwara-b33d/index.html -> https://alasrar-alkubra.github.io/news/byrwt-tkds-alnfayat-athr-aghlaq-mnasry-hzb-allh-mtmra-4906/
-redirect target is not absolute: docs/news/ghlq-kly-ljz-mn-shara-aljla-lmda-ywma-ltnfydh-aamal-twsaa-mt-a81d/index.html -> https://alasrar-alkubra.github.io/news/ghlq-jzey-l-shara-aljla-ywma-bsbb-twsaa-mtla-kwbry-aktwbr-f785/
-redirect guard: 153 stub(s) · 147 bad target(s) · 0 chain(s) · 0 shortened
-page status: 3688 published, 0 blocked_thin
-section cards rendered: seq=after poster=1/5,after seal cap=1/5,after own-section=1/5,after home guard=1/5,end of build.py=1/5 (hawadeth/akhbar, in order)
-agency-watermark source pages: 0 · blocked source cards: 20 · given a replacement frame: 4
-slug aliases: 81
-section redirects: 25
-edition.json written: 2515 rows
-source photos applied at point of use: 2329 rows
-{"items": 3981, "sections": {"siyasa": 315, "alami": 384, "riyada": 310, "akhbar": 380, "iqtisad": 282, "arabi": 283, "misr": 180, "sihha": 212, "hawadeth": 482, "taelim": 121, "front": 1, "tarikh": 82, "teknologia": 180, "fan": 199, "sayarat": 22, "video": 12}, "pages": 4003, "base": "https://alasrar-alkubra.github.io", "built": "2026-12-29T17:35:43.309483+02:00", "hash": "3034973321b3194f", "last_change": "2026-12-29T17:35+02:00"}
-scripts: 11/11 present · 0 missing
-payload: 0 empty files removed
-fallback guard: 3788 page(s) cleaned
-fallback guard: 0 element(s) failed and were left as-is
-credit guard: 3851 page(s) with outlet credit (count only, nothing changed)
-fallback guard: 2420 frames replaced from outside the section table / 382 cards set to the seal
-fallback guard: 3847 pages section-matched / 5 on default set / 0 mismatched
-fallback guard: 0 page(s) with an Egyptian frame on a non-Egyptian story (1 swapped to the seal: the section table had no non-EG frame)
-fallback guard: seal instead of an Egyptian frame: mthdth-alkharjya-alamrykya-alreysan-almsry-walamryky-akda-al-4065(misr)
-front dup dedupe: 1 library photo(s) swapped for another from the same section
-front dup dedupe: 0 library photo(s) swapped for another from the same section
-front photos: 30 source, 7 section, 6 typographic
-fallback guard: 15 page(s) cleaned
-fallback guard: 0 element(s) failed and were left as-is
-credit guard: 3851 page(s) with outlet credit (count only, nothing changed)
-fallback guard: 83 frames replaced from outside the section table / 0 cards set to the seal
-fallback guard: 3847 pages section-matched / 5 on default set / 0 mismatched
-fallback guard: 0 page(s) with an Egyptian frame on a non-Egyptian story (0 swapped to the seal: the section table had no non-EG frame)
-front dup dedupe: 0 library photo(s) swapped for another from the same section
-frames pass: 71 page(s) written (53 story photo, 13 section frame, 5 seal swapped to a section frame), 95 left alone, 3499 already had one, 5 no anchor, 0 write failed, 17 no_image figure(s) removed e.g. 166-rhla-tyran-alghrdqa-tsjl-aala-madlat-alwswl-khlal-alasbw-6405, 2-8-mlywn-talb-ydrswn-albrmja-wzyr-altalym-ybhth-ma-wzyra-ya-7ac2, 395-rhla-khlal-72-saaa-shahd-kyf-astadt-alghrdqa-lastqbal-mw-f4e9
-frame retire pass: pages=4013 refs=66082 bad_refs=8358 bad_names=5062 replaced=5062 removed=0 seal=0 captions=0
-frame card credits: publisher_credit_removed=13 caption_normalised=289
-frame onerror guard: 41361 handler(s) set the caption too
-frame hero: 19 page(s) given a section frame (hawadeth=3, skipped=316)
-frame hero verify: real articles without a figure = 1
-frame hero verify: redirect stubs (no article) = 99
-frame fire guard: 0 page(s) had a fire frame with no fire in the story (swapped)
-frame logo guard: 1 figure(s) + 625 card image(s) showing the site logo removed + 307 broken-image fallback(s) moved off the logo
-frame card typographic: 480 card(s) with no frame made typographic + 468 orphan caption(s) removed · 0 logo card(s) had no free frame
-frame police spread: 0 page(s) moved to another police-pool frame
-fixtures mirror: identical
-frame repeat guard: max repeats of one frame in a section = 38 (neutral-sport-pitch-empty.jpg in riyada)
-frame hero hawadeth match: ambulance=2 court=1 (من كلام الخبر)
-frame outside reference: belgrade-city.jpg on 3208 page(s) (retired)
-frame outside reference: united-states-state-department.jpg on 1788 page(s) (retired)
 frame outside reference: sport-stadium-2.jpg on 27 page(s) (retired)
 frame outside reference: aleppo-city.jpg on 24 page(s) (retired)
 frame outside reference: school-classroom.jpg on 11 page(s) (retired)
@@ -180,6 +97,89 @@ TypeError: object of type 'int' has no len()
 live: OFF · feed 209.1h old (limit 48h) · 0 page dir(s) removed · 3851 page(s) had the nav link · 1 sitemap url(s) dropped · /live/ 301 → /section/riyada/
 map refs: 234/234 on disk
 hawadeth frames: 245 page(s), 245 figure(s) removed
+neutral credit removed: ./docs/news/fylm-flstyny-qsyr-ydkhl-alqaema-alqsyra-llawskar-761c/index.html (1 figure(s))
+neutral credit removed: ./docs/news/alsha-thdhr-mn-mkhatr-alanymya-athna-alhml-ala-alam-waljnyn-cbfb/index.html (1 figure(s))
+neutral credit removed: ./docs/news/wzyr-althqafa-ybhth-ttwyr-qsry-thqafa-alkharja-waltfl-fy-alw-5442/index.html (1 figure(s))
+neutral credit removed: ./docs/news/alsha-thwyl-mahd-nasr-ala-mdyna-alnyl-altbya-bmdaafa-taqth-a-0486/index.html (1 figure(s))
+neutral credit removed: ./docs/news/sabalynka-twajh-andryyfa-fy-nhaey-btwla-dha-syks-lltns-bkwry-3b50/index.html (1 figure(s))
+neutral credit removed: ./docs/news/albtrol-hrka-tnqlat-wastdad-ltrh-9-mnatq-astkshaf-26-dysmb-2026-k6v3/index.html (1 figure(s))
+neutral credit removed: ./docs/news/mbadra-sha-almraa-akthr-mn-70-mn-halat-srtan-althdy-tktshf-m-ca87/index.html (1 figure(s))
+neutral credit removed: ./docs/news/mshrwa-qanwn-yhdd-alastqtaat-b35-wymn-5-snwat-lthwyl-aldyon-25-dysmb-2026-p8r4/index.html (1 figure(s))
+neutral credit removed: ./docs/news/fyrws-jdry-amrh-4-alaf-aam-fy-azm-bshry-balmjr-cc5c/index.html (1 figure(s))
+neutral credit removed: ./docs/news/rwsya-tshgyl-mdat-jdyda-fy-msafy-alnft-lzyada-alamdadat-25-dysmb-2026-q7d2/index.html (1 figure(s))
+neutral credit removed: ./docs/news/altmwyn-la-qrar-bilgha-dam-alkhbz-walrghyf-20-qrsha-2b1d/index.html (1 figure(s))
+neutral credit removed: ./docs/news/tahlil-asear-aldhhb-fy-ynayr-almyl-waltwarykh-walntaqat-9c4e/index.html (1 figure(s))
+neutral credit removed: ./docs/news/alsha-thdhr-mn-aarad-alskry-alawl-lda-alatfal-wtqdm-arshadat-f46c/index.html (1 figure(s))
+neutral credit removed: ./docs/news/sndrland-yhzm-ayfrtwn-bhdfyn-fy-aldwry-alanjlyzy-wywasl-mfaj-da6b/index.html (1 figure(s))
+neutral credit removed: ./docs/news/antlaq-maskr-mntkhb-msr-mwalyd-astadada-lamm-afryqya-fy-ghan-7062/index.html (1 figure(s))
+neutral credit removed: ./docs/news/qba-alghwry-thtfy-baltrath-alghnaey-wnjyb-mhfwz-hdha-alasbwa-80f9/index.html (1 figure(s))
+neutral credit: 16 page(s), 16 caption(s)
+--- end of build log ---
+2026-12-29T15:54:26Z | run 52556184725 | event workflow_dispatch | sha ceac7f14575d957b8bf559610af82314dc05fbce | log captured below
+--- last 80 lines of the build log ---
+redirect target is not absolute: docs/news/aljzyra-llfnwn-mard-astady-lkamal-abyd/index.html -> https://alasrar-alkubra.github.io/news/mard-astrady-kmal-abyd-aljzyra-llfnon/
+redirect target is not absolute: docs/news/alkwsta-brafa-ykhnq-byrwt-alnfayat-ttkds-fy-alshwara-b33d/index.html -> https://alasrar-alkubra.github.io/news/byrwt-tkds-alnfayat-athr-aghlaq-mnasry-hzb-allh-mtmra-4906/
+redirect target is not absolute: docs/news/ghlq-kly-ljz-mn-shara-aljla-lmda-ywma-ltnfydh-aamal-twsaa-mt-a81d/index.html -> https://alasrar-alkubra.github.io/news/ghlq-jzey-l-shara-aljla-ywma-bsbb-twsaa-mtla-kwbry-aktwbr-f785/
+redirect guard: 153 stub(s) · 147 bad target(s) · 0 chain(s) · 0 shortened
+page status: 3691 published, 0 blocked_thin
+section cards rendered: seq=after poster=7/5,after seal cap=7/5,after own-section=7/5,after home guard=7/5,end of build.py=7/5 (hawadeth/akhbar, in order)
+agency-watermark source pages: 0 · blocked source cards: 30 · given a replacement frame: 4
+slug aliases: 81
+section redirects: 25
+edition.json written: 2518 rows
+source photos applied at point of use: 2342 rows
+{"items": 3999, "sections": {"teknologia": 181, "siyasa": 315, "alami": 378, "riyada": 310, "akhbar": 391, "iqtisad": 282, "arabi": 279, "misr": 180, "hawadeth": 483, "sihha": 212, "taelim": 121, "front": 1, "tarikh": 82, "fan": 199, "sayarat": 22, "video": 12}, "pages": 4021, "base": "https://alasrar-alkubra.github.io", "built": "2026-12-29T17:48:20.059092+02:00", "hash": "12e3d522bd6f5483", "last_change": "2026-12-29T17:48+02:00"}
+scripts: 11/11 present · 0 missing
+payload: 0 empty files removed
+fallback guard: 3792 page(s) cleaned
+fallback guard: 0 element(s) failed and were left as-is
+credit guard: 3856 page(s) with outlet credit (count only, nothing changed)
+fallback guard: 1979 frames replaced from outside the section table / 201 cards set to the seal
+fallback guard: 3852 pages section-matched / 5 on default set / 0 mismatched
+fallback guard: 0 page(s) with an Egyptian frame on a non-Egyptian story (1 swapped to the seal: the section table had no non-EG frame)
+fallback guard: seal instead of an Egyptian frame: mthdth-alkharjya-alamrykya-alreysan-almsry-walamryky-akda-al-4065(misr)
+front dup dedupe: 1 library photo(s) swapped for another from the same section
+front dup dedupe: 0 library photo(s) swapped for another from the same section
+front photos: 31 source, 6 section, 4 typographic
+fallback guard: 13 page(s) cleaned
+fallback guard: 0 element(s) failed and were left as-is
+credit guard: 3856 page(s) with outlet credit (count only, nothing changed)
+fallback guard: 84 frames replaced from outside the section table / 0 cards set to the seal
+fallback guard: 3852 pages section-matched / 5 on default set / 0 mismatched
+fallback guard: 0 page(s) with an Egyptian frame on a non-Egyptian story (0 swapped to the seal: the section table had no non-EG frame)
+front dup dedupe: 1 library photo(s) swapped for another from the same section
+frames pass: 71 page(s) written (53 story photo, 13 section frame, 5 seal swapped to a section frame), 95 left alone, 3502 already had one, 5 no anchor, 0 write failed, 17 no_image figure(s) removed e.g. 166-rhla-tyran-alghrdqa-tsjl-aala-madlat-alwswl-khlal-alasbw-6405, 2-8-mlywn-talb-ydrswn-albrmja-wzyr-altalym-ybhth-ma-wzyra-ya-7ac2, 395-rhla-khlal-72-saaa-shahd-kyf-astadt-alghrdqa-lastqbal-mw-f4e9
+frame retire pass: pages=4018 refs=61622 bad_refs=8586 bad_names=5133 replaced=5133 removed=0 seal=0 captions=0
+frame card credits: publisher_credit_removed=20 caption_normalised=240
+frame onerror guard: 41529 handler(s) set the caption too
+frame hero: 19 page(s) given a section frame (hawadeth=3, skipped=318)
+frame hero verify: real articles without a figure = 1
+frame hero verify: redirect stubs (no article) = 99
+frame fire guard: 0 page(s) had a fire frame with no fire in the story (swapped)
+frame logo guard: 1 figure(s) + 371 card image(s) showing the site logo removed + 320 broken-image fallback(s) moved off the logo
+frame card typographic: 480 card(s) with no frame made typographic + 471 orphan caption(s) removed · 0 logo card(s) had no free frame
+frame police spread: 0 page(s) moved to another police-pool frame
+fixtures mirror: identical
+frame repeat guard: max repeats of one frame in a section = 38 (neutral-sport-pitch-empty.jpg in riyada)
+frame hero hawadeth match: ambulance=2 court=1 (من كلام الخبر)
+frame outside reference: belgrade-city.jpg on 3214 page(s) (retired)
+frame outside reference: united-states-state-department.jpg on 1853 page(s) (retired)
+frame outside reference: sport-stadium-2.jpg on 27 page(s) (retired)
+frame outside reference: aleppo-city.jpg on 24 page(s) (retired)
+frame outside reference: school-classroom.jpg on 11 page(s) (retired)
+frame outside reference: infra-road-2.jpg on 2 page(s) (retired)
+frame outside reference: giza-street.jpg on 2 page(s) (retired)
+Traceback (most recent call last):
+  File "/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/tools/frames_retire_pass.py", line 510, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/tools/frames_retire_pass.py", line 503, in main
+    print('frame retire verify: remaining_refs=%d remaining_names=%d' % (left_refs, len(left)))
+                                                                                    ^^^^^^^^^
+TypeError: object of type 'int' has no len()
+live: OFF · feed 209.2h old (limit 48h) · 0 page dir(s) removed · 3856 page(s) had the nav link · 1 sitemap url(s) dropped · /live/ 301 → /section/riyada/
+map refs: 234/234 on disk
+hawadeth frames: 242 page(s), 242 figure(s) removed
 neutral credit removed: ./docs/news/fylm-flstyny-qsyr-ydkhl-alqaema-alqsyra-llawskar-761c/index.html (1 figure(s))
 neutral credit removed: ./docs/news/alsha-thdhr-mn-mkhatr-alanymya-athna-alhml-ala-alam-waljnyn-cbfb/index.html (1 figure(s))
 neutral credit removed: ./docs/news/wzyr-althqafa-ybhth-ttwyr-qsry-thqafa-alkharja-waltfl-fy-alw-5442/index.html (1 figure(s))
