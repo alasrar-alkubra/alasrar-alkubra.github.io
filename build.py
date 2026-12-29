@@ -1010,14 +1010,23 @@ try:
          "            _ln = 'section cards photo: %d of %d have a source photo (%s)\\n' % (_sn, len(lst), slug)\n"
          "            print(_ln.strip(), file=sys.stderr)\n"
          "            open('content/section-guard.txt', 'a', encoding='utf-8').write(_ln)\n"
-         "            _rn = sbody.count('/assets/news/')\n"
-         "            _rl2 = 'section cards rendered: %d source photo(s) in the rendered body (%s page %d)\\n' % (_rn, slug, pnum)\n"
-         "            print(_rl2.strip(), file=sys.stderr)\n"
-         "            open('content/section-guard.txt', 'a', encoding='utf-8').write(_rl2)\n"
+
          "        except Exception as _sg:\n"
          "            print('section cards guard failed: %r' % (_sg,), file=sys.stderr)\n"
          "        _ed = SECTION_LEAD_X.get(slug) or SECTION_LEAD.get(slug)",
          'section cards photo'),
+        # (main 29/12 11:27) عدّ الصور في المتن النهائي قبل الكتابة: الفرق بين «القايمة فيها صور»
+        # و«الصفحة فيها صور» لازم يبقى رقم في السجل، مش تخمين.
+        ("            write('section/%s/index.html' % slug if pnum == 1 else",
+         "            try:\n"
+         "                _rn = sbody.count('/assets/news/')\n"
+         "                _rl2 = ('section cards rendered: %d source photo(s) in the body (%s page %d)\\n' % (_rn, slug, pnum)) if (slug == 'hawadeth' and pnum == 1) else ''\n"
+         "                print(_rl2.strip(), file=sys.stderr)\n"
+         "                open('content/section-guard.txt', 'a', encoding='utf-8').write(_rl2)\n"
+         "            except Exception:\n"
+         "                pass\n"
+         "            write('section/%s/index.html' % slug if pnum == 1 else",
+         'section cards rendered'),
         # (main 29/12 10:08) هدف التحويل لازم مسار كامل /news/<slug>/ — سلَغ لوحده كان بيودّي 404
         ("def redirect_page(target):\n    return ('<!doctype html>",
          "def redirect_page(target):\n"
