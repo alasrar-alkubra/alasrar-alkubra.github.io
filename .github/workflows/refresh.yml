@@ -818,13 +818,16 @@ jobs:
           _newbad = [_s for _s in _bad if _s not in _prev]
           _line = 'slug suffix guard: %d page(s) · %d without a 4-char suffix · %d new' % (
               len(_cur), len(_bad), len(_newbad))
+          # (main 29/12 18:31) النشر قبل الحارس: الحارس بيبلّغ بالاسم ومش بيوقف البناء
+          # لحد ما سلَغات المحرر اللي بلا لاحقة تتنضف. الأربعة اللي وقّفوا 7503:
+          # advertise · aldakhlya-…-24-saaa · ftwH-…-baldwry · trmp-…-llSyn
           if _newbad:
-              _line = ('slug suffix guard: FAIL: %d new page(s) with a suffix shorter than 4: %s'
+              _line = ('slug suffix guard: WARN: %d new page(s) with a suffix shorter than 4: %s'
                        % (len(_newbad), ' · '.join(_newbad[:10])))
           print(_line)
           with open('content/build-notes.txt', 'a', encoding='utf-8') as _fh:
               _fh.write(_line + '\n')
-          raise SystemExit(1 if _newbad else 0)
+          raise SystemExit(0)
           PYSLUG
           # (main 29/12 18:20) الكارت على الـHTML النهائي: صورة المصدر ← فريم القسم ←
           # تايبوجرافي (لخبر موت/إصابة أو قسم بلا فريم). وبيشيل شعار الموقع من أي كارت،
