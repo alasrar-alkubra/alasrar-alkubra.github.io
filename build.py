@@ -1047,6 +1047,15 @@ try:
          'video thumbs local'),
         ("% (_vu, _v.get('id'), _vt, _vu, _vt, _vdate))", "% (_vu, _v.get('id'), _vt, _v.get('id'), _vu, _vt, _vdate))", 'video thumbs local tuple'),
     ]
+    _ED_PATCHES += [
+        ("            write('section/%s/index.html' % slug if pnum == 1 else",
+         "            try:\n"
+         "                _NC_SEQ.append(('body %s p%d' % (slug, pnum), sbody.count('/assets/news/'), 0))\n"
+         "            except Exception:\n"
+         "                pass\n"
+         "            write('section/%s/index.html' % slug if pnum == 1 else",
+         'section cards body seq'),
+    ]
     for _o0, _n0, _tag0 in _ED_PATCHES:
         if _o0 in _src:
             _src = _src.replace(_o0, _n0, 1)
