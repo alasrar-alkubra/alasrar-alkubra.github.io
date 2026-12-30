@@ -1383,6 +1383,8 @@ ED_STALE_PART_AFTER_H = 24
 ED_DUP = {'slugs': 0, 'rows': 0, 'max': 0}
 ED_FUT = {'parts': 0, 'lead': 0}
 EDIT_STATE = {'state': 'absent', 'applied': [], 'slots': [], 'merged_from': 'incoming', 'generated_at': ''}
+# (main 30/12 10:21) صفوف الحالة المستنية للكتابة في آخر البناء، مش في خطوة الدمج.
+ED_STATE_PENDING = [None]
 # خانات طُبّقت في بناء سابق وصفحاتها لم تُكتب: تُذكر في التقرير ولا توقف البناء
 ORPHAN_SLOTS = []
 WRITTEN = set()
@@ -2511,11 +2513,14 @@ def _load_editorial_raw():
     if EDIT_STATE['incoming_missing']:
         EDIT_STATE['state'] = 'inconsistent'
     EDIT_STATE['merged_from'] = 'incoming+state' if saved else 'incoming'
+    # (main 30/12 10:21) الحالة ما تتكتبش هنا: هنا لسه الصفحات ما اتكتبتش. لو البناء مات
+    # بعد الكتابة، البناء اللي بعده يقرا الصفوف كأنها مدموجة ومطبقة ويعديها في صمت —
+    # وده اللي ضيّع تحديث القضارف. بنحتفظ بالصفوف ونكتبها في آخر main() بعد الصفحات.
     try:
-        json.dump({'generated_at': iso(NOW), 'entries': out},
-                  open(EDITORIAL_STATE, 'w', encoding='utf-8'), ensure_ascii=False)
+        ED_STATE_PENDING[0] = {'generated_at': iso(NOW), 'entries': out}
+        print('editorial state: %d row(s) staged, written after the pages' % len(out), file=sys.stderr)
     except Exception as exc:
-        print('editorial state save failed', exc, file=sys.stderr)
+        print('editorial state stage failed', exc, file=sys.stderr)
     if EDIT_STATE.get('state') != 'inconsistent':
         EDIT_STATE['state'] = 'ok'
     return out
@@ -9413,6 +9418,28 @@ def post_build_checks():
         print('update line missing: scan failed (%r)' % (_uexc,), file=sys.stderr)
     print('update line missing: %d of %d page(s) with a newer update than the publish time'
           % (_upd_bad, _upd_scan), file=sys.stderr)
+    # (main 30/12 10:21) صف طبعة مسجّل «متطبق» ومتنه مش في صفحته = الشغل ضاع في صمت.
+    # السطر بيتطبع كل بناء **بالأسماء**، ومنفصل عن حارس الـ٥٪ اللي فوق. يبقى أحمر لما
+    # الرقم يوصل ٠ — الأحمر على تمريرة معروفة العيب بيوقف الموقع بلا سبب (main 08:13).
+    _app_missing = [s for (s, _fn, _fp) in _bad_body]
+    print('applied part text missing: %d of %d applied page(s)%s'
+          % (len(_app_missing), _checked_body,
+             (' - ' + ' · '.join(_app_missing[:40])) if _app_missing else ' - none'),
+          file=sys.stderr)
+
+    # الحالة تتكتب هنا: الصفحات اتكتبت، والفحص فوق شافها. لو البناء وقع قبل السطر ده،
+    # الحالة تفضل زي ما هي والبناء اللي بعده يعيد نفس الصفوف بدل ما يعديها.
+    try:
+        if ED_STATE_PENDING[0]:
+            json.dump(ED_STATE_PENDING[0], open(EDITORIAL_STATE, 'w', encoding='utf-8'),
+                      ensure_ascii=False)
+            print('editorial state: written after the pages - %d row(s)'
+                  % len(ED_STATE_PENDING[0]['entries']), file=sys.stderr)
+        else:
+            print('editorial state: NOT written - nothing staged this build', file=sys.stderr)
+    except Exception as _stx:
+        print('editorial state: WRITE FAILED %r' % (_stx,), file=sys.stderr)
+
     if _checked_body and (len(_bad_body) / float(_checked_body)) > 0.05:
         print('BUILD FAILED: %d of %d page(s) (%.1f%%) do not show their newest edition text - '
               'over 5%%, so the build itself is wrong, not one page' % (len(_bad_body), _checked_body, _bpct),
