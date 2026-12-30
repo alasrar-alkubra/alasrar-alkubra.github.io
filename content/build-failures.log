@@ -198,3 +198,4 @@ edition.json written: 2631 rows
 source photos applied at point of use: 2403 rows
 {"items": 4119, "sections": {"tarikh": 88, "misr": 185, "alami": 386, "fan": 208, "riyada": 333, "taelim": 125, "iqtisad": 286, "arabi": 283, "akhbar": 391, "siyasa": 318, "front": 1, "hawadeth": 514, "sihha": 224, "teknologia": 190, "siyara": 1, "sayarat": 22, "video": 12}, "pages": 4142, "base": "https://alasrar-alkubra.github.io", "built": "2026-12-30T11:05:58.604756+02:00", "hash": "1ec9159b44b25a66", "last_change": "2026-12-30T11:05+02:00"}
 --- end of build log ---
+2026-12-30T09:52:03Z | run 52723947700 | rebase on origin/main failed | To https://github.com/alasrar-alkubra/alasrar-alkubra.github.io  ! [rejected]        HEAD -> main (fetch first) error: failed to push some refs to 'https://github.com/alasrar-alkubra/alasrar-alkubra.github.io' hint: Updates were rejected because the remote contains work that you do not hint: have lo
