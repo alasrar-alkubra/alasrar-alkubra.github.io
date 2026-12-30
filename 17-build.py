@@ -9182,8 +9182,12 @@ def post_build_checks():
         have = set(os.listdir(nd))
     except OSError:
         have = set()
+    # (main 30/12 09:03) الأرشيف مابيدخلش الفحص ده: الملف اتكتب دلوقتي (mtime جديد) لكن
+    # طابعه قديم عمدًا، والبناء بيتخطاه كجزء قديم. الفحص كان بياخد منه صفوف مالهاش
+    # أي طريق تتطبق، ويعدّها «أحدث نص مش ظاهر» — فوقّع ٦ صفحات من ١١٦ ووقف البناء.
     files = [f for f in sorted(_g.glob(os.path.join(ROOT, 'content/ed/*.json')))
-             if (time.time() - os.path.getmtime(f)) < 24 * 3600]
+             if (time.time() - os.path.getmtime(f)) < 24 * 3600
+             and os.path.basename(f) != '_archive.json']
     seen, miss = set(), []
     for f in files:
         try:
