@@ -24,12 +24,22 @@
    "name": "filgoal",
    "url": "https://www.filgoal.com/matches",
    "use": "قنوات النقل (مباريات اليوم فقط)"
+  },
+  {
+   "name": "elbalad",
+   "url": "https://www.elbalad.news/7236966",
+   "use": "القناة الناقلة للدوري المصري (أون سبورت)"
+  },
+  {
+   "name": "cairo24",
+   "url": "https://www.cairo24.com/2556431",
+   "use": "القناة الناقلة للدوري الإنجليزي (beIN Sports)"
   }
  ],
  "notes": [
   "كل المواعيد بتوقيت القاهرة (+02:00).",
   "النتيجة ما تتكتبش إلا من المصدر؛ مباراة جارية بلا نتيجة مؤكدة = بلا رقم.",
-  "خانة القناة «لم يُعلن» لحد ما يبقى فيه مصدر، وممنوع التخمين."
+  "القناة الناقلة بتتكتب بس لما مصدر مقروء يذكرها. الدوري المصري: أون سبورت (البلد). الإنجليزي: beIN Sports (القاهرة 24). الباقي فاضي مش «لم يُعلن»."
  ],
  "matches": [
   {
@@ -42,14 +52,15 @@
    "home": "طلائع الجيش",
    "away": "سيراميكا كليوباترا",
    "venue": "جهاز الرياضة العسكري",
-   "channel": "لم يُعلن",
+   "channel": "أون سبورت",
    "status": "final",
    "score": {
     "home": 1,
     "away": 1
    },
    "status_text": "انتهت",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.elbalad.news/7236966"
   },
   {
    "id": "365scores-4804927",
@@ -61,14 +72,15 @@
    "home": "وادي دجلة",
    "away": "بترول اسيوط",
    "venue": "ستاد السلام",
-   "channel": "لم يُعلن",
+   "channel": "أون سبورت",
    "status": "final",
    "score": {
     "home": 1,
     "away": 1
    },
    "status_text": "انتهت",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.elbalad.news/7236966"
   },
   {
    "id": "365scores-4804929",
@@ -80,14 +92,15 @@
    "home": "زد",
    "away": "سموحة",
    "venue": "استاد المقاولون العرب",
-   "channel": "لم يُعلن",
+   "channel": "أون سبورت",
    "status": "final",
    "score": {
     "home": 1,
     "away": 0
    },
    "status_text": "انتهت",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.elbalad.news/7236966"
   },
   {
    "id": "365scores-4804931",
@@ -99,14 +112,15 @@
    "home": "مودرن سبورت",
    "away": "المصري",
    "venue": "استاد السويس الجديد",
-   "channel": "لم يُعلن",
+   "channel": "أون سبورت",
    "status": "final",
    "score": {
     "home": 0,
     "away": 0
    },
    "status_text": "انتهت",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.elbalad.news/7236966"
   },
   {
    "id": "365scores-4757241",
@@ -118,7 +132,7 @@
    "home": "كازا بيا",
    "away": "فاماليكاو",
    "venue": "ملعب ريو مايور البلدي",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "final",
    "score": {
     "home": 2,
@@ -137,14 +151,15 @@
    "home": "توتنهام هوتسبر",
    "away": "برايتون",
    "venue": "ملعب توتنهام هوتسبير",
-   "channel": "لم يُعلن",
+   "channel": "beIN Sports",
    "status": "final",
    "score": {
     "home": 1,
     "away": 1
    },
    "status_text": "انتهت",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.cairo24.com/2556431"
   },
   {
    "id": "365scores-4741926",
@@ -156,14 +171,15 @@
    "home": "هال سيتي",
    "away": "ليدز يونايتد",
    "venue": "إم كيه إم",
-   "channel": "لم يُعلن",
+   "channel": "beIN Sports",
    "status": "final",
    "score": {
     "home": 0,
     "away": 5
    },
    "status_text": "انتهت",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.cairo24.com/2556431"
   },
   {
    "id": "365scores-4741928",
@@ -175,14 +191,15 @@
    "home": "إيفرتون",
    "away": "مانشستر سيتي",
    "venue": "ملعب هيل ديكينسون",
-   "channel": "لم يُعلن",
+   "channel": "beIN Sports",
    "status": "final",
    "score": {
     "home": 0,
     "away": 0
    },
    "status_text": "انتهت",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.cairo24.com/2556431"
   },
   {
    "id": "365scores-4757247",
@@ -194,7 +211,7 @@
    "home": "بنفيكا",
    "away": "سبورتنج لشبونة",
    "venue": "ملعب دا لوز",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "final",
    "score": {
     "home": 3,
@@ -213,11 +230,12 @@
    "home": "نيوكاسل يونايتد",
    "away": "نوتنجهام فورست",
    "venue": "سانت جيمس بارك",
-   "channel": "لم يُعلن",
+   "channel": "beIN Sports",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.cairo24.com/2556431"
   },
   {
    "id": "365scores-4741924",
@@ -229,11 +247,12 @@
    "home": "مانشستر يونايتد",
    "away": "سندرلاند",
    "venue": "أولد ترافورد",
-   "channel": "لم يُعلن",
+   "channel": "beIN Sports",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.cairo24.com/2556431"
   },
   {
    "id": "365scores-4741927",
@@ -245,11 +264,12 @@
    "home": "فولهام",
    "away": "أرسنال",
    "venue": "كرافن كوتيج",
-   "channel": "لم يُعلن",
+   "channel": "beIN Sports",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.cairo24.com/2556431"
   },
   {
    "id": "365scores-4741929",
@@ -261,11 +281,12 @@
    "home": "كريستال بالاس",
    "away": "بورنموث",
    "venue": "سيلهورست بارك",
-   "channel": "لم يُعلن",
+   "channel": "beIN Sports",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.cairo24.com/2556431"
   },
   {
    "id": "365scores-4741930",
@@ -277,11 +298,12 @@
    "home": "كوفنتري سيتي",
    "away": "برينتفورد",
    "venue": "ملعب كوفنتري سيتي",
-   "channel": "لم يُعلن",
+   "channel": "beIN Sports",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.cairo24.com/2556431"
   },
   {
    "id": "365scores-4741925",
@@ -293,11 +315,12 @@
    "home": "إبسويتش تاون",
    "away": "تشيلسي",
    "venue": "بورتمان رود",
-   "channel": "لم يُعلن",
+   "channel": "beIN Sports",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.cairo24.com/2556431"
   },
   {
    "id": "365scores-4741931",
@@ -309,11 +332,12 @@
    "home": "أستون فيلا",
    "away": "ليفربول",
    "venue": "فيلا بارك",
-   "channel": "لم يُعلن",
+   "channel": "beIN Sports",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.cairo24.com/2556431"
   },
   {
    "id": "365scores-4757243",
@@ -325,7 +349,7 @@
    "home": "إشتوريل برايا",
    "away": "ألفيركا",
    "venue": "ملعب أنتونيو كويمبرا دا موتا",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -341,11 +365,12 @@
    "home": "ليدز يونايتد",
    "away": "إيفرتون",
    "venue": "ملعب إيلاند روود",
-   "channel": "لم يُعلن",
+   "channel": "beIN Sports",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.cairo24.com/2556431"
   },
   {
    "id": "365scores-4732579",
@@ -357,7 +382,7 @@
    "home": "كالياري",
    "away": "جنوى",
    "venue": "بيت يونيبول",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -373,11 +398,12 @@
    "home": "برايتون",
    "away": "مانشستر يونايتد",
    "venue": " أمريكان إكسبريس",
-   "channel": "لم يُعلن",
+   "channel": "beIN Sports",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.cairo24.com/2556431"
   },
   {
    "id": "365scores-4750735",
@@ -389,7 +415,7 @@
    "home": "رايو فاييكانو",
    "away": "أتلتيكو مدريد",
    "venue": "ملعب فاييكاس",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -405,7 +431,7 @@
    "home": "تورينو",
    "away": "فينيزيا",
    "venue": "ملعب تورينو الأولمبي",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -421,7 +447,7 @@
    "home": "فيورنتينا",
    "away": "لاتسيو",
    "venue": "أرتيميو فرانكي",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -437,11 +463,12 @@
    "home": "سندرلاند",
    "away": "هال سيتي",
    "venue": "ملعب النور",
-   "channel": "لم يُعلن",
+   "channel": "beIN Sports",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.cairo24.com/2556431"
   },
   {
    "id": "365scores-4741913",
@@ -453,11 +480,12 @@
    "home": "نوتنجهام فورست",
    "away": "فولهام",
    "venue": "سيتي جراوند",
-   "channel": "لم يُعلن",
+   "channel": "beIN Sports",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.cairo24.com/2556431"
   },
   {
    "id": "365scores-4741915",
@@ -469,11 +497,12 @@
    "home": "ليفربول",
    "away": "كوفنتري سيتي",
    "venue": "أنفيلد",
-   "channel": "لم يُعلن",
+   "channel": "beIN Sports",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.cairo24.com/2556431"
   },
   {
    "id": "365scores-4741919",
@@ -485,11 +514,12 @@
    "home": "برينتفورد",
    "away": "كريستال بالاس",
    "venue": "ملعب جتيش كوميونيتي",
-   "channel": "لم يُعلن",
+   "channel": "beIN Sports",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.cairo24.com/2556431"
   },
   {
    "id": "365scores-4741920",
@@ -501,11 +531,12 @@
    "home": "أرسنال",
    "away": "إبسويتش تاون",
    "venue": "الامارات",
-   "channel": "لم يُعلن",
+   "channel": "beIN Sports",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.cairo24.com/2556431"
   },
   {
    "id": "365scores-4750738",
@@ -517,7 +548,7 @@
    "home": "ليفانتي",
    "away": "فالنسيا",
    "venue": "سيوداد دي فالنسيا",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -533,7 +564,7 @@
    "home": "روما",
    "away": "فروزينوني",
    "venue": "ملعب الأولمبيكو",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -549,11 +580,12 @@
    "home": "بورنموث",
    "away": "أستون فيلا",
    "venue": "ملعب فيتاليتي",
-   "channel": "لم يُعلن",
+   "channel": "beIN Sports",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.cairo24.com/2556431"
   },
   {
    "id": "365scores-4750733",
@@ -565,7 +597,7 @@
    "home": "ريال سوسيداد",
    "away": "أوساسونا",
    "venue": "انويتا",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -581,7 +613,7 @@
    "home": "مونزا",
    "away": "ميلان",
    "venue": "ملعب يو باور",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -597,7 +629,7 @@
    "home": "إسبانيول",
    "away": "برشلونة",
    "venue": "RCDE",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -613,7 +645,7 @@
    "home": "سبورتنج لشبونة",
    "away": "سانتا كلارا",
    "venue": "ملعب خوسيه ألفالادي",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -629,7 +661,7 @@
    "home": "إنتر ميلان",
    "away": "ساسولو",
    "venue": "ملعب جوزيبي مياتزا",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -645,7 +677,7 @@
    "home": "فياريال",
    "away": "إشبيلية",
    "venue": "ملعب لا سيراميكا",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -661,7 +693,7 @@
    "home": "أودينيزي",
    "away": "أتالانتا",
    "venue": "بلو إنيرجي",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -677,7 +709,7 @@
    "home": "كومو",
    "away": "ليتشي",
    "venue": "ملعب جوزيبي سينيجاليا",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -693,11 +725,12 @@
    "home": "تشيلسي",
    "away": "نيوكاسل يونايتد",
    "venue": "ستامفورد بريدج",
-   "channel": "لم يُعلن",
+   "channel": "beIN Sports",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.cairo24.com/2556431"
   },
   {
    "id": "365scores-4750734",
@@ -709,7 +742,7 @@
    "home": "ريال مدريد",
    "away": "خيتافي",
    "venue": "سانتياغو برنابيو",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -725,7 +758,7 @@
    "home": "موريرنسي",
    "away": "أكاديميكو فيزيو",
    "venue": "الملعب الرئيسي لموريرنسي",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -741,11 +774,12 @@
    "home": "مانشستر سيتي",
    "away": "توتنهام هوتسبر",
    "venue": "ملعب الاتحاد",
-   "channel": "لم يُعلن",
+   "channel": "beIN Sports",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.cairo24.com/2556431"
   },
   {
    "id": "365scores-4732574",
@@ -757,7 +791,7 @@
    "home": "بارما",
    "away": "نابولي",
    "venue": "ملعب إنيو تارديني",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -773,7 +807,7 @@
    "home": "راسينج سانتاندير",
    "away": "أتلتيك بلباو",
    "venue": "ملاعب الساردينيرو الرياضية",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -789,7 +823,7 @@
    "home": "مالقا",
    "away": "إلتشي",
    "venue": "ملعب لا روزاليدا",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -805,7 +839,7 @@
    "home": "بولونيا",
    "away": "يوفنتوس",
    "venue": "ملعب ريناتو دالارا",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -821,7 +855,7 @@
    "home": "سيلتا فيجو",
    "away": "ديبورتيفو لاكورونيا",
    "venue": "ستاد أبانكا-بالايدوس",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -837,7 +871,7 @@
    "home": "فيتوريا غيماريش",
    "away": "ريو آفي",
    "venue": "ملعب د. أفونسو هنريكيس",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -853,11 +887,12 @@
    "home": "الزمالك",
    "away": "وادي دجلة",
    "venue": "ستاد هيئة قناة السويس",
-   "channel": "لم يُعلن",
+   "channel": "أون سبورت",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.elbalad.news/7236966"
   },
   {
    "id": "365scores-4804922",
@@ -869,11 +904,12 @@
    "home": "سموحة",
    "away": "مودرن سبورت",
    "venue": "ستاد برج العرب",
-   "channel": "لم يُعلن",
+   "channel": "أون سبورت",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.elbalad.news/7236966"
   },
   {
    "id": "365scores-4804923",
@@ -885,11 +921,12 @@
    "home": "بيراميدز",
    "away": "المقاولون العرب",
    "venue": "30 يونيو - الدفاع الجوي",
-   "channel": "لم يُعلن",
+   "channel": "أون سبورت",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.elbalad.news/7236966"
   },
   {
    "id": "365scores-4750740",
@@ -901,7 +938,7 @@
    "home": "ريال بيتيس",
    "away": "ألافيس",
    "venue": "ملعب لا كارتوخا",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -917,7 +954,7 @@
    "home": "إشتوريل برايا",
    "away": "ماريتيمو",
    "venue": "ملعب أنتونيو كويمبرا دا موتا",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -933,11 +970,12 @@
    "home": "منتخب السويس بتروجت",
    "away": "الشرقية إنبي",
    "venue": "استاد السويس الجديد",
-   "channel": "لم يُعلن",
+   "channel": "أون سبورت",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.elbalad.news/7236966"
   },
   {
    "id": "365scores-4804919",
@@ -949,11 +987,12 @@
    "home": "غزل المحلة",
    "away": "زد",
    "venue": "استاد المحلة",
-   "channel": "لم يُعلن",
+   "channel": "أون سبورت",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.elbalad.news/7236966"
   },
   {
    "id": "365scores-4804920",
@@ -965,11 +1004,12 @@
    "home": "الأهلي",
    "away": "الجونة",
    "venue": "استاد خالد بشارة (الجونة)",
-   "channel": "لم يُعلن",
+   "channel": "أون سبورت",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.elbalad.news/7236966"
   },
   {
    "id": "365scores-4732561",
@@ -981,7 +1021,7 @@
    "home": "فينيزيا",
    "away": "روما",
    "venue": "ملعب بييرلويجي بينزو",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -997,7 +1037,7 @@
    "home": "جنوى",
    "away": "مونزا",
    "venue": "ملعب لويجي فيراريس",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -1013,11 +1053,12 @@
    "home": "نوتنجهام فورست",
    "away": "هال سيتي",
    "venue": "سيتي جراوند",
-   "channel": "لم يُعلن",
+   "channel": "beIN Sports",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.cairo24.com/2556431"
   },
   {
    "id": "365scores-4741908",
@@ -1029,11 +1070,12 @@
    "home": "إيفرتون",
    "away": "أستون فيلا",
    "venue": "ملعب هيل ديكينسون",
-   "channel": "لم يُعلن",
+   "channel": "beIN Sports",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.cairo24.com/2556431"
   },
   {
    "id": "365scores-4741910",
@@ -1045,11 +1087,12 @@
    "home": "برايتون",
    "away": "بورنموث",
    "venue": " أمريكان إكسبريس",
-   "channel": "لم يُعلن",
+   "channel": "beIN Sports",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.cairo24.com/2556431"
   },
   {
    "id": "365scores-4741911",
@@ -1061,11 +1104,12 @@
    "home": "أرسنال",
    "away": "برينتفورد",
    "venue": "الامارات",
-   "channel": "لم يُعلن",
+   "channel": "beIN Sports",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.cairo24.com/2556431"
   },
   {
    "id": "365scores-4732564",
@@ -1077,7 +1121,7 @@
    "home": "ميلان",
    "away": "فيورنتينا",
    "venue": "ملعب جوزيبي مياتزا",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -1093,11 +1137,12 @@
    "home": "سندرلاند",
    "away": "ليفربول",
    "venue": "ملعب النور",
-   "channel": "لم يُعلن",
+   "channel": "beIN Sports",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.cairo24.com/2556431"
   },
   {
    "id": "365scores-4732567",
@@ -1109,7 +1154,7 @@
    "home": "يوفنتوس",
    "away": "تورينو",
    "venue": "ملعب أليانز",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -1125,7 +1170,7 @@
    "home": "ليتشي",
    "away": "بارما",
    "venue": "Stadio Ettore Giardiniero - Via del Mare",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -1141,7 +1186,7 @@
    "home": "فروزينوني",
    "away": "بولونيا",
    "venue": "ملعب بينيتو ستيرب",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -1157,11 +1202,12 @@
    "home": "ابو قير للاسمدة",
    "away": "القناة",
    "venue": "استاد الإسكندرية",
-   "channel": "لم يُعلن",
+   "channel": "أون سبورت",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.elbalad.news/7236966"
   },
   {
    "id": "365scores-4804916",
@@ -1173,11 +1219,12 @@
    "home": "المصري",
    "away": "سيراميكا كليوباترا",
    "venue": "استاد السويس الجديد",
-   "channel": "لم يُعلن",
+   "channel": "أون سبورت",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.elbalad.news/7236966"
   },
   {
    "id": "365scores-4804917",
@@ -1189,11 +1236,12 @@
    "home": "بترول اسيوط",
    "away": "طلائع الجيش",
    "venue": "ملعب أسمنت أسيوط",
-   "channel": "لم يُعلن",
+   "channel": "أون سبورت",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.elbalad.news/7236966"
   },
   {
    "id": "365scores-4732570",
@@ -1205,7 +1253,7 @@
    "home": "أتالانتا",
    "away": "كومو",
    "venue": "New Balance Arena",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -1221,11 +1269,12 @@
    "home": "البنك الاهلي",
    "away": "الاتحاد السكندري",
    "venue": "ستاد القاهرة الدولي",
-   "channel": "لم يُعلن",
+   "channel": "أون سبورت",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.elbalad.news/7236966"
   },
   {
    "id": "365scores-4741906",
@@ -1237,11 +1286,12 @@
    "home": "إبسويتش تاون",
    "away": "كوفنتري سيتي",
    "venue": "بورتمان رود",
-   "channel": "لم يُعلن",
+   "channel": "beIN Sports",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.cairo24.com/2556431"
   },
   {
    "id": "365scores-4741907",
@@ -1253,11 +1303,12 @@
    "home": "فولهام",
    "away": "توتنهام هوتسبر",
    "venue": "كرافن كوتيج",
-   "channel": "لم يُعلن",
+   "channel": "beIN Sports",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.cairo24.com/2556431"
   },
   {
    "id": "365scores-4741909",
@@ -1269,11 +1320,12 @@
    "home": "كريستال بالاس",
    "away": "تشيلسي",
    "venue": "سيلهورست بارك",
-   "channel": "لم يُعلن",
+   "channel": "beIN Sports",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.cairo24.com/2556431"
   },
   {
    "id": "365scores-4732566",
@@ -1285,7 +1337,7 @@
    "home": "لاتسيو",
    "away": "إنتر ميلان",
    "venue": "ملعب الأولمبيكو",
-   "channel": "لم يُعلن",
+   "channel": "",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
@@ -1301,11 +1353,12 @@
    "home": "ليدز يونايتد",
    "away": "مانشستر سيتي",
    "venue": "ملعب إيلاند روود",
-   "channel": "لم يُعلن",
+   "channel": "beIN Sports",
    "status": "upcoming",
    "score": null,
    "status_text": "لم تبدأ",
-   "source": "365scores"
+   "source": "365scores",
+   "channel_source": "https://www.cairo24.com/2556431"
   }
  ]
 }
