@@ -789,11 +789,16 @@ def hero(items, now):
 
 
 def upd_time(it):
-    """وقت التحديث الموثّق من المحرر فقط. يعود None إن غاب أو كان أقدم من النشر."""
-    v = it.get('updated_at')
+    """وقت التحديث الموثّق من المحرر فقط. يعود None إن غاب أو كان أقدم من النشر.
+
+    (main 30/12 11:29) المصدر بقى `mod_iso` — آخر تغيير حقيقي في المتن من سجل التعديل،
+    اللي الباني بيحسبه مرة واحدة. `updated_at` (ختم الجزء) ما بقاش مصدر للتاريخ، ووقت
+    النشر بيتقارن بـ`pub_iso` — نفس الحقل اللي البيانات المنظمة بتعلنه — عشان السطر
+    والـJSON-LD ما يختلفوش أبدًا."""
+    v = it.get('mod_iso') if 'mod_iso' in it else it.get('updated_at')
     if not v:
         return None
-    d = it.get('dt')
+    d = it.get('pub_iso') or it.get('dt')
     if isinstance(d, str):
         try:
             d = datetime.datetime.fromisoformat(d.replace('Z', '+00:00'))
