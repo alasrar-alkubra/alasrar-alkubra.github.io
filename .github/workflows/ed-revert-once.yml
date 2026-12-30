@@ -3,6 +3,7 @@ name: ed revert once
 # (main 30/12 09:13) رجوع بأرشيف الطبعة: applied نزل من ٣٥٨٢ لـ٣٥٧٣.
 # الرجوع كوميت revert عادي — بيرجّع كل الأجزاء المحذوفة زي ما كانت.
 # الملف ده بيتشال بعد ما يشتغل.
+# fetch-depth 300 مش 0: الـclone الكامل قعد ١٦ دقيقة في checkout وماوصلش (main 30/12 09:34).
 
 on:
   workflow_dispatch:
@@ -16,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 300
 
       - name: Revert the two archive commits
         run: |
