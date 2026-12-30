@@ -1,0 +1,25 @@
+{
+ "batch_id": "pq-2026-12-30-0935",
+ "created_at": "2026-12-30T09:54:43+00:00",
+ "filter": "floor 600 + stamp/logo/watermark (unchanged)",
+ "items": [
+  {
+   "n": 1,
+   "slug": "ajnda-althqafa-alywm-mard-tshkyly-bmthf-ahmd-shwqy-warwd-mws-7dbc",
+   "image_path": "pq-2026-12-30-0935/001.jpg",
+   "w": 1200,
+   "h": 675,
+   "source_page": "https://www.cairo24.com/2556441",
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/8/1200x675o/120.webp",
+   "source_host": "www.cairo24.com",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "04144e5725c252568f73fa96bf6e34c382aef19a",
+   "from": "img",
+   "alt": "ثقافة  \r\nوزارة الثقافة - صورة أرشيفية",
+   "match": "caption",
+   "dup_of": null
+  }
+ ],
+ "sheets": []
+}
