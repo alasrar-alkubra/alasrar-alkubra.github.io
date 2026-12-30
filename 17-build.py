@@ -6678,11 +6678,19 @@ def main():
         # (main 29/12 15:50) الهيرو بيتختار من الأخبار اللي ليها صورة حقيقية الأول:
         # مش «اختار الأهم وبعدين شوف صورته». لو مفيش ولا خبر بصورة حقيقية، يرجع للكل
         # والهيرو يبقى نصّي — والفريم المحايد ممنوع على الهيرو في كل الأحوال.
-        _hero_photo = [i for i in _hero_all if _real_photo(i)]
+        # (main 30/12 20:00) «صورة مصدر» هنا = /assets/news/ وبس. الفريم الاحتياطي
+        # (/assets/fallback/) مش صورة مصدر: الرئيسي بيه كان بيطلع نصّي على اللايف
+        # والعدّاد بيقول ١٧٢ من ١٧٢ عندهم صورة — العدّاد كان بيعدّ الفريم صورة.
+        # الرئيسي بيتختار من اللي صورته مصدر، ولو مفيش ولا واحد يبقى نصّي (قرار ٢٨/١٢).
+        def _src_photo(it):
+            return str(it.get('image') or '').startswith('/assets/news/')
+        _hero_photo = [i for i in _hero_all if _src_photo(i)]
         _hero_pick = _hero_photo or _hero_all
-        _lead = sorted(_hero_pick, key=lambda i: (_item_age_h(i), 0 if _real_photo(i) else 1))[0]
-        print('hero photo pool: %d of %d hero candidate(s) have a real photo'
-              % (len(_hero_photo), len(_hero_all)), file=sys.stderr)
+        _lead = sorted(_hero_pick, key=lambda i: (_item_age_h(i), 0 if _src_photo(i) else 1))[0]
+        print('hero photo pool: %d of %d hero candidate(s) have a source photo '
+              '(%d more have only a frame or nothing)'
+              % (len(_hero_photo), len(_hero_all), len(_hero_all) - len(_hero_photo)),
+              file=sys.stderr)
         print('hero pool: %d desk-written inside %dh, lead age %.1fh, photo=%s'
               % (len(_hero_all), HERO_WINDOW_H, _item_age_h(_lead), bool(_real_photo(_lead))),
               file=sys.stderr)
