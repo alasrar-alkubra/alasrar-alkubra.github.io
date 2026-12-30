@@ -5780,10 +5780,17 @@ def _pick_slug_copy(cur, new):
     نسخة الأرشيف، وإلا كان متن الأرشيف الأطول يمحو ما كتبناه (صفحة هرمز 18/12 03:35).
     ولو مفيش طبقة تحريرية لأي منهما، الأغنى متنًا هو اللي يفضل."""
     _keys = ('ed_slots', 'ed_label', 'edited', 'ed_body', 'ed_headline', 'ed_standfirst', 'front_seq', 'front_explicit')
-    _new_ed = bool(new.get('ed_slots'))
-    _cur_ed = bool(cur.get('ed_slots'))
-    if _new_ed != _cur_ed:
-        _rich, _poor = (new, cur) if _new_ed else (cur, new)
+    # (main 30/12 10:49) الترتيب القديم كان بيختار بالأغنى متنًا (`body_chars`)، ونسخة
+    # الأرشيف هي الأغنى دايمًا — فمتن الطبعة الجديد (٦ فقرات) كان بيتشال لصالح متن
+    # الأرشيف (٤ فقرات)، والصفحة تفضل قديمة والطابع يتحدّث. المتن المكتوب عندنا الأول.
+    _new_b = list(new.get('ed_body') or [])
+    _cur_b = list(cur.get('ed_body') or [])
+    if bool(_new_b) != bool(_cur_b):
+        _rich, _poor = (new, cur) if _new_b else (cur, new)
+    elif _new_b and _cur_b and len(_new_b) != len(_cur_b):
+        _rich, _poor = (new, cur) if len(_new_b) > len(_cur_b) else (cur, new)
+    elif bool(new.get('ed_slots')) != bool(cur.get('ed_slots')):
+        _rich, _poor = (new, cur) if new.get('ed_slots') else (cur, new)
     else:
         _rich, _poor = (new, cur) if (new.get('body_chars') or 0) > (cur.get('body_chars') or 0) else (cur, new)
     for _k in _keys:
