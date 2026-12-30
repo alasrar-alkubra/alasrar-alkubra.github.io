@@ -18,6 +18,21 @@ DEFAULT = ['giza-street.jpg', 'parliament-of-egypt.jpg', 'city-traffic.jpg',
 # مصدر واحد للفريمات (main 23/12 15:58): الحارس بيقرا نفس خريطة البناء،
 # مفيش ملف تاني ومفيش سقوط على مكتبة عامة.
 MAP_FILE = os.path.join(ROOT, 'content', 'fallback-map.json')
+
+# (main 30/12 21:26) الفريم المصري بيتعرف من content/frames-index.json بالبلد مش
+# بالاسم: abu-simbel-temple.jpg مسجّل country=Egypt وعدّى على كارت خبر لبناني لأن
+# اسمه مفيهوش أي كلمة مصرية، والحارس طبع ٠ وهو مش صفر.
+FRAMES_INDEX = os.path.join(ROOT, 'content', 'frames-index.json')
+_COUNTRY = {}
+try:
+    _fi = json.load(open(FRAMES_INDEX, encoding='utf-8'))
+    for _s, _fr in (_fi.get('sections') or {}).items():
+        for _f in (_fr or []):
+            _nm = str(_f.get('file') or '').strip().lower()
+            if _nm:
+                _COUNTRY[_nm] = str(_f.get('country') or '')
+except Exception as _e_fi:
+    sys.stderr.write('fallback guard: frames-index unreadable (%r)\n' % (_e_fi,))
 SEAL_SRC = '/assets/lib/neutral.jpg'
 SEC_AR = {'misr': 'مصر', 'hawadeth': 'حوادث', 'fan': 'فن', 'arabi': 'عربي',
           'alami': 'عالمي', 'iqtisad': 'اقتصاد', 'siyasa': 'سياسة', 'riyada': 'رياضة',
@@ -203,7 +218,10 @@ EG_FILE = ('neutral-eg-', 'egypt', 'giza', 'cairo', 'alexandria', 'nile', 'suez'
 
 def is_eg_name(name):
     n = str(name or '').lower()
-    return any(h in n for h in EG_FILE)
+    if any(h in n for h in EG_FILE):
+        return True
+    # الفريم اللي الخريطة مسجّلة عليه country=Egypt مصري مهما كان اسمه (main 30/12 21:26)
+    return _COUNTRY.get(n.rsplit('/', 1)[-1]) == 'Egypt'
 
 
 def ctx_is_eg(html, pos):
@@ -571,6 +589,30 @@ def _audit(t2, sec, sets, default, article=False):
     return outside, egbad
 
 
+def _eg_country_hits(html, sec, article=False):
+    """فريم مسجّل country=Egypt على خبر مش مصري — بالبلد من frames-index، مش بالاسم.
+    (main 30/12 21:26) العدد ده بيطبع في كل بناء، ومش بيوقف النشر."""
+    out = []
+    _h1 = ''
+    if article:
+        _mh = re.search(r'<h1[^>]*>([\s\S]*?)</h1>', html)
+        _h1 = re.sub(r'<[^>]+>', ' ', _mh.group(1)) if _mh else ''
+    _figimg = ''
+    _mf = re.search(r'<figure[^>]*class="[^"]*art-lead[\s\S]*?<img[^>]*src="/assets/fallback/([^"]+)"', html)
+    if _mf:
+        _figimg = _mf.group(1)
+    for m in IMG_RE.finditer(html):
+        n = m.group(1)
+        if _COUNTRY.get(n.lower()) != 'Egypt':
+            continue
+        if article and n == _figimg:
+            if not title_is_eg(_h1, sec):
+                out.append(n)
+        elif not card_is_eg(html, m.start(), card_sec(html, m.start(), sec)):
+            out.append(n)
+    return out
+
+
 def main(root='docs'):
     sets, default = load_sets()
     union = []
@@ -614,6 +656,11 @@ def main(root='docs'):
             _PAGE['seal'] = 0
             _PAGE['fixed'] = 0
             _slug0 = rel[1] if (rel and rel[0] == 'news' and len(rel) > 1) else ''
+            _egc = _eg_country_hits(t, sec, article=(rel[0] == 'news' if rel else False))
+            if _egc:
+                _pstats['egcountry'] = _pstats.get('egcountry', 0) + len(_egc)
+                _pstats.setdefault('egcnames', []).append(
+                    '%s[%s]' % ('/'.join(rel) or 'index', ','.join(sorted(set(_egc)))))
             try:
                 t2 = clean(t, sec, sets, default, union, _caps, _st,
                            article=(rel[0] == 'news' if rel else False), slug=_slug0)
@@ -662,6 +709,19 @@ def main(root='docs'):
     if _pstats.get('err'):
         sys.stderr.write('fallback guard: %d page(s) failed (%s)\n'
                          % (_pstats['err'], ', '.join(_pstats.get('errnames') or [])))
+    _egc_miss = [x for x in _COUNTRY if _COUNTRY.get(x) == 'Egypt'
+                 and not any(h in x for h in EG_FILE)]
+    sys.stderr.write('fallback guard: %d frame(s) marked Egypt in frames-index, '
+                     '%d of them the name pattern alone would miss\n'
+                     % (sum(1 for v in _COUNTRY.values() if v == 'Egypt'), len(_egc_miss)))
+    sys.stderr.write('fallback guard: %d Egyptian-country frame(s) on a non-Egyptian story '
+                     '(counted by frames-index country, not by file name)\n'
+                     % (_pstats.get('egcountry', 0),))
+    if _pstats.get('egcnames'):
+        _en = _pstats['egcnames']
+        _more = (' (+%d page(s))' % (len(_en) - 8)) if len(_en) > 8 else ''
+        sys.stderr.write('fallback guard: eg-by-country: %s%s\n'
+                         % ('; '.join(_en[:8]), _more))
     sys.stderr.write('fallback guard: %d page(s) with an Egyptian frame on a non-Egyptian story '
                      '(%d swapped to the seal: the section table had no non-EG frame)\n'
                      % (_pstats.get('egbad_pages', 0), _SEALED[0]))
@@ -686,6 +746,19 @@ def main(root='docs'):
                          % (len(re.findall(r'/assets/fallback/', _s_fd)) - len(set(re.findall(r'/assets/fallback/([^"\'\s>]+)', _s_fd)))))
     except Exception as _e_fd:
         sys.stderr.write('front dup dedupe skipped: %r\n' % (_e_fd,))
+    # (main 30/12 21:26) الرقم اللي بيحاسب: الفريم المصري اللي فضل على الرئيسية
+    # بعد تمريرة المكرر — دي آخر حاجة بتلمس الصور، واللي بيوصل الزائر.
+    try:
+        _pf = os.path.join(root, 'index.html')
+        _sf = open(_pf, encoding='utf-8').read()
+        _left = _eg_country_hits(_sf, '', article=False)
+        sys.stderr.write('fallback guard: %d Egyptian-country frame(s) left on the front page '
+                         'after the dup pass (by country, not by name)\n' % (len(_left),))
+        if _left:
+            sys.stderr.write('fallback guard: eg-on-front left: %s\n'
+                             % ', '.join(sorted(set(_left))))
+    except Exception as _e_lf:
+        sys.stderr.write('fallback guard: front country check skipped: %r\n' % (_e_lf,))
     return 0
 
 
