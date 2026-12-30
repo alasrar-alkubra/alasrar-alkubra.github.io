@@ -1,0 +1,59 @@
+{
+ "batch_id": "pq-2026-12-30-1751",
+ "created_at": "2026-12-30T18:13:44+00:00",
+ "filter": "floor 600 + stamp/logo/watermark (unchanged)",
+ "items": [
+  {
+   "n": 1,
+   "slug": "wfaa-hars-santws-wnjlh-wwaldth-fy-hadth-qarb-balbrazyl-8903",
+   "image_path": "pq-2026-12-30-1751/001.jpg",
+   "w": 1200,
+   "h": 675,
+   "source_page": "https://www.cairo24.com/2556772",
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/3/1200x675o/758.webp",
+   "source_host": "www.cairo24.com",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "40f66ef15dd5081b8f8466b9723f1a7313edcb3d",
+   "from": "img",
+   "alt": "رياضة  \r\nديوجينيس فينيسيوس حارس مرمى سانتوس البرازيلي",
+   "match": "caption",
+   "dup_of": null
+  },
+  {
+   "n": 2,
+   "slug": "mjdy-bdr-yjsd-shkhsya-mhmd-bdya-fy-mslsl-tmkyn-7e93",
+   "image_path": "pq-2026-12-30-1751/002.jpg",
+   "w": 1200,
+   "h": 675,
+   "source_page": "https://www.cairo24.com/2556756",
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/7/1200x675o/928.webp",
+   "source_host": "www.cairo24.com",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "dc66c76c805e4fd305d5ef8d1e176c0bffe0dd49",
+   "from": "img",
+   "alt": "فن  \r\nمجدي بدر",
+   "match": "caption",
+   "dup_of": null
+  },
+  {
+   "n": 3,
+   "slug": "dbt-saeq-nql-qad-aks-alatjah-bhmwla-zaeda-fy-alghrbya-e375",
+   "image_path": "pq-2026-12-30-1751/003.jpg",
+   "w": 640,
+   "h": 360,
+   "source_page": "https://www.masrawy.com/news/news_cases/details/2026/12/30/3101617/%D9%81%D9%8A%D8%AF%D9%8A%D9%88-%D9%8A%D9%82%D9%88%D8%AF-%D8%A7%D9%84%D8%A3%D9%85%D9%86-%D9%84%D8%B6%D8%A8%D8%B7-%D8%B3%D8%A7%D8%A6%D9%82-%D9%86%D9%82%D9%84-%D8%B9%D8%B1-%D8%B6-%D8%AD%D9%8A%D8%A7%D8%A9-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86%D9%8A%D9%86-%D9%84%D9%84%D8%AE%D8%B7%D8%B1-%D9%81%D9%8A-%D8%A7%D9%84%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9",
+   "candidate_url": "https://media.gemini.media/img/portrait/2026/12/30/2026_12_30_17_55_30_679.webp",
+   "source_host": "www.masrawy.com",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "c75e5dedd80076144e6c02fa4e2a3221a530881d",
+   "from": "srcset",
+   "alt": "سائق يدهس طفلًا 4 سنوات ويفر هاربًا قبل ضبطه في سوهاج",
+   "match": "alt/title",
+   "dup_of": null
+  }
+ ],
+ "sheets": []
+}
