@@ -7153,6 +7153,14 @@ def main():
     except Exception as _exc:
         print('prices page failed: %r' % (_exc,), file=sys.stderr)
 
+    # صفحة المباريات (main 30/12 09:29): الباني يولّدها من content/fixtures.json.
+    # لو الملف مش موجود الصفحة ماتتكتبش، والبناء مايقفش عشانها.
+    try:
+        import match_page as _MP
+        _MP.write_match(write, R, NOW, ROOT, sections)
+    except Exception as _exc:
+        print('match page failed: %r' % (_exc,), file=sys.stderr)
+
     # الأقسام
     PER = 40
     for slug, name in R.NAV:
