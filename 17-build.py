@@ -1898,6 +1898,10 @@ def _merge_edition_parts(raw):
             _lead0 = None
         if _lead0 is not None and _lead0 > ED_FUTURE_SKIP_MIN:
             ED_FUT['skipped'] = int(ED_FUT.get('skipped') or 0) + 1
+            # (main 30/12 11:05) المحرر بيكتب ختم الخانة ويبعت بعده، فالجزء بيتشال وهو
+            # مش عارف — والسطر كان في اللوج بس. الاسم بيتجمّع هنا وبينزل سطر واحد في
+            # build-notes في آخر البناء، بالأسماء وعدد الدقايق.
+            ED_FUT.setdefault('names', []).append('%s (+%d min)' % (_n0, _lead0))
             print('edition: skipped part %s (stamp %s, +%d min ahead)'
                   % (_n0, _g0, _lead0), file=sys.stderr)
             continue
@@ -9368,20 +9372,32 @@ def post_build_checks():
             _fp = '|'.join([x for x in _fps if x])
             _okey = str(r.get('authored_at') or u)
             if s not in _uval or _iso_later(_okey, _uval[s][0]):
-                _uval[s] = (_okey, os.path.basename(f), _fp)
+                _uval[s] = (_okey, os.path.basename(f), _fp, len(_paras0))
     _bad_upd = []
     _bad_body = []
+    _diff_body = []
+    _stub_body = []
     _checked_body = 0
     for s, _uv in _uval.items():
         if s in UNPUBLISH:
             continue
         u, fn = _uv[0], _uv[1]
         _fp = _uv[2] if len(_uv) > 2 else ''
+        _row_paras = _uv[3] if len(_uv) > 3 else 0
         try:
             _h = open(os.path.join(nd, s, 'index.html'), encoding='utf-8').read()
         except OSError:
             continue
         _checked_body += 1
+        # (main 30/12 11:05) الأداة نفسها كانت بتخلط تلات حالات مختلفة في رقم واحد:
+        # (أ) متن ناقص فعلًا — الصفحة فيها فقرات أقل من الصف، (ب) صفحة تحويل/ستَب،
+        # (ج) نفس عدد الفقرات بس صياغة مختلفة. التلاتة كانوا بيتحسبوا «متن ضايع».
+        # الحارس الأحمر بيتحسب على (أ) بس؛ (ب) و(ج) بيطلعوا سطرين لوحدهم للعلم.
+        _pbody = re.search(r'<div class="pbody">([\s\S]*?)</div>', _h)
+        if not _pbody:
+            _stub_body.append((s, fn))
+            continue
+        _page_paras = len(re.findall(r'<p[ >]', _pbody.group(1)))
         # الفحص الحقيقي (main 27/12 08:40): نص الصف الأحدث موجود في الصفحة المبنية؟
         if _fp:
             _htxt = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', _h))
@@ -9390,7 +9406,11 @@ def post_build_checks():
             # (main 30/12 10:49) كل شرائح البصمة لازم تكون موجودة: وجود أول فقرة مش دليل
             # على إن التحديث نزل — آخر فقرة هي اللي بتحمل الجديد.
             if _want_sl and len(_hits) < len(_want_sl):
-                _bad_body.append((s, fn, ' · '.join([x for x in _want_sl if x not in _htxt])[:80]))
+                _miss = ' · '.join([x for x in _want_sl if x not in _htxt])[:80]
+                if _row_paras and _page_paras < _row_paras:
+                    _bad_body.append((s, fn, _miss))
+                else:
+                    _diff_body.append((s, fn, _miss))
         _m = re.search(r'"dateModified"\s*:\s*"([^"]+)"', _h)
         if not _m:
             _bad_upd.append((s, fn, u, 'no dateModified'))
@@ -9440,6 +9460,18 @@ def post_build_checks():
     # (main 30/12 10:21) صف طبعة مسجّل «متطبق» ومتنه مش في صفحته = الشغل ضاع في صمت.
     # السطر بيتطبع كل بناء **بالأسماء**، ومنفصل عن حارس الـ٥٪ اللي فوق. يبقى أحمر لما
     # الرقم يوصل ٠ — الأحمر على تمريرة معروفة العيب بيوقف الموقع بلا سبب (main 08:13).
+    print('edition parts skipped future-stamped: %d%s'
+          % (int(ED_FUT.get('skipped') or 0),
+             (' - ' + ' · '.join(ED_FUT.get('names') or [])) if ED_FUT.get('skipped') else ' - none'),
+          file=sys.stderr)
+    print('applied part text differs: %d page(s) with the same paragraph count but different '
+          'wording%s' % (len(_diff_body),
+                         (' - ' + ' · '.join(x[0] for x in _diff_body[:20])) if _diff_body else ' - none'),
+          file=sys.stderr)
+    print('applied part page is a stub: %d page(s) with no article body%s'
+          % (len(_stub_body),
+             (' - ' + ' · '.join(x[0] for x in _stub_body[:20])) if _stub_body else ' - none'),
+          file=sys.stderr)
     _app_missing = [s for (s, _fn, _fp) in _bad_body]
     print('applied part text missing: %d of %d applied page(s)%s'
           % (len(_app_missing), _checked_body,
