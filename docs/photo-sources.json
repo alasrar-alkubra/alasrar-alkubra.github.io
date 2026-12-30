@@ -19540,6 +19540,66 @@
    "credit": "الصورة: القاهرة ٢٤",
    "from": "jsonld",
    "match": "alt/title"
+  },
+  "mthf-alaqsr-yftth-marda-moqta-bmnasba-mrwr-51-aama-ala-tasys-4309": {
+   "page": "https://www.cairo24.com/2556413",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/200/0/800x450o/128.webp",
+   "alt": "متحف الأقصر يفتتح",
+   "fetched": "2026-12-30",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "talym-almnwfya-ynaqsh-5-mshrwaat-abtkarya-llmalmyn-fy-albrmj-20d4": {
+   "page": "https://www.cairo24.com/2556238",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/199/9/800x450o/902.webp",
+   "alt": "عرض المدرسين للمشروعات",
+   "fetched": "2026-12-30",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "astwn-martn-falhala-thqq-asra-zmn-llalama-ala-msafa-402-mtr-aecd": {
+   "page": "https://www.elbalad.news/7236510",
+   "image": "https://media.elbalad.news/2026/12/large/6381517821532202612290630593059.jpg",
+   "alt": "",
+   "fetched": "2026-12-30",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "og",
+   "match": "alt/title"
+  },
+  "4-mhadr-lmkhalfat-shya-wtmwynya-fy-hmla-ala-mtaam-alaashr-mn-90c9": {
+   "page": "https://www.cairo24.com/2556377",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/200/0/800x450o/82.webp",
+   "alt": "الحملات التموينية",
+   "fetched": "2026-12-30",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "alqhwa-qbl-alnwm-ma-aldhy-yhdth-fy-dmaghk-lyla-ef33": {
+   "page": "https://www.skynewsarabia.com/technology/1913752-%D8%A7%D9%84%D9%82%D9%87%D9%88%D8%A9-%D8%A7%D9%84%D9%86%D9%88%D9%85-%D8%A7%D9%84%D8%B0%D9%8A-%D9%8A%D8%AD%D8%AF%D8%AB-%D8%AF%D9%85%D8%A7%D8%BA%D9%83-%D9%84%D9%8A%D9%84%D8%A7",
+   "image": "https://www.skynewsarabia.com/images/v1/2026/12/26/1913751/1200/630/1-1913751.png",
+   "alt": "",
+   "fetched": "2026-12-30",
+   "resolution": "1200x630",
+   "credit": "الصورة: سكاي نيوز عربية",
+   "from": "og",
+   "match": "alt/title"
+  },
+  "albrbryn-lkhfd-skr-aldm-madha-yqwl-khbra-fy-msr-7ce8": {
+   "page": "https://www.skynewsarabia.com/technology/1913688-%D8%A7%D9%84%D8%A8%D8%B1%D8%A8%D8%B1%D9%8A%D9%86-%D9%84%D8%AE%D9%81%D8%B6-%D8%B3%D9%83%D8%B1-%D8%A7%D9%84%D8%AF%D9%85-%D9%8A%D9%82%D9%88%D9%84-%D8%AE%D8%A8%D8%B1%D8%A7%D8%A1-%D9%85%D8%B5%D8%B1",
+   "image": "https://www.skynewsarabia.com/images/v1/2026/12/25/1913687/1200/630/1-1913687.png",
+   "alt": "{{article.mediaAsset.caption}}",
+   "fetched": "2026-12-30",
+   "resolution": "1200x630",
+   "credit": "الصورة: سكاي نيوز عربية",
+   "from": "jsonld",
+   "match": "alt/title"
   }
  }
 }
