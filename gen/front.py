@@ -716,6 +716,79 @@ def _neutral_list():
     return out
 
 
+_RETIRED_STEMS = {}
+
+
+def _retired_stems():
+    """أسماء الفريمات المتقاعدة من content/frames-retired.json (بلا .jpg).
+
+    (main 30/12 08:42) الفلترة عند الاستخدام: الاسم المتقاعد مايتحطش على الصفحة من
+    الأصل، بدل ما تمريرة التقاعد تشيله بعد كده وتسيب مرجع شايله على الصفحة.
+    """
+    if 'v' in _RETIRED_STEMS:
+        return _RETIRED_STEMS['v']
+    out = set()
+    try:
+        with open(os.path.join('content', 'frames-retired.json'), encoding='utf-8') as fh:
+            for x in (json.load(fh) or {}).get('retired') or []:
+                n = str((x.get('frame') if isinstance(x, dict) else x) or '').strip()
+                if n:
+                    out.add(n[:-4] if n.lower().endswith('.jpg') else n)
+    except Exception:
+        out = set()
+    _RETIRED_STEMS['v'] = out
+    return out
+
+
+_SEC_AR = {'misr': 'مصر', 'akhbar': 'أحدث الأخبار', 'arabi': 'عربي', 'alami': 'عالمي',
+           'siyasa': 'سياسة', 'iqtisad': 'اقتصاد', 'teknologia': 'تكنولوجيا', 'riyada': 'رياضة',
+           'fan': 'فن', 'hawadeth': 'حوادث', 'sihha': 'صحة', 'taelim': 'تعليم',
+           'tarikh': 'تاريخ', 'sayarat': 'سيارات'}
+_FB_MAP_CACHE = {}
+
+
+def _frame_on_disk(name):
+    """الاسم بامتداد .jpg لو الملف موجود على القرص، وإلا None (main 30/12 08:42)."""
+    fn = name if name.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')) else name + '.jpg'
+    for base in ('docs', ''):
+        p = os.path.join(base, 'assets', 'fallback', fn) if base else os.path.join('assets', 'fallback', fn)
+        try:
+            if os.path.exists(p):
+                return fn
+        except OSError:
+            pass
+    return None
+
+
+def _section_neutral(slug):
+    """فريمات القسم من content/fallback-map.json — اللي على الديسك بس."""
+    if 'v' not in _FB_MAP_CACHE:
+        try:
+            with open(os.path.join('content', 'fallback-map.json'), encoding='utf-8') as fh:
+                _FB_MAP_CACHE['v'] = (json.load(fh) or {}).get('sections') or {}
+        except Exception:
+            _FB_MAP_CACHE['v'] = {}
+    _ar = _SEC_AR.get(str(slug or '')) or ''
+    _fr = ((_FB_MAP_CACHE['v'].get(_ar) or {}).get('frames') or [])
+    out = []
+    for _f in _fr:
+        if not _live_frame(_f):
+            continue
+        _fn = _frame_on_disk(_f)
+        if _fn:
+            out.append(_fn)
+    return out
+
+
+def _live_frame(name):
+    """اسم فريم صالح للاستخدام، أو None لو متقاعد."""
+    n = str(name or '').strip()
+    if not n:
+        return None
+    stem = n[:-4] if n.lower().endswith('.jpg') else n
+    return None if stem in _retired_stems() else n
+
+
 # بديل مؤسسي محايد لكل قسم — مفيش معالم سياحية ولا معابد، ومفيش «أي صورة في القسم» (main 19/12 18:13)
 SECTION_PHOTO = {
     'misr': ('parliament-of-egypt.jpg', 'giza-street.jpg', 'banha-nile.jpg'),
@@ -755,8 +828,16 @@ _USED_GENERIC = {}
 
 
 def _section_photos(it):
-    return SECTION_PHOTO.get(str(it.get('section') or ''),
-                             ('giza-street.jpg', 'parliament-of-egypt.jpg', 'street-market-egypt.jpg'))
+    _base = SECTION_PHOTO.get(str(it.get('section') or ''),
+                              ('giza-street.jpg', 'parliament-of-egypt.jpg', 'street-market-egypt.jpg'))
+    _live = tuple(_f for _f in _base if _live_frame(_f))
+    if _live:
+        return _live
+    _neutral = _section_neutral(it.get('section'))
+    if _neutral:
+        return tuple(_neutral)
+    return tuple(_f for _f in ('parliament-of-egypt.jpg', 'street-market-egypt.jpg', 'trading-screen.jpg')
+                 if _live_frame(_f)) or ('parliament-of-egypt.jpg',)
 
 
 def _section_photo(it):
@@ -802,8 +883,10 @@ _SWAP = {
 def _swap_default(name):
     n = name.lower()
     if any(k in n for k in ('azhar', 'alexandria', 'cairo', 'egypt', 'giza', 'nile', 'suez')):
-        return 'giza-street.jpg'
-    return 'belgrade-city.jpg'
+        return (_live_frame('giza-street.jpg') or _live_frame('parliament-of-egypt.jpg')
+                or _live_frame('street-market-egypt.jpg') or 'street-market-egypt.jpg')
+    return (_live_frame('belgrade-city.jpg') or _live_frame('us-flag.jpg')
+            or _live_frame('street-market-egypt.jpg') or 'street-market-egypt.jpg')
 
 
 def _clean_fallbacks(h):
@@ -811,13 +894,16 @@ def _clean_fallbacks(h):
     بتتبدل، وalt البديل يبقى «صورة تعبيرية» (main 19/12 18:13)."""
     _ok = set()
     for _v in SECTION_PHOTO.values():
-        _ok.update(_v)
+        for _f in _v:
+            if _live_frame(_f):
+                _ok.add(_f)
 
     def _rep(m):
         _n = m.group(1)
-        if _n in _ok:
+        if _n in _ok and _live_frame(_n):
             return m.group(0)
-        return '/assets/fallback/' + _SWAP.get(_n, _swap_default(_n))
+        _t = _live_frame(_SWAP.get(_n) or '') or _swap_default(_n)
+        return '/assets/fallback/' + _t
 
     h = re.sub(r'/assets/fallback/([^"\'\s>]+)', _rep, h)
     h = re.sub(r'(<img\b[^>]*?src="/assets/fallback/[^"]*"[^>]*?)alt="[^"]*"',
