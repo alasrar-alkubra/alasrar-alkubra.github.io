@@ -1,0 +1,25 @@
+{
+ "batch_id": "pq-2026-12-30-0744",
+ "created_at": "2026-12-30T08:04:37+00:00",
+ "filter": "floor 600 + stamp/logo/watermark (unchanged)",
+ "items": [
+  {
+   "n": 1,
+   "slug": "alawbra-tkhttm-2026-bshra-klthwmyat-fy-mahd-almwsyqa-alarbya-e30f",
+   "image_path": "pq-2026-12-30-0744/001.jpg",
+   "w": 800,
+   "h": 450,
+   "source_page": "https://www.cairo24.com/2556293",
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/200/0/800x450o/3.webp",
+   "source_host": "www.cairo24.com",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "b726ae9b895a4a6f2ad857f01624ff141850a472",
+   "from": "jsonld",
+   "alt": "القاهرة 24",
+   "match": "alt/title",
+   "dup_of": null
+  }
+ ],
+ "sheets": []
+}
