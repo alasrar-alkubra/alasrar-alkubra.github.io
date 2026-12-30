@@ -26,6 +26,30 @@ REDIRECT = ('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8
             % (TARGET, TARGET, TARGET))
 
 
+# (main 30/12 09:29 + 10:21) /match/ مش من قسم النتايج الحية: صفحة المباريات بتتبني من
+# content/fixtures.json اللي الديسك بيكتبه يوميًا. ربطها بـlive.json كان بيسقطها مع الفيد
+# القديم حتى والمواعيد طازة — البوابة كانت بتقيس مصدر غير اللي الصفحة بتعتمد عليه.
+MATCH_ON = False
+
+
+def fixtures_age_hours():
+    try:
+        with open(os.path.join(ROOT, 'content/fixtures.json'), encoding='utf-8') as f:
+            d = json.load(f)
+    except (OSError, ValueError):
+        return None
+    s = str(d.get('generated_at') or (d.get('coverage') or {}).get('from') or '')
+    if not s:
+        return None
+    try:
+        dt = datetime.datetime.fromisoformat(s.replace('Z', '+00:00'))
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=datetime.timezone(datetime.timedelta(hours=2)))
+    return (datetime.datetime.now(dt.tzinfo) - dt).total_seconds() / 3600.0
+
+
 def age_hours():
     with open(os.path.join(ROOT, 'content/live.json'), encoding='utf-8') as f:
         d = json.load(f)
@@ -48,9 +72,11 @@ def strip_links():
             p = os.path.join(base, fn)
             with open(p, encoding='utf-8') as f:
                 h = f.read()
-            if 'href="/live/"' not in h and 'href="/match/' not in h:
+            # MATCH_ON = صفحة المباريات بتفضل، فاللي بيتشال من اللينكات هو /live/ بس.
+            _alt = 'live' if MATCH_ON else 'live|match'
+            if not re.search(r'href="/(?:%s)/' % _alt, h):
                 continue
-            new = re.sub(r'<a [^>]*href="/(?:live|match)/[^"]*"[^>]*>[\s\S]*?</a>', '', h)
+            new = re.sub(r'<a [^>]*href="/(?:%s)/[^"]*"[^>]*>[\s\S]*?</a>' % _alt, '', h)
             if new != h:
                 with open(p, 'w', encoding='utf-8') as f:
                     f.write(new)
@@ -65,7 +91,7 @@ def strip_sitemap():
     with open(p, encoding='utf-8') as f:
         h = f.read()
     urls = re.findall(r'<url>[\s\S]*?</url>', h)
-    keep = [u for u in urls if '/live/' not in u and '/match/' not in u]
+    keep = [u for u in urls if '/live/' not in u and (MATCH_ON or '/match/' not in u)]
     dropped = len(urls) - len(keep)
     if dropped:
         h = re.sub(r'<url>[\s\S]*?</url>', '', h)
@@ -77,7 +103,8 @@ def strip_sitemap():
 
 def remove_dirs():
     gone = 0
-    for name in ('live', 'match'):
+    _names = ('live',) if MATCH_ON else ('live', 'match')
+    for name in _names:
         d = os.path.join(DIST, name)
         if not os.path.isdir(d):
             continue
@@ -89,7 +116,7 @@ def remove_dirs():
                         os.remove(os.path.join(base, fn))
                     os.rmdir(base)
                 gone += 1
-    for name in ('live', 'match'):
+    for name in _names:
         d = os.path.join(DIST, name)
         if os.path.isdir(d):
             os.makedirs(d, exist_ok=True)
@@ -99,18 +126,24 @@ def remove_dirs():
 
 
 def main():
+    global MATCH_ON
+    m = fixtures_age_hours()
+    MATCH_ON = m is not None and m <= LIMIT_H
+    _mtxt = ('ON · fixtures %.1fh old' % m) if MATCH_ON else \
+        ('OFF · fixtures %s' % ('unmeasured' if m is None else '%.1fh old' % m))
     a = age_hours()
     if a is None:
-        print('live: UNMEASURED - no readable updated in content/live.json', file=sys.stderr)
+        print('live: UNMEASURED - no readable updated in content/live.json · match: %s' % _mtxt,
+              file=sys.stderr)
         return 0
     if a <= LIMIT_H:
-        print('live: ON · feed %.1fh old (limit %dh)' % (a, LIMIT_H))
+        print('live: ON · feed %.1fh old (limit %dh) · match: %s' % (a, LIMIT_H, _mtxt))
         return 0
     gone = remove_dirs()
     nav = strip_links()
     sm = strip_sitemap()
-    print('live: OFF · feed %.1fh old (limit %dh) · %d page dir(s) removed · %d page(s) had the nav link · %d sitemap url(s) dropped · /live/ 301 → %s'
-          % (a, LIMIT_H, gone, nav, sm, TARGET))
+    print('live: OFF · feed %.1fh old (limit %dh) · %d page dir(s) removed · %d page(s) had the nav link · %d sitemap url(s) dropped · /live/ 301 → %s · match: %s'
+          % (a, LIMIT_H, gone, nav, sm, TARGET, _mtxt))
     return 0
 
 
