@@ -4,89 +4,6 @@ _redirects: 113 rule(s)
 ads: 0 campaign(s) checked
 section feeds: 16
 edition: skipped source-photos.json - no publish time
-sitemap: 1 news url(s) carried a build-time date and were re-dated from the page record
-sitemap: dropped 22 url(s) with no file
-sitemap: 3804 news pages on disk / 3646 in sitemap / 0 missing (49 added this build, 158 excluded)
-image gate: replaced 20 missing image paths
-photo guard: 244 page(s) got a generic photo, 868 caption(s) unified
-neutral credit: 1 page(s), 1 caption(s)
-card alt: 3940 page(s) fixed
-duplicate pass: 326 row(s), 4 merged, 11 near
-slug aliases: 87
-section redirects: 26
-Traceback (most recent call last):
-  File "/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/build.py", line 1125, in <module>
-    exec(compile(_src, '17-build.py', 'exec'))
-  File "17-build.py", line 9895, in <module>
-  File "17-build.py", line 9047, in main
-    print('edition report skipped: %r' % (_rex,), file=sys.stderr)
-     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "17-build.py", line 9047, in <genexpr>
-    print('edition report skipped: %r' % (_rex,), file=sys.stderr)
-                                         ^^^^^^^
-  File "17-build.py", line 8943, in _lmt
-    _ed_slugs = [str(e.get('slug') or '').strip() for e in _ed_rows
-         ^^^^^^^^^^^^
-  File "17-build.py", line 8937, in _lastmod
-    _edf_dt = _edf_dt.replace(tzinfo=D.TZ)
-^^^^^^^^
-AttributeError: 'str' object has no attribute 'tzinfo'
---- end of build log ---
-2026-12-30T08:01:31Z | run 52707049697 | event workflow_dispatch | sha a158ea23653072ed0cb75f407d2d99044a1ccbfe | log captured below
---- last 80 lines of the build log ---
-edit applied (append): ksr-kht-trd-llsrf-alshy-balaskndrya-wtkthyf-albhth-an-amal-m-f94a
-edit applied (append): bad-aamyn-mn-alhrwb-reysa-wzra-bnjladysh-tsl-ala-alhdwd-wst-08dd
-edit applied (append): anqlab-syara-amal-fy-traa-balbhyra-wasaba-nhw-ashryn-aamla-0e5e
-PAGE DROPPED alahly-yhzm-alrja-3-1-fy-alkwnfdralya-w-ytsdr-mjmwath (no archive record or empty body)
-PUBLISHED BUT GONE: 1: alahly-yhzm-alrja-3-1-fy-alkwnfdralya-w-ytsdr-mjmwath
-edit applied (append): zyada-almrtbat-2027-tfasyl-rfa-ajwr-alkhas-bzyada-1500-jnyh-23ab
-edit applied (append): altalym-alaaly-taln-fwz-aalm-msry-bjaeza-rjl-alaam-2026-fy-j-8899
-edit applied (append): altalym-alaaly-taln-fwz-aalm-msry-bjaeza-rjl-alaam-2026-fy-j-8899
-edit applied (append): zyada-almrtbat-2027-tfasyl-rfa-ajwr-alkhas-bzyada-1500-jnyh-23ab
-edit applied (append): aswan-azaa-shaby-lmnyr-aljmaa-25-dsembr
-edit applied (append): afttaH-marD-ma-qbl-allgha-llfnan-ahmd-mHy-Hmza-bqaa-afq
-edit applied (append): altmwyn-tkhfydat-600-mnfth-30-slaa-15-25-balmia-hatta-nhaya-rmdan-3d5a
-edit applied (append): fydyw-shaeaa-arz-almylad-tnthy-bmasaa-fy-nyjyrya-99a3
-edit applied (append): oman-antkhabat-bldya-balmscan-alalktrwny-26-dysmb-2026-h9f2
-edit applied (append): algham-bhrya-tashtl-alnar-fy-naqlty-nft-bmdyq-hrmz-26-dysmb-2026-e5f1
-edit applied (append): aljysh-alymny-14-sarwkha-hwthya-ala-taz-walhwthyon-yalnwn-b681
-edit applied (append): wsael-aalam-ymnya-gharat-sawdya-asthdft-alqsr-aljmhwry-wst-s-7f33
-edit applied (append): alswdan-yaln-athywbya-dwla-mtadya-wyttkhth-kl-alajraat-7236
-edit applied (append): gharat-asraeylya-mkthfa-ala-albqa-bad-aghtyal-qayd-hzb-allh-fd2d
-edit applied (append): mhkma-alqahra-aljdyda-tsdr-alywm-hkmha-fy-dawa-ataab-dd-mhmd-7304
-edit applied (append): tramb-yaln-drba-amyrkya-ala-mnshat-askrya-fy-hafana-0626
-edit applied (append): alswdan-ythm-athywbya-bdam-hjwm-hdwdy-b-alaf-mqatl-3b91
-edit applied (replace): asaba-rjal-amn-fy-byrwt-bsbb-qnbla-alqaha-ansar-hzb-allh-0592
-edit applied (append): wzyr-kharjya-msr-ysl-dmshq-bawl-zyara-mndh-sqwt-alasd-0855
-edit applied (append): ksr-kht-trd-llsrf-alshy-balaskndrya-wtkthyf-albhth-an-amal-m-f94a
-edit applied (append): bad-aamyn-mn-alhrwb-reysa-wzra-bnjladysh-tsl-ala-alhdwd-wst-08dd
-edit applied (append): anqlab-syara-amal-fy-traa-balbhyra-wasaba-nhw-ashryn-aamla-0e5e
-edit applied (append): zyada-almrtbat-2027-tfasyl-rfa-ajwr-alkhas-bzyada-1500-jnyh-23ab
-edit applied (append): altalym-alaaly-taln-fwz-aalm-msry-bjaeza-rjl-alaam-2026-fy-j-8899
-edit applied (append): altalym-alaaly-taln-fwz-aalm-msry-bjaeza-rjl-alaam-2026-fy-j-8899
-edit applied (append): zyada-almrtbat-2027-tfasyl-rfa-ajwr-alkhas-bzyada-1500-jnyh-23ab
-edit applied (append): aswan-azaa-shaby-lmnyr-aljmaa-25-dsembr
-edit applied (append): afttaH-marD-ma-qbl-allgha-llfnan-ahmd-mHy-Hmza-bqaa-afq
-edit applied (append): altmwyn-tkhfydat-600-mnfth-30-slaa-15-25-balmia-hatta-nhaya-rmdan-3d5a
-edit applied (append): fydyw-shaeaa-arz-almylad-tnthy-bmasaa-fy-nyjyrya-99a3
-edit applied (append): oman-antkhabat-bldya-balmscan-alalktrwny-26-dysmb-2026-h9f2
-edit applied (append): algham-bhrya-tashtl-alnar-fy-naqlty-nft-bmdyq-hrmz-26-dysmb-2026-e5f1
-edit applied (append): aljysh-alymny-14-sarwkha-hwthya-ala-taz-walhwthyon-yalnwn-b681
-edit applied (append): wsael-aalam-ymnya-gharat-sawdya-asthdft-alqsr-aljmhwry-wst-s-7f33
-edit applied (append): alswdan-yaln-athywbya-dwla-mtadya-wyttkhth-kl-alajraat-7236
-edit applied (append): gharat-asraeylya-mkthfa-ala-albqa-bad-aghtyal-qayd-hzb-allh-fd2d
-edit applied (append): mhkma-alqahra-aljdyda-tsdr-alywm-hkmha-fy-dawa-ataab-dd-mhmd-7304
-edit applied (append): tramb-yaln-drba-amyrkya-ala-mnshat-askrya-fy-hafana-0626
-edit applied (append): alswdan-ythm-athywbya-bdam-hjwm-hdwdy-b-alaf-mqatl-3b91
-edit applied (replace): asaba-rjal-amn-fy-byrwt-bsbb-qnbla-alqaha-ansar-hzb-allh-0592
-edit applied (append): wzyr-kharjya-msr-ysl-dmshq-bawl-zyara-mndh-sqwt-alasd-0855
-edit applied (append): ksr-kht-trd-llsrf-alshy-balaskndrya-wtkthyf-albhth-an-amal-m-f94a
-edit applied (append): bad-aamyn-mn-alhrwb-reysa-wzra-bnjladysh-tsl-ala-alhdwd-wst-08dd
-edit applied (append): anqlab-syara-amal-fy-traa-balbhyra-wasaba-nhw-ashryn-aamla-0e5e
-_redirects: 113 rule(s)
-ads: 0 campaign(s) checked
-section feeds: 16
-edition: skipped source-photos.json - no publish time
 sitemap: 0 news url(s) carried a build-time date and were re-dated from the page record
 sitemap: dropped 22 url(s) with no file
 sitemap: 3804 news pages on disk / 3646 in sitemap / 0 missing (49 added this build, 158 excluded)
@@ -178,6 +95,89 @@ photo guard: 243 page(s) got a generic photo, 869 caption(s) unified
 neutral credit: 1 page(s), 1 caption(s)
 card alt: 3940 page(s) fixed
 duplicate pass: 326 row(s), 4 merged, 14 near
+slug aliases: 87
+section redirects: 26
+Traceback (most recent call last):
+  File "/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/build.py", line 1125, in <module>
+    exec(compile(_src, '17-build.py', 'exec'))
+  File "17-build.py", line 9931, in <module>
+  File "17-build.py", line 9055, in main
+    print('edition report skipped: %r' % (_rex,), file=sys.stderr)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "17-build.py", line 9055, in <genexpr>
+    print('edition report skipped: %r' % (_rex,), file=sys.stderr)
+                                         ^^^^^^^
+  File "17-build.py", line 8951, in _lmt
+    _ed_slugs = [str(e.get('slug') or '').strip() for e in _ed_rows
+         ^^^^^^^^^^^^
+  File "17-build.py", line 8945, in _lastmod
+    _edf_dt = _edf_dt.replace(tzinfo=D.TZ)
+^^^^^^^^
+AttributeError: 'str' object has no attribute 'tzinfo'
+--- end of build log ---
+2026-12-30T08:11:37Z | run 52708675784 | event workflow_dispatch | sha d54baa7130f8cf688ae958f65db12906392b99b8 | log captured below
+--- last 80 lines of the build log ---
+edit applied (append): ksr-kht-trd-llsrf-alshy-balaskndrya-wtkthyf-albhth-an-amal-m-f94a
+edit applied (append): bad-aamyn-mn-alhrwb-reysa-wzra-bnjladysh-tsl-ala-alhdwd-wst-08dd
+edit applied (append): anqlab-syara-amal-fy-traa-balbhyra-wasaba-nhw-ashryn-aamla-0e5e
+PAGE DROPPED alahly-yhzm-alrja-3-1-fy-alkwnfdralya-w-ytsdr-mjmwath (no archive record or empty body)
+PUBLISHED BUT GONE: 1: alahly-yhzm-alrja-3-1-fy-alkwnfdralya-w-ytsdr-mjmwath
+edit applied (append): zyada-almrtbat-2027-tfasyl-rfa-ajwr-alkhas-bzyada-1500-jnyh-23ab
+edit applied (append): altalym-alaaly-taln-fwz-aalm-msry-bjaeza-rjl-alaam-2026-fy-j-8899
+edit applied (append): altalym-alaaly-taln-fwz-aalm-msry-bjaeza-rjl-alaam-2026-fy-j-8899
+edit applied (append): zyada-almrtbat-2027-tfasyl-rfa-ajwr-alkhas-bzyada-1500-jnyh-23ab
+edit applied (append): aswan-azaa-shaby-lmnyr-aljmaa-25-dsembr
+edit applied (append): afttaH-marD-ma-qbl-allgha-llfnan-ahmd-mHy-Hmza-bqaa-afq
+edit applied (append): altmwyn-tkhfydat-600-mnfth-30-slaa-15-25-balmia-hatta-nhaya-rmdan-3d5a
+edit applied (append): fydyw-shaeaa-arz-almylad-tnthy-bmasaa-fy-nyjyrya-99a3
+edit applied (append): oman-antkhabat-bldya-balmscan-alalktrwny-26-dysmb-2026-h9f2
+edit applied (append): algham-bhrya-tashtl-alnar-fy-naqlty-nft-bmdyq-hrmz-26-dysmb-2026-e5f1
+edit applied (append): aljysh-alymny-14-sarwkha-hwthya-ala-taz-walhwthyon-yalnwn-b681
+edit applied (append): wsael-aalam-ymnya-gharat-sawdya-asthdft-alqsr-aljmhwry-wst-s-7f33
+edit applied (append): alswdan-yaln-athywbya-dwla-mtadya-wyttkhth-kl-alajraat-7236
+edit applied (append): gharat-asraeylya-mkthfa-ala-albqa-bad-aghtyal-qayd-hzb-allh-fd2d
+edit applied (append): mhkma-alqahra-aljdyda-tsdr-alywm-hkmha-fy-dawa-ataab-dd-mhmd-7304
+edit applied (append): tramb-yaln-drba-amyrkya-ala-mnshat-askrya-fy-hafana-0626
+edit applied (append): alswdan-ythm-athywbya-bdam-hjwm-hdwdy-b-alaf-mqatl-3b91
+edit applied (replace): asaba-rjal-amn-fy-byrwt-bsbb-qnbla-alqaha-ansar-hzb-allh-0592
+edit applied (append): wzyr-kharjya-msr-ysl-dmshq-bawl-zyara-mndh-sqwt-alasd-0855
+edit applied (append): ksr-kht-trd-llsrf-alshy-balaskndrya-wtkthyf-albhth-an-amal-m-f94a
+edit applied (append): bad-aamyn-mn-alhrwb-reysa-wzra-bnjladysh-tsl-ala-alhdwd-wst-08dd
+edit applied (append): anqlab-syara-amal-fy-traa-balbhyra-wasaba-nhw-ashryn-aamla-0e5e
+edit applied (append): zyada-almrtbat-2027-tfasyl-rfa-ajwr-alkhas-bzyada-1500-jnyh-23ab
+edit applied (append): altalym-alaaly-taln-fwz-aalm-msry-bjaeza-rjl-alaam-2026-fy-j-8899
+edit applied (append): altalym-alaaly-taln-fwz-aalm-msry-bjaeza-rjl-alaam-2026-fy-j-8899
+edit applied (append): zyada-almrtbat-2027-tfasyl-rfa-ajwr-alkhas-bzyada-1500-jnyh-23ab
+edit applied (append): aswan-azaa-shaby-lmnyr-aljmaa-25-dsembr
+edit applied (append): afttaH-marD-ma-qbl-allgha-llfnan-ahmd-mHy-Hmza-bqaa-afq
+edit applied (append): altmwyn-tkhfydat-600-mnfth-30-slaa-15-25-balmia-hatta-nhaya-rmdan-3d5a
+edit applied (append): fydyw-shaeaa-arz-almylad-tnthy-bmasaa-fy-nyjyrya-99a3
+edit applied (append): oman-antkhabat-bldya-balmscan-alalktrwny-26-dysmb-2026-h9f2
+edit applied (append): algham-bhrya-tashtl-alnar-fy-naqlty-nft-bmdyq-hrmz-26-dysmb-2026-e5f1
+edit applied (append): aljysh-alymny-14-sarwkha-hwthya-ala-taz-walhwthyon-yalnwn-b681
+edit applied (append): wsael-aalam-ymnya-gharat-sawdya-asthdft-alqsr-aljmhwry-wst-s-7f33
+edit applied (append): alswdan-yaln-athywbya-dwla-mtadya-wyttkhth-kl-alajraat-7236
+edit applied (append): gharat-asraeylya-mkthfa-ala-albqa-bad-aghtyal-qayd-hzb-allh-fd2d
+edit applied (append): mhkma-alqahra-aljdyda-tsdr-alywm-hkmha-fy-dawa-ataab-dd-mhmd-7304
+edit applied (append): tramb-yaln-drba-amyrkya-ala-mnshat-askrya-fy-hafana-0626
+edit applied (append): alswdan-ythm-athywbya-bdam-hjwm-hdwdy-b-alaf-mqatl-3b91
+edit applied (replace): asaba-rjal-amn-fy-byrwt-bsbb-qnbla-alqaha-ansar-hzb-allh-0592
+edit applied (append): wzyr-kharjya-msr-ysl-dmshq-bawl-zyara-mndh-sqwt-alasd-0855
+edit applied (append): ksr-kht-trd-llsrf-alshy-balaskndrya-wtkthyf-albhth-an-amal-m-f94a
+edit applied (append): bad-aamyn-mn-alhrwb-reysa-wzra-bnjladysh-tsl-ala-alhdwd-wst-08dd
+edit applied (append): anqlab-syara-amal-fy-traa-balbhyra-wasaba-nhw-ashryn-aamla-0e5e
+_redirects: 113 rule(s)
+ads: 0 campaign(s) checked
+section feeds: 16
+edition: skipped source-photos.json - no publish time
+sitemap: 0 news url(s) carried a build-time date and were re-dated from the page record
+sitemap: dropped 22 url(s) with no file
+sitemap: 3805 news pages on disk / 3647 in sitemap / 0 missing (49 added this build, 158 excluded)
+image gate: replaced 20 missing image paths
+photo guard: 244 page(s) got a generic photo, 867 caption(s) unified
+neutral credit: 1 page(s), 1 caption(s)
+card alt: 3941 page(s) fixed
+duplicate pass: 327 row(s), 4 merged, 14 near
 slug aliases: 87
 section redirects: 26
 Traceback (most recent call last):
