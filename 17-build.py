@@ -188,7 +188,10 @@ FEEDS = [
     ('https://www.aa.com.tr/ar/rss/default?cat=guncel', 'الأناضول عربي'),
     ('https://www.almasryalyoum.com/rss/rssfeed', 'المصري اليوم'),
     ('https://aawsat.com/feed', 'الشرق الأوسط'),
-    (GN % 'alaraby.co.uk', 'العربي الجديد'),
+    # (main 30/12 20:26) العربي الجديد عنده فيد عام — قاعدة 16/12: فيد الناشر قبل بحث
+    # جوجل. لينكات فيدهم على aajae.co وصفحاتهم بترجع 403، فالخبر بيوصل والجسم لأ —
+    # واللي ملهوش جسم مايتنشرش.
+    ('https://www.alaraby.co.uk/rss', 'العربي الجديد'),
     ('https://www.almodon.com/rss', 'المدن'),
     ('https://www.noonpost.com/rss', 'نون بوست'),
     ('https://www.independentarabia.com/rss.xml', 'اندبندنت عربية'),
