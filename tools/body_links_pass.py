@@ -6,7 +6,9 @@
 لـ<a href> حقيقي، والنص الظاهر = عنوان الصفحة المستهدفة لو اتلاقى، وإلا المسار زي ما هو.
 
 القواعد:
-- بس المسارات الداخلية اللي بتبدأ بـ/news/ أو /section/. مفيش دومين خارجي.
+- بس المسارات الداخلية اللي بتبدأ بـ/news/ أو /section/، وكمان الـURL الكامل
+  بالدومين بتاعنا (github.io أو pages.dev) — الرابط الظاهر في المتن بيبان وحش
+  للقارئ (main 30/12 13:06). أي دومين تاني بيفضل نص زي ما هو.
 - لو الهدف مش موجود على الديسك (أو صفحة تحويل) مفيش لينك: لينك بيوصل ٤٠٤ أسوأ من نص.
 - idempotent: النص اللي جوّه <a> مش بيتلمس، فتشغيلها مرتين مش بيكرر.
 - السطر بيطبع دايمًا: `body internal links: N turned into links, M skipped (not found)`.
@@ -19,7 +21,14 @@ ROOT = sys.argv[1] if len(sys.argv) > 1 else 'docs'
 NOTES = 'content/build-notes.txt'
 
 # توكن مسار داخلي: /news/<slug>/ أو /section/<name>/ — حروف لاتينية وأرقام وشرطات.
-PATH_RE = re.compile(r'(?<![\w/.\-])(/(?:news|section)/[A-Za-z0-9][A-Za-z0-9\-]*/)')
+PATH_RE = re.compile(
+    r'(?<![\w/.\-])'
+    # الرابط الكامل بالدومين بتاعنا (main 30/12 13:06) — أي دومين تاني بيفضل نص.
+    r'(?:https?://(?:alasrar-alkubra\.github\.io|alasrar-alkubra\.pages\.dev))?'
+    r'(/(?:news|section)/[A-Za-z0-9][A-Za-z0-9\-]*/)'
+    # لاحقة الرابط (utm وغيره) بتتشال مع الاستبدال: النص الظاهر عنوان الصفحة.
+    r'(?:\?[^\s<>"\u0600-\u06FF]*)?')
+
 PBODY_RE = re.compile(r'(<div class="pbody">)(.*?)(</div>)', re.S)
 TAG_RE = re.compile(r'<[^>]+>')
 
