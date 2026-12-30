@@ -1,0 +1,42 @@
+{
+ "batch_id": "pq-2026-12-30-0136",
+ "created_at": "2026-12-30T01:56:41+00:00",
+ "filter": "floor 600 + stamp/logo/watermark (unchanged)",
+ "items": [
+  {
+   "n": 1,
+   "slug": "anqlab-syara-mhmla-balswlar-ala-altryq-alaqlymy-balqlywbya-d-52a8",
+   "image_path": "pq-2026-12-30-0136/001.jpg",
+   "w": 1200,
+   "h": 675,
+   "source_page": "https://www.masrawy.com/news/news_regions/details/2026/12/30/3101313/%D8%B9%D9%88%D8%AF%D8%A9-%D8%A7%D9%84%D8%AD%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1%D9%8A%D8%A9-%D9%84%D8%B7%D8%A8%D9%8A%D8%B9%D8%AA%D9%87%D8%A7-%D8%A8%D8%B9%D8%AF-%D8%B1%D9%81%D8%B9-%D8%A2%D8%AB%D8%A7%D8%B1-%D8%A7%D9%86%D9%82%D9%84%D8%A7%D8%A8-%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9-%D9%85%D8%AD%D9%85%D9%84%D8%A9-%D8%A8%D8%A7%D9%84%D8%B3%D9%88%D9%84%D8%A7%D8%B1-%D8%A8%D8%A7%D9%84%D8%B7%D8%B1%D9%8A%D9%82-%D8%A7%D9%84%D8%A5%D9%82%D9%84%D9%8A%D9%85%D9%8A-%D8%B5%D9%88%D8%B1",
+   "candidate_url": "https://media.gemini.media/img/large/2026/12/30/2026_12_30_2_2_41_91.webp",
+   "source_host": "www.masrawy.com",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "78eb0ea2f4d571760d19fef4f9b0c09d04316d81",
+   "from": "srcset",
+   "alt": "انقلاب سيارة محملة بالسولار",
+   "match": "caption",
+   "dup_of": null
+  },
+  {
+   "n": 2,
+   "slug": "alahly-ybhth-an-mdafa-fy-alantqalat-alshtwya-lzyada-khyarat-0c9c",
+   "image_path": "pq-2026-12-30-0136/002.jpg",
+   "w": 600,
+   "h": 338,
+   "source_page": "https://www.elbalad.news/7235912",
+   "candidate_url": "https://media.elbalad.news/2026/12/large/740131576713620261229090725725.jpg",
+   "source_host": "www.elbalad.news",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "f5a8ab126a84cc8a89dc176b39e361ebbcfa68ae",
+   "from": "img",
+   "alt": "أحمد عبد الباسط يكشف حقيقة مفاوضات الأهلي مع حمدي موسى مدافع مسار",
+   "match": "caption",
+   "dup_of": null
+  }
+ ],
+ "sheets": []
+}
