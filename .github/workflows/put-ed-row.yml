@@ -1,0 +1,40 @@
+name: put-ed-row
+# (main 30/12 18:30) الكتابة الحتمية لصف إصدار: من غير صفحة رفع، ومن غير أي
+# احتمال لكوميت بصفر ملفات. الـAPI بيمشي بشرط sha: بيقرا الملف، بياخد الـsha،
+# بيكتب بيه — ولو الملف اتغيّر في نفس اللحظة بيرفض (409) فبنقرا تاني ونكتب.
+#
+# مش بيشتغل على push، ومش بيلمس أي حاجة في البناء. اللي بيشغّله بيدّي:
+#   path: مسار الهدف جوّه content/ed/ (وبس)
+#   row:  الصف JSON نفسه
+on:
+  workflow_dispatch:
+    inputs:
+      path:
+        description: 'مسار الهدف جوّه content/ed/ (مثال: content/ed/ed-20261230-1830-x.json)'
+        required: true
+        type: string
+      row:
+        description: 'الصف JSON نفسه (نص كامل: {"generated_at": "...", "entries": [...]})'
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: put-ed-row
+  cancel-in-progress: false
+jobs:
+  put:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Write the row with a sha precondition (never an empty commit)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ROW_PATH: ${{ inputs.path }}
+          ROW_JSON: ${{ inputs.row }}
+        run: python3 tools/put_ed_row.py
