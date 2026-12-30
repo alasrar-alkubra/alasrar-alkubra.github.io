@@ -1,6 +1,6 @@
 {
- "version": 25,
- "generated": "2026-12-29",
+ "version": 26,
+ "generated": "2026-12-30",
  "note": "الملف المرجعي الوحيد للفريمات. الموزّع يقرا منه بس. المشالين في frames-retired.json باسبابهم.",
  "rules": [
   "مفيش وش إنسان حقيقي باين",
@@ -3266,19 +3266,6 @@
    {
     "frame": "neutral-world-wind-farm-field",
     "file": "neutral-world-wind-farm-field.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": null,
-    "licence": "Pexels License",
-    "author": null,
-    "source_file": null,
-    "constraint": null
-   },
-   {
-    "frame": "neutral-world-wind-farm-hills",
-    "file": "neutral-world-wind-farm-hills.jpg",
     "w": 1200,
     "h": 675,
     "country": null,

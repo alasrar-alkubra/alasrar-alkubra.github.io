@@ -1,6 +1,6 @@
 {
  "note": "قايمة استبعاد من ديسك الصور (main 19/12 20:40): السلَغات دي ميتجلبش لها صورة، ولو عندها صورة تتشال. 22/12 07:26: القايمة للحكم التحريري بس — «الملف مش موجود» بقى شغل فحص البناء الآلي، فاتشال الاستبعاد اللي سببه ٤٠٤.",
- "generated": "2026-12-29",
+ "generated": "2026-12-30",
  "reject": [
   {
    "slug": "alsytra-ala-hryq-fy-mkhbz-baswan-1c2a",
@@ -87,6 +87,38 @@
   {
    "slug": "thlyl-dm-jdyd-ykshf-srtan-althdy-almbkr-wytnba-bahtmalat-ala-9f8f",
    "reason": "صورة عليها علامة REUTERS منسوبة لسكاي نيوز عربية — الملف اتحذف من assets/news"
+  },
+  {
+   "slug": "dbt-saeq-mykrwbas-balaqsr-lthsylh-ajra-zaeda-wtghyyr-kht-als-35c5",
+   "reason": "سكرين شوت بوست فيسبوك — مش صورة خبر (ديسك الصور 30/12)"
+  },
+  {
+   "slug": "alamyn-alaam-llathar-batn-alard-almsrya-lm-ykshf-kl-asrarh-b-d649",
+   "reason": "سكرين شوت من قناة الحياة (لوجو + «مباشر HD») — مش صورة خبر (ديسك الصور 30/12)"
+  },
+  {
+   "slug": "mlyar-jnyh-hwafz-ala-snwat-alhkwma-ttlq-brnamja-lttwyr-alama-d70f",
+   "reason": "لوجو وزارة الصناعة — مش صورة أصلًا (ديسك الصور 30/12)"
+  },
+  {
+   "slug": "dbt-saeq-rba-nql-sdm-mzaraa-ala-dabth-fy-aldqhlya-5aea",
+   "reason": "سكرين شوت من مشغّل فيديو (زرار تشغيل) — مش صورة خبر (ديسك الصور 30/12)"
+  },
+  {
+   "slug": "wfaa-mham-mn-alfywm-athna-ada-amlh-bmhkma-bny-swyf-4be3",
+   "reason": "كارت عزاء بنص ديني على الصورة — مش صورة خبر (ديسك الصور 30/12)"
+  },
+  {
+   "slug": "alahly-ytwj-blqb-dwry-mrtbt-sydat-altaera-balfwz-ala-alzmalk-6dda",
+   "reason": "ووترمارك 24.ae محروق في الصورة (ديسك الصور 30/12)"
+  },
+  {
+   "slug": "zd-yhzm-smwha-bhdf-qatl-wtaadl-slby-byn-mwdrn-sbwrt-walmsry-fd13",
+   "reason": "كومبوزيت لاعبين أجانب (سبونسور) على مباراة مصرية (ديسك الصور 30/12)"
+  },
+  {
+   "slug": "ahala-awraq-mthm-bqtl-njl-amh-fy-almnwfya-ala-almfty-c962",
+   "reason": "كومبوزيت فيه وش متهم واضح على خبر قتل (ديسك الصور 30/12)"
   }
  ],
  "needs_check": [
