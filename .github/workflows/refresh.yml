@@ -83,6 +83,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+          # (main 30/12 19:56) حارس الكوميت الفاضي محتاج الأب عشان يعدّ ملفات
+          # HEAD؛ في بناء 19:46 الفتش جوّه الأداة فشل فالسطر طلع «not measured».
+          fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
