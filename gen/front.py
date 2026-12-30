@@ -590,7 +590,12 @@ def build(now):
                 _pool_slugs.add(i['slug'])
     pool.sort(key=lambda x: x['dt'], reverse=True)
     # main 26/12 04:57: «أحدث الأخبار» من آخر ٢٤ ساعة بس
-    latest = _fresh(pool, now)[:4]
+    # (main 30/12 20:00) أول ٤ كروت على الرئيسية: اللي عنده صورة مصدر الأول، والفريم
+    # مسموح ليهم زي باقي الكروت — مش شرط دخول. الترتيب جوه كل مجموعة زي ما هو.
+    _fresh_pool = _fresh(pool, now)
+    _fresh_pool = ([i for i in _fresh_pool if _own_photo(i)]
+                   + [i for i in _fresh_pool if not _own_photo(i)])
+    latest = _fresh_pool[:4]
     if latest:
         seen |= {i['slug'] for i in latest}
         out.append('<section class="f2-latest"><div class="f2-sec-h"><h2>أحدث الأخبار</h2>'
