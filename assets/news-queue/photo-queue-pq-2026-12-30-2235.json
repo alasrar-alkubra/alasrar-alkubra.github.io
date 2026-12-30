@@ -1,0 +1,25 @@
+{
+ "batch_id": "pq-2026-12-30-2235",
+ "created_at": "2026-12-30T22:55:42+00:00",
+ "filter": "floor 600 + stamp/logo/watermark (unchanged)",
+ "items": [
+  {
+   "n": 1,
+   "slug": "chatgpt-ytyh-tjrba-ttbyqat-ayfwn-dwn-mac-aw-xcode-3a3f",
+   "image_path": "pq-2026-12-30-2235/001.jpg",
+   "w": 600,
+   "h": 338,
+   "source_page": "https://www.elbalad.news/7238053",
+   "candidate_url": "https://media.elbalad.news/2026/12/large/7311535884578202612300355205520.jpg",
+   "source_host": "www.elbalad.news",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "cdd78f0c655953074e4c3698da5b2532be597e68",
+   "from": "img",
+   "alt": "هل يتوقف واتساب على هواتف آيفون وأندرويد مع بداية 2027؟.. إليك الحقيقة كاملة",
+   "match": "alt/title",
+   "dup_of": null
+  }
+ ],
+ "sheets": []
+}
