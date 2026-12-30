@@ -8443,6 +8443,13 @@ def main():
             _sec_newest[_sx] = _dx
     urls = [('/', _newest_all, 'hourly', '1.0'), ('/urgent/', _newest_all, 'hourly', '0.9')]
     urls += [('/live/', _newest_all, 'hourly', '0.7')]
+    # (main 30/12 09:47) صفحة المباريات بتتولّد كل بناء من content/fixtures.json وبتتحدّث
+    # يوميًا — بتتضاف للسايت ماب، وآخر تعديل ليها تاريخ الملف نفسه مش وقت البناء.
+    try:
+        _fxg = json.load(open(os.path.join(ROOT, 'content/fixtures.json'), encoding='utf-8')).get('generated_at')
+    except Exception:
+        _fxg = None
+    urls += [('/match/', _fxg or _newest_all, 'daily', '0.8')]
     try:
         import json as _j
         _lv = _j.load(open(os.path.join(ROOT, 'content/live.json'), encoding='utf-8'))
