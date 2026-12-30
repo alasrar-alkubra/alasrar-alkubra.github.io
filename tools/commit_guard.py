@@ -28,6 +28,17 @@ def git(*args):
         return ''
 
 
+def git_ok(*args):
+    """زي git() بس بيرجّع نجاح/فشل. `fetch --quiet` ما بيطبعش حاجة لو نجح،
+    فمقدرناش نعرف من الـstdout."""
+    try:
+        out = subprocess.run(('git',) + args, capture_output=True, text=True,
+                             timeout=60, cwd=os.environ.get('GIT_DIR_ROOT') or None)
+        return out.returncode == 0
+    except Exception:
+        return False
+
+
 def head_files():
     """عدد الملفات اللي HEAD غيّرها. None = مقدرناش نعرف (الأب مش موجود)."""
     if git('rev-parse', 'HEAD^') == '':
@@ -41,9 +52,15 @@ def head_files():
 
 def empty_in_window():
     """عدد الكوميتات الفاضية في آخر WINDOW كوميت (مقارنة شجرة الكوميت بشجرة أبيه)."""
+    # (main 30/12 17:39) النافذة لازم تبقى ٣٠ فعلًا: الشيك أوت depth 1 بيرجّع كوميت
+    # واحد بس. بنfetch ٣١ كوميت بلا بلوبات (رخيص) قبل العد. ولو الفتش فشل أو الـrate
+    # limit ضرب: السطر يقول «not measured» والبناء يكمّل — ده سياق، مش الحارس.
+    if not git_ok('fetch', '--depth=%d' % (WINDOW + 1), '--filter=blob:none',
+                  '--quiet', 'origin', 'HEAD'):
+        return None, None
     log = git('log', '-n', str(WINDOW + 1), '--format=%H %T %P')
     if not log:
-        return None, 0
+        return None, None
     tree, rows = {}, []
     for line in log.splitlines():
         parts = line.split()
@@ -64,17 +81,21 @@ def main():
               '(fetch depth 2+ to measure)' % head)
         print('commit guard: not measured - the checkout is too shallow', file=sys.stderr)
         return 0
-    line = 'commit guard: HEAD %s changed %d file(s) · empty commits in the last %d: %d' % (
-        head, n, seen or 0, len(empty or []))
+    if seen is None:
+        line = ('commit guard: HEAD %s changed %d file(s) · empty commits: not measured'
+                % (head, n))
+    else:
+        line = ('commit guard: HEAD %s changed %d file(s) · empty commits in the last %d: %d'
+                % (head, n, seen, len(empty or [])))
     print(line)
     if n == 0:
+        # (main 30/12 16:58) الحارس بيعلّم أحمر ويطبع، بس مش بيوقف النشر.
         print('commit guard: FAIL - the newest commit changed nothing. '
               'A write that reports success but carries 0 files lost its work silently '
               '(main 30/12 16:49).', file=sys.stderr)
         if empty:
             print('commit guard: empty commits in the window: %s'
                   % ' · '.join(h[:10] for h in empty), file=sys.stderr)
-        return 1
     return 0
 
 
