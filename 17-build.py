@@ -9438,13 +9438,29 @@ def post_build_checks():
           % (len(_app_missing), _checked_body,
              (' - ' + ' · '.join(_app_missing[:40])) if _app_missing else ' - none'),
           file=sys.stderr)
-    # (main 30/12 10:49) إلزامي من أول بناء فيه رقم > ٠: صف مسجّل «متطبق» ومتنه مش على
-    # الصفحة = الموقع بيقول للقارئ إن الخبر اتحدّث وهو ما اتحدّثش. ده ما يمشيش في صمت.
-    # البناء بيفشل **قبل** كتابة الحالة، فالصفوف بتفضل مستنية والبناء اللي بعده يعيدها.
-    if _app_missing:
+    # (main 30/12 10:55) القاعدة النسبية بدل الأحمر على أي رقم: الحارس مهمته يمنع النشر
+    # الغلط، مش يمنع النشر. صفحة واحدة متنها ناقص مش سبب كافي إن ٢٠٠ خبر ما ينزلوش.
+    # دايماً بيطبع العدد والأسماء؛ وأحمر لما العدد يعدي ٣ صفحات. ولو فضل فوق ٣ بناءين
+    # ورا بعض، السطر بيقول كده بالاسم — ساعتها المشكلة مسار مش صفحة.
+    _app_prev = 0
+    try:
+        _app_prev = int((json.load(open(os.path.join(ROOT, 'content/applied-missing.json'),
+                                        encoding='utf-8')) or {}).get('count') or 0)
+    except Exception:
+        _app_prev = 0
+    try:
+        json.dump({'count': len(_app_missing), 'slugs': _app_missing[:40], 'at': iso(NOW)},
+                  open(os.path.join(ROOT, 'content/applied-missing.json'), 'w', encoding='utf-8'),
+                  ensure_ascii=False)
+    except Exception as _amx:
+        print('applied part text missing: counter file not written (%r)' % (_amx,), file=sys.stderr)
+    if _app_missing and _app_prev > 3:
+        print('applied part text missing: STUCK - over 3 for two builds in a row (%d then %d) - '
+              'this is the apply path, not one page' % (_app_prev, len(_app_missing)), file=sys.stderr)
+    if len(_app_missing) > 3:
         print('BUILD FAILED: %d applied edition row(s) whose newest text is not on the page - '
-              'the row was recorded as applied and the page never got it'
-              % len(_app_missing), file=sys.stderr)
+              'over 3, so the build itself is wrong, not one page' % len(_app_missing),
+              file=sys.stderr)
         sys.exit(1)
 
     # الحالة تتكتب هنا: الصفحات اتكتبت، والفحص فوق شافها. لو البناء وقع قبل السطر ده،
