@@ -1,7 +1,19 @@
 {
- "generated": "2026-12-29",
- "count": 50,
+ "generated": "2026-12-30",
+ "count": 73,
  "retired": [
+  {
+   "frame": "neutral-arab-baghdad-courtyard",
+   "reason": "مكان متعرّف عليه وقع على أخبار مش عراقية (اليمن/لبنان/الإمارات). قيد البلد في v28 مش مطبّق في البناء بعد — يرجع لما country يشتغل (main 30/12 14:07)",
+   "country": "Iraq",
+   "w": 1200
+  },
+  {
+   "frame": "neutral-world-tbilisi-city-panorama",
+   "reason": "مكان متعرّف عليه وقع على أخبار مش جورجية (كوريا/إيران/نيجيريا). قيد البلد في v28 مش مطبّق في البناء بعد — يرجع لما country يشتغل (main 30/12 14:07)",
+   "country": "Georgia",
+   "w": 1200
+  },
   {
    "frame": "airport-apron",
    "reason": "نسخة قديمة مكررة من فريم المطار",
