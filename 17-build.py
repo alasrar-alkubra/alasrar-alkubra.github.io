@@ -9342,14 +9342,23 @@ def post_build_checks():
             else:
                 _bt = str(_b or '')
             _bt = re.sub(r'\s+', ' ', _bt)
+            # (main 30/12 10:49) البصمة من أول المتن بتعدي على متن مقطوع: أول فقرة في
+            # التحديث بتتكرر في المتن القديم، فالصفحة «بتطابق» وآخر فقرتين ضايعين.
+            # البصمة بقت من آخر فقرة (الجديد نفسه) + أول فقرة، والفحص بيطلب **كل**
+            # الشرايح مش واحدة منهم.
+            _paras0 = [_bt] if not isinstance(_b, list) else [str(x) for x in _b if str(x).strip()]
+            _paras0 = [re.sub(r'\s+', ' ', str(x)).strip() for x in _paras0 if str(x).strip()]
             _fps = []
-            for _cand in re.findall(r'[^\d٠-٩]{40,}', _bt):
-                _cand = _cand.strip()
-                if len(_cand) >= 40:
-                    _fps.append(_cand[:40])
+            if _paras0:
+                _tail = _paras0[-1]
+                for _cand in re.findall(r'[^\d٠-٩]{40,}', _tail):
+                    _fps.append(_cand.strip()[-40:])
+                    break
+            for _cand in re.findall(r'[^\d٠-٩]{40,}', ' '.join(_paras0[:2]) or _bt):
+                _fps.append(_cand.strip()[:40])
                 if len(_fps) >= 3:
                     break
-            _fp = '|'.join(_fps)
+            _fp = '|'.join([x for x in _fps if x])
             _okey = str(r.get('authored_at') or u)
             if s not in _uval or _iso_later(_okey, _uval[s][0]):
                 _uval[s] = (_okey, os.path.basename(f), _fp)
@@ -9369,9 +9378,12 @@ def post_build_checks():
         # الفحص الحقيقي (main 27/12 08:40): نص الصف الأحدث موجود في الصفحة المبنية؟
         if _fp:
             _htxt = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', _h))
-            _hits = [x for x in _fp.split('|') if x and x in _htxt]
-            if not _hits:
-                _bad_body.append((s, fn, _fp.split('|')[0]))
+            _want_sl = [x for x in _fp.split('|') if x]
+            _hits = [x for x in _want_sl if x in _htxt]
+            # (main 30/12 10:49) كل شرائح البصمة لازم تكون موجودة: وجود أول فقرة مش دليل
+            # على إن التحديث نزل — آخر فقرة هي اللي بتحمل الجديد.
+            if _want_sl and len(_hits) < len(_want_sl):
+                _bad_body.append((s, fn, ' · '.join([x for x in _want_sl if x not in _htxt])[:80]))
         _m = re.search(r'"dateModified"\s*:\s*"([^"]+)"', _h)
         if not _m:
             _bad_upd.append((s, fn, u, 'no dateModified'))
@@ -9426,6 +9438,14 @@ def post_build_checks():
           % (len(_app_missing), _checked_body,
              (' - ' + ' · '.join(_app_missing[:40])) if _app_missing else ' - none'),
           file=sys.stderr)
+    # (main 30/12 10:49) إلزامي من أول بناء فيه رقم > ٠: صف مسجّل «متطبق» ومتنه مش على
+    # الصفحة = الموقع بيقول للقارئ إن الخبر اتحدّث وهو ما اتحدّثش. ده ما يمشيش في صمت.
+    # البناء بيفشل **قبل** كتابة الحالة، فالصفوف بتفضل مستنية والبناء اللي بعده يعيدها.
+    if _app_missing:
+        print('BUILD FAILED: %d applied edition row(s) whose newest text is not on the page - '
+              'the row was recorded as applied and the page never got it'
+              % len(_app_missing), file=sys.stderr)
+        sys.exit(1)
 
     # الحالة تتكتب هنا: الصفحات اتكتبت، والفحص فوق شافها. لو البناء وقع قبل السطر ده،
     # الحالة تفضل زي ما هي والبناء اللي بعده يعيد نفس الصفوف بدل ما يعديها.
