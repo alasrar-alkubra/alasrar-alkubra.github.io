@@ -5565,7 +5565,9 @@ def _pub_mod(it):
     _pub = _src or _row_g or first_seen_cached(it['slug']) or _edition_published(it['slug'])
     # updated_at من صف المحرر هو وقت التعديل الموثّق (main 26/12 14:55): يسبق
     # modified.json، وما بيتخترعش وقت لو الحقل غايب.
-    _mod = str(it.get('updated_at') or '').strip() or _modified_at(it['slug'])
+    # (main 30/12 11:29) ختم الجزء (`updated_at`) ما بقاش مصدر للتاريخ المنشور: بيقول
+    # امتى الملف اتكتب، مش امتى الصفحة اتغيّرت. المصدر الوحيد سجل التعديل بالبصمة.
+    _mod = _modified_at(it['slug'])
     if _mod and not _pub:
         return _pub, _mod
     if _mod:
@@ -5596,8 +5598,10 @@ def note_modified(rows):
         _seen += 1
         # الصورة مش جزء من نص المقال: خطوة توزيع الصور بتغيّر صورة آلاف الكروت في بناء
         # واحد، فكانت بتسجّل «اتعدّل النهاردة» على خبر نصه ما اتغيّرش (main 22/12 11:02).
+        # (main 30/12 11:29) البصمة على النص اللي بينتشر فعلاً: متن الطبعة (ed_body)
+        # الأول. كان بياخد متن الواير، فتحديث المحرر لمتن صفحة ما كانش بيتسجّل كتغيير.
         _txt = '\x1f'.join([str(it.get('headline') or ''), str(it.get('standfirst') or ''),
-                            ' '.join(str(x) for x in (it.get('body') or []))])
+                            ' '.join(str(x) for x in (it.get('ed_body') or it.get('body') or []))])
         _h = hashlib.sha1(_txt.encode('utf-8')).hexdigest()
         _cur = _m.get(_s) or {}
         if _cur.get('h') == _h:
@@ -7391,6 +7395,20 @@ def main():
         note_modified(items + older)
     except Exception as _mexc:
         print('modified: SKIPPED - %r' % (_mexc,), file=sys.stderr)
+    # (main 30/12 11:29) وقت التعديل اللي بيتعلن = آخر تغيير حقيقي في المتن من سجل
+    # التعديل (بصمة الهاش)، مش ختم الجزء. الاتنين (السطر الظاهر والبيانات المنظمة)
+    # بيقروا `mod_iso`/`pub_iso` من هنا، فما يختلفوش أبدًا.
+    _pm_n = 0
+    for _pm in items + older:
+        try:
+            _pm_pub, _pm_mod = _pub_mod(_pm)
+        except Exception:
+            _pm_pub, _pm_mod = '', ''
+        _pm['pub_iso'] = str(_pm_pub or '')
+        _pm['mod_iso'] = str(_pm_mod or '')
+        if _pm_mod:
+            _pm_n += 1
+    print('modified: %d item(s) carry a real change time' % _pm_n, file=sys.stderr)
     for it in items + older:
         _img = it.get('image') or ''
         if not _img.startswith('/assets/fallback/'):
