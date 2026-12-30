@@ -8453,11 +8453,16 @@ def main():
     urls += [('/live/', _newest_all, 'hourly', '0.7')]
     # (main 30/12 09:47) صفحة المباريات بتتولّد كل بناء من content/fixtures.json وبتتحدّث
     # يوميًا — بتتضاف للسايت ماب، وآخر تعديل ليها تاريخ الملف نفسه مش وقت البناء.
+    _fxg_dt = None
     try:
         _fxg = json.load(open(os.path.join(ROOT, 'content/fixtures.json'), encoding='utf-8')).get('generated_at')
-    except Exception:
-        _fxg = None
-    urls += [('/match/', _fxg or _newest_all, 'daily', '0.8')]
+        if _fxg:
+            _fxg_dt = datetime.datetime.fromisoformat(str(_fxg).replace('Z', '+00:00'))
+            if _fxg_dt.tzinfo is None:
+                _fxg_dt = _fxg_dt.replace(tzinfo=D.TZ)
+    except Exception as _fxe:
+        print('match sitemap date: %r' % (_fxe,), file=sys.stderr)
+    urls += [('/match/', _fxg_dt or _newest_all, 'daily', '0.8')]
     try:
         import json as _j
         _lv = _j.load(open(os.path.join(ROOT, 'content/live.json'), encoding='utf-8'))
@@ -8549,8 +8554,19 @@ def main():
              ('/corrections/', _static_dt, 'weekly', '0.5'), ('/contact/', _static_dt, 'monthly', '0.4')]
     def _lastmod(dt):
         # lastmod with the time, not just the date: Google uses it for crawl scheduling
+        # (main 30/12 10:05) التاريخ ممكن يوصل نص ISO مش datetime — ده اللي وقّع البناء
+        # كله بـ'str' object has no attribute 'tzinfo'. التحويل هنا، والنص الغلط يرجع None
+        # بدل ما يوقف الموقع: الغياب أخف من بناء أحمر.
         if dt is None:
             return None
+        if isinstance(dt, str):
+            _s0 = dt.strip()
+            if not _s0:
+                return None
+            try:
+                dt = datetime.datetime.fromisoformat(_s0.replace('Z', '+00:00'))
+            except ValueError:
+                return None
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=D.TZ)
         return dt.astimezone(D.TZ).isoformat(timespec='seconds')
@@ -8941,6 +8957,9 @@ def main():
         _g = str(_edf.get('generated_at') or '')
         if _g:
             _edf_dt = datetime.datetime.fromisoformat(_g.replace('Z', '+00:00'))
+            # (main 30/12 10:10) نفس فئة العطل اللي وقّعت البناء: تاريخ ممكن يوصل نص.
+            if isinstance(_edf_dt, str):
+                _edf_dt = datetime.datetime.fromisoformat(_edf_dt.replace('Z', '+00:00'))
             if _edf_dt.tzinfo is None:
                 _edf_dt = _edf_dt.replace(tzinfo=D.TZ)
         _ed_rows = _edf.get('entries') or []

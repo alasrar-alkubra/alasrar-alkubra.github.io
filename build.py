@@ -2427,6 +2427,35 @@ except Exception as _eps:
 # (29/12 12:12) عدّاد صور المصدر على صفحة حوادث في نقاط محددة من البناء:
 # الرقم في المتن مش دليل على الملف، والفرق بين النقطتين هو التمريرة اللي بتشيلهم.
 
+# (main 30/12 10:03) أي onerror بيشاور على دومين خارجي: ممنوع. الصفحة بتوعد إن الصور
+# من عندنا، والصورة المكسورة كانت بتودّي IP القارئ لجوجل. البديل فريم محلي من مكتبتنا،
+# والسطر بيتطبع في كل بناء — و`0` معلومة، والغياب مش معلومة.
+try:
+    import glob as _rg2, os as _ro2, re as _re4
+    _OE_EXT = _re4.compile(r"(onerror=\"this\.onerror=null;this\.src=')(https?://[^']+)(')")
+    _OE_LOCAL = '/assets/fallback/neutral-news-facade-window.jpg'
+    _oe_n = _oe_ext = _oe_pg = 0
+    for _op in _rg2.glob('docs/**/*.html', recursive=True):
+        try:
+            _oh = open(_op, encoding='utf-8').read()
+        except OSError:
+            continue
+        _oe_n += _oh.count('onerror=')
+        if not _OE_EXT.search(_oh):
+            continue
+        _new, _k = _OE_EXT.subn(lambda m: m.group(1) + _OE_LOCAL + m.group(3), _oh)
+        _oe_ext += _k
+        _oe_pg += 1
+        try:
+            open(_op, 'w', encoding='utf-8').write(_new)
+        except OSError:
+            pass
+    print('onerror external fallback: %d rewritten on %d page(s), %d handler(s) on the site'
+          % (_oe_ext, _oe_pg, _oe_n), file=sys.stderr)
+except Exception as _oe:
+    _sh.stderr.write('onerror external fallback: unmeasured (%r)\n' % (_oe,))
+
+
 _ncount('end of build.py')
 _nprint()
 
