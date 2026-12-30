@@ -777,19 +777,6 @@ def main(root='docs'):
     if _pstats.get('err'):
         sys.stderr.write('fallback guard: %d page(s) failed (%s)\n'
                          % (_pstats['err'], ', '.join(_pstats.get('errnames') or [])))
-    _egc_miss = [x for x in _COUNTRY if _COUNTRY.get(x) == 'Egypt'
-                 and not any(h in x for h in EG_FILE)]
-    sys.stderr.write('fallback guard: %d frame(s) marked Egypt in frames-index, '
-                     '%d of them the name pattern alone would miss\n'
-                     % (sum(1 for v in _COUNTRY.values() if v == 'Egypt'), len(_egc_miss)))
-    sys.stderr.write('fallback guard: %d Egyptian-country frame(s) on a non-Egyptian story '
-                     '(counted by frames-index country, not by file name)\n'
-                     % (_pstats.get('egcountry', 0),))
-    if _pstats.get('egcnames'):
-        _en = _pstats['egcnames']
-        _more = (' (+%d page(s))' % (len(_en) - 8)) if len(_en) > 8 else ''
-        sys.stderr.write('fallback guard: eg-by-country: %s%s\n'
-                         % ('; '.join(_en[:8]), _more))
     sys.stderr.write('fallback guard: %d page(s) with an Egyptian frame on a non-Egyptian story '
                      '(%d swapped to the seal: the section table had no non-EG frame)\n'
                      % (_pstats.get('egbad_pages', 0), _SEALED[0]))
@@ -822,20 +809,32 @@ def main(root='docs'):
         _left = _eg_country_hits(_sf, '', article=False)
         sys.stderr.write('fallback guard: %d Egyptian-country frame(s) left on the front page '
                          'after the dup pass (by country, not by name)\n' % (len(_left),))
-        if _left:
-            sys.stderr.write('fallback guard: eg-on-front left: %s\n'
-                             % ', '.join(sorted(set(_left))))
+        # (main 30/12 21:52) سطر واحد بيبدأ بـ«egyptian frames» عشان يوصل لـbuild-notes:
+        # الفلتر هناك بيحتفظ بآخر سطرين لكل بادئة، و«fallback guard:» بيتقصف.
+        _egc_miss = [x for x in _COUNTRY if _COUNTRY.get(x) == 'Egypt'
+                     and not any(h in x for h in EG_FILE)]
+        _en = _pstats.get('egcnames') or []
+        _more = (' (+%d page(s))' % (len(_en) - 8)) if len(_en) > 8 else ''
+        sys.stderr.write(
+            'egyptian frames: %d frame(s) marked Egypt in frames-index, %d the name pattern '
+            'alone would miss · %d Egyptian-country frame(s) on a non-Egyptian story · '
+            '%d left on the front page after the dup pass%s\n'
+            % (sum(1 for v in _COUNTRY.values() if v == 'Egypt'), len(_egc_miss),
+               _pstats.get('egcountry', 0), len(_left),
+               (' · names: ' + '; '.join(_en[:8]) + _more) if _en else ''))
     except Exception as _e_lf:
         sys.stderr.write('fallback guard: front country check skipped: %r\n' % (_e_lf,))
     # (main 30/12 21:26) الكارت والصفحة بنفس الصورة — بعد المكرر، عشان ده آخر حاجة
     # بتحدد اللي الزائر بيشوفه.
     try:
         _al, _sm, _sk = _align_cards_to_pages(root)
-        sys.stderr.write('front card=page: %d card(s) aligned to their page image, '
+        # (main 30/12 21:52) بادئة موجودة في فلتر build-notes (home images:) عشان السطر
+        # يوصل للملف — «front card=page:» كانت هتتقصف.
+        sys.stderr.write('home images: card=page — %d card(s) aligned to their page image, '
                          '%d already equal, %d left different (page image already used)\n'
                          % (_al, _sm, len(_sk)))
         if _sk:
-            sys.stderr.write('front card=page: left different: %s\n' % ', '.join(_sk[:8]))
+            sys.stderr.write('home images: card=page left different: %s\n' % ', '.join(_sk[:8]))
     except Exception as _e_al:
         sys.stderr.write('front card=page skipped: %r\n' % (_e_al,))
     return 0
