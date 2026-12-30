@@ -546,6 +546,25 @@ jobs:
         run: |
           set -o pipefail
           python3 tools/neutral_credit.py . 2>&1 | tee -a /tmp/build.out
+      # (main 30/12 08:13) الترتيب ده مقصود: التمريرتين دول بيعدّلوا الصفحات اللي بتتنشر،
+      # فلازم يشتغلوا **قبل** تجميع build-notes وقبل كوميت docs. قب كده كانوا بعد الكوميت:
+      # الريبو كان بيفضل نضيف واللايف لأ، وأرقامهم (wrong-photos / seal cap / image dedupe /
+      # alt digits) مكانت مستحيلة الوصول للملف، فكانت بتتقاس صفر.
+      - name: Seal cap (last image step)
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python3 tools/seal_cap.py docs 2>&1 | tee -a /tmp/build.out
+      # البوابة (main 26/12 14:45): خطوة seal_cap نفسها continue-on-error، فحارس جواها
+      # مش قادر يوقف النشر. الخطوة دي بتقفل الباب: أي مسار /assets/fallback/ في docs
+      # مش موجود على القرص = البناء فاشل، ومفيش نشر بصورة مكسورة.
+      - name: Card guard on the pages that actually ship (after the seal cap)
+        run: |
+          set -o pipefail
+          # (main 29/12 18:51) الـseal cap بيحط الشعار على الكروت اللي مالهاش صورة، وبيرجع
+          # بعد الكوميت — فالصفحة اللي بتتنشر كانت غير اللي في الريبو. التمريرة دي على
+          # الشجرة النهائية اللي الـartifact بيتبني منها، مش على نسخة قبلها.
+          python3 tools/card_guard_pass.py docs 2>&1 | tee -a /tmp/build.out
       - name: Keep the built site in the repo
         shell: bash
         run: |
@@ -1098,25 +1117,6 @@ jobs:
           fi
       # الفحص مايقفلش النشر: لو مقدرناش نقرا الهاش (ملف فاضي، رد مش 200، شبكة)
       # ننشر ونسجّل تحذير - مرآة قديمة أسوأ من نشر زيادة (قرار المالك 16/12 15:33).
-      # سقف الختم كآخر خطوة بتلمس الصفحات (main 25/12 02:13): حارس الفريمات وتمريرات
-      # إزالة الصور بيشتغلوا بعد build.py وبيقدروا يرجّعوا ختم على كارت. الخطوة دي
-      # بتطبّق السقف: ختم واحد لكل ٨ كروت في الصفحة، والباقي كارت نصي.
-      - name: Seal cap (last image step)
-        continue-on-error: true
-        run: |
-          set -o pipefail
-          python3 tools/seal_cap.py docs 2>&1 | tee -a /tmp/build.out
-      # البوابة (main 26/12 14:45): خطوة seal_cap نفسها continue-on-error، فحارس جواها
-      # مش قادر يوقف النشر. الخطوة دي بتقفل الباب: أي مسار /assets/fallback/ في docs
-      # مش موجود على القرص = البناء فاشل، ومفيش نشر بصورة مكسورة.
-      - name: Card guard on the pages that actually ship (after the seal cap)
-        run: |
-          set -o pipefail
-          # (main 29/12 18:51) الـseal cap بيحط الشعار على الكروت اللي مالهاش صورة، وبيرجع
-          # بعد الكوميت — فالصفحة اللي بتتنشر كانت غير اللي في الريبو. التمريرة دي على
-          # الشجرة النهائية اللي الـartifact بيتبني منها، مش على نسخة قبلها.
-          python3 tools/card_guard_pass.py docs 2>&1 | tee -a /tmp/build.out
-
       - name: Frame path gate (no broken image may publish)
         run: |
           python3 - <<'PY'
