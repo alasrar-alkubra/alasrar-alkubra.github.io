@@ -1,5 +1,5 @@
 {
- "version": "v27",
+ "version": 28,
  "generated": "2026-12-30",
  "note": "الملف المرجعي الوحيد للفريمات. الموزّع يقرا منه بس. المشالين في frames-retired.json باسبابهم. | v27 (main 30/12 08:45): 26 فريم كان الفهرس بيوعد بيهم ومش على الديسك اتشالوا — البوابة (frame path gate) بتثبت إن مفيش صفحة بتشاور عليهم، فمفيش صفحة اتأثرت.",
  "rules": [
@@ -2453,130 +2453,130 @@
     "file": "fb-hanoi-hoan-kiem.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "Vietnam",
     "place": "Hanoi",
     "depicts": "بحيرة هوان كيم ووسط هانوي من الجو",
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/38983930/",
-    "constraint": null
+    "constraint": "Vietnam فقط — المكان متعرّف عليه"
    },
    {
     "frame": "fb-hong-kong-skyline",
     "file": "fb-hong-kong-skyline.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "Hong Kong",
     "place": "Hong Kong",
     "depicts": "أفق هونج كونج ونهر فيكتوريا والسفن",
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/35262286/",
-    "constraint": null
+    "constraint": "Hong Kong فقط — المكان متعرّف عليه"
    },
    {
     "frame": "fb-kuala-lumpur-petronas",
     "file": "fb-kuala-lumpur-petronas.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "Malaysia",
     "place": "Kuala Lumpur",
     "depicts": "برجا بتروناس في كوالالمبور",
     "licence": "CC BY-SA 3.0",
     "author": "CEphoto, Uwe Aranas",
     "source_file": "https://commons.wikimedia.org/wiki/File%3AKuala_Lumpur_Malaysia_Petronas-Twin-Towers-01.jpg",
-    "constraint": null
+    "constraint": "Malaysia فقط — المكان متعرّف عليه"
    },
    {
     "frame": "fb-mumbai-marine-drive",
     "file": "fb-mumbai-marine-drive.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "India",
     "place": "Mumbai",
     "depicts": "كورنيش مارين درايف في مومباي والبحر",
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/41319664/",
-    "constraint": null
+    "constraint": "India فقط — المكان متعرّف عليه"
    },
    {
     "frame": "fb-new-delhi-india-gate",
     "file": "fb-new-delhi-india-gate.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "India",
     "place": "New Delhi",
     "depicts": "بوابة الهند في نيودلهي والناس حولها",
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/38583281/",
-    "constraint": null
+    "constraint": "India فقط — المكان متعرّف عليه"
    },
    {
     "frame": "fb-osaka-skyline",
     "file": "fb-osaka-skyline.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "Japan",
     "place": "Osaka",
     "depicts": "أفق أوساكا من أويدا",
     "licence": "CC BY 3.0",
     "author": "Marek Ślusarczyk ( Tupungato ) Photo portfolio",
     "source_file": "https://commons.wikimedia.org/wiki/File%3A022_Osaka%2C_Japan_-_city_view_of_Osaka_from_Umeda_Sky_Building_in_Osaka%2C_Japan.jpg",
-    "constraint": null
+    "constraint": "Japan فقط — المكان متعرّف عليه"
    },
    {
     "frame": "fb-seoul-han-river",
     "file": "fb-seoul-han-river.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "South Korea",
     "place": "Seoul",
     "depicts": "أفق سيول على نهر هان",
     "licence": "CC0",
     "author": "USAGI_POST",
     "source_file": "https://commons.wikimedia.org/wiki/File%3AHan_River_Seoul_skyline_Pixabay_1214950.jpg",
-    "constraint": null
+    "constraint": "South Korea فقط — المكان متعرّف عليه"
    },
    {
     "frame": "fb-shanghai-pudong",
     "file": "fb-shanghai-pudong.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "China",
     "place": "Shanghai",
     "depicts": "أفق بودونج في شنغهاي على النهر",
     "licence": "CC BY-SA 4.0",
     "author": "King of Hearts",
     "source_file": "https://commons.wikimedia.org/wiki/File%3APudong_Shanghai_November_2017.jpg",
-    "constraint": null
+    "constraint": "China فقط — المكان متعرّف عليه"
    },
    {
     "frame": "fb-singapore-marina-bay",
     "file": "fb-singapore-marina-bay.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "Singapore",
     "place": "Singapore",
     "depicts": "خليج مارينا في سنغافورة ووسط الأعمال ليلاً",
     "licence": "CC BY-SA 4.0",
     "author": "Basile Morin",
     "source_file": "https://commons.wikimedia.org/wiki/File%3ASkylines_of_the_Central_Business_District%2C_Singapore_at_dusk.jpg",
-    "constraint": null
+    "constraint": "Singapore فقط — المكان متعرّف عليه"
    },
    {
     "frame": "fb-taipei-101",
     "file": "fb-taipei-101.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "Taiwan",
     "place": "Taipei",
     "depicts": "برج تايبيه 101 وأفق المدينة",
     "licence": "CC BY-SA 3.0",
     "author": "CEphoto, Uwe Aranas",
     "source_file": "https://commons.wikimedia.org/wiki/File%3ATaipei_Taiwan_Taipei-101-Tower-01.jpg",
-    "constraint": null
+    "constraint": "Taiwan فقط — المكان متعرّف عليه"
    },
    {
     "frame": "food-market",
@@ -2895,13 +2895,13 @@
     "file": "neutral-world-osaka-skyline.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "Japan",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "Japan فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-world-rail-freight-yard",
@@ -2921,26 +2921,26 @@
     "file": "neutral-world-singapore-skyline.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "Singapore",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "Singapore فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-world-tbilisi-city-panorama",
     "file": "neutral-world-tbilisi-city-panorama.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "Georgia",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "Georgia فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-world-wheat-harvest-aerial",
@@ -3261,65 +3261,65 @@
     "file": "neutral-arab-algiers-port.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "Algeria",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "Algeria فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-arab-amman-dense-hillside",
     "file": "neutral-arab-amman-dense-hillside.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "Jordan",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "Jordan فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-arab-amman-residential-blocks",
     "file": "neutral-arab-amman-residential-blocks.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "Jordan",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "Jordan فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-arab-amman-street-dusk",
     "file": "neutral-arab-amman-street-dusk.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "Jordan",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "Jordan فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-arab-baghdad-courtyard",
     "file": "neutral-arab-baghdad-courtyard.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "Iraq",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "Iraq فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-arab-casablanca-rooftops",
@@ -3339,13 +3339,13 @@
     "file": "neutral-arab-dubai-villas-aerial.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "UAE",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "UAE فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-arab-khartoum-mosque",
@@ -3378,13 +3378,13 @@
     "file": "neutral-arab-riyadh-skyline.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "Saudi Arabia",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "Saudi Arabia فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-arab-tunis-market-alley",
@@ -4110,26 +4110,26 @@
     "file": "neutral-egypt-alexandria-street-cars.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "Egypt",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "Egypt فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-egypt-cairo-nile-panorama",
     "file": "neutral-egypt-cairo-nile-panorama.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "Egypt",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "Egypt فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-egypt-date-cluster",
@@ -5213,7 +5213,7 @@
    "w": 1200
   }
  ],
- "changelog": "v25: +1 سياسة (سلم رخام) — سياسة ١٢/١٢ والمكتبة كلها ١٢ على الأقل.",
+ "changelog": "v28: قيود بلد على ٢٩ فريم اسمهم مدينة — المكان المتعرّف عليه مايسافرش لقسم/بلد تاني. سببه: فريم تبليسي على خبر سيول وبغداد على خبر الجامعة العربية.\nv25: +1 سياسة (سلم رخام) — سياسة ١٢/١٢ والمكتبة كلها ١٢ على الأقل.",
  "pool_rules": {
   "rule": "پول القسم ميتحطش فيه صورة أقوى من الخبر المتوقع للقسم. القسم العام بياخد أنعم الصور.",
   "min_frames_per_section": 12,
@@ -5233,5 +5233,6 @@
  "rule_small_signs": "اللافتات الإدارية الصغيرة (أرقام قاعات، لوحات اتجاهات، Room/Suite) أخطر من الكبيرة: بتعدي على التصغير وبتظهر على الحجم الكامل. افحص آخر الكادر مش النص بس. واللوجو على شبكة/معدن بيختفي في المعاينة.",
  "rule_describe_all": "الاسم والوصف لازم يقولوا كل حاجة في الصورة — لو فيها طفاية أو لوحة أو شريط ملون، لازم يبان في الوصف، وإلا الفريم مرفوض.",
  "rule_no_admin_spaces": "المكان اللي فيه إدارة مش مكان محايد: ممر/قاعة اجتماعات/لوبي فيهم لافتة أو شاشة أو طفاية أو حد. المحايد هو المعمار الفاضي: سلم، نسيج حجر، كثبان، شعيرات فايبر.",
- "rule_100pct_check": "فحص الفريم: ٦ شرايح على ١٠٠٪ للصورة كلها قبل «عدّى». والاسم والوصف لازم يقولوا كل حاجة في الصورة."
+ "rule_100pct_check": "فحص الفريم: ٦ شرايح على ١٠٠٪ للصورة كلها قبل «عدّى». والاسم والوصف لازم يقولوا كل حاجة في الصورة.",
+ "rule_place_constraint": "أي فريم فيه مكان متعرّف عليه (مدينة/معلم) لازمه country + constraint = البلد بس. الاسم لو فيه مدينة، الفريم مش محايد."
 }
