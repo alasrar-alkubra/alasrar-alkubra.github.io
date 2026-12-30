@@ -613,6 +613,74 @@ def _eg_country_hits(html, sec, article=False):
     return out
 
 
+def _page_lead_img(root, slug):
+    """صورة صفحة الخبر نفسها: الفيجور الرئيسية، وبعدها أول صورة في الصفحة."""
+    try:
+        _s = open(os.path.join(root, 'news', slug, 'index.html'), encoding='utf-8').read()
+    except Exception:
+        return ''
+    _m = re.search(r'<figure[^>]*class="[^"]*art-lead[\s\S]{0,900}?<img[^>]*src="(/assets/(?:news|fallback)/[^"]+)"', _s)
+    if not _m:
+        _m = re.search(r'<img[^>]*src="(/assets/(?:news|fallback)/[^"]+)"', _s)
+    return _m.group(1) if _m else ''
+
+
+def _align_cards_to_pages(root):
+    """(main 30/12 21:26) الكارت والصفحة بنفس الصورة: كارت الرئيسية اللي صورته فريم
+    بديل بياخد صورة صفحته هو. الزائر مايدوسش على صورة ويلاقي غيرها. لو صورة الصفحة
+    مستخدمة في كارت تاني، الكارت بيسيب صورته — التكرار على الرئيسية ممنوع برضه.
+    الكارت بيتعرف من البلوك نفسه (li/article): أول لينك خبر جواه وأول صورة فريم."""
+    _p = os.path.join(root, 'index.html')
+    try:
+        _t = open(_p, encoding='utf-8').read()
+    except Exception:
+        return 0, 0, []
+    _used = {}
+    for _m in re.finditer(r'src="(/assets/(?:news|fallback)/[^"]+)"', _t):
+        _used[_m.group(1)] = _used.get(_m.group(1), 0) + 1
+    _st = {'aligned': 0, 'same': 0}
+    _skip = []
+
+    def _blk(m):
+        _b = m.group(0)
+        _sl = re.search(r'href="/news/([^"/]+)/"', _b)
+        # الختم كمان: الحارس بيحط الختم لما مفيش فريم غير مصري في جدول القسم،
+        # والصفحة نفسها عندها فريم — فالكارت ياخده بدل الختم (main 30/12 21:26)
+        _im = re.search(r'<img[^>]*src="(/assets/(?:fallback/[^"]+|lib/neutral\.jpg))"', _b)
+        if not _sl:
+            return _b
+        _want = _page_lead_img(root, _sl.group(1))
+        if not _im:
+            # كارت من غير صورة خالص (فريم اتشال أو الختم اتلم): لو صفحته عندها صورة،
+            # الكارت ياخدها بدل ما يفضل فاضي (main 30/12 21:26)
+            _empty = re.search(r'<span class="f2-th"></span>', _b)
+            if not _want or not _empty or _used.get(_want, 0) > 0:
+                _st['same'] += 1
+                return _b
+            _used[_want] = _used.get(_want, 0) + 1
+            _st['aligned'] += 1
+            return _b.replace(
+                '<span class="f2-th"></span>',
+                '<span class="f2-th"><img src="%s" alt="صورة تعبيرية" width="160" height="120" '
+                'loading="lazy" referrerpolicy="no-referrer"></span>' % _want, 1)
+        _have = _im.group(1)
+        if not _want or _want == _have:
+            _st['same'] += 1
+            return _b
+        if _used.get(_want, 0) > 0:
+            _skip.append('%s(need %s)' % (_sl.group(1), _want.rsplit('/', 1)[-1]))
+            return _b
+        _used[_want] = _used.get(_want, 0) + 1
+        _used[_have] = max(0, _used.get(_have, 1) - 1)
+        _st['aligned'] += 1
+        return _b.replace(_have, _want, 1)
+
+    _t2 = re.sub(r'<(?:li|article)\b[^>]*>[\s\S]*?</(?:li|article)>', _blk, _t)
+    if _t2 != _t:
+        open(_p, 'w', encoding='utf-8').write(_t2)
+    return _st['aligned'], _st['same'], _skip
+
+
 def main(root='docs'):
     sets, default = load_sets()
     union = []
@@ -759,6 +827,17 @@ def main(root='docs'):
                              % ', '.join(sorted(set(_left))))
     except Exception as _e_lf:
         sys.stderr.write('fallback guard: front country check skipped: %r\n' % (_e_lf,))
+    # (main 30/12 21:26) الكارت والصفحة بنفس الصورة — بعد المكرر، عشان ده آخر حاجة
+    # بتحدد اللي الزائر بيشوفه.
+    try:
+        _al, _sm, _sk = _align_cards_to_pages(root)
+        sys.stderr.write('front card=page: %d card(s) aligned to their page image, '
+                         '%d already equal, %d left different (page image already used)\n'
+                         % (_al, _sm, len(_sk)))
+        if _sk:
+            sys.stderr.write('front card=page: left different: %s\n' % ', '.join(_sk[:8]))
+    except Exception as _e_al:
+        sys.stderr.write('front card=page skipped: %r\n' % (_e_al,))
     return 0
 
 
