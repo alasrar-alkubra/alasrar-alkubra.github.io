@@ -1,21 +1,21 @@
-built_at: 2026-12-30T07:05+02:00
-items: 4083
-sitemap urls: 3954
+built_at: 2026-12-30T07:13+02:00
+items: 4084
+sitemap urls: 3955
 feeds skipped: 0
 last build failure: --- end of build log ---
-edition stale parts skipped: 1311 (1610.json age=327.0h; 1630.json age=326.7h; 1640.json age=326.6h)
+edition stale parts skipped: 1312 (1610.json age=327.1h; 1630.json age=326.8h; 1640.json age=326.7h)
 edition files: content/editorial.json plus EVERY content/ed/*.json part, merged in generated_at order; a part older than 24h is skipped — content/ed/ is not an archive (main 24/12 10:52)
 rule: read EVERY row of a slug in editorial_not_applied before judging it — rejected and no_effect are different causes, and a slug can carry both (main 24/12 09:52)
-credit guard: 3955 page(s) with outlet credit (count only, nothing changed)
-credit guard: 3955 page(s) with outlet credit (count only, nothing changed)
-stale pages: 4 not built this run, 0 note(s) rewritten to their own build stamp, 4 already correct, 0 skipped, 156 redirect stub(s), 5 retired page(s) marked noindex, drop list 163, in the map 5, urls 3964 -> 3959, on disk 3959
-hero diag: lead=reys-bldya-khan-ywns-yhdhr-mn-tfaqm-alazma-alansanya-ma-nqs-b9b4 | sec=arabi | tier=1 | age=2.7h | pin=none | pin_age=none | pool=35 | in24=35
+credit guard: 3956 page(s) with outlet credit (count only, nothing changed)
+credit guard: 3956 page(s) with outlet credit (count only, nothing changed)
+stale pages: 4 not built this run, 0 note(s) rewritten to their own build stamp, 4 already correct, 0 skipped, 156 redirect stub(s), 5 retired page(s) marked noindex, drop list 163, in the map 5, urls 3965 -> 3960, on disk 3960
+hero diag: lead=reys-bldya-khan-ywns-yhdhr-mn-tfaqm-alazma-alansanya-ma-nqs-b9b4 | sec=arabi | tier=1 | age=2.8h | pin=none | pin_age=none | pool=35 | in24=35
 hero diag lead times: pub=2026-12-30T04:24+02:00 first=None dt=2026-12-30 04:24:00+02:00
-hero cand: mlyar-jnyh-hwafz-ala-snwat-alhkwma-ttlq-brnamja-lttwyr-alama-d70f | misr | tier=0 | age=16.3h | pub=2026-12-29T14:47+02:00 | first=None | dt=2026-12-29 14:47:00+02:00
-hero cand: reys-alwzra-ystard-jhwd-tazyz-altkaml-alsnaay-wtwsya-afaq-al-d000 | misr | tier=0 | age=17.8h | pub=2026-12-29T13:16+02:00 | first=None | dt=2026-12-29 13:16:00+02:00
-hero cand: b-mlyar-dwlar-twqya-aqd-twsaat-mshrwa-shrka-andwrama-msr-lla-585c | misr | tier=0 | age=18.7h | pub=2026-12-29T12:21+02:00 | first=None | dt=2026-12-29 12:21:00+02:00
-hero cand: qanwn-jdyd-yhwl-arsda-mn-thya-msr-walshhda-lmjma-alajhza-alt-d4c9 | misr | tier=0 | age=21.1h | pub=2026-12-29T10:00+02:00 | first=None | dt=2026-12-29 10:00:00+02:00
-hero cand: khas-mjls-aljamaa-alarbya-ydyn-alaatdaat-alathywbya-ala-alsw-88a7 | arabi | tier=1 | age=16.5h | pub=2026-12-29T14:34+02:00 | first=None | dt=2026-12-29 14:34:00+02:00
+hero cand: mlyar-jnyh-hwafz-ala-snwat-alhkwma-ttlq-brnamja-lttwyr-alama-d70f | misr | tier=0 | age=16.4h | pub=2026-12-29T14:47+02:00 | first=None | dt=2026-12-29 14:47:00+02:00
+hero cand: reys-alwzra-ystard-jhwd-tazyz-altkaml-alsnaay-wtwsya-afaq-al-d000 | misr | tier=0 | age=18.0h | pub=2026-12-29T13:16+02:00 | first=None | dt=2026-12-29 13:16:00+02:00
+hero cand: b-mlyar-dwlar-twqya-aqd-twsaat-mshrwa-shrka-andwrama-msr-lla-585c | misr | tier=0 | age=18.9h | pub=2026-12-29T12:21+02:00 | first=None | dt=2026-12-29 12:21:00+02:00
+hero cand: qanwn-jdyd-yhwl-arsda-mn-thya-msr-walshhda-lmjma-alajhza-alt-d4c9 | misr | tier=0 | age=21.2h | pub=2026-12-29T10:00+02:00 | first=None | dt=2026-12-29 10:00:00+02:00
+hero cand: khas-mjls-aljamaa-alarbya-ydyn-alaatdaat-alathywbya-ala-alsw-88a7 | arabi | tier=1 | age=16.7h | pub=2026-12-29T14:34+02:00 | first=None | dt=2026-12-29 14:34:00+02:00
 hero rendered: slug=reys-alwzra-ystard-jhwd-tazyz-altkaml-alsnaay-wtwsya-afaq-al-d000 | img=yes | src=index.html
 frames neutral: queued 20 (list written)
 frames neutral: queued 20 (list written)
@@ -29,7 +29,7 @@ frames by section: 14 section(s), 370 file(s)
 frames by section: 14 section(s), 370 file(s)
 frames MISSING on disk: 26 (neutral-history-dunes-golden, neutral-river-dam-aerial, neutral-history-badlands-ridges, neutral-history-cave-interior, neutral-history-ruins-column-bases, neutral-history-desert-plain, neutral-history-rock-striations, neutral-history-sand-scrub-aerial, neutral-tech-fiber-strands, neutral-tech-fiber-macro)
 frames MISSING on disk: 26 (neutral-history-dunes-golden, neutral-river-dam-aerial, neutral-history-badlands-ridges, neutral-history-cave-interior, neutral-history-ruins-column-bases, neutral-history-desert-plain, neutral-history-rock-striations, neutral-history-sand-scrub-aerial, neutral-tech-fiber-strands, neutral-tech-fiber-macro)
-archive months: 22 file(s), 73534 stories
+archive months: 22 file(s), 73546 stories
 archive largest month file: 2026-12-14.json 15.5 MB (limit 50)
 edits layer patch: section cards body seq applied
 edits layer patch: blocked credit sources applied
@@ -37,30 +37,31 @@ edits image layer: 6 call site(s) re-applied
 retract: 12 file(s), 18 slug(s) from content/retract
 edits: 20 row(s) loaded
 image gate: no_image=19 slugs, excluded=28 (main 24/12 12:02)
-image gate: replaced 19 missing image paths
+image gate: replaced 20 missing image paths
 fixtures: fresh - last updated 2026-12-28 (2 day(s) old)
 fixtures mirror: identical
 live: 1 files
-live: OFF · feed 222.5h old (limit 48h) · 0 page dir(s) removed · 3955 page(s) had the nav link · 1 sitemap url(s) dropped · /live/ 301 → /section/riyada/
-feed contribution: اليوم السابع/hawadeth=40, المصري اليوم/hawadeth=40, سكاي نيوز عربية=40, الشرق الأوسط=40, العربي الجديد=40, المدن=40, اليوم السابع=40, الأناضول عربي=30, القاهرة ٢٤=30, الجزيرة نت=25, فرانس ٢٤ عربي=24, اليوم السابع/sayarat=21, CNN بالعربية=20, المصري اليوم=20, صدى البلد=20, المصري اليوم/fan=18, DW عربية=18, المصري اليوم/mohafazat=16, الجزيرة نت/riyada=13, بي بي سي عربي=13, اليوم السابع/mohafazat=12, اليوم السابع/fan=11, الحرة=10, مصراوي=10, نون بوست=9, القاهرة ٢٤/sayarat=8, اندبندنت عربية=4, القاهرة ٢٤/hawadeth=1
+live: OFF · feed 222.6h old (limit 48h) · 0 page dir(s) removed · 3956 page(s) had the nav link · 1 sitemap url(s) dropped · /live/ 301 → /section/riyada/
+feed failed https://news.google.com/rss/search?q=site%3Ayoum7.com%20%D9%81%D9%86%20when%3A1d&hl=ar&gl=EG&ceid=EG:ar HTTP Error 429: Too Many Requests
+feed contribution: اليوم السابع/hawadeth=40, المصري اليوم/hawadeth=40, سكاي نيوز عربية=40, الشرق الأوسط=40, العربي الجديد=40, المدن=40, اليوم السابع=40, الأناضول عربي=30, القاهرة ٢٤=30, الجزيرة نت=25, فرانس ٢٤ عربي=24, CNN بالعربية=20, المصري اليوم=20, صدى البلد=20, المصري اليوم/fan=18, اليوم السابع/sayarat=18, DW عربية=18, المصري اليوم/mohafazat=15, الجزيرة نت/riyada=13, بي بي سي عربي=13, اليوم السابع/mohafazat=12, اليوم السابع/fan=11, الحرة=10, مصراوي=10, نون بوست=9, القاهرة ٢٤/sayarat=8, اندبندنت عربية=4, القاهرة ٢٤/hawadeth=1
 feeds read: 28 of 28
 feeds down: 0
 feeds via google-news fallback: 1 (سكاي نيوز عربية)
 wire recent google: 0 row(s) dropped as unresolved redirect
 wire recent google: 0 row(s) dropped as unresolved redirect
 wire recent ours: 0 row(s) marked ours of 50
-wire recent ours: 0 row(s) marked ours of 39
-wire recent: newest_source_item_at=2026-12-30T07:00+02:00 age=0.1h rows=39 official=https://alasrar-alkubra.github.io/wire-recent.json (from wire-state)
-wire recent: newest_source_item_at=2026-12-30T07:00+02:00 rows=39 source=wire-state dst=/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/docs/wire-recent.json
-wire feed stale: اندبندنت عربية newest=2026-12-29T15:54+02:00 age=15.2h
-wire feed stale: اندبندنت عربية newest=2026-12-29T15:54+02:00 age=15.2h
+wire recent ours: 0 row(s) marked ours of 43
+wire recent: newest_source_item_at=2026-12-30T07:09+02:00 age=0.1h rows=43 official=https://alasrar-alkubra.github.io/wire-recent.json (from wire-state)
+wire recent: newest_source_item_at=2026-12-30T07:09+02:00 rows=43 source=wire-state dst=/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/docs/wire-recent.json
+wire feed stale: اندبندنت عربية newest=2026-12-29T15:54+02:00 age=15.3h
+wire feed stale: اندبندنت عربية newest=2026-12-29T15:54+02:00 age=15.3h
 edition: row kept (evergreen): mhmd-mnyr-swt-alnwba-aladhy-sar-alkynj-wrhyl-an-72-ama-285d
 edition: row kept (evergreen): qanwn-althrwa-almadnya-hbs-sna-wghrama-mlywn-jnyh-lqama-mhajr-ala-ard-zraaya-25-dysmb-2026-c5d8
-edition filter: parts=1437 kept=126 skipped_stale=1311 threshold=24h (main 24/12 12:02)
+edition filter: parts=1438 kept=126 skipped_stale=1312 threshold=24h (main 24/12 12:02)
 slug aliases: 149 old slug(s) mapped to their live page (json 132 + disk 8)
 slug aliases: 87
-edition body from newest row (any age): 2401 slug(s)
-edition rows without authored_at: 2683 (ordered by file stamp, old behaviour)
+edition body from newest row (any age): 2402 slug(s)
+edition rows without authored_at: 2686 (ordered by file stamp, old behaviour)
 override without authored_at (applied as before): qnaa-alswys-walswydy-alyktryk-twqaan-mdhkra-tfahm-lttwyr-mnz-07ac
 override without authored_at (applied as before): njyb-sawyrs-ydkhl-kaghna-shkhs-fy-tarykh-msr-bthrwa-mlyar-dw-9e3b
 desk updates applied: 3 of 25
@@ -68,7 +69,7 @@ desk update skipped: qma-alzmalk-wbyramydz-msa-alahd-wghyabat-mothra-fy-sfwf-ala
 desk update skipped: mrmwsh-yftth-altsjyl-ltwtnham-amam-braytwn-bad-71-ywma-dwn-h-cd7f (desk-20261230-0000.json, already in page)
 edition: 1 slug(s) in more than one slot (2 row(s), max 2) first: hjwm-btaera-msyra-ynhy-hyaa-bhar-hndy-asthdaf-sfyna-qbala-sw-c763
 edition: skipped source-photos.json - no publish time
-egyptian frames moved off non-egyptian stories: 3422
+egyptian frames moved off non-egyptian stories: 3410
 egyptian frames moved off non-egyptian stories: 0
 wire dup collapsed: 0
 videos: 31 in feed, 12 shown, 19 skipped by older than the last 12
@@ -76,83 +77,83 @@ hero photo pool: 202 of 202 hero candidate(s) have a real photo
 hero pool: 202 desk-written inside 24h, lead age 0.0h, photo=True
 goatcounter: 30 path(s) in cache, 0 with views, top []
 goatcounter: home box = مختارات المحرر
-display time = first seen: 2481 row(s) · desk time kept: 0 row(s)
+display time = first seen: 2486 row(s) · desk time kept: 0 row(s)
 live results: 0 filled from fixtures | skipped: كوفنتري سيتي-تشيلسي (not in the feed), الشرقية إنبي-البنك الاهلي (not in the feed), سانتا كلارا-إستريلا دا أمادورا (not in the feed), مانشستر يونايتد-نوتنجهام فورست (not in the feed), بيراميدز-الزمالك (not in the feed), كريستال بالاس-أرسنال (not in the feed)
 section cards photo: 309 of 406 have a source photo (akhbar)
 section cards photo: 15 of 22 have a source photo (sayarat)
 section cards rendered: 7 source photo(s) in the written file (misr page 1)
 section cards rendered: seq=after poster=7/4,after seal cap=7/4,after own-section=7/4,after home guard=7/4,end of build.py=7/4 (hawadeth/akhbar, in order)
-modified: 61887 entries, 12 changed this build
+modified: 61898 entries, 8 changed this build
 thin pages blocked (under 400 chars): 0
-wire no page: 520 row(s) - the desk did not write them; by section: akhbar 170, hawadeth 65, alami 64, siyasa 42, arabi 37, fan 34, riyada 23, mohafazat 21, sayarat 16, misr 14, iqtisad 12, tarikh 8, sihha 6, taelim 4, teknologia 4
+wire no page: 520 row(s) - the desk did not write them; by section: akhbar 170, hawadeth 64, alami 62, siyasa 44, arabi 37, fan 35, riyada 24, mohafazat 21, misr 15, iqtisad 14, sayarat 14, tarikh 7, sihha 6, teknologia 4, taelim 3
 editorial only: on - a wire row without a desk write gets no page
-frame guard: 4 page(s) left without any image / 262 with fallback removed only / 22830 item(s) scanned / 28564 duplicate frame(s) kept
-tpl: 1 page(s) rewritten at version 3
-page frames: 983 page(s) carry a section-frame figure on disk after the page loop (e.g. bandyf-mdyra-fnya-lmntkhb-mqdwnya-alshmalya-fy-awl-tjrbh-tdrybya-6c2a, mdbwly-la-zyada-fy-asaar-albnzyn-fy-ynayr-7951, sndwq-alaab-mn-alazm-yawd-llasr-alqbty-fy-mtahf-brwksl-fb97)
-page frames: 939 page(s) took their section frame, 307 excluded (crime/death), 0 seal (no section table)
-index: 3632 slugs / 3626 with page / 0 phantom
-sitemap: feed 50 item(s), newest Wed, 30 Dec 2026 05:05:30 +0000
-sitemap: dropped 0 redirect/retired page(s) after the build (3959 -> 3959)
+frame guard: 4 page(s) left without any image / 267 with fallback removed only / 22851 item(s) scanned / 28565 duplicate frame(s) kept
+tpl: 7 page(s) rewritten at version 3
+page frames: 985 page(s) carry a section-frame figure on disk after the page loop (e.g. bandyf-mdyra-fnya-lmntkhb-mqdwnya-alshmalya-fy-awl-tjrbh-tdrybya-6c2a, mdbwly-la-zyada-fy-asaar-albnzyn-fy-ynayr-7951, sndwq-alaab-mn-alazm-yawd-llasr-alqbty-fy-mtahf-brwksl-fb97)
+page frames: 940 page(s) took their section frame, 307 excluded (crime/death), 0 seal (no section table)
+index: 3633 slugs / 3627 with page / 0 phantom
+sitemap: feed 50 item(s), newest Wed, 30 Dec 2026 05:13:34 +0000
+sitemap: dropped 0 redirect/retired page(s) after the build (3960 -> 3960)
 photos: 5 auto-wired by slug, 28 with no matching slug
-hawadeth frames: court=675, fire=189, injury=462, police=830, roads=498, unknown=138, work=90
+hawadeth frames: court=665, fire=182, injury=457, police=834, roads=496, unknown=139, work=88
 hawadeth frames: 246 page(s), 246 figure(s) removed
 slug alias rescue: rows 149 photos 11 items 0
-build duration: 195.2s (queue=90s wait=0.4s feeds=4.3s rest=190.5s)
-ed slug not live: 0 of 2698 slug(s) from 1437 ed file(s) in the last 24h
+build duration: 170.0s (queue=76s wait=0.4s feeds=6.4s rest=163.3s)
+ed slug not live: 0 of 2699 slug(s) from 1438 ed file(s) in the last 24h
 update body not shown: ybda-ttbyqh-alywm-alreys-alsysy-ysdq-ala-qanwn-tkhsis-arsda-dacf (ed-20261228-0320-misr.json, missing text: بعد تصديق الرئيس عبد الفتاح السيسي عليه )
 update body not shown: bad-aldrba-hafana-tqta-alaqatha-aldblwmasya-ma-washntn-19b5 (ed-20261228-1650-cubacut.json, missing text: أعلن وزير الخارجية الكوبي برونو رودريغيز)
 desk update not shown: 0 of 2 update(s) from the last 48h
 update not shown: ybda-ttbyqh-alywm-alreys-alsysy-ysdq-ala-qanwn-tkhsis-arsda-dacf (ed-20261228-0320-misr.json, file 2026-12-28T03:20+02:00 vs page no dateModified)
 update not shown: bad-aldrba-hafana-tqta-alaqatha-aldblwmasya-ma-washntn-19b5 (ed-20261228-1650-cubacut.json, file 2026-12-28T16:50+02:00 vs page no dateModified)
 update not applied: 1 stale desk update(s)
-update not applied: mrmwsh-yftth-altsjyl-ltwtnham-amam-braytwn-bad-71-ywma-dwn-h-cd7f (desk-20261230-0000.json, 5.0h) - أدرك برايتون التعادل 1-1 عبر تشارالمبوس كوستولاس في الدقيقة 33، وهو الثاني للاعب المصري في
+update not applied: mrmwsh-yftth-altsjyl-ltwtnham-amam-braytwn-bad-71-ywma-dwn-h-cd7f (desk-20261230-0000.json, 5.1h) - أدرك برايتون التعادل 1-1 عبر تشارالمبوس كوستولاس في الدقيقة 33، وهو الثاني للاعب المصري في
 photo dup across sections: 192 page(s) (59 image(s))
-onerror: 154 distinct fallbacks across 3635 pages (of 3793 news pages)
-photo guard: 245 page(s) got a generic photo, 862 caption(s) unified
+onerror: 153 distinct fallbacks across 3636 pages (of 3794 news pages)
+photo guard: 245 page(s) got a generic photo, 863 caption(s) unified
 neutral credit: 1 page(s), 1 caption(s)
 neutral credit: 17 page(s), 17 caption(s)
 front dup dedupe: 0 library photo(s) swapped for another from the same section
-front dup dedupe: 1 library photo(s) swapped for another from the same section
+front dup dedupe: 0 library photo(s) swapped for another from the same section
 dup image pass: 0 repeated image(s) removed, 0 card(s) became text-only
-home images: source=32 frame=7 seal=1 other=6
+home images: source=31 frame=6 seal=1 other=6
 poster check: 4 image(s) flagged for review (manual, nothing rejected)
 own-section frames: 740 frame(s) swapped on 241 page(s), 0 made typographic
-home guard: 86 block(s) on the home page
-home rows: wire items=4083, edition rows=2613, applied=3576 -> blocks before=86, after=86
-hero photos: 2383 page(s) show their own photo, 5 card-only, 1405 none, 0 error
+home guard: 82 block(s) on the home page
+home rows: wire items=4084, edition rows=2614, applied=3577 -> blocks before=82, after=82
+hero photos: 2383 page(s) show their own photo, 5 card-only, 1406 none, 0 error
 redirect guard: 162 stub(s) · 154 bad target(s) · 0 chain(s) · 0 shortened
 scripts: 14/14 present · 0 missing
 payload: 0 empty files removed
-fallback guard: 3950 pages section-matched / 6 on default set / 0 mismatched
+fallback guard: 3951 pages section-matched / 6 on default set / 0 mismatched
 fallback guard: 0 page(s) with an Egyptian frame on a non-Egyptian story (0 swapped to the seal: the section table had no non-EG frame)
-front photos: 31 source, 6 section, 6 typographic
-frame retire pass: pages=4126 refs=61422 bad_refs=12491 bad_names=6949 replaced=6942 removed=0 seal=7 captions=0
-frame card credits: publisher_credit_removed=13 caption_normalised=250
-frame onerror guard: 42451 handler(s) set the caption too
-frame hero: 45 page(s) given a section frame (hawadeth=22, skipped=323)
+front photos: 30 source, 5 section, 6 typographic
+frame retire pass: pages=4127 refs=65121 bad_refs=12280 bad_names=6950 replaced=6939 removed=0 seal=11 captions=0
+frame card credits: publisher_credit_removed=14 caption_normalised=285
+frame onerror guard: 42399 handler(s) set the caption too
+frame hero: 44 page(s) given a section frame (hawadeth=22, skipped=323)
 frame hero verify: real articles without a figure = 1
 frame hero verify: redirect stubs (no article) = 107
 frame fire guard: 0 page(s) had a fire frame with no fire in the story (swapped)
-frame logo guard: 1 figure(s) + 789 card image(s) showing the site logo removed + 350 broken-image fallback(s) moved off the logo
-frame card typographic: 517 card(s) with no frame made typographic + 505 orphan caption(s) removed · 5 logo card(s) had no free frame
+frame logo guard: 1 figure(s) + 810 card image(s) showing the site logo removed + 401 broken-image fallback(s) moved off the logo
+frame card typographic: 512 card(s) with no frame made typographic + 502 orphan caption(s) removed · 6 logo card(s) had no free frame
 frame repeat guard: max repeats of one frame in a section = 38 (neutral-sport-pitch-empty.jpg in riyada)
 frame hero hawadeth match: fire=1 ambulance=2 court=3 police=15 neutral=1 (من كلام الخبر)
 frame outside reference: infra-road-2.jpg on 2 page(s) (retired)
 frame outside reference: giza-street.jpg on 2 page(s) (retired)
-frame retire verify: remaining_refs=8 remaining_names=2
+frame retire verify: remaining_refs=12 remaining_names=2
 frame still on page: neutral-news-fire-building-night.jpg at news/alsytra-ala-hryq-ashtal-bjraj-fy-abw-alnmrs-dwn-asabat-90a7
-frame still on page: 2 name(s) on 8 ref(s) left after the pass
+frame still on page: 2 name(s) on 12 ref(s) left after the pass
 map refs: 233/233 on disk
 noindex pass: 5 stripped · 0 kept (repeated) · 0 kept (no h1 or no canonical) · 162 stub(s) · 162 page-status change(s)
 hero image guard: ok (/assets/news/reys-alwzra-ystard-jhwd-tazyz-altkaml-alsnaay-wtwsya-afaq-al-d000.jpg)
-sitemap pages guard: 3954 urls · 0 orphan(s) · 0 not-a-real-page
-slug suffix guard: 3626 page(s) · 773 old without a clean slug · 0 new
-internal links: 3622 page(s) · 7244 block(s) · 36220 link(s) · 0 page(s) in the csv without a file · 5 with no </article> · 0 read error(s) · 3 already done · 0 with empty blocks · 67 computed (not in the csv)
+sitemap pages guard: 3955 urls · 0 orphan(s) · 0 not-a-real-page
+slug suffix guard: 3627 page(s) · 773 old without a clean slug · 0 new
+internal links: 3623 page(s) · 7246 block(s) · 36230 link(s) · 0 page(s) in the csv without a file · 5 with no </article> · 0 read error(s) · 3 already done · 0 with empty blocks · 68 computed (not in the csv)
 internal links: no </article> for news/abtal-mslsl-wns-ynthwn-mn-tswyr-albwstrat-alrsmya-qbl-rmdan-2675 · news/ahmd-az-yawd-ala-drama-rmdan-bmslsl-alamyr-bad-snwat-f99f · news/mrajaat-alshhada-alaadadya-ala-mdrstna-ywmya-hta-msa-8384 · news/bny-swyf-dbat-aml-atlq-aayr-narya-khlal-hfl-zfaf · news/wzyr-alsha-almthwr-alfray-pj-2-1-rsd-fy-nhw-37-wlaya-amrykya-98c7
-frame retire guard: remaining_refs=8 remaining_names=2 (report only, does not stop the build)
-card guard: 3958 page(s) · 11098 card(s) · logo 0 · banned-credit 19 · typographic 26 · empty 6 · missing-file 0
+frame retire guard: remaining_refs=12 remaining_names=2 (report only, does not stop the build)
+card guard: 3959 page(s) · 11100 card(s) · logo 0 · banned-credit 20 · typographic 28 · empty 6 · missing-file 0
 internal links: 0 page(s) · 0 block(s) · 0 link(s) · 0 page(s) in the csv without a file · 5 with no </article> · 0 read error(s) · 3558 already done · 0 with empty blocks · 0 computed (not in the csv)
 internal links: no </article> for news/abtal-mslsl-wns-ynthwn-mn-tswyr-albwstrat-alrsmya-qbl-rmdan-2675 · news/ahmd-az-yawd-ala-drama-rmdan-bmslsl-alamyr-bad-snwat-f99f · news/mrajaat-alshhada-alaadadya-ala-mdrstna-ywmya-hta-msa-8384 · news/bny-swyf-dbat-aml-atlq-aayr-narya-khlal-hfl-zfaf · news/wzyr-alsha-almthwr-alfray-pj-2-1-rsd-fy-nhw-37-wlaya-amrykya-98c7
-search index: 3626 entr(ies) · 0 dropped (no page) · 11 dropped (redirect stub) · 0 dropped (noindex) · 1 added from disk · 0 title filled · 2 section filled · 0 stub left · 0 noindex left · 0 published missing
+search index: 3627 entr(ies) · 0 dropped (no page) · 11 dropped (redirect stub) · 0 dropped (noindex) · 1 added from disk · 0 title filled · 2 section filled · 0 stub left · 0 noindex left · 0 published missing
 assets mirror: 2477 in source · 0 pruned · 2477 left in docs
 assets pruned: none
