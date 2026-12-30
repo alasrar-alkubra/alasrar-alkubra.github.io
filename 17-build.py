@@ -188,10 +188,11 @@ FEEDS = [
     ('https://www.aa.com.tr/ar/rss/default?cat=guncel', 'الأناضول عربي'),
     ('https://www.almasryalyoum.com/rss/rssfeed', 'المصري اليوم'),
     ('https://aawsat.com/feed', 'الشرق الأوسط'),
-    # (main 30/12 20:26) العربي الجديد عنده فيد عام — قاعدة 16/12: فيد الناشر قبل بحث
-    # جوجل. لينكات فيدهم على aajae.co وصفحاتهم بترجع 403، فالخبر بيوصل والجسم لأ —
-    # واللي ملهوش جسم مايتنشرش.
-    ('https://www.alaraby.co.uk/rss', 'العربي الجديد'),
+    # (main 30/12 20:46) العربي الجديد رجع لجوجل نيوز: فيدهم العام بيرجّع 403 لعميل
+    # البناء (feed failed … HTTP Error 403) فهو غير قابل للاستخدام عندنا، ومش هنلف
+    # الحجب. عناوين جوجل نيوز ليها فايدة حتى وصفحاتهم مقفولة: بتقول للديسك إن الخبر
+    # موجود فيدوّر عليه عند مصدر تاني بجسم. متشيلهاش وتستخدم الفيد من غير ما تعرف ده.
+    (GN % 'alaraby.co.uk', 'العربي الجديد'),
     ('https://www.almodon.com/rss', 'المدن'),
     ('https://www.noonpost.com/rss', 'نون بوست'),
     ('https://www.independentarabia.com/rss.xml', 'اندبندنت عربية'),
@@ -6869,7 +6870,9 @@ def main():
             _fbname = ('explain' if explain_for(_lead) else
                        ('library' if photo_pick_for(_lead) else 'section frame'))
             print('lead has no picture, using %s (%s)' % (_fbname, _lead['slug']), file=sys.stderr)
-    hero_items = [_lead] + [i for i in lead_ok if i['slug'] != _lead['slug']][:4]
+    # (main 30/12 20:46) الهيرو ٣ شرائح بدل ٥: الخبرين الزيادة كانوا بياكلوا أحدث أخبار
+    # مصر، فعمود «مختارات» كان بيقعد على أوقات الصبح. الشريط و«أحدث الأخبار» زي ما هما.
+    hero_items = [_lead] + [i for i in lead_ok if i['slug'] != _lead['slug']][:2]
     # سلايد الهيرو ممنوع يكون اللوجو أو neutral (main 18/12 13:06): اللوجو على أول شاشة
     # يقول للقارئ إن الموقع فاضي. الصورة تأتي من: صورة مصدر ← خريطة ← مكتبة ← رسمة،
     # ومن لا صورة له يُشال من الشريط فيبقى ٣ سلايدات بدل ٤.
@@ -6892,7 +6895,7 @@ def main():
     if _second is not None and any(x['slug'] == _second['slug'] for x in hero_items[1:]):
         hero_items = [x for x in hero_items if x['slug'] != _second['slug']]
         for _cand in _front_pool:
-            if len(hero_items) >= 5:
+            if len(hero_items) >= 3:
                 break
             if _cand['slug'] != _second['slug'] and all(x['slug'] != _cand['slug'] for x in hero_items):
                 hero_items.append(_cand)
