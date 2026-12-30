@@ -24,15 +24,38 @@ LAT = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 NO_LOC = re.compile(r'<span[^>]*class="[^"]*no-num-localize[^"]*"[^>]*>.*?</span>', re.S | re.I)
 
 
+# (main 30/12 11:47) التوكن اللاتيني (رقم رحلة، موديل، إصدار، كود) مايتحوّلش: FZ1073
+# كان بيطلع FZ١٬٠٧٣ — رقم رحلة تاني خالص. الأرقام العربية للنص العربي بس، والتوكن
+# اللاتيني بيتصلّح لاتيني والفاصل الألفي بيتشال منه.
+_TOKEN = re.compile(r'[A-Za-z][A-Za-z0-9\u066c\u066b,.:_/+#-]*[A-Za-z0-9]|[A-Za-z]')
+
+
+def loc_digits(text):
+    if not text:
+        return text
+    out, pos = [], 0
+    for m in _TOKEN.finditer(text):
+        seg = text[pos:m.start()]
+        if seg:
+            out.append(seg.translate(TR))
+        tok = re.sub(r'(?<=[0-9\u0660-\u0669])[\u066c,](?=[0-9\u0660-\u0669])', '', m.group(0))
+        out.append(tok.translate(LAT))
+        pos = m.end()
+    tail = text[pos:]
+    if tail:
+        out.append(tail.translate(TR))
+    return ''.join(out)
+
+
 def _convert_text(part):
-    """نحوّل النص مع استثناء معرّف الرخصة."""
+    """نحوّل النص مع استثناء معرّف الرخصة والتوكنات اللاتينية."""
     out = []
     n = 0
     pos = 0
     for m in LIC.finditer(part):
         seg = part[pos:m.start()]
         if seg:
-            conv = seg.translate(TR)
+            conv = loc_digits(seg)
             if conv != seg:
                 n += 1
             out.append(conv)
@@ -40,7 +63,7 @@ def _convert_text(part):
         pos = m.end()
     tail = part[pos:]
     if tail:
-        conv = tail.translate(TR)
+        conv = loc_digits(tail)
         if conv != tail:
             n += 1
         out.append(conv)
