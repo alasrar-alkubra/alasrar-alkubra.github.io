@@ -343,8 +343,6 @@ FEED_WORKERS = 3
 # ميزانية معالجة الصفوف بعد وصولها (ليست ميزانية جلب): لا تُستخدم لتخطي مصدر.
 WIRE_BUDGET = 900
 FEED_FAILURES = {}
-FEEDS_DOWN = []        # (main 30/12 05:12) الأساسي والاحتياطي سقطوا
-FEED_FALLBACKS = []    # فيدات اشتغلت من بحث جوجل بعد ما الأساسي سقط
 # المصادر التي لم تُقرأ: تجاوزتها الميزانية، أو فشلت، أو عادت فارغة.
 # حارس السحب الناقص يقرأ هذه القائمة، فمصدر يسقط لا يمر صامتًا.
 SKIPPED_FEEDS = []
@@ -513,46 +511,9 @@ def _run_queue_seconds():
         print('api read failed: run %s (%r) - queue is unmeasured' % (rid, _exc), file=sys.stderr)
         return None
 
-FEED_UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
-           '(KHTML, like Gecko) Chrome/120.0 Safari/537.36')
-# المضيف مش دايماً نطاق الناشر: feeds.bbci.co.uk مش موقع بي بي سي العربي.
-FALLBACK_SITE = {'feeds.bbci.co.uk': 'bbc.com', 'rss.dw.com': 'dw.com',
-                 'www.aa.com.tr': 'aa.com.tr'}
-
-
-def _feed_fallback_url(url, force=None):
-    """بحث جوجل نيوز لنفس الصحيفة — None لو الفيد نفسه من جوجل أصلًا."""
-    if 'news.google.com' in url:
-        return None
-    host = (urllib.parse.urlparse(url).netloc or '').lower()
-    site = FALLBACK_SITE.get(host) or re.sub(r'^(?:www|feeds|rss)\.', '', host)
-    if not site or '.' not in site:
-        return None
-    return _gnq(site, force) if force else (GN % site)
-
-
-def _feed_with_fallback(url, name, force=None):
-    """الأساسي، ولو سقط نجرب بحث جوجل لنفس الصحيفة.
-
-    يُعيد (entries, err, via): via = 'primary' أو 'fallback' أو '' لو الاتنين سقطوا.
-    (main 30/12 05:12) سقوط الفيد على IP التشغيلة مش عطل مصدر — لازم يكون له طريق
-    تاني، وإلا الخبر بيغيب من غير ما حد يعرف.
-    """
-    entries, err = _fetch_feed(url)
-    if entries:
-        return entries, '', 'primary'
-    fb = _feed_fallback_url(url, force)
-    if not fb:
-        return None, err or 'empty', ''
-    e2, err2 = _fetch_feed(fb)
-    if e2:
-        return e2, '', 'fallback'
-    return None, '%s | fallback: %s' % (err or 'empty', err2 or 'empty'), ''
-
-
 def _fetch_feed(url):
     """قراءة خلاصة واحدة بمهلة قصيرة. تُعيد (entries, err)."""
-    ua = FEED_UA
+    ua = 'Mozilla/5.0' if 'youm7.com' in url else None
     last = ''
     for attempt in (1, 2):
         try:
@@ -584,20 +545,18 @@ def live_wire(now):
     contrib = {}
     SKIPPED_FEEDS.clear()
     FEED_FAILURES.clear()
-    FEEDS_DOWN.clear()
-    FEED_FALLBACKS.clear()
     plan = SEC_FEEDS + [(u, n, None) for u, n in FEEDS]
     # كل المصادر في تشغيل واحد، بالتوازي: مصدر بطيء لا يمنع قراءة غيره
     fetched = {}
     _tf = time.time()
     with ThreadPoolExecutor(max_workers=FEED_WORKERS) as ex:
-        futs = {ex.submit(_feed_with_fallback, u, _n, _f): i for i, (u, _n, _f) in enumerate(plan)}
+        futs = {ex.submit(_fetch_feed, u): i for i, (u, _n, _f) in enumerate(plan)}
         for fut in as_completed(futs):
             i = futs[fut]
             try:
                 fetched[i] = fut.result()
             except Exception as exc:
-                fetched[i] = (None, str(exc), '')
+                fetched[i] = (None, str(exc))
     _PH['feeds'] = time.time() - _tf
     started = time.time()
     for i, (url, name, force) in enumerate(plan):
@@ -605,17 +564,13 @@ def live_wire(now):
             if name not in SKIPPED_FEEDS:
                 SKIPPED_FEEDS.append(name)
             continue
-        entries, err, via = fetched.get(i, (None, 'not fetched', ''))
+        entries, err = fetched.get(i, (None, 'not fetched'))
         if not entries:
             # فشل حقيقي (429 أو مهلة أو خلاصة فارغة): يُسجَّل بسببه ويُعاد في التشغيل التالي
             FEED_FAILURES[name] = err or 'empty'
-            if via == '' and name not in FEEDS_DOWN:
-                FEEDS_DOWN.append(name)   # الأساسي والاحتياطي: ده اللي القارئ بيحسّه
             if name not in SKIPPED_FEEDS:
                 SKIPPED_FEEDS.append(name)
             continue
-        if via == 'fallback' and name not in FEED_FALLBACKS:
-            FEED_FALLBACKS.append(name)
         capk = name if force is None else name + '/' + force
         for en in entries:
             if contrib.get(capk, 0) >= PER_FEED_CAP:
@@ -692,14 +647,6 @@ def live_wire(now):
     print('feeds read: %d of %d' % (len(plan) - len(SKIPPED_FEEDS), len(plan)), file=sys.stderr)
     if SKIPPED_FEEDS:
         print('feeds skipped (%ds budget or failed):' % WIRE_BUDGET, ', '.join(SKIPPED_FEEDS), file=sys.stderr)
-    # (main 30/12 05:12) سطر إلزامي كل بناء، بالأسامي، ٠ أو أكتر. الفيد الساقط مش
-    # مشكلة فيد — المشكلة إننا مش عارفين. الرقم لوحده مش معلومة، والاسم هو المعلومة.
-    print('feeds down: %d%s' % (len(FEEDS_DOWN),
-                                (' (' + ', '.join(FEEDS_DOWN) + ')') if FEEDS_DOWN else ''),
-          file=sys.stderr)
-    if FEED_FALLBACKS:
-        print('feeds via google-news fallback: %d (%s)'
-              % (len(FEED_FALLBACKS), ', '.join(FEED_FALLBACKS)), file=sys.stderr)
     if GN_DROPPED:
         from collections import Counter as _C
         print('google-news rows dropped:', dict(_C(GN_DROPPED)), file=sys.stderr)
@@ -3821,6 +3768,8 @@ try:
             NO_IMAGE_SLUGS.add(_s0)
 except (OSError, ValueError):
     NO_IMAGE_SLUGS = set()
+BANNED_CREDITS = ('سكاي نيوز', 'sky news', 'skynews', 'sky-news')
+BANNED_CREDIT_DROPS = []
 try:
     _pe = json.load(open(os.path.join(ROOT, 'content/photo-exclusions.json'), encoding='utf-8'))
     for _r in (_pe.get('reject') or []):
@@ -3836,6 +3785,14 @@ try:
         if _slug and _img:
             if str(_slug).strip() in EXCLUDED_PHOTOS:
                 print('source photo excluded by the desk: %s' % (_slug,), file=sys.stderr)
+                continue
+            # كريدت من مصدر ممنوع (main 30/12 06:42): «سكاي نيوز» وأخواتها. الصورة
+            # والكريدت الاتنين بيسقطوا من الخريطة، والكارت بياخد فريم القسم بدل ما
+            # التمريرة تصلّحها كل بناء من جديد والرقم يفضل 19.
+            _crb = str((_v or {}).get('credit') or '').strip()
+            if _crb and any(_b in _crb.lower() for _b in BANNED_CREDITS):
+                print('banned-credit photo dropped: %s (%s)' % (_slug, _crb), file=sys.stderr)
+                BANNED_CREDIT_DROPS.append(str(_slug).strip())
                 continue
             # HEAD قبل الكارت (main 20/12 06:46): أي /assets/news/ مش موجود أو فاضي
             # على القرص بيطلع صورة مكسورة على الهوست. الفحص محلي قبل النشر،
@@ -3874,6 +3831,10 @@ try:
             if _cu:
                 SOURCE_CREDIT_URLS[str(_slug).strip()] = _cu
     print('source photos: %d mapped' % len(SOURCE_PHOTOS), file=sys.stderr)
+    # (main 30/12 06:42) الرقم دايمًا بيتطبع، والغياب مش معلومة (main 26/12 20:05).
+    print('banned-credit dropped: %d%s' % (
+        len(BANNED_CREDIT_DROPS),
+        (' - ' + ' - '.join(BANNED_CREDIT_DROPS)) if BANNED_CREDIT_DROPS else ''), file=sys.stderr)
     # (main 28/12 22:36) صورة الخبر مسجّلة باسم السلَغ القديم: تتسجّل كمان باسم السلَغ
     # الحيّ، وإلا الصفحة اللي القارئ بيشوفها بتقع على فريم محايد والصورة موجودة على
     # السلَغ الميت (كوبا ٢٨/١٢: …27ab «صورة تعبيرية» و…19b5 عليها صورة هافانا).
