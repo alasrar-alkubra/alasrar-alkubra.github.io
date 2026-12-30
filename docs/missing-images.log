@@ -1,6 +1,5 @@
 missing image: /assets/news/anfjarat-waatrad-msyrat-maadya-aljysh-alkwty-yaln-altsdy-lh-2006.jpg -> /assets/fallback/neutral-news-court-empty-hall.jpg on /section/arabi/page/10/index.html
 missing image: /assets/news/ala-wqa-twtr-syasy-mtsaad-makrwn-fy-lbnan-9e85.jpg -> /assets/fallback/neutral-news-court-empty-hall.jpg on /section/arabi/page/11/index.html
-missing image: /assets/news/tramb-ythm-aldymqratyyn-bmsaada-ayran-bad-tathr-qanwn-aldfaa-faa5.jpg -> /assets/fallback/neutral-news-court-empty-hall.jpg on /section/siyasa/page/12/index.html
 missing image: /assets/news/altdkhm-fy-almghrb-yrtfa-ala-balmea-fy-nwfmbr-41d3.jpg -> /assets/fallback/neutral-news-court-empty-hall.jpg on /section/iqtisad/page/13/index.html
 missing image: /assets/news/yt-uMCMI1iBi9c.jpg -> /assets/fallback/neutral-news-court-empty-hall.jpg on /section/video/index.html
 missing image: /assets/news/yt-gjltdaI66XA.jpg -> /assets/fallback/neutral-news-corridor-doors.jpg on /section/video/index.html
@@ -624,7 +623,8 @@ no photo: added /assets/fallback/suez-canal-ships.jpg to /news/msr-tdyn-asthdaf-
 photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallback/weather-sea.jpg on /news/makrwn-rda-ala-trmb-an-kan-hnak-bld-yryd-alslam-fhw-awkranya-3c04/
 photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallback/weather-sea.jpg on /news/ajtmaa-wzary-dwly-fy-brlyn-lldfa-nhw-tswya-dblwmasya-llhrb-a-dad4/
 photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallback/weather-sea.jpg on /news/albrlman-alarby-ydyn-alaatdaat-alayranya-ala-alkwyt-wyhdhr-m-ab04/
-photo re-pick: /assets/fallback/data-center.jpg -> /assets/fallback/weather-sea.jpg on /news/akhtraq-alktrwny-ytal-3-shrkat-tyran-wthdhyr-llmsafryn-9eff/
+photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/weather-sea.jpg on /news/akhtraq-alktrwny-ytal-3-shrkat-tyran-wthdhyr-llmsafryn-9eff/
+photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallback/dam-reservoir.jpg on /news/wjbat-khfyfa-qd-tsl-ala-20-mn-sarat-alywm-wathrha-ala-alqlb-f2d5/
 photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/weather-sea.jpg on /news/mstthmr-bytkwyn-almkhdrm-skaryamwtshy-yhdhr-alamla-qd-thbt-a-40ae/
 no photo: added /assets/fallback/weather-sea.jpg to /news/alnyaba-ttalb-bsraa-althryat-lkshf-ghmwd-alathwr-ala-jtha-da-11de/
 photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallback/dam-reservoir.jpg on /news/dmyat-wkfr-alshykh-wshmal-syna-wmtrwh-tndm-lltamyn-alshy-als-7947/
@@ -638,7 +638,7 @@ photo re-pick: /assets/fallback/data-center.jpg -> /assets/fallback/weather-sea.
 photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallback/weather-sea.jpg on /news/zylynsky-yaln-tnfydh-awl-drba-najha-balsarwkh-albalysty-alaw-2403/
 photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallback/dam-reservoir.jpg on /news/almrkzy-alalmany-almnafsa-alsynya-tqwd-nmw-sadratna-4f8a/
 photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallback/dam-reservoir.jpg on /news/alsyn-tkhfd-tklfa-alaqtrad-wtshdd-hmaya-althwylat-4b57/
-photo re-pick: /assets/fallback/data-center.jpg -> /assets/fallback/weather-sea.jpg on /news/kartha-fy-byrw-anhyar-ardy-mkhyf-ysqt-ashrat-alqtla-c692/
+photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallback/weather-sea.jpg on /news/kartha-fy-byrw-anhyar-ardy-mkhyf-ysqt-ashrat-alqtla-c692/
 assign: /assets/fallback/neutral-world-osaka-skyline.jpg on /news/amlyat-hwthya-fy-alsawdya-walthalf-yokd-aatrad-sarwkh-wthlat-6c1f/
 photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallback/weather-sea.jpg on /news/bnwk-knda-tTmy-n-alamla-bad-mwja-shb-naqdy-khwf-hjwm-alyktrwny/
 photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallback/dam-reservoir.jpg on /news/sha-alazam-tbda-mn-alghdha-khyarat-trfa-hsa-aljsm-mn-alkalsy-046e/
@@ -763,6 +763,7 @@ no photo: added /assets/fallback/dam-reservoir.jpg to /news/Dbt-mthm-balnSb-fy-b
 photo re-pick: /assets/fallback/data-center.jpg -> /assets/fallback/weather-sea.jpg on /news/twsea-astkhdam-aldhka-alastnaay-fy-aljamat-tbqa-lmshrw-qanwn-tnzym-altalym-alrqmy/
 no photo: added /assets/fallback/weather-sea.jpg to /news/alastmaa-laqwal-malk-mkhzn-mtabkh-alwmytal-lkshf-mlabsat-hry-1b19/
 photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallback/weather-sea.jpg on /news/mraslwn-bla-hdwd-tndd-bwda-khtyr-llhryat-fy-twns-7182/
+photo re-pick: /assets/fallback/european-central-bank.jpg -> /assets/fallback/dam-reservoir.jpg on /news/mfwdya-allajeyn-fqdan-shkhs-fy-albhr-khlal-a14a/
 photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallback/dam-reservoir.jpg on /news/bsbb-mwazna-2027-aalam-abry-alknyst-alasraeyly-mhdd-balhl-wa-4527/
 photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallback/dam-reservoir.jpg on /news/astqala-wzyr-yabany-bad-fdyha-altbraat-89cb/
 photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallback/weather-sea.jpg on /news/dbt-3-ashkhas-bthma-alnsb-ala-rjl-aamal-ajnby-walastyla-ala-786f/
@@ -872,6 +873,7 @@ photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallba
 photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallback/weather-sea.jpg on /news/alhlal-alahmr-yHdhr-mn-trdy-jwdh-alhwa/
 no photo: added /assets/fallback/neutral-economy-handshake.jpg to /news/basm-mrsy-ydafa-an-laaby-alkra-dwrhm-la-yql-an-ay-fea-akhra-f0bf/
 no photo: added /assets/fallback/dam-reservoir.jpg to /news/aljryda-alrsmya-tnshr-qrar-wzyr-aladl-btkhwyl-add-mn-alaamly-7973/
+no photo: added /assets/fallback/dam-reservoir.jpg to /news/abd-alhlym-aly-njm-alzmalk-alsabq-ytard-lhadth-syr-a092/
 photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallback/dam-reservoir.jpg on /news/alamarat-ahala-almthm-fy-akhttaf-taera-flay-dby-ala-almhakma-8d06/
 photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallback/dam-reservoir.jpg on /news/dbt-69-mthma-fy-57-qdya-mkhdrat-bmhyt-almdars-waljamaat-ala-2ec1/
 photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallback/weather-sea.jpg on /news/wzyra-albyea-tbhth-ma-nzyrtha-alamaratya-tazyz-altaawn-wdras-7ab6/
@@ -952,12 +954,13 @@ photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallba
 photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallback/dam-reservoir.jpg on /news/alywnyfyl-tstad-lbd-alanshab-mn-jnwb-lbnan-88ce/
 photo re-pick: /assets/fallback/european-central-bank.jpg -> /assets/fallback/weather-sea.jpg on /news/althrwa-almadnya-tsnd-12-qtaa-jdyd-llbhth-an-aldhhb-walfwsfat-25-dysmb-2026-c7e3/
 photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallback/weather-sea.jpg on /news/bnjladysh-tda-shrta-lawda-alshykha-hsyna-mn-alhnd-altslym-aw-baa3/
-no photo: added /assets/fallback/dam-reservoir.jpg to /news/aljysh-alswdany-ytsda-lhjwm-balmsyrat-ala-alqdarf-87ac/
+photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallback/dam-reservoir.jpg on /news/aljysh-alswdany-ytsda-lhjwm-balmsyrat-ala-alqdarf-87ac/
 photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallback/weather-sea.jpg on /news/wzyra-altnmya-almhlya-walbyea-trfa-drja-alastadad-balmhafzat-b3e5/
 photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallback/dam-reservoir.jpg on /news/sarwkh-balysty-ala-kyyf-wdnybrw-fy-aql-mn-saaa-no14/
 photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallback/dam-reservoir.jpg on /news/ghwtyrysh-yghadr-mnsbh-b-qlb-mthql-fy-wqt-ttzayd-alnzaaat-1864/
 no photo: added /assets/fallback/weather-snow.jpg to /news/reys-mkhabrat-msr-wsdam-hftr-yshddan-ala-twhyd-mossat-lybya-27c2/
 photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallback/dam-reservoir.jpg on /news/wzyr-alkhrba-wfrna-65-mlyar-mtr-mkab-ghaz-bqyma-ttkhta-38-ml-0c83/
+photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallback/dam-reservoir.jpg on /news/ayznkwt-ahdaf-alhrb-almstmra-ala-jbhat-mtadda-lm-tthqq-bad-69ec/
 photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallback/weather-sea.jpg on /news/aajl-aljysh-alasraeyly-yaln-asthdaf-hafla-yqwl-anha-shhna-as-e23b/
 photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallback/weather-sea.jpg on /news/mhmd-sad-fa-ayd-myladh-rhla-allmba-mn-adwar-alhamsh-ala-sdar-09b1/
 no photo: added /assets/fallback/weather-sea.jpg to /news/qrar-jdyd-mn-alnyaba-bshan-tbyb-tnta-alrahl-hsam-th-bad-tshr-5637/
@@ -1139,7 +1142,7 @@ photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallba
 photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallback/weather-sea.jpg on /news/asttlaa-57-balmea-mn-alasraeylyyn-la-ytwqawn-akmal-hkwma-ayz-9ea2/
 assign: /assets/fallback/neutral-sport-ball-grass.jpg on /news/trtyb-hdafy-aldwry-almsry-qbl-aljwla-11-njm-mwdrn-ynfrd-bals-b0b1/
 photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallback/weather-sea.jpg on /news/sydat-sla-alahly-btla-afryqya-llmra-althanya-ala-altwaly-ala-02ea/
-photo re-pick: /assets/fallback/fb-sport-athletics-stadium.jpg -> /assets/fallback/dam-reservoir.jpg on /news/reys-alwzra-yftth-almrhla-alawla-mn-mrkz-mjdy-yaqwb-llqlb-fy-a848/
+no photo: added /assets/fallback/dam-reservoir.jpg to /news/reys-alwzra-yftth-almrhla-alawla-mn-mrkz-mjdy-yaqwb-llqlb-fy-a848/
 assign: /assets/fallback/neutral-egypt-institutional-facade.jpg on /news/arba-wfyat-fy-48-saaa-bhwadth-mtfrqa-fy-swhaj-9bf6/
 no photo: added /assets/fallback/weather-sea.jpg to /news/asaba-arbaa-ashkhas-athr-sqwt-jdar-alyhm-athna-alaml-fy-sywa-681d/
 no photo: added /assets/fallback/weather-sea.jpg to /news/wfyt-aybwla-fy-alkwnghw-aldymqratya-trtafa-ila-6678-mn-13346-esaba-7a3d/
