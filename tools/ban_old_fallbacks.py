@@ -724,11 +724,17 @@ def main(root='docs'):
             _PAGE['seal'] = 0
             _PAGE['fixed'] = 0
             _slug0 = rel[1] if (rel and rel[0] == 'news' and len(rel) > 1) else ''
+            # (main 30/12 22:12) العدّ والتسمية على صفحات الأخبار والرئيسية بس: في
+            # صفحات الأرشيف الكارت ملوش <article> حواليه، فالحارس بيقرا نص الصفحة
+            # ويحسب الخبر «مش مصري» وهو مصري — ٩٨١٣ إنذار كاذب على ٣٧٤٠ صفحة.
+            # الأرشيف بيطلع في سطر «غير محسوم» بره الأحمر.
             _egc = _eg_country_hits(t, sec, article=(rel[0] == 'news' if rel else False))
-            if _egc:
+            if _egc and (rel[:1] == ['news'] or rel == ['index.html']):
                 _pstats['egcountry'] = _pstats.get('egcountry', 0) + len(_egc)
                 _pstats.setdefault('egcnames', []).append(
                     '%s[%s]' % ('/'.join(rel) or 'index', ','.join(sorted(set(_egc)))))
+            elif _egc:
+                _pstats['egunjudged'] = _pstats.get('egunjudged', 0) + 1
             try:
                 t2 = clean(t, sec, sets, default, union, _caps, _st,
                            article=(rel[0] == 'news' if rel else False), slug=_slug0)
@@ -803,27 +809,25 @@ def main(root='docs'):
         sys.stderr.write('front dup dedupe skipped: %r\n' % (_e_fd,))
     # (main 30/12 21:26) الرقم اللي بيحاسب: الفريم المصري اللي فضل على الرئيسية
     # بعد تمريرة المكرر — دي آخر حاجة بتلمس الصور، واللي بيوصل الزائر.
+    # (main 30/12 22:12) السطر بيتطبع مهما حصل: لو index.html مش موجود الرقم مايغيبش.
+    _left = []
     try:
-        _pf = os.path.join(root, 'index.html')
-        _sf = open(_pf, encoding='utf-8').read()
+        _sf = open(os.path.join(root, 'index.html'), encoding='utf-8').read()
         _left = _eg_country_hits(_sf, '', article=False)
-        sys.stderr.write('fallback guard: %d Egyptian-country frame(s) left on the front page '
-                         'after the dup pass (by country, not by name)\n' % (len(_left),))
-        # (main 30/12 21:52) سطر واحد بيبدأ بـ«egyptian frames» عشان يوصل لـbuild-notes:
-        # الفلتر هناك بيحتفظ بآخر سطرين لكل بادئة، و«fallback guard:» بيتقصف.
-        _egc_miss = [x for x in _COUNTRY if _COUNTRY.get(x) == 'Egypt'
-                     and not any(h in x for h in EG_FILE)]
-        _en = _pstats.get('egcnames') or []
-        _more = (' (+%d page(s))' % (len(_en) - 8)) if len(_en) > 8 else ''
-        sys.stderr.write(
-            'egyptian frames: %d frame(s) marked Egypt in frames-index, %d the name pattern '
-            'alone would miss · %d Egyptian-country frame(s) on a non-Egyptian story · '
-            '%d left on the front page after the dup pass%s\n'
-            % (sum(1 for v in _COUNTRY.values() if v == 'Egypt'), len(_egc_miss),
-               _pstats.get('egcountry', 0), len(_left),
-               (' · names: ' + '; '.join(_en[:8]) + _more) if _en else ''))
     except Exception as _e_lf:
         sys.stderr.write('fallback guard: front country check skipped: %r\n' % (_e_lf,))
+    _egc_miss = [x for x in _COUNTRY if _COUNTRY.get(x) == 'Egypt'
+                 and not any(h in x for h in EG_FILE)]
+    _en = _pstats.get('egcnames') or []
+    _more = (' (+%d page(s))' % (len(_en) - 8)) if len(_en) > 8 else ''
+    sys.stderr.write(
+        'egyptian frames: %d frame(s) marked Egypt in frames-index, %d the name pattern '
+        'alone would miss · %d Egyptian-country frame(s) on a non-Egyptian story '
+        '(news pages + home) · %d left on the front page after the dup pass · '
+        'unjudged: %d archive page(s)%s\n'
+        % (sum(1 for v in _COUNTRY.values() if v == 'Egypt'), len(_egc_miss),
+           _pstats.get('egcountry', 0), len(_left), _pstats.get('egunjudged', 0),
+           (' · names: ' + '; '.join(_en[:8]) + _more) if _en else ''))
     # (main 30/12 21:26) الكارت والصفحة بنفس الصورة — بعد المكرر، عشان ده آخر حاجة
     # بتحدد اللي الزائر بيشوفه.
     try:
