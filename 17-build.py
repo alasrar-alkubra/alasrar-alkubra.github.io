@@ -5808,6 +5808,28 @@ def _pick_slug_copy(cur, new):
 
 
 AR_DIGITS = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+# (main 30/12 11:47) التوكن اللاتيني (FZ1073، Boeing737، v2.1) مايتحوّلش عربي: رقم
+# الرحلة كان بيطلع FZ١٬٠٧٣ — مُعرِّف بيخرّب معناه. نفس القاعدة في tools/arabic_digits.py.
+_LAT_DIGITS = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+_LAT_TOKEN = re.compile(r'[A-Za-z][A-Za-z0-9\u066c\u066b,.:_/+#-]*[A-Za-z0-9]|[A-Za-z]')
+
+
+def _loc_digits(text):
+    """أرقام عربية في النص، وتوكن لاتيني يفضل لاتيني والفاصل الألفي بيتشال منه."""
+    if not text:
+        return text
+    out, pos = [], 0
+    for m in _LAT_TOKEN.finditer(text):
+        seg = text[pos:m.start()]
+        if seg:
+            out.append(seg.translate(AR_DIGITS))
+        tok = re.sub(r'(?<=[0-9\u0660-\u0669])[\u066c,](?=[0-9\u0660-\u0669])', '', m.group(0))
+        out.append(tok.translate(_LAT_DIGITS))
+        pos = m.end()
+    tail = text[pos:]
+    if tail:
+        out.append(tail.translate(AR_DIGITS))
+    return ''.join(out)
 
 
 def _apply_arabic_digits(seq):
@@ -5817,13 +5839,13 @@ def _apply_arabic_digits(seq):
         for _k in ('title', 'headline', 'standfirst', 'ed_headline', 'ed_standfirst', 'img_caption', 'front_caption'):
             _v = _it.get(_k)
             if isinstance(_v, str) and _v:
-                _nv = _v.translate(AR_DIGITS)
+                _nv = _loc_digits(_v)
                 if _nv != _v:
                     _it[_k] = _nv
                     _n += 1
         _b = _it.get('body')
         if isinstance(_b, list):
-            _it['body'] = [p.translate(AR_DIGITS) if isinstance(p, str) else p for p in _b]
+            _it['body'] = [_loc_digits(p) if isinstance(p, str) else p for p in _b]
         # كلام الديسك (ed_headline/ed_standfirst/ed_body) بيتطبّق بعد التحويل، فكان بيرجّع
         # الأرقام الغربية تاني (main 19/12 16:31). نحوّله هو كمان.
         _eb = _it.get('ed_body')
