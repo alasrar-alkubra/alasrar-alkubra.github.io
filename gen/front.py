@@ -479,6 +479,24 @@ def _lead(it, used):
 def _six(items, used):
     if not items:
         return ''
+    # (main 30/12 20:32) العمود بقى «مختارات»: مفيش مادة أقدم من ٦ ساعات، والترتيب
+    # جواه زي ما هو (قسم ثم عمر). لو النافذة خلّت أقل من كارتين، نكمّل من الأحدث
+    # بغض النظر عن القسم — العمود مايفضلش فاضي ولا كارتين. الهيرو والشريط
+    # و«أحدث الأخبار» ما بيتغيّروش.
+    _now6 = _D.get('now') or _R.now()
+
+    def _age6(i):
+        try:
+            return max(0.0, (_now6 - i['dt']).total_seconds() / 3600.0)
+        except Exception:
+            return 999.0
+
+    _win = [i for i in items if _age6(i) <= 6.0]
+    if len(_win) < 2:
+        _out = [i for i in items if i not in _win]
+        _out.sort(key=_age6)
+        _win = _win + _out[:2 - len(_win)]
+    items = _win
     _seen6 = set()
     _u6 = []
     for _i in items:
@@ -504,7 +522,10 @@ def _six(items, used):
                    '<time datetime="%s">%s</time></span></a></li>'
                    % (_li_cls, it['slug'], _media, _R.e(_R.secname(it)),
                       _R.e(it['headline']), _R.iso(it['dt']), _R.when(it['dt'])))
-    return '<ul class="f2-six">%s</ul>' % ''.join(lis)
+    if not lis:
+        return ''
+    return ('<div class="f2-pick"><div class="f2-pick-h"><h2>مختارات</h2></div>'
+            '<ul class="f2-six">%s</ul></div>' % ''.join(lis))
 
 
 def _section(slug, title, items, used):
