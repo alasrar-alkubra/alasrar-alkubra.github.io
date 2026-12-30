@@ -563,6 +563,28 @@ def wrong_photos(root, tbl=None):
                             return blk.replace(mi.group(1), repl, 1)
                         t = _ART.sub(_card, t)
                     continue
+                # (main 30/12 08:39) شيل الصورة من غير بديل بيسيب figure فاضي وكريدت
+                # مصدر تحت ولا حاجة — أسوأ من صورة غلط. الصورة الغلط بتتبدل بفريم القسم
+                # والكابشن بيقول «صورة تعبيرية»، مش «الصورة: <الناشر>».
+                _fig = re.compile(r'<figure\b[^>]*>(?:(?!</figure>).)*?%s(?:(?!</figure>).)*?</figure>'
+                                  % re.escape(key), re.S)
+                _fm = _fig.search(t)
+                if _fm:
+                    hit += 1
+                    _blk = _fm.group(0)
+                    _cat = re.search(r'<span class="pfig-cat">([^<]*)</span>', _blk)
+                    _frames = (_card_frames(tbl, _psec, root) or []) if tbl is not None else []
+                    _repl = next((f for f in _frames if f not in t), None) or SEAL
+                    if _repl == SEAL:
+                        seal_used[0] += 1
+                    else:
+                        frame_used[0] += 1
+                    _new = ('<figure class="pfig"><img src="%s" alt="صورة تعبيرية" width="728" '
+                            'height="410" loading="eager" referrerpolicy="no-referrer">'
+                            '<figcaption class="pfig-cap"><span class="pfig-cat">%s</span>'
+                            'صورة تعبيرية</figcaption></figure>'
+                            % (_repl, _cat.group(1) if _cat else _psec or 'أحدث الأخبار'))
+                    t = t[:_fm.start()] + _new + t[_fm.end():]
                 pat = re.compile(r'<img\b[^>]*src="[^"]*%s[^"]*"[^>]*>' % re.escape(key))
                 while True:
                     m = pat.search(t)
@@ -589,6 +611,54 @@ def wrong_photos(root, tbl=None):
     if dropped:
         sys.stderr.write('wrong-photos: %d image(s) dropped on %d page(s) · card frames: %d from the section, %d the seal\n' % (dropped, pages, frame_used[0], seal_used[0]))
     return dropped
+
+
+def repair_empty_pfig(root, tbl=None):
+    """figure بلا صورة: كابشن وكريدت مصدر تحت ولا حاجة (main 30/12 08:39).
+
+    تمريرة wrong-photos كانت بتشيل الصورة وتسيب الـfigure — الصفحة بتطلع بكابشن
+    «الصورة: القاهرة ٢٤» تحت فراغ. هنا الفريم بيترجع من جدول القسم والكابشن بيقول
+    «صورة تعبيرية»، والعدد بيتطبع بالاسم.
+    """
+    pat = re.compile(r'<figure class="pfig">(?:(?!</figure>).)*?</figure>', re.S)
+    fixed = 0
+    names = []
+    for base, _dirs, files in os.walk(root):
+        for fn in files:
+            if not fn.endswith('.html'):
+                continue
+            p = os.path.join(base, fn)
+            try:
+                t = open(p, encoding='utf-8').read()
+            except OSError:
+                continue
+            if '<figure class="pfig">' not in t:
+                continue
+
+            def _fix(m):
+                blk = m.group(0)
+                if '<img' in blk:
+                    return blk
+                _cat = re.search(r'<span class="pfig-cat">([^<]*)</span>', blk)
+                _psec = _cat.group(1) if _cat else ''
+                _frames = (_card_frames(tbl, _psec, root) or []) if tbl is not None else []
+                _repl = next((f for f in _frames if f not in t), None) or SEAL
+                return ('<figure class="pfig"><img src="%s" alt="صورة تعبيرية" width="728" '
+                        'height="410" loading="eager" referrerpolicy="no-referrer">'
+                        '<figcaption class="pfig-cap"><span class="pfig-cat">%s</span>'
+                        'صورة تعبيرية</figcaption></figure>' % (_repl, _psec or 'أحدث الأخبار'))
+
+            nt = pat.sub(_fix, t)
+            if nt != t:
+                fixed += 1
+                names.append(p.replace(os.sep, '/').split('/docs/')[-1])
+                try:
+                    open(p, 'w', encoding='utf-8').write(nt)
+                except OSError:
+                    pass
+    sys.stderr.write('empty pfig repaired: %d page(s)%s\n'
+                     % (fixed, (' - ' + ' - '.join(names[:20])) if names else ''))
+    return fixed
 
 
 def mounir_swap(root):
@@ -1249,6 +1319,7 @@ def main(root):
         sys.stderr.write('image dedupe failed: %r\n' % (exc,))
     try:
         wrong_photos(root, _frame_table(root))
+        repair_empty_pfig(root, _frame_table(root))
         mounir_swap(root)
     except Exception as exc:  # pragma: no cover
         sys.stderr.write('wrong-photos failed: %r\n' % (exc,))
