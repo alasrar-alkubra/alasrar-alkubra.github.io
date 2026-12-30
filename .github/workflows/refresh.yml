@@ -695,7 +695,7 @@ jobs:
               _out = open('/tmp/frames.out', encoding='utf-8', errors='replace').read().splitlines() + _out
           except Exception:
               pass
-          _want = ('hero photos', 'hero diag', 'hero cand', 'hero rendered', 'videos:', 'onerror:', 'retract:', 'photos:', 'live results:', 'fixtures', 'fixture dedup', 'wire recent:', 'WIRE STALE:', 'wire feed stale:',
+          _want = ('hero photos', 'hero diag', 'hero cand', 'hero rendered', 'videos:', 'onerror:', 'onerror external fallback', 'retract:', 'photos:', 'live results:', 'fixtures', 'fixture dedup', 'wire recent:', 'WIRE STALE:', 'wire feed stale:',
                    'modified:', 'tpl:', 'frame guard:', 'photo guard:', 'neutral credit:', 'hawadeth frames:', 'map refs:', 'map MISSING:', 'credit guard:', 'sitemap:',
                    'fallback guard:', 'payload:', 'index:', 'archive', 'edition file skipped (stale):', 'edition: skipped part', 'edition filter:', 'image gate:', 'edition: row kept (evergreen):',
                    'egyptian frames', 'photo restore:', 'edition:',
