@@ -19530,6 +19530,16 @@
    "credit": "الصورة: الشرق الأوسط",
    "from": "jsonld",
    "match": "caption"
+  },
+  "dbt-3294-snfa-mn-almwad-alghdhaeya-mnthya-alslahya-fy-haybr-0fef": {
+   "page": "https://www.cairo24.com/2556391",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/200/0/800x450o/98.webp",
+   "alt": "جانب من المضبوطات",
+   "fetched": "2026-12-30",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "alt/title"
   }
  }
 }
