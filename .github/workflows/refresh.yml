@@ -680,7 +680,7 @@ jobs:
                    'modified:', 'tpl:', 'frame guard:', 'photo guard:', 'neutral credit:', 'hawadeth frames:', 'map refs:', 'map MISSING:', 'credit guard:', 'sitemap:',
                    'fallback guard:', 'payload:', 'index:', 'archive', 'edition file skipped (stale):', 'edition: skipped part', 'edition filter:', 'image gate:', 'edition: row kept (evergreen):',
                    'egyptian frames', 'photo restore:', 'edition:',
-                   'feeds failed', 'feeds read:', 'feed contribution:', 'feed failed',
+                   'feeds failed', 'feeds read:', 'feed contribution:', 'feed failed', 'feeds down:', 'feeds via google-news fallback:',
                    'wire no page:', 'editorial only:', 'wire dup collapsed:', 'hero pool:', 'hero photo pool:', 'build duration:', 'slug suffix guard:', 'card guard:', 'frame retire guard:', 'internal links:', 'api read', 'front photos:', 'front dup dedupe:', 'poster check:', 'home images:', 'own-section frames:', 'seal cap:', 'image dedupe:', 'wrong-photos:', 'alt digits:', 'home rows:', 'home guard:', 'hawadeth frames:',
                    'frame type/credit:', 'frame final pass:', 'frame alt pass:', 'frame path guard:',
                    'live:', 'scripts:', 'display time', 'slug invalid:', 'slug alias rescue:', 'slug aliases:', 'ed slug not live:', 'update not applied:', 'update not shown:', 'update body not shown:', 'edition rows without authored_at:', 'override skipped: edition is newer:', 'override without authored_at', 'desk updates applied:', 'desk update skipped:', 'desk update not shown:', 'desk updates scan failed:', 'editorial skipped:',
