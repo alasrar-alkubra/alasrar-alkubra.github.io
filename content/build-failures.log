@@ -6,89 +6,6 @@ section feeds: 16
 edition: skipped source-photos.json - no publish time
 sitemap: 0 news url(s) carried a build-time date and were re-dated from the page record
 sitemap: dropped 22 url(s) with no file
-sitemap: 3804 news pages on disk / 3646 in sitemap / 0 missing (49 added this build, 158 excluded)
-image gate: replaced 20 missing image paths
-photo guard: 243 page(s) got a generic photo, 869 caption(s) unified
-neutral credit: 1 page(s), 1 caption(s)
-card alt: 3940 page(s) fixed
-duplicate pass: 326 row(s), 4 merged, 14 near
-slug aliases: 87
-section redirects: 26
-Traceback (most recent call last):
-  File "/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/build.py", line 1125, in <module>
-    exec(compile(_src, '17-build.py', 'exec'))
-  File "17-build.py", line 9931, in <module>
-  File "17-build.py", line 9055, in main
-    print('edition report skipped: %r' % (_rex,), file=sys.stderr)
-     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "17-build.py", line 9055, in <genexpr>
-    print('edition report skipped: %r' % (_rex,), file=sys.stderr)
-                                         ^^^^^^^
-  File "17-build.py", line 8951, in _lmt
-    _ed_slugs = [str(e.get('slug') or '').strip() for e in _ed_rows
-         ^^^^^^^^^^^^
-  File "17-build.py", line 8945, in _lastmod
-    _edf_dt = _edf_dt.replace(tzinfo=D.TZ)
-^^^^^^^^
-AttributeError: 'str' object has no attribute 'tzinfo'
---- end of build log ---
-2026-12-30T08:11:37Z | run 52708675784 | event workflow_dispatch | sha d54baa7130f8cf688ae958f65db12906392b99b8 | log captured below
---- last 80 lines of the build log ---
-edit applied (append): ksr-kht-trd-llsrf-alshy-balaskndrya-wtkthyf-albhth-an-amal-m-f94a
-edit applied (append): bad-aamyn-mn-alhrwb-reysa-wzra-bnjladysh-tsl-ala-alhdwd-wst-08dd
-edit applied (append): anqlab-syara-amal-fy-traa-balbhyra-wasaba-nhw-ashryn-aamla-0e5e
-PAGE DROPPED alahly-yhzm-alrja-3-1-fy-alkwnfdralya-w-ytsdr-mjmwath (no archive record or empty body)
-PUBLISHED BUT GONE: 1: alahly-yhzm-alrja-3-1-fy-alkwnfdralya-w-ytsdr-mjmwath
-edit applied (append): zyada-almrtbat-2027-tfasyl-rfa-ajwr-alkhas-bzyada-1500-jnyh-23ab
-edit applied (append): altalym-alaaly-taln-fwz-aalm-msry-bjaeza-rjl-alaam-2026-fy-j-8899
-edit applied (append): altalym-alaaly-taln-fwz-aalm-msry-bjaeza-rjl-alaam-2026-fy-j-8899
-edit applied (append): zyada-almrtbat-2027-tfasyl-rfa-ajwr-alkhas-bzyada-1500-jnyh-23ab
-edit applied (append): aswan-azaa-shaby-lmnyr-aljmaa-25-dsembr
-edit applied (append): afttaH-marD-ma-qbl-allgha-llfnan-ahmd-mHy-Hmza-bqaa-afq
-edit applied (append): altmwyn-tkhfydat-600-mnfth-30-slaa-15-25-balmia-hatta-nhaya-rmdan-3d5a
-edit applied (append): fydyw-shaeaa-arz-almylad-tnthy-bmasaa-fy-nyjyrya-99a3
-edit applied (append): oman-antkhabat-bldya-balmscan-alalktrwny-26-dysmb-2026-h9f2
-edit applied (append): algham-bhrya-tashtl-alnar-fy-naqlty-nft-bmdyq-hrmz-26-dysmb-2026-e5f1
-edit applied (append): aljysh-alymny-14-sarwkha-hwthya-ala-taz-walhwthyon-yalnwn-b681
-edit applied (append): wsael-aalam-ymnya-gharat-sawdya-asthdft-alqsr-aljmhwry-wst-s-7f33
-edit applied (append): alswdan-yaln-athywbya-dwla-mtadya-wyttkhth-kl-alajraat-7236
-edit applied (append): gharat-asraeylya-mkthfa-ala-albqa-bad-aghtyal-qayd-hzb-allh-fd2d
-edit applied (append): mhkma-alqahra-aljdyda-tsdr-alywm-hkmha-fy-dawa-ataab-dd-mhmd-7304
-edit applied (append): tramb-yaln-drba-amyrkya-ala-mnshat-askrya-fy-hafana-0626
-edit applied (append): alswdan-ythm-athywbya-bdam-hjwm-hdwdy-b-alaf-mqatl-3b91
-edit applied (replace): asaba-rjal-amn-fy-byrwt-bsbb-qnbla-alqaha-ansar-hzb-allh-0592
-edit applied (append): wzyr-kharjya-msr-ysl-dmshq-bawl-zyara-mndh-sqwt-alasd-0855
-edit applied (append): ksr-kht-trd-llsrf-alshy-balaskndrya-wtkthyf-albhth-an-amal-m-f94a
-edit applied (append): bad-aamyn-mn-alhrwb-reysa-wzra-bnjladysh-tsl-ala-alhdwd-wst-08dd
-edit applied (append): anqlab-syara-amal-fy-traa-balbhyra-wasaba-nhw-ashryn-aamla-0e5e
-edit applied (append): zyada-almrtbat-2027-tfasyl-rfa-ajwr-alkhas-bzyada-1500-jnyh-23ab
-edit applied (append): altalym-alaaly-taln-fwz-aalm-msry-bjaeza-rjl-alaam-2026-fy-j-8899
-edit applied (append): altalym-alaaly-taln-fwz-aalm-msry-bjaeza-rjl-alaam-2026-fy-j-8899
-edit applied (append): zyada-almrtbat-2027-tfasyl-rfa-ajwr-alkhas-bzyada-1500-jnyh-23ab
-edit applied (append): aswan-azaa-shaby-lmnyr-aljmaa-25-dsembr
-edit applied (append): afttaH-marD-ma-qbl-allgha-llfnan-ahmd-mHy-Hmza-bqaa-afq
-edit applied (append): altmwyn-tkhfydat-600-mnfth-30-slaa-15-25-balmia-hatta-nhaya-rmdan-3d5a
-edit applied (append): fydyw-shaeaa-arz-almylad-tnthy-bmasaa-fy-nyjyrya-99a3
-edit applied (append): oman-antkhabat-bldya-balmscan-alalktrwny-26-dysmb-2026-h9f2
-edit applied (append): algham-bhrya-tashtl-alnar-fy-naqlty-nft-bmdyq-hrmz-26-dysmb-2026-e5f1
-edit applied (append): aljysh-alymny-14-sarwkha-hwthya-ala-taz-walhwthyon-yalnwn-b681
-edit applied (append): wsael-aalam-ymnya-gharat-sawdya-asthdft-alqsr-aljmhwry-wst-s-7f33
-edit applied (append): alswdan-yaln-athywbya-dwla-mtadya-wyttkhth-kl-alajraat-7236
-edit applied (append): gharat-asraeylya-mkthfa-ala-albqa-bad-aghtyal-qayd-hzb-allh-fd2d
-edit applied (append): mhkma-alqahra-aljdyda-tsdr-alywm-hkmha-fy-dawa-ataab-dd-mhmd-7304
-edit applied (append): tramb-yaln-drba-amyrkya-ala-mnshat-askrya-fy-hafana-0626
-edit applied (append): alswdan-ythm-athywbya-bdam-hjwm-hdwdy-b-alaf-mqatl-3b91
-edit applied (replace): asaba-rjal-amn-fy-byrwt-bsbb-qnbla-alqaha-ansar-hzb-allh-0592
-edit applied (append): wzyr-kharjya-msr-ysl-dmshq-bawl-zyara-mndh-sqwt-alasd-0855
-edit applied (append): ksr-kht-trd-llsrf-alshy-balaskndrya-wtkthyf-albhth-an-amal-m-f94a
-edit applied (append): bad-aamyn-mn-alhrwb-reysa-wzra-bnjladysh-tsl-ala-alhdwd-wst-08dd
-edit applied (append): anqlab-syara-amal-fy-traa-balbhyra-wasaba-nhw-ashryn-aamla-0e5e
-_redirects: 113 rule(s)
-ads: 0 campaign(s) checked
-section feeds: 16
-edition: skipped source-photos.json - no publish time
-sitemap: 0 news url(s) carried a build-time date and were re-dated from the page record
-sitemap: dropped 22 url(s) with no file
 sitemap: 3805 news pages on disk / 3647 in sitemap / 0 missing (49 added this build, 158 excluded)
 image gate: replaced 20 missing image paths
 photo guard: 244 page(s) got a generic photo, 867 caption(s) unified
@@ -197,4 +114,87 @@ section redirects: 26
 edition.json written: 2629 rows
 source photos applied at point of use: 2401 rows
 {"items": 4113, "sections": {"tarikh": 88, "misr": 185, "alami": 386, "fan": 208, "riyada": 331, "taelim": 125, "iqtisad": 286, "arabi": 283, "akhbar": 391, "siyasa": 318, "front": 1, "hawadeth": 513, "sihha": 224, "teknologia": 190, "siyara": 1, "sayarat": 22, "video": 12}, "pages": 4136, "base": "https://alasrar-alkubra.github.io", "built": "2026-12-30T11:01:15.519747+02:00", "hash": "e88ed58e97170dfc", "last_change": "2026-12-30T11:01+02:00"}
+--- end of build log ---
+2026-12-30T09:09:28Z | run 52717549762 | event workflow_dispatch | sha 80197a8dc0faf2bf2befea83c5423481e9cc6ff7 | log captured below
+--- last 80 lines of the build log ---
+edit applied (append): aswan-azaa-shaby-lmnyr-aljmaa-25-dsembr
+edit applied (append): afttaH-marD-ma-qbl-allgha-llfnan-ahmd-mHy-Hmza-bqaa-afq
+edit applied (append): altmwyn-tkhfydat-600-mnfth-30-slaa-15-25-balmia-hatta-nhaya-rmdan-3d5a
+edit applied (append): fydyw-shaeaa-arz-almylad-tnthy-bmasaa-fy-nyjyrya-99a3
+edit applied (append): oman-antkhabat-bldya-balmscan-alalktrwny-26-dysmb-2026-h9f2
+edit applied (append): algham-bhrya-tashtl-alnar-fy-naqlty-nft-bmdyq-hrmz-26-dysmb-2026-e5f1
+edit applied (append): aljysh-alymny-14-sarwkha-hwthya-ala-taz-walhwthyon-yalnwn-b681
+edit applied (append): wsael-aalam-ymnya-gharat-sawdya-asthdft-alqsr-aljmhwry-wst-s-7f33
+edit applied (append): alswdan-yaln-athywbya-dwla-mtadya-wyttkhth-kl-alajraat-7236
+edit applied (append): gharat-asraeylya-mkthfa-ala-albqa-bad-aghtyal-qayd-hzb-allh-fd2d
+edit applied (append): mhkma-alqahra-aljdyda-tsdr-alywm-hkmha-fy-dawa-ataab-dd-mhmd-7304
+edit applied (append): tramb-yaln-drba-amyrkya-ala-mnshat-askrya-fy-hafana-0626
+edit applied (append): alswdan-ythm-athywbya-bdam-hjwm-hdwdy-b-alaf-mqatl-3b91
+edit applied (replace): asaba-rjal-amn-fy-byrwt-bsbb-qnbla-alqaha-ansar-hzb-allh-0592
+edit applied (append): wzyr-kharjya-msr-ysl-dmshq-bawl-zyara-mndh-sqwt-alasd-0855
+edit applied (append): ksr-kht-trd-llsrf-alshy-balaskndrya-wtkthyf-albhth-an-amal-m-f94a
+edit applied (append): bad-aamyn-mn-alhrwb-reysa-wzra-bnjladysh-tsl-ala-alhdwd-wst-08dd
+edit applied (append): anqlab-syara-amal-fy-traa-balbhyra-wasaba-nhw-ashryn-aamla-0e5e
+_redirects: 113 rule(s)
+ads: 0 campaign(s) checked
+section feeds: 16
+edition: skipped source-photos.json - no publish time
+sitemap: 0 news url(s) carried a build-time date and were re-dated from the page record
+sitemap: dropped 22 url(s) with no file
+sitemap: 3813 news pages on disk / 3655 in sitemap / 0 missing (50 added this build, 158 excluded)
+sitemap drop: 5 page(s) removed from the map (redirect stubs + retired)
+stale pages: 4 not built this run, 0 note(s) rewritten to their own build stamp, 4 already correct, 0 skipped, 156 redirect stub(s), 5 retired page(s) marked noindex, drop list 163, in the map 5, urls 3987 -> 3982, on disk 3982
+sitemap: recent 500 url(s) (cap 500) at /sitemap-recent.xml
+sitemap: news redirect stubs excluded: 0
+sitemap: news 331 url(s) in the last 48h (cap 1000)
+sitemap: index 1 sitemap(s) at /sitemap_index.xml (sitemap.xml)
+sitemap: feed 50 item(s), newest Wed, 30 Dec 2026 09:05:58 +0000
+INSTALL STALE: 10 payload(s) stopped retrying and waiting for a decision: neutral-art-cinema.part1.json, neutral-art-cinema.part2.json, neutral-art-curtain.part1.json, neutral-edu-pencils.part1.json, neutral-edu-pencils.part2.json, neutral-edu-textbooks.part1.json, payload-redirects-and-ed0940.json, payload-refresh-deploy-guard.json, today4-1-2026-12-21.json, today4r-5-2026-12-21.json
+edition report: 1464 parts, 2631 rows, 10 without effect, stale=False
+wire recent: newest_source_item_at=2026-12-30T11:04+02:00 age=0.0h rows=93 official=https://alasrar-alkubra.github.io/wire-recent.json (from wire-state)
+wire-recent published: 93 rows from wire-state at 2026-12-30T11:05+02:00
+wire recent: newest_source_item_at=2026-12-30T11:04+02:00 rows=93 source=wire-state dst=/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/docs/wire-recent.json
+EMPTY BODY REFUSED (4): anqtaa-wdaf-almyah-an-add-mn-almnatq-baldqhlya-12-saaa-alsbt-4473, awbr-tbya-tsjylat-mkalmat-alamla-lmtwry-aldhka-alastnaay-ltd-a0f2, akhtraq-alktrwny-ytal-3-shrkat-tyran-wthdhyr-llmsafryn-9eff, reys-shaba-almkhabz-rghyf-alkhbz-almdam-mstmr-b20-qrsha-rghm-1f52
+page frames: 955 page(s) took their section frame, 308 excluded (crime/death), 0 seal (no section table)
+photos: 8 auto-wired by slug, 39 with no matching slug
+hawadeth frames: court=659, fire=182, injury=451, police=842, roads=513, unknown=136, work=92
+slug alias rescue: rows 149 photos 11 items 0
+build duration: 163.3s (queue=89s wait=0.3s feeds=7.9s rest=155.1s)
+ed slug not live: 0 of 2717 slug(s) from 1464 ed file(s) in the last 24h
+update body not shown: 10 page(s) whose newest edition text is not in the page
+update body not shown: alahly-yatdhr-rsmya-an-almsharka-fy-btwla-alswbr-almsry-ff4d (ed-20261226-2150.json, missing text: ل فرض عقوبات غير منصوص عليها في اللائحة.)
+update body not shown: aljysh-alasraeyly-yaln-asthdaf-qyady-barz-fy-hmas-bqtaa-ghza-9276 (ed-20261226-2210.json, missing text: الإسرائيلية أن المستهدف هو المسؤول عن تو)
+update body not shown: thtm-mrwhya-mhmla-bmwad-lmshrwa-lltaqa-alkhrwmaeya-wst-nybal-e9f2 (ed-20261227-0950.json, missing text: ، كما لم تُعلن ملابسات الحادث أو أسبابه.)
+update body not shown: aljryda-alrsmya-qanwn-jdyd-btkhsys-mlyar-jnyh-mn-sndwqy-thya-9dcc (ed-20261227-1430.json, missing text: لغ المخصص من صندوق تحيا مصر بنحو مليار و · أصدر الرئيس عبد الفتاح السيسي القانون)
+update body not shown: tdafd-qbla-hfl-fy-yaondy-wastqbal-almstshfa-11-jthma-9b01 (ed-20261227-1530.json, missing text: ي في جولته الإفريقية الذي يشهد اضطرابات. · وقع تدافع ليل السبت في العاصمة الكامي)
+update body not shown: gharat-asraeylya-ala-dahya-byrwt-aljnwbya-f632 (ed-20261228-0210-dahya.json, missing text:  من حزب الله على غارات الضاحية الجنوبية.)
+update body not shown: asaba-rjal-amn-fy-byrwt-bsbb-qnbla-alqaha-ansar-hzb-allh-0592 (ed-20261228-0220-beirut.json, missing text:  ساعات من تشييع القائد العسكري في الحزب.)
+update body not shown: ybda-ttbyqh-alywm-alreys-alsysy-ysdq-ala-qanwn-tkhsis-arsda-dacf (ed-20261228-0320-misr.json, missing text: انون من ثلاث مواد، بحسب الجريدة الرسمية. · بعد تصديق الرئيس عبد الفتاح السيسي عل)
+update body not shown: bad-aldrba-hafana-tqta-alaqatha-aldblwmasya-ma-washntn-19b5 (ed-20261228-1650-cubacut.json, missing text: والصواريخ الهجومية، وهو ما تنفيه هافانا. · أعلن وزير الخارجية الكوبي برونو رودري)
+update body not shown: aljysh-alswdany-ytsda-lhjwm-balmsyrat-ala-alqdarf-87ac (ed-20261230-1030-sudan-gedaref-update.json, missing text: ي بلدة جندا وها الإثيوبية، على مسافة نحو)
+update body not shown: 10 of 117 page(s) checked (8.5%)
+update body not shown: alahly-yatdhr-rsmya-an-almsharka-fy-btwla-alswbr-almsry-ff4d (ed-20261226-2150.json, missing text: ل فرض عقوبات غير منصوص عليها في اللائحة.)
+update body not shown: aljysh-alasraeyly-yaln-asthdaf-qyady-barz-fy-hmas-bqtaa-ghza-9276 (ed-20261226-2210.json, missing text: الإسرائيلية أن المستهدف هو المسؤول عن تو)
+update body not shown: thtm-mrwhya-mhmla-bmwad-lmshrwa-lltaqa-alkhrwmaeya-wst-nybal-e9f2 (ed-20261227-0950.json, missing text: ، كما لم تُعلن ملابسات الحادث أو أسبابه.)
+update body not shown: aljryda-alrsmya-qanwn-jdyd-btkhsys-mlyar-jnyh-mn-sndwqy-thya-9dcc (ed-20261227-1430.json, missing text: لغ المخصص من صندوق تحيا مصر بنحو مليار و · أصدر الرئيس عبد الفتاح السيسي القانون)
+update body not shown: tdafd-qbla-hfl-fy-yaondy-wastqbal-almstshfa-11-jthma-9b01 (ed-20261227-1530.json, missing text: ي في جولته الإفريقية الذي يشهد اضطرابات. · وقع تدافع ليل السبت في العاصمة الكامي)
+update body not shown: gharat-asraeylya-ala-dahya-byrwt-aljnwbya-f632 (ed-20261228-0210-dahya.json, missing text:  من حزب الله على غارات الضاحية الجنوبية.)
+update body not shown: asaba-rjal-amn-fy-byrwt-bsbb-qnbla-alqaha-ansar-hzb-allh-0592 (ed-20261228-0220-beirut.json, missing text:  ساعات من تشييع القائد العسكري في الحزب.)
+update body not shown: ybda-ttbyqh-alywm-alreys-alsysy-ysdq-ala-qanwn-tkhsis-arsda-dacf (ed-20261228-0320-misr.json, missing text: انون من ثلاث مواد، بحسب الجريدة الرسمية. · بعد تصديق الرئيس عبد الفتاح السيسي عل)
+update body not shown: bad-aldrba-hafana-tqta-alaqatha-aldblwmasya-ma-washntn-19b5 (ed-20261228-1650-cubacut.json, missing text: والصواريخ الهجومية، وهو ما تنفيه هافانا. · أعلن وزير الخارجية الكوبي برونو رودري)
+update body not shown: aljysh-alswdany-ytsda-lhjwm-balmsyrat-ala-alqdarf-87ac (ed-20261230-1030-sudan-gedaref-update.json, missing text: ي بلدة جندا وها الإثيوبية، على مسافة نحو)
+update line missing: 847 of 3654 page(s) with a newer update than the publish time
+applied part text missing: 10 of 117 applied page(s) - alahly-yatdhr-rsmya-an-almsharka-fy-btwla-alswbr-almsry-ff4d · aljysh-alasraeyly-yaln-asthdaf-qyady-barz-fy-hmas-bqtaa-ghza-9276 · thtm-mrwhya-mhmla-bmwad-lmshrwa-lltaqa-alkhrwmaeya-wst-nybal-e9f2 · aljryda-alrsmya-qanwn-jdyd-btkhsys-mlyar-jnyh-mn-sndwqy-thya-9dcc · tdafd-qbla-hfl-fy-yaondy-wastqbal-almstshfa-11-jthma-9b01 · gharat-asraeylya-ala-dahya-byrwt-aljnwbya-f632 · asaba-rjal-amn-fy-byrwt-bsbb-qnbla-alqaha-ansar-hzb-allh-0592 · ybda-ttbyqh-alywm-alreys-alsysy-ysdq-ala-qanwn-tkhsis-arsda-dacf · bad-aldrba-hafana-tqta-alaqatha-aldblwmasya-ma-washntn-19b5 · aljysh-alswdany-ytsda-lhjwm-balmsyrat-ala-alqdarf-87ac
+BUILD FAILED: 10 applied edition row(s) whose newest text is not on the page - over 3, so the build itself is wrong, not one page
+sitemap: dropped 0 redirect/retired page(s) after the build (3982 -> 3982)
+image gate: replaced 19 missing image paths
+photo guard: 242 page(s) got a generic photo, 874 caption(s) unified
+neutral credit: 1 page(s), 1 caption(s)
+card alt: 3950 page(s) fixed
+duplicate pass: 329 row(s), 4 merged, 14 near
+slug aliases: 87
+section redirects: 26
+edition.json written: 2631 rows
+source photos applied at point of use: 2403 rows
+{"items": 4119, "sections": {"tarikh": 88, "misr": 185, "alami": 386, "fan": 208, "riyada": 333, "taelim": 125, "iqtisad": 286, "arabi": 283, "akhbar": 391, "siyasa": 318, "front": 1, "hawadeth": 514, "sihha": 224, "teknologia": 190, "siyara": 1, "sayarat": 22, "video": 12}, "pages": 4142, "base": "https://alasrar-alkubra.github.io", "built": "2026-12-30T11:05:58.604756+02:00", "hash": "1ec9159b44b25a66", "last_change": "2026-12-30T11:05+02:00"}
 --- end of build log ---
