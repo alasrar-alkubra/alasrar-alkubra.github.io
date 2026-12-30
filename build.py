@@ -2427,6 +2427,50 @@ except Exception as _eps:
 # (29/12 12:12) عدّاد صور المصدر على صفحة حوادث في نقاط محددة من البناء:
 # الرقم في المتن مش دليل على الملف، والفرق بين النقطتين هو التمريرة اللي بتشيلهم.
 
+# (main 30/12 11:20) سطر «آخر تحديث» لازم يطابق اللي الصفحة بتعلنه لجوجل. الصفحات اللي
+# `dateModified` فيها أحدث من `datePublished` ومفيش عليها السطر: بنكتبه من نفس الحقل اللي
+# البيانات المنظمة بتقراه، بعد البايلاين، فالاتنين ما يختلفوش أبدًا. والعدّاد كل بناء.
+try:
+    import glob as _rg5, os as _ro5, re as _re6, datetime as _dt5
+    _UL_DM = _re6.compile(r'"dateModified"\s*:\s*"([^"]+)"')
+    _UL_DP = _re6.compile(r'"datePublished"\s*:\s*"([^"]+)"')
+    _UL_BY = _re6.compile(r'<div class="pbyline">[\s\S]*?</div>')
+    _UL_AR = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+
+    def _ul_clock(v):
+        d = _dt5.datetime.fromisoformat(v.replace('Z', '+00:00'))
+        h = d.hour % 12 or 12
+        return ('%d:%02d %s' % (h, d.minute, 'ص' if d.hour < 12 else 'م')).translate(_UL_AR)
+
+    _ul_n = 0
+    _ul_seen = 0
+    for _ulp in _rg5.glob(_ro5.path.join('docs', 'news', '*', 'index.html')):
+        try:
+            _ulh = open(_ulp, encoding='utf-8').read()
+        except OSError:
+            continue
+        _uldm, _uldp = _UL_DM.search(_ulh), _UL_DP.search(_ulh)
+        if not (_uldm and _uldp) or _uldm.group(1) == _uldp.group(1):
+            continue
+        _ul_seen += 1
+        if 'pby-upd' in _ulh:
+            continue
+        _ulb = _UL_BY.search(_ulh)
+        if not _ulb:
+            continue
+        _ulline = ('<p class="pby-upd">آخر تحديث: <time datetime="%s">%s</time></p>'
+                   % (_uldm.group(1), _ul_clock(_uldm.group(1))))
+        try:
+            open(_ulp, 'w', encoding='utf-8').write(_ulh[:_ulb.end()] + _ulline + _ulh[_ulb.end():])
+            _ul_n += 1
+        except OSError:
+            pass
+    print('update line backfilled: %d of %d page(s) with a newer dateModified'
+          % (_ul_n, _ul_seen), file=sys.stderr)
+except Exception as _ulx:
+    _sh.stderr.write('update line backfilled: unmeasured (%r)\n' % (_ulx,))
+
+
 # (main 30/12 10:03) أي onerror بيشاور على دومين خارجي: ممنوع. الصفحة بتوعد إن الصور
 # من عندنا، والصورة المكسورة كانت بتودّي IP القارئ لجوجل. البديل فريم محلي من مكتبتنا،
 # والسطر بيتطبع في كل بناء — و`0` معلومة، والغياب مش معلومة.
