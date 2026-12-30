@@ -1,0 +1,25 @@
+{
+ "batch_id": "pq-2026-12-30-1138",
+ "created_at": "2026-12-30T11:58:32+00:00",
+ "filter": "floor 600 + stamp/logo/watermark (unchanged)",
+ "items": [
+  {
+   "n": 1,
+   "slug": "hsad-kra-alyd-fy-2026-thlatha-alqab-afryqya-wdhhbya-almtwst-ce49",
+   "image_path": "pq-2026-12-30-1138/001.jpg",
+   "w": 600,
+   "h": 338,
+   "source_page": "https://www.elbalad.news/7237248",
+   "candidate_url": "https://media.elbalad.news/2026/12/large/878237415603202612270732553255.jpg",
+   "source_host": "www.elbalad.news",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "e5b1c68f149f767c6a0cb97a5f4504d42ff37a57",
+   "from": "img",
+   "alt": "حصاد 2026.. هيمنة أفريقية وإنجازات عالمية تزين عرش كرة اليد المصرية",
+   "match": "caption",
+   "dup_of": null
+  }
+ ],
+ "sheets": []
+}
