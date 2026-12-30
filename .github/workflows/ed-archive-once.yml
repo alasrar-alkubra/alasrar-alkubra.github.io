@@ -1,6 +1,6 @@
 name: ed archive once
 
-# (main 30/12 08:47) مرة واحدة: دمج أجزاء الطبعة الأقدم من ٧٢ ساعة في content/ed/_archive.json
+# (main 30/12 08:47) مرة واحدة: دمج أجزاء الطبعة الأقدم من ٢٤ ساعة في content/ed/_archive.json
 # واحد، وحذف الأجزاء الأصلية. بيقلّل ١٣١٨ ملف لملف واحد، وصفر صفوف بتضيع.
 # الملف ده بيتشال بعد ما يشتغل — مش حارس ولا جدولة.
 
@@ -25,7 +25,7 @@ jobs:
 
           TZ = datetime.timezone(datetime.timedelta(hours=2))
           NOW = datetime.datetime.now(TZ)
-          CUT = NOW - datetime.timedelta(hours=72)
+          CUT = NOW - datetime.timedelta(hours=24)
           d = 'content/ed'
 
           def stamp(pd):
@@ -72,13 +72,24 @@ jobs:
               merged = prev_rows + merged
               ever += sum(1 for e in prev_rows if e.get('evergreen'))
 
-          # الطابع = أحدث جزء قديم (يعني لسه أقدم من ٢٤ ساعة) — فالسلوك زي ما هو بالحرف:
-          # البناء بيقراه وبيعتبره قديم وبياخد صفوف الـevergreen بس، زي الأجزاء ما كانت.
-          maxg = old[-1][0] if old else NOW
+          # (main 30/12 08:54) الطابع = **أقدم** جزء مؤرشف، مش أحدثه: الطابع هو اللي بيقرر
+          # إذا كان الملف «قديم» عند البناء. لو حطينا أحدث جزء (٢٤ ساعة بالظبط) الملف يقرب
+          # يبقى طازة وصفوفه تتطبق كلها — تغيير في الموقع مش مطلوب. الأقدم بيضمن إن
+          # الملف يتقرا كقديم ويتاخد منه صفوف الـevergreen بس، زي الأجزاء ما كانت.
+          _stamps = [g for g, n, pd in old]
+          if os.path.exists(ap):
+              try:
+                  _pg = datetime.datetime.fromisoformat(str(json.load(open(ap, encoding='utf-8')).get('generated_at')).replace('Z', '+00:00'))
+                  if _pg.tzinfo is None:
+                      _pg = _pg.replace(tzinfo=TZ)
+                  _stamps.append(_pg)
+              except Exception:
+                  pass
+          maxg = min(_stamps) if _stamps else NOW
           out = {
               'version': 1,
               'generated_at': maxg.isoformat(),
-              'note': 'أرشيف أجزاء الطبعة الأقدم من ٧٢ ساعة — كل الصفوف هنا بترتيبها، مش محذوفة (main 30/12 08:47)',
+              'note': 'أرشيف أجزاء الطبعة الأقدم من ٢٤ ساعة — كل الصفوف هنا بترتيبها، مش محذوفة (main 30/12 08:47)',
               'entries': merged,
           }
           json.dump(out, open(ap, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
