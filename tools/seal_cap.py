@@ -478,11 +478,15 @@ def wrong_photos(root, tbl=None):
     كريديت تحت صورة غلط أسوأ من مفيش كريديت.
     """
     fp = 'content/wrong-photos.json'
+    # (main 30/12 07:45) التمريرة كانت بترجع ٠ في صمت، والرقم الغايب مش معلومة.
+    # السطر ده بيقول الملف اللي اتقرا وكام صورة عرفها، قبل أي مطابقة.
     try:
         data = json.load(open(fp, encoding='utf-8'))
-    except Exception:
+    except Exception as _wexc:
+        sys.stderr.write('wrong-photos: cannot read %s (%r)\n' % (fp, _wexc))
         return 0
     if not isinstance(data, dict):
+        sys.stderr.write('wrong-photos: %s is not an object\n' % (fp,))
         return 0
     imgs = []
     og_map = {}
@@ -499,6 +503,7 @@ def wrong_photos(root, tbl=None):
                 elif isinstance(v, list):
                     imgs += [x for x in v if isinstance(x, str) and x]
     imgs = sorted({i.strip() for i in imgs if i.strip()})
+    sys.stderr.write('wrong-photos: %d image(s) known from %s\n' % (len(imgs), fp))
     if not imgs:
         return 0
     dropped = pages = 0
