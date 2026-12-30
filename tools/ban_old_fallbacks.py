@@ -589,6 +589,14 @@ def _audit(t2, sec, sets, default, article=False):
     return outside, egbad
 
 
+def _lead_fig_name(html):
+    """اسم فريم الفيجور الرئيسية في صفحة الخبر. الصفحات بتكتب <figure class="pfig">
+    مش art-lead، فالتعبير القديم ما كان بيطابق ولا صفحة — والحارس كان بيحكم على
+    الكروت الجانبية بدل صورة الخبر (main 30/12 22:27)."""
+    _mf = re.search(r'<figure[^>]*>[\s\S]{0,700}?<img[^>]*src="/assets/fallback/([^"]+)"', html)
+    return _mf.group(1) if _mf else ''
+
+
 def _eg_country_hits(html, sec, article=False):
     """فريم مسجّل country=Egypt على خبر مش مصري — بالبلد من frames-index، مش بالاسم.
     (main 30/12 21:26) العدد ده بيطبع في كل بناء، ومش بيوقف النشر."""
@@ -597,18 +605,20 @@ def _eg_country_hits(html, sec, article=False):
     if article:
         _mh = re.search(r'<h1[^>]*>([\s\S]*?)</h1>', html)
         _h1 = re.sub(r'<[^>]+>', ' ', _mh.group(1)) if _mh else ''
-    _figimg = ''
-    _mf = re.search(r'<figure[^>]*class="[^"]*art-lead[\s\S]*?<img[^>]*src="/assets/fallback/([^"]+)"', html)
-    if _mf:
-        _figimg = _mf.group(1)
+    _figimg = _lead_fig_name(html)
     for m in IMG_RE.finditer(html):
         n = m.group(1)
         if _COUNTRY.get(n.lower()) != 'Egypt':
             continue
-        if article and n == _figimg:
-            if not title_is_eg(_h1, sec):
+        # (main 30/12 22:27) على صفحة الخبر الحكم على **صورة الخبر نفسها** بس (الفيجور
+        # الرئيسية). الكروت الجانبية «الأكثر قراءة» عنوانها مش عنوان الخبر، فالحارس
+        # كان بيحسبها خبر تاني ويطلع ٧٧٩٢ إنذار على صفحات الأخبار — نفس الغلطة بتاعة
+        # الأرشيف بس بشكل تاني.
+        if article:
+            if n == _figimg and not title_is_eg(_h1, sec):
                 out.append(n)
-        elif not card_is_eg(html, m.start(), card_sec(html, m.start(), sec)):
+            continue
+        if not card_is_eg(html, m.start(), card_sec(html, m.start(), sec)):
             out.append(n)
     return out
 
