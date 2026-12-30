@@ -7615,6 +7615,14 @@ def main():
             print('EMPTY BODY REFUSED (late) %s' % it['slug'], file=sys.stderr)
             continue
         # صفحة بلا صورة حقيقية: البطاقة التوضيحية لهذا الخبر إن وُجدت، وإلا فلا صورة
+        # (main 30/12 09:48) وقت التعديل الموثّق من سجل التعديل كان بيوصل للـJSON-LD بس،
+        # مش للسطر الظاهر: صفحة اتغيّر متنها النهاردة كانت بتفضل بختم نشر ١٧ ديسمبر
+        # ومفيش عليها «آخر تحديث». الاتنين بقوا من نفس المصدر، وده بيحصل قبل رسم المتن.
+        if not str(it.get('updated_at') or '').strip():
+            _mt0 = _modified_at(it['slug'])
+            if _mt0 and _iso_later(_mt0, str(it.get('dt') or '')):
+                it['updated_at'] = _mt0
+
         if not it.get('page_image') and not it.get('image'):
             _ex = explain_for(it)
             if _ex:
@@ -9358,6 +9366,34 @@ def post_build_checks():
           % (len(_bad_body), _checked_body, _bpct), file=sys.stderr)
     for _sB2, _fnB2, _fpB2 in _bad_body[:40]:
         print('update body not shown: %s (%s, missing text: %s)' % (_sB2, _fnB2, _fpB2), file=sys.stderr)
+
+    # (main 30/12 09:48) صفحة وقت تعديلها أحدث من نشرها بأكتر من ٣ ساعات لازم يبان عليها
+    # «آخر تحديث». السطر بيتطبع في كل بناء، و`0` معلومة مش غياب. الحارس بيبقى إلزامي
+    # بعد ما الرقم يوصل ٠ — الأحمر على تمريرة لسه بتتظبط بيوقف الموقع بلا سبب.
+    _upd_bad = 0
+    _upd_scan = 0
+    try:
+        for _sp in glob.glob(os.path.join(nd, '*', 'index.html')):
+            try:
+                _hh = open(_sp, encoding='utf-8').read()
+            except OSError:
+                continue
+            _dp = re.search(r'"datePublished"\s*:\s*"([^"]+)"', _hh)
+            _dm = re.search(r'"dateModified"\s*:\s*"([^"]+)"', _hh)
+            if not (_dp and _dm):
+                continue
+            _upd_scan += 1
+            try:
+                _a0 = datetime.datetime.fromisoformat(_dp.group(1).replace('Z', '+00:00'))
+                _b0 = datetime.datetime.fromisoformat(_dm.group(1).replace('Z', '+00:00'))
+            except ValueError:
+                continue
+            if (_b0 - _a0).total_seconds() > 3 * 3600 and 'آخر تحديث' not in _hh:
+                _upd_bad += 1
+    except Exception as _uexc:
+        print('update line missing: scan failed (%r)' % (_uexc,), file=sys.stderr)
+    print('update line missing: %d of %d page(s) with a newer update than the publish time'
+          % (_upd_bad, _upd_scan), file=sys.stderr)
     if _checked_body and (len(_bad_body) / float(_checked_body)) > 0.05:
         print('BUILD FAILED: %d of %d page(s) (%.1f%%) do not show their newest edition text - '
               'over 5%%, so the build itself is wrong, not one page' % (len(_bad_body), _checked_body, _bpct),
