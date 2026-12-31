@@ -1,0 +1,25 @@
+{
+ "batch_id": "pq-2026-12-31-2243",
+ "created_at": "2026-12-31T23:05:24+00:00",
+ "filter": "floor 600 + stamp/logo/watermark (unchanged)",
+ "items": [
+  {
+   "n": 1,
+   "slug": "andryh-zky-alhwar-byn-alknaes-almsrya-fy-afdl-halath-54ec",
+   "image_path": "pq-2026-12-31-2243/001.jpg",
+   "w": 600,
+   "h": 338,
+   "source_page": "https://www.elbalad.news/7239229",
+   "candidate_url": "https://media.elbalad.news/2026/12/large/7171768593896202612310850365036.jpg",
+   "source_host": "www.elbalad.news",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "28aa242fa610112e3947661033b3204fc0bef8e6",
+   "from": "img",
+   "alt": "أندريه زكي: توحيد أعياد الميلاد خلاف تقاويم لا عقيدة.. والسياسة تعقّد المشهد",
+   "match": "caption",
+   "dup_of": null
+  }
+ ],
+ "sheets": []
+}
