@@ -1,5 +1,14 @@
 {
- "applied": [],
+ "applied": [
+  {
+   "payload": "fix8-credits-v2.json",
+   "files": [
+    "content/source-photos.json"
+   ],
+   "already": [],
+   "frames": 0
+  }
+ ],
  "failed": [],
  "pruned": [],
  "pending_after": [
