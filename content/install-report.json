@@ -1,8 +1,23 @@
 {
- "applied": [],
+ "applied": [
+  {
+   "payload": "v36-neutral-politics-envelope-notebook.json",
+   "files": [
+    "assets/fallback/neutral-politics-envelope-notebook.jpg"
+   ],
+   "already": [],
+   "frames": 0
+  }
+ ],
  "failed": [
   {
    "payload": "v36-index-p1.json",
+   "error": "waiting for parts of content/frames-index.json: 1 of 2",
+   "fails": 2,
+   "stale": false
+  },
+  {
+   "payload": "v36-index-p2.json",
    "error": "waiting for parts of content/frames-index.json: 1 of 2",
    "fails": 1,
    "stale": false
@@ -12,7 +27,8 @@
  "pending_after": [
   "today4-1-2026-12-21.json",
   "today4r-5-2026-12-21.json",
-  "v36-index-p1.json"
+  "v36-index-p1.json",
+  "v36-index-p2.json"
  ],
  "stale": [
   "fix8-credits-1.json",
