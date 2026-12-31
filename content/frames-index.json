@@ -1,7 +1,7 @@
 {
- "version": 28,
- "generated": "2026-12-30",
- "note": "الملف المرجعي الوحيد للفريمات. الموزّع يقرا منه بس. المشالين في frames-retired.json باسبابهم. | v27 (main 30/12 08:45): 26 فريم كان الفهرس بيوعد بيهم ومش على الديسك اتشالوا — البوابة (frame path gate) بتثبت إن مفيش صفحة بتشاور عليهم، فمفيش صفحة اتأثرت.",
+ "version": 29,
+ "generated": "2026-12-31",
+ "note": "الملف المرجعي الوحيد للفريمات. الموزّع يقرا منه بس. المشالين في frames-retired.json باسبابهم.",
  "rules": [
   "مفيش وش إنسان حقيقي باين",
   "أقل من ١٢٠٠ عرض مرفوض",
@@ -197,15 +197,19 @@
    {
     "frame": "neutral-news-auditorium-seats",
     "file": "neutral-news-auditorium-seats.jpg",
-    "w": 1200,
-    "h": 675,
+    "depicts": "صفوف كراسي مدرج فاضية بلون أزرق رمادي، بلا وشوش وبلا لافتات وبلا شاشة",
+    "author": "baybiyik",
+    "source_file": "https://www.pexels.com/photo/2623869/",
+    "w": 1600,
+    "h": 1060,
     "country": null,
     "place": null,
-    "depicts": null,
     "licence": "Pexels License",
-    "author": null,
-    "source_file": null,
-    "constraint": null
+    "licence_url": "https://www.pexels.com/license/",
+    "constraint": null,
+    "section": "أحدث الأخبار",
+    "added": "2026-12-29",
+    "checked": "فحص بصري كامل + تقريب على الحواف"
    }
   ],
   "اقتصاد": [
@@ -340,19 +344,6 @@
     "constraint": null
    },
    {
-    "frame": "neutral-economy-coins",
-    "file": "neutral-economy-coins.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": null,
-    "licence": "Pexels License",
-    "author": null,
-    "source_file": null,
-    "constraint": null
-   },
-   {
     "frame": "neutral-economy-construction-cranes",
     "file": "neutral-economy-construction-cranes.jpg",
     "w": 1200,
@@ -470,19 +461,6 @@
     "constraint": null
    },
    {
-    "frame": "neutral-economy-markets-chart",
-    "file": "neutral-economy-markets-chart.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": null,
-    "licence": "Pexels License",
-    "author": null,
-    "source_file": null,
-    "constraint": null
-   },
-   {
     "frame": "neutral-economy-office-facade",
     "file": "neutral-economy-office-facade.jpg",
     "w": 1200,
@@ -576,19 +554,6 @@
    {
     "frame": "neutral-economy-solar-panels",
     "file": "neutral-economy-solar-panels.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": null,
-    "licence": "Pexels License",
-    "author": null,
-    "source_file": null,
-    "constraint": null
-   },
-   {
-    "frame": "neutral-economy-stocks-screen",
-    "file": "neutral-economy-stocks-screen.jpg",
     "w": 1200,
     "h": 675,
     "country": null,
@@ -795,6 +760,143 @@
     "author": null,
     "source_file": null,
     "constraint": null
+   },
+   {
+    "frame": "neutral-history-dunes-golden",
+    "file": "neutral-history-dunes-golden.jpg",
+    "w": 1600,
+    "h": 1199,
+    "country": null,
+    "place": null,
+    "depicts": "كثبان رملية ذهبية من فوق",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "liuguangxi",
+    "source_file": "https://www.pexels.com/photo/12033770/",
+    "source_cdn": "https://images.pexels.com/photos/12033770/pexels-photo-12033770.jpeg",
+    "constraint": null,
+    "section": "تاريخ وجغرافيا",
+    "added": "2026-12-29"
+   },
+   {
+    "frame": "neutral-river-dam-aerial",
+    "file": "neutral-river-dam-aerial.jpg",
+    "w": 1600,
+    "h": 1067,
+    "country": null,
+    "place": null,
+    "depicts": "سد ونهر وقرية وملعب من فوق — مش نهر مجرد",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "mo-eid-1268975",
+    "source_file": "https://www.pexels.com/photo/18255035/",
+    "source_cdn": "https://images.pexels.com/photos/18255035/pexels-photo-18255035/free-photo-of-aerial-panorama-of-crestuma-dam-on-a-douro-river-in-portugal.jpeg",
+    "constraint": null,
+    "section": "تاريخ وجغرافيا",
+    "added": "2026-12-29",
+    "note": "فيه سد وقرية — ينفع لخبر مياه/بنية تحتية، مينفعش لخبر عن نهر بعينه"
+   },
+   {
+    "frame": "neutral-history-badlands-ridges",
+    "file": "neutral-history-badlands-ridges.jpg",
+    "w": 1600,
+    "h": 1024,
+    "country": null,
+    "place": null,
+    "depicts": "تلال صحراوية متعرجة من فوق",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "crgrandbois",
+    "source_file": "https://www.pexels.com/photo/26969528/",
+    "source_cdn": "https://images.pexels.com/photos/26969528/pexels-photo-26969528/free-photo-of-birds-eye-view-of-hills-at-desert.jpeg",
+    "constraint": null,
+    "section": "تاريخ وجغرافيا",
+    "added": "2026-12-29"
+   },
+   {
+    "frame": "neutral-history-cave-interior",
+    "file": "neutral-history-cave-interior.jpg",
+    "w": 1600,
+    "h": 1067,
+    "country": null,
+    "place": null,
+    "depicts": "فتحة كهف حجري بضوء من برّه",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "quang-nguyen-vinh-222549",
+    "source_file": "https://www.pexels.com/photo/6870966/",
+    "source_cdn": "https://images.pexels.com/photos/6870966/pexels-photo-6870966.jpeg",
+    "constraint": null,
+    "section": "تاريخ وجغرافيا",
+    "added": "2026-12-29"
+   },
+   {
+    "frame": "neutral-history-ruins-column-bases",
+    "file": "neutral-history-ruins-column-bases.jpg",
+    "w": 1600,
+    "h": 1067,
+    "country": null,
+    "place": null,
+    "depicts": "قواعد أعمدة أثرية في أرض مفتوحة",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "tugaykocaturk",
+    "source_file": "https://www.pexels.com/photo/33588890/",
+    "source_cdn": "https://images.pexels.com/photos/33588890/pexels-photo-33588890/free-photo-of-ancient-ruins-with-stone-columns-in-archaeological-site.png",
+    "constraint": null,
+    "section": "تاريخ وجغرافيا",
+    "added": "2026-12-29"
+   },
+   {
+    "frame": "neutral-history-desert-plain",
+    "file": "neutral-history-desert-plain.jpg",
+    "w": 1600,
+    "h": 1067,
+    "country": null,
+    "place": null,
+    "depicts": "كثبان رملية وسلسلة جبال وراها",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "stephen-leonardi-587681991",
+    "source_file": "https://www.pexels.com/photo/28638856/",
+    "constraint": null,
+    "section": "تاريخ وجغرافيا",
+    "added": "2026-12-29",
+    "checked": "100% edge crops"
+   },
+   {
+    "frame": "neutral-history-rock-striations",
+    "file": "neutral-history-rock-striations.jpg",
+    "w": 1600,
+    "h": 1065,
+    "country": null,
+    "place": null,
+    "depicts": "طبقات حجر رملي حمرا متعرجة من فوق",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "arnaud-vigne-36746332",
+    "source_file": "https://www.pexels.com/photo/12115606/",
+    "constraint": null,
+    "section": "تاريخ وجغرافيا",
+    "added": "2026-12-29",
+    "checked": "100% edge crops"
+   },
+   {
+    "frame": "neutral-history-sand-scrub-aerial",
+    "file": "neutral-history-sand-scrub-aerial.jpg",
+    "w": 1600,
+    "h": 1067,
+    "country": null,
+    "place": null,
+    "depicts": "أرض رملية بشجيرات خضرا وسلك من فوق — مش دلتا",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "quang-nguyen-vinh-222549",
+    "source_file": "https://www.pexels.com/photo/29000000/",
+    "constraint": null,
+    "section": "تاريخ وجغرافيا",
+    "added": "2026-12-29",
+    "checked": "100% edge crops"
    }
   ],
   "تعليم": [
@@ -879,19 +981,6 @@
    {
     "frame": "neutral-edu-lecture-hall",
     "file": "neutral-edu-lecture-hall.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": null,
-    "licence": "Pexels License",
-    "author": null,
-    "source_file": null,
-    "constraint": null
-   },
-   {
-    "frame": "neutral-edu-online-learning",
-    "file": "neutral-edu-online-learning.jpg",
     "w": 1200,
     "h": 675,
     "country": null,
@@ -1048,19 +1137,6 @@
     "constraint": null
    },
    {
-    "frame": "neutral-tech-chip-macro",
-    "file": "neutral-tech-chip-macro.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": null,
-    "licence": "Pexels License",
-    "author": null,
-    "source_file": null,
-    "constraint": null
-   },
-   {
     "frame": "neutral-tech-laptop-dark-desk",
     "file": "neutral-tech-laptop-dark-desk.jpg",
     "w": 1200,
@@ -1089,19 +1165,6 @@
    {
     "frame": "neutral-tech-laptop-office",
     "file": "neutral-tech-laptop-office.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": null,
-    "licence": "Pexels License",
-    "author": null,
-    "source_file": null,
-    "constraint": null
-   },
-   {
-    "frame": "neutral-tech-network-panel",
-    "file": "neutral-tech-network-panel.jpg",
     "w": 1200,
     "h": 675,
     "country": null,
@@ -1163,6 +1226,40 @@
     "author": null,
     "source_file": null,
     "constraint": null
+   },
+   {
+    "frame": "neutral-tech-fiber-strands",
+    "file": "neutral-tech-fiber-strands.jpg",
+    "w": 1600,
+    "h": 1067,
+    "country": null,
+    "place": null,
+    "depicts": "شعيرات فايبر ضوئية بنفسجي وأزرق على أسود",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "suki-lee-110686949",
+    "source_file": "https://www.pexels.com/photo/17194840/",
+    "source_cdn": "https://images.pexels.com/photos/17194840/pexels-photo-17194840/free-photo-of-lights-in-darkness-around-thin-lines.jpeg",
+    "constraint": null,
+    "section": "تكنولوجيا",
+    "added": "2026-12-29"
+   },
+   {
+    "frame": "neutral-tech-fiber-macro",
+    "file": "neutral-tech-fiber-macro.jpg",
+    "w": 1600,
+    "h": 898,
+    "country": null,
+    "place": null,
+    "depicts": "شعيرات فايبر ملونة بأطرافها على أسود",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "nic-scrollstoppingphotos",
+    "source_file": "https://www.pexels.com/photo/28286034/",
+    "constraint": null,
+    "section": "تكنولوجيا",
+    "added": "2026-12-29",
+    "checked": "100% edge crops"
    }
   ],
   "رياضة": [
@@ -1310,32 +1407,6 @@
     "constraint": null
    },
    {
-    "frame": "neutral-sport-athletics-track-lanes",
-    "file": "neutral-sport-athletics-track-lanes.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": null,
-    "licence": "Pexels License",
-    "author": null,
-    "source_file": null,
-    "constraint": null
-   },
-   {
-    "frame": "neutral-sport-athletics-track-numbers",
-    "file": "neutral-sport-athletics-track-numbers.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": null,
-    "licence": "Pexels License",
-    "author": null,
-    "source_file": null,
-    "constraint": null
-   },
-   {
     "frame": "neutral-sport-ball-grass",
     "file": "neutral-sport-ball-grass.jpg",
     "w": 1200,
@@ -1351,19 +1422,6 @@
    {
     "frame": "neutral-sport-basketball-ball-floor",
     "file": "neutral-sport-basketball-ball-floor.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": null,
-    "licence": "Pexels License",
-    "author": null,
-    "source_file": null,
-    "constraint": null
-   },
-   {
-    "frame": "neutral-sport-basketball-court-parquet",
-    "file": "neutral-sport-basketball-court-parquet.jpg",
     "w": 1200,
     "h": 675,
     "country": null,
@@ -1531,19 +1589,6 @@
     "constraint": null
    },
    {
-    "frame": "neutral-sport-running-track",
-    "file": "neutral-sport-running-track.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": null,
-    "licence": "Pexels License",
-    "author": null,
-    "source_file": null,
-    "constraint": null
-   },
-   {
     "frame": "neutral-sport-stadium-empty",
     "file": "neutral-sport-stadium-empty.jpg",
     "w": 1200,
@@ -1672,19 +1717,6 @@
     "author": null,
     "source_file": null,
     "constraint": null
-   },
-   {
-    "frame": "squash-player-serve",
-    "file": "squash-player-serve.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": "Squash player in white shirt and shorts striking the ball in an empty white court",
-    "licence": "Pexels License",
-    "author": null,
-    "source_file": null,
-    "constraint": null
    }
   ],
   "سيارات": [
@@ -1778,22 +1810,95 @@
     "author": null,
     "source_file": null,
     "constraint": null
+   },
+   {
+    "frame": "neutral-cars-iron-bridge-road",
+    "file": "neutral-cars-iron-bridge-road.jpg",
+    "w": 1600,
+    "h": 900,
+    "country": null,
+    "place": null,
+    "depicts": "طريق فاضي تحت كوبري حديدي، خط أصفر في النص",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "ali-soheil-2154370577",
+    "source_file": "https://www.pexels.com/photo/41565279/",
+    "source_cdn": "https://images.pexels.com/photos/41565279/pexels-photo-41565279/free-photo-of-sunlit-tunnel-roadway-on-iron-bridge.jpeg",
+    "constraint": null,
+    "section": "سيارات",
+    "added": "2026-12-29"
+   },
+   {
+    "frame": "neutral-cars-garage-empty",
+    "file": "neutral-cars-garage-empty.jpg",
+    "w": 1600,
+    "h": 1060,
+    "country": null,
+    "place": null,
+    "depicts": "مدخل جراج تحت الأرض فاضي وأرضية مبلولة",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "brett-sayles",
+    "source_file": "https://www.pexels.com/photo/5269678/",
+    "source_cdn": "https://images.pexels.com/photos/5269678/pexels-photo-5269678.jpeg",
+    "constraint": null,
+    "section": "سيارات",
+    "added": "2026-12-29"
+   },
+   {
+    "frame": "neutral-cars-tunnel-curve",
+    "file": "neutral-cars-tunnel-curve.jpg",
+    "w": 1600,
+    "h": 1065,
+    "country": null,
+    "place": null,
+    "depicts": "نفق طريق منحني بإضاءة صفوف",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "chipi1189",
+    "source_file": "https://www.pexels.com/photo/34281108/",
+    "source_cdn": "https://images.pexels.com/photos/34281108/pexels-photo-34281108/free-photo-of-curved-tunnel-with-reflective-lighting.jpeg",
+    "constraint": "مينفعش كطريق مصري — نفق عموماً بس",
+    "section": "سيارات",
+    "added": "2026-12-29",
+    "note": "حيطة النفق فيها بلاط دلفت بلو هولندي — باين على التكبير، مش على الكارت"
+   },
+   {
+    "frame": "neutral-cars-headlight",
+    "file": "neutral-cars-headlight.jpg",
+    "w": 1600,
+    "h": 1067,
+    "country": null,
+    "place": null,
+    "depicts": "فانوس عربية حديث مقرّب، بلا لوجو",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "vahapdmr",
+    "source_file": "https://www.pexels.com/photo/16352272/",
+    "source_cdn": "https://images.pexels.com/photos/16352272/pexels-photo-16352272/free-photo-of-front-light-on-modern-black-car.jpeg",
+    "constraint": null,
+    "section": "سيارات",
+    "added": "2026-12-29"
+   },
+   {
+    "frame": "neutral-cars-taillight",
+    "file": "neutral-cars-taillight.jpg",
+    "w": 1600,
+    "h": 1067,
+    "country": null,
+    "place": null,
+    "depicts": "فانوس خلفي أحمر مضيء بالليل",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "introspectivedsgn",
+    "source_file": "https://www.pexels.com/photo/17207505/",
+    "source_cdn": "https://images.pexels.com/photos/17207505/pexels-photo-17207505/free-photo-of-car-lights-shining-in-the-dark.jpeg",
+    "constraint": null,
+    "section": "سيارات",
+    "added": "2026-12-29"
    }
   ],
   "سياسة": [
-   {
-    "frame": "neutral-eg-politics-flag",
-    "file": "neutral-eg-politics-flag.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": null,
-    "licence": "Pexels License",
-    "author": null,
-    "source_file": null,
-    "constraint": null
-   },
    {
     "frame": "neutral-politics-ballot-box",
     "file": "neutral-politics-ballot-box.jpg",
@@ -1823,19 +1928,6 @@
    {
     "frame": "neutral-politics-conference-room",
     "file": "neutral-politics-conference-room.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": null,
-    "licence": "Pexels License",
-    "author": null,
-    "source_file": null,
-    "constraint": null
-   },
-   {
-    "frame": "neutral-politics-desk-papers",
-    "file": "neutral-politics-desk-papers.jpg",
     "w": 1200,
     "h": 675,
     "country": null,
@@ -1897,6 +1989,57 @@
     "author": null,
     "source_file": null,
     "constraint": null
+   },
+   {
+    "frame": "neutral-politics-corridor-long",
+    "file": "neutral-politics-corridor-long.jpg",
+    "w": 1600,
+    "h": 1067,
+    "country": null,
+    "place": null,
+    "depicts": "ممر طويل فاضي بإضاءة نهارية وأعمدة",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "steven-van-elk-9757164",
+    "source_file": "https://www.pexels.com/photo/32368418/",
+    "source_cdn": "https://images.pexels.com/photos/32368418/pexels-photo-32368418/free-photo-of-elegant-hallway-in-historic-building-interior.jpeg",
+    "constraint": null,
+    "section": "سياسة",
+    "added": "2026-12-29"
+   },
+   {
+    "frame": "neutral-politics-corridor-stone",
+    "file": "neutral-politics-corridor-stone.jpg",
+    "w": 1600,
+    "h": 1067,
+    "country": null,
+    "place": null,
+    "depicts": "ممر رخام فاضي بأعمدة وواجهة زجاج في آخره",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "irsyad-rifqi-2153476197",
+    "source_file": "https://www.pexels.com/photo/38642741/",
+    "source_cdn": "https://images.pexels.com/photos/38642741/pexels-photo-38642741/free-photo-of-elegant-marble-corridor-with-symmetrical-design.jpeg",
+    "constraint": null,
+    "section": "سياسة",
+    "added": "2026-12-29"
+   },
+   {
+    "frame": "neutral-politics-staircase-marble",
+    "file": "neutral-politics-staircase-marble.jpg",
+    "w": 1600,
+    "h": 1067,
+    "country": null,
+    "place": null,
+    "depicts": "سلم رخام فاضي بدربزين محفور، بلا لافتات وبلا وشوش",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "crab-lens-179881567",
+    "source_file": "https://www.pexels.com/photo/29433107/",
+    "constraint": null,
+    "section": "سياسة",
+    "added": "2026-12-29",
+    "checked": "6 شرايح ١٠٠٪"
    }
   ],
   "صحة": [
@@ -2161,19 +2304,6 @@
     "constraint": null
    },
    {
-    "frame": "neutral-health-lab-tubes-blue",
-    "file": "neutral-health-lab-tubes-blue.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": null,
-    "licence": "Pexels License",
-    "author": null,
-    "source_file": null,
-    "constraint": null
-   },
-   {
     "frame": "neutral-health-lab-tubes-white",
     "file": "neutral-health-lab-tubes-white.jpg",
     "w": 1200,
@@ -2228,19 +2358,6 @@
    {
     "frame": "neutral-health-microscope-lens",
     "file": "neutral-health-microscope-lens.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": null,
-    "licence": "Pexels License",
-    "author": null,
-    "source_file": null,
-    "constraint": null
-   },
-   {
-    "frame": "neutral-health-pharmacy-shelves",
-    "file": "neutral-health-pharmacy-shelves.jpg",
     "w": 1200,
     "h": 675,
     "country": null,
@@ -2328,19 +2445,6 @@
     "author": null,
     "source_file": null,
     "constraint": null
-   },
-   {
-    "frame": "neutral-health-xray-room",
-    "file": "neutral-health-xray-room.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": null,
-    "licence": "Pexels License",
-    "author": null,
-    "source_file": null,
-    "constraint": null
    }
   ],
   "عالمي": [
@@ -2349,13 +2453,13 @@
     "file": "aden-port-yemen.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "اليمن",
     "place": "Aden",
     "depicts": "عدن، صورة عامة",
     "licence": "Public domain",
     "author": "NASA",
     "source_file": "https://commons.wikimedia.org/wiki/File:ISS-47_Port_of_Aden,_Yemen.jpg",
-    "constraint": null
+    "constraint": "اليمن فقط — المكان متعرّف عليه"
    },
    {
     "frame": "antiseptic",
@@ -2397,30 +2501,17 @@
     "constraint": null
    },
    {
-    "frame": "concert-stage",
-    "file": "concert-stage.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": "مسرح قاعة حفلات بكراسي وأرضية خشبية",
-    "licence": "CC BY-SA 4.0",
-    "author": "Cbusram",
-    "source_file": "https://commons.wikimedia.org/wiki/File%3AConcert_stage_of_Severance_Hall.jpg",
-    "constraint": null
-   },
-   {
     "frame": "darfur-el-fasher",
     "file": "darfur-el-fasher.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "السودان",
     "place": "Darfur",
     "depicts": "دارفور، صورة عامة",
     "licence": "CC BY 3.0",
     "author": "Channel 1 Egypt",
     "source_file": "https://commons.wikimedia.org/wiki/File:Destroyed_car_El_Fasher.png",
-    "constraint": null
+    "constraint": "السودان فقط — المكان متعرّف عليه"
    },
    {
     "frame": "electricity-pylon",
@@ -2433,19 +2524,6 @@
     "licence": "CC0",
     "author": "Novoklimov",
     "source_file": "https://commons.wikimedia.org/wiki/File:Electricity_pylon_File_001.jpg",
-    "constraint": null
-   },
-   {
-    "frame": "electrocardiogram",
-    "file": "electrocardiogram.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": "فحص القلب",
-    "licence": "CC BY 4.0",
-    "author": null,
-    "source_file": "https://commons.wikimedia.org/wiki/File:String_galvanometer_and_human_electrocardiogram_Wellcome_L0006105.jpg",
     "constraint": null
    },
    {
@@ -2579,56 +2657,17 @@
     "constraint": "Taiwan فقط — المكان متعرّف عليه"
    },
    {
-    "frame": "food-market",
-    "file": "food-market.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": "رف خضروات وفاكهة في سوق",
-    "licence": "CC BY-SA 4.0",
-    "author": "FranHogan",
-    "source_file": "https://commons.wikimedia.org/wiki/File%3AFruits_and_Vegetables_in_Boquete%2C_Panama.jpg",
-    "constraint": null
-   },
-   {
-    "frame": "freight-trucks",
-    "file": "freight-trucks.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": "شاحنتا نقل ثقيل تسيران على طريق سريع",
-    "licence": "Pexels License",
-    "author": null,
-    "source_file": "https://www.pexels.com/photo/40226285/",
-    "constraint": null
-   },
-   {
-    "frame": "gadi-eisenkot",
-    "file": "gadi-eisenkot.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": "غادي آيزنكوت",
-    "licence": "CC BY-SA 3.0",
-    "author": "Yahav Trudler (Yahav Studio)",
-    "source_file": "https://commons.wikimedia.org/wiki/File:Gadi_Eisenkot_2.jpg",
-    "constraint": null
-   },
-   {
     "frame": "galilee-israel",
     "file": "galilee-israel.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "إسرائيل",
     "place": "Galilee",
     "depicts": "الجليل، صورة عامة",
     "licence": "CC BY-SA 4.0",
     "author": "Wolfman12405",
     "source_file": "https://commons.wikimedia.org/wiki/File:Niv_Lugassi%27s_trip_to_the_Galilee,_Israel_-_New_Peki%27in_area_(IMG_20140913_103546-PANO).jpg",
-    "constraint": null
+    "constraint": "إسرائيل فقط — المكان متعرّف عليه"
    },
    {
     "frame": "gold-bars",
@@ -2657,56 +2696,30 @@
     "constraint": null
    },
    {
-    "frame": "jd-vance",
-    "file": "jd-vance.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": "نائب الرئيس جي دي فانس",
-    "licence": "Public domain",
-    "author": "The White House",
-    "source_file": "https://commons.wikimedia.org/wiki/File:Vice_President_JD_Vance_Hosting_The_Charlie_Kirk_Show.png",
-    "constraint": null
-   },
-   {
     "frame": "jerusalem-walls",
     "file": "jerusalem-walls.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "القدس",
     "place": "Jerusalem",
     "depicts": "سور القدس القديمة وبرج داود والطريق أمامه",
     "licence": "CC BY-SA 4.0",
     "author": "Pudelek",
     "source_file": "https://commons.wikimedia.org/wiki/File%3AOld_City_Walls_and_Tower_of_David_in_Jerusalem_%282019%29_01.jpg",
-    "constraint": null
+    "constraint": "القدس فقط — المكان متعرّف عليه"
    },
    {
     "frame": "kerem-shalom-crossing",
     "file": "kerem-shalom-crossing.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "إسرائيل",
     "place": "Kerem Shalom crossing",
     "depicts": "معبر كرم أبو سالم",
     "licence": "Public domain",
     "author": "U.S. Army photo by Spc. Aiden Griffitts",
     "source_file": "https://commons.wikimedia.org/wiki/File:Humanitarian_Aid_at_the_Kerem_Shalom_Crossing_Point_(9389551).jpg",
-    "constraint": null
-   },
-   {
-    "frame": "medicine-boxes",
-    "file": "medicine-boxes.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": "علب أدوية ملونة على رف",
-    "licence": "CC0",
-    "author": "Wilfredo Rodríguez (Wilfredor)",
-    "source_file": "https://commons.wikimedia.org/wiki/File%3AGeneric_medicines_with_the_yellow_G_stripe_on_pharmacy_shelves%2C_S%C3%A3o_Paulo.jpg",
-    "constraint": null
+    "constraint": "إسرائيل فقط — المكان متعرّف عليه"
    },
    {
     "frame": "medicine-pills",
@@ -2722,30 +2735,17 @@
     "constraint": null
    },
    {
-    "frame": "metro-platform",
-    "file": "metro-platform.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": "رصيف مترو أنفاق فارغ بإضاءة اصطناعية",
-    "licence": "Pexels License",
-    "author": null,
-    "source_file": "https://www.pexels.com/photo/15921368/",
-    "constraint": null
-   },
-   {
     "frame": "milwaukee",
     "file": "milwaukee.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "الولايات المتحدة",
     "place": "Milwaukee",
     "depicts": "ميلووكي، صورة عامة",
     "licence": "CC0",
     "author": "Bubudu57",
     "source_file": "https://commons.wikimedia.org/wiki/File:Milwaukee_Third_Ward_2025.jpg",
-    "constraint": null
+    "constraint": "الولايات المتحدة فقط — المكان متعرّف عليه"
    },
    {
     "frame": "mri-brain-scan",
@@ -2758,19 +2758,6 @@
     "licence": "CC BY 4.0",
     "author": "author of article (Mansoor, S., De Klerk, L., Lineen, J. et al.)",
     "source_file": "https://commons.wikimedia.org/wiki/File:CT_scan_and_MRI_brain_image_of_basal_ganglia_at_CKD_and_AKI_patient.png",
-    "constraint": null
-   },
-   {
-    "frame": "museum-room",
-    "file": "museum-room.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": "قاعة عرض في متحف بفتارين ولوحات",
-    "licence": "CC BY 4.0",
-    "author": "Marsupium",
-    "source_file": "https://commons.wikimedia.org/wiki/File%3AExhibition_room_%22The_Temporary_Exhibitions_Gallery%22_in_March_2024_-_Luxor_Museum.jpg",
     "constraint": null
    },
    {
@@ -2789,19 +2776,6 @@
    {
     "frame": "neutral-world-airport",
     "file": "neutral-world-airport.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": null,
-    "licence": "Pexels License",
-    "author": null,
-    "source_file": null,
-    "constraint": null
-   },
-   {
-    "frame": "neutral-world-airport-apron",
-    "file": "neutral-world-airport-apron.jpg",
     "w": 1200,
     "h": 675,
     "country": null,
@@ -2995,19 +2969,6 @@
     "constraint": null
    },
    {
-    "frame": "pharmacy-interior",
-    "file": "pharmacy-interior.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": "داخل صيدلية حديثة برفوف دواء وآلة دفع",
-    "licence": "CC BY-SA 2.0",
-    "author": "Infrogmation of New Orleans",
-    "source_file": "https://commons.wikimedia.org/wiki/File%3ACastellon_pharmacy_New_Orleans_-_interior_Oct_2023.jpg",
-    "constraint": null
-   },
-   {
     "frame": "pickles",
     "file": "pickles.jpg",
     "w": 1200,
@@ -3038,13 +2999,13 @@
     "file": "quneitra.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "سوريا",
     "place": "Quneitra",
     "depicts": "القنيطرة، صورة عامة",
     "licence": "CC BY 2.0",
     "author": "upyernoz from Haverford, USA",
     "source_file": "https://commons.wikimedia.org/wiki/File:Shot-up_Minaret,_Quneitra_(48689589).jpg",
-    "constraint": null
+    "constraint": "سوريا فقط — المكان متعرّف عليه"
    },
    {
     "frame": "smartphone-hand",
@@ -3077,26 +3038,26 @@
     "file": "strait-of-hormuz.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "إيران/عُمان",
     "place": "Strait of Hormuz",
     "depicts": "مضيق هرمز",
     "licence": "Public domain",
     "author": "NASA",
     "source_file": "https://commons.wikimedia.org/wiki/File:STS004-37-716_-_Strait_of_Hormuz.jpg",
-    "constraint": null
+    "constraint": "إيران/عُمان فقط — المكان متعرّف عليه"
    },
    {
     "frame": "taiz",
     "file": "taiz.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "اليمن",
     "place": "Taiz",
     "depicts": "تعز، صورة عامة",
     "licence": "CC BY 2.0",
     "author": "ai@ce",
     "source_file": "https://commons.wikimedia.org/wiki/File:Taizz_flicr02.jpg",
-    "constraint": null
+    "constraint": "اليمن فقط — المكان متعرّف عليه"
    },
    {
     "frame": "un-geneva",
@@ -3177,19 +3138,6 @@
     "constraint": null
    },
    {
-    "frame": "weather-rain",
-    "file": "weather-rain.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": "مشاة بمظلات يعبرون شارعاً تحت مطر غزير",
-    "licence": "Pexels License",
-    "author": null,
-    "source_file": "https://www.pexels.com/photo/15617018/",
-    "constraint": null
-   },
-   {
     "frame": "weather-sea",
     "file": "weather-sea.jpg",
     "w": 1200,
@@ -3246,16 +3194,119 @@
     "file": "xinjiang.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "الصين",
     "place": "Xinjiang",
     "depicts": "شينجيانغ، صورة عامة",
     "licence": "CC0",
     "author": "Gankbank789",
     "source_file": "https://commons.wikimedia.org/wiki/File:Rural_Xinjiang_2025.jpg",
-    "constraint": null
+    "constraint": "الصين فقط — المكان متعرّف عليه"
    }
   ],
   "عربي": [
+   {
+    "frame": "neutral-city-skyline-dusk",
+    "file": "neutral-city-skyline-dusk.jpg",
+    "w": 1600,
+    "h": 1067,
+    "country": null,
+    "place": null,
+    "depicts": "Capture the beauty of an urban skyline at sunset with warm orange hues and silhouette",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "snapwire",
+    "source_file": "https://www.pexels.com/photo/618610/",
+    "source_cdn": "https://images.pexels.com/photos/618610/pexels-photo-618610.jpeg",
+    "constraint": null,
+    "section": "عربي",
+    "added": "2026-12-29"
+   },
+   {
+    "frame": "neutral-arab-gov-facade",
+    "file": "neutral-arab-gov-facade.jpg",
+    "w": 1600,
+    "h": 1067,
+    "country": null,
+    "place": null,
+    "depicts": "Embrace the blend of traditional and contemporary architectural styles in Dubai, show",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "vlad-deep-29415806",
+    "source_file": "https://www.pexels.com/photo/14528599/",
+    "source_cdn": "https://images.pexels.com/photos/14528599/pexels-photo-14528599.jpeg",
+    "constraint": null,
+    "section": "عربي",
+    "added": "2026-12-29"
+   },
+   {
+    "frame": "levant-mosque-courtyard",
+    "file": "levant-mosque-courtyard.jpg",
+    "w": 1600,
+    "h": 858,
+    "country": "بلاد الشام",
+    "place": null,
+    "depicts": "A serene courtyard featuring traditional Islamic architecture in Cairo, Egypt. Stock ",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "makasardi",
+    "source_file": "https://www.pexels.com/photo/35048659/",
+    "source_cdn": "https://images.pexels.com/photos/35048659/pexels-photo-35048659/free-photo-of-historic-courtyard-in-cairo-with-islamic-architecture.jpeg",
+    "constraint": "بلاد الشام فقط — المكان متعرّف عليه",
+    "section": "عربي",
+    "added": "2026-12-29",
+    "place_specific": true
+   },
+   {
+    "frame": "neutral-arab-market-spices",
+    "file": "neutral-arab-market-spices.jpg",
+    "w": 1600,
+    "h": 1200,
+    "country": null,
+    "place": null,
+    "depicts": "Colorful variety of spices on display at an exotic market, highlighting aromatic and ",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "dirk-pothen-2149332904",
+    "source_file": "https://www.pexels.com/photo/34375933/",
+    "source_cdn": "https://images.pexels.com/photos/34375933/pexels-photo-34375933/free-photo-of-vibrant-assorted-spices-at-local-market.jpeg",
+    "constraint": null,
+    "section": "عربي",
+    "added": "2026-12-29"
+   },
+   {
+    "frame": "neutral-arab-port-cranes",
+    "file": "neutral-arab-port-cranes.jpg",
+    "w": 1600,
+    "h": 1067,
+    "country": null,
+    "place": null,
+    "depicts": "Silhouetted port cranes at sunrise in Mersin, Türkiye with serene water reflections. ",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "mibernaa",
+    "source_file": "https://www.pexels.com/photo/33902138/",
+    "source_cdn": "https://images.pexels.com/photos/33902138/pexels-photo-33902138/free-photo-of-sunlit-port-cranes-in-mersin-turkiye.jpeg",
+    "constraint": null,
+    "section": "عربي",
+    "added": "2026-12-29"
+   },
+   {
+    "frame": "neutral-arab-mosque-arches",
+    "file": "neutral-arab-mosque-arches.jpg",
+    "w": 1600,
+    "h": 1200,
+    "country": null,
+    "place": null,
+    "depicts": "View of mudejar architectural features with an open skylight in Seville. Stock Photo",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "herve-piglowski-1457017",
+    "source_file": "https://www.pexels.com/photo/8904323/",
+    "source_cdn": "https://images.pexels.com/photos/8904323/pexels-photo-8904323.jpeg",
+    "constraint": null,
+    "section": "عربي",
+    "added": "2026-12-29"
+   },
    {
     "frame": "neutral-arab-algiers-port",
     "file": "neutral-arab-algiers-port.jpg",
@@ -3326,13 +3377,13 @@
     "file": "neutral-arab-casablanca-rooftops.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "المغرب",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "المغرب فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-arab-dubai-villas-aerial",
@@ -3352,26 +3403,26 @@
     "file": "neutral-arab-khartoum-mosque.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "السودان",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "السودان فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-arab-muscat-modern-facade",
     "file": "neutral-arab-muscat-modern-facade.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "عُمان",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "عُمان فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-arab-riyadh-skyline",
@@ -3391,13 +3442,48 @@
     "file": "neutral-arab-tunis-market-alley.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "تونس",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "تونس فقط — المكان متعرّف عليه"
+   },
+   {
+    "frame": "neutral-arab-mashrabiya-lattice",
+    "file": "neutral-arab-mashrabiya-lattice.jpg",
+    "w": 1600,
+    "h": 1205,
+    "country": null,
+    "place": null,
+    "depicts": "Close-up of traditional Moroccan wooden geometric pattern showcasing craftsmanship. S",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "abdoo",
+    "source_file": "https://www.pexels.com/photo/35036525/",
+    "source_cdn": "https://images.pexels.com/photos/35036525/pexels-photo-35036525/free-photo-of-intricate-moroccan-wooden-geometric-pattern.jpeg",
+    "constraint": null,
+    "section": "عربي",
+    "added": "2026-12-29"
+   },
+   {
+    "frame": "neutral-stone-city-wall",
+    "file": "neutral-stone-city-wall.jpg",
+    "w": 1600,
+    "h": 1067,
+    "country": null,
+    "place": null,
+    "depicts": "Ancient stone walls in Baku, Azerbaijan, showcasing medieval architecture with a sere",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "tahir",
+    "source_file": "https://www.pexels.com/photo/32929449/",
+    "source_cdn": "https://images.pexels.com/photos/32929449/pexels-photo-32929449/free-photo-of-historic-stone-wall-in-baku-s-old-city-at-dusk.jpeg",
+    "constraint": null,
+    "section": "عام (مش عربي)",
+    "added": "2026-12-29",
+    "note": "حجر وشرافات بشكل بيزنطي — محايد لكن مش معمار عربي"
    }
   ],
   "فن": [
@@ -3406,13 +3492,13 @@
     "file": "neutral-art-books-1200x675.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "مصر — مكتبة الإسكندرية",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "مصر — مكتبة الإسكندرية فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-art-cinema-seats",
@@ -3599,19 +3685,6 @@
    {
     "frame": "neutral-art-theater-hall",
     "file": "neutral-art-theater-hall.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": null,
-    "licence": "Pexels License",
-    "author": null,
-    "source_file": null,
-    "constraint": null
-   },
-   {
-    "frame": "neutral-art-theatre-stage",
-    "file": "neutral-art-theatre-stage.jpg",
     "w": 1200,
     "h": 675,
     "country": null,
@@ -4093,19 +4166,6 @@
     "constraint": "مصر فقط"
    },
    {
-    "frame": "neutral-eg-court-high-court",
-    "file": "neutral-eg-court-high-court.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": null,
-    "licence": "Pexels License",
-    "author": null,
-    "source_file": null,
-    "constraint": null
-   },
-   {
     "frame": "neutral-egypt-alexandria-street-cars",
     "file": "neutral-egypt-alexandria-street-cars.jpg",
     "w": 1200,
@@ -4136,299 +4196,299 @@
     "file": "neutral-egypt-date-cluster.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "مصر",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "مصر فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-egypt-date-palms-sky",
     "file": "neutral-egypt-date-palms-sky.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "مصر",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "مصر فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-egypt-dense-apartments",
     "file": "neutral-egypt-dense-apartments.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "مصر",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "مصر فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-egypt-dense-blocks-street",
     "file": "neutral-egypt-dense-blocks-street.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "مصر",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "مصر فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-egypt-desert-dunes",
     "file": "neutral-egypt-desert-dunes.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "مصر",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "مصر فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-egypt-dunes-camel-horizon",
     "file": "neutral-egypt-dunes-camel-horizon.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "مصر",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "مصر فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-egypt-elevated-highway",
     "file": "neutral-egypt-elevated-highway.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "مصر",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "مصر فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-egypt-historic-facade-palm",
     "file": "neutral-egypt-historic-facade-palm.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "مصر",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "مصر فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-egypt-institutional-facade",
     "file": "neutral-egypt-institutional-facade.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "مصر",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "مصر فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-egypt-irrigation-canal-farmland",
     "file": "neutral-egypt-irrigation-canal-farmland.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "مصر",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "مصر فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-egypt-narrow-alley",
     "file": "neutral-egypt-narrow-alley.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "مصر",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "مصر فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-egypt-nile-felucca-sunset",
     "file": "neutral-egypt-nile-felucca-sunset.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "مصر",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "مصر فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-egypt-nile-village-boats",
     "file": "neutral-egypt-nile-village-boats.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "مصر",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "مصر فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-egypt-palm-canopy",
     "file": "neutral-egypt-palm-canopy.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "مصر",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "مصر فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-egypt-palm-plantation",
     "file": "neutral-egypt-palm-plantation.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "مصر",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "مصر فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-egypt-palm-rows",
     "file": "neutral-egypt-palm-rows.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "مصر",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "مصر فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-egypt-rail-metro-city",
     "file": "neutral-egypt-rail-metro-city.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "مصر",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "مصر فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-egypt-rippled-sand",
     "file": "neutral-egypt-rippled-sand.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "مصر",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "مصر فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-egypt-sahara-dunes",
     "file": "neutral-egypt-sahara-dunes.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "مصر",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "مصر فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-egypt-sand-ridge",
     "file": "neutral-egypt-sand-ridge.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "مصر",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "مصر فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-egypt-silos",
     "file": "neutral-egypt-silos.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "مصر",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "مصر فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-egypt-silos-palm-dusk",
     "file": "neutral-egypt-silos-palm-dusk.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "مصر",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "مصر فقط — المكان متعرّف عليه"
    },
    {
     "frame": "neutral-egypt-suez-tugs",
     "file": "neutral-egypt-suez-tugs.jpg",
     "w": 1200,
     "h": 675,
-    "country": null,
+    "country": "مصر",
     "place": null,
     "depicts": null,
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": "مصر فقط — المكان متعرّف عليه"
    },
    {
     "frame": "parliament-of-egypt",
@@ -4749,23 +4809,6 @@
     "added": "2026-12-29"
    },
    {
-    "frame": "neutral-accidents-lot-aerial-night",
-    "file": "neutral-accidents-lot-aerial-night.jpg",
-    "w": 1600,
-    "h": 1200,
-    "country": null,
-    "place": null,
-    "depicts": "High angle aerial view of a nearly empty parking lot at night with glowing streetligh",
-    "licence": "Pexels License",
-    "licence_url": "https://www.pexels.com/license/",
-    "author": "introspectivedsgn",
-    "source_file": "https://www.pexels.com/photo/8897355/",
-    "source_cdn": "https://images.pexels.com/photos/8897355/pexels-photo-8897355.jpeg",
-    "constraint": null,
-    "section": "حوادث",
-    "added": "2026-12-29"
-   },
-   {
     "frame": "neutral-accidents-garage-empty",
     "file": "neutral-accidents-garage-empty.jpg",
     "w": 1600,
@@ -4904,28 +4947,36 @@
    {
     "frame": "neutral-accidents-guardrail-fog",
     "file": "neutral-accidents-guardrail-fog.jpg",
-    "w": 1200,
-    "h": 675,
+    "depicts": "طريق جبلي فاضي بحاجز معدني أصفر وضباب كثيف، بلا عربيات وبلا لافتات",
+    "author": "bogdan-r-anton-338246",
+    "source_file": "https://www.pexels.com/photo/1088672/",
+    "w": 1600,
+    "h": 1065,
     "country": null,
     "place": null,
-    "depicts": null,
     "licence": "Pexels License",
-    "author": null,
-    "source_file": null,
-    "constraint": null
+    "licence_url": "https://www.pexels.com/license/",
+    "constraint": null,
+    "section": "حوادث",
+    "added": "2026-12-29",
+    "checked": "فحص بصري كامل + تقريب على الحواف"
    },
    {
     "frame": "neutral-accidents-landslide-road",
     "file": "neutral-accidents-landslide-road.jpg",
-    "w": 1200,
-    "h": 675,
+    "depicts": "انهيار أرضي وأشجار واقعة وحجارة بتقفل طريق أسفلت، بلا وشوش وبلا لافتات",
+    "author": "2160634325",
+    "source_file": "https://www.pexels.com/photo/38888464/",
+    "w": 1600,
+    "h": 1067,
     "country": null,
     "place": null,
-    "depicts": null,
     "licence": "Pexels License",
-    "author": null,
-    "source_file": null,
-    "constraint": null
+    "licence_url": "https://www.pexels.com/license/",
+    "constraint": null,
+    "section": "حوادث",
+    "added": "2026-12-29",
+    "checked": "فحص بصري كامل + تقريب على الحواف"
    }
   ]
  },
@@ -5213,7 +5264,7 @@
    "w": 1200
   }
  ],
- "changelog": "v28: قيود بلد على ٢٩ فريم اسمهم مدينة — المكان المتعرّف عليه مايسافرش لقسم/بلد تاني. سببه: فريم تبليسي على خبر سيول وبغداد على خبر الجامعة العربية.\nv25: +1 سياسة (سلم رخام) — سياسة ١٢/١٢ والمكتبة كلها ١٢ على الأقل.",
+ "changelog": "v28: قيود بلد على ٢٩ فريم اسمهم مدينة — المكان المتعرّف عليه مايسافرش لقسم/بلد تاني. سببه: فريم تبليسي على خبر سيول وبغداد على خبر الجامعة العربية.",
  "pool_rules": {
   "rule": "پول القسم ميتحطش فيه صورة أقوى من الخبر المتوقع للقسم. القسم العام بياخد أنعم الصور.",
   "min_frames_per_section": 12,
@@ -5234,5 +5285,879 @@
  "rule_describe_all": "الاسم والوصف لازم يقولوا كل حاجة في الصورة — لو فيها طفاية أو لوحة أو شريط ملون، لازم يبان في الوصف، وإلا الفريم مرفوض.",
  "rule_no_admin_spaces": "المكان اللي فيه إدارة مش مكان محايد: ممر/قاعة اجتماعات/لوبي فيهم لافتة أو شاشة أو طفاية أو حد. المحايد هو المعمار الفاضي: سلم، نسيج حجر، كثبان، شعيرات فايبر.",
  "rule_100pct_check": "فحص الفريم: ٦ شرايح على ١٠٠٪ للصورة كلها قبل «عدّى». والاسم والوصف لازم يقولوا كل حاجة في الصورة.",
- "rule_place_constraint": "أي فريم فيه مكان متعرّف عليه (مدينة/معلم) لازمه country + constraint = البلد بس. الاسم لو فيه مدينة، الفريم مش محايد."
+ "rule_no_cross_section_dupes": "أي صورة تتكرر في قسمين: تفضل في القسم اللي وصفها فيه أدق وتتشال من التاني. البايتات المتطابقة عيب في الموقع كله مش في القسم بس.",
+ "rule_place_constraint": "أي فريم فيه مكان متعرّف عليه (مدينة/معلم) لازمه country + constraint = البلد بس. الاسم لو فيه مدينة، الفريم مش محايد.",
+ "retired": [
+  {
+   "frame": "airport-apron",
+   "reason": "نسخة قديمة مكررة من فريم المطار",
+   "country": null,
+   "w": 1200
+  },
+  {
+   "frame": "al-azhar",
+   "reason": "أقل من ١٢٠٠ عرض (800)",
+   "country": "Egypt",
+   "w": 800
+  },
+  {
+   "frame": "aleppo-city",
+   "reason": "مكان أجنبي محدد (حلب)",
+   "country": "Syria",
+   "w": 1200
+  },
+  {
+   "frame": "alexandria-2",
+   "reason": "أقل من ١٢٠٠ عرض (800)",
+   "country": "Egypt",
+   "w": 800
+  },
+  {
+   "frame": "baghdad-city",
+   "reason": "مكان أجنبي محدد (بغداد)",
+   "country": "Iraq",
+   "w": 1200
+  },
+  {
+   "frame": "belgorod",
+   "reason": "مكان أجنبي محدد (بيلجورود)",
+   "country": null,
+   "w": 1200
+  },
+  {
+   "frame": "belgrade-city",
+   "reason": "مكان أجنبي محدد (بلجراد)",
+   "country": "Serbia",
+   "w": 800
+  },
+  {
+   "frame": "belgrade-city-2",
+   "reason": "أقل من ١٢٠٠ عرض (800)",
+   "country": "Serbia",
+   "w": 800
+  },
+  {
+   "frame": "belgrade-fortress",
+   "reason": "أقل من ١٢٠٠ عرض (800)",
+   "country": "Serbia",
+   "w": 800
+  },
+  {
+   "frame": "city-traffic",
+   "reason": "٨٠٠ عرض",
+   "country": null,
+   "w": 800
+  },
+  {
+   "frame": "classroom-desks",
+   "reason": "أوش طلبة باينة",
+   "country": null,
+   "w": 1200
+  },
+  {
+   "frame": "dollar-note",
+   "reason": "عملة أمريكية ونص إنجليزي",
+   "country": null,
+   "w": 1200
+  },
+  {
+   "frame": "energy-wind",
+   "reason": "أقل من ١٢٠٠ عرض (800)",
+   "country": null,
+   "w": 800
+  },
+  {
+   "frame": "energy-wind-2",
+   "reason": "أقل من ١٢٠٠ عرض (800)",
+   "country": null,
+   "w": 800
+  },
+  {
+   "frame": "gaza-city",
+   "reason": "مكان أجنبي محدد (غزة)",
+   "country": null,
+   "w": 1200
+  },
+  {
+   "frame": "giza-street",
+   "reason": "لافتات ELZINY FASHION وMobil بالإنجليزي",
+   "country": "Egypt",
+   "w": 1200
+  },
+  {
+   "frame": "hospital-emergency",
+   "reason": "لافتة EMERGENCY بالإنجليزي",
+   "country": null,
+   "w": 1200
+  },
+  {
+   "frame": "infra-bridge-2",
+   "reason": "٨٠٠ عرض",
+   "country": null,
+   "w": 800
+  },
+  {
+   "frame": "infra-port",
+   "reason": "٨٠٠ عرض",
+   "country": null,
+   "w": 800
+  },
+  {
+   "frame": "infra-road-2",
+   "reason": "٨٠٠ عرض",
+   "country": null,
+   "w": 800
+  },
+  {
+   "frame": "laboratory-work",
+   "reason": "وشين بشريين باينين",
+   "country": null,
+   "w": 1200
+  },
+  {
+   "frame": "miami",
+   "reason": "مكان أجنبي محدد (ميامي)",
+   "country": null,
+   "w": 1200
+  },
+  {
+   "frame": "novi-sad",
+   "reason": "أقل من ١٢٠٠ عرض (800)",
+   "country": "Serbia",
+   "w": 800
+  },
+  {
+   "frame": "novi-sad-2",
+   "reason": "أقل من ١٢٠٠ عرض (800)",
+   "country": "Serbia",
+   "w": 800
+  },
+  {
+   "frame": "portrait-erdogan",
+   "reason": "وش إنسان حقيقي باين",
+   "country": null,
+   "w": 1200
+  },
+  {
+   "frame": "portrait-khamenei",
+   "reason": "وش إنسان حقيقي باين",
+   "country": null,
+   "w": 1200
+  },
+  {
+   "frame": "portrait-macron",
+   "reason": "وش إنسان حقيقي باين",
+   "country": null,
+   "w": 1200
+  },
+  {
+   "frame": "portrait-musk",
+   "reason": "وش إنسان حقيقي باين",
+   "country": null,
+   "w": 1200
+  },
+  {
+   "frame": "portrait-netanyahu",
+   "reason": "وش إنسان حقيقي باين",
+   "country": null,
+   "w": 1200
+  },
+  {
+   "frame": "portrait-putin",
+   "reason": "وش إنسان حقيقي باين",
+   "country": null,
+   "w": 1200
+  },
+  {
+   "frame": "portrait-trump",
+   "reason": "وش إنسان حقيقي باين",
+   "country": null,
+   "w": 1200
+  },
+  {
+   "frame": "ramallah",
+   "reason": "مكان أجنبي محدد (رام الله)",
+   "country": null,
+   "w": 1200
+  },
+  {
+   "frame": "school-classroom",
+   "reason": "أوش وشوش أطفال باينة",
+   "country": null,
+   "w": 1200
+  },
+  {
+   "frame": "sellafield",
+   "reason": "موقع نووي بريطاني محدد",
+   "country": null,
+   "w": 1200
+  },
+  {
+   "frame": "serbia-church",
+   "reason": "أقل من ١٢٠٠ عرض (800)",
+   "country": "Serbia",
+   "w": 800
+  },
+  {
+   "frame": "serbia-church-2",
+   "reason": "أقل من ١٢٠٠ عرض (800)",
+   "country": "Serbia",
+   "w": 800
+  },
+  {
+   "frame": "serbia-parliament",
+   "reason": "أقل من ١٢٠٠ عرض (800)",
+   "country": "Serbia",
+   "w": 800
+  },
+  {
+   "frame": "serbia-parliament-2",
+   "reason": "أقل من ١٢٠٠ عرض (800)",
+   "country": "Serbia",
+   "w": 800
+  },
+  {
+   "frame": "ship-cargo",
+   "reason": "أقل من ١٢٠٠ عرض (800)",
+   "country": null,
+   "w": 800
+  },
+  {
+   "frame": "ship-navy",
+   "reason": "أقل من ١٢٠٠ عرض (800)",
+   "country": null,
+   "w": 800
+  },
+  {
+   "frame": "ship-tanker",
+   "reason": "أقل من ١٢٠٠ عرض (800)",
+   "country": null,
+   "w": 800
+  },
+  {
+   "frame": "sport-football",
+   "reason": "أقل من ١٢٠٠ عرض (800)",
+   "country": null,
+   "w": 800
+  },
+  {
+   "frame": "sport-football-2",
+   "reason": "أقل من ١٢٠٠ عرض (800)",
+   "country": null,
+   "w": 800
+  },
+  {
+   "frame": "sport-stadium",
+   "reason": "أقل من ١٢٠٠ عرض (800)",
+   "country": null,
+   "w": 800
+  },
+  {
+   "frame": "sport-stadium-2",
+   "reason": "لاعبين ووشوش في الملعب",
+   "country": null,
+   "w": 800
+  },
+  {
+   "frame": "supreme-court-us",
+   "reason": "مؤسسة أمريكية + علم",
+   "country": "United States",
+   "w": 1200
+  },
+  {
+   "frame": "transport-train",
+   "reason": "قطار بريطاني محدد + ناس",
+   "country": null,
+   "w": 800
+  },
+  {
+   "frame": "transport-train-2",
+   "reason": "أقل من ١٢٠٠ عرض (800)",
+   "country": null,
+   "w": 800
+  },
+  {
+   "frame": "united-states-state-department",
+   "reason": "لافتة DEPARTMENT OF STATE بالإنجليزي",
+   "country": null,
+   "w": 1200
+  },
+  {
+   "frame": "us-flag",
+   "reason": "علم دولة (أمريكا)",
+   "country": "United States",
+   "w": 1200
+  },
+  {
+   "frame": "factory-egypt",
+   "reason": "وشوش عمال باينة جوه المصنع",
+   "country": "Egypt",
+   "w": 1200
+  },
+  {
+   "frame": "fuel-station",
+   "reason": "لوجو شركة وقود على المظلة",
+   "country": "Egypt",
+   "w": 1200
+  },
+  {
+   "frame": "mansoura-city",
+   "reason": "جدارية فيها العلم المصري مرسوم",
+   "country": "Egypt",
+   "w": 1200
+  },
+  {
+   "frame": "pharmacy-egypt",
+   "reason": "لافتة PHARMACY بالإنجليزي",
+   "country": "Egypt",
+   "w": 1200
+  },
+  {
+   "frame": "nile-cairo",
+   "reason": "لافتة U.N إنجليزي على مبنى",
+   "country": "Egypt",
+   "w": 1200
+  },
+  {
+   "frame": "zagazig-station",
+   "reason": "عنصر أحمر أبيض أسود ممكن يكون علم — مش متأكد",
+   "country": "Egypt",
+   "w": 1200
+  },
+  {
+   "frame": "sport-athletics-stadium",
+   "reason": "مكرر — الملف الصح موجود باسم fb-sport-athletics-stadium",
+   "country": null,
+   "w": null
+  },
+  {
+   "frame": "sport-ball-grass",
+   "reason": "مكرر — الملف الصح موجود باسم fb-sport-ball-grass",
+   "country": null,
+   "w": null
+  },
+  {
+   "frame": "sport-floodlit-pitch",
+   "reason": "مكرر — الملف الصح موجود باسم fb-sport-floodlit-pitch",
+   "country": null,
+   "w": null
+  },
+  {
+   "frame": "sport-goal-net",
+   "reason": "مكرر — الملف الصح موجود باسم fb-sport-goal-net",
+   "country": null,
+   "w": null
+  },
+  {
+   "frame": "sport-indoor-hall",
+   "reason": "مكرر — الملف الصح موجود باسم fb-sport-indoor-hall",
+   "country": null,
+   "w": null
+  },
+  {
+   "frame": "sport-stadium-roof",
+   "reason": "مكرر — الملف الصح موجود باسم fb-sport-stadium-roof",
+   "country": null,
+   "w": null
+  },
+  {
+   "frame": "sport-swimming-pool",
+   "reason": "مكرر — الملف الصح موجود باسم fb-sport-swimming-pool",
+   "country": null,
+   "w": null
+  },
+  {
+   "frame": "sport-tennis-courts-aerial",
+   "reason": "مكرر — الملف الصح موجود باسم fb-sport-tennis-courts-aerial",
+   "country": null,
+   "w": null
+  },
+  {
+   "frame": "sport-trophy",
+   "reason": "مكرر — الملف الصح موجود باسم fb-sport-trophy",
+   "country": null,
+   "w": null
+  },
+  {
+   "frame": "squash-court-corner",
+   "reason": "ملف مش موجود على الديسك — اسم من غير صورة",
+   "country": null,
+   "w": null
+  },
+  {
+   "frame": "squash-glass-court",
+   "reason": "ملف مش موجود على الديسك — اسم من غير صورة",
+   "country": null,
+   "w": null
+  },
+  {
+   "frame": "squash-player-rest",
+   "reason": "ملف مش موجود على الديسك — اسم من غير صورة",
+   "country": null,
+   "w": null
+  },
+  {
+   "frame": "squash-racket-close",
+   "reason": "ملف مش موجود على الديسك — اسم من غير صورة",
+   "country": null,
+   "w": null
+  },
+  {
+   "frame": "squash-racket-grip",
+   "reason": "ملف مش موجود على الديسك — اسم من غير صورة",
+   "country": null,
+   "w": null
+  },
+  {
+   "frame": "squash-two-players",
+   "reason": "ملف مش موجود على الديسك — اسم من غير صورة",
+   "country": null,
+   "w": null
+  },
+  {
+   "frame": "neutral-news-fire-building-night",
+   "reason": "درامي (حريق) في پول قسم عام",
+   "country": null,
+   "w": null
+  },
+  {
+   "frame": "neutral-news-fire-window-smoke",
+   "reason": "درامي (حريق) في پول قسم عام",
+   "country": null,
+   "w": null
+  },
+  {
+   "frame": "neutral-news-wall-texture",
+   "reason": "سطح مش مكان",
+   "country": null,
+   "w": null
+  },
+  {
+   "frame": "neutral-news-waiting-hall-dim",
+   "reason": "أبيض وأسود",
+   "country": null,
+   "w": null
+  },
+  {
+   "frame": "neutral-news-street-bare-trees",
+   "reason": "أبيض وأسود",
+   "country": null,
+   "w": null
+  },
+  {
+   "frame": "neutral-news-skyline-sunset",
+   "reason": "لافتة ماركة فندق",
+   "country": null,
+   "w": null
+  },
+  {
+   "frame": "neutral-news-wall-lamp",
+   "reason": "سطح مش مكان",
+   "country": null,
+   "w": null
+  },
+  {
+   "frame": "neutral-news-atrium-plants",
+   "reason": "نص ولوجو ماركة (eScolab) ولافتة EXIT في الكادر",
+   "country": null,
+   "w": null
+  },
+  {
+   "frame": "neutral-history-manuscript",
+   "file": "neutral-history-manuscript.jpg",
+   "w": 1200,
+   "h": 675,
+   "country": null,
+   "place": null,
+   "depicts": null,
+   "licence": "Pexels License",
+   "author": null,
+   "source_file": null,
+   "constraint": null,
+   "reason": "خط لاتيني مقروء — لغة تانية",
+   "retired": "2026-12-29"
+  },
+  {
+   "frame": "neutral-history-old-books-bw",
+   "file": "neutral-history-old-books-bw.jpg",
+   "w": 1200,
+   "h": 675,
+   "country": null,
+   "place": null,
+   "depicts": null,
+   "licence": "Pexels License",
+   "author": null,
+   "source_file": null,
+   "constraint": null,
+   "reason": "أبيض وأسود",
+   "retired": "2026-12-29"
+  },
+  {
+   "frame": "neutral-history-ruins-columns-bw",
+   "file": "neutral-history-ruins-columns-bw.jpg",
+   "w": 1200,
+   "h": 675,
+   "country": null,
+   "place": null,
+   "depicts": null,
+   "licence": "Pexels License",
+   "author": null,
+   "source_file": null,
+   "constraint": null,
+   "reason": "أبيض وأسود",
+   "retired": "2026-12-29"
+  },
+  {
+   "frame": "neutral-cars-dashboard",
+   "file": "neutral-cars-dashboard.jpg",
+   "w": 1200,
+   "h": 675,
+   "country": null,
+   "place": null,
+   "depicts": null,
+   "licence": "Pexels License",
+   "author": null,
+   "source_file": null,
+   "constraint": null,
+   "reason": "لوجو مرسيدس واضح في نص الطارة",
+   "retired": "2026-12-29"
+  },
+  {
+   "frame": "neutral-cars-showroom",
+   "file": "neutral-cars-showroom.jpg",
+   "w": 1200,
+   "h": 675,
+   "country": null,
+   "place": null,
+   "depicts": null,
+   "licence": "Pexels License",
+   "author": null,
+   "source_file": null,
+   "constraint": null,
+   "reason": "وشين راجلين باينين في المعرض",
+   "retired": "2026-12-29"
+  },
+  {
+   "frame": "neutral-tech-code-screen",
+   "file": "neutral-tech-code-screen.jpg",
+   "w": 1200,
+   "h": 675,
+   "country": null,
+   "place": null,
+   "depicts": null,
+   "licence": "Pexels License",
+   "author": null,
+   "source_file": null,
+   "constraint": null,
+   "reason": "كود إنجليزي مقروء على الشاشة — لغة تانية في المكان",
+   "retired": "2026-12-29"
+  },
+  {
+   "frame": "neutral-politics-parliament-empty",
+   "file": "neutral-politics-parliament-empty.jpg",
+   "w": 1200,
+   "h": 675,
+   "country": null,
+   "place": null,
+   "depicts": null,
+   "licence": "Pexels License",
+   "author": null,
+   "source_file": null,
+   "constraint": null,
+   "reason": "أبيض وأسود (تشبّع ٠)",
+   "retired": "2026-12-29"
+  },
+  {
+   "frame": "neutral-health-surgical-tray",
+   "file": "neutral-health-surgical-tray.jpg",
+   "w": 1200,
+   "h": 675,
+   "country": null,
+   "place": null,
+   "depicts": null,
+   "licence": "Pexels License",
+   "author": null,
+   "source_file": null,
+   "constraint": null,
+   "reason": "أبيض وأسود (تشبّع ٠)",
+   "retired": "2026-12-29"
+  },
+  {
+   "frame": "neutral-arab-dubai-creek-old-town",
+   "file": "neutral-arab-dubai-creek-old-town.jpg",
+   "w": 1200,
+   "h": 675,
+   "country": null,
+   "place": null,
+   "depicts": null,
+   "licence": "Pexels License",
+   "author": null,
+   "source_file": null,
+   "constraint": null,
+   "reason": "أبيض وأسود + مكان محدد (دبي)",
+   "retired": "2026-12-29"
+  },
+  {
+   "frame": "neutral-art-cinema-1200x675",
+   "file": "neutral-art-cinema-1200x675.jpg",
+   "w": 1200,
+   "h": 675,
+   "country": null,
+   "place": null,
+   "depicts": null,
+   "licence": "Pexels License",
+   "author": null,
+   "source_file": null,
+   "constraint": null,
+   "reason": "أبيض وأسود + الاسم فيه 1200x675 (مخالف لقاعدة الاسم)",
+   "retired": "2026-12-29"
+  },
+  {
+   "frame": "neutral-tech-satellite-dish",
+   "file": "neutral-tech-satellite-dish.jpg",
+   "w": 1600,
+   "h": 1067,
+   "country": null,
+   "place": null,
+   "depicts": "طبق استقبال أبيض على سطح، جبال وسماء زرقا",
+   "licence": "Pexels License",
+   "licence_url": "https://www.pexels.com/license/",
+   "author": "rafa-sants-3818665",
+   "source_file": "https://www.pexels.com/photo/5790645/",
+   "source_cdn": "https://images.pexels.com/photos/5790645/pexels-photo-5790645.jpeg",
+   "constraint": null,
+   "section": "تكنولوجيا",
+   "added": "2026-12-29",
+   "reason": "اسم ماركة بحروف على شبكة الطبق (شيفها main على الحجم الكامل)",
+   "retired": "2026-12-29"
+  },
+  {
+   "frame": "neutral-politics-corridor-wood",
+   "file": "neutral-politics-corridor-wood.jpg",
+   "w": 1600,
+   "h": 1067,
+   "country": null,
+   "place": null,
+   "depicts": "ممر مبنى حكومي فاضي بأعمدة رخام وأبواب خشب",
+   "licence": "Pexels License",
+   "licence_url": "https://www.pexels.com/license/",
+   "author": "sonam-lama-hyolmo-2157683354",
+   "source_file": "https://www.pexels.com/photo/35639340/",
+   "source_cdn": "https://images.pexels.com/photos/35639340/pexels-photo-35639340/free-photo-of-elegant-historical-corridor-with-marble-columns.jpeg",
+   "constraint": null,
+   "section": "سياسة",
+   "added": "2026-12-29",
+   "reason": "لافتة إدارية «courtroom / 122» بحروف إنجليزي + ممر مجلس نواب ولاية أمريكية",
+   "retired": "2026-12-29"
+  },
+  {
+   "frame": "neutral-politics-corridor-tiles",
+   "file": "neutral-politics-corridor-tiles.jpg",
+   "w": 1600,
+   "h": 900,
+   "country": null,
+   "place": null,
+   "depicts": "ممر مؤسسي بأرضية بلاط هندسي ونباتات",
+   "licence": "Pexels License",
+   "licence_url": "https://www.pexels.com/license/",
+   "author": "phat-tr-ng-1662052981",
+   "source_file": "https://www.pexels.com/photo/38566747/",
+   "constraint": null,
+   "section": "سياسة",
+   "added": "2026-12-29",
+   "checked": "100% edge crops",
+   "reason": "لوحات إدارية سودا + طفاية حريق حمرا + شريط أحمر/أبيض/أخضر زي علم",
+   "retired": "2026-12-29"
+  },
+  {
+   "frame": "neutral-empty-road-night",
+   "section": "حوادث",
+   "reason": "نسخة بالبايت (md5 7d073b5a) من neutral-accidents-highway-night",
+   "date": "2026-12-29",
+   "by": "main"
+  },
+  {
+   "frame": "neutral-accidents-ramp-empty",
+   "section": "حوادث",
+   "reason": "نسخة بالبايت من neutral-cars-garage-empty (سيارات) — نفس الصورة في قسمين",
+   "date": "2026-12-29",
+   "by": "desk"
+  },
+  {
+   "frame": "neutral-news-corridor-glass",
+   "section": "أحدث الأخبار",
+   "reason": "فيها شخص واقف آخر الممر — مرفوض",
+   "date": "2026-12-29",
+   "by": "main"
+  },
+  {
+   "frame": "neutral-world-wind-farm-hills",
+   "section": "عالمي",
+   "reason": "نسخة بالبايت من neutral-economy-wind-turbines — تفضل في اقتصاد (الوصف أدق)",
+   "date": "2026-12-29",
+   "by": "main"
+  },
+  {
+   "frame": "neutral-economy-coins",
+   "section": "اقتصاد",
+   "reason": "عملة يورو — علامة عملة أوروبية"
+  },
+  {
+   "frame": "neutral-economy-markets-chart",
+   "section": "اقتصاد",
+   "reason": "شاشة شارت بأرقام"
+  },
+  {
+   "frame": "neutral-economy-stocks-screen",
+   "section": "اقتصاد",
+   "reason": "شاشة أرقام"
+  },
+  {
+   "frame": "neutral-tech-chip-macro",
+   "section": "تكنولوجيا",
+   "reason": "حروف وأرقام محفورة على الشريحة"
+  },
+  {
+   "frame": "neutral-tech-network-panel",
+   "section": "تكنولوجيا",
+   "reason": "لافتات صغيرة على البورتات"
+  },
+  {
+   "frame": "neutral-sport-athletics-track-lanes",
+   "section": "رياضة",
+   "reason": "أرقام مكتوبة على الأسفلت"
+  },
+  {
+   "frame": "neutral-sport-athletics-track-numbers",
+   "section": "رياضة",
+   "reason": "أرقام مكتوبة على الأسفلت"
+  },
+  {
+   "frame": "neutral-sport-basketball-court-parquet",
+   "section": "رياضة",
+   "reason": "حروف لاتينية على أرضية الملعب"
+  },
+  {
+   "frame": "neutral-sport-running-track",
+   "section": "رياضة",
+   "reason": "أرقام مكتوبة على الأسفلت"
+  },
+  {
+   "frame": "neutral-eg-politics-flag",
+   "section": "سياسة",
+   "reason": "علم مصر"
+  },
+  {
+   "frame": "neutral-politics-desk-papers",
+   "section": "سياسة",
+   "reason": "جواز سفر على المكتب"
+  },
+  {
+   "frame": "neutral-health-lab-tubes-blue",
+   "section": "صحة",
+   "reason": "أرقام مطبوعة على الأنبوبة"
+  },
+  {
+   "frame": "neutral-health-pharmacy-shelves",
+   "section": "صحة",
+   "reason": "علب بأسماء وماركات مقروءة"
+  },
+  {
+   "frame": "neutral-health-xray-room",
+   "section": "صحة",
+   "reason": "نص DRX على الجهاز"
+  },
+  {
+   "frame": "electrocardiogram",
+   "section": "عالمي",
+   "reason": "نص وأرقام مطبوعة على الشاشة"
+  },
+  {
+   "frame": "food-market",
+   "section": "عالمي",
+   "reason": "لافتات أسعار بأرقام"
+  },
+  {
+   "frame": "freight-trucks",
+   "section": "عالمي",
+   "reason": "لوحة طريق ولوحة زرقاء بنص"
+  },
+  {
+   "frame": "medicine-boxes",
+   "section": "عالمي",
+   "reason": "علب دواء بنص مقروء"
+  },
+  {
+   "frame": "metro-platform",
+   "section": "عالمي",
+   "reason": "لافتة PLATFORM 2"
+  },
+  {
+   "frame": "museum-room",
+   "section": "عالمي",
+   "reason": "لوحات إرشادية بنص"
+  },
+  {
+   "frame": "neutral-world-airport-apron",
+   "section": "عالمي",
+   "reason": "أرقام المدرج 02 على الأسفلت"
+  },
+  {
+   "frame": "pharmacy-interior",
+   "section": "عالمي",
+   "reason": "لوجو ICONE وماركات"
+  },
+  {
+   "frame": "weather-rain",
+   "section": "عالمي",
+   "reason": "لوحات طريق وأرقام + وشوش"
+  },
+  {
+   "frame": "neutral-art-theatre-stage",
+   "section": "فن",
+   "reason": "كتابة كبيرة على المسرح"
+  },
+  {
+   "frame": "neutral-eg-court-high-court",
+   "section": "مصر",
+   "reason": "نص عربي كبير على المبنى + علم"
+  },
+  {
+   "frame": "neutral-accidents-lot-aerial-night",
+   "section": "حوادث",
+   "reason": "علامات وأرقام مرسومة على الأرض"
+  },
+  {
+   "frame": "neutral-edu-online-learning",
+   "section": "تعليم",
+   "reason": "وش إنسان باين"
+  },
+  {
+   "frame": "squash-player-serve",
+   "section": "رياضة",
+   "reason": "وش إنسان باين"
+  },
+  {
+   "frame": "concert-stage",
+   "section": "عالمي",
+   "reason": "صور أشخاص على البانرات"
+  },
+  {
+   "frame": "gadi-eisenkot",
+   "section": "عالمي",
+   "reason": "وش شخص حقيقي معروف"
+  },
+  {
+   "frame": "jd-vance",
+   "section": "عالمي",
+   "reason": "وش شخص + علم أمريكي"
+  }
+ ],
+ "changelog_v29": {
+  "date": "2026-12-31",
+  "removed": 31,
+  "country_added": 39,
+  "why": "جرد بالعين لكل فريم بلا بلد (٣١٦ فريم): نص/كتابة/علم/وش/عملة/مكان متعرّف."
+ },
+ "retired_count": 127
 }

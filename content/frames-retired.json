@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-30",
- "count": 73,
+ "count": 104,
  "retired": [
   {
    "frame": "neutral-arab-baghdad-courtyard",
@@ -439,6 +439,130 @@
    "reason": "ملف مش موجود على الديسك — اسم من غير صورة",
    "country": null,
    "w": null
+  },
+  {
+   "frame": "neutral-economy-coins",
+   "reason": "عملة يورو — علامة عملة أوروبية (main 31/12 v29)"
+  },
+  {
+   "frame": "neutral-economy-markets-chart",
+   "reason": "شاشة شارت بأرقام (main 31/12 v29)"
+  },
+  {
+   "frame": "neutral-economy-stocks-screen",
+   "reason": "شاشة أرقام (main 31/12 v29)"
+  },
+  {
+   "frame": "neutral-tech-chip-macro",
+   "reason": "حروف وأرقام محفورة على الشريحة (main 31/12 v29)"
+  },
+  {
+   "frame": "neutral-tech-network-panel",
+   "reason": "لافتات صغيرة على البورتات (main 31/12 v29)"
+  },
+  {
+   "frame": "neutral-sport-athletics-track-lanes",
+   "reason": "أرقام مكتوبة على الأسفلت (main 31/12 v29)"
+  },
+  {
+   "frame": "neutral-sport-athletics-track-numbers",
+   "reason": "أرقام مكتوبة على الأسفلت (main 31/12 v29)"
+  },
+  {
+   "frame": "neutral-sport-basketball-court-parquet",
+   "reason": "حروف لاتينية على أرضية الملعب (main 31/12 v29)"
+  },
+  {
+   "frame": "neutral-sport-running-track",
+   "reason": "أرقام مكتوبة على الأسفلت (main 31/12 v29)"
+  },
+  {
+   "frame": "neutral-eg-politics-flag",
+   "reason": "علم مصر (main 31/12 v29)"
+  },
+  {
+   "frame": "neutral-politics-desk-papers",
+   "reason": "جواز سفر على المكتب (main 31/12 v29)"
+  },
+  {
+   "frame": "neutral-health-lab-tubes-blue",
+   "reason": "أرقام مطبوعة على الأنبوبة (main 31/12 v29)"
+  },
+  {
+   "frame": "neutral-health-pharmacy-shelves",
+   "reason": "علب بأسماء وماركات مقروءة (main 31/12 v29)"
+  },
+  {
+   "frame": "neutral-health-xray-room",
+   "reason": "نص DRX على الجهاز (main 31/12 v29)"
+  },
+  {
+   "frame": "electrocardiogram",
+   "reason": "نص وأرقام مطبوعة على الشاشة (main 31/12 v29)"
+  },
+  {
+   "frame": "food-market",
+   "reason": "لافتات أسعار بأرقام (main 31/12 v29)"
+  },
+  {
+   "frame": "freight-trucks",
+   "reason": "لوحة طريق ولوحة زرقاء بنص (main 31/12 v29)"
+  },
+  {
+   "frame": "medicine-boxes",
+   "reason": "علب دواء بنص مقروء (main 31/12 v29)"
+  },
+  {
+   "frame": "metro-platform",
+   "reason": "لافتة PLATFORM 2 (main 31/12 v29)"
+  },
+  {
+   "frame": "museum-room",
+   "reason": "لوحات إرشادية بنص (main 31/12 v29)"
+  },
+  {
+   "frame": "neutral-world-airport-apron",
+   "reason": "أرقام المدرج 02 على الأسفلت (main 31/12 v29)"
+  },
+  {
+   "frame": "pharmacy-interior",
+   "reason": "لوجو ICONE وماركات (main 31/12 v29)"
+  },
+  {
+   "frame": "weather-rain",
+   "reason": "لوحات طريق وأرقام + وشوش (main 31/12 v29)"
+  },
+  {
+   "frame": "neutral-art-theatre-stage",
+   "reason": "كتابة كبيرة على المسرح (main 31/12 v29)"
+  },
+  {
+   "frame": "neutral-eg-court-high-court",
+   "reason": "نص عربي كبير على المبنى + علم (main 31/12 v29)"
+  },
+  {
+   "frame": "neutral-accidents-lot-aerial-night",
+   "reason": "علامات وأرقام مرسومة على الأرض (main 31/12 v29)"
+  },
+  {
+   "frame": "neutral-edu-online-learning",
+   "reason": "وش إنسان باين (main 31/12 v29)"
+  },
+  {
+   "frame": "squash-player-serve",
+   "reason": "وش إنسان باين (main 31/12 v29)"
+  },
+  {
+   "frame": "concert-stage",
+   "reason": "صور أشخاص على البانرات (main 31/12 v29)"
+  },
+  {
+   "frame": "gadi-eisenkot",
+   "reason": "وش شخص حقيقي معروف (main 31/12 v29)"
+  },
+  {
+   "frame": "jd-vance",
+   "reason": "وش شخص + علم أمريكي (main 31/12 v29)"
   }
  ]
 }
