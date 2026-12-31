@@ -1533,6 +1533,11 @@ def merge_archive(items):
         older.append(item)
     stories.update(live)
     save_archive(stories)
+    try:
+        save_slugs(slug_store())
+    except Exception as _sse:
+        print('slugs.json not saved: %r' % (_sse,), file=sys.stderr)
+    print_slug_lock()
     return older
 
 
@@ -5059,11 +5064,6 @@ def merge_recent(items):
     items.sort(key=lambda x: x['dt'], reverse=True)
     if added:
         print('recent window: kept %d row(s) that left the live fetch' % added, file=sys.stderr)
-    try:
-        save_slugs(slug_store())
-    except Exception as _sse:
-        print('slugs.json not saved: %r' % (_sse,), file=sys.stderr)
-    print_slug_lock()
     return items
 
 
