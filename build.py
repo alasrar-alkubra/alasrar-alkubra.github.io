@@ -1118,6 +1118,65 @@ try:
     _BLK_STAT = [0, 0]
     exec(compile(_src, '17-build.py', 'exec'))
 
+    # (main 31/12 09:31) صفر كارت فاضي — مش الرئيسية بس: أي كارت خبر بلا صورة بياخد
+    # صورته من assets/news لو موجودة، وإلا بديل تايبوجرافي باسم القسم. والسطر بيسمّي
+    # أول ٣ بالاسم عشان الرقم يتشكّ فيه في ثانية (main 31/12 09:11).
+    def _empty_cards_pass(_root='docs', _assets='assets/news'):
+        import glob as _eg, os as _eo, re as _er
+        _have = {}
+        for _f in _eg.glob(_eo.path.join(_assets, '*')):
+            _b = _eo.path.basename(_f)
+            if '.' in _b:
+                _have.setdefault(_b.rsplit('.', 1)[0], _b)
+        _card = _er.compile(r'<article class="f2-card(?:[^"]*)">[\s\S]*?</article>')
+        _n = 0
+        _names = []
+        for _p in _eg.glob(_eo.path.join(_root, '**', 'index.html'), recursive=True):
+            try:
+                _h = open(_p, encoding='utf-8').read()
+            except OSError:
+                continue
+            if 'f2-card' not in _h:
+                continue
+            _ch = [0]
+
+            def _fix(_m):
+                _blk = _m.group(0)
+                if '<img' in _blk or 'f2-typo' in _blk:
+                    return _blk
+                _sm = _er.search(r'<a href="/news/([^"/]+)/">', _blk)
+                if not _sm:
+                    return _blk
+                _slug = _sm.group(1)
+                if _slug in _have:
+                    _media = ('<span class="f2-card-m"><img src="/assets/news/%s" alt="" '
+                              'width="800" height="450" loading="lazy" '
+                              'referrerpolicy="no-referrer"></span>' % _have[_slug])
+                else:
+                    _chip = _er.search(r'<span class="f2-chip">([^<]*)</span>', _blk)
+                    _media = ('<span class="f2-card-m"><span class="f2-typo"><b>%s</b></span></span>'
+                              % (_chip.group(1) if _chip else ''))
+                _ch[0] += 1
+                if len(_names) < 3:
+                    _names.append(_slug)
+                return _blk.replace(_sm.group(0), _sm.group(0) + _media, 1)
+
+            _nh = _card.sub(_fix, _h)
+            if _ch[0]:
+                _n += _ch[0]
+                try:
+                    open(_p, 'w', encoding='utf-8').write(_nh)
+                except OSError:
+                    pass
+        return _n, _names
+
+    try:
+        _ec_n, _ec_names = _empty_cards_pass()
+        print('empty cards: %d · empty: %s'
+              % (_ec_n, ', '.join(_ec_names) if _ec_names else 'none'), file=sys.stderr)
+    except Exception as _ec:
+        print('empty cards pass failed: %r' % (_ec,), file=sys.stderr)
+
     _NC_SEQ = []
     _NC_FIRST = [True]
 
