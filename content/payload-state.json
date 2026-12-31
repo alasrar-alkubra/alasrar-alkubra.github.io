@@ -113,5 +113,20 @@
   "last_error": "waiting for parts of 17-build.py: 1 of 3",
   "stale": true,
   "stale_since": "2026-12-31T10:24:35+0000"
+ },
+ "swaps1-p1.json": {
+  "fails": 1,
+  "last_error": "waiting for parts of content/source-photos.json: 3 of 7",
+  "stale": false
+ },
+ "swaps1-p2.json": {
+  "fails": 1,
+  "last_error": "waiting for parts of content/source-photos.json: 3 of 7",
+  "stale": false
+ },
+ "swaps1-p3.json": {
+  "fails": 1,
+  "last_error": "waiting for parts of content/source-photos.json: 3 of 7",
+  "stale": false
  }
 }
