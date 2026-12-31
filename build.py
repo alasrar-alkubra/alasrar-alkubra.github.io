@@ -1042,12 +1042,6 @@ try:
          'redirect target /news/'),
     ]
     _ED_PATCHES += [
-        ('\'<a href="%s" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" alt="%s" width="480" height="360" loading="lazy" style="width:100%%;height:auto;display:block"></a>\'',
-         '\'<a href="%s" target="_blank" rel="noopener"><img src="/assets/news/yt-%s.jpg" alt="%s" width="480" height="360" loading="lazy" style="width:100%%;height:auto;display:block" onerror="this.onerror=null;this.src=\\\'https://i.ytimg.com/vi/%s/hqdefault.jpg\\\'"></a>\'',
-         'video thumbs local'),
-        ("% (_vu, _v.get('id'), _vt, _vu, _vt, _vdate))", "% (_vu, _v.get('id'), _vt, _v.get('id'), _vu, _vt, _vdate))", 'video thumbs local tuple'),
-    ]
-    _ED_PATCHES += [
         ("            write('section/%s/index.html' % slug if pnum == 1 else",
          "            try:\n"
          "                _NC_SEQ.append(('body %s p%d' % (slug, pnum), sbody.count('/assets/news/'), 0))\n"
