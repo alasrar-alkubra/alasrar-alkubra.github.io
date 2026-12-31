@@ -2134,7 +2134,7 @@ def _merge_edition_parts(raw):
             if _wsec:
                 break
         if not _wsec:
-            print('edition: section override 0 - wire section map not available, '
+            print('section override: 0 - wire section map not available, '
                   'parts keep their own section', file=sys.stderr)
         for _g3, _n3, _pd3 in _loaded:
             for _e3 in (_pd3.get('entries') or _pd3.get('rows') or []):
@@ -2148,12 +2148,12 @@ def _merge_edition_parts(raw):
                 _e3['section'] = _c3
                 _e3['slot'] = 'section:' + _c3
                 SEC_OVR.append((_s3, _o3, _c3))
-                print('edition: section override %s %s \u2192 %s (from wire)'
+                print('section override: %s %s \u2192 %s (from wire)'
                       % (_s3, _o3, _c3), file=sys.stderr)
-        print('edition: section override count %d changed, map %d slug(s)'
+        print('section override: count %d changed, map %d slug(s)'
               % (len(SEC_OVR), len(_wsec)), file=sys.stderr)
     except Exception as _exc3:
-        print('edition: section override SKIPPED (%r) - parts keep their own section'
+        print('section override: SKIPPED (%r) - parts keep their own section'
               % (_exc3,), file=sys.stderr)
     # أحدث نص لكل سلَغ من كل الملفات، حتى القديمة (main 26/12 19:31): تخطّي الملف
     # القديم قرار «إيه اللي يتنشر جديد»، مش قرار «نص الصفحة المنشورة إيه». من غير
