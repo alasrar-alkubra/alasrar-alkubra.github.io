@@ -60,7 +60,7 @@ def merge_frames(entries):
     return n
 
 
-def decode_files(files):
+def decode_files(files, gen=''):
     groups = {}
     for item in files:
         target = str(item.get('path') or '').strip()
@@ -75,7 +75,7 @@ def decode_files(files):
         g['parts'][part] = b64
     blobs = {}
     for target, g in groups.items():
-        gp = GLOBAL_PARTS.get(target) or {}
+        gp = GLOBAL_PARTS.get((target, gen)) or {}
         for _k, _v in (gp.get('parts') or {}).items():
             g['parts'].setdefault(_k, _v)
         of = max(int(g['of'] or 1), int(gp.get('of') or 1))
@@ -99,6 +99,15 @@ def is_shallow():
         return False
 
 
+def _gen_of(path, d):
+    """الجيل: أجزاء الحمل الواحد بتتجمّع مع بعضها بس. خلط أجزاء من نسختين
+    عمل ملف مركّب في بناء 12:32 (main 31/12 12:33) — الحارس ده يمنعه."""
+    g = str((d or {}).get('gen') or '').strip()
+    if g:
+        return g
+    return os.path.basename(path).rsplit('-p', 1)[0]
+
+
 def apply_payload(path):
     d = json.load(open(path, encoding='utf-8'))
     if not isinstance(d, dict):
@@ -107,7 +116,7 @@ def apply_payload(path):
     frames = d.get('merge_frames')
     if not files and frames is None:
         raise ValueError('payload has neither files nor merge_frames')
-    blobs = decode_files(files)
+    blobs = decode_files(files, _gen_of(path, d))
     ptime = ctime(os.path.relpath(path, ROOT))
     _shallow = is_shallow()
     written, already, stale = [], [], []
@@ -190,7 +199,8 @@ def main():
             _b = str(_it.get('b64') or '').strip()
             if not _t or not _b:
                 continue
-            _g = GLOBAL_PARTS.setdefault(_t, {'of': 1, 'parts': {}})
+            _key = (_t, _gen_of(p, _d))
+            _g = GLOBAL_PARTS.setdefault(_key, {'of': 1, 'parts': {}})
             _g['of'] = max(int(_g['of'] or 1), int(_it.get('of') or 1))
             _g['parts'][int(_it.get('part') or 1)] = _b
     for p in paths:
