@@ -1,17 +1,26 @@
 {
- "applied": [],
+ "applied": [
+  {
+   "payload": "fix8-credits-both.json",
+   "files": [
+    "content/source-photos.json"
+   ],
+   "already": [],
+   "frames": 0
+  }
+ ],
  "failed": [
   {
    "payload": "fix8-credits-1.json",
    "error": "waiting for parts of content/source-photos.json: 1 of 2",
-   "fails": 2,
-   "stale": false
+   "fails": 3,
+   "stale": true
   },
   {
    "payload": "fix8-credits-2.json",
    "error": "waiting for parts of content/source-photos.json: 1 of 2",
-   "fails": 2,
-   "stale": false
+   "fails": 3,
+   "stale": true
   }
  ],
  "pruned": [],
@@ -22,6 +31,8 @@
   "today4r-5-2026-12-21.json"
  ],
  "stale": [
+  "fix8-credits-1.json",
+  "fix8-credits-2.json",
   "neutral-art-cinema.part1.json",
   "neutral-art-cinema.part2.json",
   "neutral-art-curtain.part1.json",

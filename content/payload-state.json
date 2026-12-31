@@ -55,13 +55,15 @@
   "stale": true
  },
  "fix8-credits-1.json": {
-  "fails": 2,
+  "fails": 3,
   "last_error": "waiting for parts of content/source-photos.json: 1 of 2",
-  "stale": false
+  "stale": true,
+  "stale_since": "2026-12-31T05:15:03+0000"
  },
  "fix8-credits-2.json": {
-  "fails": 2,
+  "fails": 3,
   "last_error": "waiting for parts of content/source-photos.json: 1 of 2",
-  "stale": false
+  "stale": true,
+  "stale_since": "2026-12-31T05:15:03+0000"
  }
 }
