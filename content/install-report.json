@@ -1,38 +1,5 @@
 {
- "applied": [
-  {
-   "payload": "links-p1.json",
-   "files": [
-    "17-build.py"
-   ],
-   "already": [],
-   "frames": 0
-  },
-  {
-   "payload": "links-p2.json",
-   "files": [],
-   "already": [
-    "17-build.py"
-   ],
-   "frames": 0
-  },
-  {
-   "payload": "links-p3.json",
-   "files": [
-    "17-build.py"
-   ],
-   "already": [],
-   "frames": 0
-  },
-  {
-   "payload": "sluglock3-p3.json",
-   "files": [
-    "17-build.py"
-   ],
-   "already": [],
-   "frames": 0
-  }
- ],
+ "applied": [],
  "failed": [],
  "pruned": [],
  "pending_after": [
