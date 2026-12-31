@@ -55,12 +55,12 @@
   "stale": true
  },
  "fix8-credits-1.json": {
-  "fails": 1,
+  "fails": 2,
   "last_error": "waiting for parts of content/source-photos.json: 1 of 2",
   "stale": false
  },
  "fix8-credits-2.json": {
-  "fails": 1,
+  "fails": 2,
   "last_error": "waiting for parts of content/source-photos.json: 1 of 2",
   "stale": false
  }

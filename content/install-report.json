@@ -4,13 +4,13 @@
   {
    "payload": "fix8-credits-1.json",
    "error": "waiting for parts of content/source-photos.json: 1 of 2",
-   "fails": 1,
+   "fails": 2,
    "stale": false
   },
   {
    "payload": "fix8-credits-2.json",
    "error": "waiting for parts of content/source-photos.json: 1 of 2",
-   "fails": 1,
+   "fails": 2,
    "stale": false
   }
  ],
