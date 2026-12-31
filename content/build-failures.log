@@ -1,87 +1,4 @@
 --- end of build log ---
-2026-12-31T09:44:37Z | run 52941132031 | event workflow_dispatch | sha 44ebb2c2eb3c976790f27ed861b9a89ad4e93ef1 | log captured below
---- last 80 lines of the build log ---
-front dup dedupe: 0 library photo(s) swapped for another from the same section
-front photos: 28 source, 7 section, 8 typographic
-fallback guard: 73 page(s) cleaned
-fallback guard: 0 element(s) failed and were left as-is
-credit guard: 4165 page(s) with outlet credit (count only, nothing changed)
-fallback guard: 83 frames replaced from outside the section table / 0 cards set to the seal
-fallback guard: 4158 pages section-matched / 8 on default set / 0 mismatched
-fallback guard: 0 page(s) with an Egyptian frame on a non-Egyptian story (0 swapped to the seal: the section table had no non-EG frame)
-front dup dedupe: 1 library photo(s) swapped for another from the same section
-egyptian frames: 60 frame(s) marked Egypt in frames-index, 29 the name pattern alone would miss · 1 Egyptian-country frame(s) on a non-Egyptian story (news pages + home) · 0 left on the front page after the dup pass · unjudged: 0 archive page(s) · names: index.html[neutral-egypt-alexandria-street-cars.jpg]
-home images: card=page — 6 card(s) aligned to their page image, 82 already equal, 1 left different (page image already used)
-home images: card=page left different: hsad-mntkhbat-almrahl-alsnya-brwnzya-alnasheyn-waltahl-lmwnd-b9d8(need mfwdya-allajeyn-fqdan-shkhs-fy-albhr-khlal-a14a.jpg)
-frames pass: 86 page(s) written (56 story photo, 24 section frame, 6 seal swapped to a section frame), 103 left alone, 3777 already had one, 5 no anchor, 0 write failed, 17 no_image figure(s) removed e.g. 166-rhla-tyran-alghrdqa-tsjl-aala-madlat-alwswl-khlal-alasbw-6405, 2-8-mlywn-talb-ydrswn-albrmja-wzyr-altalym-ybhth-ma-wzyra-ya-7ac2, 395-rhla-khlal-72-saaa-shahd-kyf-astadt-alghrdqa-lastqbal-mw-f4e9
-frame retire pass: pages=4339 refs=64490 bad_refs=10573 bad_names=5269 replaced=5269 removed=0 seal=0 captions=0
-frame card credits: publisher_credit_removed=27 caption_normalised=163
-frame onerror guard: 45607 handler(s) set the caption too
-frame hero: 19 page(s) given a section frame (hawadeth=3, skipped=339)
-frame hero verify: real articles without a figure = 1
-frame hero verify: redirect stubs (no article) = 107
-frame fire guard: 0 page(s) had a fire frame with no fire in the story (swapped)
-frame logo guard: 1 figure(s) + 617 card image(s) showing the site logo removed + 144 broken-image fallback(s) moved off the logo
-frame card typographic: 264 card(s) with no frame made typographic + 256 orphan caption(s) removed · 0 logo card(s) had no free frame
-frame police spread: 0 page(s) moved to another police-pool frame
-fixtures mirror: differs
-frame repeat guard: max repeats of one frame in a section = 33 (neutral-sport-pitch-empty.jpg in riyada)
-frame hero hawadeth match: ambulance=2 court=1 (من كلام الخبر)
-frame outside reference: belgrade-city.jpg on 3462 page(s) (retired)
-frame outside reference: united-states-state-department.jpg on 1735 page(s) (retired)
-frame outside reference: sport-stadium-2.jpg on 30 page(s) (retired)
-frame outside reference: aleppo-city.jpg on 25 page(s) (retired)
-frame outside reference: school-classroom.jpg on 11 page(s) (retired)
-frame outside reference: giza-street.jpg on 4 page(s) (retired)
-frame outside reference: infra-road-2.jpg on 2 page(s) (retired)
-frame retire verify: remaining_refs=1 remaining_names=1
-frame still on page: neutral-eg-court-high-court.jpg on 1 page(s)
-frame still on page: neutral-eg-court-high-court.jpg at news/almobd-llmthm-bqtl-shab-walqa-jthth-fy-alnyl-bmnshaa-alqnatr-5b91
-frame still on page: 1 name(s) on 1 ref(s) left after the pass
-live: OFF · feed 251.0h old (limit 48h) · 0 page dir(s) removed · 4166 page(s) had the nav link · 1 sitemap url(s) dropped · /live/ 301 → /section/riyada/ · match: ON · fixtures 26.4h old
-map refs: 253/253 on disk
-hawadeth frames: 260 page(s), 260 figure(s) removed
-neutral credit removed: ./docs/news/fylm-flstyny-qsyr-ydkhl-alqaema-alqsyra-llawskar-761c/index.html (1 figure(s))
-neutral credit removed: ./docs/news/alsha-thdhr-mn-mkhatr-alanymya-athna-alhml-ala-alam-waljnyn-cbfb/index.html (1 figure(s))
-neutral credit removed: ./docs/news/wzyr-althqafa-ybhth-ttwyr-qsry-thqafa-alkharja-waltfl-fy-alw-5442/index.html (1 figure(s))
-neutral credit removed: ./docs/news/alsha-thwyl-mahd-nasr-ala-mdyna-alnyl-altbya-bmdaafa-taqth-a-0486/index.html (1 figure(s))
-neutral credit removed: ./docs/news/sabalynka-twajh-andryyfa-fy-nhaey-btwla-dha-syks-lltns-bkwry-3b50/index.html (1 figure(s))
-neutral credit removed: ./docs/news/albtrol-hrka-tnqlat-wastdad-ltrh-9-mnatq-astkshaf-26-dysmb-2026-k6v3/index.html (1 figure(s))
-neutral credit removed: ./docs/news/mbadra-sha-almraa-akthr-mn-70-mn-halat-srtan-althdy-tktshf-m-ca87/index.html (1 figure(s))
-neutral credit removed: ./docs/news/mshrwa-qanwn-yhdd-alastqtaat-b35-wymn-5-snwat-lthwyl-aldyon-25-dysmb-2026-p8r4/index.html (1 figure(s))
-neutral credit removed: ./docs/news/fyrws-jdry-amrh-4-alaf-aam-fy-azm-bshry-balmjr-cc5c/index.html (1 figure(s))
-neutral credit removed: ./docs/news/rwsya-tshgyl-mdat-jdyda-fy-msafy-alnft-lzyada-alamdadat-25-dysmb-2026-q7d2/index.html (1 figure(s))
-neutral credit removed: ./docs/news/altmwyn-la-qrar-bilgha-dam-alkhbz-walrghyf-20-qrsha-2b1d/index.html (1 figure(s))
-neutral credit removed: ./docs/news/tahlil-asear-aldhhb-fy-ynayr-almyl-waltwarykh-walntaqat-9c4e/index.html (1 figure(s))
-neutral credit removed: ./docs/news/alsha-thdhr-mn-aarad-alskry-alawl-lda-alatfal-wtqdm-arshadat-f46c/index.html (1 figure(s))
-neutral credit removed: ./docs/news/abtal-mslsl-wns-ynthwn-mn-tswyr-albwstrat-alrsmya-qbl-rmdan-8f69/index.html (1 figure(s))
-neutral credit removed: ./docs/news/sndrland-yhzm-ayfrtwn-bhdfyn-fy-aldwry-alanjlyzy-wywasl-mfaj-da6b/index.html (1 figure(s))
-neutral credit removed: ./docs/news/antlaq-maskr-mntkhb-msr-mwalyd-astadada-lamm-afryqya-fy-ghan-7062/index.html (1 figure(s))
-neutral credit removed: ./docs/news/qba-alghwry-thtfy-baltrath-alghnaey-wnjyb-mhfwz-hdha-alasbwa-80f9/index.html (1 figure(s))
-neutral credit: 17 page(s), 17 caption(s)
-own-section frames: 37 frame(s) swapped on 19 page(s), 0 made typographic, 11 legacy frame(s) examined
-seal cap: 340 page(s) scanned, 0 trimmed, 0 still over the cap
-seal naming: 0 alt(s) named, 1 caption(s) renamed, 0 home card(s) made text-only
-image dedupe: 339 page(s) scanned, 208 fixed, 386 repeated image(s) replaced
-frame files: 0 missing src(s) on 0 page(s)
-wrong-photos: 21 image(s) known from content/wrong-photos.json
-wrong-photos: 25 image(s) dropped on 33 page(s) · card frames: 26 from the section, 1 the seal
-empty pfig repaired: 0 page(s)
-image credits: 5 credit line(s) added
-alt digits: 7067 alt(s) fixed
-frame final pass: 4164 page(s) scanned, 9314 card(s) fixed
-frame type/credit: 15521 card(s) scanned, 777 credit fixed, 0 re-typed, 0 still wrong
-frame alt pass: 327 page(s) fixed
-dead frame paths repaired: 1 ref(s) on 1 page(s), 1 distinct name(s)
-dead frame path: neutral-eg-cairo-street.jpg -> /assets/lib/neutral.jpg
-frame path guard: 4362 page(s) scanned, 0 missing frame file(s)
-frame path guard: ok
-seal as fallback: 1 of 3882 (0.0%)
-library frame: 1246 of 3882 (32.1%)
-library frame diversity: 237 distinct, top frame used 128 times (10.3% of library pages)
-mounir swap: 0 page(s) had the two images, 0 card(s) swapped to Hammamet, 0 credit line(s) fixed, 0 page(s) written
-card guard: scanned 4163 page(s) · 11674 card(s) · logo 0 · banned-credit 0 · missing-file 0 · typographic 8 · empty 0 (0.00% of 11674) · OK
---- end of build log ---
 2026-12-31T09:54:35Z | run 52942019781 | event workflow_dispatch | sha 926c98e2170707839f83e32d45ba7fb275f1e4dc | log captured below
 --- last 80 lines of the build log ---
 front dup dedupe: 0 library photo(s) swapped for another from the same section
@@ -197,4 +114,87 @@ Traceback (most recent call last):
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "<frozen codecs>", line 322, in decode
 UnicodeDecodeError: 'utf-8' codec can't decode byte 0x83 in position 365735: invalid start byte
+--- end of build log ---
+2026-12-31T12:22:53Z | run 52963212258 | event workflow_dispatch | sha 388d62c782d70a49fc077298f286eb07b8a385d1 | log captured below
+--- last 80 lines of the build log ---
+update not shown: ayznkwt-mntda-israyly-amryky-bshan-hrb-yran-26-dysmb-2026-q7d5 (ed-20261226-1230.json, file 2026-12-26T12:30+02:00 vs page 2026-12-26T05:24+02:00)
+update not shown: aldwlar-yastqr-fy-albnwk-almsrya-26-dysmb-2026-k7n4 (ed-20261226-1430.json, file 2026-12-26T14:30+02:00 vs page 2026-12-26T10:35+02:00)
+update not shown: kyyf-bla-khrba-wtdfa-wmwskw-taaln-astnaf-alqtal-26-dysmb-2026-n7r4 (ed-20261226-1550.json, file 2026-12-26T15:50+02:00 vs page 2026-12-26T13:55+02:00)
+update not shown: tl-ayby-ahtjajat-mrtaqba-dad-hkwma-ayznkwt-26-dysmb-2026-h4m7 (ed-20261227-0750.json, file 2026-12-27T07:50+02:00 vs page 2026-12-26T12:07+02:00)
+update not shown: alkhartwm-aladwan-alathypy-ialan-hrb-26-dysmb-2026-d5j7 (ed-20261226-1710b.json, file 2026-12-26T17:10+02:00 vs page 2026-12-26T09:33+02:00)
+update not shown: alahly-ywajh-alathad-alskndry-msa-alathnyn-fy-aldwry-c2ca (ed-20261226-1730.json, file 2026-12-26T17:30+02:00 vs page 2026-12-26T16:44+02:00)
+update not shown: alathad-alafryqy-ydyn-hjwm-bwkw-hram-fy-tshad-wytalb-bdam-dw-f9e5 (ed-20261226-1810.json, file 2026-12-26T18:10+02:00 vs page 2026-12-26T11:07+02:00)
+update not shown: rabta-alandya-twqa-ayqafat-wghramat-fy-aqwbat-aljwla-12-cbec (ed-20261226-1830.json, file 2026-12-26T18:30+02:00 vs page 2026-12-26T17:46+02:00)
+update not shown: alhwthywn-asthdfna-mhtty-khrba-balryad-wradara-bkhmys-mshyt-99ab (ed-20261226-2150.json, file 2026-12-26T21:50+02:00 vs page 2026-12-26T17:28+02:00)
+update not shown: alkharjya-ttab-wfat-msrya-bshzaya-sarwkh-fy-alryad-26-dysmb-2026-m2p9 (ed-20261226-2030.json, file 2026-12-26T20:30+02:00 vs page 2026-12-26T19:52+02:00)
+update not shown: mnasrw-hzb-allh-yqtawn-trq-mtar-byrwt-mjdda-bad-antha-hdna-a-ac43 (ed-20261227-0828.json, file 2026-12-27T08:26+02:00 vs page 2026-12-26T14:07+02:00)
+update not shown: asaba-shkhsa-fy-asthdaf-swarykh-rwsya-lmbna-skny-fy-kyyf-f661 (ed-20261226-2130.json, file 2026-12-26T21:30+02:00 vs page 2026-12-26T07:03+02:00)
+update not shown: alahly-yatdhr-rsmya-an-almsharka-fy-btwla-alswbr-almsry-ff4d (ed-20261226-2150.json, file 2026-12-26T21:50+02:00 vs page 2026-12-26T19:09+02:00)
+update not shown: aljysh-alasraeyly-yaln-asthdaf-qyady-barz-fy-hmas-bqtaa-ghza-9276 (ed-20261226-2210.json, file 2026-12-26T22:10+02:00 vs page 2026-12-26T20:29+02:00)
+update not shown: nqaba-almwsyqyyn-tmna-asala-wjnat-mn-alghna-fy-msr-lhyn-anth-d5dd (ed-20261226-2210.json, file 2026-12-26T22:10+02:00 vs page 2026-12-26T20:11+02:00)
+update not shown: asraeyl-taln-asthdaf-qyady-kbyr-fy-aljnah-alaskry-lhzb-allh-02da (ed-20261227-1110.json, file 2026-12-27T10:50+02:00 vs page 2026-12-26T22:04+02:00)
+update not shown: alkhrba-5-trylwnat-jnyh-astthmarat-w63-jyjawat-qdra-mrkkba-da38 (ed-20261227-0932.json, file 2026-12-27T09:25+02:00 vs page 2026-12-24T18:14+02:00)
+update not shown: artfaa-jmaay-lmoshrat-albwrsa-bmsthl-taamlat-alasbwa-wras-al-ade3 (ed-20261227-1350.json, file 2026-12-27T13:50+02:00 vs page 2026-12-27T11:51+02:00)
+update not shown: alreys-alsysy-ysdr-twjyha-batlaq-asm-alfnan-alrahl-mhmd-mnyr-ba58 (ed-20261227-1610.json, file 2026-12-27T16:10+02:00 vs page 2026-12-22T10:37+02:00)
+update not shown: alswdan-ythm-athywbya-bdam-hjwm-hdwdy-b-alaf-mqatl-3b91 (ed-20261228-1450-front-sudan.json, file 2026-12-28T14:50+02:00 vs page 2026-12-28T05:23+02:00)
+update not shown: wzyr-kharjya-msr-ysl-dmshq-bawl-zyara-mndh-sqwt-alasd-0855 (ed-20261228-2230-damascus-reup.json, file 2026-12-28T22:32+02:00 vs page 2026-12-28T12:50+02:00)
+update not shown: adn-thtshd-fy-mzahra-rsmya-wshabya-tdamna-ma-taz-walsbyha-b46a (ed-20261228-1630-aden.json, file 2026-12-28T16:30+02:00 vs page 2026-12-28T16:26+02:00)
+update not shown: anhyar-mnzl-bghrb-albld-basywt-wjar-albhth-an-mfqdyn-tht-al-dbb5 (ed-20261229-1410-asyut-customs.json, file 2026-12-29T14:05+02:00 vs page 2026-12-28T21:39+02:00)
+update not shown: ksr-kht-trd-llsrf-alshy-balaskndrya-wtkthyf-albhth-an-amal-m-f94a (ed-20261229-0310-alex-names.json, file 2026-12-29T03:09+02:00 vs page 2026-12-28T23:51+02:00)
+update not shown: aljysh-alamryky-yaln-tdmyr-msyra-bhrya-ayranya-wykshf-almlab-1b6b (ed-20261229-0810-hormuz-tankers.json, file 2026-12-29T08:06+02:00 vs page 2026-12-29T04:26+02:00)
+update not shown: reys-alhyea-aldwlya-ldam-alflstynyyn-khrq-asraeyly-lwqf-atla-26c2 (ed-20261229-0850-gaza-toll-upd.json, file 2026-12-29T08:32+02:00 vs page 2026-12-29T05:33+02:00)
+update not shown: aljysh-alasraeyly-yqtl-tfla-flstynya-wynsf-mban-shmaly-ghza-7f6c (ed-20261229-0925-gaza-girl-noname.json, file 2026-12-29T09:21+02:00 vs page 2026-12-29T09:12+02:00)
+update not shown: hjwm-btaera-msyra-ynhy-hyaa-bhar-hndy-asthdaf-sfyna-qbala-sw-c763 (ed-20261229-1530-hormuz-update.json, file 2026-12-29T15:10+02:00 vs page 2026-12-29T09:18+02:00)
+update not shown: alamm-almthda-thdhr-mn-tsaad-alqtal-ala-alhdwd-byn-alswdan-w-eb87 (ed-20261229-1750.json, file 2026-12-29T17:25+02:00 vs page 2026-12-29T11:48+02:00)
+update not shown: khas-mjls-aljamaa-alarbya-ydyn-alaatdaat-alathywbya-ala-alsw-88a7 (ed-20261229-1930-arableague-update.json, file 2026-12-29T19:30+02:00 vs page 2026-12-29T14:49+02:00)
+update not shown: bad-ktaeb-hzb-allh-qrarat-alzydy-ttal-alnjba-132e (ed-20261230-1150-iraq-merge-update.json, file 2026-12-30T11:51:32+02:00 vs page 2026-12-29T12:54+02:00)
+update not shown: aljysh-alswdany-ytsda-lhjwm-balmsyrat-ala-alqdarf-87ac (ed-20261231-1415-gedaref-fix2.json, file 2026-12-31T14:15:00+02:00 vs page 2026-12-31T07:51+02:00)
+update not shown: reys-bldya-khan-ywns-yhdhr-mn-tfaqm-alazma-alansanya-ma-nqs-b9b4 (ed-20261230-1135-gaza-rain-update.json, file 2026-12-30T11:31:36+02:00 vs page 2026-12-30T04:24+02:00)
+update not shown: alamarat-ahala-almthm-fy-akhttaf-taera-flay-dby-ala-almhakma-8d06 (ed-20261230-1150-flydubai-fix.json, file 2026-12-30T11:46:03+02:00 vs page 2026-12-30T11:28+02:00)
+update not applied: 25 stale desk update(s)
+photo dup across sections: 173 page(s) (53 image(s))
+goatcounter: 30 path(s) in cache, 0 with views, top []
+goatcounter: home box = مختارات المحرر
+update not applied: alahly-ywajh-alathad-alskndry-msa-alathnyn-fy-aldwry-c2ca (desk-20261226-1700.json, 115.3h) - سامي قمصان عقد جلسة سريعة مع ياسر إبراهيم على هامش مران الأهلي لمعرفة ما دار بينه وبين حار
+update not applied: alathad-alafryqy-ydyn-hjwm-bwkw-hram-fy-tshad-wytalb-bdam-dw-f9e5 (desk-20261226-1740.json, 114.7h) - الرئيس التشادي محمد إدريس ديبي قال إن مقاتلي بوكو حرام الذين هاجموا الجيش في بحيرة تشاد جا
+update not applied: rabta-alandya-twqa-ayqafat-wghramat-fy-aqwbat-aljwla-12-cbec (desk-20261226-1800.json, 114.3h) - الزمالك تقدم بتظلم رسمي لرابطة الأندية على إيقاف مديره الفني معتمد جمال ومنعه من مرافقة ال
+update not applied: alhwthywn-asthdfna-mhtty-khrba-balryad-wradara-bkhmys-mshyt-99ab (desk-20261226-1820.json, 114.0h) - السعودية أعلنت أن من بين القتلى مواطنة مصرية وأخرى سورية، وأن المصابين 24 بينهم مواطن مصري
+update not applied: alahly-yatdhr-rsmya-an-almsharka-fy-btwla-alswbr-almsry-ff4d (desk-20261226-1920.json, 113.0h) - مصدر داخل الأهلي قال إن لائحة البطولة التي أرسلها الاتحاد لم تتضمن موعد إقامة البطولة ولا 
+update not applied: alhwthywn-asthdfna-mhtty-khrba-balryad-wradara-bkhmys-mshyt-99ab (desk-20261226-1920.json, 113.0h) - القنصل العام المصري بالرياض ياسر هاشم قال إن المواطنة المصرية التي توفيت هي رانيا محمد جاد
+update not applied: alhwthywn-asthdfna-mhtty-khrba-balryad-wradara-bkhmys-mshyt-99ab (desk-20261226-2000.json, 112.3h) - المصرية التي قُتلت بشظايا اعتراض الصاروخ في الرياض هي رانيا محمد جاد عبد ربه، 32 عامًا، من
+update not applied: mnasrw-hzb-allh-yqtawn-trq-mtar-byrwt-mjdda-bad-antha-hdna-a-ac43 (desk-20261226-2040.json, 111.7h) - شركة طيران الشرق الأوسط ألغت رحلة مسائية كانت مقررة إلى الدوحة، وأرجعت القرار إلى الظروف ا
+update not applied: asaba-shkhsa-fy-asthdaf-swarykh-rwsya-lmbna-skny-fy-kyyf-f661 (desk-20261226-2100.json, 111.4h) - قال زيلينسكي في كلمته المسائية إن روسيا استخدمت صواريخ باليستية زودتها بها كوريا الشمالية 
+update not applied: alahly-yatdhr-rsmya-an-almsharka-fy-btwla-alswbr-almsry-ff4d (desk-20261226-2120.json, 111.0h) - دعوة الاتحاد المصري لكرة القدم للأهلي لم تتضمن بنودًا تنص على عقوبات حال الاعتذار، ولم تحد
+update not applied: alhwthywn-asthdfna-mhtty-khrba-balryad-wradara-bkhmys-mshyt-99ab (desk-20261226-2120.json, 111.0h) - دول خليجية وعربية ومنظمات إقليمية ودولية أدانت استهداف الحوثي للرياض، وعدّت الكويت وقطر وا
+update not applied: aljysh-alasraeyly-yaln-asthdaf-qyady-barz-fy-hmas-bqtaa-ghza-9276 (desk-20261226-2140.json, 110.7h) - أعلنت وسائل إعلام فلسطينية اسم القيادي المستهدف: شكيب العويوي، المسؤول عن ملف الضفة الغربي
+update not applied: nqaba-almwsyqyyn-tmna-asala-wjnat-mn-alghna-fy-msr-lhyn-anth-d5dd (desk-20261226-2140.json, 110.7h) - قال نقيب المهن الموسيقية مصطفى كامل إن أسرة محمد منير هي الجهة الوحيدة التي لها حق العفو ع
+update not applied: 29-msaba-fy-anqlab-rba-nql-bfayd-wkhrwj-12-mnhm-mn-almstshfa-6aff (desk-20261226-2200.json, 110.3h) - تحديث الأرقام: الخارجون من المستشفى 23، والباقي اثنان، والمحوّلون إلى مستشفى أبو خليفة أرب
+update not applied: asraeyl-taln-asthdaf-qyady-kbyr-fy-aljnah-alaskry-lhzb-allh-02da (desk-20261226-2220.json, 110.0h) - القناة 14 الإسرائيلية قالت إن الغارة على منطقة دوحة الحص في جبل لبنان استهدفت رئيس أركان ح
+update not applied: asraeyl-taln-asthdaf-qyady-kbyr-fy-aljnah-alaskry-lhzb-allh-02da (desk-20261226-2240.json, 109.7h) - اسم القيادي الذي قُتل في الغارة هو بلال أبو عيسى، وقال مصدر عسكري إسرائيلي إنه الرابع في م
+update not applied: alathad-alafryqy-ydyn-hjwm-bwkw-hram-fy-tshad-wytalb-bdam-dw-f9e5 (desk-20261226-fix1755.json, 114.5h) - الرئيس التشادي محمد إدريس ديبي قال السبت إن مقاتلي بوكو حرام الذين هاجموا الجيش في بحيرة ت
+update not applied: qma-alzmalk-wbyramydz-msa-alahd-wghyabat-mothra-fy-sfwf-alab-8e4d (desk-20261227-0740.json, 100.6h) - أسندت لجنة الحكام إدارة المباراة إلى محمود بسيوني، ويعاونه محمود أبو الرجال وأحمد حسام طه،
+update not applied: alahly-yatdhr-rsmya-an-almsharka-fy-btwla-alswbr-almsry-ff4d (desk-20261227-0740.json, 100.6h) - تنص لائحة اتحاد الكرة على غرامة قدرها مليون جنيه والحرمان من المشاركة في النسخة التالية لل
+update not applied: mnasrw-hzb-allh-yqtawn-trq-mtar-byrwt-mjdda-bad-antha-hdna-a-ac43 (desk-20261227-0800.json, 100.3h) - علّقت الهيئة المنظمة للتحركات التابعة لحزب الله اعتصامها على طريق المطار من صباح الأحد لإت
+update not applied: asraeyl-taln-asthdaf-qyady-kbyr-fy-aljnah-alaskry-lhzb-allh-02da (desk-20261227-0800.json, 100.3h) - نعى حزب الله القائد العسكري باسمه محمد علي شرف الملقب بـ«أبو عيسى»، وأعلن تشييعه بعد ظهر ا
+update not applied: qma-alzmalk-wbyramydz-msa-alahd-wghyabat-mothra-fy-sfwf-alab-8e4d (desk-20261227-0820.json, 100.1h) - استقر المدير الفني لبيراميدز رولاني موكوينا على تشكيل متوقع يقود خط وسطه محمود صابر وأحمد 
+update not applied: alsha-thwyl-mahd-nasr-ala-mdyna-alnyl-altbya-bmdaafa-taqth-a-0486 (desk-20261227-0840.json, 99.7h) - قال نائب رئيس أمانة المراكز الطبية المتخصصة أحمد رزق إن الخطة تستهدف رفع الطاقة الاستيعابي
+update not applied: msra-saeqyn-fy-tsadm-ala-tryq-alaqsr-qna-alghrby-dcaf (desk-20261229-2320.json, 36.9h) - شهد اليوم نفسه حادثًا ثانيًا في محافظة الأقصر: تصادم بين دراجتين ناريتين وسط مدينة أرمنت أ
+update not applied: mrmwsh-yftth-altsjyl-ltwtnham-amam-braytwn-bad-71-ywma-dwn-h-cd7f (desk-20261230-0000.json, 36.2h) - أدرك برايتون التعادل 1-1 عبر تشارالمبوس كوستولاس في الدقيقة 33، وهو الثاني للاعب المصري في
+onerror: 181 distinct fallbacks across 3829 pages (of 4015 news pages)
+write-gate: cleared 25 row(s) (image/thumb/page_image) · 9355-frsa-aml-fy-15-mhafza-wzara-alaml-taln-tfasyl-nshra-alt, aalan-jdawl-amthanat-nsf-alaam-lkafa-almrahl-altalymya-balas, mlyar-jnyh-hwafz-ala-snwat-alhkwma-ttlq-brnamja-lttwyr-alama
+links: checked 95 · 404 0
+swaps: scanned 2620 rows · in reject list 12 · pages on disk 47 · swaps 48
+swaps: applied 47 · verified 2 · caption still old 45 · first: aamq-nqta-ala-alard-khndq-maryana-w-mtr-tht-almya-zjvs, aasfa-qwya-tshl-hrka-altyran-alamryky-wthdhyrat-mn-astmrarha-63f6, alafta-tkhtt-ladraj-30-lgha-fy-mnsa-hsyn-bhlwl-2030-7b6b
+SWAPS STALE: 45 page(s) still show the old image or caption
+sitemap: dropped 0 redirect/retired page(s) after the build (4170 -> 4170)
+image gate: replaced 122 missing image paths
+photo guard: 266 page(s) got a generic photo, 908 caption(s) unified
+neutral credit: 3 page(s), 3 caption(s)
+card alt: 4140 page(s) fixed
+duplicate pass: 337 row(s), 0 merged, 22 near
+slug aliases: 89
+section redirects: 27
+edition.json written: 2811 rows
+source photos applied at point of use: 2501 rows
+{"items": 4288, "sections": {"alami": 403, "hawadeth": 557, "siyasa": 332, "misr": 186, "arabi": 291, "taelim": 129, "akhbar": 386, "front": 1, "iqtisad": 293, "teknologia": 211, "sihha": 244, "tarikh": 93, "fan": 226, "riyada": 358, "siyarat": 2, "sayarat": 22, "siyara": 1, "video": 12}, "pages": 4312, "base": "https://alasrar-alkubra.github.io", "built": "2026-12-31T14:19:04.240314+02:00", "hash": "b86f627b4d12930d", "last_change": "2026-12-31T14:19+02:00"}
 --- end of build log ---
