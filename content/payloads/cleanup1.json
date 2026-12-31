@@ -1,9 +1,12 @@
 {
  "delete": [
-  "sluglock-p1.json",
-  "sluglock-p2.json",
-  "sluglock-p3.json",
-  "v36-index-p1.json",
-  "v36-index-p2.json"
+  "content/payloads/sluglock-p1.json",
+  "content/payloads/sluglock-p2.json",
+  "content/payloads/sluglock-p3.json",
+  "content/payloads/sluglock2-p1.json",
+  "content/payloads/sluglock2-p2.json",
+  "content/payloads/sluglock2-p3.json",
+  "content/payloads/v36-index-p1.json",
+  "content/payloads/v36-index-p2.json"
  ]
 }
