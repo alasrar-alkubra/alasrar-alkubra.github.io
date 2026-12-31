@@ -577,7 +577,8 @@ jobs:
           # (main 29/12 18:51) الـseal cap بيحط الشعار على الكروت اللي مالهاش صورة، وبيرجع
           # بعد الكوميت — فالصفحة اللي بتتنشر كانت غير اللي في الريبو. التمريرة دي على
           # الشجرة النهائية اللي الـartifact بيتبني منها، مش على نسخة قبلها.
-          python3 tools/card_guard_pass.py docs 2>&1 | tee -a /tmp/build.out
+          python3 tools/card_fix_pass.py docs
+          python3 tools/card_guard.py docs 2>&1 | tee -a /tmp/build.out
       - name: Keep the built site in the repo
         shell: bash
         run: |
@@ -937,7 +938,8 @@ jobs:
           # (main 29/12 18:20) الكارت على الـHTML النهائي: صورة المصدر ← فريم القسم ←
           # تايبوجرافي (لخبر موت/إصابة أو قسم بلا فريم). وبيشيل شعار الموقع من أي كارت،
           # وكابشن مصدر ممنوع (سكاي نيوز). السطر بيطبع عدّاداته وبيتسجّل في build-notes.
-          python3 tools/card_guard_pass.py docs
+          python3 tools/card_fix_pass.py docs
+          python3 tools/card_guard.py docs
           # (main 29/12 20:41) والروابط كمان على الشجرة اللي بتتنشر: التمريرة idempotent
           # (بصمة `pinl`)، فتشغيلها مرتين مش بيكرر بلوك.
           python3 tools/internal_links_pass.py docs
