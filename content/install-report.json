@@ -1,13 +1,6 @@
 {
  "applied": [],
- "failed": [
-  {
-   "payload": "sluglock-p3.json",
-   "error": "waiting for parts of 17-build.py: 1 of 3",
-   "fails": 3,
-   "stale": true
-  }
- ],
+ "failed": [],
  "pruned": [],
  "pending_after": [
   "sluglock-p1.json",
@@ -48,6 +41,12 @@
    "payload": "sluglock-p2.json",
    "fails": 3,
    "since": "2026-12-31T10:18:21+0000",
+   "error": "waiting for parts of 17-build.py: 1 of 3"
+  },
+  {
+   "payload": "sluglock-p3.json",
+   "fails": 3,
+   "since": "2026-12-31T10:19:06+0000",
    "error": "waiting for parts of 17-build.py: 1 of 3"
   },
   {
