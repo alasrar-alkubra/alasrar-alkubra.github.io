@@ -564,7 +564,7 @@ def _vids(vids, used):
     if not vids:
         return ''
     cards = ''.join('<li><a href="/news/%s/"><span class="f2-vth">' 
-                    '<img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" alt="" width="480" height="360" '
+                    '<img src="/assets/news/yt-%s.jpg" alt="" width="480" height="360" '
                     'loading="lazy" referrerpolicy="no-referrer"><span class="f2-play"></span></span>'
                     '<span class="f2-vh">%s</span></a></li>'
                     % (v['slug'], v['video_id'], _R.e(v['headline'])) for v in vids)
