@@ -1,0 +1,25 @@
+{
+ "batch_id": "pq-2026-12-31-1540",
+ "created_at": "2026-12-31T16:01:32+00:00",
+ "filter": "floor 600 + stamp/logo/watermark (unchanged)",
+ "items": [
+  {
+   "n": 1,
+   "slug": "kymya-alalaab-alnarya-alty-tsna-alwan-lyla-ras-alsna-b1aa",
+   "image_path": "pq-2026-12-31-1540/001.jpg",
+   "w": 800,
+   "h": 449,
+   "source_page": "https://www.bbc.com/arabic/articles/c8x2257w33y6o?at_medium=RSS&at_campaign=rss",
+   "candidate_url": "https://ichef.bbci.co.uk/ace/ws/800/cpsprodpb/9b2d/live/d3308e90-047b-11f2-83aa-1be806eb3ef7.jpg.webp",
+   "source_host": "www.bbc.com",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "b60478801106bcfc5efe94b1a2ab4373d1bd1eaf",
+   "from": "srcset",
+   "alt": "انطلقت عشرات الألعاب النارية بألوانها الحمراء والبرتقالية والبنفسجية والزرقاء والخضراء في سماء الليل فوق أحد الشواطئ، لتنعكس ألوانها على مياه البحر في الأسفل.",
+   "match": "caption",
+   "dup_of": null
+  }
+ ],
+ "sheets": []
+}
