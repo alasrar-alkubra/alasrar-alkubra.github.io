@@ -1,0 +1,42 @@
+{
+ "batch_id": "pq-2026-12-31-1100",
+ "created_at": "2026-12-31T11:12:55+00:00",
+ "filter": "floor 600 + stamp/logo/watermark (unchanged)",
+ "items": [
+  {
+   "n": 1,
+   "slug": "drasa-ala-20-alf-shab-alstatynat-qbl-alarbayn-qd-tqll-khtr-a-8470",
+   "image_path": "pq-2026-12-31-1100/001.jpg",
+   "w": 1500,
+   "h": 1000,
+   "source_page": "https://aawsat.com/node/5357646",
+   "candidate_url": "https://aawsat.com/s3/files/styles/1037xauto/public/2026-12/1931118.jpeg.webp",
+   "source_host": "aawsat.com",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "9123b79dc4467eabc3339f329314d9a3c6216aa5",
+   "from": "img",
+   "alt": "الأنثوسيانين ومستخلصات «الكوشينيل» التي تضفي ألواناً وردية وحمراء وأرجوانية على كثير من الأطعمة تزيد أيضاً من خطر الإصابة بارتفاع ضغط الدم (بيكساباي)",
+   "match": "caption",
+   "dup_of": null
+  },
+  {
+   "n": 2,
+   "slug": "dbt-qdaya-atjar-balnqd-alajnby-bqyma-tjawzt-mlywn-jnyh-fy-24-01a8",
+   "image_path": "pq-2026-12-31-1100/002.jpg",
+   "w": 1200,
+   "h": 675,
+   "source_page": "https://www.cairo24.com/2557137",
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/200/0/1200x675o/949.webp",
+   "source_host": "www.cairo24.com",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "c0c40d3bafa0869e4406527b45e065e97fd2b472",
+   "from": "img",
+   "alt": "حوادث  \r\nالنقد الأجنبي",
+   "match": "caption",
+   "dup_of": null
+  }
+ ],
+ "sheets": []
+}
