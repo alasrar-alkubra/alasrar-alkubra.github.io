@@ -1,34 +1,16 @@
 {
- "applied": [
+ "applied": [],
+ "failed": [
   {
-   "payload": "sluglock3-p1.json",
-   "files": [
-    "17-build.py"
-   ],
-   "already": [],
-   "frames": 0
-  },
-  {
-   "payload": "sluglock3-p2.json",
-   "files": [],
-   "already": [
-    "17-build.py"
-   ],
-   "frames": 0
+   "payload": "sluglock3-p3.json",
+   "error": "waiting for parts of 17-build.py: 1 of 3",
+   "fails": 1,
+   "stale": false
   }
  ],
- "failed": [],
- "pruned": [
-  "content/payloads/sluglock-p1.json",
-  "content/payloads/sluglock-p2.json",
-  "content/payloads/sluglock-p3.json",
-  "content/payloads/sluglock2-p1.json",
-  "content/payloads/sluglock2-p2.json",
-  "content/payloads/sluglock2-p3.json",
-  "content/payloads/v36-index-p1.json",
-  "content/payloads/v36-index-p2.json"
- ],
+ "pruned": [],
  "pending_after": [
+  "sluglock3-p3.json",
   "today4-1-2026-12-21.json",
   "today4r-5-2026-12-21.json"
  ],
@@ -56,42 +38,6 @@
  ],
  "stale_skipped": [
   {
-   "payload": "sluglock-p1.json",
-   "fails": 3,
-   "since": "2026-12-31T10:18:21+0000",
-   "error": "waiting for parts of 17-build.py: 1 of 3"
-  },
-  {
-   "payload": "sluglock-p2.json",
-   "fails": 3,
-   "since": "2026-12-31T10:18:21+0000",
-   "error": "waiting for parts of 17-build.py: 1 of 3"
-  },
-  {
-   "payload": "sluglock-p3.json",
-   "fails": 3,
-   "since": "2026-12-31T10:19:06+0000",
-   "error": "waiting for parts of 17-build.py: 1 of 3"
-  },
-  {
-   "payload": "sluglock2-p1.json",
-   "fails": 3,
-   "since": "2026-12-31T10:24:35+0000",
-   "error": "waiting for parts of 17-build.py: 1 of 3"
-  },
-  {
-   "payload": "sluglock2-p2.json",
-   "fails": 3,
-   "since": "2026-12-31T10:24:35+0000",
-   "error": "waiting for parts of 17-build.py: 1 of 3"
-  },
-  {
-   "payload": "sluglock2-p3.json",
-   "fails": 3,
-   "since": "2026-12-31T10:24:35+0000",
-   "error": "waiting for parts of 17-build.py: 1 of 3"
-  },
-  {
    "payload": "today4-1-2026-12-21.json",
    "fails": 3,
    "since": "unknown",
@@ -102,18 +48,6 @@
    "fails": 3,
    "since": "unknown",
    "error": "older payload refused for: assets/news/md-altqdym-bmbadra-alsmaaat-altbya-llatfal-fy-qna-hta-dysmbr-5b7e.jpg"
-  },
-  {
-   "payload": "v36-index-p1.json",
-   "fails": 3,
-   "since": "2026-12-31T09:15:12+0000",
-   "error": "waiting for parts of content/frames-index.json: 1 of 2"
-  },
-  {
-   "payload": "v36-index-p2.json",
-   "fails": 3,
-   "since": "2026-12-31T09:15:42+0000",
-   "error": "waiting for parts of content/frames-index.json: 1 of 2"
   }
  ]
 }
