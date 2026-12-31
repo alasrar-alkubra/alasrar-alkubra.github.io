@@ -20630,6 +20630,36 @@
    "credit": "الصورة: الشرق الأوسط",
    "from": "jsonld",
    "match": "caption"
+  },
+  "dbt-akthr-mn-tnyn-mn-mwad-saela-mjhwla-almsdr-ltsnya-alsabwn-3b27": {
+   "page": "https://www.cairo24.com/2556949",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/200/0/800x450o/881.webp",
+   "alt": "جانب من المضبوطات",
+   "fetched": "2026-12-31",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "asaba-shkhsyn-fy-mshajra-ala-thmn-mshtryat-balmnshaa-fy-swha-3db9": {
+   "page": "https://www.elbalad.news/7238235",
+   "image": "https://media.elbalad.news/2026/12/large/69542177948720261231020826826.jpg",
+   "alt": "مدير أمن سوهاج",
+   "fetched": "2026-12-31",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "alshrqya-anqlab-mykrwbas-fy-traa-bad-tsadmh-ma-rba-nql-wasab-d36f": {
+   "page": "https://www.youm7.com/story/2026/12/31/%D8%A5%D8%B5%D8%A7%D8%A8%D8%A9-5-%D8%A3%D8%B4%D8%AE%D8%A7%D8%B5-%D8%A5%D8%AB%D8%B1-%D8%A7%D9%86%D9%82%D9%84%D8%A7%D8%A8-%D9%85%D9%8A%D9%83%D8%B1%D9%88%D8%A8%D8%A7%D8%B5-%D8%A8%D8%AA%D8%B1%D8%B9%D8%A9-%D9%81%D9%89-%D8%A7%D9%84%D8%B4%D8%B1%D9%82%D9%8A%D8%A9/7674922",
+   "image": "https://img.youm7.com/xlarge/2026123101070979_310.jpg",
+   "alt": "إصابة 5 أشخاص إثر انقلاب ميكروباص بترعة فى الشرقية",
+   "fetched": "2026-12-31",
+   "resolution": "550x289",
+   "credit": "الصورة: اليوم السابع",
+   "from": "jsonld",
+   "match": "caption"
   }
  }
 }
