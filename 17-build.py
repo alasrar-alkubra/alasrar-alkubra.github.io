@@ -2010,6 +2010,9 @@ ED_MERGED = {}
 # وقت تركيب كل سلَغ: أحدث ملف طبعة فيه (main 20/12 02:35) — لترتيب الأقسام فقط
 ED_INST = {}
 ED_BODY_LATEST = {}
+# (main 31/12 15:15) تبديلات الخانة في البناء ده، للسطر الموحّد في آخر البناء.
+SEC_OVR = []
+SEC_MAP_N = 0
 ED_NO_AUTHORED = [0]
 
 
@@ -2113,8 +2116,9 @@ def _merge_edition_parts(raw):
     # بيفضل بقسمه زي ما هو (main 31/12 15:15 شرط ٣).
     # البادئة `edition:` مقصودة: هي البادئة الوحيدة اللي _want في refresh.yml
     # بيجمعها، فالسطر بيوصل build-notes من غير ما نلمس الوركفلو.
-    global SEC_OVR
+    global SEC_OVR, SEC_MAP_N
     SEC_OVR = []
+    SEC_MAP_N = 0
     try:
         _wsec = {}
         for _wp in (os.path.join(ROOT, 'docs/wire-state.json'),
@@ -2150,8 +2154,9 @@ def _merge_edition_parts(raw):
                 SEC_OVR.append((_s3, _o3, _c3))
                 print('section override: %s %s \u2192 %s (from wire)'
                       % (_s3, _o3, _c3), file=sys.stderr)
+        SEC_MAP_N = len(_wsec)
         print('section override: count %d changed, map %d slug(s)'
-              % (len(SEC_OVR), len(_wsec)), file=sys.stderr)
+              % (len(SEC_OVR), SEC_MAP_N), file=sys.stderr)
     except Exception as _exc3:
         print('section override: SKIPPED (%r) - parts keep their own section'
               % (_exc3,), file=sys.stderr)
@@ -10126,4 +10131,17 @@ if __name__ == '__main__':
         raise
     except Exception as _cl:
         print('links: SKIPPED (%r)' % (_cl,), file=sys.stderr)
+    # (main 31/12 15:15) السطر الموحّد في آخر البناء: قاعدة «آخر سطرين لكل بادئة»
+    # في refresh.yml بتقصّ سطور 'edition:' اللي بتتطبع بدري، فالسطر ده بيتطبع بعد كل
+    # حاجة عشان يبقى آخر سطر بالبادئة دي ويوصل build-notes. تحذير، مفيش exit.
+    try:
+        if SEC_OVR:
+            print('edition: section override %d part(s) moved to the wire section (map %d): %s'
+                  % (len(SEC_OVR), SEC_MAP_N,
+                     ' \u00b7 '.join('%s %s\u2192%s' % x for x in SEC_OVR[:6])), file=sys.stderr)
+        else:
+            print('edition: section override 0 part(s) needed a section change (map %d)'
+                  % SEC_MAP_N, file=sys.stderr)
+    except Exception as _so_exc:
+        print('edition: section override line failed (%r)' % (_so_exc,), file=sys.stderr)
     fb_usage_flush()

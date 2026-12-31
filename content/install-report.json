@@ -1,16 +1,33 @@
 {
- "applied": [],
- "failed": [
+ "applied": [
   {
    "payload": "so2-p1.json",
-   "error": "waiting for parts of 17-build.py: 1 of 3",
-   "fails": 1,
-   "stale": false
+   "files": [
+    "17-build.py"
+   ],
+   "already": [],
+   "frames": 0
+  },
+  {
+   "payload": "so2-p2.json",
+   "files": [],
+   "already": [
+    "17-build.py"
+   ],
+   "frames": 0
+  },
+  {
+   "payload": "so2-p3.json",
+   "files": [],
+   "already": [
+    "17-build.py"
+   ],
+   "frames": 0
   }
  ],
+ "failed": [],
  "pruned": [],
  "pending_after": [
-  "so2-p1.json",
   "today4-1-2026-12-21.json",
   "today4r-5-2026-12-21.json"
  ],
