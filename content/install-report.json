@@ -1,7 +1,7 @@
 {
  "applied": [
   {
-   "payload": "tol1-p1.json",
+   "payload": "swaps2-p1.json",
    "files": [
     "17-build.py"
    ],
@@ -9,7 +9,7 @@
    "frames": 0
   },
   {
-   "payload": "tol1-p2.json",
+   "payload": "swaps2-p2.json",
    "files": [],
    "already": [
     "17-build.py"
@@ -17,7 +17,31 @@
    "frames": 0
   },
   {
-   "payload": "tol1-p3.json",
+   "payload": "swaps2-p3.json",
+   "files": [],
+   "already": [
+    "17-build.py"
+   ],
+   "frames": 0
+  },
+  {
+   "payload": "wgate1-p1.json",
+   "files": [
+    "17-build.py"
+   ],
+   "already": [],
+   "frames": 0
+  },
+  {
+   "payload": "wgate1-p2.json",
+   "files": [],
+   "already": [
+    "17-build.py"
+   ],
+   "frames": 0
+  },
+  {
+   "payload": "wgate1-p3.json",
    "files": [],
    "already": [
     "17-build.py"

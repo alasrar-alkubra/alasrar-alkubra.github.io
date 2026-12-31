@@ -4274,6 +4274,26 @@ def _credit_name(s):
     return t
 
 
+def _img_blocked(slug):
+    """(main 31/12 14:08) البوابة لازم تكون عند كل نقطة إسناد، مش عند نقطة الفحص بس.
+    القايمة كانت بتشيل الصورة من الخريطة وتمريرة تانية بترجّعها من صف الطبعة،
+    فالصفحة تفضل بصورة مرفوضة والملف يبان سليم."""
+    _s = str(slug or '').strip()
+    return bool(_s) and (_s in EXCLUDED_PHOTOS or _s in NO_IMAGE_SLUGS)
+
+
+# (main 31/12 14:13) البوابة وقت الكتابة لازم تقول عملت إيه: بوابة بتفضّي حقول في صمت
+# مش ممكن تتفرّق عن بوابة ما اشتغلتش. الرقم المفروض يبقى صفر بعد ما القارئات الأربعة
+# تحترم _img_blocked؛ أي رقم فوق الصفر معناه قارئ لسه بيسرّب.
+WRITE_GATE = []
+
+
+def print_write_gate():
+    print('write-gate: cleared %d row(s) (image/thumb/page_image)%s'
+          % (len(WRITE_GATE),
+             (' · ' + ', '.join(WRITE_GATE[:3])) if WRITE_GATE else ''), file=sys.stderr)
+
+
 def apply_source_photos(seq):
     """خريطة صور المصدر تُطبَّق عند نقطة الاستخدام: صفوف الطبعة تُنشأ بعد خطوة
     الصور، فكانت تخرج بلا صورة وتسقط على فريم القسم (18/12 18:43)."""
@@ -4295,7 +4315,7 @@ def apply_source_photos(seq):
             _it['img_credit'] = ''
             _it['img_caption'] = ''
             continue
-        _p = SOURCE_PHOTOS.get((_it.get('slug') or '').strip())
+        _p = None if _img_blocked(_it.get('slug')) else SOURCE_PHOTOS.get((_it.get('slug') or '').strip())
         # قاعدة منير (main 21/12 12:11): أي خبر فيه «منير» في العنوان أو الوصف بياخد
         # صورة محمد منير نفسها بنفس الكريدت، بدل ما نصلّح خبر خبر. صورة الخبر الأصلية
         # (assets/news) بتغلب القاعدة، فمافيش استبدال لصورة حقيقية موجودة.
@@ -4345,7 +4365,7 @@ def apply_source_photos(seq):
             _cu = str(SOURCE_CREDIT_URLS.get(_sl) or '')
             if 'creativecommons.org' not in _cu:
                 continue
-            _cp = SOURCE_PHOTOS.get(_sl)
+            _cp = None if _img_blocked(_sl) else SOURCE_PHOTOS.get(_sl)
             if not _cp:
                 continue
             if _it.get('image') != _cp:
@@ -4372,7 +4392,7 @@ def apply_source_photos(seq):
         _spn = 0
         for _it in seq:
             _sl = (_it.get('slug') or '').strip()
-            _sp = SOURCE_PHOTOS.get(_sl)
+            _sp = None if _img_blocked(_sl) else SOURCE_PHOTOS.get(_sl)
             if not _sp:
                 continue
             if (_it.get('image') != _sp) or (_it.get('page_image') != _sp):
@@ -4665,7 +4685,7 @@ def apply_images(seq):
             it['image'] = None
             continue
         # الترتيب (main 18 Dec 10:24): صورة المصدر الحقيقية أولًا، ثم المكتبة، ثم الرسمة، ثم فريم القسم.
-        _srcp = SOURCE_PHOTOS.get((it.get('slug') or '').strip())
+        _srcp = None if _img_blocked(it.get('slug')) else SOURCE_PHOTOS.get((it.get('slug') or '').strip())
         if _srcp:
             it['image'] = _srcp
             it['thumb'] = _srcp   # لا مصغّر لصور المصادر بعد: الكارت يستخدم الكاملة
@@ -5758,6 +5778,13 @@ def _modified_at(slug):
     return str((_load_modified().get(slug) or {}).get('at') or '') or None
 
 
+# (main 31/12 14:03/14:08) بصمة الملف وبصمة الصفحة بيتكتبوا في نفس البناء بفارق ثواني
+# (٥٣–٥٦ ثانية اتشافوا فعليًا). ١٨٠ ثانية = أكبر فارق شوفناه ×٣، وأصغر من دورة بناء
+# كاملة، فالفارق الصغير ضجيج والفارق الكبير صفحة متأخرة فعلًا. **متضيّقهاش** وإلا
+# السطر الكدّاب رجع.
+UPDATE_STAMP_TOL_SEC = 180
+
+
 def _iso_later(a, b, tol_sec=0):
     """True لو a أحدث من b. مقارنة تاريخ حقيقية مش نصية (المناطق الزمنية بتختلف)،
     ولو الاتنين مش قابلين للقراءة نرجع للمقارنة النصية بدل ما نرمي استثناء.
@@ -5989,6 +6016,58 @@ def check_links(sitemap_sample=50):
     if bad:
         print('LINKS BROKEN: %d link(s) on the home/sitemap have no page: %s'
               % (len(bad), ', '.join(x.strip('/').split('/')[-1] for x in bad[:8])), file=sys.stderr)
+        sys.exit(1)
+
+
+def check_swaps():
+    """(main 31/12 14:08) سطر التبديلات: بيقيس **الصفحة المبنية** نفسها —
+    `<figure class="pfig">` — مش الملف ولا og:image. وبيطبع مصادره قبل الحكم:
+    كام صف اتفحص، كام في قايمة الاستبعاد، كام صفحة موجودة على الديسك."""
+    try:
+        _sp = json.load(open(os.path.join(ROOT, 'content/source-photos.json'), encoding='utf-8'))
+    except Exception as _swe:
+        print('swaps: unmeasured (%r)' % (_swe,), file=sys.stderr)
+        return
+    _cards = (_sp or {}).get('cards') or {}
+    _swaps = {k: v for k, v in _cards.items()
+              if str((v or {}).get('image') or '').startswith('/assets/fallback/')}
+    _rej = sum(1 for k in _swaps if _img_blocked(k))
+    _disk = sum(1 for k in _swaps if os.path.exists(os.path.join(DIST, 'news', k, 'index.html')))
+    print('swaps: scanned %d rows · in reject list %d · pages on disk %d · swaps %d'
+          % (len(_cards), _rej, _disk, len(_swaps)), file=sys.stderr)
+    if not _cards:
+        print('swaps: unmeasured - source-photos.json has no rows', file=sys.stderr)
+        sys.exit(1)
+    _applied = _verified = _stale = 0
+    _names = []
+    for _slug, _row in sorted(_swaps.items()):
+        _want = str((_row or {}).get('image') or '')
+        _fp = os.path.join(DIST, 'news', _slug, 'index.html')
+        if not os.path.exists(_fp):
+            continue
+        _applied += 1
+        try:
+            _h = open(_fp, encoding='utf-8', errors='replace').read()
+        except Exception:
+            _stale += 1
+            continue
+        _m = re.search(r'<figure class="pfig"[\s\S]*?</figure>', _h)
+        _fig = _m.group(0) if _m else ''
+        _mi = re.search(r'<img[^>]+src="([^"]+)"', _fig)
+        _mc = re.search(r'<figcaption[^>]*>([\s\S]*?)</figcaption>', _fig)
+        _src = _mi.group(1) if _mi else ''
+        _cap = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', _mc.group(1))).strip() if _mc else ''
+        if _src == _want and ('\u062a\u0639\u0628\u064a\u0631\u064a\u0629' in _cap or '\u062a\u0648\u0636\u064a\u062d\u064a' in _cap):
+            _verified += 1
+        else:
+            _stale += 1
+            if len(_names) < 3:
+                _names.append(_slug)
+    print('swaps: applied %d \u00b7 verified %d \u00b7 caption still old %d%s'
+          % (_applied, _verified, _stale,
+             (' \u00b7 first: ' + ', '.join(_names)) if _names else ''), file=sys.stderr)
+    if _stale:
+        print('SWAPS STALE: %d page(s) still show the old image or caption' % _stale, file=sys.stderr)
         sys.exit(1)
 
 
@@ -8083,6 +8162,16 @@ def main():
                 pass
         if os.environ.get('ASRAR_FAST') == '1':
             continue
+        if _img_blocked(it.get('slug')):
+            # (main 31/12 14:08) الحاجز الأخير: أي تمريرة بعد البوابة بترجّع الصورة
+            # بتتكسر هنا قبل الكتابة، والصفحة تطلع بفريم القسم وكابشن «صورة تعبيرية».
+            if it.get('image') or it.get('page_image'):
+                WRITE_GATE.append(str(it.get('slug') or '')[:60])
+            it['image'] = None
+            it['thumb'] = ''
+            it['page_image'] = None
+            it['img_source_photo'] = False
+            it['img_none'] = True
         write('news/%s/index.html' % it['slug'],
               R.page(it['headline'] + ' | ' + R.SITE['agency'], (it['standfirst'] or it['headline'])[:155],
                      '/news/%s/' % it['slug'], b, NOW, sections, it['section'],
@@ -9798,7 +9887,7 @@ def post_build_checks():
         if not _m:
             _bad_upd.append((s, fn, u, 'no dateModified'))
             continue
-        if _iso_later(u, _m.group(1), 180):
+        if _iso_later(u, _m.group(1), UPDATE_STAMP_TOL_SEC):
             _bad_upd.append((s, fn, u, _m.group(1)))
     print('update body not shown: %d page(s) whose newest edition text is not in the page'
           % len(_bad_body), file=sys.stderr)
@@ -10077,7 +10166,13 @@ if __name__ == '__main__':
         except Exception as _exc:
             print('onerror: SKIPPED (%r)' % (_exc,), file=sys.stderr)
     try:
+        print_write_gate()
         check_links()
+        check_swaps()
+        if WRITE_GATE:
+            print('WRITE GATE FIRED: %d row(s) still carried an image at write time'
+                  % len(WRITE_GATE), file=sys.stderr)
+            sys.exit(1)
     except SystemExit:
         raise
     except Exception as _cl:
