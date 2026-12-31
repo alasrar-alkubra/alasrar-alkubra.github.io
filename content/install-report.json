@@ -4,20 +4,20 @@
   {
    "payload": "sluglock2-p1.json",
    "error": "waiting for parts of 17-build.py: 1 of 3",
-   "fails": 2,
-   "stale": false
+   "fails": 3,
+   "stale": true
   },
   {
    "payload": "sluglock2-p2.json",
    "error": "waiting for parts of 17-build.py: 1 of 3",
-   "fails": 2,
-   "stale": false
+   "fails": 3,
+   "stale": true
   },
   {
    "payload": "sluglock2-p3.json",
    "error": "waiting for parts of 17-build.py: 1 of 3",
-   "fails": 2,
-   "stale": false
+   "fails": 3,
+   "stale": true
   },
   {
    "payload": "cleanup1.json",
@@ -52,6 +52,9 @@
   "sluglock-p1.json",
   "sluglock-p2.json",
   "sluglock-p3.json",
+  "sluglock2-p1.json",
+  "sluglock2-p2.json",
+  "sluglock2-p3.json",
   "today4-1-2026-12-21.json",
   "today4r-5-2026-12-21.json",
   "v36-index-p1.json",
