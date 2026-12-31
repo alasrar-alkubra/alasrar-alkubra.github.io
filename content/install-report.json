@@ -1,9 +1,9 @@
 {
  "applied": [
   {
-   "payload": "v36-neutral-politics-envelope-notebook.json",
+   "payload": "v36-neutral-politics-papers-tied.json",
    "files": [
-    "assets/fallback/neutral-politics-envelope-notebook.jpg"
+    "assets/fallback/neutral-politics-papers-tied.jpg"
    ],
    "already": [],
    "frames": 0
@@ -13,13 +13,13 @@
   {
    "payload": "v36-index-p1.json",
    "error": "waiting for parts of content/frames-index.json: 1 of 2",
-   "fails": 2,
-   "stale": false
+   "fails": 3,
+   "stale": true
   },
   {
    "payload": "v36-index-p2.json",
    "error": "waiting for parts of content/frames-index.json: 1 of 2",
-   "fails": 1,
+   "fails": 2,
    "stale": false
   }
  ],
@@ -42,7 +42,8 @@
   "payload-redirects-and-ed0940.json",
   "payload-refresh-deploy-guard.json",
   "today4-1-2026-12-21.json",
-  "today4r-5-2026-12-21.json"
+  "today4r-5-2026-12-21.json",
+  "v36-index-p1.json"
  ],
  "stale_skipped": [
   {
