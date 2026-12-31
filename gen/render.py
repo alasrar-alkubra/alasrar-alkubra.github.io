@@ -164,7 +164,8 @@ def _pw_refresh():
 
 
 def _pw_seq(now):
-    """مواقيت الصلوات الجاية كطوابع (اسم، ثواني) — العدّاد بيتحسب في المتصفح (main 31/12 08:40)."""
+    """مواقيت النهاردة وبكرة كطوابع (وقت، اسم، ساعة:دقيقة) — القائمة ثابتة طول اليوم،
+    والمتصفح بيختار اللي جاي ويحسب الباقي (main 31/12 08:40)."""
     seq = []
     for key, name in _PW_NAMES:
         if key == 'Sunrise':
@@ -176,10 +177,10 @@ def _pw_seq(now):
             hh, mm = [int(x) for x in t.split(':')[:2]]
         except ValueError:
             continue
-        when = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
-        if when <= now:
-            when += datetime.timedelta(days=1)
-        seq.append((when, name))
+        for _d in (0, 1):
+            when = (now + datetime.timedelta(days=_d)).replace(
+                hour=hh, minute=mm, second=0, microsecond=0)
+            seq.append((when, name, t))
     seq.sort()
     return seq
 
@@ -190,15 +191,16 @@ def _pw_next(now):
     seq = _pw_seq(now)
     if not seq:
         return ''
-    best = seq[0]
-    left = int((best[0] - now).total_seconds() // 60)
-    h, m = left // 60, left % 60
-    span = ('بعد %d س %d د' % (h, m)) if h else ('بعد %d د' % m)
-    data = json.dumps([[n, int(w.timestamp())] for w, n in seq], ensure_ascii=False,
+    _future = [x for x in seq if x[0] > now] or seq
+    best = _future[0]
+    # (main 31/12 08:40) النص اللي السيرفر بيطبعه ممنوع يعتمد على ساعة البناء،
+    # وإلا كل صفحة بتتغيّر كل بناء. اللي بيطلع: اسم الصلاة ووقتها بالساعة — ثابت طول
+    # اليوم. العدّاد نفسه بيتحسب في المتصفح من data-pw.
+    data = json.dumps([[n, int(w.timestamp())] for w, n, _t in seq], ensure_ascii=False,
                       separators=(',', ':'))
     data = data.replace('&', '&amp;').replace('<', '&lt;').replace("'", '&#39;')
     return ("<span class=\"pwb-next\" data-pw='%s'>%s %s</span>"
-            % (data, best[1], _pw_ar(span)))
+            % (data, best[1], _pw_ar(best[2])))
 
 
 def _pw_bar():
