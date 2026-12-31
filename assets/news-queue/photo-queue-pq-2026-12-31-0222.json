@@ -1,0 +1,25 @@
+{
+ "batch_id": "pq-2026-12-31-0222",
+ "created_at": "2026-12-31T02:43:07+00:00",
+ "filter": "floor 600 + stamp/logo/watermark (unchanged)",
+ "items": [
+  {
+   "n": 1,
+   "slug": "trylr-madl-lfylm-kynj-bad-hdhf-mshhd-athar-ahtjajat-fy-alhnd-1f85",
+   "image_path": "pq-2026-12-31-0222/001.jpg",
+   "w": 1200,
+   "h": 675,
+   "source_page": "https://www.cairo24.com/2556716",
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/1200x675o/193.webp",
+   "source_host": "www.cairo24.com",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "88b2a6d236db1e773204933dfb9102b2f8d5a472",
+   "from": "og",
+   "alt": "القاهرة 24",
+   "match": "alt/title",
+   "dup_of": null
+  }
+ ],
+ "sheets": []
+}
