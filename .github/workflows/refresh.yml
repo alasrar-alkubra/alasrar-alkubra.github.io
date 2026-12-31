@@ -19,7 +19,7 @@ permissions:
 # هي اللي عملت تعارض جيت في wire-state.json (16/12). التصفيح هنا يمنع التكرار.
 concurrency:
   group: refresh-workflow
-  cancel-in-progress: true
+  cancel-in-progress: false
 # Concurrency lives on the deploy job, not the whole workflow: a slow or wedged
 # Pages deploy must not hold up builds or swallow scheduled fires.
 jobs:
