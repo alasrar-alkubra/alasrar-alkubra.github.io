@@ -1,7 +1,15 @@
 {
  "applied": [
   {
-   "payload": "drop-bad-photo-credits.json",
+   "payload": "pc-verify-status.json",
+   "files": [
+    "content/photo-credits.json"
+   ],
+   "already": [],
+   "frames": 0
+  },
+  {
+   "payload": "replace-marathon-photo.json",
    "files": [
     "content/source-photos.json",
     "content/photo-credits.json"
