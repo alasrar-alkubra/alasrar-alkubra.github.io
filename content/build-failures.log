@@ -1,14 +1,3 @@
-own-section frames: 37 frame(s) swapped on 19 page(s), 0 made typographic, 11 legacy frame(s) examined
-seal cap: 340 page(s) scanned, 0 trimmed, 0 still over the cap
-seal naming: 0 alt(s) named, 1 caption(s) renamed, 0 home card(s) made text-only
-image dedupe: 339 page(s) scanned, 208 fixed, 385 repeated image(s) replaced
-frame files: 0 missing src(s) on 0 page(s)
-wrong-photos: 21 image(s) known from content/wrong-photos.json
-wrong-photos: 25 image(s) dropped on 33 page(s) · card frames: 26 from the section, 1 the seal
-empty pfig repaired: 0 page(s)
-image credits: 5 credit line(s) added
-alt digits: 7067 alt(s) fixed
-frame final pass: 4164 page(s) scanned, 9317 card(s) fixed
 frame type/credit: 15520 card(s) scanned, 778 credit fixed, 0 re-typed, 0 still wrong
 frame alt pass: 327 page(s) fixed
 dead frame paths repaired: 1 ref(s) on 1 page(s), 1 distinct name(s)
@@ -188,6 +177,17 @@ mounir swap: 0 page(s) had the two images, 0 card(s) swapped to Hammamet, 0 cred
 card guard: scanned 4163 page(s) · 11674 card(s) · logo 0 · banned-credit 0 · missing-file 0 · typographic 8 · empty 0 (0.00% of 11674) · OK
 --- end of build log ---
 2026-12-31T10:32:11Z | run 52948341267 | event schedule | sha b1fe7c5a645474cf791618efc87c631205629a88 | log captured below
+--- last 80 lines of the build log ---
+publish time display: first-seen
+no-unknown-time patch: applied
+Traceback (most recent call last):
+  File "/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/build.py", line 199, in <module>
+    _src = open('17-build.py', encoding='utf-8').read()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen codecs>", line 322, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0x83 in position 365735: invalid start byte
+--- end of build log ---
+2026-12-31T10:33:11Z | run 52948679334 | event workflow_dispatch | sha f429d93e62a4fb11b77e65e7c57a433c03946df7 | log captured below
 --- last 80 lines of the build log ---
 publish time display: first-seen
 no-unknown-time patch: applied
