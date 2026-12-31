@@ -143,6 +143,30 @@ QUEUE_SEEN_FILE = os.path.join(ROOT, 'content', 'photo-queue-seen.json')
 QUEUE_REJECT_DAYS = 7
 QUEUE_STUCK_HOURS = 24
 CARDS = os.path.join(ROOT, 'content', 'source-photos.json')
+PHOTO_CREDITS = os.path.join(ROOT, 'content', 'photo-credits.json')
+
+
+def _pc_credit(slug):
+    """كريدت مسجّل في photo-credits.json (main 31/12 07:53). الملف ده سجل الديسك
+    الحقيقي للكريدت؛ أولويته على أي قيمة افتراضية، و«صورة تعبيرية» مش كريدت أبدًا."""
+    global _PC_MAP
+    try:
+        _PC_MAP
+    except NameError:
+        _PC_MAP = None
+    if _PC_MAP is None:
+        try:
+            _PC_MAP = json.load(open(PHOTO_CREDITS, encoding='utf-8')) or {}
+        except (OSError, ValueError):
+            _PC_MAP = {}
+    _e = _PC_MAP.get(str(slug or '')) or {}
+    _c = str((_e or {}).get('credit') or '').strip()
+    if _c.startswith('الصورة:'):
+        _c = _c[len('الصورة:'):].strip()
+    if _c in ('صورة تعبيرية', 'صورة أرشيفية', 'أرشيفية', 'صورة عامة'):
+        return ''
+    return _c
+
 PROV = os.path.join(ROOT, 'content', 'photo-sources.json')
 LOG = os.path.join(ROOT, 'content', 'photo-source.log')
 
@@ -2203,7 +2227,10 @@ def main():
             _u = str(_p.get('page') or '')
             _h = urllib.parse.urlparse(_u).netloc.lower().replace('www.', '') if _u else ''
             _nm = SITES.get(_h) or next((v for k, v in SITES.items() if _h and _h.endswith(k)), '')
-            _credit = ('الصورة: ' + _nm) if _nm else 'صورة تعبيرية'
+            # main 31/12 07:53: سجل photo-credits أولًا، وبعده اسم الموقع، ولو مفيش
+            # كريدت حقيقي يبقى فاضي — «صورة تعبيرية» مش كريدت على صورة مصدر.
+            _pc = _pc_credit(_s)
+            _credit = ('الصورة: ' + _pc) if _pc else (('الصورة: ' + _nm) if _nm else '')
         cards['cards'][_s] = {'image': _rel, 'thumb': _rel, 'file': _fn,
                               'credit': _credit, 'note': 'wired from disk'}
         _wired += 1
@@ -2218,7 +2245,12 @@ def main():
         _img = str(_e.get('image') or '')
         if '/assets/news/' in _img:
             _fn = _img.rsplit('/', 1)[-1]
-            if not os.path.exists(os.path.join(NEWS_DIR, _fn)):
+            # main 31/12 07:53: ما نشيلش كارت موجود لمجرد إن الملف مش في assets/news
+            # لحظة التشغيل — ممكن يكون في docs/assets/news (البناء بينسخها)، أو الديسك
+            # بيكتبه دلوقتي. الشيل كان بيضيّع كروت بكريدت صح.
+            _here = [os.path.join(NEWS_DIR, _fn),
+                     os.path.join(ROOT, 'docs', 'assets', 'news', _fn)]
+            if not any(os.path.exists(_q) for _q in _here):
                 cards['cards'].pop(_slug, None)
                 prov['photos'].pop(_slug, None)
                 _dropped.append(_slug)
