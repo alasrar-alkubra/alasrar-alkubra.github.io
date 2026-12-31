@@ -2,7 +2,7 @@
 """يبني موقع الأسرار للأنباء: HTML ثابت، بلا أطر عمل.
 التشغيل:  python3 build.py [--check]
 """
-import json, os, sys, re, glob, shutil, tempfile, datetime, urllib.parse, hashlib, time
+import json, os, sys, re, glob, shutil, tempfile, datetime, urllib.parse, hashlib, time, random
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 
@@ -1243,6 +1243,167 @@ def refresh_archive_bodies(items):
     return n
 
 
+
+# ===== (main 31/12 12:14) تثبيت السلَغ: مصدر واحد للبناء والواير =====
+# السلَغ يتقفل أول مرة يتولّد فيها. بعد كده البناء بيقراه من content/slugs.json ومستحيل
+# يغيّره، مهما اتغيّر العنوان أو أعاد الواير إصدار الخبر بمفتاح تاني. وكل سلَغ قديم
+# بيتسجّل في redirects → السلَغ الحالي، فاللينك اللي اتعرض للجمهور مرة مايموتش.
+SLUGS_JSON = os.path.join(ROOT, 'content/slugs.json')
+SLUG_LOCK = {'reused': 0, 'new': 0, 'changed': 0,
+              'new_names': [], 'reused_names': [], 'changed_names': []}
+_SLUG_STORE = None
+
+
+def load_slugs():
+    try:
+        d = json.load(open(SLUGS_JSON, encoding='utf-8'))
+        if isinstance(d, dict):
+            d.setdefault('stories', {})
+            d.setdefault('redirects', {})
+            return d
+    except (OSError, ValueError):
+        pass
+    return {'stories': {}, 'redirects': {}}
+
+
+def save_slugs(d):
+    os.makedirs(os.path.dirname(SLUGS_JSON), exist_ok=True)
+    tmp = SLUGS_JSON + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as fh:
+        json.dump(d, fh, ensure_ascii=False, sort_keys=True, indent=1)
+    os.replace(tmp, SLUGS_JSON)
+
+
+def slug_store():
+    global _SLUG_STORE
+    if _SLUG_STORE is None:
+        _SLUG_STORE = load_slugs()
+    return _SLUG_STORE
+
+
+def _slug_key(it):
+    """المفتاح اللي بنقفل عليه: لينك المصدر المطبَّع، وإلا أول عنوان اتشاف للخبر.
+    (main 31/12 12:14: المفتاح نفسه مش مضمون، فالضمانة الحقيقية هي الـredirect.)"""
+    u = str(it.get('source_url') or it.get('url') or '').strip()
+    if u.startswith('http'):
+        u = re.sub(r'^https?://(?:www\.)?', '', u).split('#')[0].split('?')[0].rstrip('/')
+        if u:
+            return 'u:' + u.lower()
+    h = _norm_headline(it.get('headline') or '')
+    return 'h:' + h
+
+
+def lock_slug(it, slug, store):
+    """يرجّع السلَغ المقفول. أول مرة نقفل اللي اتولد؛ بعد كده بنستخدمه ونحوّل القديم."""
+    key = _slug_key(it)
+    if not key or key in ('h:', 'u:'):
+        return slug
+    st = store.setdefault('stories', {})
+    ent = st.get(key)
+    if isinstance(ent, dict) and ent.get('slug'):
+        cur = str(ent['slug']).strip()
+        if not cur:
+            return slug
+        if cur != slug:
+            store.setdefault('redirects', {}).setdefault(slug, cur)
+            if len(SLUG_LOCK['changed_names']) < 3:
+                SLUG_LOCK['changed_names'].append('%s -> %s' % (slug, cur))
+            SLUG_LOCK['changed'] += 1
+        else:
+            SLUG_LOCK['reused'] += 1
+            if len(SLUG_LOCK['reused_names']) < 3:
+                SLUG_LOCK['reused_names'].append(cur)
+        return cur
+    st[key] = {'slug': slug,
+               'first_headline': str(it.get('headline') or '')[:200],
+               'first_seen': iso(NOW)}
+    SLUG_LOCK['new'] += 1
+    if len(SLUG_LOCK['new_names']) < 3:
+        SLUG_LOCK['new_names'].append(slug)
+    return slug
+
+
+def print_slug_lock():
+    try:
+        st = slug_store()
+        stories = st.get('stories') or {}
+        red = st.get('redirects') or {}
+        locked_names = sorted({str((v or {}).get('slug') or '') for v in stories.values()} - {''})[:3]
+        parts = ['slugs: locked %d · reused %d · new %d · changed %d · redirects %d'
+                 % (len(stories), SLUG_LOCK['reused'], SLUG_LOCK['new'],
+                    SLUG_LOCK['changed'], len(red))]
+        if SLUG_LOCK['new_names']:
+            parts.append('new: ' + ', '.join(SLUG_LOCK['new_names']))
+        if SLUG_LOCK['changed_names']:
+            parts.append('changed: ' + ', '.join(SLUG_LOCK['changed_names']))
+        if locked_names:
+            parts.append('locked: ' + ', '.join(locked_names))
+        print(' · '.join(parts), file=sys.stderr)
+    except Exception as _exc:
+        print('slugs: unmeasured (%r)' % (_exc,), file=sys.stderr)
+
+
+def emit_store_redirects():
+    """كل سلَغ قديم في content/slugs.json بيبقى له ملف تحويل حقيقي في docs/،
+    وقاعدة 301 في _redirects. الصفحة الحقيقية ما بتتكتبش فوقها أبدًا."""
+    try:
+        red = (slug_store().get('redirects') or {})
+    except Exception as _exc:
+        print('slugs: redirects unmeasured (%r)' % (_exc,), file=sys.stderr)
+        return 0
+    n = skip = 0
+    for old in sorted(red):
+        cur = str(red.get(old) or '').strip()
+        if not old or not cur or old == cur:
+            continue
+        fp = os.path.join(DIST, 'news', old, 'index.html')
+        if os.path.exists(fp):
+            try:
+                head = open(fp, encoding='utf-8', errors='replace').read(1600)
+            except Exception:
+                head = ''
+            if 'http-equiv="refresh"' not in head:
+                skip += 1
+                continue
+        try:
+            write('news/%s/index.html' % old, redirect_page(BASE + '/news/%s/' % cur))
+            n += 1
+        except Exception as _we:
+            print('slugs: redirect %s failed (%r)' % (old, _we), file=sys.stderr)
+    print('slugs: %d redirect page(s) written · %d real page(s) left alone' % (n, skip), file=sys.stderr)
+    return n
+
+
+def check_store_redirects(sample=5):
+    """فحص بعد البناء: 5 سلَغ قديم عشوائي لازم يفتح صفحة تحويل لصفحته الحالية."""
+    try:
+        red = {k: str(v) for k, v in ((slug_store().get('redirects') or {}).items()) if k and v and k != v}
+    except Exception as _exc:
+        print('slugs 301: unmeasured (%r)' % (_exc,), file=sys.stderr)
+        return
+    keys = sorted(red)
+    if not keys:
+        print('slugs 301: 0 old slug(s) to check', file=sys.stderr)
+        return
+    rnd = random.Random(NOW.strftime('%Y%m%d'))
+    pick = rnd.sample(keys, min(sample, len(keys)))
+    rows = []
+    ok = 0
+    for old in pick:
+        cur = red[old]
+        fp = os.path.join(DIST, 'news', old, 'index.html')
+        good = False
+        try:
+            t = open(fp, encoding='utf-8', errors='replace').read()
+            m = re.search(r'content="0;url=([^"]+)"', t)
+            good = bool(m) and m.group(1).strip().rstrip('/') == '/news/%s' % cur
+        except Exception:
+            good = False
+        ok += 1 if good else 0
+        rows.append('%s %s' % (old[:40], 'ok' if good else 'MISSING'))
+    print('slugs 301: %d/%d ok · %s' % (ok, len(pick), ' · '.join(rows)), file=sys.stderr)
+
+
 def merge_archive(items):
     """رابط ثابت لكل خبر، وصفحات الأخبار التي خرجت من الموجة تبقى قائمة."""
     stories = load_archive()
@@ -1272,6 +1433,14 @@ def merge_archive(items):
                 or _hl.get(_norm_headline(it['headline']))
                 or D.slug(it['headline'], _slug_suffix(it['headline'])))
         it['slug'] = slug
+        # (main 31/12 12:14) السلَغ المقفول هو الحكم — مش العنوان ولا id الواير.
+        try:
+            _lk = lock_slug(it, slug, slug_store())
+            if _lk and _lk != slug:
+                slug = _lk
+                it['slug'] = _lk
+        except Exception as _lse:
+            print('slug lock failed: %r' % (_lse,), file=sys.stderr)
         # (main 28/12 22:36) الخبر الواحد بيبقى له سلَغ قديم وسلَغ حيّ. العنصر نفسه لازم
         # ياخد السلَغ الحيّ، وإلا كل حاجة بتتكتب باسم السلَغ القديم (لينك الغلاف، الكارت،
         # الصفحة) بتوصل لصفحة ريدايركت: الرئيسية كانت بتوصل كوبا على …19b5.
@@ -1537,6 +1706,10 @@ def save_pub_time(written, now):
 
 def _redirect_slugs():
     out = set()
+    try:
+        out |= {str(k).strip().strip('/') for k in ((slug_store().get('redirects') or {}).keys())}
+    except Exception:
+        pass
     try:
         _rm = json.load(open(os.path.join(ROOT, 'content/redirects.json'), encoding='utf-8'))
         out |= {str(k).strip().strip('/') for k in (_rm.get('links') or {})}
@@ -4886,6 +5059,11 @@ def merge_recent(items):
     items.sort(key=lambda x: x['dt'], reverse=True)
     if added:
         print('recent window: kept %d row(s) that left the live fetch' % added, file=sys.stderr)
+    try:
+        save_slugs(slug_store())
+    except Exception as _sse:
+        print('slugs.json not saved: %r' % (_sse,), file=sys.stderr)
+    print_slug_lock()
     return items
 
 
@@ -8472,6 +8650,8 @@ def main():
     except Exception as _ex:
         print('conflict guard skipped: %s' % _ex, file=sys.stderr)
 
+    emit_store_redirects()
+    check_store_redirects()
     write_redirects_file()
 
     if _before_pages:

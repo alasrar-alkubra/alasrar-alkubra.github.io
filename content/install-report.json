@@ -1,42 +1,36 @@
 {
- "applied": [],
- "failed": [
+ "applied": [
   {
-   "payload": "sluglock2-p1.json",
-   "error": "waiting for parts of 17-build.py: 1 of 3",
-   "fails": 3,
-   "stale": true
+   "payload": "sluglock3-p1.json",
+   "files": [
+    "17-build.py"
+   ],
+   "already": [],
+   "frames": 0
   },
   {
-   "payload": "sluglock2-p2.json",
-   "error": "waiting for parts of 17-build.py: 1 of 3",
-   "fails": 3,
-   "stale": true
-  },
-  {
-   "payload": "sluglock2-p3.json",
-   "error": "waiting for parts of 17-build.py: 1 of 3",
-   "fails": 3,
-   "stale": true
-  },
-  {
-   "payload": "cleanup1.json",
-   "error": "refuse delete sluglock-p1.json"
+   "payload": "sluglock3-p2.json",
+   "files": [],
+   "already": [
+    "17-build.py"
+   ],
+   "frames": 0
   }
  ],
- "pruned": [],
+ "failed": [],
+ "pruned": [
+  "content/payloads/sluglock-p1.json",
+  "content/payloads/sluglock-p2.json",
+  "content/payloads/sluglock-p3.json",
+  "content/payloads/sluglock2-p1.json",
+  "content/payloads/sluglock2-p2.json",
+  "content/payloads/sluglock2-p3.json",
+  "content/payloads/v36-index-p1.json",
+  "content/payloads/v36-index-p2.json"
+ ],
  "pending_after": [
-  "cleanup1.json",
-  "sluglock-p1.json",
-  "sluglock-p2.json",
-  "sluglock-p3.json",
-  "sluglock2-p1.json",
-  "sluglock2-p2.json",
-  "sluglock2-p3.json",
   "today4-1-2026-12-21.json",
-  "today4r-5-2026-12-21.json",
-  "v36-index-p1.json",
-  "v36-index-p2.json"
+  "today4r-5-2026-12-21.json"
  ],
  "stale": [
   "fix8-credits-1.json",
@@ -77,6 +71,24 @@
    "payload": "sluglock-p3.json",
    "fails": 3,
    "since": "2026-12-31T10:19:06+0000",
+   "error": "waiting for parts of 17-build.py: 1 of 3"
+  },
+  {
+   "payload": "sluglock2-p1.json",
+   "fails": 3,
+   "since": "2026-12-31T10:24:35+0000",
+   "error": "waiting for parts of 17-build.py: 1 of 3"
+  },
+  {
+   "payload": "sluglock2-p2.json",
+   "fails": 3,
+   "since": "2026-12-31T10:24:35+0000",
+   "error": "waiting for parts of 17-build.py: 1 of 3"
+  },
+  {
+   "payload": "sluglock2-p3.json",
+   "fails": 3,
+   "since": "2026-12-31T10:24:35+0000",
    "error": "waiting for parts of 17-build.py: 1 of 3"
   },
   {
