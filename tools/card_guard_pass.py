@@ -174,9 +174,11 @@ def main():
         new = CARD.sub(fix, html)
         if new != html:
             open(path, 'w', encoding='utf-8').write(new)
+    # (main 31/12 09:11) العدّاد بيمشي معاه اسم: أول ٣ صفحات فاضية بالاسم.
     line = ('card guard: %d page(s) · %d card(s) · logo %d · banned-credit %d · typographic %d · empty %d'
-            ' · missing-file %d'
-            % (pages, cards, logo_fixed, banned_fixed, typo_added, empty_left, missing_fixed))
+            ' · missing-file %d · empty: %s'
+            % (pages, cards, logo_fixed, banned_fixed, typo_added, empty_left, missing_fixed,
+               ', '.join(names[:3]) if names else 'none'))
     print(line)
     try:
         with open(os.path.join(ROOT, 'content', 'build-notes.txt'), 'a', encoding='utf-8') as fh:
