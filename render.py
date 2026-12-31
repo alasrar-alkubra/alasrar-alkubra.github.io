@@ -565,7 +565,7 @@ def item_li(it, now, fresh=False):
         thumb = (f'<span class="row-thumb"><img src="{e(it["image"])}" alt="" loading="lazy" '
                  f'width="208" height="156" referrerpolicy="no-referrer"></span>')
     elif it['kind'] == 'video' and it.get('video_id'):
-        thumb = (f'<span class="row-thumb"><img src="https://i.ytimg.com/vi/{it["video_id"]}/hqdefault.jpg" '
+        thumb = (f'<span class="row-thumb"><img src="/assets/news/yt-{it["video_id"]}.jpg" '
                  f'alt="" loading="lazy" width="200" height="112" referrerpolicy="no-referrer"></span>')
     fresh_chip = ''
     own = ' · من إنتاج الأسرار' if it.get('own') else ''
@@ -580,7 +580,7 @@ def video_figure(it):
     vid = it['video_id']
     return f'''<figure class="figure">
 <a class="thumb" href="https://www.youtube.com/watch?v={vid}" data-yt="{vid}" aria-label="تشغيل فيديو: {e(it['headline'])}">
-<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" width="480" height="270" loading="lazy" referrerpolicy="no-referrer">
+<img src="/assets/news/yt-{vid}.jpg" alt="" width="480" height="270" loading="lazy" referrerpolicy="no-referrer">
 <span class="play"><span>▶</span></span>
 </a>
 <figcaption>فيديو من قناة {e(SITE['name'])} على يوتيوب. المدة قصيرة، والمشاهد التوضيحية مذكورة في الوصف.</figcaption>
@@ -751,7 +751,7 @@ def hero(items, now):
             media = (f'<img src="{e(_card_img)}" alt="" width="800" height="450" loading="{"eager" if n == 0 else "lazy"}" '
                      f'referrerpolicy="no-referrer">')
         elif it['kind'] == 'video' and it.get('video_id'):
-            media = (f'<img src="https://i.ytimg.com/vi/{it["video_id"]}/hqdefault.jpg" alt="" width="800" height="450" '
+            media = (f'<img src="/assets/news/yt-{it["video_id"]}.jpg" alt="" width="800" height="450" '
                      f'loading="lazy" referrerpolicy="no-referrer">')
         elif True:
             # بلا صورة صادقة: غلاف مصمّم — حقل بلون القسم وختم الأسرار الذهبي واسم القسم.
@@ -877,7 +877,7 @@ def grid(items, now):
                      f'width="480" height="270" referrerpolicy="no-referrer"></span>')
             top = '' if i['section'] == 'akhbar' else f'<span class="chip sec">{e(secname(i))}</span>'
         elif i['kind'] == 'video' and i.get('video_id'):
-            thumb = (f'<span class="cell-thumb"><img src="https://i.ytimg.com/vi/{i["video_id"]}/hqdefault.jpg" '
+            thumb = (f'<span class="cell-thumb"><img src="/assets/news/yt-{i["video_id"]}.jpg" '
                      f'alt="" loading="lazy" width="480" height="270" referrerpolicy="no-referrer"></span>')
             # الصورة لا تحمل اسم القسم، فنضيف وسمًا واحدًا فقط
             top = f'<span class="chip sec">{e(secname(i))}</span>'
@@ -895,7 +895,7 @@ def mobile_videos(items, limit=3):
     if not vids:
         return ''
     cards = ''.join(
-        f'<li><a href="/news/{i["slug"]}/"><img src="https://i.ytimg.com/vi/{i["video_id"]}/hqdefault.jpg" alt="" '
+        f'<li><a href="/news/{i["slug"]}/"><img src="/assets/news/yt-{i["video_id"]}.jpg" alt="" '
         f'loading="lazy" width="480" height="270" referrerpolicy="no-referrer"><span class="vh">{e(i["headline"])}</span>'
         f'<time datetime="{iso(i["dt"])}">{when(i["dt"])} · {e(SECNAME.get(i["section"]) or i["section"])}</time></a></li>' for i in vids)
     return f'<section class="mvids"><h2>أحدث الفيديوهات</h2><ul class="vids">{cards}</ul></section>'
@@ -915,7 +915,7 @@ def latest_videos(items, limit=3):
     if not vids:
         return ''
     cards = ''.join(
-        f'<li><a href="/news/{i["slug"]}/"><img src="https://i.ytimg.com/vi/{i["video_id"]}/hqdefault.jpg" alt="" '
+        f'<li><a href="/news/{i["slug"]}/"><img src="/assets/news/yt-{i["video_id"]}.jpg" alt="" '
         f'loading="lazy" width="480" height="270" referrerpolicy="no-referrer"><span class="vh">{e(i["headline"])}</span>'
         f'<time datetime="{iso(i["dt"])}">{when(i["dt"])} · {e(SECNAME.get(i["section"]) or i["section"])}</time></a></li>' for i in vids)
     return f'<h2>أحدث الفيديوهات</h2><ul class="vids">{cards}</ul>'
@@ -1134,7 +1134,7 @@ def p_media(it, kind='16x9', typo_first=False):
     if typo_first and (not str(src or '').strip() or str(src).startswith('/assets/fallback/')):
         src = None
     if not src and it.get('kind') == 'video' and it.get('video_id'):
-        src = 'https://i.ytimg.com/vi/%s/hqdefault.jpg' % it['video_id']
+        src = '/assets/news/yt-%s.jpg' % it['video_id']
     if src:
         _tag = ''
         _cap = ''
@@ -1279,7 +1279,7 @@ def p_video_band(vids, limit=6):
         return ''
     cards = ''.join(
         '<li><a href="/news/%s/">'
-        '<span class="pv-th"><img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" alt="" width="480" '
+        '<span class="pv-th"><img src="/assets/news/yt-%s.jpg" alt="" width="480" '
         'height="360" loading="lazy" referrerpolicy="no-referrer"><span class="pv-play" aria-hidden="true"></span></span>'
         '<span class="pv-h">%s</span><time datetime="%s">%s</time></a></li>'
         % (v['slug'], v['video_id'], e(v['headline']), iso(v['dt']), when(v['dt'])) for v in vids)
