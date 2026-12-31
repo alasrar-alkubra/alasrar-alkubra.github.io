@@ -5932,6 +5932,61 @@ def org_jsonld():
         json.dumps(d, ensure_ascii=False), json.dumps(site, ensure_ascii=False))
 
 
+def check_links(sitemap_sample=50):
+    """(main 31/12 12:28) كل لينكات كروت الرئيسية + أول ٥٠ لينك في السايت ماب لازم
+    يكون لها صفحة مكتوبة في الشجرة نفسها. الرقم بيتقاس من الشجرة اللي بتتخدم،
+    مش بطلب HTTP: البناء بيجري قبل النشر، فاللايف بيقيس النشرة اللي فاتت."""
+    links = []
+    home_ok = False
+    try:
+        h = open(os.path.join(DIST, 'index.html'), encoding='utf-8', errors='replace').read()
+        home_ok = True
+        for _c in re.findall(r'<article class="[^"]*"[\s\S]*?</article>', h):
+            links.extend(re.findall(r'href="([^"]+)"', _c))
+    except Exception as _he:
+        print('links: home unreadable (%r)' % (_he,), file=sys.stderr)
+    sm_ok = False
+    try:
+        smx = open(os.path.join(DIST, 'sitemap.xml'), encoding='utf-8', errors='replace').read()
+        sm_ok = True
+        links.extend(re.findall(r'<loc>([^<]+)</loc>', smx)[:sitemap_sample])
+    except Exception as _se:
+        print('links: sitemap unreadable (%r)' % (_se,), file=sys.stderr)
+    seen = []
+    for _u in links:
+        _p = str(_u or '').strip()
+        if _p.startswith(BASE):
+            _p = _p[len(BASE):]
+        if not _p.startswith('/') or _p.startswith('//'):
+            continue
+        _p = _p.split('#')[0].split('?')[0]
+        if _p and _p not in seen:
+            seen.append(_p)
+    bad = []
+    for _p in seen:
+        _rel = _p.strip('/')
+        _fp = os.path.join(DIST, _rel, 'index.html') if _rel else os.path.join(DIST, 'index.html')
+        _good = os.path.exists(_fp)
+        if _good:
+            try:
+                if 'http-equiv="refresh"' in open(_fp, encoding='utf-8', errors='replace').read(1600):
+                    _good = False
+            except Exception:
+                _good = False
+        if not _good:
+            bad.append(_p)
+    names = [x.strip('/').split('/')[-1] or x for x in bad[:3]]
+    print('links: checked %d \u00b7 404 %d%s' % (len(seen), len(bad),
+          (' \u00b7 first: ' + ', '.join(names)) if names else ''), file=sys.stderr)
+    if not (home_ok and sm_ok) or not seen:
+        print('LINKS UNMEASURED: \u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629 \u0623\u0648 \u0627\u0644\u0633\u0627\u064a\u062a \u0645\u0627\u0628 \u0645\u0634 \u0645\u0642\u0631\u0648\u0621\u064a\u0646 - \u0645\u0634 \u0647\u0639\u062f\u064a\u0647 \u0643\u0646\u062c\u0627\u062d', file=sys.stderr)
+        sys.exit(1)
+    if bad:
+        print('LINKS BROKEN: %d link(s) on the home/sitemap have no page: %s'
+              % (len(bad), ', '.join(x.strip('/').split('/')[-1] for x in bad[:8])), file=sys.stderr)
+        sys.exit(1)
+
+
 def redirect_page(target):
     # (main 31/12 09:06) التحويل نفسه مسار من الجذر، مش رابط كامل: الرابط الكامل
     # بيثبّت الدومين، فالزائر اللي جاي من المرآة بيقفز لـgithub.io، وحارس الريدايركت
@@ -10016,4 +10071,10 @@ if __name__ == '__main__':
                       % (len(_frames), _with, len(_pages)), file=sys.stderr)
         except Exception as _exc:
             print('onerror: SKIPPED (%r)' % (_exc,), file=sys.stderr)
+    try:
+        check_links()
+    except SystemExit:
+        raise
+    except Exception as _cl:
+        print('links: SKIPPED (%r)' % (_cl,), file=sys.stderr)
     fb_usage_flush()
