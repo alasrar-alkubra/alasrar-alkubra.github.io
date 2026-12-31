@@ -1,6 +1,6 @@
 {
- "version": 32,
- "generated": "2026-12-31T07:26+02:00",
+ "version": 35,
+ "generated": "2026-12-31T09:42+02:00",
  "note": "الملف المرجعي الوحيد للفريمات. الموزّع يقرا منه بس. المشالين في frames-retired.json باسبابهم. on_site_only: true = الفريم موجود وشغال على الموقع بس ملفه مش عندي، فمينفعش يتبدّل أو يتعاد رفعه.",
  "rules": [
   "مفيش وش إنسان حقيقي باين",
@@ -26,7 +26,10 @@
     "source_cdn": "https://images.pexels.com/photos/5272594/pexels-photo-5272594.jpeg",
     "constraint": null,
     "section": "أحدث الأخبار",
-    "added": "2026-12-29"
+    "added": "2026-12-29",
+    "brightness": 55,
+    "brightness_hsv": 58,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-news-road-car-fog",
@@ -43,7 +46,10 @@
     "source_cdn": "https://images.pexels.com/photos/14716113/pexels-photo-14716113.jpeg",
     "constraint": null,
     "section": "أحدث الأخبار",
-    "added": "2026-12-29"
+    "added": "2026-12-29",
+    "brightness": 36,
+    "brightness_hsv": 39,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-news-facade-window",
@@ -60,7 +66,10 @@
     "source_cdn": "https://images.pexels.com/photos/19562958/pexels-photo-19562958/free-photo-of-white-building-wall.jpeg",
     "constraint": null,
     "section": "أحدث الأخبار",
-    "added": "2026-12-29"
+    "added": "2026-12-29",
+    "brightness": 74,
+    "brightness_hsv": 77,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-news-courtyard-buildings",
@@ -77,7 +86,10 @@
     "source_cdn": "https://images.pexels.com/photos/31340902/pexels-photo-31340902/free-photo-of-modern-brick-and-glass-architecture-in-hamburg-courtyard.jpeg",
     "constraint": null,
     "section": "أحدث الأخبار",
-    "added": "2026-12-29"
+    "added": "2026-12-29",
+    "brightness": 47,
+    "brightness_hsv": 67,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-news-archway-courtyard",
@@ -94,7 +106,10 @@
     "source_cdn": "https://images.pexels.com/photos/15264332/pexels-photo-15264332/free-photo-of-black-metal-gate-near-white-building.jpeg",
     "constraint": null,
     "section": "أحدث الأخبار",
-    "added": "2026-12-29"
+    "added": "2026-12-29",
+    "brightness": 18,
+    "brightness_hsv": 19,
+    "cluster": "15-30"
    },
    {
     "frame": "neutral-news-auditorium-seats",
@@ -111,7 +126,10 @@
     "constraint": null,
     "section": "أحدث الأخبار",
     "added": "2026-12-29",
-    "checked": "فحص بصري كامل + تقريب على الحواف"
+    "checked": "فحص بصري كامل + تقريب على الحواف",
+    "brightness": 35,
+    "brightness_hsv": 39,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-news-empty-metro-platform",
@@ -125,7 +143,10 @@
     "licence_url": "https://www.pexels.com/license/",
     "author": "Pexels",
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 37,
+    "brightness_hsv": 41,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-news-night-highway",
@@ -139,7 +160,10 @@
     "licence_url": "https://www.pexels.com/license/",
     "author": "Pexels",
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 13,
+    "brightness_hsv": 19,
+    "cluster": "0-15"
    },
    {
     "frame": "neutral-news-cctv-wall",
@@ -153,7 +177,10 @@
     "licence_url": "https://www.pexels.com/license/",
     "author": "Pexels",
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 34,
+    "brightness_hsv": 36,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-news-cctv-pole",
@@ -167,7 +194,10 @@
     "licence_url": "https://www.pexels.com/license/",
     "author": "Pexels",
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 9,
+    "brightness_hsv": 12,
+    "cluster": "0-15"
    },
    {
     "frame": "neutral-news-empty-elevated-road",
@@ -181,7 +211,10 @@
     "licence_url": "https://www.pexels.com/license/",
     "author": "Pexels",
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 11,
+    "brightness_hsv": 12,
+    "cluster": "0-15"
    },
    {
     "frame": "neutral-news-desert-road",
@@ -195,7 +228,180 @@
     "licence_url": "https://www.pexels.com/license/",
     "author": "Pexels",
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 60,
+    "brightness_hsv": 71,
+    "cluster": "60-75"
+   },
+   {
+    "frame": "neutral-news-city-sky-trees",
+    "file": "neutral-news-city-sky-trees.jpg",
+    "w": 1600,
+    "h": 1067,
+    "country": null,
+    "place": null,
+    "depicts": "مدينة من فوق الشجر بسماء غائمة فاتحة",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "Pexels",
+    "source_file": null,
+    "constraint": null,
+    "brightness": 55,
+    "brightness_hsv": 55,
+    "cluster": "45-60"
+   },
+   {
+    "frame": "neutral-news-empty-expressway",
+    "file": "neutral-news-empty-expressway.jpg",
+    "w": 1600,
+    "h": 923,
+    "country": null,
+    "place": null,
+    "depicts": "طريق سريع فاضي بخط أصفر وحواف خضراء",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "Pexels",
+    "source_file": null,
+    "constraint": null,
+    "brightness": 58,
+    "brightness_hsv": 58,
+    "cluster": "45-60"
+   },
+   {
+    "frame": "neutral-news-facade-glass-stripes",
+    "file": "neutral-news-facade-glass-stripes.jpg",
+    "w": 1600,
+    "h": 1067,
+    "country": null,
+    "place": null,
+    "depicts": "واجهة مبنى زجاج أزرق وخطوط أفقية",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "Pexels",
+    "source_file": null,
+    "constraint": null,
+    "brightness": 52,
+    "brightness_hsv": 52,
+    "cluster": "45-60"
+   },
+   {
+    "frame": "neutral-news-port-aerial",
+    "file": "neutral-news-port-aerial.jpg",
+    "w": 1600,
+    "h": 1200,
+    "country": null,
+    "place": null,
+    "depicts": "ميناء حاويات من الجو بمياه هادية",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "Pexels",
+    "source_file": null,
+    "constraint": null,
+    "brightness": 53,
+    "brightness_hsv": 53,
+    "cluster": "45-60"
+   },
+   {
+    "frame": "neutral-news-port-cranes-water",
+    "file": "neutral-news-port-cranes-water.jpg",
+    "w": 1600,
+    "h": 899,
+    "country": null,
+    "place": null,
+    "depicts": "أرصفة ميناء ورافعات من الجو على الميه",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "Pexels",
+    "source_file": null,
+    "constraint": null,
+    "brightness": 47,
+    "brightness_hsv": 47,
+    "cluster": "45-60"
+   },
+   {
+    "frame": "neutral-news-cranes-silhouette",
+    "file": "neutral-news-cranes-silhouette.jpg",
+    "w": 1600,
+    "h": 1067,
+    "country": null,
+    "place": null,
+    "depicts": "رافعات ميناء سيلويت على غروب برتقالي",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "Pexels",
+    "source_file": null,
+    "constraint": null,
+    "brightness": 46,
+    "brightness_hsv": 46,
+    "cluster": "45-60"
+   },
+   {
+    "frame": "neutral-news-city-horizon-hill",
+    "file": "neutral-news-city-horizon-hill.jpg",
+    "w": 1600,
+    "h": 1067,
+    "country": null,
+    "place": null,
+    "depicts": "أفق مدينة واسع من تلة بسماء بيضا",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "Pexels",
+    "source_file": null,
+    "constraint": null,
+    "brightness": 72,
+    "brightness_hsv": 72,
+    "cluster": "60-75"
+   },
+   {
+    "frame": "neutral-news-meeting-room-glass",
+    "file": "neutral-news-meeting-room-glass.jpg",
+    "w": 1600,
+    "h": 1068,
+    "country": null,
+    "place": null,
+    "depicts": "قاعة اجتماعات فاضية بحيطة زجاج وترابيزة بيضا",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "Pexels",
+    "source_file": null,
+    "constraint": null,
+    "brightness": 71,
+    "brightness_hsv": 71,
+    "cluster": "60-75"
+   },
+   {
+    "frame": "neutral-news-plant-pipes",
+    "file": "neutral-news-plant-pipes.jpg",
+    "w": 1600,
+    "h": 1065,
+    "country": null,
+    "place": null,
+    "depicts": "مصنع بأنابيب وأبراج تبريد، بلا لافتات",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "Pexels",
+    "source_file": null,
+    "constraint": null,
+    "brightness": 68,
+    "brightness_hsv": 68,
+    "cluster": "60-75"
+   },
+   {
+    "frame": "neutral-news-cranes-blue-sky",
+    "file": "neutral-news-cranes-blue-sky.jpg",
+    "w": 1600,
+    "h": 827,
+    "country": null,
+    "place": null,
+    "depicts": "رافعات بناء على سما زرقا بغيوم",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "Pexels",
+    "source_file": null,
+    "constraint": null,
+    "brightness": 70,
+    "brightness_hsv": 70,
+    "cluster": "60-75"
    }
   ],
   "اقتصاد": [
@@ -210,7 +416,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/39583550/",
-    "constraint": null
+    "constraint": null,
+    "brightness": 55,
+    "brightness_hsv": 57,
+    "cluster": "45-60"
    },
    {
     "frame": "european-central-bank",
@@ -223,7 +432,10 @@
     "licence": "CC0",
     "author": "Donald24",
     "source_file": "https://commons.wikimedia.org/wiki/File:European_Central_Bank_-_new_building_under_construction_-_Frankfurt_-_Germany_-_27.jpg",
-    "constraint": null
+    "constraint": null,
+    "brightness": 59,
+    "brightness_hsv": 69,
+    "cluster": "45-60"
    },
    {
     "frame": "fb-lng-terminal-tanker",
@@ -237,7 +449,10 @@
     "author": null,
     "source_file": "https://www.pexels.com/photo/38601496/",
     "constraint": null,
-    "on_site_only": true
+    "on_site_only": true,
+    "brightness": 68,
+    "brightness_hsv": 75,
+    "cluster": "60-75"
    },
    {
     "frame": "fb-offshore-platform",
@@ -251,7 +466,10 @@
     "author": null,
     "source_file": "https://www.pexels.com/photo/13199842/",
     "constraint": null,
-    "on_site_only": true
+    "on_site_only": true,
+    "brightness": 62,
+    "brightness_hsv": 77,
+    "cluster": "60-75"
    },
    {
     "frame": "fb-oil-storage-tanks",
@@ -265,7 +483,10 @@
     "author": null,
     "source_file": "https://www.pexels.com/photo/38601979/",
     "constraint": null,
-    "on_site_only": true
+    "on_site_only": true,
+    "brightness": 46,
+    "brightness_hsv": 48,
+    "cluster": "45-60"
    },
    {
     "frame": "fb-refinery-panorama",
@@ -279,7 +500,10 @@
     "author": null,
     "source_file": "https://www.pexels.com/photo/6767962/",
     "constraint": null,
-    "on_site_only": true
+    "on_site_only": true,
+    "brightness": 41,
+    "brightness_hsv": 48,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-economy-atm",
@@ -292,7 +516,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 52,
+    "brightness_hsv": 56,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-economy-bank-hall",
@@ -305,7 +532,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 31,
+    "brightness_hsv": 44,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-economy-can-filling",
@@ -318,7 +548,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 60,
+    "brightness_hsv": 63,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-economy-canning-line",
@@ -331,7 +564,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 43,
+    "brightness_hsv": 46,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-economy-construction-cranes",
@@ -344,7 +580,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 49,
+    "brightness_hsv": 62,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-economy-desk-documents",
@@ -357,7 +596,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 51,
+    "brightness_hsv": 65,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-economy-factory-empty",
@@ -370,7 +612,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 21,
+    "brightness_hsv": 24,
+    "cluster": "15-30"
    },
    {
     "frame": "neutral-economy-factory-line",
@@ -383,7 +628,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 35,
+    "brightness_hsv": 40,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-economy-grain-silos",
@@ -396,7 +644,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 52,
+    "brightness_hsv": 60,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-economy-grain-silos-corn",
@@ -409,7 +660,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 45,
+    "brightness_hsv": 64,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-economy-grain-silos-wheat",
@@ -422,7 +676,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 52,
+    "brightness_hsv": 59,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-economy-handshake",
@@ -435,7 +692,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 48,
+    "brightness_hsv": 58,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-economy-market-produce",
@@ -448,7 +708,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 46,
+    "brightness_hsv": 54,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-economy-office-facade",
@@ -461,7 +724,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 50,
+    "brightness_hsv": 72,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-economy-onions-crate",
@@ -474,7 +740,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 44,
+    "brightness_hsv": 57,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-economy-packaging-machine",
@@ -487,7 +756,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 29,
+    "brightness_hsv": 31,
+    "cluster": "15-30"
    },
    {
     "frame": "neutral-economy-plant-pipes",
@@ -500,7 +772,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 43,
+    "brightness_hsv": 46,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-economy-port-ship",
@@ -513,7 +788,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 69,
+    "brightness_hsv": 76,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-economy-pumpjack",
@@ -526,7 +804,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 42,
+    "brightness_hsv": 54,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-economy-silo-grassland",
@@ -539,7 +820,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 47,
+    "brightness_hsv": 56,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-economy-solar-panels",
@@ -552,7 +836,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 27,
+    "brightness_hsv": 31,
+    "cluster": "15-30"
    },
    {
     "frame": "neutral-economy-supermarket-shelves",
@@ -565,7 +852,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 30,
+    "brightness_hsv": 35,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-economy-textile-spools",
@@ -578,7 +868,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 47,
+    "brightness_hsv": 49,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-economy-tractor-field",
@@ -591,7 +884,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 50,
+    "brightness_hsv": 62,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-economy-warehouse-racking",
@@ -604,7 +900,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 30,
+    "brightness_hsv": 36,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-economy-wheat-ears",
@@ -617,7 +916,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 46,
+    "brightness_hsv": 54,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-economy-wheat-field",
@@ -630,7 +932,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 58,
+    "brightness_hsv": 69,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-economy-wheat-sheaf",
@@ -643,7 +948,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 43,
+    "brightness_hsv": 54,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-economy-wind-turbines",
@@ -656,7 +964,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 66,
+    "brightness_hsv": 75,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-economy-workshop-lathe",
@@ -669,7 +980,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 51,
+    "brightness_hsv": 54,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-economy-workstation",
@@ -682,7 +996,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 39,
+    "brightness_hsv": 43,
+    "cluster": "30-45"
    },
    {
     "frame": "trading-screen",
@@ -695,7 +1012,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/534216/",
-    "constraint": null
+    "constraint": null,
+    "brightness": 15,
+    "brightness_hsv": 19,
+    "cluster": "15-30"
    }
   ],
   "تاريخ وجغرافيا": [
@@ -710,7 +1030,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 29,
+    "brightness_hsv": 36,
+    "cluster": "15-30"
    },
    {
     "frame": "neutral-history-egypt-temple-karnak",
@@ -723,7 +1046,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 29,
+    "brightness_hsv": 38,
+    "cluster": "15-30"
    },
    {
     "frame": "neutral-history-museum-hall",
@@ -736,7 +1062,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 40,
+    "brightness_hsv": 47,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-history-ruins-columns-desert",
@@ -749,7 +1078,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 53,
+    "brightness_hsv": 65,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-history-dunes-golden",
@@ -766,7 +1098,10 @@
     "source_cdn": "https://images.pexels.com/photos/12033770/pexels-photo-12033770.jpeg",
     "constraint": null,
     "section": "تاريخ وجغرافيا",
-    "added": "2026-12-29"
+    "added": "2026-12-29",
+    "brightness": 54,
+    "brightness_hsv": 69,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-river-dam-aerial",
@@ -784,7 +1119,10 @@
     "constraint": null,
     "section": "تاريخ وجغرافيا",
     "added": "2026-12-29",
-    "note": "فيه سد وقرية — ينفع لخبر مياه/بنية تحتية، مينفعش لخبر عن نهر بعينه"
+    "note": "فيه سد وقرية — ينفع لخبر مياه/بنية تحتية، مينفعش لخبر عن نهر بعينه",
+    "brightness": 41,
+    "brightness_hsv": 45,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-history-badlands-ridges",
@@ -801,7 +1139,10 @@
     "source_cdn": "https://images.pexels.com/photos/26969528/pexels-photo-26969528/free-photo-of-birds-eye-view-of-hills-at-desert.jpeg",
     "constraint": null,
     "section": "تاريخ وجغرافيا",
-    "added": "2026-12-29"
+    "added": "2026-12-29",
+    "brightness": 38,
+    "brightness_hsv": 41,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-history-cave-interior",
@@ -818,7 +1159,10 @@
     "source_cdn": "https://images.pexels.com/photos/6870966/pexels-photo-6870966.jpeg",
     "constraint": null,
     "section": "تاريخ وجغرافيا",
-    "added": "2026-12-29"
+    "added": "2026-12-29",
+    "brightness": 28,
+    "brightness_hsv": 34,
+    "cluster": "15-30"
    },
    {
     "frame": "neutral-history-ruins-column-bases",
@@ -835,7 +1179,10 @@
     "source_cdn": "https://images.pexels.com/photos/33588890/pexels-photo-33588890/free-photo-of-ancient-ruins-with-stone-columns-in-archaeological-site.png",
     "constraint": null,
     "section": "تاريخ وجغرافيا",
-    "added": "2026-12-29"
+    "added": "2026-12-29",
+    "brightness": 49,
+    "brightness_hsv": 58,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-history-desert-plain",
@@ -852,7 +1199,10 @@
     "constraint": null,
     "section": "تاريخ وجغرافيا",
     "added": "2026-12-29",
-    "checked": "100% edge crops"
+    "checked": "100% edge crops",
+    "brightness": 44,
+    "brightness_hsv": 50,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-history-rock-striations",
@@ -869,7 +1219,10 @@
     "constraint": null,
     "section": "تاريخ وجغرافيا",
     "added": "2026-12-29",
-    "checked": "100% edge crops"
+    "checked": "100% edge crops",
+    "brightness": 36,
+    "brightness_hsv": 56,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-history-sand-scrub-aerial",
@@ -886,7 +1239,10 @@
     "constraint": null,
     "section": "تاريخ وجغرافيا",
     "added": "2026-12-29",
-    "checked": "100% edge crops"
+    "checked": "100% edge crops",
+    "brightness": 53,
+    "brightness_hsv": 59,
+    "cluster": "45-60"
    }
   ],
   "تعليم": [
@@ -901,7 +1257,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 26,
+    "brightness_hsv": 28,
+    "cluster": "15-30"
    },
    {
     "frame": "neutral-edu-chair-1200x675",
@@ -914,7 +1273,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 74,
+    "brightness_hsv": 77,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-edu-classroom-1200x675",
@@ -927,7 +1289,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 49,
+    "brightness_hsv": 54,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-edu-graduation-caps",
@@ -940,7 +1305,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 82,
+    "brightness_hsv": 86,
+    "cluster": "75-90"
    },
    {
     "frame": "neutral-edu-lab-1200x675",
@@ -953,7 +1321,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 56,
+    "brightness_hsv": 58,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-edu-lab-bench",
@@ -966,7 +1337,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 72,
+    "brightness_hsv": 78,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-edu-lecture-hall",
@@ -979,7 +1353,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 43,
+    "brightness_hsv": 50,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-edu-pencils-1200x675",
@@ -992,7 +1369,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 60,
+    "brightness_hsv": 77,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-edu-school-exterior",
@@ -1005,7 +1385,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 58,
+    "brightness_hsv": 58,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-edu-textbooks-1200x675",
@@ -1018,7 +1401,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 49,
+    "brightness_hsv": 55,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-edu-university-1200x675",
@@ -1031,7 +1417,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 59,
+    "brightness_hsv": 72,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-education-blank-board",
@@ -1044,7 +1433,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 46,
+    "brightness_hsv": 49,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-education-classroom",
@@ -1057,7 +1449,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 63,
+    "brightness_hsv": 65,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-education-classroom-board",
@@ -1070,7 +1465,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 70,
+    "brightness_hsv": 73,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-education-desks-rows",
@@ -1083,7 +1481,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 52,
+    "brightness_hsv": 61,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-education-empty-classroom",
@@ -1096,7 +1497,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 55,
+    "brightness_hsv": 69,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-education-library-books",
@@ -1109,7 +1513,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 42,
+    "brightness_hsv": 47,
+    "cluster": "30-45"
    }
   ],
   "تكنولوجيا": [
@@ -1124,7 +1531,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/37730212/",
-    "constraint": null
+    "constraint": null,
+    "brightness": 27,
+    "brightness_hsv": 35,
+    "cluster": "15-30"
    },
    {
     "frame": "neutral-tech-laptop-dark-desk",
@@ -1137,7 +1547,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 46,
+    "brightness_hsv": 48,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-tech-laptop-desk",
@@ -1150,7 +1563,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 71,
+    "brightness_hsv": 72,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-tech-laptop-office",
@@ -1163,7 +1579,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 65,
+    "brightness_hsv": 68,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-tech-patch-cables",
@@ -1176,7 +1595,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 39,
+    "brightness_hsv": 46,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-tech-phone-hand",
@@ -1189,7 +1611,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 87,
+    "brightness_hsv": 88,
+    "cluster": "75-90"
    },
    {
     "frame": "neutral-tech-server-rack",
@@ -1202,7 +1627,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 35,
+    "brightness_hsv": 36,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-tech-server-room",
@@ -1215,7 +1643,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 38,
+    "brightness_hsv": 40,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-tech-fiber-strands",
@@ -1232,7 +1663,10 @@
     "source_cdn": "https://images.pexels.com/photos/17194840/pexels-photo-17194840/free-photo-of-lights-in-darkness-around-thin-lines.jpeg",
     "constraint": null,
     "section": "تكنولوجيا",
-    "added": "2026-12-29"
+    "added": "2026-12-29",
+    "brightness": 22,
+    "brightness_hsv": 28,
+    "cluster": "15-30"
    },
    {
     "frame": "neutral-tech-fiber-macro",
@@ -1249,7 +1683,10 @@
     "constraint": null,
     "section": "تكنولوجيا",
     "added": "2026-12-29",
-    "checked": "100% edge crops"
+    "checked": "100% edge crops",
+    "brightness": 11,
+    "brightness_hsv": 15,
+    "cluster": "0-15"
    },
    {
     "frame": "neutral-tech-drone-sky",
@@ -1263,7 +1700,10 @@
     "licence_url": "https://www.pexels.com/license/",
     "author": "Pexels",
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 44,
+    "brightness_hsv": 58,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-tech-drone-forest",
@@ -1277,7 +1717,10 @@
     "licence_url": "https://www.pexels.com/license/",
     "author": "Pexels",
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 28,
+    "brightness_hsv": 30,
+    "cluster": "15-30"
    }
   ],
   "رياضة": [
@@ -1292,7 +1735,10 @@
     "licence": "CC BY-SA 3.0",
     "author": "Rudy Rodriguez",
     "source_file": "https://commons.wikimedia.org/wiki/File%3ALondon_2012_-_Athletics_stadium.JPG",
-    "constraint": null
+    "constraint": null,
+    "brightness": 42,
+    "brightness_hsv": 47,
+    "cluster": "30-45"
    },
    {
     "frame": "fb-sport-ball-grass",
@@ -1306,7 +1752,10 @@
     "author": null,
     "source_file": "https://www.pexels.com/photo/12039817/",
     "constraint": null,
-    "on_site_only": true
+    "on_site_only": true,
+    "brightness": 48,
+    "brightness_hsv": 51,
+    "cluster": "45-60"
    },
    {
     "frame": "fb-sport-floodlit-pitch",
@@ -1320,7 +1769,10 @@
     "author": null,
     "source_file": "https://www.pexels.com/photo/15779126/",
     "constraint": null,
-    "on_site_only": true
+    "on_site_only": true,
+    "brightness": 17,
+    "brightness_hsv": 18,
+    "cluster": "15-30"
    },
    {
     "frame": "fb-sport-goal-net",
@@ -1334,7 +1786,10 @@
     "author": "Santeri Viinamäki",
     "source_file": "https://commons.wikimedia.org/wiki/File%3AFootball_goal_net.jpg",
     "constraint": null,
-    "on_site_only": true
+    "on_site_only": true,
+    "brightness": 48,
+    "brightness_hsv": 55,
+    "cluster": "45-60"
    },
    {
     "frame": "fb-sport-indoor-hall",
@@ -1348,7 +1803,10 @@
     "author": null,
     "source_file": "https://www.pexels.com/photo/9787275/",
     "constraint": null,
-    "on_site_only": true
+    "on_site_only": true,
+    "brightness": 50,
+    "brightness_hsv": 57,
+    "cluster": "45-60"
    },
    {
     "frame": "fb-sport-stadium-empty",
@@ -1361,7 +1819,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/38775131/",
-    "constraint": null
+    "constraint": null,
+    "brightness": 41,
+    "brightness_hsv": 51,
+    "cluster": "30-45"
    },
    {
     "frame": "fb-sport-stadium-roof",
@@ -1375,7 +1836,10 @@
     "author": null,
     "source_file": "https://www.pexels.com/photo/17025846/",
     "constraint": null,
-    "on_site_only": true
+    "on_site_only": true,
+    "brightness": 40,
+    "brightness_hsv": 45,
+    "cluster": "30-45"
    },
    {
     "frame": "fb-sport-swimming-pool",
@@ -1389,7 +1853,10 @@
     "author": null,
     "source_file": "https://www.pexels.com/photo/19073612/",
     "constraint": null,
-    "on_site_only": true
+    "on_site_only": true,
+    "brightness": 59,
+    "brightness_hsv": 74,
+    "cluster": "45-60"
    },
    {
     "frame": "fb-sport-tennis-courts-aerial",
@@ -1403,7 +1870,10 @@
     "author": null,
     "source_file": "https://www.pexels.com/photo/30894524/",
     "constraint": null,
-    "on_site_only": true
+    "on_site_only": true,
+    "brightness": 44,
+    "brightness_hsv": 62,
+    "cluster": "30-45"
    },
    {
     "frame": "fb-sport-trophy",
@@ -1417,7 +1887,10 @@
     "author": null,
     "source_file": "https://www.pexels.com/photo/6532362/",
     "constraint": null,
-    "on_site_only": true
+    "on_site_only": true,
+    "brightness": 70,
+    "brightness_hsv": 74,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-sport-athletics-track-curve",
@@ -1430,7 +1903,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 44,
+    "brightness_hsv": 63,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-sport-ball-grass",
@@ -1443,7 +1919,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 41,
+    "brightness_hsv": 46,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-sport-basketball-ball-floor",
@@ -1456,7 +1935,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 20,
+    "brightness_hsv": 28,
+    "cluster": "15-30"
    },
    {
     "frame": "neutral-sport-boxing-punching-bags",
@@ -1469,7 +1951,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 53,
+    "brightness_hsv": 65,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-sport-boxing-ring-bags",
@@ -1482,7 +1967,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 53,
+    "brightness_hsv": 59,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-sport-boxing-ring-gym",
@@ -1495,7 +1983,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 26,
+    "brightness_hsv": 28,
+    "cluster": "15-30"
    },
    {
     "frame": "neutral-sport-corner-flag",
@@ -1508,7 +1999,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 26,
+    "brightness_hsv": 28,
+    "cluster": "15-30"
    },
    {
     "frame": "neutral-sport-football-goal-artificial-pitch",
@@ -1521,7 +2015,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 42,
+    "brightness_hsv": 46,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-sport-football-goal-night",
@@ -1534,7 +2031,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 7,
+    "brightness_hsv": 12,
+    "cluster": "0-15"
    },
    {
     "frame": "neutral-sport-football-goal-pitch",
@@ -1547,7 +2047,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 48,
+    "brightness_hsv": 53,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-sport-football-grass",
@@ -1560,7 +2063,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 41,
+    "brightness_hsv": 46,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-sport-goal-net",
@@ -1573,7 +2079,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 46,
+    "brightness_hsv": 51,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-sport-pitch-aerial",
@@ -1586,7 +2095,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 44,
+    "brightness_hsv": 54,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-sport-pitch-empty",
@@ -1599,7 +2111,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 54,
+    "brightness_hsv": 65,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-sport-pool-lanes",
@@ -1612,7 +2127,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 45,
+    "brightness_hsv": 66,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-sport-stadium-empty",
@@ -1625,7 +2143,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 23,
+    "brightness_hsv": 30,
+    "cluster": "15-30"
    },
    {
     "frame": "neutral-sport-stadium-seats-blue",
@@ -1638,7 +2159,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 48,
+    "brightness_hsv": 66,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-sport-stadium-seats-yellow",
@@ -1651,7 +2175,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 40,
+    "brightness_hsv": 52,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-sport-stands-above",
@@ -1664,7 +2191,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 63,
+    "brightness_hsv": 67,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-sport-swim-pool",
@@ -1677,7 +2207,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 57,
+    "brightness_hsv": 70,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-sport-swimming-pool-lanes",
@@ -1690,7 +2223,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 36,
+    "brightness_hsv": 42,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-sport-swimming-starting-block",
@@ -1703,7 +2239,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 48,
+    "brightness_hsv": 57,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-sport-tennis-court",
@@ -1716,7 +2255,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 29,
+    "brightness_hsv": 30,
+    "cluster": "15-30"
    },
    {
     "frame": "neutral-sport-tennis-courts-nets",
@@ -1729,7 +2271,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 37,
+    "brightness_hsv": 40,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-sport-tennis-net-evening",
@@ -1742,7 +2287,78 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 10,
+    "brightness_hsv": 13,
+    "cluster": "0-15"
+   },
+   {
+    "frame": "neutral-sport-stadium-bright",
+    "file": "neutral-sport-stadium-bright.jpg",
+    "w": 1600,
+    "h": 1067,
+    "country": null,
+    "place": null,
+    "depicts": "مدرجات ملعب فاضية بإضاءة نهارية قوية وسقف أبيض",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "Pexels",
+    "source_file": null,
+    "constraint": null,
+    "brightness": 65,
+    "brightness_hsv": 72,
+    "cluster": "60-75"
+   },
+   {
+    "frame": "neutral-sport-swim-pool-bright",
+    "file": "neutral-sport-swim-pool-bright.jpg",
+    "w": 1600,
+    "h": 1067,
+    "country": null,
+    "place": null,
+    "depicts": "حوض سباحة أولمبي بمياه فيروزية وحبال مسارات",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "Pexels",
+    "source_file": null,
+    "constraint": null,
+    "brightness": 58,
+    "brightness_hsv": 74,
+    "cluster": "45-60"
+   },
+   {
+    "frame": "neutral-sport-pitch-ocean",
+    "file": "neutral-sport-pitch-ocean.jpg",
+    "w": 1600,
+    "h": 1067,
+    "country": null,
+    "place": null,
+    "depicts": "ملعب كرة قدم من الجو جنب البحر والنخيل",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "Pexels",
+    "source_file": null,
+    "constraint": null,
+    "brightness": 56,
+    "brightness_hsv": 66,
+    "cluster": "45-60"
+   },
+   {
+    "frame": "neutral-sport-stadium-day",
+    "file": "neutral-sport-stadium-day.jpg",
+    "w": 1600,
+    "h": 1067,
+    "country": null,
+    "place": null,
+    "depicts": "ملعب كرة قدم فاضي بسماء زرقاء ومدرجات رملية",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "Pexels",
+    "source_file": null,
+    "constraint": null,
+    "brightness": 52,
+    "brightness_hsv": 64,
+    "cluster": "45-60"
    }
   ],
   "سيارات": [
@@ -1757,7 +2373,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 59,
+    "brightness_hsv": 63,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-cars-engine-bay",
@@ -1770,7 +2389,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 22,
+    "brightness_hsv": 27,
+    "cluster": "15-30"
    },
    {
     "frame": "neutral-cars-ev-charger",
@@ -1783,7 +2405,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 65,
+    "brightness_hsv": 67,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-cars-highway-aerial",
@@ -1796,7 +2421,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 38,
+    "brightness_hsv": 42,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-cars-highway-junction",
@@ -1809,7 +2437,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 52,
+    "brightness_hsv": 56,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-cars-storage-yard",
@@ -1822,7 +2453,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 45,
+    "brightness_hsv": 55,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-cars-tire-tread",
@@ -1835,7 +2469,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 31,
+    "brightness_hsv": 33,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-cars-iron-bridge-road",
@@ -1852,7 +2489,10 @@
     "source_cdn": "https://images.pexels.com/photos/41565279/pexels-photo-41565279/free-photo-of-sunlit-tunnel-roadway-on-iron-bridge.jpeg",
     "constraint": null,
     "section": "سيارات",
-    "added": "2026-12-29"
+    "added": "2026-12-29",
+    "brightness": 13,
+    "brightness_hsv": 16,
+    "cluster": "0-15"
    },
    {
     "frame": "neutral-cars-garage-empty",
@@ -1869,7 +2509,10 @@
     "source_cdn": "https://images.pexels.com/photos/5269678/pexels-photo-5269678.jpeg",
     "constraint": null,
     "section": "سيارات",
-    "added": "2026-12-29"
+    "added": "2026-12-29",
+    "brightness": 29,
+    "brightness_hsv": 31,
+    "cluster": "15-30"
    },
    {
     "frame": "neutral-cars-tunnel-curve",
@@ -1887,7 +2530,10 @@
     "constraint": "مينفعش كطريق مصري — نفق عموماً بس",
     "section": "سيارات",
     "added": "2026-12-29",
-    "note": "حيطة النفق فيها بلاط دلفت بلو هولندي — باين على التكبير، مش على الكارت"
+    "note": "حيطة النفق فيها بلاط دلفت بلو هولندي — باين على التكبير، مش على الكارت",
+    "brightness": 35,
+    "brightness_hsv": 37,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-cars-headlight",
@@ -1904,7 +2550,10 @@
     "source_cdn": "https://images.pexels.com/photos/16352272/pexels-photo-16352272/free-photo-of-front-light-on-modern-black-car.jpeg",
     "constraint": null,
     "section": "سيارات",
-    "added": "2026-12-29"
+    "added": "2026-12-29",
+    "brightness": 19,
+    "brightness_hsv": 20,
+    "cluster": "15-30"
    },
    {
     "frame": "neutral-cars-taillight",
@@ -1921,7 +2570,10 @@
     "source_cdn": "https://images.pexels.com/photos/17207505/pexels-photo-17207505/free-photo-of-car-lights-shining-in-the-dark.jpeg",
     "constraint": null,
     "section": "سيارات",
-    "added": "2026-12-29"
+    "added": "2026-12-29",
+    "brightness": 17,
+    "brightness_hsv": 20,
+    "cluster": "15-30"
    }
   ],
   "سياسة": [
@@ -1936,7 +2588,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 59,
+    "brightness_hsv": 59,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-politics-handshake",
@@ -1949,7 +2604,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 46,
+    "brightness_hsv": 51,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-politics-press-podium",
@@ -1962,7 +2620,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 35,
+    "brightness_hsv": 46,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-politics-staircase-marble",
@@ -1979,7 +2640,10 @@
     "constraint": null,
     "section": "سياسة",
     "added": "2026-12-29",
-    "checked": "6 شرايح ١٠٠٪"
+    "checked": "6 شرايح ١٠٠٪",
+    "brightness": 47,
+    "brightness_hsv": 49,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-politics-desk-papers",
@@ -1993,7 +2657,10 @@
     "author": null,
     "source_file": null,
     "constraint": null,
-    "on_site_only": true
+    "on_site_only": true,
+    "brightness": 55,
+    "brightness_hsv": 67,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-politics-microphone-hall",
@@ -2007,7 +2674,10 @@
     "licence_url": "https://www.pexels.com/license/",
     "author": "Pexels",
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 44,
+    "brightness_hsv": 53,
+    "cluster": "30-45"
    }
   ],
   "صحة": [
@@ -2023,7 +2693,10 @@
     "author": null,
     "source_file": "https://www.pexels.com/photo/4033300/",
     "constraint": null,
-    "on_site_only": true
+    "on_site_only": true,
+    "brightness": 51,
+    "brightness_hsv": 55,
+    "cluster": "45-60"
    },
    {
     "frame": "fb-pills-blister",
@@ -2037,7 +2710,10 @@
     "author": null,
     "source_file": "https://www.pexels.com/photo/3683073/",
     "constraint": null,
-    "on_site_only": true
+    "on_site_only": true,
+    "brightness": 45,
+    "brightness_hsv": 90,
+    "cluster": "45-60"
    },
    {
     "frame": "fb-stethoscope-desk",
@@ -2051,7 +2727,10 @@
     "author": null,
     "source_file": "https://www.pexels.com/photo/5407238/",
     "constraint": null,
-    "on_site_only": true
+    "on_site_only": true,
+    "brightness": 58,
+    "brightness_hsv": 62,
+    "cluster": "45-60"
    },
    {
     "frame": "fb-vaccine-vial-syringe",
@@ -2065,7 +2744,10 @@
     "author": null,
     "source_file": "https://www.pexels.com/photo/5721385/",
     "constraint": null,
-    "on_site_only": true
+    "on_site_only": true,
+    "brightness": 59,
+    "brightness_hsv": 67,
+    "cluster": "45-60"
    },
    {
     "frame": "lab-research",
@@ -2078,7 +2760,10 @@
     "licence": "CC0",
     "author": "Esculab",
     "source_file": "https://commons.wikimedia.org/wiki/File%3AA_group_of_scientists_working_in_a_laboratory_Esculab.jpg",
-    "constraint": null
+    "constraint": null,
+    "brightness": 73,
+    "brightness_hsv": 78,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-health-bandage-rolls",
@@ -2091,7 +2776,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 73,
+    "brightness_hsv": 85,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-health-bed-rail",
@@ -2104,7 +2792,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 54,
+    "brightness_hsv": 56,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-health-clinic-specula-tray",
@@ -2117,7 +2808,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 66,
+    "brightness_hsv": 70,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-health-cotton-swabs",
@@ -2130,7 +2824,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 78,
+    "brightness_hsv": 79,
+    "cluster": "75-90"
    },
    {
     "frame": "neutral-health-cotton-swabs-linen",
@@ -2143,7 +2840,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 42,
+    "brightness_hsv": 48,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-health-crutches",
@@ -2156,7 +2856,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 89,
+    "brightness_hsv": 91,
+    "cluster": "75-90"
    },
    {
     "frame": "neutral-health-gloves-blue",
@@ -2169,7 +2872,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 72,
+    "brightness_hsv": 94,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-health-hospital-bed",
@@ -2182,7 +2888,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 48,
+    "brightness_hsv": 60,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-health-instruments-tray",
@@ -2195,7 +2904,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 61,
+    "brightness_hsv": 63,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-health-instruments-white",
@@ -2208,7 +2920,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 69,
+    "brightness_hsv": 71,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-health-lab-instruments",
@@ -2221,7 +2936,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 59,
+    "brightness_hsv": 68,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-health-lab-tubes",
@@ -2234,7 +2952,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 66,
+    "brightness_hsv": 82,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-health-lab-tubes-white",
@@ -2247,7 +2968,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 77,
+    "brightness_hsv": 80,
+    "cluster": "75-90"
    },
    {
     "frame": "neutral-health-masks-blue-grid",
@@ -2260,7 +2984,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 71,
+    "brightness_hsv": 89,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-health-masks-stack",
@@ -2273,7 +3000,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 69,
+    "brightness_hsv": 86,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-health-microscope",
@@ -2286,7 +3016,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 28,
+    "brightness_hsv": 29,
+    "cluster": "15-30"
    },
    {
     "frame": "neutral-health-microscope-lens",
@@ -2299,7 +3032,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 29,
+    "brightness_hsv": 29,
+    "cluster": "15-30"
    },
    {
     "frame": "neutral-health-pills-blister",
@@ -2312,7 +3048,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 74,
+    "brightness_hsv": 79,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-health-stethoscope",
@@ -2325,7 +3064,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 38,
+    "brightness_hsv": 40,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-health-stethoscope-white",
@@ -2338,7 +3080,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 73,
+    "brightness_hsv": 74,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-health-stethoscope-yellow",
@@ -2351,7 +3096,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 85,
+    "brightness_hsv": 88,
+    "cluster": "75-90"
    },
    {
     "frame": "neutral-health-surgical-instruments",
@@ -2364,7 +3112,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 57,
+    "brightness_hsv": 72,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-health-ward",
@@ -2377,7 +3128,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 46,
+    "brightness_hsv": 49,
+    "cluster": "45-60"
    }
   ],
   "عالمي": [
@@ -2392,7 +3146,10 @@
     "licence": "Public domain",
     "author": "NASA",
     "source_file": "https://commons.wikimedia.org/wiki/File:ISS-47_Port_of_Aden,_Yemen.jpg",
-    "constraint": "اليمن فقط — المكان متعرّف عليه"
+    "constraint": "اليمن فقط — المكان متعرّف عليه",
+    "brightness": 47,
+    "brightness_hsv": 54,
+    "cluster": "45-60"
    },
    {
     "frame": "antiseptic",
@@ -2405,7 +3162,10 @@
     "licence": "CC BY 4.0",
     "author": "Enter",
     "source_file": "https://commons.wikimedia.org/wiki/File:Hand_sanitizer_in_non-touch_dispenser.JPG",
-    "constraint": null
+    "constraint": null,
+    "brightness": 49,
+    "brightness_hsv": 54,
+    "cluster": "45-60"
    },
    {
     "frame": "bread-loaves",
@@ -2418,7 +3178,10 @@
     "licence": "CC0",
     "author": "Clark Young clark1",
     "source_file": "https://commons.wikimedia.org/wiki/File%3ALoaves_of_Bread_%28Unsplash%29.jpg",
-    "constraint": null
+    "constraint": null,
+    "brightness": 17,
+    "brightness_hsv": 20,
+    "cluster": "15-30"
    },
    {
     "frame": "coffee-cup",
@@ -2431,7 +3194,10 @@
     "licence": "CC BY-SA 4.0",
     "author": "Ssu",
     "source_file": "https://commons.wikimedia.org/wiki/File%3ACup_of_coffee_on_caf%C3%A9_table.jpg",
-    "constraint": null
+    "constraint": null,
+    "brightness": 54,
+    "brightness_hsv": 57,
+    "cluster": "45-60"
    },
    {
     "frame": "darfur-el-fasher",
@@ -2444,7 +3210,10 @@
     "licence": "CC BY 3.0",
     "author": "Channel 1 Egypt",
     "source_file": "https://commons.wikimedia.org/wiki/File:Destroyed_car_El_Fasher.png",
-    "constraint": "السودان فقط — المكان متعرّف عليه"
+    "constraint": "السودان فقط — المكان متعرّف عليه",
+    "brightness": 46,
+    "brightness_hsv": 51,
+    "cluster": "45-60"
    },
    {
     "frame": "electricity-pylon",
@@ -2457,7 +3226,10 @@
     "licence": "CC0",
     "author": "Novoklimov",
     "source_file": "https://commons.wikimedia.org/wiki/File:Electricity_pylon_File_001.jpg",
-    "constraint": null
+    "constraint": null,
+    "brightness": 44,
+    "brightness_hsv": 69,
+    "cluster": "30-45"
    },
    {
     "frame": "fb-hanoi-hoan-kiem",
@@ -2470,7 +3242,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/38983930/",
-    "constraint": "Vietnam فقط — المكان متعرّف عليه"
+    "constraint": "Vietnam فقط — المكان متعرّف عليه",
+    "brightness": 32,
+    "brightness_hsv": 36,
+    "cluster": "30-45"
    },
    {
     "frame": "fb-hong-kong-skyline",
@@ -2483,7 +3258,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/35262286/",
-    "constraint": "Hong Kong فقط — المكان متعرّف عليه"
+    "constraint": "Hong Kong فقط — المكان متعرّف عليه",
+    "brightness": 57,
+    "brightness_hsv": 59,
+    "cluster": "45-60"
    },
    {
     "frame": "fb-kuala-lumpur-petronas",
@@ -2496,7 +3274,10 @@
     "licence": "CC BY-SA 3.0",
     "author": "CEphoto, Uwe Aranas",
     "source_file": "https://commons.wikimedia.org/wiki/File%3AKuala_Lumpur_Malaysia_Petronas-Twin-Towers-01.jpg",
-    "constraint": "Malaysia فقط — المكان متعرّف عليه"
+    "constraint": "Malaysia فقط — المكان متعرّف عليه",
+    "brightness": 67,
+    "brightness_hsv": 69,
+    "cluster": "60-75"
    },
    {
     "frame": "fb-mumbai-marine-drive",
@@ -2509,7 +3290,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/41319664/",
-    "constraint": "India فقط — المكان متعرّف عليه"
+    "constraint": "India فقط — المكان متعرّف عليه",
+    "brightness": 51,
+    "brightness_hsv": 55,
+    "cluster": "45-60"
    },
    {
     "frame": "fb-new-delhi-india-gate",
@@ -2522,7 +3306,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/38583281/",
-    "constraint": "India فقط — المكان متعرّف عليه"
+    "constraint": "India فقط — المكان متعرّف عليه",
+    "brightness": 50,
+    "brightness_hsv": 53,
+    "cluster": "45-60"
    },
    {
     "frame": "fb-osaka-skyline",
@@ -2535,7 +3322,10 @@
     "licence": "CC BY 3.0",
     "author": "Marek Ślusarczyk ( Tupungato ) Photo portfolio",
     "source_file": "https://commons.wikimedia.org/wiki/File%3A022_Osaka%2C_Japan_-_city_view_of_Osaka_from_Umeda_Sky_Building_in_Osaka%2C_Japan.jpg",
-    "constraint": "Japan فقط — المكان متعرّف عليه"
+    "constraint": "Japan فقط — المكان متعرّف عليه",
+    "brightness": 63,
+    "brightness_hsv": 77,
+    "cluster": "60-75"
    },
    {
     "frame": "fb-seoul-han-river",
@@ -2548,7 +3338,10 @@
     "licence": "CC0",
     "author": "USAGI_POST",
     "source_file": "https://commons.wikimedia.org/wiki/File%3AHan_River_Seoul_skyline_Pixabay_1214950.jpg",
-    "constraint": "South Korea فقط — المكان متعرّف عليه"
+    "constraint": "South Korea فقط — المكان متعرّف عليه",
+    "brightness": 48,
+    "brightness_hsv": 64,
+    "cluster": "45-60"
    },
    {
     "frame": "fb-shanghai-pudong",
@@ -2561,7 +3354,10 @@
     "licence": "CC BY-SA 4.0",
     "author": "King of Hearts",
     "source_file": "https://commons.wikimedia.org/wiki/File%3APudong_Shanghai_November_2017.jpg",
-    "constraint": "China فقط — المكان متعرّف عليه"
+    "constraint": "China فقط — المكان متعرّف عليه",
+    "brightness": 69,
+    "brightness_hsv": 80,
+    "cluster": "60-75"
    },
    {
     "frame": "fb-singapore-marina-bay",
@@ -2574,7 +3370,10 @@
     "licence": "CC BY-SA 4.0",
     "author": "Basile Morin",
     "source_file": "https://commons.wikimedia.org/wiki/File%3ASkylines_of_the_Central_Business_District%2C_Singapore_at_dusk.jpg",
-    "constraint": "Singapore فقط — المكان متعرّف عليه"
+    "constraint": "Singapore فقط — المكان متعرّف عليه",
+    "brightness": 36,
+    "brightness_hsv": 48,
+    "cluster": "30-45"
    },
    {
     "frame": "fb-taipei-101",
@@ -2587,7 +3386,10 @@
     "licence": "CC BY-SA 3.0",
     "author": "CEphoto, Uwe Aranas",
     "source_file": "https://commons.wikimedia.org/wiki/File%3ATaipei_Taiwan_Taipei-101-Tower-01.jpg",
-    "constraint": "Taiwan فقط — المكان متعرّف عليه"
+    "constraint": "Taiwan فقط — المكان متعرّف عليه",
+    "brightness": 61,
+    "brightness_hsv": 65,
+    "cluster": "60-75"
    },
    {
     "frame": "galilee-israel",
@@ -2600,7 +3402,10 @@
     "licence": "CC BY-SA 4.0",
     "author": "Wolfman12405",
     "source_file": "https://commons.wikimedia.org/wiki/File:Niv_Lugassi%27s_trip_to_the_Galilee,_Israel_-_New_Peki%27in_area_(IMG_20140913_103546-PANO).jpg",
-    "constraint": "إسرائيل فقط — المكان متعرّف عليه"
+    "constraint": "إسرائيل فقط — المكان متعرّف عليه",
+    "brightness": 56,
+    "brightness_hsv": 62,
+    "cluster": "45-60"
    },
    {
     "frame": "gold-bars",
@@ -2613,7 +3418,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/8442325/",
-    "constraint": null
+    "constraint": null,
+    "brightness": 27,
+    "brightness_hsv": 29,
+    "cluster": "15-30"
    },
    {
     "frame": "hospital-corridor",
@@ -2626,7 +3434,10 @@
     "licence": "CC BY-SA 2.0",
     "author": "Infrogmation of New Orleans",
     "source_file": "https://commons.wikimedia.org/wiki/File%3AUniversity_Medical_Center%2C_New_Orleans%2C_December_2023_-_Rolling_bed_in_corridor.jpg",
-    "constraint": null
+    "constraint": null,
+    "brightness": 46,
+    "brightness_hsv": 48,
+    "cluster": "45-60"
    },
    {
     "frame": "jerusalem-walls",
@@ -2639,7 +3450,10 @@
     "licence": "CC BY-SA 4.0",
     "author": "Pudelek",
     "source_file": "https://commons.wikimedia.org/wiki/File%3AOld_City_Walls_and_Tower_of_David_in_Jerusalem_%282019%29_01.jpg",
-    "constraint": "القدس فقط — المكان متعرّف عليه"
+    "constraint": "القدس فقط — المكان متعرّف عليه",
+    "brightness": 58,
+    "brightness_hsv": 68,
+    "cluster": "45-60"
    },
    {
     "frame": "kerem-shalom-crossing",
@@ -2652,7 +3466,10 @@
     "licence": "Public domain",
     "author": "U.S. Army photo by Spc. Aiden Griffitts",
     "source_file": "https://commons.wikimedia.org/wiki/File:Humanitarian_Aid_at_the_Kerem_Shalom_Crossing_Point_(9389551).jpg",
-    "constraint": "إسرائيل فقط — المكان متعرّف عليه"
+    "constraint": "إسرائيل فقط — المكان متعرّف عليه",
+    "brightness": 38,
+    "brightness_hsv": 41,
+    "cluster": "30-45"
    },
    {
     "frame": "medicine-pills",
@@ -2665,7 +3482,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/4210615/",
-    "constraint": null
+    "constraint": null,
+    "brightness": 66,
+    "brightness_hsv": 80,
+    "cluster": "60-75"
    },
    {
     "frame": "milwaukee",
@@ -2678,7 +3498,10 @@
     "licence": "CC0",
     "author": "Bubudu57",
     "source_file": "https://commons.wikimedia.org/wiki/File:Milwaukee_Third_Ward_2025.jpg",
-    "constraint": "الولايات المتحدة فقط — المكان متعرّف عليه"
+    "constraint": "الولايات المتحدة فقط — المكان متعرّف عليه",
+    "brightness": 47,
+    "brightness_hsv": 58,
+    "cluster": "45-60"
    },
    {
     "frame": "mri-brain-scan",
@@ -2691,7 +3514,10 @@
     "licence": "CC BY 4.0",
     "author": "author of article (Mansoor, S., De Klerk, L., Lineen, J. et al.)",
     "source_file": "https://commons.wikimedia.org/wiki/File:CT_scan_and_MRI_brain_image_of_basal_ganglia_at_CKD_and_AKI_patient.png",
-    "constraint": null
+    "constraint": null,
+    "brightness": 29,
+    "brightness_hsv": 29,
+    "cluster": "15-30"
    },
    {
     "frame": "neutral-world-african-city-aerial",
@@ -2704,7 +3530,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 45,
+    "brightness_hsv": 49,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-world-airport",
@@ -2717,7 +3546,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 39,
+    "brightness_hsv": 41,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-world-asian-skyline",
@@ -2730,7 +3562,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 58,
+    "brightness_hsv": 62,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-world-border-gate",
@@ -2743,7 +3578,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 60,
+    "brightness_hsv": 62,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-world-earth-space",
@@ -2756,7 +3594,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 8,
+    "brightness_hsv": 11,
+    "cluster": "0-15"
    },
    {
     "frame": "neutral-world-european-facade-detail",
@@ -2769,7 +3610,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 52,
+    "brightness_hsv": 60,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-world-european-old-town-street",
@@ -2782,7 +3626,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 61,
+    "brightness_hsv": 66,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-world-hongkong-harbour",
@@ -2795,7 +3642,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 57,
+    "brightness_hsv": 61,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-world-osaka-skyline",
@@ -2808,7 +3658,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "Japan فقط — المكان متعرّف عليه"
+    "constraint": "Japan فقط — المكان متعرّف عليه",
+    "brightness": 50,
+    "brightness_hsv": 60,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-world-rail-freight-yard",
@@ -2821,7 +3674,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 43,
+    "brightness_hsv": 46,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-world-singapore-skyline",
@@ -2834,7 +3690,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "Singapore فقط — المكان متعرّف عليه"
+    "constraint": "Singapore فقط — المكان متعرّف عليه",
+    "brightness": 54,
+    "brightness_hsv": 59,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-world-tbilisi-city-panorama",
@@ -2847,7 +3706,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "Georgia فقط — المكان متعرّف عليه"
+    "constraint": "Georgia فقط — المكان متعرّف عليه",
+    "brightness": 37,
+    "brightness_hsv": 42,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-world-wheat-harvest-aerial",
@@ -2860,7 +3722,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 56,
+    "brightness_hsv": 68,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-world-wind-farm-field",
@@ -2873,7 +3738,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 34,
+    "brightness_hsv": 42,
+    "cluster": "30-45"
    },
    {
     "frame": "oil-refinery",
@@ -2886,7 +3754,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/11347815/",
-    "constraint": null
+    "constraint": null,
+    "brightness": 56,
+    "brightness_hsv": 62,
+    "cluster": "45-60"
    },
    {
     "frame": "parc-des-princes",
@@ -2899,7 +3770,10 @@
     "licence": "CC BY-SA 4.0",
     "author": "Zakarie Faibis",
     "source_file": "https://commons.wikimedia.org/wiki/File:PSG-Celtic_Glasgow_Parc_des_Princes_39.jpg",
-    "constraint": null
+    "constraint": null,
+    "brightness": 33,
+    "brightness_hsv": 36,
+    "cluster": "30-45"
    },
    {
     "frame": "pickles",
@@ -2912,7 +3786,10 @@
     "licence": "CC0",
     "author": "WDnet",
     "source_file": "https://commons.wikimedia.org/wiki/File:Pickled-cucumbers-1520638.jpg",
-    "constraint": null
+    "constraint": null,
+    "brightness": 55,
+    "brightness_hsv": 60,
+    "cluster": "45-60"
    },
    {
     "frame": "power-pylon",
@@ -2925,7 +3802,10 @@
     "licence": "CC0",
     "author": "Novoklimov",
     "source_file": "https://commons.wikimedia.org/wiki/File%3AAnchor_pylon_of_high-voltage_overhead_power_line_750_kV.jpg",
-    "constraint": null
+    "constraint": null,
+    "brightness": 47,
+    "brightness_hsv": 67,
+    "cluster": "45-60"
    },
    {
     "frame": "quneitra",
@@ -2938,7 +3818,10 @@
     "licence": "CC BY 2.0",
     "author": "upyernoz from Haverford, USA",
     "source_file": "https://commons.wikimedia.org/wiki/File:Shot-up_Minaret,_Quneitra_(48689589).jpg",
-    "constraint": "سوريا فقط — المكان متعرّف عليه"
+    "constraint": "سوريا فقط — المكان متعرّف عليه",
+    "brightness": 62,
+    "brightness_hsv": 71,
+    "cluster": "60-75"
    },
    {
     "frame": "smartphone-hand",
@@ -2951,7 +3834,10 @@
     "licence": "CC BY-SA 4.0",
     "author": "Santeri Viinamäki",
     "source_file": "https://commons.wikimedia.org/wiki/File%3AHand_holding_smartphone_with_blank_white_screen.jpg",
-    "constraint": null
+    "constraint": null,
+    "brightness": 63,
+    "brightness_hsv": 65,
+    "cluster": "60-75"
    },
    {
     "frame": "solar-farm",
@@ -2964,7 +3850,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/9893731/",
-    "constraint": null
+    "constraint": null,
+    "brightness": 45,
+    "brightness_hsv": 64,
+    "cluster": "45-60"
    },
    {
     "frame": "strait-of-hormuz",
@@ -2977,7 +3866,10 @@
     "licence": "Public domain",
     "author": "NASA",
     "source_file": "https://commons.wikimedia.org/wiki/File:STS004-37-716_-_Strait_of_Hormuz.jpg",
-    "constraint": "إيران/عُمان فقط — المكان متعرّف عليه"
+    "constraint": "إيران/عُمان فقط — المكان متعرّف عليه",
+    "brightness": 51,
+    "brightness_hsv": 55,
+    "cluster": "45-60"
    },
    {
     "frame": "taiz",
@@ -2990,7 +3882,10 @@
     "licence": "CC BY 2.0",
     "author": "ai@ce",
     "source_file": "https://commons.wikimedia.org/wiki/File:Taizz_flicr02.jpg",
-    "constraint": "اليمن فقط — المكان متعرّف عليه"
+    "constraint": "اليمن فقط — المكان متعرّف عليه",
+    "brightness": 61,
+    "brightness_hsv": 64,
+    "cluster": "60-75"
    },
    {
     "frame": "un-geneva",
@@ -3003,7 +3898,10 @@
     "licence": "CC BY-SA 4.0",
     "author": "Ank gsx",
     "source_file": "https://commons.wikimedia.org/wiki/File%3AUnited_Nations_Building%2C_Geneva%28Ank_Kumar%29_01.jpg",
-    "constraint": null
+    "constraint": null,
+    "brightness": 45,
+    "brightness_hsv": 56,
+    "cluster": "45-60"
    },
    {
     "frame": "weather-drought",
@@ -3016,7 +3914,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/36767372/",
-    "constraint": null
+    "constraint": null,
+    "brightness": 67,
+    "brightness_hsv": 83,
+    "cluster": "60-75"
    },
    {
     "frame": "weather-dust",
@@ -3029,7 +3930,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/9359158/",
-    "constraint": null
+    "constraint": null,
+    "brightness": 78,
+    "brightness_hsv": 84,
+    "cluster": "75-90"
    },
    {
     "frame": "weather-flood",
@@ -3042,7 +3946,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/28447757/",
-    "constraint": null
+    "constraint": null,
+    "brightness": 37,
+    "brightness_hsv": 41,
+    "cluster": "30-45"
    },
    {
     "frame": "weather-heat",
@@ -3055,7 +3962,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/9709946/",
-    "constraint": null
+    "constraint": null,
+    "brightness": 56,
+    "brightness_hsv": 84,
+    "cluster": "45-60"
    },
    {
     "frame": "weather-lightning",
@@ -3068,7 +3978,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/29350450/",
-    "constraint": null
+    "constraint": null,
+    "brightness": 47,
+    "brightness_hsv": 61,
+    "cluster": "45-60"
    },
    {
     "frame": "weather-sea",
@@ -3081,7 +3994,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/6244795/",
-    "constraint": null
+    "constraint": null,
+    "brightness": 75,
+    "brightness_hsv": 77,
+    "cluster": "75-90"
    },
    {
     "frame": "weather-snow",
@@ -3094,7 +4010,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/10799048/",
-    "constraint": null
+    "constraint": null,
+    "brightness": 33,
+    "brightness_hsv": 39,
+    "cluster": "30-45"
    },
    {
     "frame": "wheat-harvest",
@@ -3107,7 +4026,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/27037415/",
-    "constraint": null
+    "constraint": null,
+    "brightness": 65,
+    "brightness_hsv": 73,
+    "cluster": "60-75"
    },
    {
     "frame": "wheelchair-ramp",
@@ -3120,7 +4042,10 @@
     "licence": "CC0",
     "author": "Wiki Farazi",
     "source_file": "https://commons.wikimedia.org/wiki/File:Gerai_Selera_Impian_Kota_Damansara_-_Wheelchair_Ramp.jpg",
-    "constraint": null
+    "constraint": null,
+    "brightness": 59,
+    "brightness_hsv": 65,
+    "cluster": "45-60"
    },
    {
     "frame": "xinjiang",
@@ -3133,7 +4058,10 @@
     "licence": "CC0",
     "author": "Gankbank789",
     "source_file": "https://commons.wikimedia.org/wiki/File:Rural_Xinjiang_2025.jpg",
-    "constraint": "الصين فقط — المكان متعرّف عليه"
+    "constraint": "الصين فقط — المكان متعرّف عليه",
+    "brightness": 58,
+    "brightness_hsv": 65,
+    "cluster": "45-60"
    }
   ],
   "عربي": [
@@ -3152,7 +4080,10 @@
     "source_cdn": "https://images.pexels.com/photos/618610/pexels-photo-618610.jpeg",
     "constraint": null,
     "section": "عربي",
-    "added": "2026-12-29"
+    "added": "2026-12-29",
+    "brightness": 45,
+    "brightness_hsv": 75,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-arab-gov-facade",
@@ -3169,7 +4100,10 @@
     "source_cdn": "https://images.pexels.com/photos/14528599/pexels-photo-14528599.jpeg",
     "constraint": null,
     "section": "عربي",
-    "added": "2026-12-29"
+    "added": "2026-12-29",
+    "brightness": 56,
+    "brightness_hsv": 66,
+    "cluster": "45-60"
    },
    {
     "frame": "levant-mosque-courtyard",
@@ -3187,7 +4121,10 @@
     "constraint": "بلاد الشام فقط — المكان متعرّف عليه",
     "section": "عربي",
     "added": "2026-12-29",
-    "place_specific": true
+    "place_specific": true,
+    "brightness": 48,
+    "brightness_hsv": 53,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-arab-market-spices",
@@ -3204,7 +4141,10 @@
     "source_cdn": "https://images.pexels.com/photos/34375933/pexels-photo-34375933/free-photo-of-vibrant-assorted-spices-at-local-market.jpeg",
     "constraint": null,
     "section": "عربي",
-    "added": "2026-12-29"
+    "added": "2026-12-29",
+    "brightness": 43,
+    "brightness_hsv": 69,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-arab-port-cranes",
@@ -3221,7 +4161,10 @@
     "source_cdn": "https://images.pexels.com/photos/33902138/pexels-photo-33902138/free-photo-of-sunlit-port-cranes-in-mersin-turkiye.jpeg",
     "constraint": null,
     "section": "عربي",
-    "added": "2026-12-29"
+    "added": "2026-12-29",
+    "brightness": 58,
+    "brightness_hsv": 63,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-arab-mosque-arches",
@@ -3238,7 +4181,10 @@
     "source_cdn": "https://images.pexels.com/photos/8904323/pexels-photo-8904323.jpeg",
     "constraint": null,
     "section": "عربي",
-    "added": "2026-12-29"
+    "added": "2026-12-29",
+    "brightness": 58,
+    "brightness_hsv": 70,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-arab-algiers-port",
@@ -3251,7 +4197,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "Algeria فقط — المكان متعرّف عليه"
+    "constraint": "Algeria فقط — المكان متعرّف عليه",
+    "brightness": 56,
+    "brightness_hsv": 79,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-arab-amman-dense-hillside",
@@ -3264,7 +4213,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "Jordan فقط — المكان متعرّف عليه"
+    "constraint": "Jordan فقط — المكان متعرّف عليه",
+    "brightness": 56,
+    "brightness_hsv": 62,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-arab-amman-residential-blocks",
@@ -3277,7 +4229,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "Jordan فقط — المكان متعرّف عليه"
+    "constraint": "Jordan فقط — المكان متعرّف عليه",
+    "brightness": 55,
+    "brightness_hsv": 60,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-arab-amman-street-dusk",
@@ -3290,7 +4245,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "Jordan فقط — المكان متعرّف عليه"
+    "constraint": "Jordan فقط — المكان متعرّف عليه",
+    "brightness": 46,
+    "brightness_hsv": 54,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-arab-baghdad-courtyard",
@@ -3303,7 +4261,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "Iraq فقط — المكان متعرّف عليه"
+    "constraint": "Iraq فقط — المكان متعرّف عليه",
+    "brightness": 38,
+    "brightness_hsv": 49,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-arab-casablanca-rooftops",
@@ -3316,7 +4277,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "المغرب فقط — المكان متعرّف عليه"
+    "constraint": "المغرب فقط — المكان متعرّف عليه",
+    "brightness": 47,
+    "brightness_hsv": 58,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-arab-dubai-villas-aerial",
@@ -3329,7 +4293,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "UAE فقط — المكان متعرّف عليه"
+    "constraint": "UAE فقط — المكان متعرّف عليه",
+    "brightness": 40,
+    "brightness_hsv": 43,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-arab-khartoum-mosque",
@@ -3342,7 +4309,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "السودان فقط — المكان متعرّف عليه"
+    "constraint": "السودان فقط — المكان متعرّف عليه",
+    "brightness": 78,
+    "brightness_hsv": 81,
+    "cluster": "75-90"
    },
    {
     "frame": "neutral-arab-muscat-modern-facade",
@@ -3355,7 +4325,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "عُمان فقط — المكان متعرّف عليه"
+    "constraint": "عُمان فقط — المكان متعرّف عليه",
+    "brightness": 53,
+    "brightness_hsv": 57,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-arab-riyadh-skyline",
@@ -3368,7 +4341,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "Saudi Arabia فقط — المكان متعرّف عليه"
+    "constraint": "Saudi Arabia فقط — المكان متعرّف عليه",
+    "brightness": 55,
+    "brightness_hsv": 61,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-arab-tunis-market-alley",
@@ -3381,7 +4357,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "تونس فقط — المكان متعرّف عليه"
+    "constraint": "تونس فقط — المكان متعرّف عليه",
+    "brightness": 46,
+    "brightness_hsv": 51,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-arab-mashrabiya-lattice",
@@ -3398,7 +4377,10 @@
     "source_cdn": "https://images.pexels.com/photos/35036525/pexels-photo-35036525/free-photo-of-intricate-moroccan-wooden-geometric-pattern.jpeg",
     "constraint": null,
     "section": "عربي",
-    "added": "2026-12-29"
+    "added": "2026-12-29",
+    "brightness": 44,
+    "brightness_hsv": 54,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-stone-city-wall",
@@ -3416,7 +4398,10 @@
     "constraint": null,
     "section": "عام (مش عربي)",
     "added": "2026-12-29",
-    "note": "حجر وشرافات بشكل بيزنطي — محايد لكن مش معمار عربي"
+    "note": "حجر وشرافات بشكل بيزنطي — محايد لكن مش معمار عربي",
+    "brightness": 50,
+    "brightness_hsv": 52,
+    "cluster": "45-60"
    }
   ],
   "فن": [
@@ -3431,7 +4416,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "مصر — مكتبة الإسكندرية فقط — المكان متعرّف عليه"
+    "constraint": "مصر — مكتبة الإسكندرية فقط — المكان متعرّف عليه",
+    "brightness": 38,
+    "brightness_hsv": 45,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-art-cinema-seats",
@@ -3444,7 +4432,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 16,
+    "brightness_hsv": 39,
+    "cluster": "15-30"
    },
    {
     "frame": "neutral-art-curtain-1200x675",
@@ -3457,7 +4448,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 12,
+    "brightness_hsv": 35,
+    "cluster": "0-15"
    },
    {
     "frame": "neutral-art-gallery-1200x675",
@@ -3470,7 +4464,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 37,
+    "brightness_hsv": 51,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-art-gallery-frames",
@@ -3483,7 +4480,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 80,
+    "brightness_hsv": 82,
+    "cluster": "75-90"
    },
    {
     "frame": "neutral-art-gallery-ornate",
@@ -3496,7 +4496,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 40,
+    "brightness_hsv": 47,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-art-guitar",
@@ -3509,7 +4512,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 61,
+    "brightness_hsv": 68,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-art-instruments-1200x675",
@@ -3522,7 +4528,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 5,
+    "brightness_hsv": 12,
+    "cluster": "0-15"
    },
    {
     "frame": "neutral-art-materials",
@@ -3535,7 +4544,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 61,
+    "brightness_hsv": 67,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-art-museum-1200x675",
@@ -3548,7 +4560,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 47,
+    "brightness_hsv": 54,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-art-palette",
@@ -3561,7 +4576,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 34,
+    "brightness_hsv": 39,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-art-paper-pencil-1200x675",
@@ -3574,7 +4592,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 67,
+    "brightness_hsv": 78,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-art-sculpture-1200x675",
@@ -3587,7 +4608,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 46,
+    "brightness_hsv": 58,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-art-stage-1200x675",
@@ -3600,7 +4624,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 27,
+    "brightness_hsv": 33,
+    "cluster": "15-30"
    },
    {
     "frame": "neutral-art-stage-curtain",
@@ -3613,7 +4640,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 11,
+    "brightness_hsv": 27,
+    "cluster": "0-15"
    },
    {
     "frame": "neutral-art-theater-hall",
@@ -3626,7 +4656,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 18,
+    "brightness_hsv": 21,
+    "cluster": "15-30"
    },
    {
     "frame": "neutral-art-white-room",
@@ -3639,7 +4672,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 82,
+    "brightness_hsv": 83,
+    "cluster": "75-90"
    }
   ],
   "مصر": [
@@ -3654,7 +4690,10 @@
     "licence": "Unsplash License",
     "author": null,
     "source_file": "https://unsplash.com/photos/massive-ancient-statues-carved-into-a-rock-face-DqDSIMNLZVU",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 60,
+    "brightness_hsv": 70,
+    "cluster": "60-75"
    },
    {
     "frame": "alexandria-corniche",
@@ -3667,7 +4706,10 @@
     "licence": "Unsplash License",
     "author": null,
     "source_file": "https://unsplash.com/photos/people-walking-on-beach-shore-near-high-rise-buildings-during-daytime-E-HL4AicfIk",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 52,
+    "brightness_hsv": 59,
+    "cluster": "45-60"
    },
    {
     "frame": "alexandria-harbour",
@@ -3680,7 +4722,10 @@
     "licence": "Unsplash License",
     "author": null,
     "source_file": "https://unsplash.com/photos/white-and-blue-boats-on-sea-near-city-buildings-under-blue-sky-during-daytime-zpmvpEXM_Qc",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 54,
+    "brightness_hsv": 67,
+    "cluster": "45-60"
    },
    {
     "frame": "ambulance-egypt",
@@ -3693,7 +4738,10 @@
     "licence": "CC BY 4.0",
     "author": "Dickelbers",
     "source_file": "https://commons.wikimedia.org/wiki/File:Ambulance_in_Egypt_01.jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 47,
+    "brightness_hsv": 55,
+    "cluster": "45-60"
    },
    {
     "frame": "assiut-barrage",
@@ -3706,7 +4754,10 @@
     "licence": "CC BY-SA 4.0",
     "author": "Tour Mana Ali",
     "source_file": "https://commons.wikimedia.org/wiki/File:%D8%AE%D8%B2%D8%A7%D9%86_%D8%A3%D8%B3%D9%8A%D9%88%D8%B7_-_%D9%85%D8%B5%D8%B1_-_Assiut_Dam_-_Egypt.jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 41,
+    "brightness_hsv": 50,
+    "cluster": "30-45"
    },
    {
     "frame": "aswan-philae",
@@ -3719,7 +4770,10 @@
     "licence": "CC0",
     "author": "Warren LeMay from Cullowhee, NC, United States",
     "source_file": "File:Philae Temple Complex, Agilkia Island, Aswan, AG, EGY (48027052466).jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 60,
+    "brightness_hsv": 67,
+    "cluster": "60-75"
    },
    {
     "frame": "aswan-station",
@@ -3732,7 +4786,10 @@
     "licence": "CC BY-SA 4.0",
     "author": "Petar Milošević",
     "source_file": "https://commons.wikimedia.org/wiki/File:Aswan_Railway_station_(Egypt).jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 49,
+    "brightness_hsv": 63,
+    "cluster": "45-60"
    },
    {
     "frame": "baladi-bread",
@@ -3745,7 +4802,10 @@
     "licence": "Public domain",
     "author": "Cairocamels B. Simpson",
     "source_file": "https://commons.wikimedia.org/wiki/File:Baladi_bread.JPG",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 49,
+    "brightness_hsv": 57,
+    "cluster": "45-60"
    },
    {
     "frame": "banha-nile",
@@ -3758,7 +4818,10 @@
     "licence": "CC BY-SA 4.0",
     "author": "Farah Moustafa Sami",
     "source_file": "https://commons.wikimedia.org/wiki/File%3ANile_river%2C_Banha.jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 61,
+    "brightness_hsv": 64,
+    "cluster": "60-75"
    },
    {
     "frame": "beni-suef",
@@ -3771,7 +4834,10 @@
     "licence": "CC BY-SA 3.0",
     "author": "Ahmed Sayed Abdel-Moneim",
     "source_file": "https://commons.wikimedia.org/wiki/File:Beni-Suef_University_main_bldg.jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 59,
+    "brightness_hsv": 65,
+    "cluster": "45-60"
    },
    {
     "frame": "cairo-khan-khalili",
@@ -3784,7 +4850,10 @@
     "licence": "Unsplash License",
     "author": null,
     "source_file": "https://unsplash.com/photos/a-narrow-alley-way-with-a-lot-of-items-on-display-MB2eoqiNKiw",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 36,
+    "brightness_hsv": 48,
+    "cluster": "30-45"
    },
    {
     "frame": "cairo-pyramids-haze",
@@ -3797,7 +4866,10 @@
     "licence": "Unsplash License",
     "author": null,
     "source_file": "https://unsplash.com/photos/pyramids-visible-over-a-hazy-cityscape-with-modern-buildings-ibVv-7G9RFs",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 46,
+    "brightness_hsv": 49,
+    "cluster": "45-60"
    },
    {
     "frame": "cairo-sultan-hassan",
@@ -3810,7 +4882,10 @@
     "licence": "Unsplash License",
     "author": null,
     "source_file": "https://unsplash.com/photos/mosque-of-rifai-and-sultan-hassan-cairo-pwMbtwA9LRc",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 56,
+    "brightness_hsv": 61,
+    "cluster": "45-60"
    },
    {
     "frame": "dahshur-bent-pyramid",
@@ -3823,7 +4898,10 @@
     "licence": "Unsplash License",
     "author": null,
     "source_file": "https://unsplash.com/photos/a-large-pyramid-in-the-middle-of-a-desert-qr_RrNW_aMk",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 56,
+    "brightness_hsv": 70,
+    "cluster": "45-60"
    },
    {
     "frame": "damanhour-city",
@@ -3836,7 +4914,10 @@
     "licence": "CC BY-SA 3.0",
     "author": "Mohammed Moussa",
     "source_file": "https://commons.wikimedia.org/wiki/File%3ADamanhour.jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 53,
+    "brightness_hsv": 66,
+    "cluster": "45-60"
    },
    {
     "frame": "damietta-nile",
@@ -3849,7 +4930,10 @@
     "licence": "CC BY-SA 4.0",
     "author": "Tarekheikal",
     "source_file": "https://commons.wikimedia.org/wiki/File%3ADamietta_City_and_the_Nile.jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 59,
+    "brightness_hsv": 65,
+    "cluster": "45-60"
    },
    {
     "frame": "damietta-river",
@@ -3862,7 +4946,10 @@
     "licence": "CC BY-SA 3.0",
     "author": "Mohamed Eissa",
     "source_file": "https://commons.wikimedia.org/wiki/File%3ARiver_Nile_Damietta_Section.jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 60,
+    "brightness_hsv": 62,
+    "cluster": "60-75"
    },
    {
     "frame": "dendera-temple",
@@ -3875,7 +4962,10 @@
     "licence": "Unsplash License",
     "author": null,
     "source_file": "https://unsplash.com/photos/a-group-of-stone-pillars-in-front-of-a-mountain-1JTlBnKEEXY",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 47,
+    "brightness_hsv": 56,
+    "cluster": "45-60"
    },
    {
     "frame": "edfu-temple",
@@ -3888,7 +4978,10 @@
     "licence": "Unsplash License",
     "author": null,
     "source_file": "https://unsplash.com/photos/brown-building-Hx5dPjnED14",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 57,
+    "brightness_hsv": 69,
+    "cluster": "45-60"
    },
    {
     "frame": "egypt-pound-note",
@@ -3901,7 +4994,10 @@
     "licence": "CC BY-SA 4.0",
     "author": "AmrAmin",
     "source_file": "https://commons.wikimedia.org/wiki/File:Egypt_pound_banknote_1.jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 71,
+    "brightness_hsv": 75,
+    "cluster": "60-75"
    },
    {
     "frame": "factory-machine",
@@ -3914,7 +5010,10 @@
     "licence": "Pexels License",
     "author": "Ahmed Salama",
     "source_file": "https://www.pexels.com/photo/37720316/",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 18,
+    "brightness_hsv": 25,
+    "cluster": "15-30"
    },
    {
     "frame": "fayoum-lake",
@@ -3927,7 +5026,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/38498244/",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 56,
+    "brightness_hsv": 63,
+    "cluster": "45-60"
    },
    {
     "frame": "felucca-nile",
@@ -3940,7 +5042,10 @@
     "licence": "CC BY-SA 4.0",
     "author": "Myousry6666",
     "source_file": "https://commons.wikimedia.org/wiki/File:FELUCCA_NILE_TRIP_(2).jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 73,
+    "brightness_hsv": 75,
+    "cluster": "60-75"
    },
    {
     "frame": "giza-pyramids-air",
@@ -3953,7 +5058,10 @@
     "licence": "Public domain",
     "author": "U.S. Department of State from United States",
     "source_file": "File:The Great Pyramid of Giza as Seen From Secretary Kerry's Plane as He Travels From Vienna to Cairo (26824771360).jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 77,
+    "brightness_hsv": 82,
+    "cluster": "75-90"
    },
    {
     "frame": "hospital-egypt",
@@ -3966,7 +5074,10 @@
     "licence": "CC BY-SA 3.0",
     "author": "Ashashyou",
     "source_file": "https://commons.wikimedia.org/wiki/File:Ain_Shams_internal_medicine_hospital_3.jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 52,
+    "brightness_hsv": 57,
+    "cluster": "45-60"
    },
    {
     "frame": "hospital-egypt-2",
@@ -3979,7 +5090,10 @@
     "licence": "CC BY-SA 3.0",
     "author": "Ashashyou",
     "source_file": "https://commons.wikimedia.org/wiki/File:ASUH3.jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 59,
+    "brightness_hsv": 65,
+    "cluster": "45-60"
    },
    {
     "frame": "hurghada-marina",
@@ -3992,7 +5106,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/36064004/",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 56,
+    "brightness_hsv": 70,
+    "cluster": "45-60"
    },
    {
     "frame": "ismailia-city",
@@ -4005,7 +5122,10 @@
     "licence": "Public domain",
     "author": "Daniel Csörföly",
     "source_file": "https://commons.wikimedia.org/wiki/File%3AIsmailiaEgypt_byDanielCsorfoly.JPG",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 62,
+    "brightness_hsv": 67,
+    "cluster": "60-75"
    },
    {
     "frame": "kafrelsheikh-nile",
@@ -4018,7 +5138,10 @@
     "licence": "CC0",
     "author": "TheGiftun",
     "source_file": "https://commons.wikimedia.org/wiki/File%3AQanater_Edfina_Park%2C_Metoubes%2C_Kafr_el_Sheikh%2C_Egypt.png",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 60,
+    "brightness_hsv": 67,
+    "cluster": "60-75"
    },
    {
     "frame": "luxor-temple-gate",
@@ -4031,7 +5154,10 @@
     "licence": "Unsplash License",
     "author": null,
     "source_file": "https://unsplash.com/photos/palm-tree-stands-before-ancient-egyptian-temple-entrance-6mJk9uV_fHI",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 49,
+    "brightness_hsv": 58,
+    "cluster": "45-60"
    },
    {
     "frame": "marsa-alam",
@@ -4044,7 +5170,10 @@
     "licence": "Public domain",
     "author": "Daniel Csörföly",
     "source_file": "https://commons.wikimedia.org/wiki/File:Marsa_Alam,_Egypt_2007feb08_byDanielCsorfoly.JPG",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 58,
+    "brightness_hsv": 65,
+    "cluster": "45-60"
    },
    {
     "frame": "matruh-city",
@@ -4057,7 +5186,10 @@
     "licence": "Public domain",
     "author": "Kevin Gabbert",
     "source_file": "https://commons.wikimedia.org/wiki/File%3AMarsa_Matrouh_Egypt.JPG",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 52,
+    "brightness_hsv": 56,
+    "cluster": "45-60"
    },
    {
     "frame": "metro-cairo",
@@ -4070,7 +5202,10 @@
     "licence": "Pexels License",
     "author": "Mohamed Antr",
     "source_file": "https://www.pexels.com/photo/10248753/",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 23,
+    "brightness_hsv": 29,
+    "cluster": "15-30"
    },
    {
     "frame": "microbus-alexandria",
@@ -4083,7 +5218,10 @@
     "licence": "CC BY-SA 4.0",
     "author": "Aimty17",
     "source_file": "https://commons.wikimedia.org/wiki/File:Microbus_of_Alexandria.jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 35,
+    "brightness_hsv": 38,
+    "cluster": "30-45"
    },
    {
     "frame": "minya",
@@ -4096,7 +5234,10 @@
     "licence": "CC0",
     "author": null,
     "source_file": "https://commons.wikimedia.org/wiki/File:Ashmunein,_Excavation_area,_Minya,_photo_3_of_4_-_Archivio_fotografico_Museo_Egizio,_Turin_-_CEFB,_Como_F_092.jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 70,
+    "brightness_hsv": 71,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-egypt-alexandria-street-cars",
@@ -4109,7 +5250,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "Egypt فقط — المكان متعرّف عليه"
+    "constraint": "Egypt فقط — المكان متعرّف عليه",
+    "brightness": 55,
+    "brightness_hsv": 60,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-egypt-cairo-nile-panorama",
@@ -4122,7 +5266,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "Egypt فقط — المكان متعرّف عليه"
+    "constraint": "Egypt فقط — المكان متعرّف عليه",
+    "brightness": 56,
+    "brightness_hsv": 60,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-egypt-date-cluster",
@@ -4135,7 +5282,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "مصر فقط — المكان متعرّف عليه"
+    "constraint": "مصر فقط — المكان متعرّف عليه",
+    "brightness": 24,
+    "brightness_hsv": 31,
+    "cluster": "15-30"
    },
    {
     "frame": "neutral-egypt-date-palms-sky",
@@ -4148,7 +5298,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "مصر فقط — المكان متعرّف عليه"
+    "constraint": "مصر فقط — المكان متعرّف عليه",
+    "brightness": 39,
+    "brightness_hsv": 49,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-egypt-dense-apartments",
@@ -4161,7 +5314,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "مصر فقط — المكان متعرّف عليه"
+    "constraint": "مصر فقط — المكان متعرّف عليه",
+    "brightness": 24,
+    "brightness_hsv": 25,
+    "cluster": "15-30"
    },
    {
     "frame": "neutral-egypt-dense-blocks-street",
@@ -4174,7 +5330,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "مصر فقط — المكان متعرّف عليه"
+    "constraint": "مصر فقط — المكان متعرّف عليه",
+    "brightness": 38,
+    "brightness_hsv": 45,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-egypt-desert-dunes",
@@ -4187,7 +5346,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "مصر فقط — المكان متعرّف عليه"
+    "constraint": "مصر فقط — المكان متعرّف عليه",
+    "brightness": 79,
+    "brightness_hsv": 87,
+    "cluster": "75-90"
    },
    {
     "frame": "neutral-egypt-dunes-camel-horizon",
@@ -4200,7 +5362,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "مصر فقط — المكان متعرّف عليه"
+    "constraint": "مصر فقط — المكان متعرّف عليه",
+    "brightness": 44,
+    "brightness_hsv": 59,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-egypt-elevated-highway",
@@ -4213,7 +5378,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "مصر فقط — المكان متعرّف عليه"
+    "constraint": "مصر فقط — المكان متعرّف عليه",
+    "brightness": 54,
+    "brightness_hsv": 61,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-egypt-historic-facade-palm",
@@ -4226,7 +5394,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "مصر فقط — المكان متعرّف عليه"
+    "constraint": "مصر فقط — المكان متعرّف عليه",
+    "brightness": 37,
+    "brightness_hsv": 43,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-egypt-institutional-facade",
@@ -4239,7 +5410,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "مصر فقط — المكان متعرّف عليه"
+    "constraint": "مصر فقط — المكان متعرّف عليه",
+    "brightness": 48,
+    "brightness_hsv": 55,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-egypt-irrigation-canal-farmland",
@@ -4252,7 +5426,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "مصر فقط — المكان متعرّف عليه"
+    "constraint": "مصر فقط — المكان متعرّف عليه",
+    "brightness": 56,
+    "brightness_hsv": 62,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-egypt-narrow-alley",
@@ -4265,7 +5442,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "مصر فقط — المكان متعرّف عليه"
+    "constraint": "مصر فقط — المكان متعرّف عليه",
+    "brightness": 24,
+    "brightness_hsv": 26,
+    "cluster": "15-30"
    },
    {
     "frame": "neutral-egypt-nile-felucca-sunset",
@@ -4278,7 +5458,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "مصر فقط — المكان متعرّف عليه"
+    "constraint": "مصر فقط — المكان متعرّف عليه",
+    "brightness": 29,
+    "brightness_hsv": 42,
+    "cluster": "15-30"
    },
    {
     "frame": "neutral-egypt-nile-village-boats",
@@ -4291,7 +5474,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "مصر فقط — المكان متعرّف عليه"
+    "constraint": "مصر فقط — المكان متعرّف عليه",
+    "brightness": 54,
+    "brightness_hsv": 56,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-egypt-palm-canopy",
@@ -4304,7 +5490,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "مصر فقط — المكان متعرّف عليه"
+    "constraint": "مصر فقط — المكان متعرّف عليه",
+    "brightness": 45,
+    "brightness_hsv": 49,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-egypt-palm-plantation",
@@ -4317,7 +5506,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "مصر فقط — المكان متعرّف عليه"
+    "constraint": "مصر فقط — المكان متعرّف عليه",
+    "brightness": 62,
+    "brightness_hsv": 64,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-egypt-palm-rows",
@@ -4330,7 +5522,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "مصر فقط — المكان متعرّف عليه"
+    "constraint": "مصر فقط — المكان متعرّف عليه",
+    "brightness": 33,
+    "brightness_hsv": 38,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-egypt-rail-metro-city",
@@ -4343,7 +5538,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "مصر فقط — المكان متعرّف عليه"
+    "constraint": "مصر فقط — المكان متعرّف عليه",
+    "brightness": 44,
+    "brightness_hsv": 51,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-egypt-rippled-sand",
@@ -4356,7 +5554,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "مصر فقط — المكان متعرّف عليه"
+    "constraint": "مصر فقط — المكان متعرّف عليه",
+    "brightness": 38,
+    "brightness_hsv": 47,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-egypt-sahara-dunes",
@@ -4369,7 +5570,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "مصر فقط — المكان متعرّف عليه"
+    "constraint": "مصر فقط — المكان متعرّف عليه",
+    "brightness": 63,
+    "brightness_hsv": 75,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-egypt-sand-ridge",
@@ -4382,7 +5586,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "مصر فقط — المكان متعرّف عليه"
+    "constraint": "مصر فقط — المكان متعرّف عليه",
+    "brightness": 61,
+    "brightness_hsv": 66,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-egypt-silos",
@@ -4395,7 +5602,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "مصر فقط — المكان متعرّف عليه"
+    "constraint": "مصر فقط — المكان متعرّف عليه",
+    "brightness": 74,
+    "brightness_hsv": 76,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-egypt-silos-palm-dusk",
@@ -4408,7 +5618,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "مصر فقط — المكان متعرّف عليه"
+    "constraint": "مصر فقط — المكان متعرّف عليه",
+    "brightness": 21,
+    "brightness_hsv": 24,
+    "cluster": "15-30"
    },
    {
     "frame": "neutral-egypt-suez-tugs",
@@ -4421,7 +5634,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": null,
-    "constraint": "مصر فقط — المكان متعرّف عليه"
+    "constraint": "مصر فقط — المكان متعرّف عليه",
+    "brightness": 61,
+    "brightness_hsv": 79,
+    "cluster": "60-75"
    },
    {
     "frame": "parliament-of-egypt",
@@ -4434,7 +5650,10 @@
     "licence": "CC BY 4.0",
     "author": "Abdelrhman 1990",
     "source_file": "https://commons.wikimedia.org/wiki/File:The_Egyptian_Parliament_building.jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 69,
+    "brightness_hsv": 80,
+    "cluster": "60-75"
    },
    {
     "frame": "police-car-egypt",
@@ -4447,7 +5666,10 @@
     "licence": "CC BY 4.0",
     "author": "Dickelbers",
     "source_file": "https://commons.wikimedia.org/wiki/File%3AEgypt_police_car_01.jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 39,
+    "brightness_hsv": 44,
+    "cluster": "30-45"
    },
    {
     "frame": "police-car-egypt-2",
@@ -4460,7 +5682,10 @@
     "licence": "CC BY 4.0",
     "author": "Dickelbers",
     "source_file": "https://commons.wikimedia.org/wiki/File%3AEgypt_police_car_07.jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 61,
+    "brightness_hsv": 64,
+    "cluster": "60-75"
    },
    {
     "frame": "port-said-sea",
@@ -4473,7 +5698,10 @@
     "licence": "CC BY 4.0",
     "author": "Vyacheslav Argenberg",
     "source_file": "https://commons.wikimedia.org/wiki/File%3APort_Said%2C_Egypt%2C_Mediterranean_Sea.jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 51,
+    "brightness_hsv": 57,
+    "cluster": "45-60"
    },
    {
     "frame": "port-said-street",
@@ -4486,7 +5714,10 @@
     "licence": "CC BY 4.0",
     "author": "Vya",
     "source_file": "https://commons.wikimedia.org/wiki/File%3APort_Said%2C_Egypt%2C_Street.jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 38,
+    "brightness_hsv": 41,
+    "cluster": "30-45"
    },
    {
     "frame": "qalyubia",
@@ -4499,7 +5730,10 @@
     "licence": "CC BY-SA 4.0",
     "author": "Ahmdoor1",
     "source_file": "https://commons.wikimedia.org/wiki/File:Banha_city_in_Qalyubia_in_the_middle_of_the_rain.jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 39,
+    "brightness_hsv": 43,
+    "cluster": "30-45"
    },
    {
     "frame": "qalyubia-2",
@@ -4512,7 +5746,10 @@
     "licence": "CC BY 4.0",
     "author": "Michael Botros",
     "source_file": "https://commons.wikimedia.org/wiki/File:Banha-Egypt.jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 48,
+    "brightness_hsv": 57,
+    "cluster": "45-60"
    },
    {
     "frame": "qena",
@@ -4525,7 +5762,10 @@
     "licence": "CC0",
     "author": "سها القاضي",
     "source_file": "https://commons.wikimedia.org/wiki/File:Qena_3269.jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 53,
+    "brightness_hsv": 57,
+    "cluster": "45-60"
    },
    {
     "frame": "saqqara-step-pyramid",
@@ -4538,7 +5778,10 @@
     "licence": "Unsplash License",
     "author": null,
     "source_file": "https://unsplash.com/photos/a-very-tall-pyramid-sitting-in-the-middle-of-a-desert-UcnaHnDVGxA",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 49,
+    "brightness_hsv": 63,
+    "cluster": "45-60"
    },
    {
     "frame": "sharm-el-maya",
@@ -4551,7 +5794,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/18886592/",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 58,
+    "brightness_hsv": 63,
+    "cluster": "45-60"
    },
    {
     "frame": "siwa-oasis",
@@ -4564,7 +5810,10 @@
     "licence": "Unsplash License",
     "author": null,
     "source_file": "https://unsplash.com/photos/aerial-photography-of-town-in-the-middle-of-the-desert-HfLYdUePGyc",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 66,
+    "brightness_hsv": 75,
+    "cluster": "60-75"
    },
    {
     "frame": "sohag-corniche",
@@ -4577,7 +5826,10 @@
     "licence": "CC BY-SA 3.0",
     "author": "Roland Unger",
     "source_file": "https://commons.wikimedia.org/wiki/File%3ASohagMidanCorniche.jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 56,
+    "brightness_hsv": 65,
+    "cluster": "45-60"
    },
    {
     "frame": "station-egypt",
@@ -4590,7 +5842,10 @@
     "licence": "CC BY-SA 4.0",
     "author": "Marwa elchazly",
     "source_file": "https://commons.wikimedia.org/wiki/File:Egyptian_Railways.jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 46,
+    "brightness_hsv": 51,
+    "cluster": "45-60"
    },
    {
     "frame": "street-market-egypt",
@@ -4603,7 +5858,10 @@
     "licence": "CC BY-SA 4.0",
     "author": "Wael.kenawey",
     "source_file": "https://commons.wikimedia.org/wiki/File:Street-veggie-market-1.jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 44,
+    "brightness_hsv": 48,
+    "cluster": "30-45"
    },
    {
     "frame": "suez-canal-sat",
@@ -4616,7 +5874,10 @@
     "licence": "Public domain",
     "author": "NASA JSC ISS image library",
     "source_file": "File:Ever Given in Suez Canal viewed from ISS.jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 49,
+    "brightness_hsv": 58,
+    "cluster": "45-60"
    },
    {
     "frame": "suez-canal-ships",
@@ -4629,7 +5890,10 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/16574945/",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 64,
+    "brightness_hsv": 73,
+    "cluster": "60-75"
    },
    {
     "frame": "suez-city",
@@ -4642,7 +5906,10 @@
     "licence": "CC BY-SA 3.0",
     "author": "Jerrye & Roy Klotz, MD",
     "source_file": "https://commons.wikimedia.org/wiki/File%3ACITY_OF_SUEZ%2C_EGYPT.jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 61,
+    "brightness_hsv": 68,
+    "cluster": "60-75"
    },
    {
     "frame": "suez-waterfront",
@@ -4655,7 +5922,10 @@
     "licence": "CC BY-SA 4.0",
     "author": "Islam Rihan",
     "source_file": "https://commons.wikimedia.org/wiki/File%3ASuez_Canal_Entrance_3.jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 56,
+    "brightness_hsv": 60,
+    "cluster": "45-60"
    },
    {
     "frame": "tanta-city",
@@ -4668,7 +5938,10 @@
     "licence": "CC BY-SA 4.0",
     "author": "Faris knight",
     "source_file": "https://commons.wikimedia.org/wiki/File%3ATanta-1.jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 55,
+    "brightness_hsv": 59,
+    "cluster": "45-60"
    },
    {
     "frame": "tuna-el-gebel",
@@ -4681,7 +5954,10 @@
     "licence": "CC BY-SA 3.0",
     "author": "Roland Unger",
     "source_file": "https://commons.wikimedia.org/wiki/File%3ATunaGebelIsidora.jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 63,
+    "brightness_hsv": 86,
+    "cluster": "60-75"
    },
    {
     "frame": "western-desert-egypt",
@@ -4694,7 +5970,10 @@
     "licence": "CC BY 4.0",
     "author": "Vyacheslav Argenberg",
     "source_file": "https://commons.wikimedia.org/wiki/File:Siwa_Oasis,_Western_Desert,_Egypt.jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 67,
+    "brightness_hsv": 73,
+    "cluster": "60-75"
    },
    {
     "frame": "zagazig-city",
@@ -4707,7 +5986,10 @@
     "licence": "Public domain",
     "author": "The original uploader was Miklog at English Wikipedia.",
     "source_file": "https://commons.wikimedia.org/wiki/File%3AEgypt_Zagazig_Aug-2007.jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 49,
+    "brightness_hsv": 52,
+    "cluster": "45-60"
    },
    {
     "frame": "zamalek-sc",
@@ -4720,7 +6002,10 @@
     "licence": "Public domain",
     "author": "Hassan Hamdy wahidy",
     "source_file": "https://commons.wikimedia.org/wiki/File:Zamalek_SC_fans_Tifo_against_CR_Belouizdad,_Cairo_Stadium,_Confederation_Cup_03.jpg",
-    "constraint": "مصر فقط"
+    "constraint": "مصر فقط",
+    "brightness": 48,
+    "brightness_hsv": 52,
+    "cluster": "45-60"
    }
   ],
   "حوادث": [
@@ -4739,7 +6024,10 @@
     "source_cdn": "https://images.pexels.com/photos/14534214/pexels-photo-14534214.jpeg",
     "constraint": null,
     "section": "حوادث",
-    "added": "2026-12-29"
+    "added": "2026-12-29",
+    "brightness": 49,
+    "brightness_hsv": 56,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-accidents-garage-empty",
@@ -4756,7 +6044,10 @@
     "source_cdn": "https://images.pexels.com/photos/1756957/pexels-photo-1756957.jpeg",
     "constraint": null,
     "section": "حوادث",
-    "added": "2026-12-29"
+    "added": "2026-12-29",
+    "brightness": 15,
+    "brightness_hsv": 15,
+    "cluster": "15-30"
    },
    {
     "frame": "neutral-accidents-highway-night",
@@ -4773,7 +6064,10 @@
     "source_cdn": "https://images.pexels.com/photos/30037341/pexels-photo-30037341/free-photo-of-empty-urban-highway-at-night-illuminated-by-streetlights.jpeg",
     "constraint": null,
     "section": "حوادث",
-    "added": "2026-12-29"
+    "added": "2026-12-29",
+    "brightness": 11,
+    "brightness_hsv": 12,
+    "cluster": "0-15"
    },
    {
     "frame": "neutral-accidents-parking-barriers",
@@ -4790,7 +6084,10 @@
     "source_cdn": "https://images.pexels.com/photos/29140417/pexels-photo-29140417/free-photo-of-yellow-traffic-barriers-on-asphalt-road.jpeg",
     "constraint": null,
     "section": "حوادث",
-    "added": "2026-12-29"
+    "added": "2026-12-29",
+    "brightness": 39,
+    "brightness_hsv": 42,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-accidents-fence-chainlink",
@@ -4807,7 +6104,10 @@
     "source_cdn": "https://images.pexels.com/photos/220620/pexels-photo-220620.jpeg",
     "constraint": null,
     "section": "حوادث",
-    "added": "2026-12-29"
+    "added": "2026-12-29",
+    "brightness": 73,
+    "brightness_hsv": 74,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-accidents-wall-crack",
@@ -4824,7 +6124,10 @@
     "source_cdn": "https://images.pexels.com/photos/10979509/pexels-photo-10979509.jpeg",
     "constraint": null,
     "section": "حوادث",
-    "added": "2026-12-29"
+    "added": "2026-12-29",
+    "brightness": 62,
+    "brightness_hsv": 68,
+    "cluster": "60-75"
    },
    {
     "frame": "neutral-accidents-stairs-empty",
@@ -4841,7 +6144,10 @@
     "source_cdn": "https://images.pexels.com/photos/6345062/pexels-photo-6345062.jpeg",
     "constraint": null,
     "section": "حوادث",
-    "added": "2026-12-29"
+    "added": "2026-12-29",
+    "brightness": 45,
+    "brightness_hsv": 48,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-accidents-traffic-light",
@@ -4858,7 +6164,10 @@
     "source_cdn": "https://images.pexels.com/photos/35192687/pexels-photo-35192687/free-photo-of-nighttime-traffic-signal-in-bratislava.jpeg",
     "constraint": null,
     "section": "حوادث",
-    "added": "2026-12-29"
+    "added": "2026-12-29",
+    "brightness": 7,
+    "brightness_hsv": 10,
+    "cluster": "0-15"
    },
    {
     "frame": "neutral-accidents-road-closed-sign",
@@ -4875,7 +6184,10 @@
     "source_cdn": "https://images.pexels.com/photos/29244130/pexels-photo-29244130/free-photo-of-construction-site-with-warning-signs-and-barriers.jpeg",
     "constraint": null,
     "section": "حوادث",
-    "added": "2026-12-29"
+    "added": "2026-12-29",
+    "brightness": 54,
+    "brightness_hsv": 59,
+    "cluster": "45-60"
    },
    {
     "frame": "neutral-accidents-guardrail-fog",
@@ -4892,7 +6204,10 @@
     "constraint": null,
     "section": "حوادث",
     "added": "2026-12-29",
-    "checked": "فحص بصري كامل + تقريب على الحواف"
+    "checked": "فحص بصري كامل + تقريب على الحواف",
+    "brightness": 80,
+    "brightness_hsv": 83,
+    "cluster": "75-90"
    },
    {
     "frame": "neutral-accidents-landslide-road",
@@ -4909,7 +6224,10 @@
     "constraint": null,
     "section": "حوادث",
     "added": "2026-12-29",
-    "checked": "فحص بصري كامل + تقريب على الحواف"
+    "checked": "فحص بصري كامل + تقريب على الحواف",
+    "brightness": 33,
+    "brightness_hsv": 38,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-accident-road-barriers",
@@ -4923,7 +6241,10 @@
     "licence_url": "https://www.pexels.com/license/",
     "author": "Pexels",
     "source_file": null,
-    "constraint": null
+    "constraint": null,
+    "brightness": 43,
+    "brightness_hsv": 47,
+    "cluster": "30-45"
    },
    {
     "frame": "neutral-accidents-ramp-empty",
@@ -4937,7 +6258,10 @@
     "author": null,
     "source_file": null,
     "constraint": null,
-    "on_site_only": true
+    "on_site_only": true,
+    "brightness": 29,
+    "brightness_hsv": 31,
+    "cluster": "15-30"
    }
   ]
  },
@@ -6198,5 +7522,10 @@
  "retired_count": 142,
  "changelog_v30": "v30: شيل ١٥ فريم مؤسسي (قاعة برلمان/محكمة/كوريدور مستشفى/لوبي/قاعة مؤتمرات) لأنها بتقول موضوع مش في الخبر — بعد ما اتبنت البدايل. ضيف ٩ فريمات محايدة جديدة: ٢ تكنولوجيا (درون) · ٦ أحدث الأخبار (مترو فاضي، طريق ليلي، كاميرا مراقبة ×٢، طريق مرفوع فاضي، طريق صحراوي) · ١ حوادث (حواجز طريق). سياسة فضلت ٤ فريم وبتستعير من أحدث الأخبار عند الحاجة. كل الجديد Pexels License، عرض ١٦٠٠، بلا نص/وش/لوجو/علم/لوحة.",
  "changelog_v31": "v31: تعليم ١٦ فريم fb-* بحقل on_site_only=true (موجودين على الموقع وشغالين، ملفاتهم مش عندي). مفيش أي إضافة أو حذف فريمات في النسخة دي. الـ٢٤ فريم الناقصة على الموقع اتبعتوا للرفع.",
- "changelog_v32": "v32: ضيف ٣ فريمات. سياسة: neutral-politics-desk-papers (أوراق على مكتب — كان على الموقع ومش في الفهرس) · neutral-politics-microphone-hall (جديد، Pexels، ١٦٠٠×٩٠٠، بلا لوجو). حوادث: neutral-accidents-ramp-empty (كان على الموقع ومش في الفهرس). سياسة بقت ٦، حوادث ١٣. مرفوض: ميكروفون استوديو (طولي ١٦٠٠×٢٨٤٥) وكوندنسر (عليه لوجو الماركة)."
+ "changelog_v32": "v32: ضيف ٣ فريمات. سياسة: neutral-politics-desk-papers (أوراق على مكتب — كان على الموقع ومش في الفهرس) · neutral-politics-microphone-hall (جديد، Pexels، ١٦٠٠×٩٠٠، بلا لوجو). حوادث: neutral-accidents-ramp-empty (كان على الموقع ومش في الفهرس). سياسة بقت ٦، حوادث ١٣. مرفوض: ميكروفون استوديو (طولي ١٦٠٠×٢٨٤٥) وكوندنسر (عليه لوجو الماركة).",
+ "rule_brightness": "brightness = متوسط الإنارة (Rec.601) على الكادر كله من ٠ لـ١٠٠. brightness_hsv = متوسط أعلى قناة (HSV V) على نفس المقياس. النطاق المطلوب ٦٥–٨٥. العشب والأسفلت والملاعب الخارجية بتقيس واطي بالمقياس الأول حتى لو الصورة مظبوطة.",
+ "changelog_v33": "v33: كل فريم بقى مسجّل بسطوعه (brightness + brightness_hsv). ضيف ٤ فريمات رياضة نهارية ساطعة: neutral-sport-stadium-bright · neutral-sport-swim-pool-bright · neutral-sport-pitch-ocean · neutral-sport-stadium-day. رياضة بقت ٣٩.",
+ "rule_cluster": "cluster = الشريحة الـ١٥ اللي الفريم واقع فيها بمقياس الإنارة (نفس مقياس الماستر). أي كادرين في نفس الـcluster فرقهم ≤ ١٥ نقطة، فالكت مايخلطش ٤٥ مع ٩٥. brightness_hsv مسجّل للمقارنة بس، ومش هو الحاكم.",
+ "changelog_v34": "v34: كل فريم بقى مسجّل cluster (شريحة ١٥ نقطة على مقياس الإنارة). مفيش فريمات اتضافت أو اتشالت. الهدف بقى تجميع الكوادر المتقاربة مش نطاق مطلق.",
+ "changelog_v35": "v35: ١٠ فريمات جديدة لأحدث الأخبار — ٦ في 45-60 و٤ في 60-75. مواضيع عامة: مدينة/طريق/واجهة/ميناء/رافعات/مصنع/قاعة اجتماعات. بلا نص ولا لوجو ولا وش. أحدث الأخبار بقت ٢٢."
 }
