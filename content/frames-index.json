@@ -1,6 +1,6 @@
 {
- "version": 31,
- "generated": "2026-12-31T07:20+02:00",
+ "version": 32,
+ "generated": "2026-12-31T07:26+02:00",
  "note": "الملف المرجعي الوحيد للفريمات. الموزّع يقرا منه بس. المشالين في frames-retired.json باسبابهم. on_site_only: true = الفريم موجود وشغال على الموقع بس ملفه مش عندي، فمينفعش يتبدّل أو يتعاد رفعه.",
  "rules": [
   "مفيش وش إنسان حقيقي باين",
@@ -1980,6 +1980,34 @@
     "section": "سياسة",
     "added": "2026-12-29",
     "checked": "6 شرايح ١٠٠٪"
+   },
+   {
+    "frame": "neutral-politics-desk-papers",
+    "file": "neutral-politics-desk-papers.jpg",
+    "w": 1600,
+    "h": 1067,
+    "country": null,
+    "place": null,
+    "depicts": "أوراق ومستندات على مكتب خشبي، بلا نص مقروء",
+    "licence": "Pexels License",
+    "author": null,
+    "source_file": null,
+    "constraint": null,
+    "on_site_only": true
+   },
+   {
+    "frame": "neutral-politics-microphone-hall",
+    "file": "neutral-politics-microphone-hall.jpg",
+    "w": 1600,
+    "h": 900,
+    "country": null,
+    "place": null,
+    "depicts": "ميكروفون على ستاند في قاعة اجتماعات، خلفية كراسي مموّهة، بلا لوجو",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "Pexels",
+    "source_file": null,
+    "constraint": null
    }
   ],
   "صحة": [
@@ -4896,6 +4924,20 @@
     "author": "Pexels",
     "source_file": null,
     "constraint": null
+   },
+   {
+    "frame": "neutral-accidents-ramp-empty",
+    "file": "neutral-accidents-ramp-empty.jpg",
+    "w": 1600,
+    "h": 1067,
+    "country": null,
+    "place": null,
+    "depicts": "منحدر/رامب فاضي بخطوط أرضية",
+    "licence": "Pexels License",
+    "author": null,
+    "source_file": null,
+    "constraint": null,
+    "on_site_only": true
    }
   ]
  },
@@ -6155,5 +6197,6 @@
  },
  "retired_count": 142,
  "changelog_v30": "v30: شيل ١٥ فريم مؤسسي (قاعة برلمان/محكمة/كوريدور مستشفى/لوبي/قاعة مؤتمرات) لأنها بتقول موضوع مش في الخبر — بعد ما اتبنت البدايل. ضيف ٩ فريمات محايدة جديدة: ٢ تكنولوجيا (درون) · ٦ أحدث الأخبار (مترو فاضي، طريق ليلي، كاميرا مراقبة ×٢، طريق مرفوع فاضي، طريق صحراوي) · ١ حوادث (حواجز طريق). سياسة فضلت ٤ فريم وبتستعير من أحدث الأخبار عند الحاجة. كل الجديد Pexels License، عرض ١٦٠٠، بلا نص/وش/لوجو/علم/لوحة.",
- "changelog_v31": "v31: تعليم ١٦ فريم fb-* بحقل on_site_only=true (موجودين على الموقع وشغالين، ملفاتهم مش عندي). مفيش أي إضافة أو حذف فريمات في النسخة دي. الـ٢٤ فريم الناقصة على الموقع اتبعتوا للرفع."
+ "changelog_v31": "v31: تعليم ١٦ فريم fb-* بحقل on_site_only=true (موجودين على الموقع وشغالين، ملفاتهم مش عندي). مفيش أي إضافة أو حذف فريمات في النسخة دي. الـ٢٤ فريم الناقصة على الموقع اتبعتوا للرفع.",
+ "changelog_v32": "v32: ضيف ٣ فريمات. سياسة: neutral-politics-desk-papers (أوراق على مكتب — كان على الموقع ومش في الفهرس) · neutral-politics-microphone-hall (جديد، Pexels، ١٦٠٠×٩٠٠، بلا لوجو). حوادث: neutral-accidents-ramp-empty (كان على الموقع ومش في الفهرس). سياسة بقت ٦، حوادث ١٣. مرفوض: ميكروفون استوديو (طولي ١٦٠٠×٢٨٤٥) وكوندنسر (عليه لوجو الماركة)."
 }
