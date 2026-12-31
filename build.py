@@ -1136,6 +1136,8 @@ try:
         _card = _er.compile(r'<article class="f2-card(?:[^"]*)">[\s\S]*?</article>')
         _n = 0
         _names = []
+        _scanned = [0]
+        _left = [0]
         for _p in _eg.glob(_eo.path.join(_root, '**', 'index.html'), recursive=True):
             try:
                 _h = open(_p, encoding='utf-8').read()
@@ -1167,20 +1169,96 @@ try:
                 return _blk.replace(_sm.group(0), _sm.group(0) + _media, 1)
 
             _nh = _card.sub(_fix, _h)
+            _scanned[0] += len(_card.findall(_h))
+            _left[0] += len([_m for _m in _card.finditer(_nh)
+                             if '<img' not in _m.group(0) and 'f2-typo' not in _m.group(0)])
             if _ch[0]:
                 _n += _ch[0]
                 try:
                     open(_p, 'w', encoding='utf-8').write(_nh)
                 except OSError:
                     pass
-        return _n, _names
+        return _n, _names, _scanned[0], _left[0]
 
+    # (main 31/12 09:54) كل مسار بيعدّ لازم يطبع **اللي شافه من المصدر** الأول.
+    # صفر من مصدر فاضي أسوأ رقم في المشروع: بيقول «تمام» وهو مش شايف حاجة — فبقى أحمر.
+    _RED = []
     try:
-        _ec_n, _ec_names = _empty_cards_pass()
-        print('empty cards: %d · empty: %s'
-              % (_ec_n, ', '.join(_ec_names) if _ec_names else 'none'), file=sys.stderr)
+        _ec_n, _ec_names, _ec_scan, _ec_left = _empty_cards_pass()
+        print('empty cards: scanned %d cards · fixed %d · empty %d · first: %s'
+              % (_ec_scan, _ec_n, _ec_left,
+                 ', '.join(_ec_names) if _ec_names else 'none'), file=sys.stderr)
+        if _ec_scan == 0:
+            _RED.append('empty cards scanned 0')
     except Exception as _ec:
         print('empty cards pass failed: %r' % (_ec,), file=sys.stderr)
+        _RED.append('empty cards pass failed')
+
+    try:
+        import glob as _fg, os as _fo, json as _fj
+        _base = _fo.path.dirname(_fo.path.abspath(__file__))
+        _idx = _fj.load(open(_fo.path.join(_base, 'content', 'frames-index.json'), encoding='utf-8'))
+        _ifr = [(k, f) for k, v in (_idx.get('sections') or {}).items() for f in (v or [])]
+        _have = set(_fo.path.basename(x) for x in
+                    _fg.glob(_fo.path.join(_base, 'assets', 'fallback', '*')))
+        _miss = [f.get('file') for _k, f in _ifr if f.get('file') not in _have]
+        print('frames: index %d · on disk %d · missing %d · first: %s'
+              % (len(_ifr), len(_have), len(_miss),
+                 ', '.join(str(x) for x in _miss[:3]) if _miss else 'none'), file=sys.stderr)
+        if not _ifr:
+            _RED.append('frames index 0')
+    except Exception as _fe:
+        print('frames: index unreadable (%r)' % (_fe,), file=sys.stderr)
+        _RED.append('frames index unreadable')
+
+    try:
+        import json as _cj, os as _co
+        _base = _co.path.dirname(_co.path.abspath(__file__))
+        _pc = _cj.load(open(_co.path.join(_base, 'content', 'photo-credits.json'), encoding='utf-8'))
+        _sp = _cj.load(open(_co.path.join(_base, 'content', 'source-photos.json'), encoding='utf-8'))
+        _pc = _pc.get('slugs') if isinstance(_pc, dict) and 'slugs' in _pc else _pc
+        _sp = _sp.get('slugs') if isinstance(_sp, dict) and 'slugs' in _sp else _sp
+        _pc = _pc if isinstance(_pc, dict) else {}
+        _sp = _sp if isinstance(_sp, dict) else {}
+        _ver = sum(1 for k in _sp if str((_pc.get(k) or '')).strip())
+        print('credits: %d entries · verified %d · unverifiable %d'
+              % (len(_sp), _ver, len(_sp) - _ver), file=sys.stderr)
+        if not _sp:
+            _RED.append('credits 0 entries')
+    except Exception as _ce:
+        print('credits: unreadable (%r)' % (_ce,), file=sys.stderr)
+        _RED.append('credits unreadable')
+
+    try:
+        import glob as _sg, os as _so, re as _sr
+        _base = _so.path.dirname(_so.path.abspath(__file__))
+        _n = 0
+        _bad = []
+        for _p in _sg.glob(_so.path.join(_base, 'docs', '**', 'index.html'), recursive=True):
+            try:
+                _h = open(_p, encoding='utf-8').read()
+            except OSError:
+                continue
+            _m = _sr.search(r'http-equiv="refresh" content="0;url=([^"]+)"', _h)
+            if not _m:
+                continue
+            _n += 1
+            _t = _m.group(1).strip()
+            _f = _so.path.join(_base, 'docs', _t.lstrip('/').rstrip('/'), 'index.html')
+            if not (_t.startswith('/') and _so.path.exists(_f)):
+                if len(_bad) < 3:
+                    _bad.append('%s -> %s' % (_so.path.basename(_so.path.dirname(_p)), _t))
+        print('stubs: %d · bad %d · first: %s'
+              % (_n, len(_bad), ', '.join(_bad) if _bad else 'none'), file=sys.stderr)
+        if _n == 0:
+            _RED.append('stubs 0')
+    except Exception as _se:
+        print('stubs: unreadable (%r)' % (_se,), file=sys.stderr)
+        _RED.append('stubs unreadable')
+
+    if _RED:
+        print('counters guard: FAIL - %s' % '; '.join(_RED), file=sys.stderr)
+        raise SystemExit(1)
 
     _NC_SEQ = []
     _NC_FIRST = [True]
