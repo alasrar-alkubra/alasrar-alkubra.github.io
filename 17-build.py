@@ -1472,6 +1472,69 @@ def save_first_seen(written, now):
         return {}
 
 
+
+PUB_TIME = os.path.join(ROOT, 'content/pub-time.json')
+_PUB_TIME_CACHE = None
+PUB_TIME_NEW = {}
+PUB_TIME_LATE = []
+
+
+def load_pub_time():
+    """وقت النشر المعروض لكل سلَغ — يُكتب مرة واحدة ولا يتغيّر بعدها (main 31/12 08:48)."""
+    global _PUB_TIME_CACHE
+    if _PUB_TIME_CACHE is not None:
+        return _PUB_TIME_CACHE
+    try:
+        with open(PUB_TIME, encoding='utf-8') as fh:
+            d = json.load(fh)
+        rows = d.get('slugs') if isinstance(d, dict) else d
+        _PUB_TIME_CACHE = {str(k): v for k, v in (rows or {}).items() if k}
+    except (OSError, ValueError):
+        _PUB_TIME_CACHE = {}
+    return _PUB_TIME_CACHE
+
+
+def pub_time_frozen(slug):
+    v = load_pub_time().get(str(slug or '').strip())
+    if isinstance(v, dict):
+        return str(v.get('t') or '') or None
+    return str(v) if v else None
+
+
+def note_pub_time(slug, shown, source):
+    slug = str(slug or '').strip()
+    if not slug or not shown or slug in PUB_TIME_NEW:
+        return
+    PUB_TIME_NEW[slug] = {'t': str(shown), 'source': str(source or 'build')}
+
+
+def save_pub_time(written, now):
+    """نسجّل وقت العرض لأول مرة لكل صفحة اتكتبت، ونحتفظ بكل قديم كما هو."""
+    try:
+        cur = dict(load_pub_time())
+        stamp = now.isoformat(timespec='seconds')
+        added = 0
+        for slug in (written or ()):
+            slug = str(slug or '').strip()
+            if slug and slug not in cur and slug in PUB_TIME_NEW:
+                cur[slug] = PUB_TIME_NEW[slug]
+                added += 1
+        os.makedirs(os.path.dirname(PUB_TIME), exist_ok=True)
+        with open(PUB_TIME + '.tmp', 'w', encoding='utf-8') as fh:
+            json.dump({'generated_at': stamp, 'count': len(cur), 'slugs': cur},
+                      fh, ensure_ascii=False)
+        os.replace(PUB_TIME + '.tmp', PUB_TIME)
+        print('pub time: %d frozen · %d new · %d late source(s) kept'
+              % (len(cur), added, len(PUB_TIME_LATE)), file=sys.stderr)
+        for _sl, _fz, _sr in PUB_TIME_LATE:
+            print('pub time: late source for %s (kept %s, source said %s)'
+                  % (_sl, _fz, _sr), file=sys.stderr)
+        return cur
+    except Exception as exc:
+        print('pub time save failed: %r' % (exc,), file=sys.stderr)
+        return {}
+
+
 def _redirect_slugs():
     out = set()
     try:
@@ -5566,7 +5629,24 @@ def _pub_mod(it):
             _row_g = str(_k0 or '')
     except Exception:
         _row_g = ''
-    _pub = _src or _row_g or first_seen_cached(it['slug']) or _edition_published(it['slug'])
+    # وقت النشر المعروض بيتجمّد أول مرة (main 31/12 08:48): القيمة اللي العرض اشتغل
+    # بيها أول مرة هي اللي تفضل — لو وقت المصدر اختفى بعدين، العرض مايتأخرش للبناء.
+    _frz = pub_time_frozen(it['slug'])
+    if _frz:
+        if _src and str(_src)[:16] != str(_frz)[:16]:
+            PUB_TIME_LATE.append((it['slug'], _frz, str(_src)))
+        _pub = _frz
+    else:
+        _pub = _src or _row_g or first_seen_cached(it['slug']) or _edition_published(it['slug'])
+        if it.get('dt_from_first_seen'):
+            _psrc = 'first-seen'
+        elif _src:
+            _psrc = 'source'
+        elif _row_g:
+            _psrc = 'edition'
+        else:
+            _psrc = 'build'
+        note_pub_time(it['slug'], _pub, _psrc)
     # updated_at من صف المحرر هو وقت التعديل الموثّق (main 26/12 14:55): يسبق
     # modified.json، وما بيتخترعش وقت لو الحقل غايب.
     # (main 30/12 11:29) ختم الجزء (`updated_at`) ما بقاش مصدر للتاريخ المنشور: بيقول
@@ -6320,6 +6400,7 @@ def main():
             try:
                 it['dt'] = datetime.datetime.fromisoformat(_v.strip())
                 it['time_real'] = True
+                it['dt_from_first_seen'] = True
                 print('no source time, ordered by first_seen: %s' % it.get('slug'), file=sys.stderr)
             except ValueError:
                 pass
@@ -7989,6 +8070,7 @@ def main():
     _pub_keep = save_published_index(WRITTEN, _prev_news)
     save_source_urls()
     save_first_seen(WRITTEN, NOW)
+    save_pub_time(WRITTEN, NOW)
     # لوج المفاتيح الميتة بيتكتب في الآخر: البناء بيمسح docs في النص (rmtree) فكتابته
     # بدري كانت بتضيع (main 20/12 16:35).
     _report_dead_overrides(items, older)
