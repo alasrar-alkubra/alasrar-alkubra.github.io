@@ -144,16 +144,13 @@ QUEUE_REJECT_DAYS = 7
 QUEUE_STUCK_HOURS = 24
 CARDS = os.path.join(ROOT, 'content', 'source-photos.json')
 PHOTO_CREDITS = os.path.join(ROOT, 'content', 'photo-credits.json')
+_PC_MAP = None
 
 
 def _pc_credit(slug):
-    """كريدت مسجّل في photo-credits.json (main 31/12 07:53). الملف ده سجل الديسك
-    الحقيقي للكريدت؛ أولويته على أي قيمة افتراضية، و«صورة تعبيرية» مش كريدت أبدًا."""
+    """كريدت مسجّل في photo-credits.json (main 31/12 07:53). سجل الديسك أولًا،
+    و«صورة تعبيرية» مش كريدت أبدًا."""
     global _PC_MAP
-    try:
-        _PC_MAP
-    except NameError:
-        _PC_MAP = None
     if _PC_MAP is None:
         try:
             _PC_MAP = json.load(open(PHOTO_CREDITS, encoding='utf-8')) or {}
@@ -2246,8 +2243,7 @@ def main():
         if '/assets/news/' in _img:
             _fn = _img.rsplit('/', 1)[-1]
             # main 31/12 07:53: ما نشيلش كارت موجود لمجرد إن الملف مش في assets/news
-            # لحظة التشغيل — ممكن يكون في docs/assets/news (البناء بينسخها)، أو الديسك
-            # بيكتبه دلوقتي. الشيل كان بيضيّع كروت بكريدت صح.
+            # لحظة التشغيل — ممكن يكون في docs/assets/news.
             _here = [os.path.join(NEWS_DIR, _fn),
                      os.path.join(ROOT, 'docs', 'assets', 'news', _fn)]
             if not any(os.path.exists(_q) for _q in _here):
