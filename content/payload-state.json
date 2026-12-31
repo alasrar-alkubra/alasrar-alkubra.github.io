@@ -65,5 +65,10 @@
   "last_error": "waiting for parts of content/source-photos.json: 1 of 2",
   "stale": true,
   "stale_since": "2026-12-31T05:15:03+0000"
+ },
+ "v36-index-p1.json": {
+  "fails": 1,
+  "last_error": "waiting for parts of content/frames-index.json: 1 of 2",
+  "stale": false
  }
 }
