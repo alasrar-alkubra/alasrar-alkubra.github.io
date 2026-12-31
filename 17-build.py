@@ -5932,62 +5932,6 @@ def org_jsonld():
         json.dumps(d, ensure_ascii=False), json.dumps(site, ensure_ascii=False))
 
 
-
-def check_links(sitemap_sample=50):
-    """(main 31/12 12:28) كل لينكات كروت الرئيسية + أول ٥٠ لينك في السايت ماب لازم
-    يكون لها صفحة مكتوبة في نفس الشجرة. الرقم بيتقاس من الشجرة اللي بتتخدم نفسها،
-    مش بطلب HTTP: البناء بيجري قبل النشر، فاللايف بيقيس النشرة اللي فاتت."""
-    links = []
-    home_ok = False
-    try:
-        h = open(os.path.join(DIST, 'index.html'), encoding='utf-8', errors='replace').read()
-        home_ok = True
-        for _c in re.findall(r'<article class="[^"]*"[\s\S]*?</article>', h):
-            links.extend(re.findall(r'href="([^"]+)"', _c))
-    except Exception as _he:
-        print('links: home unreadable (%r)' % (_he,), file=sys.stderr)
-    try:
-        smx = open(os.path.join(DIST, 'sitemap.xml'), encoding='utf-8', errors='replace').read()
-        links.extend(re.findall(r'<loc>([^<]+)</loc>', smx)[:sitemap_sample])
-    except Exception as _se:
-        print('links: sitemap unreadable (%r)' % (_se,), file=sys.stderr)
-    seen = []
-    for _u in links:
-        _p = str(_u or '').strip()
-        if _p.startswith(BASE):
-            _p = _p[len(BASE):]
-        if not _p.startswith('/') or _p.startswith('//'):
-            continue
-        _p = _p.split('#')[0].split('?')[0]
-        if not _p:
-            continue
-        if _p not in seen:
-            seen.append(_p)
-    bad = []
-    for _p in seen:
-        _rel = _p.strip('/')
-        _fp = os.path.join(DIST, _rel, 'index.html') if _rel else os.path.join(DIST, 'index.html')
-        _good = os.path.exists(_fp)
-        if _good:
-            try:
-                if 'http-equiv="refresh"' in open(_fp, encoding='utf-8', errors='replace').read(1600):
-                    _good = False
-            except Exception:
-                _good = False
-        if not _good:
-            bad.append(_p)
-    names = [x.strip('/').split('/')[-1] or x for x in bad[:3]]
-    print('links: checked %d · 404 %d%s' % (len(seen), len(bad),
-          (' · first: ' + ', '.join(names)) if names else ''), file=sys.stderr)
-    if not home_ok or len(seen) == 0:
-        print('LINKS UNMEASURED: الرئيسية أو السايت ماب مش مقروءين — مش هعدّي ده كنجاح', file=sys.stderr)
-        sys.exit(1)
-    if bad:
-        print('LINKS BROKEN: %d لينك في الرئيسية/السايت ماب مالوش صفحة: %s'
-              % (len(bad), ', '.join(x.strip('/').split('/')[-1] for x in bad[:8])), file=sys.stderr)
-        sys.exit(1)
-
-
 def redirect_page(target):
     # (main 31/12 09:06) التحويل نفسه مسار من الجذر، مش رابط كامل: الرابط الكامل
     # بيثبّت الدومين، فالزائر اللي جاي من المرآة بيقفز لـgithub.io، وحارس الريدايركت
@@ -6974,7 +6918,16 @@ def main():
     # ترتيب الواجهة بالأهمية مش بالحداثة وحدها (main 24/12 01:33)
     _front_pool = sorted(_fresh_pool, key=_front_key)
     # الشريط الأول لا يقبل مادة بلا قسم: الخبر الأول في البوابة يحمل دائمًا وسم قسمه
-    #)�ون: وقته مقروء، وجوه آخر ٢٤ ساعة، وأعلى أهمية (main 24/12 03:10).
+    # الخبر الأول لا يكون مادة بلا رابط مصدر حقيقي، ولا فيديو من إنتاجنا
+    # الخبر الأول: الأحدث الذي له مصدر حقيقي. تعدد المصادر ميزة لا شرط،
+    # فلا يُقدَّم خبر قديم على أحدث منه لأنه وحده يحمل مصدرين.
+    lead_ok = [i for i in _front_pool if not i.get('gn_unresolved') and not i.get('own')
+               and (i.get('source_url') or '').strip()] or _front_pool
+    _newest = lead_ok[0]
+    _labeled = [i for i in lead_ok if i['section'] != 'akhbar']
+    # وسم القسم مفضّل في الخبر الأول، لكنه لا يقدّم خبرًا أقدم بأكثر من ربع ساعة:
+    # الحداثة أولًا، والوسم لا يشتري أكثر من ذلك
+    # الهيرو لازم يكون: وقته مقروء، وجوه آخر ٢٤ ساعة، وأعلى أهمية (main 24/12 03:10).
     # الوقت غير المقروء = الخبر مش مؤهل للهيرو: مش «قديم» ومش «حديث» — مش مرشّح.
     _readable = [i for i in lead_ok if _item_age_h(i) is not None]
     _in_window = [i for i in _readable if _item_age_h(i) <= HERO_WINDOW_H]
