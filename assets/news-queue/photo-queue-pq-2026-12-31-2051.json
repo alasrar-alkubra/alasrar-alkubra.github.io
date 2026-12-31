@@ -1,0 +1,25 @@
+{
+ "batch_id": "pq-2026-12-31-2051",
+ "created_at": "2026-12-31T21:12:09+00:00",
+ "filter": "floor 600 + stamp/logo/watermark (unchanged)",
+ "items": [
+  {
+   "n": 1,
+   "slug": "alzmalk-yqrr-awda-bdr-hamd-lreasa-qtaaat-alkra-6d5f",
+   "image_path": "pq-2026-12-31-2051/001.jpg",
+   "w": 600,
+   "h": 338,
+   "source_page": "https://www.elbalad.news/7239154",
+   "candidate_url": "https://media.elbalad.news/2026/12/large/774952629664202612310818121812.jpg",
+   "source_host": "www.elbalad.news",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "407ee434ffd801032843e47387a96fe1f6516d03",
+   "from": "img",
+   "alt": "على طريقته الخاصة.. كهربا يحتفل بالفوز على الزمالك في كأس مصر",
+   "match": "caption",
+   "dup_of": null
+  }
+ ],
+ "sheets": []
+}
