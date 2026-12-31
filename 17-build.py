@@ -5715,7 +5715,7 @@ def note_modified(rows):
 
 def article_jsonld(it):
     url = BASE + '/news/' + it['slug'] + '/'
-    img = ('https://i.ytimg.com/vi/%s/maxresdefault.jpg' % it['video_id']) if it['kind'] == 'video' else BASE + og_card(it)
+    img = (BASE + '/assets/news/yt-%s.jpg' % it['video_id']) if it['kind'] == 'video' else BASE + og_card(it)
     d = {'@context': 'https://schema.org', '@type': 'NewsArticle', 'headline': it['headline'][:110],
          'description': it['standfirst'][:200],
          'inLanguage': 'ar', 'url': url, 'mainEntityOfPage': {'@type': 'WebPage', '@id': url},
@@ -7322,7 +7322,7 @@ def main():
                 except Exception:
                     pass
                 _vh += ('<article class="vcard" style="background:#fff;border:1px solid #e6e6e6;border-radius:10px;overflow:hidden">'
-                        '<a href="%s" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/%s/hqdefault.jpg" alt="%s" width="480" height="360" loading="lazy" style="width:100%%;height:auto;display:block"></a>'
+                        '<a href="%s" target="_blank" rel="noopener"><img src="/assets/news/yt-%s.jpg" alt="%s" width="480" height="360" loading="lazy" style="width:100%%;height:auto;display:block"></a>'
                         '<div style="padding:10px 12px"><h3 style="margin:0 0 6px;font-size:15px;line-height:1.6"><a href="%s" target="_blank" rel="noopener">%s</a></h3>'
                         '<time style="color:#777;font-size:12px">%s</time></div></article>'
                         % (_vu, _v.get('id'), _vt, _vu, _vt, _vdate))
@@ -7799,7 +7799,7 @@ def main():
         if _og_real:
             img, og_w, og_h = _og_real, None, None
         elif it['kind'] == 'video':
-            img, og_w, og_h = ('https://i.ytimg.com/vi/%s/hqdefault.jpg' % it['video_id']), 480, 360
+            img, og_w, og_h = (BASE + '/assets/news/yt-%s.jpg' % it['video_id']), 480, 360
         elif ((it.get('slug') or '') in PHOTO_RIGHTS
               or (it.get('img_library') and it.get('img_licence') and it.get('img_credit_url'))) and it.get('image'):
             # صورة بترخيص مسجّل فقط؛ وإلا بطاقة القسم.
