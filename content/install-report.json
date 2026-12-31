@@ -1,16 +1,41 @@
 {
- "applied": [],
- "failed": [
+ "applied": [
+  {
+   "payload": "links-p1.json",
+   "files": [
+    "17-build.py"
+   ],
+   "already": [],
+   "frames": 0
+  },
+  {
+   "payload": "links-p2.json",
+   "files": [],
+   "already": [
+    "17-build.py"
+   ],
+   "frames": 0
+  },
+  {
+   "payload": "links-p3.json",
+   "files": [
+    "17-build.py"
+   ],
+   "already": [],
+   "frames": 0
+  },
   {
    "payload": "sluglock3-p3.json",
-   "error": "waiting for parts of 17-build.py: 1 of 3",
-   "fails": 2,
-   "stale": false
+   "files": [
+    "17-build.py"
+   ],
+   "already": [],
+   "frames": 0
   }
  ],
+ "failed": [],
  "pruned": [],
  "pending_after": [
-  "sluglock3-p3.json",
   "today4-1-2026-12-21.json",
   "today4r-5-2026-12-21.json"
  ],
