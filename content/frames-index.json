@@ -1,6 +1,6 @@
 {
- "version": 29,
- "generated": "2026-12-31",
+ "version": 30,
+ "generated": "2026-12-31T07:15+02:00",
  "note": "الملف المرجعي الوحيد للفريمات. الموزّع يقرا منه بس. المشالين في frames-retired.json باسبابهم.",
  "rules": [
   "مفيش وش إنسان حقيقي باين",
@@ -11,53 +11,6 @@
  ],
  "sections": {
   "أحدث الأخبار": [
-   {
-    "frame": "neutral-news-court-empty-hall",
-    "file": "neutral-news-court-empty-hall.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": null,
-    "licence": "Pexels License",
-    "author": null,
-    "source_file": null,
-    "constraint": null
-   },
-   {
-    "frame": "neutral-news-corridor-doors",
-    "file": "neutral-news-corridor-doors.jpg",
-    "w": 1600,
-    "h": 896,
-    "country": null,
-    "place": null,
-    "depicts": "Bright, clean office corridor featuring several modern stainless steel elevators. Sto",
-    "licence": "Pexels License",
-    "licence_url": "https://www.pexels.com/license/",
-    "author": "",
-    "source_file": "https://www.pexels.com/photo/38816564/",
-    "source_cdn": "https://images.pexels.com/photos/38816564/pexels-photo-38816564/free-photo-of-modern-office-corridor-with-multiple-elevators.jpeg",
-    "constraint": null,
-    "section": "أحدث الأخبار",
-    "added": "2026-12-29"
-   },
-   {
-    "frame": "neutral-news-waiting-chairs-hall",
-    "file": "neutral-news-waiting-chairs-hall.jpg",
-    "w": 1600,
-    "h": 1045,
-    "country": null,
-    "place": null,
-    "depicts": "Black chairs in a spacious, minimalist waiting area with white tiles and bright light",
-    "licence": "Pexels License",
-    "licence_url": "https://www.pexels.com/license/",
-    "author": "nestor-santos-16617699",
-    "source_file": "https://www.pexels.com/photo/12734857/",
-    "source_cdn": "https://images.pexels.com/photos/12734857/pexels-photo-12734857.jpeg",
-    "constraint": null,
-    "section": "أحدث الأخبار",
-    "added": "2026-12-29"
-   },
    {
     "frame": "neutral-news-road-fog",
     "file": "neutral-news-road-fog.jpg",
@@ -71,23 +24,6 @@
     "author": "codejeff",
     "source_file": "https://www.pexels.com/photo/5272594/",
     "source_cdn": "https://images.pexels.com/photos/5272594/pexels-photo-5272594.jpeg",
-    "constraint": null,
-    "section": "أحدث الأخبار",
-    "added": "2026-12-29"
-   },
-   {
-    "frame": "neutral-news-room-empty",
-    "file": "neutral-news-room-empty.jpg",
-    "w": 1600,
-    "h": 1067,
-    "country": null,
-    "place": null,
-    "depicts": "Spacious minimalist office with tables and chairs arranged creatively. Stock Photo",
-    "licence": "Pexels License",
-    "licence_url": "https://www.pexels.com/license/",
-    "author": "reneterp",
-    "source_file": "https://www.pexels.com/photo/2505119/",
-    "source_cdn": "https://images.pexels.com/photos/2505119/pexels-photo-2505119.jpeg",
     "constraint": null,
     "section": "أحدث الأخبار",
     "added": "2026-12-29"
@@ -122,40 +58,6 @@
     "author": "",
     "source_file": "https://www.pexels.com/photo/19562958/",
     "source_cdn": "https://images.pexels.com/photos/19562958/pexels-photo-19562958/free-photo-of-white-building-wall.jpeg",
-    "constraint": null,
-    "section": "أحدث الأخبار",
-    "added": "2026-12-29"
-   },
-   {
-    "frame": "neutral-news-lobby-columns",
-    "file": "neutral-news-lobby-columns.jpg",
-    "w": 1600,
-    "h": 970,
-    "country": null,
-    "place": null,
-    "depicts": "Contemporary lobby entrance with glass and columns in Buenos Aires, Argentina. Stock ",
-    "licence": "Pexels License",
-    "licence_url": "https://www.pexels.com/license/",
-    "author": "PENDING",
-    "source_file": "https://www.pexels.com/photo/17079096/",
-    "source_cdn": "https://images.pexels.com/photos/17079096/pexels-photo-17079096/free-photo-of-lobby-in-a-modern-building.jpeg",
-    "constraint": null,
-    "section": "أحدث الأخبار",
-    "added": "2026-12-29"
-   },
-   {
-    "frame": "neutral-news-colonnade-plants",
-    "file": "neutral-news-colonnade-plants.jpg",
-    "w": 1600,
-    "h": 1020,
-    "country": null,
-    "place": null,
-    "depicts": "Bright concrete hallway with indoor plants and geometric architecture, ideal for mode",
-    "licence": "Pexels License",
-    "licence_url": "https://www.pexels.com/license/",
-    "author": "PENDING",
-    "source_file": "https://www.pexels.com/photo/36603626/",
-    "source_cdn": "https://images.pexels.com/photos/36603626/pexels-photo-36603626/free-photo-of-modern-concrete-hallway-with-indoor-plants.jpeg",
     "constraint": null,
     "section": "أحدث الأخبار",
     "added": "2026-12-29"
@@ -210,6 +112,90 @@
     "section": "أحدث الأخبار",
     "added": "2026-12-29",
     "checked": "فحص بصري كامل + تقريب على الحواف"
+   },
+   {
+    "frame": "neutral-news-empty-metro-platform",
+    "file": "neutral-news-empty-metro-platform.jpg",
+    "w": 1600,
+    "h": 1083,
+    "country": null,
+    "place": null,
+    "depicts": "empty modern underground metro platform, no signage",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "Pexels",
+    "source_file": null,
+    "constraint": null
+   },
+   {
+    "frame": "neutral-news-night-highway",
+    "file": "neutral-news-night-highway.jpg",
+    "w": 1600,
+    "h": 1200,
+    "country": null,
+    "place": null,
+    "depicts": "night highway lit by street lamps, long exposure",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "Pexels",
+    "source_file": null,
+    "constraint": null
+   },
+   {
+    "frame": "neutral-news-cctv-wall",
+    "file": "neutral-news-cctv-wall.jpg",
+    "w": 1600,
+    "h": 1067,
+    "country": null,
+    "place": null,
+    "depicts": "two bullet CCTV cameras on a concrete wall",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "Pexels",
+    "source_file": null,
+    "constraint": null
+   },
+   {
+    "frame": "neutral-news-cctv-pole",
+    "file": "neutral-news-cctv-pole.jpg",
+    "w": 1600,
+    "h": 900,
+    "country": null,
+    "place": null,
+    "depicts": "security camera mounted on a building corner at dusk",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "Pexels",
+    "source_file": null,
+    "constraint": null
+   },
+   {
+    "frame": "neutral-news-empty-elevated-road",
+    "file": "neutral-news-empty-elevated-road.jpg",
+    "w": 1600,
+    "h": 1000,
+    "country": null,
+    "place": null,
+    "depicts": "empty elevated urban road at night",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "Pexels",
+    "source_file": null,
+    "constraint": null
+   },
+   {
+    "frame": "neutral-news-desert-road",
+    "file": "neutral-news-desert-road.jpg",
+    "w": 1600,
+    "h": 900,
+    "country": null,
+    "place": null,
+    "depicts": "straight desert road through barren hills",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "Pexels",
+    "source_file": null,
+    "constraint": null
    }
   ],
   "اقتصاد": [
@@ -1260,6 +1246,34 @@
     "section": "تكنولوجيا",
     "added": "2026-12-29",
     "checked": "100% edge crops"
+   },
+   {
+    "frame": "neutral-tech-drone-sky",
+    "file": "neutral-tech-drone-sky.jpg",
+    "w": 1600,
+    "h": 1068,
+    "country": null,
+    "place": null,
+    "depicts": "aerial drone hovering against a clear blue sky",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "Pexels",
+    "source_file": null,
+    "constraint": null
+   },
+   {
+    "frame": "neutral-tech-drone-forest",
+    "file": "neutral-tech-drone-forest.jpg",
+    "w": 1600,
+    "h": 1066,
+    "country": null,
+    "place": null,
+    "depicts": "drone flying above a blurred green forest",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "Pexels",
+    "source_file": null,
+    "constraint": null
    }
   ],
   "رياضة": [
@@ -1913,60 +1927,8 @@
     "constraint": null
    },
    {
-    "frame": "neutral-politics-boardroom",
-    "file": "neutral-politics-boardroom.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": null,
-    "licence": "Pexels License",
-    "author": null,
-    "source_file": null,
-    "constraint": null
-   },
-   {
-    "frame": "neutral-politics-conference-room",
-    "file": "neutral-politics-conference-room.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": null,
-    "licence": "Pexels License",
-    "author": null,
-    "source_file": null,
-    "constraint": null
-   },
-   {
-    "frame": "neutral-politics-gov-building",
-    "file": "neutral-politics-gov-building.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": null,
-    "licence": "Pexels License",
-    "author": null,
-    "source_file": null,
-    "constraint": null
-   },
-   {
     "frame": "neutral-politics-handshake",
     "file": "neutral-politics-handshake.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": null,
-    "licence": "Pexels License",
-    "author": null,
-    "source_file": null,
-    "constraint": null
-   },
-   {
-    "frame": "neutral-politics-parliament-hall",
-    "file": "neutral-politics-parliament-hall.jpg",
     "w": 1200,
     "h": 675,
     "country": null,
@@ -1989,40 +1951,6 @@
     "author": null,
     "source_file": null,
     "constraint": null
-   },
-   {
-    "frame": "neutral-politics-corridor-long",
-    "file": "neutral-politics-corridor-long.jpg",
-    "w": 1600,
-    "h": 1067,
-    "country": null,
-    "place": null,
-    "depicts": "ممر طويل فاضي بإضاءة نهارية وأعمدة",
-    "licence": "Pexels License",
-    "licence_url": "https://www.pexels.com/license/",
-    "author": "steven-van-elk-9757164",
-    "source_file": "https://www.pexels.com/photo/32368418/",
-    "source_cdn": "https://images.pexels.com/photos/32368418/pexels-photo-32368418/free-photo-of-elegant-hallway-in-historic-building-interior.jpeg",
-    "constraint": null,
-    "section": "سياسة",
-    "added": "2026-12-29"
-   },
-   {
-    "frame": "neutral-politics-corridor-stone",
-    "file": "neutral-politics-corridor-stone.jpg",
-    "w": 1600,
-    "h": 1067,
-    "country": null,
-    "place": null,
-    "depicts": "ممر رخام فاضي بأعمدة وواجهة زجاج في آخره",
-    "licence": "Pexels License",
-    "licence_url": "https://www.pexels.com/license/",
-    "author": "irsyad-rifqi-2153476197",
-    "source_file": "https://www.pexels.com/photo/38642741/",
-    "source_cdn": "https://images.pexels.com/photos/38642741/pexels-photo-38642741/free-photo-of-elegant-marble-corridor-with-symmetrical-design.jpeg",
-    "constraint": null,
-    "section": "سياسة",
-    "added": "2026-12-29"
    },
    {
     "frame": "neutral-politics-staircase-marble",
@@ -2148,32 +2076,6 @@
     "constraint": null
    },
    {
-    "frame": "neutral-health-corridor",
-    "file": "neutral-health-corridor.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": null,
-    "licence": "Pexels License",
-    "author": null,
-    "source_file": null,
-    "constraint": null
-   },
-   {
-    "frame": "neutral-health-corridor-empty",
-    "file": "neutral-health-corridor-empty.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": null,
-    "licence": "Pexels License",
-    "author": null,
-    "source_file": null,
-    "constraint": null
-   },
-   {
     "frame": "neutral-health-cotton-swabs",
     "file": "neutral-health-cotton-swabs.jpg",
     "w": 1200,
@@ -2228,19 +2130,6 @@
    {
     "frame": "neutral-health-hospital-bed",
     "file": "neutral-health-hospital-bed.jpg",
-    "w": 1200,
-    "h": 675,
-    "country": null,
-    "place": null,
-    "depicts": null,
-    "licence": "Pexels License",
-    "author": null,
-    "source_file": null,
-    "constraint": null
-   },
-   {
-    "frame": "neutral-health-hospital-corridor",
-    "file": "neutral-health-hospital-corridor.jpg",
     "w": 1200,
     "h": 675,
     "country": null,
@@ -4977,6 +4866,20 @@
     "section": "حوادث",
     "added": "2026-12-29",
     "checked": "فحص بصري كامل + تقريب على الحواف"
+   },
+   {
+    "frame": "neutral-accident-road-barriers",
+    "file": "neutral-accident-road-barriers.jpg",
+    "w": 1600,
+    "h": 1067,
+    "country": null,
+    "place": null,
+    "depicts": "plastic roadblock barriers closing a street",
+    "licence": "Pexels License",
+    "licence_url": "https://www.pexels.com/license/",
+    "author": "Pexels",
+    "source_file": null,
+    "constraint": null
    }
   ]
  },
@@ -6151,6 +6054,81 @@
    "frame": "jd-vance",
    "section": "عالمي",
    "reason": "وش شخص + علم أمريكي"
+  },
+  {
+   "frame": "neutral-news-court-empty-hall",
+   "section": "أحدث الأخبار",
+   "reason": "قاعة محكمة على خبر مالها علاقة"
+  },
+  {
+   "frame": "neutral-news-corridor-doors",
+   "section": "أحدث الأخبار",
+   "reason": "كوريدور مكاتب مؤسسي على خبر مالوش علاقة"
+  },
+  {
+   "frame": "neutral-news-waiting-chairs-hall",
+   "section": "أحدث الأخبار",
+   "reason": "قاعة انتظار مؤسسية على خبر مالها علاقة"
+  },
+  {
+   "frame": "neutral-news-room-empty",
+   "section": "أحدث الأخبار",
+   "reason": "أوضة فاضية مؤسسية على خبر مالوش علاقة"
+  },
+  {
+   "frame": "neutral-news-lobby-columns",
+   "section": "أحدث الأخبار",
+   "reason": "لوبي مؤسسي على خبر مالوش علاقة"
+  },
+  {
+   "frame": "neutral-news-colonnade-plants",
+   "section": "أحدث الأخبار",
+   "reason": "كولونيد مؤسسي على خبر مالوش علاقة"
+  },
+  {
+   "frame": "neutral-politics-boardroom",
+   "section": "سياسة",
+   "reason": "قاعة اجتماعات مؤسسية مش سياسة"
+  },
+  {
+   "frame": "neutral-politics-conference-room",
+   "section": "سياسة",
+   "reason": "قاعة مؤتمرات مؤسسية مش سياسة"
+  },
+  {
+   "frame": "neutral-politics-gov-building",
+   "section": "سياسة",
+   "reason": "مبنى حكومي بلا حدث"
+  },
+  {
+   "frame": "neutral-politics-parliament-hall",
+   "section": "سياسة",
+   "reason": "قاعة برلمان بلا حدث"
+  },
+  {
+   "frame": "neutral-politics-corridor-long",
+   "section": "سياسة",
+   "reason": "كوريدور مؤسسي مش سياسة"
+  },
+  {
+   "frame": "neutral-politics-corridor-stone",
+   "section": "سياسة",
+   "reason": "كوريدور مؤسسي مش سياسة"
+  },
+  {
+   "frame": "neutral-health-corridor",
+   "section": "صحة",
+   "reason": "كوريدور مستشفى على خبر مالوش علاقة"
+  },
+  {
+   "frame": "neutral-health-corridor-empty",
+   "section": "صحة",
+   "reason": "كوريدور مستشفى على خبر مالوش علاقة"
+  },
+  {
+   "frame": "neutral-health-hospital-corridor",
+   "section": "صحة",
+   "reason": "كوريدور مستشفى على خبر مالوش علاقة"
   }
  ],
  "changelog_v29": {
@@ -6159,5 +6137,6 @@
   "country_added": 39,
   "why": "جرد بالعين لكل فريم بلا بلد (٣١٦ فريم): نص/كتابة/علم/وش/عملة/مكان متعرّف."
  },
- "retired_count": 127
+ "retired_count": 142,
+ "changelog_v30": "v30: شيل ١٥ فريم مؤسسي (قاعة برلمان/محكمة/كوريدور مستشفى/لوبي/قاعة مؤتمرات) لأنها بتقول موضوع مش في الخبر — بعد ما اتبنت البدايل. ضيف ٩ فريمات محايدة جديدة: ٢ تكنولوجيا (درون) · ٦ أحدث الأخبار (مترو فاضي، طريق ليلي، كاميرا مراقبة ×٢، طريق مرفوع فاضي، طريق صحراوي) · ١ حوادث (حواجز طريق). سياسة فضلت ٤ فريم وبتستعير من أحدث الأخبار عند الحاجة. كل الجديد Pexels License، عرض ١٦٠٠، بلا نص/وش/لوجو/علم/لوحة."
 }

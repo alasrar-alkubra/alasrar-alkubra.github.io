@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-30",
- "count": 104,
+ "count": 119,
  "retired": [
   {
    "frame": "neutral-arab-baghdad-courtyard",
@@ -563,6 +563,66 @@
   {
    "frame": "jd-vance",
    "reason": "وش شخص + علم أمريكي (main 31/12 v29)"
+  },
+  {
+   "frame": "neutral-news-court-empty-hall",
+   "reason": "قاعة محكمة على خبر مالها علاقة (main 31/12 v30)"
+  },
+  {
+   "frame": "neutral-news-corridor-doors",
+   "reason": "كوريدور مكاتب مؤسسي على خبر مالوش علاقة (main 31/12 v30)"
+  },
+  {
+   "frame": "neutral-news-waiting-chairs-hall",
+   "reason": "قاعة انتظار مؤسسية على خبر مالها علاقة (main 31/12 v30)"
+  },
+  {
+   "frame": "neutral-news-room-empty",
+   "reason": "أوضة فاضية مؤسسية على خبر مالوش علاقة (main 31/12 v30)"
+  },
+  {
+   "frame": "neutral-news-lobby-columns",
+   "reason": "لوبي مؤسسي على خبر مالوش علاقة (main 31/12 v30)"
+  },
+  {
+   "frame": "neutral-news-colonnade-plants",
+   "reason": "كولونيد مؤسسي على خبر مالوش علاقة (main 31/12 v30)"
+  },
+  {
+   "frame": "neutral-politics-boardroom",
+   "reason": "قاعة اجتماعات مؤسسية مش سياسة (main 31/12 v30)"
+  },
+  {
+   "frame": "neutral-politics-conference-room",
+   "reason": "قاعة مؤتمرات مؤسسية مش سياسة (main 31/12 v30)"
+  },
+  {
+   "frame": "neutral-politics-gov-building",
+   "reason": "مبنى حكومي بلا حدث (main 31/12 v30)"
+  },
+  {
+   "frame": "neutral-politics-parliament-hall",
+   "reason": "قاعة برلمان بلا حدث (main 31/12 v30)"
+  },
+  {
+   "frame": "neutral-politics-corridor-long",
+   "reason": "كوريدور مؤسسي مش سياسة (main 31/12 v30)"
+  },
+  {
+   "frame": "neutral-politics-corridor-stone",
+   "reason": "كوريدور مؤسسي مش سياسة (main 31/12 v30)"
+  },
+  {
+   "frame": "neutral-health-corridor",
+   "reason": "كوريدور مستشفى على خبر مالوش علاقة (main 31/12 v30)"
+  },
+  {
+   "frame": "neutral-health-corridor-empty",
+   "reason": "كوريدور مستشفى على خبر مالوش علاقة (main 31/12 v30)"
+  },
+  {
+   "frame": "neutral-health-hospital-corridor",
+   "reason": "كوريدور مستشفى على خبر مالوش علاقة (main 31/12 v30)"
   }
  ]
 }
