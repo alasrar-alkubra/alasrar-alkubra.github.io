@@ -627,12 +627,27 @@ jobs:
               if [ "$n" -gt 60 ]; then git rebase --abort >/dev/null 2>&1 || true; return 1; fi
               u=$(git diff --name-only --diff-filter=U 2>/dev/null || true)
               if [ -z "$u" ]; then break; fi
-              if printf '%s\n' "$u" | grep -qv '^docs/'; then
+              # (main 31/12 11:19) تعارض في content/ كان بيلغي الـrebase ويفشل البناء كله،
+              # والنتيجة خبر زي هرمز يقعد مش منشور. السياسة:
+              #   docs/** · content/build-notes.txt · content/slugs.json = نسخة البناء (theirs).
+              #   أي ملف تاني تحت content/ (photo-credits, source-photos, ed/*, payloads) = نسخة
+              #   الـremote (ours في rebase) — البناء ما يمسحش شغل حد، وبيعيد كتابة إنتاجه فوق.
+              _bad=0
+              for _f in $u; do
+                case "$_f" in
+                  docs/*|content/build-notes.txt|content/slugs.json)
+                    git checkout --theirs -- "$_f" >/dev/null 2>&1 || _bad=1 ;;
+                  content/*)
+                    git checkout --ours -- "$_f" >/dev/null 2>&1 || _bad=1 ;;
+                  *)
+                    _bad=1 ;;
+                esac
+                git add -- "$_f" >/dev/null 2>&1 || true
+              done
+              if [ "$_bad" -ne 0 ]; then
                 git rebase --abort >/dev/null 2>&1 || true
                 return 1
               fi
-              git checkout --theirs -- docs >/dev/null 2>&1 || true
-              git add -A docs
               if ! GIT_EDITOR=true git rebase --continue >> "$push_log" 2>&1; then
                 git rebase --abort >/dev/null 2>&1 || true
                 return 1
@@ -1011,7 +1026,7 @@ jobs:
           # دفعة كوميتات، وأي فشل بعدها بيسيب سطر «last build failure» في build-notes.
           for attempt in 1 2 3 4 5; do
             if (( attempt > 1 )); then
-              sleep 5
+              sleep 10
               # تعارض دفع مش سباق refs: التشغيلة بدأت قبل كوميت دخل main (طبعة الديسك مثلًا)،
               # وإعادة المحاولة من غير سحب بتفشل بنفس السبب كل مرة (main 22/12 11:15).
               git stash push --include-untracked --quiet -m push-retry || true
