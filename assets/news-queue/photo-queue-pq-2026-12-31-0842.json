@@ -1,0 +1,42 @@
+{
+ "batch_id": "pq-2026-12-31-0842",
+ "created_at": "2026-12-31T09:05:35+00:00",
+ "filter": "floor 600 + stamp/logo/watermark (unchanged)",
+ "items": [
+  {
+   "n": 1,
+   "slug": "alathad-alkwyty-lkra-alqdm-yojl-antlaq-alqsm-althany-mn-dwry-66d2",
+   "image_path": "pq-2026-12-31-0842/001.jpg",
+   "w": 570,
+   "h": 380,
+   "source_page": "https://www.aljazeera.net/sport/2026/12/31/%D8%A7%D9%84%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF-%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA%D9%8A-%D8%AA%D8%A3%D8%AC%D9%8A%D9%84-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D9%85%D9%84%D8%A7%D8%B9%D8%A8",
+   "candidate_url": "https://www.aljazeera.net/wp-content/uploads/2026/12/sh6s8y41shs683y-1798701822.jpg?resize=570%2C380&quality=80",
+   "source_host": "www.aljazeera.net",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "c919108aacf8e1ad3040c740fd72e3fec907672c",
+   "from": "srcset",
+   "alt": "جماهير كويتية في ملعب جابر الأحمد الدولي في الكويت (رويترز)",
+   "match": "caption",
+   "dup_of": null
+  },
+  {
+   "n": 2,
+   "slug": "alsyn-tkhfd-tklfa-alaqtrad-wtshdd-hmaya-althwylat-4b57",
+   "image_path": "pq-2026-12-31-0842/002.jpg",
+   "w": 1500,
+   "h": 1000,
+   "source_page": "https://aawsat.com/node/5358048",
+   "candidate_url": "https://aawsat.com/s3/files/styles/1037xauto/public/2026-12/1931061.jpeg.webp",
+   "source_host": "aawsat.com",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "385fd900eeb22f928484bd7b00095fd8ff2cd919",
+   "from": "img",
+   "alt": "عامل في أحد المصانع بمدينة تشنغزو وسط الصين (رويترز)",
+   "match": "caption",
+   "dup_of": null
+  }
+ ],
+ "sheets": []
+}
