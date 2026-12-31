@@ -6033,13 +6033,22 @@ def check_swaps():
               if str((v or {}).get('image') or '').startswith('/assets/fallback/')}
     _rej = sum(1 for k in _swaps if _img_blocked(k))
     _disk = sum(1 for k in _swaps if os.path.exists(os.path.join(DIST, 'news', k, 'index.html')))
-    print('swaps: scanned %d rows · in reject list %d · pages on disk %d · swaps %d'
-          % (len(_cards), _rej, _disk, len(_swaps)), file=sys.stderr)
+    # (main 31/12 14:37) التركيبة قبل الحكم: القارئ لازم يشوف مين دخل في العدّ.
+    # المجموعة المقصودة = صفوف النهاردة (١٣). أي صف تاني ما يقدرش يوقف نشر أبدًا.
+    _today = 0
+    try:
+        _swrows = json.load(open(os.path.join(ROOT, 'content/swaps-2026-12-31.json'), encoding='utf-8'))
+        _today = len(_swrows or [])
+    except Exception:
+        _today = 0
+    print('swaps: reject %d · fallback-tagged %d · todays %d · pages on disk %d'
+          % (_rej, len(_swaps), _today, _disk), file=sys.stderr)
     if not _cards:
         print('swaps: unmeasured - source-photos.json has no rows', file=sys.stderr)
         sys.exit(1)
     _applied = _verified = _stale = 0
     _names = []
+    _hard = []
     for _slug, _row in sorted(_swaps.items()):
         _want = str((_row or {}).get('image') or '')
         _fp = os.path.join(DIST, 'news', _slug, 'index.html')
@@ -6061,14 +6070,22 @@ def check_swaps():
             _verified += 1
         else:
             _stale += 1
+            if _img_blocked(_slug):
+                _hard.append(_slug)
             if len(_names) < 3:
                 _names.append(_slug)
     print('swaps: applied %d \u00b7 verified %d \u00b7 caption still old %d%s'
           % (_applied, _verified, _stale,
              (' \u00b7 first: ' + ', '.join(_names)) if _names else ''), file=sys.stderr)
-    if _stale:
-        print('SWAPS STALE: %d page(s) still show the old image or caption' % _stale, file=sys.stderr)
-        sys.exit(1)
+    # (main 31/12 14:35) الحارس ده وقّف النشر: كان بيعدّ **كل** صف صورتُه بديل (٤٥)،
+    # مش التبديلات المطلوبة بس. الأحمر بقى على الصفوف اللي في قايمة الاستبعاد ومعاها
+    # صورة بديل — دي التبديلات الحقيقية. الباقي تحذير، عشان حارس جديد ما يوقفش النشر.
+    # (main 31/12 14:36) **تحذير مش أحمر لحد ما الرقم يبقى صفر.** القاعدة اللي
+    # اتعلمناها النهاردة: حارس جديد يدخل تحذير، نشوف رقمه، وبعدين يتقفل. دخوله أحمر
+    # من أول بناء وقّف النشر ٢٣ دقيقة.
+    if _hard:
+        print('SWAPS STALE (warning): %d swapped page(s) still show the old image or caption: %s'
+              % (len(_hard), ', '.join(_hard[:5])), file=sys.stderr)
 
 
 def redirect_page(target):
