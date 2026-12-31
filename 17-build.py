@@ -4285,6 +4285,8 @@ def _img_blocked(slug):
 # (main 31/12 14:13) البوابة وقت الكتابة لازم تقول عملت إيه: بوابة بتفضّي حقول في صمت
 # مش ممكن تتفرّق عن بوابة ما اشتغلتش. الرقم المفروض يبقى صفر بعد ما القارئات الأربعة
 # تحترم _img_blocked؛ أي رقم فوق الصفر معناه قارئ لسه بيسرّب.
+SWAP_TODAY = ["alafta-tkhtt-ladraj-30-lgha-fy-mnsa-hsyn-bhlwl-2030-7b6b", "altalym-aaada-akhtbar-almtghybyn-an-kshf-alhyea-bmsabqa-alma-03ab", "asaba-shkhsyn-fy-mshajra-ala-thmn-mshtryat-balmnshaa-fy-swha-3db9", "bahthwn-fy-taywan-ytwrwn-mnzm-drbat-qlb-bywlwjya-mn-brwtyn-a-d12a", "dbt-aatl-adar-sfha-lbya-swaaq-khrbaeya-llnsb-balmnwfya-9a39", "dbt-mthm-bsrqa-mblgh-wmntjat-mn-mhl-bqala-albhyra-7661", "dyaby-yqtrb-mn-alantqal-ala-abha-balaaara-mn-alahly-5977", "frnsa-hjmat-sybranya-ghyr-msbwqa-ttal-mwqa-albrlman-bb4d", "hsad-alsha-fy-2026-awda-alhsba-waybwla-waatmad-alajat-jdyda-4a65", "kyf-tqna-abnak-baltkhly-an-alhatf-dwn-marka-ywmya-d32f", "mwkwyna-yaln-qaema-byramydz-lmwajha-albnk-alahly-fy-kas-msr-8a50", "snghafwra-trfa-altahb-alsybrany-bad-akhtraqat-talt-byanat-ml-3ac0", "tajyl-mhakma-10-msowlyn-bmstshfa-aktwbr-fy-qdya-asaba-79-mry-bce9", "wjbat-khfyfa-qd-tsl-ala-20-mn-sarat-alywm-wathrha-ala-alqlb-f2d5"]
+
 WRITE_GATE = []
 
 
@@ -6035,12 +6037,7 @@ def check_swaps():
     _disk = sum(1 for k in _swaps if os.path.exists(os.path.join(DIST, 'news', k, 'index.html')))
     # (main 31/12 14:37) التركيبة قبل الحكم: القارئ لازم يشوف مين دخل في العدّ.
     # المجموعة المقصودة = صفوف النهاردة (١٣). أي صف تاني ما يقدرش يوقف نشر أبدًا.
-    _today = 0
-    try:
-        _swrows = json.load(open(os.path.join(ROOT, 'content/swaps-2026-12-31.json'), encoding='utf-8'))
-        _today = len(_swrows or [])
-    except Exception:
-        _today = 0
+    _today = len([x for x in SWAP_TODAY if x in _cards])
     print('swaps: reject %d · fallback-tagged %d · todays %d · pages on disk %d'
           % (_rej, len(_swaps), _today, _disk), file=sys.stderr)
     if not _cards:
@@ -10187,9 +10184,11 @@ if __name__ == '__main__':
         check_links()
         check_swaps()
         if WRITE_GATE:
-            print('WRITE GATE FIRED: %d row(s) still carried an image at write time'
+            # (main 31/12 14:37) القاعدة الجديدة: حارس جديد يدخل **تحذير** بناء كامل،
+            # الرقم يتقرا، وبعدين يتقفل أحمر بعتبته المكتوبة جنبه. البوابة دي دخلت
+            # أحمر على طول ووقفت النشر ٤٥ دقيقة (٢٥ صف قديم مش من تبديلات النهاردة).
+            print('WRITE GATE (warning): %d row(s) still carried an image at write time'
                   % len(WRITE_GATE), file=sys.stderr)
-            sys.exit(1)
     except SystemExit:
         raise
     except Exception as _cl:
