@@ -1,0 +1,25 @@
+{
+ "batch_id": "pq-2026-12-31-0029",
+ "created_at": "2026-12-31T00:50:40+00:00",
+ "filter": "floor 600 + stamp/logo/watermark (unchanged)",
+ "items": [
+  {
+   "n": 1,
+   "slug": "jwjl-tkhtbr-myza-fy-gemini-live-llthkm-fy-ttbyqat-andrwyd-ba-d9f1",
+   "image_path": "pq-2026-12-31-0029/001.jpg",
+   "w": 600,
+   "h": 338,
+   "source_page": "https://www.elbalad.news/7237659",
+   "candidate_url": "https://media.elbalad.news/2026/12/large/7311535884578202612260253175317.jpg",
+   "source_host": "www.elbalad.news",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "4557f78fd2e7cee59b945024648451a3eb95a872",
+   "from": "img",
+   "alt": "جوجل تفاجئ مستخدمي أندرويد بتحديث ضخم قبل نهاية 2026",
+   "match": "caption",
+   "dup_of": null
+  }
+ ],
+ "sheets": []
+}
