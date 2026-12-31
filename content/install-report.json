@@ -1,5 +1,15 @@
 {
- "applied": [],
+ "applied": [
+  {
+   "payload": "altalym-credit-fix.json",
+   "files": [
+    "content/source-photos.json",
+    "content/photo-credits.json"
+   ],
+   "already": [],
+   "frames": 0
+  }
+ ],
  "failed": [],
  "pruned": [],
  "pending_after": [
