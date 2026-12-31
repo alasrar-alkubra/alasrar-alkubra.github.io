@@ -21250,6 +21250,66 @@
    "credit": "الصورة: القاهرة ٢٤",
    "from": "jsonld",
    "match": "caption"
+  },
+  "dbt-mthm-bthtym-zjaj-syara-akhsaey-alaj-tbyay-fy-bny-swyf-6b62": {
+   "page": "https://www.cairo24.com/2557506",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/200/1/800x450o/643.webp",
+   "alt": "المتهم",
+   "fetched": "2026-12-31",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "drasa-allyaqa-albdnya-trtbt-btwl-alamr-akthr-mn-alnzam-alghd-fc41": {
+   "page": "https://www.elbalad.news/7239237",
+   "image": "https://media.elbalad.news/2024/10/large/934/6/590.jpg",
+   "alt": "",
+   "fetched": "2026-12-31",
+   "resolution": "855x481",
+   "credit": "الصورة: البلد",
+   "from": "og",
+   "match": "alt/title"
+  },
+  "dyna-alshrbyny-alalaj-alnfsy-almny-ahtm-bnfsy-bad-snwat-mn-t-c54c": {
+   "page": "https://www.elbalad.news/7239275",
+   "image": "https://media.elbalad.news/2026/12/large/8671077347724202612311124592459.jpg",
+   "alt": "دينا الشربيني",
+   "fetched": "2026-12-31",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "sfyr-alhnd-balqahra-2027-yhml-80-aama-mn-alalaqat-ma-msr-b496": {
+   "page": "https://www.elbalad.news/7239220",
+   "image": "https://media.elbalad.news/2026/12/large/18291357323880202612311016561656.jpg",
+   "alt": "السفير سوريش كيه ريدي سفير الهند لدى القاهرة",
+   "fetched": "2026-12-31",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "astshary-mnaaa-80-mn-asabat-alfyrwsat-altnfsya-ttaafa-dwn-ms-3aa4": {
+   "page": "https://www.elbalad.news/7239209",
+   "image": "https://media.elbalad.news/2026/12/large/6241674701884202612291235403540.jpg",
+   "alt": "كورونا",
+   "fetched": "2026-12-31",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "alt/title"
+  },
+  "5200-tfl-bghza-yntzrwn-alsfr-llalaj-kharj-alqtaa-888e": {
+   "page": "https://www.aa.com.tr/ar/%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86/%D8%B9%D8%B4%D9%8A%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D9%85-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF-5200-%D8%B7%D9%81%D9%84-%D8%A8%D8%BA%D8%B2%D8%A9-%D9%8A%D9%86%D8%AA%D8%B8%D8%B1%D9%88%D9%86-%D8%A7%D9%84%D8%B3%D9%81%D8%B1-%D9%84%D9%84%D8%B9%D9%84%D8%A7%D8%AC/4177460",
+   "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/31/af6cb0b3619f957670439fd2b8310928.jpg",
+   "alt": "İsrail&#x27;in UNICEF İcra Kurulu üyeliği, Filistinli çocuklara yönelik ağır ihlalleri yeniden gündeme taşıdı",
+   "fetched": "2026-12-31",
+   "resolution": "5972x3359",
+   "credit": "الصورة: الأناضول",
+   "from": "og",
+   "match": "alt/title"
   }
  }
 }
