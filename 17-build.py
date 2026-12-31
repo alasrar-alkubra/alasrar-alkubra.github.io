@@ -2013,6 +2013,8 @@ ED_BODY_LATEST = {}
 # (main 31/12 15:15) تبديلات الخانة في البناء ده، للسطر الموحّد في آخر البناء.
 SEC_OVR = []
 SEC_MAP_N = 0
+SEC_WIRE = {}
+SEC_DROP = []
 ED_NO_AUTHORED = [0]
 
 
@@ -2116,7 +2118,7 @@ def _merge_edition_parts(raw):
     # بيفضل بقسمه زي ما هو (main 31/12 15:15 شرط ٣).
     # البادئة `edition:` مقصودة: هي البادئة الوحيدة اللي _want في refresh.yml
     # بيجمعها، فالسطر بيوصل build-notes من غير ما نلمس الوركفلو.
-    global SEC_OVR, SEC_MAP_N
+    global SEC_OVR, SEC_MAP_N, SEC_WIRE
     SEC_OVR = []
     SEC_MAP_N = 0
     try:
@@ -2155,6 +2157,7 @@ def _merge_edition_parts(raw):
                 print('section override: %s %s \u2192 %s (from wire)'
                       % (_s3, _o3, _c3), file=sys.stderr)
         SEC_MAP_N = len(_wsec)
+        SEC_WIRE.update(_wsec)
         print('section override: count %d changed, map %d slug(s)'
               % (len(SEC_OVR), SEC_MAP_N), file=sys.stderr)
     except Exception as _exc3:
@@ -2315,6 +2318,24 @@ def _merge_edition_parts(raw):
                 continue
             e['_pgen'] = pgen
             base[_key] = e
+    # (main 31/12 15:15) الصف اللي اتنقل بالـoverride ما يسيبش نسخة في خانته القديمة:
+    # خبر واحد بخانتين = كارتين بنفس السلَغ، وواحد بعنوان قديم. الصفحة في خانة الواير،
+    # فالنسخة التانية تتشال. الرقم بيتطبع في السطر الموحّد آخر البناء.
+    if SEC_OVR:
+        _ovr_slugs = set(x[0] for x in SEC_OVR)
+        _dropped = []
+        for _k2 in [k for k in list(base) if k[1] in _ovr_slugs]:
+            _ws2 = SEC_WIRE.get(_k2[1])
+            if _ws2 and _k2[0] != 'section:' + _ws2:
+                # (main 31/12 15:54) السطر لازم يسمّي **عنوان** الصف اللي اتشال، مش
+                # الخانة بس: لو يوم من الأيام شلنا الصف الحيّ، العنوان هو اللي يعرّفنا.
+                _ttl2 = str((base.get(_k2) or {}).get('headline') or '')[:70]
+                del base[_k2]
+                _dropped.append('%s [%s] %s' % (_k2[1], _ttl2 or 'no headline', _k2[0]))
+        if _dropped:
+            print('section override: dropped %d stale row(s) from the old slot: %s'
+                  % (len(_dropped), ' \u00b7 '.join(_dropped[:4])), file=sys.stderr)
+            SEC_DROP[:] = _dropped
     # الأحدث يكسب لكل سلَغ (main 24/12 15:20): الخبر الواحد بيبقى له صفّان في خانتين
     # (front + section:x)، والاتنين بيتطبّقوا على الصفحة، والأقدم بيغطي على الأحدث حسب
     # ترتيب التطبيق. التحديث كان بيضيع بصمت. الحل: نصّ أحدث صف بيتكتب على كل صفوف
