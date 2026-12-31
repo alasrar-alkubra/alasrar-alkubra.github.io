@@ -8400,7 +8400,7 @@ def main():
     for key, path in (('about', '/about/'), ('standards', '/standards/'), ('contact', '/contact/'),
                       ('privacy', '/privacy/')):
         p = pages[key]
-        html_body = ''.join(p['html']).replace('{{BUILT}}', day(NOW) + '، ' + clock(NOW) + ' بتوقيت القاهرة')
+        html_body = ''.join(p['html']).replace('{{BUILT}}', day(NOW))
         pb = (f'<div class="page"><div class="kicker">{e(p["kicker"])}</div><h1>{e(p["title"])}</h1>'
               f'<p class="lede-p">{e(p["lede"])}</p>{html_body}</div>')
         write(path.strip('/') + '/index.html',
