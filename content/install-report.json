@@ -1,10 +1,7 @@
 {
  "applied": [],
  "failed": [],
- "pruned": [
-  "content/payloads/fix8-credits-1.json",
-  "content/payloads/fix8-credits-2.json"
- ],
+ "pruned": [],
  "pending_after": [
   "today4-1-2026-12-21.json",
   "today4r-5-2026-12-21.json"
@@ -24,18 +21,6 @@
   "today4r-5-2026-12-21.json"
  ],
  "stale_skipped": [
-  {
-   "payload": "fix8-credits-1.json",
-   "fails": 3,
-   "since": "2026-12-31T05:15:03+0000",
-   "error": "waiting for parts of content/source-photos.json: 1 of 2"
-  },
-  {
-   "payload": "fix8-credits-2.json",
-   "fails": 3,
-   "since": "2026-12-31T05:15:03+0000",
-   "error": "waiting for parts of content/source-photos.json: 1 of 2"
-  },
   {
    "payload": "today4-1-2026-12-21.json",
    "fails": 3,
