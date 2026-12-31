@@ -97,17 +97,17 @@
   "stale_since": "2026-12-31T10:19:06+0000"
  },
  "sluglock2-p1.json": {
-  "fails": 1,
+  "fails": 2,
   "last_error": "waiting for parts of 17-build.py: 1 of 3",
   "stale": false
  },
  "sluglock2-p2.json": {
-  "fails": 1,
+  "fails": 2,
   "last_error": "waiting for parts of 17-build.py: 1 of 3",
   "stale": false
  },
  "sluglock2-p3.json": {
-  "fails": 1,
+  "fails": 2,
   "last_error": "waiting for parts of 17-build.py: 1 of 3",
   "stale": false
  }

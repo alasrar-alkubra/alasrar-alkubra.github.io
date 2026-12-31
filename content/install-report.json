@@ -4,24 +4,29 @@
   {
    "payload": "sluglock2-p1.json",
    "error": "waiting for parts of 17-build.py: 1 of 3",
-   "fails": 1,
+   "fails": 2,
    "stale": false
   },
   {
    "payload": "sluglock2-p2.json",
    "error": "waiting for parts of 17-build.py: 1 of 3",
-   "fails": 1,
+   "fails": 2,
    "stale": false
   },
   {
    "payload": "sluglock2-p3.json",
    "error": "waiting for parts of 17-build.py: 1 of 3",
-   "fails": 1,
+   "fails": 2,
    "stale": false
+  },
+  {
+   "payload": "cleanup1.json",
+   "error": "refuse delete sluglock-p1.json"
   }
  ],
  "pruned": [],
  "pending_after": [
+  "cleanup1.json",
   "sluglock-p1.json",
   "sluglock-p2.json",
   "sluglock-p3.json",
