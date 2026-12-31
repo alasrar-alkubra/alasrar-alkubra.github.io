@@ -1,13 +1,6 @@
 {
  "applied": [],
- "failed": [
-  {
-   "payload": "v36-index-p2.json",
-   "error": "waiting for parts of content/frames-index.json: 1 of 2",
-   "fails": 3,
-   "stale": true
-  }
- ],
+ "failed": [],
  "pruned": [],
  "pending_after": [
   "today4-1-2026-12-21.json",
@@ -48,6 +41,12 @@
    "payload": "v36-index-p1.json",
    "fails": 3,
    "since": "2026-12-31T09:15:12+0000",
+   "error": "waiting for parts of content/frames-index.json: 1 of 2"
+  },
+  {
+   "payload": "v36-index-p2.json",
+   "fails": 3,
+   "since": "2026-12-31T09:15:42+0000",
    "error": "waiting for parts of content/frames-index.json: 1 of 2"
   }
  ]
