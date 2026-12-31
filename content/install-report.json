@@ -1,5 +1,30 @@
 {
- "applied": [],
+ "applied": [
+  {
+   "payload": "so6-p1.json",
+   "files": [
+    "17-build.py"
+   ],
+   "already": [],
+   "frames": 0
+  },
+  {
+   "payload": "so6-p2.json",
+   "files": [],
+   "already": [
+    "17-build.py"
+   ],
+   "frames": 0
+  },
+  {
+   "payload": "so6-p3.json",
+   "files": [],
+   "already": [
+    "17-build.py"
+   ],
+   "frames": 0
+  }
+ ],
  "failed": [],
  "pruned": [],
  "pending_after": [

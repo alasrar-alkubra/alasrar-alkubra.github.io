@@ -2017,7 +2017,7 @@ SEC_WIRE = {}
 SEC_DROP = []
 # (main 31/12 16:02) التجربة: الاوفيرايد بره، ومسح الصف القديم فاضل. لو الصفحة
 # فضلت بالنص الجديد، الاوفيرايد كان ديكور وبيفضل بره. سطر واحد يرجع.
-SEC_OVERRIDE_ON = False
+SEC_OVERRIDE_ON = True
 SEC_MIS = {}
 SEC_SCAN = [0, 0]
 ED_NO_AUTHORED = [0]
@@ -10165,11 +10165,11 @@ if __name__ == '__main__':
     # (main 31/12 16:02) العدّاد بقى بيقيس **أخبار** مش صفوف، والمقام قبل الرقم:
     # عدد الأجزاء والصفوف اللي اتفحصت، وبعده عدد السلَغ المختلفة. سطر لوج بس.
     try:
-        print('section override: scanned %d part row(s) of %d row(s) \u00b7 %d slug(s) disagree with the wire \u00b7 override %s \u00b7 dropped %d stale row(s)'
+        print('edition: section override scanned %d part row(s) of %d row(s) \u00b7 %d slug(s) disagree with the wire \u00b7 override %s \u00b7 dropped %d stale row(s)'
               % (SEC_SCAN[1], SEC_SCAN[0], len(SEC_MIS),
                  'ON' if SEC_OVERRIDE_ON else 'OFF', len(SEC_DROP)), file=sys.stderr)
         if SEC_MIS:
-            print('section override: slugs %s'
+            print('edition: section override slugs %s'
                   % ' \u00b7 '.join('%s %s\u2192%s' % (k, v[0], v[1])
                                      for k, v in list(SEC_MIS.items())[:6]), file=sys.stderr)
     except Exception as _so_exc:
