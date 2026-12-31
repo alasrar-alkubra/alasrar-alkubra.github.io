@@ -725,7 +725,7 @@ jobs:
           except Exception:
               pass
           _want = ('hero photos', 'hero diag', 'hero cand', 'hero rendered', 'videos:', 'onerror:', 'onerror external fallback', 'editorial state:', 'applied part text missing:', 'edition parts skipped future-stamped:', 'applied part text differs:', 'applied part page is a stub:', 'retract:', 'photos:', 'live results:', 'fixtures', 'fixture dedup', 'wire recent:', 'WIRE STALE:', 'wire feed stale:',
-                   'pub time:', 'empty cards:', 'frames: index', 'credits:', 'stubs:', 'modified:', 'tpl:', 'frame guard:', 'photo guard:', 'neutral credit:', 'hawadeth frames:', 'map refs:', 'map MISSING:', 'credit guard:', 'sitemap:',
+                   'pub time:', 'card fix:', 'card guard:', 'frames: index', 'credits:', 'stubs:', 'modified:', 'tpl:', 'frame guard:', 'photo guard:', 'neutral credit:', 'hawadeth frames:', 'map refs:', 'map MISSING:', 'credit guard:', 'sitemap:',
                    'fallback guard:', 'payload:', 'index:', 'archive', 'edition file skipped (stale):', 'edition: skipped part', 'edition filter:', 'image gate:', 'edition: row kept (evergreen):',
                    'egyptian frames', 'photo restore:', 'edition:',
                    'feeds failed', 'feeds read:', 'feed contribution:', 'feed failed', 'feeds down:', 'feeds via google-news fallback:',
@@ -1002,7 +1002,7 @@ jobs:
           # (main 29/12 15:37) سطر الحارس الناقص = بناء فاشل، مش تحذير: بناء أخضر بتمريرة
           # واقعة بينشر عيب، والفشل بيوقف. القايمة دي إلزامية كل بناء.
           miss=""
-          for _p in 'frame retire pass:' 'frame logo guard:' 'frame card typographic:' 'assets mirror:' 'assets pruned:' 'frames by section:' 'hero image guard:' 'sitemap pages guard:' 'slug suffix guard:' 'card guard:' 'frame retire guard:' 'frame still on page:' 'internal links:' 'search index:' 'noindex pass:' 'pub time:' 'empty cards:' 'frames: index' 'credits:' 'stubs:'; do
+          for _p in 'frame retire pass:' 'frame logo guard:' 'frame card typographic:' 'assets mirror:' 'assets pruned:' 'frames by section:' 'hero image guard:' 'sitemap pages guard:' 'slug suffix guard:' 'card guard:' 'frame retire guard:' 'frame still on page:' 'internal links:' 'search index:' 'noindex pass:' 'pub time:' 'card fix:' 'frames: index' 'credits:' 'stubs:'; do
             grep -qF "$_p" content/build-notes.txt || miss="$miss $_p"
           done
           if [ -n "$miss" ]; then
