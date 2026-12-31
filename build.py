@@ -2343,6 +2343,7 @@ try:
         return _m.group(1).strip() if _m else ''
 
     _rd_n = _rd_bad = _rd_chain = _rd_fix = 0
+    _rd_badl = []
     for _rp in _rg.glob('docs/**/index.html', recursive=True):
         try:
             _rh = open(_rp, encoding='utf-8').read()
@@ -2354,6 +2355,8 @@ try:
         _rd_n += 1
         if not _t0.startswith('/'):
             _rd_bad += 1
+            if len(_rd_badl) < 3:
+                _rd_badl.append('%s -> %s' % (_rp, _t0))
             print('redirect target is not absolute: %s -> %s' % (_rp, _t0), file=sys.stderr)
             continue
         _t, _hop = _t0, 0
@@ -2387,9 +2390,14 @@ try:
                 _ok = False
         if not _ok:
             _rd_bad += 1
+            if len(_rd_badl) < 3:
+                _rd_badl.append('%s -> %s' % (_rp, _t))
             print('redirect target missing: %s -> %s' % (_rp, _t), file=sys.stderr)
-    _rl = ('redirect guard: %d stub(s) · %d bad target(s) · %d chain(s) · %d shortened'
-           % (_rd_n, _rd_bad, _rd_chain, _rd_fix))
+    # (main 31/12 09:11) الحارس اللي بيعدّ لازم يسمّي أول ٣ من اللي عدّه بايظ:
+    # رقم بلا اسم بيتشكّ فيه أسبوع، والاسم بيثبت في ثانية إن الحارس نفسه هو الغلط.
+    _rl = ('redirect guard: %d stub(s) · %d bad target(s) · %d chain(s) · %d shortened · bad: %s'
+           % (_rd_n, _rd_bad, _rd_chain, _rd_fix,
+              ' · '.join(_rd_badl) if _rd_badl else 'none'))
     print(_rl, file=sys.stderr)
     try:
         open('content/redirect-guard.txt', 'w', encoding='utf-8').write(_rl + '\n')
