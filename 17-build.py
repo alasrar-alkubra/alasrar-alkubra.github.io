@@ -5758,7 +5758,7 @@ def _modified_at(slug):
     return str((_load_modified().get(slug) or {}).get('at') or '') or None
 
 
-def _iso_later(a, b):
+def _iso_later(a, b, tol_sec=0):
     """True لو a أحدث من b. مقارنة تاريخ حقيقية مش نصية (المناطق الزمنية بتختلف)،
     ولو الاتنين مش قابلين للقراءة نرجع للمقارنة النصية بدل ما نرمي استثناء.
     (main 28/12 22:27) مفاتيح الطبعة بقت tuple (authored_at, updated_at, وقت الجزء,
@@ -5767,14 +5767,19 @@ def _iso_later(a, b):
         _at = a if isinstance(a, tuple) else (a,)
         _bt = b if isinstance(b, tuple) else (b,)
         for _x, _y in zip(_at, _bt):
-            if _iso_later(_x, _y):
+            if _iso_later(_x, _y, tol_sec):
                 return True
-            if _iso_later(_y, _x):
+            if _iso_later(_y, _x, tol_sec):
                 return False
         return len(_at) > len(_bt)
     try:
         _a = datetime.datetime.fromisoformat(str(a).replace('Z', '+00:00'))
         _b = datetime.datetime.fromisoformat(str(b).replace('Z', '+00:00'))
+        if tol_sec:
+            # (main 31/12 14:03) بصمة الملف وبصمة الصفحة بيتكتبوا في نفس البناء بفارق
+            # ثواني (٥٣–٥٦ ثانية اتشافوا)، فـ«أحدث من» كان بيطلع صفحة سليمة «قديمة».
+            # الفارق الصغير ضجيج داخل البناء، والفارق الكبير هو الصفحة المتأخرة فعلًا.
+            return (_a - _b).total_seconds() > tol_sec
         return _a > _b
     except Exception:
         return str(a) > str(b)
@@ -9793,7 +9798,7 @@ def post_build_checks():
         if not _m:
             _bad_upd.append((s, fn, u, 'no dateModified'))
             continue
-        if _iso_later(u, _m.group(1)):
+        if _iso_later(u, _m.group(1), 180):
             _bad_upd.append((s, fn, u, _m.group(1)))
     print('update body not shown: %d page(s) whose newest edition text is not in the page'
           % len(_bad_body), file=sys.stderr)
