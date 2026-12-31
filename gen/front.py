@@ -209,13 +209,17 @@ class _Used(object):
         for c in cands:
             if c not in self.imgs:
                 return self._take(c), True
-        # main 26/12 04:40: جدول القسم، وبعدها الختم — وممنوع مكتبة قسم تاني.
-        # main 28/12 00:25: الختم مرة واحدة في الصفحة بس. لو اتاخد قبل كده، الكارت
-        # يبقى تايبوجرافي بلا صورة — مش ختم تاني ولا كابشن بلا صورة تحته.
-        _seal = '/assets/lib/neutral.jpg'
-        if _seal in self.imgs:
-            return '', True
-        return self._take(_seal), True
+        # (main 31/12 10:54) جدول القسم بيخلص بسرعة: سياسة ٦ فريم · تكنولوجيا وسيارات ١٢ ·
+        # حوادث ١٣ · عربي ١٩ وكثير منها مصري فبيتشال لخبر غير مصري. والنتيجة كانت ليد
+        # قسم بلا صورة وفيه ٩٢٠ فريم على الديسك. السلسلة بقت:
+        #   نفس القسم ← «أحدث الأخبار» ← أي فريم حر من أي قسم (بعد كل الفلاتر) ← تايبوجرافي.
+        # والختم خرج من السلسلة: لوجو مش صورة خبر — كارت بالختم = «محتاج صورة».
+        for _sec_key in ('akhbar', None):
+            _pool2 = (_section_photos({'section': _sec_key}) if _sec_key else _all_frames())
+            for c in ['/assets/fallback/' + f for f in _pool2]:
+                if c not in self.imgs and self._ok_img(c, it):
+                    return self._take(c), True
+        return '', True
 
 
 def _plain(s):
@@ -853,6 +857,17 @@ LANDMARK = ('abu-simbel', 'pyramid', 'sphinx', 'karnak', 'luxor', 'temple',
             'golden-gate', 'fortress', 'mosque', 'church', 'museum', 'castle')
 
 _USED_GENERIC = {}
+
+
+def _all_frames():
+    # (main 31/12 10:54) كل الفريمات من كل الأقسام، بلا تكرار وبترتيب ثابت — آخر حل
+    # قبل الكارت التايبوجرافي. فلاتر _ok_img (مصري/جرافيك/مستخدم) لسه بتتحكم.
+    _seen = []
+    for _v in SECTION_PHOTO.values():
+        for _f in (_v or ()):
+            if _f not in _seen:
+                _seen.append(_f)
+    return tuple(_seen)
 
 
 def _section_photos(it):
