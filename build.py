@@ -1213,17 +1213,19 @@ try:
 
     try:
         import json as _cj, os as _co
+        from collections import Counter as _CC
         _base = _co.path.dirname(_co.path.abspath(__file__))
         _pc = _cj.load(open(_co.path.join(_base, 'content', 'photo-credits.json'), encoding='utf-8'))
-        _sp = _cj.load(open(_co.path.join(_base, 'content', 'source-photos.json'), encoding='utf-8'))
         _pc = _pc.get('slugs') if isinstance(_pc, dict) and 'slugs' in _pc else _pc
-        _sp = _sp.get('slugs') if isinstance(_sp, dict) and 'slugs' in _sp else _sp
         _pc = _pc if isinstance(_pc, dict) else {}
-        _sp = _sp if isinstance(_sp, dict) else {}
-        _ver = sum(1 for k in _sp if str((_pc.get(k) or '')).strip())
-        print('credits: %d entries · verified %d · unverifiable %d'
-              % (len(_sp), _ver, len(_sp) - _ver), file=sys.stderr)
-        if not _sp:
+        # (main 31/12 09:56) العدّاد بيقرا `verify.status` زي ما هو، وبيطبع كل حالة باسمها:
+        # «verified/unverifiable» لوحدهم كانوا بيلمّوا weak و replaced و check في سلة واحدة.
+        _st = _CC((v.get('verify') or {}).get('status') if isinstance(v, dict) else None
+                  for v in _pc.values())
+        _parts = ' · '.join('%s %d' % (k if k else 'no-status', n)
+                            for k, n in sorted(_st.items(), key=lambda kv: (-kv[1], str(kv[0]))))
+        print('credits: %d entries · %s' % (len(_pc), _parts), file=sys.stderr)
+        if not _pc:
             _RED.append('credits 0 entries')
     except Exception as _ce:
         print('credits: unreadable (%r)' % (_ce,), file=sys.stderr)
