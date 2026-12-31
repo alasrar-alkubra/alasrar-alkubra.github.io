@@ -5755,6 +5755,13 @@ def org_jsonld():
 
 
 def redirect_page(target):
+    # (main 31/12 09:06) التحويل نفسه مسار من الجذر، مش رابط كامل: الرابط الكامل
+    # بيثبّت الدومين، فالزائر اللي جاي من المرآة بيقفز لـgithub.io، وحارس الريدايركت
+    # بيعتبر الهدف «بايظ» لأنه مش بيبدأ بـ/. الكانونيكال واللي بيتعرض للقارئ يفضلوا كاملين.
+    _rel = str(target or '')
+    if _rel.startswith(BASE):
+        _rel = _rel[len(BASE):] or '/'
+    _disp = _rel if _rel.startswith('http') else (BASE + _rel)
     return ('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>انتقلت المادة — الأسرار</title><link rel="canonical" href="%s">'
@@ -5767,7 +5774,7 @@ def redirect_page(target):
             '<body><h1>انتقلت هذه المادة</h1>'
             '<p>الرابط الذي فتحته لم يبق على حاله. تجد ما نشرناه في هذا الشأن هنا.</p>'
             '<p><a href="%s">%s</a></p></body></html>'
-            % (target, target, target, target))
+            % (_disp, _rel, _rel, _disp))
 
 
 # كل صفحة تحويل نكتبها في هذا البناء: سلاگ قديم -> الصفحة الحالية.
