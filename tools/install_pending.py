@@ -17,6 +17,11 @@ STATE = os.path.join(ROOT, 'content', 'payload-state.json')
 STALE_AFTER = 3   # حِمل فشل ٣ تشغيلات متتالية يتعلَّم «بايت» ويتوقف عن إعادة المحاولة
 INDEX = os.path.join(ROOT, 'assets', 'fallback', 'index.json')
 
+# (main 31/12 12:26) الأجزاء كانت بتتجمّع جوّه الحمل الواحد بس، فحمل مقسوم على
+# كذا كوميت كان بيقول «1 من 3» للأبد ويتعلّم بايت. دلوقتي بنلمّ أجزاء كل الحملات
+# لنفس الهدف الأول، وبعدين نطبّق.
+GLOBAL_PARTS = {}
+
 
 def ctime(relpath):
     try:
@@ -70,9 +75,13 @@ def decode_files(files):
         g['parts'][part] = b64
     blobs = {}
     for target, g in groups.items():
+        gp = GLOBAL_PARTS.get(target) or {}
+        for _k, _v in (gp.get('parts') or {}).items():
+            g['parts'].setdefault(_k, _v)
+        of = max(int(g['of'] or 1), int(gp.get('of') or 1))
         have = sorted(g['parts'])
-        if have != list(range(1, g['of'] + 1)):
-            raise ValueError('waiting for parts of %s: %d of %d' % (target, len(have), g['of']))
+        if have != list(range(1, of + 1)):
+            raise ValueError('waiting for parts of %s: %d of %d' % (target, len(have), of))
         blobs[target] = base64.b64decode(''.join(g['parts'][i] for i in have))
     return blobs
 
@@ -171,6 +180,19 @@ def main():
     applied, skipped, failed, pruned = [], [], [], []
     pstate = load_state()
     stale_now = []
+    for p in paths:
+        try:
+            _d = json.load(open(p, encoding='utf-8'))
+        except Exception:
+            continue
+        for _it in (_d.get('files') or []):
+            _t = str(_it.get('path') or '').strip()
+            _b = str(_it.get('b64') or '').strip()
+            if not _t or not _b:
+                continue
+            _g = GLOBAL_PARTS.setdefault(_t, {'of': 1, 'parts': {}})
+            _g['of'] = max(int(_g['of'] or 1), int(_it.get('of') or 1))
+            _g['parts'][int(_it.get('part') or 1)] = _b
     for p in paths:
         name = os.path.basename(p)
         if (pstate.get(name) or {}).get('stale'):
