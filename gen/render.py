@@ -163,8 +163,9 @@ def _pw_refresh():
     return fresh
 
 
-def _pw_next(now):
-    best = None
+def _pw_seq(now):
+    """مواقيت الصلوات الجاية كطوابع (اسم، ثواني) — العدّاد بيتحسب في المتصفح (main 31/12 08:40)."""
+    seq = []
     for key, name in _PW_NAMES:
         if key == 'Sunrise':
             continue
@@ -178,14 +179,26 @@ def _pw_next(now):
         when = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
         if when <= now:
             when += datetime.timedelta(days=1)
-        if best is None or when < best[1]:
-            best = (name, when)
-    if not best:
+        seq.append((when, name))
+    seq.sort()
+    return seq
+
+
+def _pw_next(now):
+    # النص اللي بيطلع من السيرفر فضل زي ما هو (fallback لو الجافاسكريبت ماشتغلش)،
+    # والطوابع جنبه في data-pw عشان المتصفح يعدّل الباقي كل دقيقة.
+    seq = _pw_seq(now)
+    if not seq:
         return ''
-    left = int((best[1] - now).total_seconds() // 60)
+    best = seq[0]
+    left = int((best[0] - now).total_seconds() // 60)
     h, m = left // 60, left % 60
     span = ('بعد %d س %d د' % (h, m)) if h else ('بعد %d د' % m)
-    return '<span class="pwb-next">%s %s</span>' % (best[0], _pw_ar(span))
+    data = json.dumps([[n, int(w.timestamp())] for w, n in seq], ensure_ascii=False,
+                      separators=(',', ':'))
+    data = data.replace('&', '&amp;').replace('<', '&lt;').replace("'", '&#39;')
+    return ("<span class=\"pwb-next\" data-pw='%s'>%s %s</span>"
+            % (data, best[1], _pw_ar(span)))
 
 
 def _pw_bar():
@@ -247,6 +260,20 @@ def _pw_bar():
         'if(n)n.textContent=AR(Math.round(j.current.temperature_2m))+"°";'
         '}).catch(function(){});}catch(e){}})();</script>'
         % (_PW_CITY['lat'], _PW_CITY['lon']))
+    out.append(
+        '<script>(function(){try{'
+        'var el=document.querySelector(".pwb-next");if(!el)return;'
+        'var seq=JSON.parse(el.getAttribute("data-pw")||"[]");if(!seq.length)return;'
+        'var AR=function(v){return String(v).replace(/[0-9]/g,function(d){'
+        'return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[d];});};'
+        'function tick(){var t=Date.now()/1000,pick=null,i;'
+        'for(i=0;i<seq.length;i++){if(seq[i][1]>t){pick=seq[i];break;}}'
+        'if(!pick)return;var left=Math.floor((pick[1]-t)/60);if(left<0)left=0;'
+        'var h=Math.floor(left/60),m=left%60;'
+        'el.textContent=pick[0]+" "+(h?("\u0628\u0639\u062f "+h+" \u0633 "+m+" \u062f")'
+        ':("\u0628\u0639\u062f "+m+" \u062f")).replace(/[0-9]/g,function(d){'
+        'return "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"[d];});}'
+        'tick();setInterval(tick,30000);}catch(e){}})();</script>')
     return ''.join(out)
 # ===== نهاية شريط المواقيت والطقس =====
 
