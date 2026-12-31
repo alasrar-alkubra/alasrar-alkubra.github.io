@@ -53,5 +53,15 @@
   "fails": 3,
   "last_error": "[Errno 21] Is a directory: '/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/content/payloads/neutral-edu-textbooks.part1.json'",
   "stale": true
+ },
+ "fix8-credits-1.json": {
+  "fails": 1,
+  "last_error": "waiting for parts of content/source-photos.json: 1 of 2",
+  "stale": false
+ },
+ "fix8-credits-2.json": {
+  "fails": 1,
+  "last_error": "waiting for parts of content/source-photos.json: 1 of 2",
+  "stale": false
  }
 }

@@ -1,8 +1,23 @@
 {
  "applied": [],
- "failed": [],
+ "failed": [
+  {
+   "payload": "fix8-credits-1.json",
+   "error": "waiting for parts of content/source-photos.json: 1 of 2",
+   "fails": 1,
+   "stale": false
+  },
+  {
+   "payload": "fix8-credits-2.json",
+   "error": "waiting for parts of content/source-photos.json: 1 of 2",
+   "fails": 1,
+   "stale": false
+  }
+ ],
  "pruned": [],
  "pending_after": [
+  "fix8-credits-1.json",
+  "fix8-credits-2.json",
   "today4-1-2026-12-21.json",
   "today4r-5-2026-12-21.json"
  ],
