@@ -1,7 +1,7 @@
 {
  "applied": [
   {
-   "payload": "so3-p1.json",
+   "payload": "so5-p1.json",
    "files": [
     "17-build.py"
    ],
@@ -9,7 +9,7 @@
    "frames": 0
   },
   {
-   "payload": "so3-p2.json",
+   "payload": "so5-p2.json",
    "files": [],
    "already": [
     "17-build.py"
@@ -17,31 +17,7 @@
    "frames": 0
   },
   {
-   "payload": "so3-p3.json",
-   "files": [],
-   "already": [
-    "17-build.py"
-   ],
-   "frames": 0
-  },
-  {
-   "payload": "so4-p1.json",
-   "files": [
-    "17-build.py"
-   ],
-   "already": [],
-   "frames": 0
-  },
-  {
-   "payload": "so4-p2.json",
-   "files": [],
-   "already": [
-    "17-build.py"
-   ],
-   "frames": 0
-  },
-  {
-   "payload": "so4-p3.json",
+   "payload": "so5-p3.json",
    "files": [],
    "already": [
     "17-build.py"

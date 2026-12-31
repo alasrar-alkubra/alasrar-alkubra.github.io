@@ -2015,6 +2015,11 @@ SEC_OVR = []
 SEC_MAP_N = 0
 SEC_WIRE = {}
 SEC_DROP = []
+# (main 31/12 16:02) التجربة: الاوفيرايد بره، ومسح الصف القديم فاضل. لو الصفحة
+# فضلت بالنص الجديد، الاوفيرايد كان ديكور وبيفضل بره. سطر واحد يرجع.
+SEC_OVERRIDE_ON = False
+SEC_MIS = {}
+SEC_SCAN = [0, 0]
 ED_NO_AUTHORED = [0]
 
 
@@ -2118,8 +2123,10 @@ def _merge_edition_parts(raw):
     # بيفضل بقسمه زي ما هو (main 31/12 15:15 شرط ٣).
     # البادئة `edition:` مقصودة: هي البادئة الوحيدة اللي _want في refresh.yml
     # بيجمعها، فالسطر بيوصل build-notes من غير ما نلمس الوركفلو.
-    global SEC_OVR, SEC_MAP_N, SEC_WIRE
+    global SEC_OVR, SEC_MAP_N, SEC_WIRE, SEC_MIS, SEC_SCAN
     SEC_OVR = []
+    SEC_MIS = {}
+    SEC_SCAN = [0, 0]
     SEC_MAP_N = 0
     try:
         _wsec = {}
@@ -2139,6 +2146,8 @@ def _merge_edition_parts(raw):
                     _wsec[_ws] = _wc
             if _wsec:
                 break
+        SEC_MAP_N = len(_wsec)
+        SEC_WIRE.update(_wsec)
         if not _wsec:
             print('section override: 0 - wire section map not available, '
                   'parts keep their own section', file=sys.stderr)
@@ -2146,20 +2155,21 @@ def _merge_edition_parts(raw):
             for _e3 in (_pd3.get('entries') or _pd3.get('rows') or []):
                 if not isinstance(_e3, dict):
                     continue
+                SEC_SCAN[0] += 1
                 _s3 = str(_e3.get('slug') or '').strip()
                 _c3 = _wsec.get(_s3)
                 _o3 = str(_e3.get('section') or '').strip()
                 if not _c3 or not _o3 or _c3 == _o3:
+                    continue
+                SEC_SCAN[1] += 1
+                SEC_MIS[_s3] = (_o3, _c3)
+                if not SEC_OVERRIDE_ON:
                     continue
                 _e3['section'] = _c3
                 _e3['slot'] = 'section:' + _c3
                 SEC_OVR.append((_s3, _o3, _c3))
                 print('section override: %s %s \u2192 %s (from wire)'
                       % (_s3, _o3, _c3), file=sys.stderr)
-        SEC_MAP_N = len(_wsec)
-        SEC_WIRE.update(_wsec)
-        print('section override: count %d changed, map %d slug(s)'
-              % (len(SEC_OVR), SEC_MAP_N), file=sys.stderr)
     except Exception as _exc3:
         print('section override: SKIPPED (%r) - parts keep their own section'
               % (_exc3,), file=sys.stderr)
@@ -2321,8 +2331,8 @@ def _merge_edition_parts(raw):
     # (main 31/12 15:15) الصف اللي اتنقل بالـoverride ما يسيبش نسخة في خانته القديمة:
     # خبر واحد بخانتين = كارتين بنفس السلَغ، وواحد بعنوان قديم. الصفحة في خانة الواير،
     # فالنسخة التانية تتشال. الرقم بيتطبع في السطر الموحّد آخر البناء.
-    if SEC_OVR:
-        _ovr_slugs = set(x[0] for x in SEC_OVR)
+    if SEC_MIS:
+        _ovr_slugs = set(SEC_MIS)
         _dropped = []
         for _k2 in [k for k in list(base) if k[1] in _ovr_slugs]:
             _ws2 = SEC_WIRE.get(_k2[1])
@@ -10152,17 +10162,16 @@ if __name__ == '__main__':
         raise
     except Exception as _cl:
         print('links: SKIPPED (%r)' % (_cl,), file=sys.stderr)
-    # (main 31/12 15:15) السطر الموحّد في آخر البناء: قاعدة «آخر سطرين لكل بادئة»
-    # في refresh.yml بتقصّ سطور 'edition:' اللي بتتطبع بدري، فالسطر ده بيتطبع بعد كل
-    # حاجة عشان يبقى آخر سطر بالبادئة دي ويوصل build-notes. تحذير، مفيش exit.
+    # (main 31/12 16:02) العدّاد بقى بيقيس **أخبار** مش صفوف، والمقام قبل الرقم:
+    # عدد الأجزاء والصفوف اللي اتفحصت، وبعده عدد السلَغ المختلفة. سطر لوج بس.
     try:
-        if SEC_OVR:
-            print('edition: section override %d part(s) moved to the wire section (map %d): %s'
-                  % (len(SEC_OVR), SEC_MAP_N,
-                     ' \u00b7 '.join('%s %s\u2192%s' % x for x in SEC_OVR[:6])), file=sys.stderr)
-        else:
-            print('edition: section override 0 part(s) needed a section change (map %d)'
-                  % SEC_MAP_N, file=sys.stderr)
+        print('section override: scanned %d part row(s) of %d row(s) \u00b7 %d slug(s) disagree with the wire \u00b7 override %s \u00b7 dropped %d stale row(s)'
+              % (SEC_SCAN[1], SEC_SCAN[0], len(SEC_MIS),
+                 'ON' if SEC_OVERRIDE_ON else 'OFF', len(SEC_DROP)), file=sys.stderr)
+        if SEC_MIS:
+            print('section override: slugs %s'
+                  % ' \u00b7 '.join('%s %s\u2192%s' % (k, v[0], v[1])
+                                     for k, v in list(SEC_MIS.items())[:6]), file=sys.stderr)
     except Exception as _so_exc:
-        print('edition: section override line failed (%r)' % (_so_exc,), file=sys.stderr)
+        print('section override: line failed (%r)' % (_so_exc,), file=sys.stderr)
     fb_usage_flush()
