@@ -1,32 +1,11 @@
 {
- "applied": [
-  {
-   "payload": "fix8-credits-both.json",
-   "files": [
-    "content/source-photos.json"
-   ],
-   "already": [],
-   "frames": 0
-  }
+ "applied": [],
+ "failed": [],
+ "pruned": [
+  "content/payloads/fix8-credits-1.json",
+  "content/payloads/fix8-credits-2.json"
  ],
- "failed": [
-  {
-   "payload": "fix8-credits-1.json",
-   "error": "waiting for parts of content/source-photos.json: 1 of 2",
-   "fails": 3,
-   "stale": true
-  },
-  {
-   "payload": "fix8-credits-2.json",
-   "error": "waiting for parts of content/source-photos.json: 1 of 2",
-   "fails": 3,
-   "stale": true
-  }
- ],
- "pruned": [],
  "pending_after": [
-  "fix8-credits-1.json",
-  "fix8-credits-2.json",
   "today4-1-2026-12-21.json",
   "today4r-5-2026-12-21.json"
  ],
@@ -45,6 +24,18 @@
   "today4r-5-2026-12-21.json"
  ],
  "stale_skipped": [
+  {
+   "payload": "fix8-credits-1.json",
+   "fails": 3,
+   "since": "2026-12-31T05:15:03+0000",
+   "error": "waiting for parts of content/source-photos.json: 1 of 2"
+  },
+  {
+   "payload": "fix8-credits-2.json",
+   "fails": 3,
+   "since": "2026-12-31T05:15:03+0000",
+   "error": "waiting for parts of content/source-photos.json: 1 of 2"
+  },
   {
    "payload": "today4-1-2026-12-21.json",
    "fails": 3,
