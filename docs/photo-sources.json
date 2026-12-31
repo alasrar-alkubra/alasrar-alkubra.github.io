@@ -20800,6 +20800,66 @@
    "credit": "الصورة: سكاي نيوز عربية",
    "from": "jsonld",
    "match": "alt/title"
+  },
+  "sndwq-alhkayat-yayd-tqdym-khyal-alzl-ala-msrh-byt-alshymy-d18e": {
+   "page": "https://www.elbalad.news/7238392",
+   "image": "https://media.elbalad.news/2026/12/large/591267310218202612311025362536.jpg",
+   "alt": "",
+   "fetched": "2026-12-31",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "og",
+   "match": "alt/title"
+  },
+  "dbt-49-nwaa-mn-alsla-almkhalfa-wmeat-alabwat-fy-hmla-btmwyn-c051": {
+   "page": "https://www.elbalad.news/7238391",
+   "image": "https://media.elbalad.news/2026/12/large/69755543394202612311025412541.jpg",
+   "alt": "",
+   "fetched": "2026-12-31",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "og",
+   "match": "alt/title"
+  },
+  "msra-shab-wasaba-waldth-fy-anhyar-mnzl-bqrya-albrba-fy-asywt-d18e": {
+   "page": "https://www.elbalad.news/7238367",
+   "image": "https://media.elbalad.news/2026/12/large/6949507505312026123110060363.jpg",
+   "alt": "منزل أسيوط المنهار",
+   "fetched": "2026-12-31",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "jsonld",
+   "match": "caption"
+  },
+  "mktba-alaskndrya-ttrh-amlat-wmydalyat-tdhkarya-twthq-mhtat-f-43b7": {
+   "page": "https://www.elbalad.news/7238389",
+   "image": "https://media.elbalad.news/2026/12/large/70429526872202612311021162116.jpg",
+   "alt": "",
+   "fetched": "2026-12-31",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "og",
+   "match": "alt/title"
+  },
+  "qanwn-jdyd-yhwl-arsda-mn-thya-msr-walshhda-lmjma-alajhza-alt-d4c9": {
+   "page": "https://www.elbalad.news/7234468",
+   "image": "https://media.elbalad.news/2026/12/large/623125206056120261209030251251.jpg",
+   "alt": "",
+   "fetched": "2026-12-31",
+   "resolution": "600x338",
+   "credit": "الصورة: البلد",
+   "from": "og",
+   "match": "alt/title"
+  },
+  "dbt-9-atnan-dqyq-khlal-hmlat-ala-almkhabz-alsyahya-walmdama-4b8a": {
+   "page": "https://www.cairo24.com/2557143",
+   "image": "https://cdn.cairo24.com/UploadCache/libfiles/188/9/800x450o/532.webp",
+   "alt": "دقيق - أرشيفية",
+   "fetched": "2026-12-31",
+   "resolution": "800x450",
+   "credit": "الصورة: القاهرة ٢٤",
+   "from": "jsonld",
+   "match": "alt/title"
   }
  }
 }

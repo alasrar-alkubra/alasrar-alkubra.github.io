@@ -1,7 +1,6 @@
 missing image: /assets/news/yt-dKNp7unhvp4.jpg -> /assets/fallback/neutral-news-road-fog.jpg on /index.html
-missing image: /assets/news/yt-Dzntu-qNEOE.jpg -> /assets/fallback/neutral-news-road-car-fog.jpg on /index.html
-missing image: /assets/news/yt-ewtGbttEsMQ.jpg -> /assets/fallback/neutral-news-facade-window.jpg on /index.html
-missing image: /assets/news/yt-jauUf-oCRrw.jpg -> /assets/fallback/neutral-news-courtyard-buildings.jpg on /index.html
+missing image: /assets/news/yt-sqWp2XKbl4Y.jpg -> /assets/fallback/neutral-news-road-car-fog.jpg on /index.html
+missing image: /assets/news/yt-bivjdEx8uCY.jpg -> /assets/fallback/neutral-news-facade-window.jpg on /index.html
 missing image: /assets/news/yt-mWq80ufFAbA.jpg -> /assets/fallback/neutral-news-road-fog.jpg on /section/akhbar/page/34/index.html
 missing image: /assets/news/yt-bivjdEx8uCY.jpg -> /assets/fallback/neutral-news-road-fog.jpg on /section/misr/page/29/index.html
 missing image: /assets/news/yt-PMbWrFJfx_s.jpg -> /assets/fallback/neutral-news-road-fog.jpg on /section/misr/page/24/index.html
@@ -211,6 +210,7 @@ photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/weat
 no photo: added /assets/fallback/weather-sea.jpg to /news/dbt-saeq-nql-qad-aks-alatjah-bhmwla-zaeda-fy-alghrbya-e375/
 assign: /assets/fallback/neutral-sport-pitch-empty.jpg on /news/nady-qtr-ywqf-3-laabyn-bfryq-b-lmda-5-mbaryat-8ecf/
 no photo: added /assets/fallback/weather-sea.jpg to /news/bad-150-ywma-mn-alzwaj-tayyd-alsjn-almshdd-larws-almrj-bthma-bb29/
+photo re-pick: /assets/fallback/data-center.jpg -> /assets/fallback/dam-reservoir.jpg on /news/faynnshal-taymz-akhtraq-alktrwny-ydrb-wkala-altaqa-alnwwya-a-bdd6/
 no photo: added /assets/fallback/dam-reservoir.jpg to /news/lhma-malwmat-jnaeya-dbt-shqyqyn-lsrqa-hqyba-syda-bastkhdam-d-0805/
 photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/dam-reservoir.jpg on /news/wzyr-kharjya-alfatykan-ytsl-breys-ayran-wydaw-lhwar-mn-ajl-a-c993/
 photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/weather-sea.jpg on /news/nbyl-fhmy-yhshd-aldam-lmbadra-lwqf-atlaq-alnar-bmnatq-alnzaa-5a71/
@@ -373,7 +373,6 @@ photo re-pick: /assets/fallback/european-central-bank.jpg -> /assets/fallback/we
 no photo: added /assets/fallback/weather-sea.jpg to /news/aljysh-alasraeyly-tdmyr-250-mnzwma-dfaa-jwy-ayranya-w-11-alf-hdf-fy-lbnan-5c9e/
 photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/weather-sea.jpg on /news/anqtaa-alkhrba-an-dnybrw-alawkranya-wtatl-almtrw-walqtarat-5918/
 photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/weather-sea.jpg on /news/mhrjan-brlyn-alsynmaea-ymnh-jws-fan-sant-aldb-aldhhba-alfkhr-cbb9/
-no photo: added /assets/fallback/weather-sea.jpg to /news/msra-shab-wasaba-waldth-fy-anhyar-mnzl-bqrya-albrba-fy-asywt-d18e/
 photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/dam-reservoir.jpg on /news/tramb-altryq-mftwh-amam-bya-af-35-ltrkya-dbc3/
 no photo: added /assets/fallback/dam-reservoir.jpg to /news/alsytra-ala-hryq-dakhl-wrsha-fa-altalbya-a889/
 photo re-pick: /assets/fallback/data-center.jpg -> /assets/fallback/dam-reservoir.jpg on /news/akhbar-altknwlwjya-qrasna-ykhtrqwn-mwqaa-lsrqa-byanat-btaqat-76f9/
@@ -489,7 +488,7 @@ photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/dam-
 photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/dam-reservoir.jpg on /news/bnk-hndy-yalq-mwaqta-tHwylat-alamwal-althmnya-bad-hjwm/
 photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/dam-reservoir.jpg on /news/nadr-abw-allyf-yqwL-ghna-slf-wdyn-qbl-jwrj-wswf/
 photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/dam-reservoir.jpg on /news/Hbs-almthm-bqtl-shqyqh-bsbab-khlafat-bynhma-balshykh-zayd/
-photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/dam-reservoir.jpg on /news/hjwm-jdyd-ala-khfr-alswahl-fy-adn-walsawdya-taln-aatrad-sarw-b4ff/
+photo re-pick: /assets/fallback/power-pylon.jpg -> /assets/fallback/dam-reservoir.jpg on /news/hjwm-jdyd-ala-khfr-alswahl-fy-adn-walsawdya-taln-aatrad-sarw-b4ff/
 assign: /assets/fallback/neutral-world-european-facade-detail.jpg on /news/balasma-aljyl-aljdyd-lqada-aalm-aljryma-fy-almksyk-9a84/
 photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/weather-sea.jpg on /news/albrlman-alarby-reasa-almmlka-alarbya-alsawdya-lqma-alashryn-6d39/
 photo re-pick: /assets/fallback/data-center.jpg -> /assets/fallback/weather-sea.jpg on /news/alansan-wslwbaghanda-wayjnsy-klmat-alaam-tht-wtaa-aldhka-ala-b99f/
@@ -619,7 +618,6 @@ no photo: added /assets/fallback/weather-sea.jpg to /news/alnyaba-thqq-fy-alathw
 photo re-pick: /assets/fallback/european-central-bank.jpg -> /assets/fallback/weather-sea.jpg on /news/hkm-amryky-yhmy-mwdyrna-mn-dfa-mlyar-dwlar-fy-nzaa-braat-lqa-7506/
 no photo: added /assets/fallback/dam-reservoir.jpg to /news/alghrbya-dbt-tn-w200-kylw-mlh-taam-mjhwla-almsdr-dakhl-msna-8669/
 photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/weather-sea.jpg on /news/alsytra-ala-hryq-ashtal-bjraj-fy-abw-alnmrs-dwn-asabat-90a7/
-photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/dam-reservoir.jpg on /news/mktba-alaskndrya-ttrh-amlat-wmydalyat-tdhkarya-twthq-mhtat-f-43b7/
 no photo: added /assets/fallback/dam-reservoir.jpg to /news/dbt-qdaya-atjar-balnqd-alajnby-bqyma-tjawzt-mlywn-jnyh-fy-24-01a8/
 no photo: added /assets/fallback/dam-reservoir.jpg to /news/alsjn-almshdd-10-snwat-lmthm-bqtl-shkhs-bsbb-khlafat-fy-swha-27e1/
 photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/dam-reservoir.jpg on /news/alslam-alan-ayznkwt-ymdy-fy-mkhttat-bna-2688-whda-astytanya-7a8e/
@@ -745,7 +743,7 @@ no photo: added /assets/fallback/neutral-health-cotton-swabs-linen.jpg to /news/
 photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/weather-sea.jpg on /news/makrwn-rda-ala-trmb-an-kan-hnak-bld-yryd-alslam-fhw-awkranya-3c04/
 photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/weather-sea.jpg on /news/ajtmaa-wzary-dwly-fy-brlyn-lldfa-nhw-tswya-dblwmasya-llhrb-a-dad4/
 photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/weather-sea.jpg on /news/albrlman-alarby-ydyn-alaatdaat-alayranya-ala-alkwyt-wyhdhr-m-ab04/
-photo re-pick: /assets/fallback/data-center.jpg -> /assets/fallback/weather-sea.jpg on /news/akhtraq-alktrwny-ytal-3-shrkat-tyran-wthdhyr-llmsafryn-9eff/
+photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/weather-sea.jpg on /news/akhtraq-alktrwny-ytal-3-shrkat-tyran-wthdhyr-llmsafryn-9eff/
 no photo: added /assets/fallback/weather-sea.jpg to /news/alnyaba-ttalb-bsraa-althryat-lkshf-ghmwd-alathwr-ala-jtha-da-11de/
 photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/dam-reservoir.jpg on /news/dmyat-wkfr-alshykh-wshmal-syna-wmtrwh-tndm-lltamyn-alshy-als-7947/
 assign: /assets/fallback/neutral-sport-pitch-empty.jpg on /news/alywm-alzmalk-ywajh-altyran-bdwry-altaera-fy-aaada-mbaraa-az-82f7/
@@ -825,7 +823,6 @@ assign: /assets/fallback/neutral-sport-ball-grass.jpg on /news/yw-yfa-yaqab-mars
 photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/dam-reservoir.jpg on /news/mdmra-amyrkya-tbhr-fy-bhr-alarb-ma-tshdyd-hsar-ayran-b437/
 photo re-pick: /assets/fallback/data-center.jpg -> /assets/fallback/weather-sea.jpg on /news/alraq-ystmr-hjb-tylyjram-hty-ashar-akhr-ladm-amtthal-alshrka-llmttlbat-6e2a/
 photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/weather-sea.jpg on /news/alhwt-alazrq-akbr-hywan-aash-ala-alard-aaysh-maana-dlwqty-jyxa/
-no photo: added /assets/fallback/dam-reservoir.jpg to /news/dbt-9-atnan-dqyq-khlal-hmlat-ala-almkhabz-alsyahya-walmdama-4b8a/
 no photo: added /assets/fallback/weather-sea.jpg to /news/8-dwl-astmrar-gharat-asraeyl-bghza-yfaqm-alkartha-alansanya-180c/
 photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/weather-sea.jpg on /news/mabd-hybs-balwady-aljdyd-yHky-tarykh-4-aSwr/
 photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/dam-reservoir.jpg on /news/hjwm-ala-naqla-qbala-swaHl-aman-wfqdan-bHaryn-hndyyn/
@@ -1001,7 +998,6 @@ photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/dam-
 no photo: added /assets/fallback/dam-reservoir.jpg to /news/dbt-talba-wnjl-khaltha-bad-tdawl-fydyw-alqa-hjara-wqmama-ala-53eb/
 no photo: added /assets/fallback/dam-reservoir.jpg to /news/dbt-4-tlab-fy-swhaj-bad-tdawl-fydyw-ltsrfat-khadsha-llhya-81c3/
 photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/dam-reservoir.jpg on /news/alqlm-alazrq-wmmnwa-alrsas-talymat-amthanat-nsf-alaam-llabtd-df92/
-no photo: added /assets/fallback/dam-reservoir.jpg to /news/dbt-49-nwaa-mn-alsla-almkhalfa-wmeat-alabwat-fy-hmla-btmwyn-c051/
 photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/dam-reservoir.jpg on /news/aalan-dwral-twafq-bshan-hrmz-wkhlafat-bshan-ayran-adrj-aalan-250f/
 photo re-pick: /assets/fallback/neutral-news-road-fog.jpg -> /assets/fallback/weather-sea.jpg on /news/jy-by-ty-6-3-astra-idrak-llswt-walfydyw-wwda-amal-ymtd-lsaat/
 photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/weather-sea.jpg on /news/alawla-mn-nwaha-alamyn-alaam-lljamaa-alarbya-ybda-zyara-rsmy-9cf8/
@@ -1140,7 +1136,6 @@ photo re-pick: /assets/fallback/european-central-bank.jpg -> /assets/fallback/we
 no photo: added /assets/fallback/dam-reservoir.jpg to /news/hmlat-amnya-bkafa-qtaaat-alaasma-lrsd-tjar-almkhdrat-wjraem-5fd4/
 assign: /assets/fallback/neutral-sport-basketball-ball-floor.jpg on /news/nhayyat-dwry-alswbr-lltayra-tntlq-26-dysmbr-wtkhtm-27-mars/
 photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/dam-reservoir.jpg on /news/bnfsj-tjrba-wjyh-whba-alfnya-althrya-3e45/
-photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/weather-sea.jpg on /news/sndwq-alhkayat-yayd-tqdym-khyal-alzl-ala-msrh-byt-alshymy-d18e/
 photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/dam-reservoir.jpg on /news/khatm-almasa-alwrdya-yhqq-5-mlayyn-dwlar-wytsdr-mzad-swthba-30f8/
 photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/dam-reservoir.jpg on /news/alsyn-ttwad-washntn-btdabyr-mdada-athr-tshdyd-qywd-tsdyr-alr-d966/
 photo re-pick: /assets/fallback/parliament-of-egypt.jpg -> /assets/fallback/dam-reservoir.jpg on /news/tramb-ywqa-amr-tnfydhy-bhzr-thwylat-almwal-ila-alswmal-07da/
