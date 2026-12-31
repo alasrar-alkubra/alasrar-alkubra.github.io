@@ -1118,81 +1118,9 @@ try:
     _BLK_STAT = [0, 0]
     exec(compile(_src, '17-build.py', 'exec'))
 
-    # (main 31/12 09:31) صفر كارت فاضي — مش الرئيسية بس: أي كارت خبر بلا صورة بياخد
-    # صورته من assets/news لو موجودة، وإلا بديل تايبوجرافي باسم القسم. والسطر بيسمّي
-    # أول ٣ بالاسم عشان الرقم يتشكّ فيه في ثانية (main 31/12 09:11).
-    def _empty_cards_pass(_root=None, _assets=None):
-        import glob as _eg, os as _eo, re as _er
-        # (main 31/12 09:31) المسارات مطلقة من مكان build.py: البناء بيغيّر مجلد العمل،
-        # فـ glob نسبي كان بيرجع صفر ويمرّ من غير ما يصلّح حاجة.
-        _base = _eo.path.dirname(_eo.path.abspath(__file__))
-        _root = _root or _eo.path.join(_base, 'docs')
-        _assets = _assets or _eo.path.join(_base, 'assets', 'news')
-        _have = {}
-        for _f in _eg.glob(_eo.path.join(_assets, '*')):
-            _b = _eo.path.basename(_f)
-            if '.' in _b:
-                _have.setdefault(_b.rsplit('.', 1)[0], _b)
-        _card = _er.compile(r'<article class="f2-card(?:[^"]*)">[\s\S]*?</article>')
-        _n = 0
-        _names = []
-        _scanned = [0]
-        _left = [0]
-        for _p in _eg.glob(_eo.path.join(_root, '**', 'index.html'), recursive=True):
-            try:
-                _h = open(_p, encoding='utf-8').read()
-            except OSError:
-                continue
-            if 'f2-card' not in _h:
-                continue
-            _ch = [0]
-
-            def _fix(_m):
-                _blk = _m.group(0)
-                if '<img' in _blk or 'f2-typo' in _blk:
-                    return _blk
-                _sm = _er.search(r'<a href="/news/([^"/]+)/">', _blk)
-                if not _sm:
-                    return _blk
-                _slug = _sm.group(1)
-                if _slug in _have:
-                    _media = ('<span class="f2-card-m"><img src="/assets/news/%s" alt="" '
-                              'width="800" height="450" loading="lazy" '
-                              'referrerpolicy="no-referrer"></span>' % _have[_slug])
-                else:
-                    _chip = _er.search(r'<span class="f2-chip">([^<]*)</span>', _blk)
-                    _media = ('<span class="f2-card-m"><span class="f2-typo"><b>%s</b></span></span>'
-                              % (_chip.group(1) if _chip else ''))
-                _ch[0] += 1
-                if len(_names) < 3:
-                    _names.append(_slug)
-                return _blk.replace(_sm.group(0), _sm.group(0) + _media, 1)
-
-            _nh = _card.sub(_fix, _h)
-            _scanned[0] += len(_card.findall(_h))
-            _left[0] += len([_m for _m in _card.finditer(_nh)
-                             if '<img' not in _m.group(0) and 'f2-typo' not in _m.group(0)])
-            if _ch[0]:
-                _n += _ch[0]
-                try:
-                    open(_p, 'w', encoding='utf-8').write(_nh)
-                except OSError:
-                    pass
-        return _n, _names, _scanned[0], _left[0]
-
     # (main 31/12 09:54) كل مسار بيعدّ لازم يطبع **اللي شافه من المصدر** الأول.
     # صفر من مصدر فاضي أسوأ رقم في المشروع: بيقول «تمام» وهو مش شايف حاجة — فبقى أحمر.
     _RED = []
-    try:
-        _ec_n, _ec_names, _ec_scan, _ec_left = _empty_cards_pass()
-        print('empty cards: scanned %d cards · fixed %d · empty %d · first: %s'
-              % (_ec_scan, _ec_n, _ec_left,
-                 ', '.join(_ec_names) if _ec_names else 'none'), file=sys.stderr)
-        if _ec_scan == 0:
-            _RED.append('empty cards scanned 0')
-    except Exception as _ec:
-        print('empty cards pass failed: %r' % (_ec,), file=sys.stderr)
-        _RED.append('empty cards pass failed')
 
     try:
         import glob as _fg, os as _fo, json as _fj
