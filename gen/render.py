@@ -244,8 +244,11 @@ def _pw_bar():
                   '<span class="pwb-src">بيان الأرصاد</span></span>' % ' '.join(parts))
         else:
             mm = '<span class="pwb-mm pwb-est">تقدير</span>'
-        out.append('<span class="pwb-grp pwb-w">الطقس · %s <span class="pwb-now">%s°</span>%s</span>'
-                   % (st.get('city') or _PW_CITY['name'], _pw_ar(w['now']), mm))
+        # (main 31/12 10:05) رقم الحرارة مش يتطبع من السيرفر: البناء بيتغيّر كل ٨–١٠
+        # دقايق، فالرقم بيتغيّر معاه وكل ~٤٢٠٠ صفحة بتتكتب من جديد (churn). السيرفر
+        # بيطبع اسم المدينة بس، والـJS تحت بيحط الرقم من نفس نداء Open-Meteo ومعاه «تقدير».
+        out.append('<span class="pwb-grp pwb-w">الطقس · %s <span class="pwb-now"></span>%s</span>'
+                   % (st.get('city') or _PW_CITY['name'], mm))
     stamp = st.get('fetched_at') or ''
     if stamp and (st.get('prayers_from') or st.get('weather_from')):
         out.append('<span class="pwb-t">آخر قراءة محفوظة %s</span>'
@@ -259,7 +262,10 @@ def _pw_bar():
         '&timezone=Africa%%2FCairo&forecast_days=1").then(function(r){return r.json();})'
         '.then(function(j){var w=document.querySelector(".pwb-w");if(!w||!j.current)return;'
         'var n=w.querySelector(".pwb-now");'
-        'if(n)n.textContent=AR(Math.round(j.current.temperature_2m))+"°";'
+        'if(n){n.textContent=AR(Math.round(j.current.temperature_2m))+"°";'
+        'if(!w.querySelector(".pwb-est")){'
+        'var e=document.createElement("span");e.className="pwb-est";e.textContent="تقدير";'
+        'if(n.parentNode)n.parentNode.insertBefore(e,n.nextSibling);}}'
         '}).catch(function(){});}catch(e){}})();</script>'
         % (_PW_CITY['lat'], _PW_CITY['lon']))
     out.append(
