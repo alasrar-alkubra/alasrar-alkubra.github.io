@@ -108,7 +108,10 @@ def apply_payload(path):
             already.append(target)
             continue
         ttime = ctime(target)
-        if (not _shallow) and ttime is not None and ptime is not None and ttime >= ptime:
+        # (main 31/12 12:22) في شيك أوت depth=1 كل ملف بيرجع وقت HEAD نفسه،
+        # فـ«يساوي» معناه «مش معروف مين الأقدم» مش «الهدف أحدث». الحارس ما يرفضش
+        # غير لما الهدف أحدث فعلاً — وإلا كل حمل على ملف موجود بيترفض للأبد.
+        if (not _shallow) and ttime is not None and ptime is not None and ttime > ptime:
             stale.append(target)
             continue
         os.makedirs(os.path.dirname(dest) or '.', exist_ok=True)
