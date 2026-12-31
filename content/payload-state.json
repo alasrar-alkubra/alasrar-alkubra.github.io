@@ -79,11 +79,16 @@
   "stale_since": "2026-12-31T09:15:42+0000"
  },
  "sluglock-p1.json": {
-  "fails": 1,
+  "fails": 2,
   "last_error": "waiting for parts of 17-build.py: 1 of 3",
   "stale": false
  },
  "sluglock-p2.json": {
+  "fails": 2,
+  "last_error": "waiting for parts of 17-build.py: 1 of 3",
+  "stale": false
+ },
+ "sluglock-p3.json": {
   "fails": 1,
   "last_error": "waiting for parts of 17-build.py: 1 of 3",
   "stale": false
