@@ -77,5 +77,15 @@
   "last_error": "waiting for parts of content/frames-index.json: 1 of 2",
   "stale": true,
   "stale_since": "2026-12-31T09:15:42+0000"
+ },
+ "sluglock-p1.json": {
+  "fails": 1,
+  "last_error": "waiting for parts of 17-build.py: 1 of 3",
+  "stale": false
+ },
+ "sluglock-p2.json": {
+  "fails": 1,
+  "last_error": "waiting for parts of 17-build.py: 1 of 3",
+  "stale": false
  }
 }
