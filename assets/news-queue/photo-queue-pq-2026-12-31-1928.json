@@ -1,0 +1,59 @@
+{
+ "batch_id": "pq-2026-12-31-1928",
+ "created_at": "2026-12-31T19:49:44+00:00",
+ "filter": "floor 600 + stamp/logo/watermark (unchanged)",
+ "items": [
+  {
+   "n": 1,
+   "slug": "mnsa-hsyn-llftwa-tsjl-24-alf-mstkhdm-fy-awl-48-saaa-b36c",
+   "image_path": "pq-2026-12-31-1928/001.jpg",
+   "w": 1200,
+   "h": 675,
+   "source_page": "https://www.cairo24.com/2557418",
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/5/1200x675o/110.webp",
+   "source_host": "www.cairo24.com",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "481f5afdf4d5943fcd5628c52e8bdadd93a3d330",
+   "from": "img",
+   "alt": "أخبار  \r\nمنصة حصين",
+   "match": "caption",
+   "dup_of": null
+  },
+  {
+   "n": 2,
+   "slug": "frnsa-talq-mwqa-btaqat-alhwya-wjwazat-alsfr-bad-srqa-byanat-f904",
+   "image_path": "pq-2026-12-31-1928/002.jpg",
+   "w": 1500,
+   "h": 1000,
+   "source_page": "https://aawsat.com/node/5358991",
+   "candidate_url": "https://aawsat.com/s3/files/styles/1037xauto/public/2026-12/1932003.jpeg.webp",
+   "source_host": "aawsat.com",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "9eff39aab1b574bc9c446a76e6b349d573b733f1",
+   "from": "img",
+   "alt": "عناصر من الشرطة الفرنسية خلال حراسة كاتدرائية نوتردام ستراسبورغ شرق فرنسا (أ.ف.ب)",
+   "match": "alt/title",
+   "dup_of": null
+  },
+  {
+   "n": 3,
+   "slug": "mntkhb-msr-mwalyd-2007-yfwz-ala-alswdan-bthlathya-astadada-l-2a18",
+   "image_path": "pq-2026-12-31-1928/003.jpg",
+   "w": 600,
+   "h": 338,
+   "source_page": "https://www.elbalad.news/7238977",
+   "candidate_url": "https://media.elbalad.news/2026/12/large/772145832480620261231034304434.jpg",
+   "source_host": "www.elbalad.news",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "ede06ab5a80c48cf5a03b9c9cb6df8a23fd2ef55",
+   "from": "img",
+   "alt": "عبدالستار صبري يعلن قائمة منتخب مصر مواليد 2010 استعدادا لأمم أفريقيا",
+   "match": "caption",
+   "dup_of": null
+  }
+ ],
+ "sheets": []
+}
