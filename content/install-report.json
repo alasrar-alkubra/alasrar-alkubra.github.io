@@ -1,44 +1,65 @@
 {
- "applied": [],
- "failed": [
+ "applied": [
   {
    "payload": "swaps1-p1.json",
-   "error": "waiting for parts of content/source-photos.json: 5 of 7",
-   "fails": 2,
-   "stale": false
+   "files": [
+    "content/source-photos.json"
+   ],
+   "already": [],
+   "frames": 0
   },
   {
    "payload": "swaps1-p2.json",
-   "error": "waiting for parts of content/source-photos.json: 5 of 7",
-   "fails": 2,
-   "stale": false
+   "files": [],
+   "already": [
+    "content/source-photos.json"
+   ],
+   "frames": 0
   },
   {
    "payload": "swaps1-p3.json",
-   "error": "waiting for parts of content/source-photos.json: 5 of 7",
-   "fails": 2,
-   "stale": false
+   "files": [],
+   "already": [
+    "content/source-photos.json"
+   ],
+   "frames": 0
   },
   {
    "payload": "swaps1-p4.json",
-   "error": "waiting for parts of content/source-photos.json: 5 of 7",
-   "fails": 1,
-   "stale": false
+   "files": [],
+   "already": [
+    "content/source-photos.json"
+   ],
+   "frames": 0
   },
   {
    "payload": "swaps1-p5.json",
-   "error": "waiting for parts of content/source-photos.json: 5 of 7",
-   "fails": 1,
-   "stale": false
+   "files": [],
+   "already": [
+    "content/source-photos.json"
+   ],
+   "frames": 0
+  },
+  {
+   "payload": "swaps1-p6.json",
+   "files": [],
+   "already": [
+    "content/source-photos.json"
+   ],
+   "frames": 0
+  },
+  {
+   "payload": "swaps1-p7.json",
+   "files": [],
+   "already": [
+    "content/source-photos.json"
+   ],
+   "frames": 0
   }
  ],
+ "failed": [],
  "pruned": [],
  "pending_after": [
-  "swaps1-p1.json",
-  "swaps1-p2.json",
-  "swaps1-p3.json",
-  "swaps1-p4.json",
-  "swaps1-p5.json",
   "today4-1-2026-12-21.json",
   "today4r-5-2026-12-21.json"
  ],
