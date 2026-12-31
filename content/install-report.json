@@ -1,26 +1,11 @@
 {
- "applied": [
-  {
-   "payload": "v36-neutral-politics-papers-tied.json",
-   "files": [
-    "assets/fallback/neutral-politics-papers-tied.jpg"
-   ],
-   "already": [],
-   "frames": 0
-  }
- ],
+ "applied": [],
  "failed": [
-  {
-   "payload": "v36-index-p1.json",
-   "error": "waiting for parts of content/frames-index.json: 1 of 2",
-   "fails": 3,
-   "stale": true
-  },
   {
    "payload": "v36-index-p2.json",
    "error": "waiting for parts of content/frames-index.json: 1 of 2",
-   "fails": 2,
-   "stale": false
+   "fails": 3,
+   "stale": true
   }
  ],
  "pruned": [],
@@ -43,7 +28,8 @@
   "payload-refresh-deploy-guard.json",
   "today4-1-2026-12-21.json",
   "today4r-5-2026-12-21.json",
-  "v36-index-p1.json"
+  "v36-index-p1.json",
+  "v36-index-p2.json"
  ],
  "stale_skipped": [
   {
@@ -57,6 +43,12 @@
    "fails": 3,
    "since": "unknown",
    "error": "older payload refused for: assets/news/md-altqdym-bmbadra-alsmaaat-altbya-llatfal-fy-qna-hta-dysmbr-5b7e.jpg"
+  },
+  {
+   "payload": "v36-index-p1.json",
+   "fails": 3,
+   "since": "2026-12-31T09:15:12+0000",
+   "error": "waiting for parts of content/frames-index.json: 1 of 2"
   }
  ]
 }
