@@ -1,7 +1,7 @@
 {
- "version": 30,
- "generated": "2026-12-31T07:15+02:00",
- "note": "الملف المرجعي الوحيد للفريمات. الموزّع يقرا منه بس. المشالين في frames-retired.json باسبابهم.",
+ "version": 31,
+ "generated": "2026-12-31T07:20+02:00",
+ "note": "الملف المرجعي الوحيد للفريمات. الموزّع يقرا منه بس. المشالين في frames-retired.json باسبابهم. on_site_only: true = الفريم موجود وشغال على الموقع بس ملفه مش عندي، فمينفعش يتبدّل أو يتعاد رفعه.",
  "rules": [
   "مفيش وش إنسان حقيقي باين",
   "أقل من ١٢٠٠ عرض مرفوض",
@@ -236,7 +236,8 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/38601496/",
-    "constraint": null
+    "constraint": null,
+    "on_site_only": true
    },
    {
     "frame": "fb-offshore-platform",
@@ -249,7 +250,8 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/13199842/",
-    "constraint": null
+    "constraint": null,
+    "on_site_only": true
    },
    {
     "frame": "fb-oil-storage-tanks",
@@ -262,7 +264,8 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/38601979/",
-    "constraint": null
+    "constraint": null,
+    "on_site_only": true
    },
    {
     "frame": "fb-refinery-panorama",
@@ -275,7 +278,8 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/6767962/",
-    "constraint": null
+    "constraint": null,
+    "on_site_only": true
    },
    {
     "frame": "neutral-economy-atm",
@@ -1301,7 +1305,8 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/12039817/",
-    "constraint": null
+    "constraint": null,
+    "on_site_only": true
    },
    {
     "frame": "fb-sport-floodlit-pitch",
@@ -1314,7 +1319,8 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/15779126/",
-    "constraint": null
+    "constraint": null,
+    "on_site_only": true
    },
    {
     "frame": "fb-sport-goal-net",
@@ -1327,7 +1333,8 @@
     "licence": "CC BY-SA 4.0",
     "author": "Santeri Viinamäki",
     "source_file": "https://commons.wikimedia.org/wiki/File%3AFootball_goal_net.jpg",
-    "constraint": null
+    "constraint": null,
+    "on_site_only": true
    },
    {
     "frame": "fb-sport-indoor-hall",
@@ -1340,7 +1347,8 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/9787275/",
-    "constraint": null
+    "constraint": null,
+    "on_site_only": true
    },
    {
     "frame": "fb-sport-stadium-empty",
@@ -1366,7 +1374,8 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/17025846/",
-    "constraint": null
+    "constraint": null,
+    "on_site_only": true
    },
    {
     "frame": "fb-sport-swimming-pool",
@@ -1379,7 +1388,8 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/19073612/",
-    "constraint": null
+    "constraint": null,
+    "on_site_only": true
    },
    {
     "frame": "fb-sport-tennis-courts-aerial",
@@ -1392,7 +1402,8 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/30894524/",
-    "constraint": null
+    "constraint": null,
+    "on_site_only": true
    },
    {
     "frame": "fb-sport-trophy",
@@ -1405,7 +1416,8 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/6532362/",
-    "constraint": null
+    "constraint": null,
+    "on_site_only": true
    },
    {
     "frame": "neutral-sport-athletics-track-curve",
@@ -1982,7 +1994,8 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/4033300/",
-    "constraint": null
+    "constraint": null,
+    "on_site_only": true
    },
    {
     "frame": "fb-pills-blister",
@@ -1995,7 +2008,8 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/3683073/",
-    "constraint": null
+    "constraint": null,
+    "on_site_only": true
    },
    {
     "frame": "fb-stethoscope-desk",
@@ -2008,7 +2022,8 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/5407238/",
-    "constraint": null
+    "constraint": null,
+    "on_site_only": true
    },
    {
     "frame": "fb-vaccine-vial-syringe",
@@ -2021,7 +2036,8 @@
     "licence": "Pexels License",
     "author": null,
     "source_file": "https://www.pexels.com/photo/5721385/",
-    "constraint": null
+    "constraint": null,
+    "on_site_only": true
    },
    {
     "frame": "lab-research",
@@ -6138,5 +6154,6 @@
   "why": "جرد بالعين لكل فريم بلا بلد (٣١٦ فريم): نص/كتابة/علم/وش/عملة/مكان متعرّف."
  },
  "retired_count": 142,
- "changelog_v30": "v30: شيل ١٥ فريم مؤسسي (قاعة برلمان/محكمة/كوريدور مستشفى/لوبي/قاعة مؤتمرات) لأنها بتقول موضوع مش في الخبر — بعد ما اتبنت البدايل. ضيف ٩ فريمات محايدة جديدة: ٢ تكنولوجيا (درون) · ٦ أحدث الأخبار (مترو فاضي، طريق ليلي، كاميرا مراقبة ×٢، طريق مرفوع فاضي، طريق صحراوي) · ١ حوادث (حواجز طريق). سياسة فضلت ٤ فريم وبتستعير من أحدث الأخبار عند الحاجة. كل الجديد Pexels License، عرض ١٦٠٠، بلا نص/وش/لوجو/علم/لوحة."
+ "changelog_v30": "v30: شيل ١٥ فريم مؤسسي (قاعة برلمان/محكمة/كوريدور مستشفى/لوبي/قاعة مؤتمرات) لأنها بتقول موضوع مش في الخبر — بعد ما اتبنت البدايل. ضيف ٩ فريمات محايدة جديدة: ٢ تكنولوجيا (درون) · ٦ أحدث الأخبار (مترو فاضي، طريق ليلي، كاميرا مراقبة ×٢، طريق مرفوع فاضي، طريق صحراوي) · ١ حوادث (حواجز طريق). سياسة فضلت ٤ فريم وبتستعير من أحدث الأخبار عند الحاجة. كل الجديد Pexels License، عرض ١٦٠٠، بلا نص/وش/لوجو/علم/لوحة.",
+ "changelog_v31": "v31: تعليم ١٦ فريم fb-* بحقل on_site_only=true (موجودين على الموقع وشغالين، ملفاتهم مش عندي). مفيش أي إضافة أو حذف فريمات في النسخة دي. الـ٢٤ فريم الناقصة على الموقع اتبعتوا للرفع."
 }
