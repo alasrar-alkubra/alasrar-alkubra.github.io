@@ -2106,6 +2106,55 @@ def _merge_edition_parts(raw):
         ED_FUT['parts'] = -1
         ED_FUT['lead'] = -1
     _loaded.sort(key=lambda x: (x[0], x[1]))
+    # (main 31/12 15:15) صف تحديث لخبر موجود في الواير لازم ياخد **قسم الواير**:
+    # الخبر قاعد في خانة، والجزء بيقول خانة تانية، فالصف بيتعلق في خانة مش بتتكتب
+    # والصفحة تفضل بنص الواير القديم (القضارف 31/12: الجزء arabi والواير akhbar).
+    # ده تصحيح مش حارس: مفيش exit في أي مسار، ولو خريطة الواير مش مقروءة الصف
+    # بيفضل بقسمه زي ما هو (main 31/12 15:15 شرط ٣).
+    # البادئة `edition:` مقصودة: هي البادئة الوحيدة اللي _want في refresh.yml
+    # بيجمعها، فالسطر بيوصل build-notes من غير ما نلمس الوركفلو.
+    global SEC_OVR
+    SEC_OVR = []
+    try:
+        _wsec = {}
+        for _wp in (os.path.join(ROOT, 'docs/wire-state.json'),
+                    os.path.join(ROOT, 'content/wire-state.json'),
+                    os.path.join(ROOT, 'content/wire-state-full.json')):
+            try:
+                _wd = json.load(open(_wp, encoding='utf-8'))
+            except Exception:
+                continue
+            for _wr in (_wd.get('wire') or []):
+                if not isinstance(_wr, dict):
+                    continue
+                _ws = str(_wr.get('slug') or '').strip()
+                _wc = str(_wr.get('section') or '').strip()
+                if _ws and _wc:
+                    _wsec[_ws] = _wc
+            if _wsec:
+                break
+        if not _wsec:
+            print('edition: section override 0 - wire section map not available, '
+                  'parts keep their own section', file=sys.stderr)
+        for _g3, _n3, _pd3 in _loaded:
+            for _e3 in (_pd3.get('entries') or _pd3.get('rows') or []):
+                if not isinstance(_e3, dict):
+                    continue
+                _s3 = str(_e3.get('slug') or '').strip()
+                _c3 = _wsec.get(_s3)
+                _o3 = str(_e3.get('section') or '').strip()
+                if not _c3 or not _o3 or _c3 == _o3:
+                    continue
+                _e3['section'] = _c3
+                _e3['slot'] = 'section:' + _c3
+                SEC_OVR.append((_s3, _o3, _c3))
+                print('edition: section override %s %s \u2192 %s (from wire)'
+                      % (_s3, _o3, _c3), file=sys.stderr)
+        print('edition: section override count %d changed, map %d slug(s)'
+              % (len(SEC_OVR), len(_wsec)), file=sys.stderr)
+    except Exception as _exc3:
+        print('edition: section override SKIPPED (%r) - parts keep their own section'
+              % (_exc3,), file=sys.stderr)
     # أحدث نص لكل سلَغ من كل الملفات، حتى القديمة (main 26/12 19:31): تخطّي الملف
     # القديم قرار «إيه اللي يتنشر جديد»، مش قرار «نص الصفحة المنشورة إيه». من غير
     # الخريطة دي، صفحة قصة جارية بترجع لنص أقدم من اللي عندنا.
