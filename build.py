@@ -1121,8 +1121,13 @@ try:
     # (main 31/12 09:31) صفر كارت فاضي — مش الرئيسية بس: أي كارت خبر بلا صورة بياخد
     # صورته من assets/news لو موجودة، وإلا بديل تايبوجرافي باسم القسم. والسطر بيسمّي
     # أول ٣ بالاسم عشان الرقم يتشكّ فيه في ثانية (main 31/12 09:11).
-    def _empty_cards_pass(_root='docs', _assets='assets/news'):
+    def _empty_cards_pass(_root=None, _assets=None):
         import glob as _eg, os as _eo, re as _er
+        # (main 31/12 09:31) المسارات مطلقة من مكان build.py: البناء بيغيّر مجلد العمل،
+        # فـ glob نسبي كان بيرجع صفر ويمرّ من غير ما يصلّح حاجة.
+        _base = _eo.path.dirname(_eo.path.abspath(__file__))
+        _root = _root or _eo.path.join(_base, 'docs')
+        _assets = _assets or _eo.path.join(_base, 'assets', 'news')
         _have = {}
         for _f in _eg.glob(_eo.path.join(_assets, '*')):
             _b = _eo.path.basename(_f)
