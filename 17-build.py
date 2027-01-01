@@ -4616,7 +4616,7 @@ except Exception:
 # ساب ٢٦٪ من الصفحات بمكان صورة فاضي. المسموح: فريم **قسم الخبر نفسه** ومكتوب تحته
 # «صورة تعبيرية»، والختم آخر ملاذ لو الجدول فاضي. الممنوع: فريم من قسم تاني، وفريم
 # على خبر فيه قتلى أو وفيات أو حريق أو غرق — والشك يروح ناحية مفيش فريم.
-FRAME_DEATH_ROOTS = ('قتل', 'مقتل', 'جثة', 'جثث', 'جثمان', 'وفاة', 'وفيات', 'توفي', 'حريق', 'حرائق', 'غرق', 'انتحار', 'ضحايا')
+FRAME_DEATH_ROOTS = ('قتل', 'مقتل', 'قتيل', 'قتلى', 'جثة', 'جثث', 'جثمان', 'جثامين', 'وفاة', 'وفيات', 'توفيت', 'مصرع', 'حريق', 'حرائق', 'غرق', 'انتحار', 'ضحايا', 'دموي', 'صعق', 'مفقود', 'مفقودين', 'فقدنا', 'انتشال')
 FRAME_STATS = {'frame': 0, 'seal': 0, 'excluded': 0}
 
 
@@ -4632,11 +4632,42 @@ def _story_is_death(it):
     if isinstance(_b, str):
         _b = [_b]
     _body = ' '.join(str(x) for x in _b)[:200]
-    if str(it.get('section') or '') == 'hawadeth':
+    _txt = _head
+    for _r in FRAME_DEATH_ROOTS:
+        if _r in _txt:
+            print('death rule: %s %s' % (_r, it.get('slug')), file=sys.stderr)
+            return True
+    _m = re.search(r'(?<![ء-ي])ال?(?:موت|توفي)(?![ء-ي])', _txt)
+    if _m:
+        print('death rule: %s %s' % (_m.group(0), it.get('slug')), file=sys.stderr)
         return True
-    if any(_r in _head for _r in FRAME_DEATH_ROOTS):
-        return True
-    return any(_r in _body for _r in FRAME_DEATH_ROOTS)
+    return False
+
+
+def _death_selftest():
+    """تلات حالات بتتحكم على القاعدة كل بناء (main 1/1 13:46): سرقة في الحوادث =
+    مفيش استثناء؛ موت في مواجهات = استثناء؛ انفجار فيه مصابين = مفيش استثناء."""
+    _cases = (
+        ({'slug': 'hbs-saeq-4-ayam-bthma-srqa-bdaea-mn-mndwb-twsyl-fy-altjma-51d5',
+          'headline': 'حبس سائق ٤ أيام بتهمة سرقة بدلعة من مندوب توصيل في التجمع',
+          'standfirst': '', 'section': 'hawadeth'}, False),
+        ({'slug': 'qtyl-w-jrha-fy-mwajhat-ansar-hzb-allh-waljysh-bbyrwt-142e',
+          'headline': 'قتيل وثلاثون جريحًا في مواجهات أنصار حزب الله والجيش ببيروت',
+          'standfirst': '', 'section': 'arabi'}, True),
+        ({'slug': 'selftest-explosion',
+          'headline': 'انفجار قرب باريس وإصابة نحو ٢٠ شخصًا',
+          'standfirst': '', 'section': 'arabi'}, False),
+    )
+    _bad = []
+    for _it, _want in _cases:
+        if bool(_story_is_death(_it)) != _want:
+            _bad.append('%s want=%s' % (_it.get('slug'), _want))
+    print('death rule selftest: %d/%d' % (len(_cases) - len(_bad), len(_cases)), file=sys.stderr)
+    for _b in _bad:
+        print('death rule selftest FAIL: %s' % _b, file=sys.stderr)
+
+
+_death_selftest()
 
 
 _PLACE_FRAMES = None
