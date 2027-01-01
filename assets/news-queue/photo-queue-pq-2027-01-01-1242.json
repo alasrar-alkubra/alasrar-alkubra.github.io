@@ -1,0 +1,42 @@
+{
+ "batch_id": "pq-2027-01-01-1242",
+ "created_at": "2027-01-01T12:58:00+00:00",
+ "filter": "floor 600 + stamp/logo/watermark (unchanged)",
+ "items": [
+  {
+   "n": 1,
+   "slug": "aljzaer-tstad-lmwndyal-alyd-2027-bmdrb-asbany-wthmanya-laaby-7b79",
+   "image_path": "pq-2027-01-01-1242/001.jpg",
+   "w": 570,
+   "h": 380,
+   "source_page": "https://www.aljazeera.net/sport/2027/1/1/%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D9%8A%D8%AF-%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1-%D9%83%D8%A3%D8%B3-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85",
+   "candidate_url": "https://www.aljazeera.net/wp-content/uploads/2027/01/afp_6b37870ecfdd-1798801166.jpg?resize=570%2C380&quality=80",
+   "source_host": "www.aljazeera.net",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "8e3b8e982957922f5e907ddb5e92ed90c1ccbc5b",
+   "from": "srcset",
+   "alt": "المنتخب الجزائري لكرة اليد (الإتحادية الجزائرية لكرة اليد)",
+   "match": "caption",
+   "dup_of": null
+  },
+  {
+   "n": 2,
+   "slug": "bahthwn-yhdhrwn-mn-adwat-akhtraq-tsthdf-mlayyn-hwatf-ayfwn-a-8d88",
+   "image_path": "pq-2027-01-01-1242/002.jpg",
+   "w": 1200,
+   "h": 675,
+   "source_page": "https://www.cairo24.com/2557593",
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/200/0/1200x675o/562.webp",
+   "source_host": "www.cairo24.com",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "2a2e4d64e477916875df86af36ba36cc13fa064a",
+   "from": "img",
+   "alt": "اقتصاد  \r\nهواتف آيفون",
+   "match": "caption",
+   "dup_of": null
+  }
+ ],
+ "sheets": []
+}
