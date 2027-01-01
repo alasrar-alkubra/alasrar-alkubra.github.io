@@ -4627,12 +4627,71 @@ def _story_is_death(it):
     return any(_r in _body for _r in FRAME_DEATH_ROOTS)
 
 
+_PLACE_FRAMES = None
+_PLACE_USED = [0]
+
+
+def _place_frames():
+    """فريمات مربوطة بمكان (scope=place) من مكتبة الفريمات نفسها: المكان ← أسماء الملفات."""
+    global _PLACE_FRAMES
+    if _PLACE_FRAMES is not None:
+        return _PLACE_FRAMES
+    _PLACE_FRAMES = {}
+    try:
+        _d = json.load(open(os.path.join(ROOT, 'content/frames-index.json'), encoding='utf-8'))
+        for _sec, _fr in (_d.get('sections') or {}).items():
+            for _f in (_fr or []):
+                if str((_f or {}).get('scope') or '') != 'place':
+                    continue
+                _pl = str((_f or {}).get('place') or '').strip()
+                _fn = os.path.basename(str((_f or {}).get('file') or ''))
+                if not _pl or not _fn or len(_pl) < 3 or '—' in _pl:
+                    continue
+                _PLACE_FRAMES.setdefault(_pl, []).append(_fn)
+    except (OSError, ValueError):
+        _PLACE_FRAMES = {}
+    return _PLACE_FRAMES
+
+
+def _place_frame_for(it):
+    """(main 1/1 12:11) فريم المكان اللي في عنوان الخبر، أي قسم كان. العنوان بس.
+    أطول اسم مكان بيكسب، وحارس الفريم المصري على خبر أجنبي بيفضل شغال."""
+    try:
+        _head = str(it.get('headline') or '') + ' ' + str(it.get('standfirst') or '')
+        _pm = _place_frames()
+        _best = ''
+        for _pl in _pm:
+            if _pl in _head and len(_pl) > len(_best):
+                _best = _pl
+        if not _best:
+            return None
+        _names = [n for n in _pm.get(_best, [])
+                  if os.path.exists(os.path.join(ROOT, 'assets', 'fallback', n))]
+        if not _names:
+            return None
+        _slug = str(it.get('slug') or '')
+        _h = 0
+        for _ch in _slug:
+            _h = (_h * 131 + ord(_ch)) % 1000003
+        _PLACE_USED[0] += 1
+        return _names[_h % len(_names)]
+    except Exception as _pex:
+        print('place frame failed %s: %r' % (it.get('slug'), _pex), file=sys.stderr)
+        return None
+
+
 def section_frame_for(it):
+
     """فريم من جدول قسم الخبر، أو الختم لو الجدول فاضي. None = مفيش فريم (حوادث/وفيات)."""
     try:
         if _story_is_death(it):
             FRAME_STATS['excluded'] += 1
             return None
+        # (main 1/1 12:11) فريم المكان قبل فريم القسم: خبر عن مكان ليه فريماته ياخدها.
+        _pf = _place_frame_for(it)
+        if _pf:
+            FRAME_STATS['place'] = FRAME_STATS.get('place', 0) + 1
+            return '/assets/fallback/' + _pf
         from gen import front as _F
         _sec = str(it.get('section') or '')
         _names = list(_F.SECTION_PHOTO.get(_sec) or ())
@@ -9663,6 +9722,8 @@ def main():
         print('EMPTY BODY REFUSED (%d): %s' % (len(EMPTY_BODY), ', '.join(EMPTY_BODY)), file=sys.stderr)
     print('page frames: %d page(s) took their section frame, %d excluded (crime/death), %d seal (no section table)'
           % (FRAME_STATS['frame'], FRAME_STATS['excluded'], FRAME_STATS['seal']), file=sys.stderr)
+    # (main 1/1 12:11) الرقم بيتطبع كل بناء، والغياب مش معلومة.
+    print('place frame: %d page(s) took a place-scoped frame' % (FRAME_STATS.get('place', 0),), file=sys.stderr)
     # بصمة صغيرة تقرأها الصفحة كل دقيقة: تغيّر البناء يعرف من هنا، لا من تحميل الحالة كلها
     write('wire-version.json', json.dumps({'built_at': iso(NOW), 'hash': digest,
                                            'items': len(items),
