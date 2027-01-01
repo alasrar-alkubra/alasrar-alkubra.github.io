@@ -1,8 +1,24 @@
 {
  "applied": [],
- "failed": [],
+ "failed": [
+  {
+   "payload": "aerial-p1.json",
+   "error": "waiting for parts of assets/fallback/neutral-cuba-havana-aerial.jpg: 2 of 5",
+   "fails": 1,
+   "stale": false
+  },
+  {
+   "payload": "aerial-p2.json",
+   "error": "waiting for parts of assets/fallback/neutral-cuba-havana-aerial.jpg: 2 of 5",
+   "fails": 1,
+   "stale": false
+  }
+ ],
  "pruned": [],
- "pending_after": [],
+ "pending_after": [
+  "aerial-p1.json",
+  "aerial-p2.json"
+ ],
  "stale": [
   "fix8-credits-1.json",
   "fix8-credits-2.json",
