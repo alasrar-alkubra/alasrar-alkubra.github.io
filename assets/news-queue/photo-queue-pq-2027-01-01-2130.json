@@ -1,0 +1,25 @@
+{
+ "batch_id": "pq-2027-01-01-2130",
+ "created_at": "2027-01-01T21:44:39+00:00",
+ "filter": "floor 600 + stamp/logo/watermark (unchanged)",
+ "items": [
+  {
+   "n": 1,
+   "slug": "bahthwn-pts-alaqmar-snaaya-tsd-anshat-bqada-ithwbya-ytnsk-ma-dam-aldam-alsry-5f6e",
+   "image_path": "pq-2027-01-01-2130/001.jpg",
+   "w": 570,
+   "h": 380,
+   "source_page": "https://www.aljazeera.net/news/2027/1/1/%d8%a7%d9%84%d8%a8%d8%b1%d9%87%d8%a7%d9%86-%d9%8a%d8%aa%d9%87%d9%85-%d8%a5%d8%ab%d9%8a%d9%88%d8%a8%d9%8a%d8%a7-%d8%a8%d8%af%d8%b9%d9%85-%d8%a7%d9%84%d8%a7%d8%b9%d8%aa%d8%af%d8%a7%d8%a1%d8%a7%d8%aa",
+   "candidate_url": "https://www.aljazeera.net/wp-content/uploads/2027/01/Abiy-Ahmed-1798828369.jpg?resize=570%2C380&quality=80",
+   "source_host": "www.aljazeera.net",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "750ecfefd4d5ffb9ac33c146ebce294b8f44ec23",
+   "from": "srcset",
+   "alt": "البرهان أكد امتلاك السودان أدلة على انطلاق الاعتداءات على حدوده الشرقية من إثيوبيا (الفرنسية)",
+   "match": "caption",
+   "dup_of": null
+  }
+ ],
+ "sheets": []
+}
