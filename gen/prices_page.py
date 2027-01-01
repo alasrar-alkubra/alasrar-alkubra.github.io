@@ -7,6 +7,7 @@
 - الحديد والأسمنت: أسعار توريد بتتغير أسبوعيًا/شهريًا، فتُعرض «آخر سعر معلن + تاريخه + مصدره»،
   ومفيش رقم بدون مصدر. لو مفيش نشرة، يظهر «قيد التحديث».
 """
+import datetime
 import json
 import os
 
@@ -215,15 +216,27 @@ def _fetch_live(now, timeout=8):
     import urllib.request as _u
     out = {}
     try:
+        # (main 1/1 15:38) وقت السعر مش وقت البناء: كل مصدر بيقول آخر تحديث ليه،
+        # والشريط بياخد الأقدم — الشريط بقدر أقدم رقم فيه مش بأحدث رقم.
+        _stamps = []
         for _k, _url in (('xau', 'https://api.gold-api.com/price/XAU'),
                          ('xag', 'https://api.gold-api.com/price/XAG')):
             with _u.urlopen(_url, timeout=timeout) as _r:
                 _d = json.load(_r)
                 out[_k] = float(_d.get('price') or 0)
+                _t = _d.get('updated_at') or _d.get('updatedAt') or _d.get('timestamp')
+                if _t:
+                    _stamps.append(str(_t))
         with _u.urlopen('https://open.er-api.com/v6/latest/USD', timeout=timeout) as _r:
             _d = json.load(_r)
             _rates = _d.get('rates') or {}
             out['egp'] = float(_rates.get('EGP') or 0)
+            if _d.get('time_last_update_unix'):
+                try:
+                    _stamps.append(datetime.datetime.fromtimestamp(
+                        int(_d['time_last_update_unix']), datetime.timezone.utc).isoformat())
+                except Exception:
+                    pass
             # جدول العملات كامل (main 20/12 10:21): من غيره الصفحة بتفضل فيها شرطات
             # لكل عملة غير الدولار لما الجلب يفشل.
             out['rates'] = dict((c, float(_rates.get(c) or 0)) for c in CCY_CODES)
@@ -232,6 +245,17 @@ def _fetch_live(now, timeout=8):
     if not (out.get('xau') and out.get('xag') and out.get('egp')):
         return {}
     out['ts'] = now.isoformat() if hasattr(now, 'isoformat') else str(now)
+    _parsed = []
+    for _x in _stamps:
+        try:
+            _p = datetime.datetime.fromisoformat(str(_x).replace('Z', '+00:00'))
+            if _p.tzinfo is None:
+                _p = _p.replace(tzinfo=datetime.timezone.utc)
+            _parsed.append(_p)
+        except ValueError:
+            continue
+    if _parsed:
+        out['src_ts'] = min(_parsed).isoformat()
     out['live'] = True
     return out
 
@@ -388,7 +412,34 @@ def write_prices(write, R, NOW, ROOT, sections):
             .replace('__FX_EVERY__', str(FX_EVERY))
             .replace('__FALLBACK__', json.dumps(fb, ensure_ascii=False)))
     body = _ssr_fill(body, fb, NOW)
+    # (main 1/1 15:38) ساعة الصفحة = ساعة السعر. لو المصدر مالوش وقت، العمر بالكلام.
+    _pg_now = NOW
+    _age_line = ''
+    _src_ts = (fb or {}).get('src_ts')
+    if _src_ts:
+        try:
+            _pt = datetime.datetime.fromisoformat(str(_src_ts).replace('Z', '+00:00'))
+            if _pt.tzinfo is None:
+                _pt = _pt.replace(tzinfo=datetime.timezone.utc)
+            _pt = _pt.astimezone(NOW.tzinfo) if getattr(NOW, 'tzinfo', None) else _pt
+            if _pt > NOW:
+                _pt = NOW          # مصدر بيتقدّم على وقت البناء: بنقفل على البناء
+            _pg_now = _pt
+            _mins = max(0, int((NOW - _pt).total_seconds() // 60))
+            if _mins >= 60:
+                _age_line = ('<p class="pr-src">آخر تحديث للسعر قبل %d ساعة و%d دقيقة — '
+                             'الأرقام دي وقتها مش وقت الصفحة.</p>'
+                             % (_mins // 60, _mins % 60))
+            elif _mins >= 5:
+                _age_line = ('<p class="pr-src">آخر تحديث للسعر قبل %d دقيقة.</p>' % _mins)
+        except Exception:
+            _pg_now = NOW
+    else:
+        _age_line = ('<p class="pr-src">المصدر مش بيقول وقت تحديث — الأرقام آخر قراءة '
+                     'وقت البناء، والصفحة بتقول كده بدل ما تدّعي وقت مش موجود.</p>')
+    if _age_line:
+        body = body + _age_line
     write('prices/index.html', R.page(
         'الأسعار — العملات والذهب والفضة والحديد والأسمنت',
         'أسعار العملات والذهب والفضة (السعر العالمي بالجنيه) والحديد والأسمنت بآخر نشرة معلنة.',
-        '/prices/', body, NOW, sections, 'prices'))
+        '/prices/', body, _pg_now, sections, 'prices'))
