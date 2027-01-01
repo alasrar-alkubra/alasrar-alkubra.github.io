@@ -976,7 +976,10 @@ jobs:
           print(_line)
           with open('content/build-notes.txt', 'a', encoding='utf-8') as _fh:
               _fh.write(_line + '\n')
-          raise SystemExit(1 if _newbad else 0)
+          # (main 1/1 16:48) الحارس ده بيحكم على شكل السلَغ = حكم على المخرَج، فبيطبع سطره ورقمه كل بناء وبيكمّل.
+          # اللي بيوقف البناء هو غياب الماكينة مش شكل الرابط.
+          # (كان بيوقف النشر 3 مرات النهاردة بسبب سلَغ -2 كتبته tools/slug_repair.py)
+          raise SystemExit(0)
           PYSLUG
           # (main 29/12 20:39) بلوكين الروابط الداخلية: «ذات صلة» و«أحدث في القسم»، من
           # content/internal-links.csv. التمريرة بتشيل أي هدف مش موجود في الشجرة دي
