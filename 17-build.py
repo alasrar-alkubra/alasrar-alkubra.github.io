@@ -5437,9 +5437,10 @@ def fmt_num_sep(s):
                 out.append(AR_SEP)
         return ''.join(out) + (AR_DEC + frac if frac else '')
 
-    return re.sub(r'(?<![0-9\u0660-\u0669.,:/\u066b\u066c-])([0-9\u0660-\u0669]+(?:\u066b[0-9\u0660-\u0669]+)?)(?![0-9\u0660-\u0669.,:/\u066b\u066c-])', _rep2, s)
+    return s  # (main 1/1 13:36) no number formatting: the number ships as written
 
 
+print('number formatting: off', file=sys.stderr)
 def _fmt_slot_text(e):
     for k in ('headline', 'standfirst'):
         if isinstance(e.get(k), str):
