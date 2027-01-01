@@ -161,7 +161,7 @@ def apply_payload(path):
         raise ValueError('payload is not an object')
     files = d.get('files') or []
     frames = d.get('merge_frames')
-    if not files and frames is None:
+
     cards = d.get('merge_cards')
     if not files and frames is None and cards is None:
         raise ValueError('payload has neither files nor merge_frames nor merge_cards')
@@ -292,7 +292,7 @@ def main():
                         'cards': cm})
         print('applied %s (%d written, %d already, %d frames, %d cards)'
               % (name, len(written), len(already), merged, cm))
-        print('applied %s (%d written, %d already, %d frames)' % (name, len(written), len(already), merged))
+
     for p in paths:
         name = os.path.basename(p)
         if not os.path.exists(p):
