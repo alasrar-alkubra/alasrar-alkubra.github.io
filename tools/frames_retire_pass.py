@@ -454,8 +454,9 @@ def main():
         pth = os.path.join(root3, 'index.html')
         with open(pth, encoding='utf-8', errors='replace') as fh:
             body = fh.read()
-        if SEC_OWN.search(body) and SEC_OWN.search(body).group(1) != 'hawadeth':
-            continue
+        # (main 1/1 13:44) البوابة كانت على القسم: التمريرة دي بتشتغل على صفحات
+        # حوادث بس. الفريم البوليسي غلط على أي خبر مش حادث، فالحكم على الفريم
+        # نفسه مش على قسم الصفحة.
         fmm = FIG_FB.search(body)
         if not fmm or fmm.group(1) not in POLICE_POOL:
             continue
