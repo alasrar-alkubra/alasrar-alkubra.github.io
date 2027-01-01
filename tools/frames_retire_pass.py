@@ -158,6 +158,20 @@ def main():
     if not allowed:
         print('frame retire pass: NO LIBRARY - nothing checked')
         return 1
+    # (main 1/1 13:10) المرجع هو نفس المرجع اللي البناء بيقرا منه. مكتبة
+    # assets/fallback/index.json فضلت ٢١٨ فريم، وcontent/frames-index.json فيه ٣٨٣،
+    # فـ٢٨٦ فريم شغال على الموقع كان بيتحسب «برّه المرجع» ويتستبدل في كل بناء —
+    # ومنهم إطار كوبا الجوي، وده سبب إن صفحة كوبا كانت ترجع لفريم الميناء كل مرة.
+    _lib_n = len(lib.get('frames') or [])
+    _ci_n = 0
+    for _sec, _fr in ((_load('content/frames-index.json').get('sections') or {})).items():
+        for _f in (_fr or []):
+            _fn = str((_f or {}).get('file') or '').strip()
+            if _fn:
+                allowed |= _stems(_fn)
+                _ci_n += 1
+    print('frame retire reference: library=%d frame(s) + content/frames-index=%d = %d name(s), retired=%d'
+          % (_lib_n, _ci_n, len(allowed), len(retired)))
 
     pool_all = [f for v in by_sec.values() for f in (v or [])]
     pages = refs = bad = replaced = removed = unresolved = captions = 0
