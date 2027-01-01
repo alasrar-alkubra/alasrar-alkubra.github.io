@@ -15,6 +15,20 @@ PAYLOADS = os.path.join(ROOT, 'content', 'payloads')
 REPORT = os.path.join(ROOT, 'content', 'install-report.json')
 STATE = os.path.join(ROOT, 'content', 'payload-state.json')
 STALE_AFTER = 3   # حِمل فشل ٣ تشغيلات متتالية يتعلَّم «بايت» ويتوقف عن إعادة المحاولة
+# (main 1/1 09:27) أي حِمل بيلمس ملف البناء يتوقف بعد أول فشل: نجاحه الغلط = تعطيل الموقع،
+# ورفضه = صفر خسارة. اتطبّق على 17-build.py وrefresh.yml وأي ملف تحت .github/workflows/.
+BUILD_FILES = ('17-build.py', '.github/workflows/')
+
+
+def touches_build(d):
+    try:
+        for it in ((d or {}).get('files') or []):
+            t = str((it or {}).get('path') or '').strip()
+            if t in BUILD_FILES or t.startswith('.github/workflows/') or t.endswith('/refresh.yml'):
+                return t
+    except Exception:
+        return ''
+    return ''
 INDEX = os.path.join(ROOT, 'assets', 'fallback', 'index.json')
 CARDS = os.path.join(ROOT, 'content', 'source-photos.json')
 
@@ -136,10 +150,16 @@ def merge_cards(entries):
             if not str(rec.get('thumb') or '').strip():
                 rec['thumb'] = image
         for k in ('file', 'thumb', 'caption', 'note'):
+            # (main 1/1 10:30) file=null مقصود: لما الكارت فريم محايد، وجود file بيخلّي
+            # البناء يدوّر على assets/news/<slug>.jpg ويتخطى صورة الكارت. المفتاح
+            # اللي جاي صريح بالقيمة null بيتشال من الكارت، مش بيتساب زي ما هو.
+            if k in row and row.get(k) is None:
+                rec.pop(k, None)
+                continue
             v = str(row.get(k) or '').strip()
             if v:
                 rec[k] = v
-        if not str(rec.get('file') or '').strip():
+        if not str(rec.get('file') or '').strip() and not image.startswith('/assets/fallback/'):
             rec['file'] = slug + '.jpg'
         if image and not image.startswith('/'):
             print('merge_cards: %s image is not a site path (%s)' % (slug, image[:70]))
@@ -194,6 +214,11 @@ def apply_payload(path):
         cm = merge_cards(cards)
         if cm < 0:
             raise ValueError('merge_cards could not read content/source-photos.json')
+    # (main 1/1) حِمل واحد يقدر يمسح ويدمج مع بعض: الحِمل بيتمسح بعد التطبيق،
+    # فمرحلة المسح اللي بعدها مش هتلاقيه — عشان كده المسح بيحصل هنا.
+    if d.get('delete'):
+        pruned = prune(d['delete'])
+        print('pruned %d inside the payload' % len(pruned))
     return written, already, merged, cm
 
 
@@ -220,7 +245,7 @@ def prune(paths):
     for p in paths or []:
         rel = str(p or '').strip()
         _ok = ((rel.startswith('content/payloads/') and rel.endswith('.json'))
-               or (rel.startswith('assets/fallback/') and rel.endswith('.jpg')))
+               or (rel.startswith('assets/fallback/') and rel.endswith(('.jpg', '.json'))))
         if not _ok or '..' in rel.split('/'):
             raise ValueError('refuse delete %s' % rel)
         full = os.path.join(ROOT, rel)
@@ -277,14 +302,21 @@ def main():
         except Exception as exc:
             _e = str(exc)[:200]
             _n = int((pstate.get(name) or {}).get('fails', 0)) + 1
-            pstate[name] = {'fails': _n, 'last_error': _e, 'stale': _n >= STALE_AFTER}
+            _bt = touches_build(d)
+            pstate[name] = {'fails': _n, 'last_error': _e, 'stale': _n >= STALE_AFTER or bool(_bt)}
+            if _bt:
+                pstate[name]['build_target'] = _bt
             if pstate[name]['stale']:
                 pstate[name]['stale_since'] = time.strftime('%Y-%m-%dT%H:%M:%S%z')
             failed.append({'payload': name, 'error': _e, 'fails': _n,
                            'stale': pstate[name]['stale']})
             print('FAILED %s (%d/%d): %s' % (name, _n, STALE_AFTER, exc))
             if pstate[name]['stale']:
-                print('STALE %s: توقف عن إعادة المحاولة بعد %d فشل، والملف باقٍ مكانه' % (name, _n))
+                if _bt:
+                    print('STALE %s: بيلمس ملف بناء (%s) — اترفض بعد أول فشل، مش هيتعاد'
+                          % (name, _bt))
+                else:
+                    print('STALE %s: توقف عن إعادة المحاولة بعد %d فشل، والملف باقٍ مكانه' % (name, _n))
             continue
         pstate.pop(name, None)
         os.remove(p)
