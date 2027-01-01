@@ -16,6 +16,7 @@ REPORT = os.path.join(ROOT, 'content', 'install-report.json')
 STATE = os.path.join(ROOT, 'content', 'payload-state.json')
 STALE_AFTER = 3   # حِمل فشل ٣ تشغيلات متتالية يتعلَّم «بايت» ويتوقف عن إعادة المحاولة
 INDEX = os.path.join(ROOT, 'assets', 'fallback', 'index.json')
+CARDS = os.path.join(ROOT, 'content', 'source-photos.json')
 
 # (main 31/12 12:26) الأجزاء كانت بتتجمّع جوّه الحمل الواحد بس، فحمل مقسوم على
 # كذا كوميت كان بيقول «1 من 3» للأبد ويتعلّم بايت. دلوقتي بنلمّ أجزاء كل الحملات
@@ -108,6 +109,52 @@ def _gen_of(path, d):
     return os.path.basename(path).rsplit('-p', 1)[0]
 
 
+def merge_cards(entries):
+    """حِمل {"merge_cards": [...]} (main 1/1 09:05): كل صف بيتدمج في cards.<slug>
+    (image/file/thumb/caption/note). بيتعامل بالسلَغ، مش بيدوّر على صورة في صفحة.
+    بيرجع عدد الصفوف، أو -1 لو الملف مش مقروء (ساعتها الحِمل يفضل ويتعاد)."""
+    if not os.path.exists(CARDS):
+        print('merge_cards: source-photos.json missing'); return -1
+    try:
+        base = json.load(open(CARDS, encoding='utf-8'))
+    except Exception as exc:
+        print('merge_cards: unreadable (%s)' % exc); return -1
+    cards = base.get('cards') if isinstance(base, dict) else None
+    if not isinstance(cards, dict):
+        print('merge_cards: unexpected shape'); return -1
+    n = 0
+    for row in (entries or []):
+        if not isinstance(row, dict):
+            print('merge_cards: non-dict row skipped'); continue
+        slug = str(row.get('slug') or '').strip()
+        if not slug:
+            print('merge_cards: row without slug skipped'); continue
+        rec = dict(cards.get(slug) or {})
+        image = str(row.get('image') or '').strip()
+        if image:
+            rec['image'] = image
+            if not str(rec.get('thumb') or '').strip():
+                rec['thumb'] = image
+        for k in ('file', 'thumb', 'caption', 'note'):
+            v = str(row.get(k) or '').strip()
+            if v:
+                rec[k] = v
+        if not str(rec.get('file') or '').strip():
+            rec['file'] = slug + '.jpg'
+        if image and not image.startswith('/'):
+            print('merge_cards: %s image is not a site path (%s)' % (slug, image[:70]))
+        cards[slug] = rec
+        n += 1
+        print('merge_cards: %s -> %s' % (slug, str(rec.get('image') or '')[:70]))
+    if n:
+        base['cards'] = cards
+        json.dump(base, open(CARDS, 'w', encoding='utf-8'), ensure_ascii=False)
+        print('merge_cards: %d card(s) merged, source-photos.json now %d' % (n, len(cards)))
+    else:
+        print('merge_cards: nothing to change (%d cards)' % len(cards))
+    return n
+
+
 def apply_payload(path):
     d = json.load(open(path, encoding='utf-8'))
     if not isinstance(d, dict):
@@ -115,7 +162,9 @@ def apply_payload(path):
     files = d.get('files') or []
     frames = d.get('merge_frames')
     if not files and frames is None:
-        raise ValueError('payload has neither files nor merge_frames')
+    cards = d.get('merge_cards')
+    if not files and frames is None and cards is None:
+        raise ValueError('payload has neither files nor merge_frames nor merge_cards')
     blobs = decode_files(files, _gen_of(path, d))
     ptime = ctime(os.path.relpath(path, ROOT))
     _shallow = is_shallow()
@@ -140,7 +189,12 @@ def apply_payload(path):
     merged = 0
     if frames is not None:
         merged = merge_frames(frames)
-    return written, already, merged
+    cm = 0
+    if cards is not None:
+        cm = merge_cards(cards)
+        if cm < 0:
+            raise ValueError('merge_cards could not read content/source-photos.json')
+    return written, already, merged, cm
 
 
 def move_files(entries):
@@ -216,9 +270,10 @@ def main():
             continue
         try:
             d = json.load(open(p, encoding='utf-8'))
-            if isinstance(d, dict) and d.get('delete') and not d.get('files') and d.get('merge_frames') is None:
+            if (isinstance(d, dict) and d.get('delete') and not d.get('files')
+                    and d.get('merge_frames') is None and d.get('merge_cards') is None):
                 continue
-            written, already, merged = apply_payload(p)
+            written, already, merged, cm = apply_payload(p)
         except Exception as exc:
             _e = str(exc)[:200]
             _n = int((pstate.get(name) or {}).get('fails', 0)) + 1
@@ -233,7 +288,10 @@ def main():
             continue
         pstate.pop(name, None)
         os.remove(p)
-        applied.append({'payload': name, 'files': written, 'already': already, 'frames': merged})
+        applied.append({'payload': name, 'files': written, 'already': already, 'frames': merged,
+                        'cards': cm})
+        print('applied %s (%d written, %d already, %d frames, %d cards)'
+              % (name, len(written), len(already), merged, cm))
         print('applied %s (%d written, %d already, %d frames)' % (name, len(written), len(already), merged))
     for p in paths:
         name = os.path.basename(p)
