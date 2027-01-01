@@ -1365,10 +1365,33 @@ def emit_store_redirects():
     except Exception as _exc:
         print('slugs: redirects unmeasured (%r)' % (_exc,), file=sys.stderr)
         return 0
-    n = skip = 0
+    # (main 1/1 15:06) التحويلة اللي بتغيّر الخبر كذبة: التصادم على مفتاح واحد حوّل
+    # ٢٥ خبر لصفحتين. القاعدة: هدف التحويلة لازم يكون خلف خبر واحد — لو أكتر من
+    # مصدر بيشاور على نفس الهدف، ده تصادم مش إعادة تسمية، والتحويلة بتترفض وبتتطبع.
+    _succ = {}
+    for _o, _c in red.items():
+        _c = str(_c or '').strip()
+        if _c:
+            _succ.setdefault(_c, []).append(_o)
+
+    def _toks(x):
+        return {t for t in re.split(r'[-_]', str(x or '').lower()) if len(t) >= 3 and t.isalnum()}
+
+    n = skip = refused = 0
     for old in sorted(red):
         cur = str(red.get(old) or '').strip()
         if not old or not cur or old == cur:
+            continue
+        _others = [x for x in (_succ.get(cur) or []) if x != old]
+        if _others:
+            print('redirect refused: %s -> %s (target already the successor of %d other slug(s))'
+                  % (old, cur, len(_others)), file=sys.stderr)
+            refused += 1
+            continue
+        _to, _tc = _toks(old), _toks(cur)
+        if len(_to) >= 4 and len(_tc) >= 4 and not (_to & _tc):
+            print('redirect refused: %s -> %s (no shared words)' % (old, cur), file=sys.stderr)
+            refused += 1
             continue
         fp = os.path.join(DIST, 'news', old, 'index.html')
         if os.path.exists(fp):
@@ -1384,7 +1407,8 @@ def emit_store_redirects():
             n += 1
         except Exception as _we:
             print('slugs: redirect %s failed (%r)' % (old, _we), file=sys.stderr)
-    print('slugs: %d redirect page(s) written · %d real page(s) left alone' % (n, skip), file=sys.stderr)
+    print('slugs: %d redirect page(s) written · %d real page(s) left alone · %d refused'
+          % (n, skip, refused), file=sys.stderr)
     return n
 
 
