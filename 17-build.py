@@ -1285,10 +1285,24 @@ def _slug_key(it):
     """المفتاح اللي بنقفل عليه: لينك المصدر المطبَّع، وإلا أول عنوان اتشاف للخبر.
     (main 31/12 12:14: المفتاح نفسه مش مضمون، فالضمانة الحقيقية هي الـredirect.)"""
     u = str(it.get('source_url') or it.get('url') or '').strip()
+    # (main 1/1 14:55) المفتاح كان بيشيل الـquery كلها، فكل لينكات يوتيوب بقت مفتاح
+    # واحد `u:youtube.com/watch`، وكل لينكات tags/index بقت مفتاح واحد: ٢٥ صف تحويل
+    # وقعوا على مفتاحين، ٦ منهم على صفحة تذاكر الأتوبيسات و١٩ على kalfn-basy-c889.
+    # الإصلاح: بارامترات التتبع بس هي اللي بتتشال، والهوية تفضل. ولو اللي فاضل
+    # نوع صفحة مش خبر (watch / tags/index / index / article / story / post / video)
+    # ومفيش أي بارامتر — مفيش مفتاح خالص: الخبر بياخد سلَغه لوحده، ومفيش تصادم.
     if u.startswith('http'):
-        u = re.sub(r'^https?://(?:www\.)?', '', u).split('#')[0].split('?')[0].rstrip('/')
-        if u:
-            return 'u:' + u.lower()
+        u = re.sub(r'^https?://(?:www\.)?', '', u).split('#')[0]
+        _base, _sep, _q = u.partition('?')
+        _keep = [p for p in _q.split('&')
+                 if p and not re.match(r'^(utm_[a-z_]+|fbclid|gclid|igshid|mc_cid|mc_eid|ref|ref_src)$',
+                                       p.split('=')[0], re.I)]
+        _base = _base.rstrip('/')
+        if re.search(r'/(watch|tags/index|index|article|articles|story|stories|post|posts|video|v|home|amp)$',
+                     _base, re.I) and not _keep:
+            return ''
+        if _base:
+            return 'u:' + (_base + ('?' + '&'.join(_keep) if _keep else '')).lower()
     h = _norm_headline(it.get('headline') or '')
     return 'h:' + h
 
