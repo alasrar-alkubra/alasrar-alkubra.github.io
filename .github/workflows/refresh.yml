@@ -286,10 +286,13 @@ jobs:
       # (main 29/12 21:35) حقيقة الـnoindex قبل البناء: خريطة الموقع بتستثني صفحات
       # الـnoindex، فشيله لازم يحصل قبل خطوة الخريطة مش بعدها. والسطر بيتحفظ في
       # content/noindex-pass.txt لأن build-notes بيتكتب من الأول بعد البناء.
+      # (main 1/1 15:12) خطوة بتصلّح مش بتحكم: التحذير + سطر في build-notes.txt.
       - name: One answer for noindex, before the build
+        continue-on-error: true
         run: |
           set -o pipefail
-          python3 tools/noindex_fix.py docs
+          python3 tools/noindex_fix.py docs; rc=$?
+          echo "step note: noindex fix exit=$rc" >> content/build-notes.txt
       - name: Build the wire from live sources
         timeout-minutes: 15
         # main 24/12 18:28: من غير التوكن، قراءة تشغيلنا من الـAPI بترجع صفر، فسطر
