@@ -4698,6 +4698,7 @@ def section_frame_for(it):
     try:
         if _story_is_death(it):
             FRAME_STATS['excluded'] += 1
+            print('frame: none (death rule) %s' % (it.get('slug'),), file=sys.stderr)
             return None
         # (main 1/1 12:11) فريم المكان قبل فريم القسم: خبر عن مكان ليه فريماته ياخدها.
         _pf = _place_frame_for(it)
