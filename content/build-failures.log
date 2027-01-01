@@ -18,89 +18,6 @@ wrong-photos: 21 image(s) known from content/wrong-photos.json
 wrong-photos: 25 image(s) dropped on 33 page(s) · card frames: 26 from the section, 1 the seal
 empty pfig repaired: 0 page(s)
 image credits: 7 credit line(s) added
-alt digits: 4511 alt(s) fixed
-frame final pass: 4270 page(s) scanned, 17998 card(s) fixed
-frame type/credit: 15912 card(s) scanned, 771 credit fixed, 0 re-typed, 0 still wrong
-frame alt pass: 357 page(s) fixed
-dead frame paths repaired: 1 ref(s) on 1 page(s), 1 distinct name(s)
-dead frame path: neutral-eg-cairo-street.jpg -> /assets/lib/neutral.jpg
-frame path guard: 4514 page(s) scanned, 0 missing frame file(s)
-frame path guard: ok
-seal as fallback: 1 of 3985 (0.0%)
-library frame: 1281 of 3985 (32.1%)
-library frame diversity: 231 distinct, top frame used 128 times (10.0% of library pages)
-mounir swap: 0 page(s) had the two images, 0 card(s) swapped to Hammamet, 0 credit line(s) fixed, 0 page(s) written
-card guard: scanned 4270 page(s) · 11969 card(s) · logo 0 · banned-credit 0 · missing-file 0 · typographic 12 · empty 0 (0.00% of 11969) · OK
---- end of build log ---
-2027-01-01T07:58:52Z | run 53109277610 | event workflow_dispatch | sha 86ea4e9abd585092ba727e99c7ccc5caebc11041 | log captured below
---- last 80 lines of the build log ---
-home images: card=page — 12 card(s) aligned to their page image, 71 already equal, 1 left different (page image already used)
-home images: card=page left different: alryad-andhar-jwy-waatrad-sarwkh-balysty-wzwal-alkhtr-082e(need neutral-arab-gov-facade.jpg)
-front dup dedupe: 0 library photo(s) swapped for another from the same section
-front photos: 25 source, 6 section, 12 typographic
-fallback guard: 200 page(s) cleaned
-fallback guard: 0 element(s) failed and were left as-is
-credit guard: 4273 page(s) with outlet credit (count only, nothing changed)
-fallback guard: 86 frames replaced from outside the section table / 187 cards set to the seal
-fallback guard: 4266 pages section-matched / 8 on default set / 0 mismatched
-fallback guard: 0 page(s) with an Egyptian frame on a non-Egyptian story (0 swapped to the seal: the section table had no non-EG frame)
-front dup dedupe: 0 library photo(s) swapped for another from the same section
-egyptian frames: 60 frame(s) marked Egypt in frames-index, 29 the name pattern alone would miss · 1 Egyptian-country frame(s) on a non-Egyptian story (news pages + home) · 0 left on the front page after the dup pass · unjudged: 0 archive page(s) · names: index.html[neutral-egypt-alexandria-street-cars.jpg]
-home images: card=page — 4 card(s) aligned to their page image, 80 already equal, 0 left different (page image already used)
-frames pass: 101 page(s) written (75 story photo, 20 section frame, 6 seal swapped to a section frame), 142 left alone, 3866 already had one, 4 no anchor, 0 write failed, 17 no_image figure(s) removed e.g. 166-rhla-tyran-alghrdqa-tsjl-aala-madlat-alwswl-khlal-alasbw-6405, 2-8-mlywn-talb-ydrswn-albrmja-wzyr-altalym-ybhth-ma-wzyra-ya-7ac2, 395-rhla-khlal-72-saaa-shahd-kyf-astadt-alghrdqa-lastqbal-mw-f4e9
-frame retire pass: pages=4492 refs=74248 bad_refs=7986 bad_names=4711 replaced=4711 removed=0 seal=0 captions=0
-frame card credits: publisher_credit_removed=17 caption_normalised=205
-frame onerror guard: 46626 handler(s) set the caption too
-frame hero: 19 page(s) given a section frame (hawadeth=3, skipped=350)
-frame hero verify: real articles without a figure = 1
-frame hero verify: redirect stubs (no article) = 145
-frame fire guard: 0 page(s) had a fire frame with no fire in the story (swapped)
-frame logo guard: 1 figure(s) + 962 card image(s) showing the site logo removed + 210 broken-image fallback(s) moved off the logo
-frame card typographic: 278 card(s) with no frame made typographic + 270 orphan caption(s) removed · 0 logo card(s) had no free frame
-frame police spread: 0 page(s) moved to another police-pool frame
-fixtures mirror: differs
-frame repeat guard: max repeats of one frame in a section = 34 (neutral-sport-pitch-empty.jpg in riyada)
-frame hero hawadeth match: ambulance=2 court=1 (من كلام الخبر)
-frame outside reference: belgrade-city.jpg on 2673 page(s) (retired)
-frame outside reference: united-states-state-department.jpg on 1963 page(s) (retired)
-frame outside reference: sport-stadium-2.jpg on 32 page(s) (retired)
-frame outside reference: aleppo-city.jpg on 25 page(s) (retired)
-frame outside reference: school-classroom.jpg on 12 page(s) (retired)
-frame outside reference: giza-street.jpg on 4 page(s) (retired)
-frame outside reference: infra-road-2.jpg on 2 page(s) (retired)
-frame retire verify: remaining_refs=1 remaining_names=1
-frame still on page: neutral-eg-court-high-court.jpg on 1 page(s)
-frame still on page: neutral-eg-court-high-court.jpg at news/almobd-llmthm-bqtl-shab-walqa-jthth-fy-alnyl-bmnshaa-alqnatr-5b91
-frame still on page: 1 name(s) on 1 ref(s) left after the pass
-live: OFF · feed 273.3h old (limit 48h) · 0 page dir(s) removed · 4273 page(s) had the nav link · 2 sitemap url(s) dropped · /live/ 301 → /section/riyada/ · match: OFF · fixtures 48.6h old
-map refs: 253/253 on disk
-hawadeth frames: 271 page(s), 271 figure(s) removed
-neutral credit removed: ./docs/news/alsha-thdhr-mn-aarad-alskry-alawl-lda-alatfal-wtqdm-arshadat-f46c/index.html (1 figure(s))
-neutral credit removed: ./docs/news/fyrws-jdry-amrh-4-alaf-aam-fy-azm-bshry-balmjr-cc5c/index.html (1 figure(s))
-neutral credit removed: ./docs/news/fylm-flstyny-qsyr-ydkhl-alqaema-alqsyra-llawskar-761c/index.html (1 figure(s))
-neutral credit removed: ./docs/news/wzyr-althqafa-ybhth-ttwyr-qsry-thqafa-alkharja-waltfl-fy-alw-5442/index.html (1 figure(s))
-neutral credit removed: ./docs/news/mbadra-sha-almraa-akthr-mn-70-mn-halat-srtan-althdy-tktshf-m-ca87/index.html (1 figure(s))
-neutral credit removed: ./docs/news/altmwyn-la-qrar-bilgha-dam-alkhbz-walrghyf-20-qrsha-2b1d/index.html (1 figure(s))
-neutral credit removed: ./docs/news/qba-alghwry-thtfy-baltrath-alghnaey-wnjyb-mhfwz-hdha-alasbwa-80f9/index.html (1 figure(s))
-neutral credit removed: ./docs/news/albtrol-hrka-tnqlat-wastdad-ltrh-9-mnatq-astkshaf-26-dysmb-2026-k6v3/index.html (1 figure(s))
-neutral credit removed: ./docs/news/rwsya-tshgyl-mdat-jdyda-fy-msafy-alnft-lzyada-alamdadat-25-dysmb-2026-q7d2/index.html (1 figure(s))
-neutral credit removed: ./docs/news/mshrwa-qanwn-yhdd-alastqtaat-b35-wymn-5-snwat-lthwyl-aldyon-25-dysmb-2026-p8r4/index.html (1 figure(s))
-neutral credit removed: ./docs/news/alsha-thwyl-mahd-nasr-ala-mdyna-alnyl-altbya-bmdaafa-taqth-a-0486/index.html (1 figure(s))
-neutral credit removed: ./docs/news/antlaq-maskr-mntkhb-msr-mwalyd-astadada-lamm-afryqya-fy-ghan-7062/index.html (1 figure(s))
-neutral credit removed: ./docs/news/alsha-thdhr-mn-mkhatr-alanymya-athna-alhml-ala-alam-waljnyn-cbfb/index.html (1 figure(s))
-neutral credit removed: ./docs/news/tahlil-asear-aldhhb-fy-ynayr-almyl-waltwarykh-walntaqat-9c4e/index.html (1 figure(s))
-neutral credit removed: ./docs/news/sabalynka-twajh-andryyfa-fy-nhaey-btwla-dha-syks-lltns-bkwry-3b50/index.html (1 figure(s))
-neutral credit removed: ./docs/news/sndrland-yhzm-ayfrtwn-bhdfyn-fy-aldwry-alanjlyzy-wywasl-mfaj-da6b/index.html (1 figure(s))
-neutral credit: 16 page(s), 16 caption(s)
-own-section frames: 37 frame(s) swapped on 18 page(s), 0 made typographic, 11 legacy frame(s) examined
-seal cap: 351 page(s) scanned, 0 trimmed, 0 still over the cap
-seal naming: 0 alt(s) named, 1 caption(s) renamed, 0 home card(s) made text-only
-image dedupe: 350 page(s) scanned, 215 fixed, 399 repeated image(s) replaced
-frame files: 0 missing src(s) on 0 page(s)
-wrong-photos: 21 image(s) known from content/wrong-photos.json
-wrong-photos: 25 image(s) dropped on 33 page(s) · card frames: 26 from the section, 1 the seal
-empty pfig repaired: 0 page(s)
-image credits: 7 credit line(s) added
 alt digits: 4509 alt(s) fixed
 frame final pass: 4271 page(s) scanned, 18210 card(s) fixed
 frame type/credit: 15914 card(s) scanned, 777 credit fixed, 0 re-typed, 0 still wrong
@@ -197,4 +114,87 @@ library frame: 1282 of 3987 (32.2%)
 library frame diversity: 231 distinct, top frame used 128 times (10.0% of library pages)
 mounir swap: 0 page(s) had the two images, 0 card(s) swapped to Hammamet, 0 credit line(s) fixed, 0 page(s) written
 card guard: scanned 4272 page(s) · 11973 card(s) · logo 0 · banned-credit 0 · missing-file 0 · typographic 12 · empty 0 (0.00% of 11973) · OK
+--- end of build log ---
+2027-01-01T08:16:24Z | run 53111076201 | event workflow_dispatch | sha 3638511d2d9d1810aa99caceb2ce58b222ceff9b | log captured below
+--- last 80 lines of the build log ---
+home images: card=page — 12 card(s) aligned to their page image, 70 already equal, 1 left different (page image already used)
+home images: card=page left different: alryad-andhar-jwy-waatrad-sarwkh-balysty-wzwal-alkhtr-082e(need neutral-arab-gov-facade.jpg)
+front dup dedupe: 0 library photo(s) swapped for another from the same section
+front photos: 25 source, 6 section, 11 typographic
+fallback guard: 199 page(s) cleaned
+fallback guard: 0 element(s) failed and were left as-is
+credit guard: 4276 page(s) with outlet credit (count only, nothing changed)
+fallback guard: 88 frames replaced from outside the section table / 188 cards set to the seal
+fallback guard: 4268 pages section-matched / 9 on default set / 0 mismatched
+fallback guard: 0 page(s) with an Egyptian frame on a non-Egyptian story (0 swapped to the seal: the section table had no non-EG frame)
+front dup dedupe: 1 library photo(s) swapped for another from the same section
+egyptian frames: 60 frame(s) marked Egypt in frames-index, 29 the name pattern alone would miss · 1 Egyptian-country frame(s) on a non-Egyptian story (news pages + home) · 0 left on the front page after the dup pass · unjudged: 0 archive page(s) · names: index.html[neutral-egypt-alexandria-street-cars.jpg]
+home images: card=page — 5 card(s) aligned to their page image, 78 already equal, 0 left different (page image already used)
+frames pass: 101 page(s) written (75 story photo, 20 section frame, 6 seal swapped to a section frame), 142 left alone, 3868 already had one, 3 no anchor, 0 write failed, 17 no_image figure(s) removed e.g. 166-rhla-tyran-alghrdqa-tsjl-aala-madlat-alwswl-khlal-alasbw-6405, 2-8-mlywn-talb-ydrswn-albrmja-wzyr-altalym-ybhth-ma-wzyra-ya-7ac2, 395-rhla-khlal-72-saaa-shahd-kyf-astadt-alghrdqa-lastqbal-mw-f4e9
+frame retire pass: pages=4494 refs=74288 bad_refs=7688 bad_names=4713 replaced=4713 removed=0 seal=0 captions=0
+frame card credits: publisher_credit_removed=16 caption_normalised=205
+frame onerror guard: 46646 handler(s) set the caption too
+frame hero: 19 page(s) given a section frame (hawadeth=3, skipped=351)
+frame hero verify: real articles without a figure = 1
+frame hero verify: redirect stubs (no article) = 144
+frame fire guard: 0 page(s) had a fire frame with no fire in the story (swapped)
+frame logo guard: 1 figure(s) + 962 card image(s) showing the site logo removed + 212 broken-image fallback(s) moved off the logo
+frame card typographic: 276 card(s) with no frame made typographic + 270 orphan caption(s) removed · 0 logo card(s) had no free frame
+frame police spread: 0 page(s) moved to another police-pool frame
+fixtures mirror: differs
+frame repeat guard: max repeats of one frame in a section = 34 (neutral-sport-pitch-empty.jpg in riyada)
+frame hero hawadeth match: ambulance=2 court=1 (من كلام الخبر)
+frame outside reference: belgrade-city.jpg on 2675 page(s) (retired)
+frame outside reference: united-states-state-department.jpg on 1962 page(s) (retired)
+frame outside reference: sport-stadium-2.jpg on 32 page(s) (retired)
+frame outside reference: aleppo-city.jpg on 26 page(s) (retired)
+frame outside reference: school-classroom.jpg on 11 page(s) (retired)
+frame outside reference: giza-street.jpg on 5 page(s) (retired)
+frame outside reference: infra-road-2.jpg on 2 page(s) (retired)
+frame retire verify: remaining_refs=1 remaining_names=1
+frame still on page: neutral-eg-court-high-court.jpg on 1 page(s)
+frame still on page: neutral-eg-court-high-court.jpg at news/almobd-llmthm-bqtl-shab-walqa-jthth-fy-alnyl-bmnshaa-alqnatr-5b91
+frame still on page: 1 name(s) on 1 ref(s) left after the pass
+live: OFF · feed 273.6h old (limit 48h) · 0 page dir(s) removed · 4276 page(s) had the nav link · 2 sitemap url(s) dropped · /live/ 301 → /section/riyada/ · match: OFF · fixtures 48.9h old
+map refs: 253/253 on disk
+hawadeth frames: 272 page(s), 272 figure(s) removed
+neutral credit removed: ./docs/news/alsha-thdhr-mn-aarad-alskry-alawl-lda-alatfal-wtqdm-arshadat-f46c/index.html (1 figure(s))
+neutral credit removed: ./docs/news/fyrws-jdry-amrh-4-alaf-aam-fy-azm-bshry-balmjr-cc5c/index.html (1 figure(s))
+neutral credit removed: ./docs/news/fylm-flstyny-qsyr-ydkhl-alqaema-alqsyra-llawskar-761c/index.html (1 figure(s))
+neutral credit removed: ./docs/news/wzyr-althqafa-ybhth-ttwyr-qsry-thqafa-alkharja-waltfl-fy-alw-5442/index.html (1 figure(s))
+neutral credit removed: ./docs/news/mbadra-sha-almraa-akthr-mn-70-mn-halat-srtan-althdy-tktshf-m-ca87/index.html (1 figure(s))
+neutral credit removed: ./docs/news/altmwyn-la-qrar-bilgha-dam-alkhbz-walrghyf-20-qrsha-2b1d/index.html (1 figure(s))
+neutral credit removed: ./docs/news/qba-alghwry-thtfy-baltrath-alghnaey-wnjyb-mhfwz-hdha-alasbwa-80f9/index.html (1 figure(s))
+neutral credit removed: ./docs/news/albtrol-hrka-tnqlat-wastdad-ltrh-9-mnatq-astkshaf-26-dysmb-2026-k6v3/index.html (1 figure(s))
+neutral credit removed: ./docs/news/rwsya-tshgyl-mdat-jdyda-fy-msafy-alnft-lzyada-alamdadat-25-dysmb-2026-q7d2/index.html (1 figure(s))
+neutral credit removed: ./docs/news/mshrwa-qanwn-yhdd-alastqtaat-b35-wymn-5-snwat-lthwyl-aldyon-25-dysmb-2026-p8r4/index.html (1 figure(s))
+neutral credit removed: ./docs/news/alsha-thwyl-mahd-nasr-ala-mdyna-alnyl-altbya-bmdaafa-taqth-a-0486/index.html (1 figure(s))
+neutral credit removed: ./docs/news/antlaq-maskr-mntkhb-msr-mwalyd-astadada-lamm-afryqya-fy-ghan-7062/index.html (1 figure(s))
+neutral credit removed: ./docs/news/alsha-thdhr-mn-mkhatr-alanymya-athna-alhml-ala-alam-waljnyn-cbfb/index.html (1 figure(s))
+neutral credit removed: ./docs/news/tahlil-asear-aldhhb-fy-ynayr-almyl-waltwarykh-walntaqat-9c4e/index.html (1 figure(s))
+neutral credit removed: ./docs/news/sabalynka-twajh-andryyfa-fy-nhaey-btwla-dha-syks-lltns-bkwry-3b50/index.html (1 figure(s))
+neutral credit removed: ./docs/news/sndrland-yhzm-ayfrtwn-bhdfyn-fy-aldwry-alanjlyzy-wywasl-mfaj-da6b/index.html (1 figure(s))
+neutral credit: 16 page(s), 16 caption(s)
+own-section frames: 37 frame(s) swapped on 18 page(s), 0 made typographic, 11 legacy frame(s) examined
+seal cap: 352 page(s) scanned, 0 trimmed, 0 still over the cap
+seal naming: 0 alt(s) named, 1 caption(s) renamed, 0 home card(s) made text-only
+image dedupe: 351 page(s) scanned, 217 fixed, 401 repeated image(s) replaced
+frame files: 0 missing src(s) on 0 page(s)
+wrong-photos: 21 image(s) known from content/wrong-photos.json
+wrong-photos: 25 image(s) dropped on 33 page(s) · card frames: 26 from the section, 1 the seal
+empty pfig repaired: 0 page(s)
+image credits: 7 credit line(s) added
+alt digits: 4509 alt(s) fixed
+frame final pass: 4274 page(s) scanned, 18058 card(s) fixed
+frame type/credit: 15920 card(s) scanned, 774 credit fixed, 0 re-typed, 0 still wrong
+frame alt pass: 358 page(s) fixed
+dead frame paths repaired: 1 ref(s) on 1 page(s), 1 distinct name(s)
+dead frame path: neutral-eg-cairo-street.jpg -> /assets/lib/neutral.jpg
+frame path guard: 4517 page(s) scanned, 0 missing frame file(s)
+frame path guard: ok
+seal as fallback: 1 of 3988 (0.0%)
+library frame: 1283 of 3988 (32.2%)
+library frame diversity: 231 distinct, top frame used 128 times (10.0% of library pages)
+mounir swap: 0 page(s) had the two images, 0 card(s) swapped to Hammamet, 0 credit line(s) fixed, 0 page(s) written
+card guard: scanned 4274 page(s) · 11974 card(s) · logo 0 · banned-credit 0 · missing-file 0 · typographic 11 · empty 0 (0.00% of 11974) · OK
 --- end of build log ---
