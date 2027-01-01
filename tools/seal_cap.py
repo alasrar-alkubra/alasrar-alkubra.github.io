@@ -257,6 +257,48 @@ _NEAR = re.compile(r'href="/section/([a-z0-9\-]+)/"[^>]*>([^<]{2,20})<')
 
 _EXAMINED = [0]
 
+# (main 1/1 12:11) فريم مربوط بمكان (scope=place، زي «كوبا فقط») بيخص الخبر نفسه،
+# فمسموح في أي قسم. القيد اللي الفريم شايله عن الموضوع مش عن الديسك، وحارس
+# «فريم على مكان غلط» ما اتغيرش: الفريم بيتقبل بس لما اسم المكان يبقى في عنوان الكارت.
+_PLACE_OF = None
+_PLACE_HITS = [0]
+
+
+def _place_map():
+    global _PLACE_OF
+    if _PLACE_OF is not None:
+        return _PLACE_OF
+    _PLACE_OF = {}
+    try:
+        _root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        d = json.load(open(os.path.join(_root, 'content', 'frames-index.json'), encoding='utf-8'))
+        for _sec, _frames in (d.get('sections') or {}).items():
+            for _f in (_frames or []):
+                if str((_f or {}).get('scope') or '') != 'place':
+                    continue
+                _pl = str((_f or {}).get('place') or '').strip()
+                _fn = os.path.basename(str((_f or {}).get('file') or ''))
+                if _pl and _fn and len(_pl) >= 3 and '—' not in _pl:
+                    _PLACE_OF[_fn] = _pl
+    except (OSError, ValueError):
+        _PLACE_OF = {}
+    return _PLACE_OF
+
+
+def _place_allows(blk, src):
+    """الكارت ده بيتكلم عن المكان اللي الفريم مقيّد بيه؟ العنوان بس، مش المتن."""
+    _pm = _place_map()
+    _pl = _pm.get(os.path.basename(str(src or '')))
+    if not _pl:
+        return False
+    h = re.search(r'<h[23][^>]*>(.*?)</h[23]>', blk, re.S)
+    head = re.sub(r'<[^>]+>', ' ', h.group(1)) if h else ''
+    if _pl in head:
+        _PLACE_HITS[0] += 1
+        return True
+    return False
+
+
 
 def _own_section_pass(path, tbl, max_seals=None, page_sec='', root='docs'):
     """main 26/12 04:40: كل فريم من جدول قسم الكارت، وبعدها الختم، وممنوع مكتبة قسم تاني.
@@ -310,6 +352,10 @@ def _own_section_pass(path, tbl, max_seals=None, page_sec='', root='docs'):
         if not frames:
             return blk  # قسم مش في الخريطة: ما بنحكمش
         if src in frames:
+            return blk
+        # (main 1/1 12:11) فريم مكاني بيخص الخبر: مسموح قبل أي استبدال بفريم القسم.
+        if _place_allows(blk, src):
+            return blk
             return blk
         repl = next((f for f in frames if f not in used), None)
         if repl is None and slots[0] > 0:
