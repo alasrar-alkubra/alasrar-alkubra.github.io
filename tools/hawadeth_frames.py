@@ -1,12 +1,17 @@
 # -*- coding: utf-8 -*-
-"""صفر فريم على الحوادث والوفيات (main 28/12 15:19).
+"""صفر فريم على خبر فيه موت — بالخبر نفسه، مش بالقسم (main 1/1 13:44).
 
 خبر حادث أو وفاة مش بياخد فريم — لا من جدول قسمه، ولا من المجموعة الافتراضية.
 الفحص اللي كشف المشكلة: ٤٧ صفحة حوادث شايلة فريم، أغلبها `infra-road-2` و
 `infra-bridge-2` و`city-traffic` — صورة طريق أو جسر على خبر وفاة.
 
-القاعدة هنا: صفحة قسمها `hawadeth` وفيها فيجيرة صورتها `/assets/fallback/` →
-الفيجيرة بتتشال من الصفحة (الكارت يبقى تايبوجرافي/ختم)، والعداد بيطبع سطره.
+(main 1/1 13:44) القاعدة اتغيّرت من القسم للخبر: الحوادث مش كلها موت. سرقة
+أو ضبط أو حبس في «حوادث» بياخد فريمه زي أي خبر، والموت بيمنع الفريم في أي قسم.
+نفس الكلمات اللي البناء بيحكم بيها (23 كلمة، والعنوان والمقدمة بس)، والكلمتين
+اللي بيتلبّسوا بكلمة تانية (موت/توفي) بيتقروا كلمة كاملة.
+
+القاعدة: صفحة فيها موت وفيجيرتها `/assets/fallback/` → الفيجيرة بتتشال،
+والعداد بيطبع السطر ومعاه الكلمة اللي شغّلت القاعدة.
 """
 import os
 import re
@@ -16,7 +21,11 @@ FIG = re.compile(r'<figure class="pfig">[\s\S]*?</figure>')
 IMG = re.compile(r'<img\b[^>]*?src="([^"]+)"')
 SEC = re.compile(r'class="pmore pmore--sec" href="/section/([a-z]+)/"')
 HW = ('hawadeth',)
-DEATH = ('وفاة', 'وفيات', 'قتيل', 'قتلى', 'جثة', 'جثث', 'مصرع', 'لقي حتفه', 'توفي')
+DEATH = ('قتل', 'مقتل', 'قتيل', 'قتلى', 'جثة', 'جثث', 'جثمان', 'جثامين', 'وفاة',
+          'وفيات', 'توفيت', 'مصرع', 'حريق', 'حرائق', 'غرق', 'انتحار', 'ضحايا', 'دموي',
+          'صعق', 'مفقود', 'مفقودين', 'فقدنا', 'انتشال')
+# موت/توفي كلمة كاملة: «موتوسيكل» و«توفير» مش موت (main 1/1 13:46)
+DEATH_RE = re.compile(r'(?<![ء-ي])ال?(?:موت|توفي)(?![ء-ي])')
 
 
 def page_section(html):
@@ -42,7 +51,11 @@ def is_death(html):
     if p:
         parts.append(p.group(1))
     text = re.sub(r'<[^>]+>', ' ', ' '.join(parts))
-    return any(w in text for w in DEATH)
+    for _w in DEATH:
+        if _w in text:
+            return _w
+    _m = DEATH_RE.search(text)
+    return _m.group(0) if _m else ''
 
 
 def run(root='.', verbose=False):
@@ -61,8 +74,8 @@ def run(root='.', verbose=False):
             continue
         if 'class="pfig"' not in html:
             continue
-        sec = page_section(html)
-        if sec not in HW and not is_death(html):
+        _dw = is_death(html)
+        if not _dw:
             continue
         out = html
         n = 0
@@ -78,8 +91,7 @@ def run(root='.', verbose=False):
                     fh.write(out)
                 pages += 1
                 figs += n
-                if verbose:
-                    print('hawadeth frame removed: %s (%d)' % (name, n))
+                print('death frame removed: %s (%s)' % (name, _dw))
             except Exception as exc:
                 print('hawadeth write failed: %s %r' % (p, exc), file=sys.stderr)
     return pages, figs
