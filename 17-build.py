@@ -9028,10 +9028,26 @@ def main():
             print('news: %d page(s) kept from an earlier build (not written now, no 404): %s'
                   % (len(_stale), ', '.join(_stale[:6])))
 
-    # (main 1/1 16:13) تحويل غلط مخدوم أسوأ من 404: نمسح ملفات التحويل اللي البناء ده ما كتبهاش.
-    # شرطين مع بعض: فيها ميتا refresh، وما فيهاش article. الصفحة اللي فيها متن خبر ما تتلمسش أبدًا.
+    # (main 1/1 16:13 / 16:17) التنطيف فلتر مش كنس: التحويل الشرعي بيفضل، والكذب بيتشال.
+    # معايير الحذف: الهدف ملفه مش موجود، أو الهدف صفحة تحويل تانية (سلسلة)،
+    # أو عنوان الصفحة الهدف ما بيشاركش ولا كلمة مع عنوان السلَغ المسجل. اللي ماينفش الحكم عليه بيفضل.
     _stub_gone = []
+    _stub_kept = 0
+    _stub_unk = 0
     try:
+        _head_of = {}
+        for _r in (load_archive() or {}).values():
+            _rs = str((_r or {}).get('slug') or '').strip()
+            _rh = str((_r or {}).get('headline') or '').strip()
+            if _rs and _rh:
+                _head_of.setdefault(_rs, _rh)
+
+        def _toks_ar(x):
+            _x = re.sub(r'[\u064B-\u0652\u0670\u0640]', '', str(x or ''))
+            _x = re.sub(r'[\u0622\u0623\u0625\u0627]', '\u0627', _x)
+            _x = re.sub(r'\u0649', '\u064a', _x)
+            return {t for t in re.split(r'[^\u0621-\u064A0-9A-Za-z]+', _x) if len(t) >= 3}
+
         for _d in sorted(_before_pages or set()):
             _fp = os.path.join(_news_dir, _d, 'index.html')
             if not os.path.exists(_fp):
@@ -9048,15 +9064,42 @@ def main():
                 continue
             if '<article' in _txt:
                 continue
+            _m = re.search(r'content="0;url=([^"]+)"', _txt)
+            _tgt = (_m.group(1) or '').strip() if _m else ''
+            _rel = _tgt[len(BASE):] if _tgt.startswith(BASE) else _tgt
+            _tf = os.path.join(DIST, _rel.strip('/'), 'index.html') if _rel.startswith('/') else ''
+            _why = ''
+            if not _tf or not os.path.exists(_tf):
+                _why = 'target missing'
+            else:
+                try:
+                    _tt = open(_tf, encoding='utf-8', errors='replace').read()
+                except Exception:
+                    _tt = ''
+                if 'http-equiv="refresh"' in _tt or '<article' not in _tt:
+                    _why = 'target is a stub'
+                else:
+                    _h1 = re.search(r'<h1[^>]*>([\s\S]*?)</h1>', _tt)
+                    _hnew = re.sub(r'<[^>]+>', '', _h1.group(1)) if _h1 else ''
+                    _hold = _head_of.get(_d) or ''
+                    if not _hold or not _hnew:
+                        _stub_unk += 1
+                        continue
+                    if _toks_ar(_hold) & _toks_ar(_hnew):
+                        _stub_kept += 1
+                        continue
+                    _why = 'target headline unrelated'
             try:
                 os.remove(_fp)
-                _stub_gone.append(_d)
+                _stub_gone.append('%s (%s)' % (_d, _why))
             except Exception:
                 pass
-        print('redirect stubs removed: %d%s' % (len(_stub_gone),
-              (' \u00b7 ' + ', '.join(_stub_gone[:8])) if _stub_gone else ''), file=sys.stderr)
+        print('redirect stubs: kept %d (target matches) \u00b7 removed %d (target missing or unrelated)'
+              ' \u00b7 unjudged %d (no recorded headline)%s'
+              % (_stub_kept, len(_stub_gone), _stub_unk,
+                 (' \u00b7 ' + '; '.join(_stub_gone[:6])) if _stub_gone else ''), file=sys.stderr)
     except Exception as _ex:
-        print('redirect stub cleanup skipped: %r' % (_ex,), file=sys.stderr)
+        print('redirect stub filter skipped: %r' % (_ex,), file=sys.stderr)
 
     _check_ads()
 
