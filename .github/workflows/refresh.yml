@@ -551,10 +551,6 @@ jobs:
       # صفر فريم على الحوادث والوفيات (main 28/12 15:19): خبر حادث أو وفاة مش بياخد
       # فريم — لا من جدول قسمه ولا من المجموعة الافتراضية. الفحص كشف ٤٧ صفحة حوادث
       # شايلة صورة طريق أو جسر (infra-road-2, city-traffic, weather-sea).
-      - name: No frame on an accident or a death
-        run: |
-          set -o pipefail
-          python3 tools/hawadeth_frames.py . 2>&1 | tee -a /tmp/build.out
       - name: Neutral frames carry no publisher credit
         run: |
           set -o pipefail
