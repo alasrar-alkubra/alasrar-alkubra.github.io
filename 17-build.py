@@ -8072,7 +8072,7 @@ def main():
             it['img_credit_short'] = ''
             _cur_pre = ''
         if (not _cur_pre or '/assets/lib/neutral.jpg' in _cur_pre
-                or '/assets/fallback/' in _cur_pre):
+                or '/assets/fallback/' in _cur_pre) and not it.get('img_library'):
             _fr_pre = section_frame_for(it) if (it.get('slug') or '').strip() not in NO_IMAGE_SLUGS else None
             if _fr_pre:
                 it['page_image'] = _fr_pre
