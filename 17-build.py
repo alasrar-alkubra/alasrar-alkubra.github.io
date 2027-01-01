@@ -1328,8 +1328,27 @@ def lock_slug(it, slug, store):
             if len(SLUG_LOCK['reused_names']) < 3:
                 SLUG_LOCK['reused_names'].append(cur)
         return cur
+    # (main 1/1 15:31) السلَغ ملك خبر واحد. قبل ما نقفل سلَغ جديد، نشوف مين مالكه:
+    # لو خبر تاني بيحمل نفس السلَغ وعنوانه مالوش كلمة مشتركة مع العنوان ده، يبقى
+    # السلَغ مأخوذ — وبنولّد سلَغ من عنوان الخبر ده نفسه. مفيش إعادة استخدام، ومفيش
+    # تحويل: خبرين ما ياخدوش نفس العنوان.
+    _owner = {}
+    for _v in st.values():
+        if isinstance(_v, dict) and _v.get('slug'):
+            _owner.setdefault(str(_v['slug']), str(_v.get('first_headline') or ''))
+    _this_head = str(it.get('headline') or '')
+    _own = _owner.get(str(slug))
+    if _own and _this_head:
+        _tw = {t for t in re.split(r'[\s،؛:؟«»\"' + "'" + r'()\[\]\-]+', _own) if len(t) >= 3}
+        _mw = {t for t in re.split(r'[\s،؛:؟«»\"' + "'" + r'()\[\]\-]+', _this_head) if len(t) >= 3}
+        if _tw and _mw and not (_tw & _mw):
+            _fresh = D.slug(_this_head, _slug_suffix(_this_head))
+            print('slug taken by a different story: %s (%s) -> %s'
+                  % (slug, _this_head[:60], _fresh), file=sys.stderr)
+            slug = _fresh
+            SLUG_LOCK['changed'] += 1
     st[key] = {'slug': slug,
-               'first_headline': str(it.get('headline') or '')[:200],
+               'first_headline': str(_this_head)[:200],
                'first_seen': iso(NOW)}
     SLUG_LOCK['new'] += 1
     if len(SLUG_LOCK['new_names']) < 3:
