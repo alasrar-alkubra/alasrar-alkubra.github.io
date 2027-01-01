@@ -9273,6 +9273,24 @@ def main():
                 _d3 = None
         urls.append((_p2, _d3, 'daily', '0.6'))
         _sm_paths.add(_p2)
+    # (main 1/1 14:00) صفحات الماتشات محتوى حقيقي بنتايج وهدّافين، ومكانش ولا واحدة
+    # منها في الخريطة: موجودة ومخفية عن جوجل. الفهرس وكل ماتش بيدخلوا، حتى اللي
+    # لسه بلا نتيجة — الخريطة إعلان للزاحف، مش قايمة اللي القارئ بيشوفه.
+    try:
+        _ldirs = sorted(os.listdir(os.path.join(DIST, 'live')))
+    except OSError:
+        _ldirs = []
+    if os.path.isfile(os.path.join(DIST, 'live', 'index.html')):
+        urls.append(('/live/', None, 'daily', '0.7'))
+        _sm_paths.add('/live/')
+    for _l3 in _ldirs:
+        _p3 = '/live/%s/' % _l3
+        if _p3 in _sm_paths:
+            continue
+        if not os.path.isfile(os.path.join(DIST, 'live', _l3, 'index.html')):
+            continue
+        urls.append((_p3, None, 'daily', '0.5'))
+        _sm_paths.add(_p3)
         _added += 1
     # «missing» بيعدّ الصفحات الحقيقية بس: المسحوبة وصفحات التحويل مستثناة بقاعدة،
     # فعدّها كناقصة كان بيطلع ١١٢ ويوهم إن فيه شغل مهدور (main 22/12 3:06).
