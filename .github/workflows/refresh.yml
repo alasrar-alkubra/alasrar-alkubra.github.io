@@ -215,6 +215,13 @@ jobs:
             echo "manifest: a step calls a file that is not in the repo - stopping before anything runs"
             exit 1
           fi
+      # (main 1/1 15:00) مخزن السلَغ فيه مفتاحين بيعرّفوا نوع صفحة مش خبر، و٢٥ تحويلة
+      # اتولدت منهم. الإصلاح الجذري في `_slug_key`، والخطوة دي بتنضّف اللي اتولد قبلها.
+      - name: "Slug store: drop page-type keys and the redirects they made"
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python3 tools/slug_store_clean.py 2>&1 | tee -a /tmp/build.out
       - name: Frames library from the one reference
         run: |
           set -o pipefail
