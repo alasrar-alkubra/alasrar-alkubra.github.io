@@ -9028,6 +9028,36 @@ def main():
             print('news: %d page(s) kept from an earlier build (not written now, no 404): %s'
                   % (len(_stale), ', '.join(_stale[:6])))
 
+    # (main 1/1 16:13) تحويل غلط مخدوم أسوأ من 404: نمسح ملفات التحويل اللي البناء ده ما كتبهاش.
+    # شرطين مع بعض: فيها ميتا refresh، وما فيهاش article. الصفحة اللي فيها متن خبر ما تتلمسش أبدًا.
+    _stub_gone = []
+    try:
+        for _d in sorted(_before_pages or set()):
+            _fp = os.path.join(_news_dir, _d, 'index.html')
+            if not os.path.exists(_fp):
+                continue
+            if os.path.getmtime(_fp) >= _T0:
+                continue
+            if ('news/' + _d) in UNPUBLISH:
+                continue
+            try:
+                _txt = open(_fp, encoding='utf-8', errors='replace').read()
+            except Exception:
+                continue
+            if 'http-equiv="refresh"' not in _txt:
+                continue
+            if '<article' in _txt:
+                continue
+            try:
+                os.remove(_fp)
+                _stub_gone.append(_d)
+            except Exception:
+                pass
+        print('redirect stubs removed: %d%s' % (len(_stub_gone),
+              (' \u00b7 ' + ', '.join(_stub_gone[:8])) if _stub_gone else ''), file=sys.stderr)
+    except Exception as _ex:
+        print('redirect stub cleanup skipped: %r' % (_ex,), file=sys.stderr)
+
     _check_ads()
 
     # صفحات ثابتة
