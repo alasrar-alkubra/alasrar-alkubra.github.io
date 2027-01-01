@@ -4050,6 +4050,11 @@ SOURCE_PHOTOS = {}
 _PH_AUTO = [0, 0]
 SOURCE_CREDITS = {}
 SOURCE_CREDIT_URLS = {}
+# كريدت الصورة بييجي من الكارت، والكابشن بتاعه كمان (main 1/1 11:14):
+# الكارت بيكتب «صورة تعبيرية — الصورة: بيكسلز» وده أصدق من كابشن الفريم
+# العام، لأنه بيحمل الكريدت اللي قاعدة الفريم ما تعرفهوش. الخريطة دي هي
+# المكان الوحيد اللي بيتقرأ منه الكابشن، زي SOURCE_CREDITS بالظبط.
+SOURCE_CAPTIONS = {}
 PURGED_LOGOS = []
 
 
@@ -4169,6 +4174,11 @@ try:
             _cu = str((_v or {}).get('credit_url') or '').strip()
             if _cu:
                 SOURCE_CREDIT_URLS[str(_slug).strip()] = _cu
+            # (main 1/1 11:14) كابشن الكارت بيتقرأ هنا مع الصورة والكريدت،
+            # عشان الصورة وكابشنها يتحركوا مع بعض من نفس المكان.
+            _cp = str((_v or {}).get('caption') or '').strip()
+            if _cp:
+                SOURCE_CAPTIONS[str(_slug).strip()] = _cp
     print('source photos: %d mapped' % len(SOURCE_PHOTOS), file=sys.stderr)
     # (main 30/12 06:42) الرقم دايمًا بيتطبع، والغياب مش معلومة (main 26/12 20:05).
     print('banned-credit dropped: %d%s' % (
@@ -4190,6 +4200,8 @@ try:
                 SOURCE_CREDITS[_lk] = SOURCE_CREDITS[_pk]
             if SOURCE_CREDIT_URLS.get(_pk) and not SOURCE_CREDIT_URLS.get(_lk):
                 SOURCE_CREDIT_URLS[_lk] = SOURCE_CREDIT_URLS[_pk]
+            if SOURCE_CAPTIONS.get(_pk) and not SOURCE_CAPTIONS.get(_lk):
+                SOURCE_CAPTIONS[_lk] = SOURCE_CAPTIONS[_pk]
         SLUG_RESCUE['photos'] = _n_ph
     except Exception as _phe:
         print('source photo slug alias failed: %r' % (_phe,), file=sys.stderr)
@@ -8037,8 +8049,12 @@ def main():
             it['page_image'] = _sp_img
             it['img_local'] = True
             it['img_source_photo'] = True
+            # (main 1/1 11:14) العلم والكابشن بيتحطّوا هنا مع الصورة نفسها:
+            # قبل كده الصورة تتحط هنا والعلم في تمريرة تانية، فالحارس تحت
+            # ما شافوش وبدّل الصورة بفريم القسم (كوبا ١/١، تلات محاولات).
+            it['img_library'] = True
             it['img_none'] = False
-            it['img_caption'] = ''
+            it['img_caption'] = SOURCE_CAPTIONS.get(_sl_sp) or ''
             _sp_cr = SOURCE_CREDITS.get(_sl_sp)
             if _sp_cr:
                 it['img_credit'] = _sp_cr
