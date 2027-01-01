@@ -1,51 +1,5 @@
 {
- "applied": [
-  {
-   "payload": "aerial-p1.json",
-   "files": [
-    "assets/fallback/neutral-cuba-havana-aerial.jpg"
-   ],
-   "already": [],
-   "frames": 0,
-   "cards": 0
-  },
-  {
-   "payload": "aerial-p2.json",
-   "files": [],
-   "already": [
-    "assets/fallback/neutral-cuba-havana-aerial.jpg"
-   ],
-   "frames": 0,
-   "cards": 0
-  },
-  {
-   "payload": "aerial-p3.json",
-   "files": [],
-   "already": [
-    "assets/fallback/neutral-cuba-havana-aerial.jpg"
-   ],
-   "frames": 0,
-   "cards": 0
-  },
-  {
-   "payload": "aerial-p4.json",
-   "files": [],
-   "already": [
-    "assets/fallback/neutral-cuba-havana-aerial.jpg"
-   ],
-   "frames": 0,
-   "cards": 0
-  },
-  {
-   "payload": "aerial-p5.json",
-   "files": [],
-   "already": [
-    "assets/fallback/neutral-cuba-havana-aerial.jpg"
-   ],
-   "frames": 0,
-   "cards": 0
-  }
- ],
+ "applied": [],
  "failed": [],
  "pruned": [],
  "pending_after": [],
