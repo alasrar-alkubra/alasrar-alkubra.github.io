@@ -217,6 +217,13 @@ jobs:
           fi
       # (main 1/1 15:00) مخزن السلَغ فيه مفتاحين بيعرّفوا نوع صفحة مش خبر، و٢٥ تحويلة
       # اتولدت منهم. الإصلاح الجذري في `_slug_key`، والخطوة دي بتنضّف اللي اتولد قبلها.
+      # (main 1/1 15:31) السلَغ ملك خبر واحد: صفوف يوتيوب اللي اتقفلت على سلَغ واحد
+      # بترجع لسلَغ من عنوانها هي، في الأرشيف وفي المخزن. متكررة: التاني بيشيل صفر.
+      - name: "Slug repair: every story back at its own address"
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python3 tools/slug_repair.py 2>&1 | tee -a /tmp/build.out
       - name: "Slug store: drop page-type keys and the redirects they made"
         continue-on-error: true
         run: |
