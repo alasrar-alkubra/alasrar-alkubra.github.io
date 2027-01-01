@@ -4055,6 +4055,21 @@ SOURCE_CREDIT_URLS = {}
 # العام، لأنه بيحمل الكريدت اللي قاعدة الفريم ما تعرفهوش. الخريطة دي هي
 # المكان الوحيد اللي بيتقرأ منه الكابشن، زي SOURCE_CREDITS بالظبط.
 SOURCE_CAPTIONS = {}
+# (main 1/1 11:36) تشخيص دائم: كارت موجود والخرطة ما لقيتهوش. بيسجّل سلَغات
+# الكروت من نفس الملف اللي البناء بيقرأه، ومسار الملف وحجمه، عشان نعرف لو
+# البناء بيقرأ ملف تاني غير اللي في الـsha.
+_CARD_SLUGS = set()
+_CARDS_PATH = ''
+_CARDS_SIZE = 0
+try:
+    _cpath = os.path.join(ROOT, 'content/source-photos.json')
+    _CARDS_PATH = os.path.abspath(_cpath)
+    _CARDS_SIZE = os.path.getsize(_cpath)
+    _cd0 = json.load(open(_cpath, encoding='utf-8'))
+    _CARD_SLUGS = set(str(_k).strip() for _k in ((_cd0.get('cards') or {}) if isinstance(_cd0, dict) else {}))
+except (OSError, ValueError):
+    _CARD_SLUGS = set()
+_CARD_DIAG = [0, 0]
 PURGED_LOGOS = []
 
 
@@ -8043,6 +8058,23 @@ def main():
         # الصورة الحقيقية وكريدتها من نفس الخريطة اللي og:image بيقراها.
         _sl_sp = (it.get('slug') or '').strip()
         _sp_img = SOURCE_PHOTOS.get(_sl_sp)
+        # (main 1/1 11:36) أربع معلومات على سطر واحد: إصابة/غياب، وطول الخرطة،
+        # والمفتاح اللي الريندر طلبه بالحرف وأقرب مفتاح في الخرطة، ومسار ملف
+        # الكروت وحجمه، وقيم page_image/image/img_library. الغياب من غير السطر ده
+        # كان معناه «مش عارفين»، والسطر بيطبع في كل بناء.
+        if _sl_sp in _CARD_SLUGS:
+            _CARD_DIAG[0] += 1
+            if not _sp_img:
+                _CARD_DIAG[1] += 1
+                try:
+                    import difflib as _dl
+                    _near = _dl.get_close_matches(_sl_sp, list(SOURCE_PHOTOS.keys()), n=1, cutoff=0.7)
+                except Exception:
+                    _near = []
+                print('card map MISS: %r | map=%d | nearest=%r | cards_file=%s (%d bytes) | card_slugs=%d | card slug(s) seen=%d | page_image=%r | image=%r | library=%s'
+                      % (_sl_sp, len(SOURCE_PHOTOS), (_near[0] if _near else ''), _CARDS_PATH, _CARDS_SIZE,
+                         len(_CARD_SLUGS), _CARD_DIAG[0], it.get('page_image'), it.get('image'),
+                         bool(it.get('img_library'))), file=sys.stderr)
         if _sp_img:
             it['image'] = _sp_img
             it['thumb'] = _sp_img
