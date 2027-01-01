@@ -519,8 +519,6 @@ def nav(active, sections):
     out = ['<nav class="tiles" aria-label="الأقسام"><div class="wrap tiles-in">']
     out.append('<a class="tile%s" href="/urgent/">%s<span>عاجل</span></a>'
                % (' on' if active == 'urgent' else '', _icon('urgent')))
-    out.append('<a class="tile%s" href="/live/">%s<span>المباريات</span></a>'
-               % (' on' if active == 'live' else '', _icon('riyada')))
     out.append('<a class="tile%s" href="/prices/">%s<span>الأسعار</span></a>'
                % (' on' if active == 'prices' else '', _icon('iqtisad')))
     for slug, name in NAV:
@@ -533,9 +531,8 @@ def nav(active, sections):
     # شريط الأقسام على سطح المكتب: نص لا شرائح، ومعه «المزيد» في الطرف
     out.append('<nav class="psecbar" aria-label="الأقسام"><div class="wrap psecbar-in">')
     out.append('<a class="psec%s" href="/urgent/">عاجل</a>' % (' on' if active == 'urgent' else ''))
-    # (main 30/12 09:29) المباريات بقت صفحة مولّدة من content/fixtures.json على /match/.
-    # /live/ كان stub «القسم اتشال مؤقتًا» — اللينك مكانش بيوصل لحاجة.
-    out.append('<a class="psec%s" href="/match/">المباريات</a>' % (' on' if active == 'match' else ''))
+    # (main 1/1 14:39) قسم النتايج مقفول: مفيش مصدر نتايج ومفيش فيد، فمفيش فهرس
+    # ومفيش لينك. صفحات النتايج نفسها بتفضل سجلات بتاريخها.
     out.append('<a class="psec%s" href="/prices/">الأسعار</a>' % (' on' if active == 'prices' else ''))
     for slug, name in NAV:
         if not re.search(r'[\u0600-\u06FF]', str(name or '')):
