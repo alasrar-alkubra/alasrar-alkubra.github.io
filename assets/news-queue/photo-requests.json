@@ -1,0 +1,15 @@
+{
+ "updated_at": "2027-01-01T13:16:00+02:00",
+ "requests": [
+  {
+   "id": "req-001",
+   "created_at": "2027-01-01T13:16:00+02:00",
+   "slug": "aljysh-alkwby-yazz-antsharh-fy-hafana-bad-dyab-drbat-amrykya-24d5",
+   "section": "akhbar",
+   "need": "verify",
+   "note": "Cuba story page: the figure should be neutral-cuba-havana-aerial.jpg with the credit «صورة تعبيرية — الصورة: بيكسلز», not the port-cranes frame. Check it on the live page after the retire-reference fix 4a74e894.",
+   "status": "open",
+   "resolved_at": null
+  }
+ ]
+}
