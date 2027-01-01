@@ -2469,17 +2469,46 @@ def _merge_edition_parts(raw):
     # صفحة موجودة نصّها = أحدث صف للسلَغ من أي ملف، بأي عمر (main 26/12 19:31).
     # ممنوع يخلق صفحة جديدة من ملف قديم: السلَغ لازم يكون في الدمج أو ليه صفحة على القرص.
     _n_body_fixed = 0
+    _n_stub_revived = 0
+    # (main 1/1 21:00) التحويلة مش نهاية الطريق. سجل content/modified.json بيقول آخر
+    # مرة اتكتب فيها ملف السلَغ ده، فمش محتاجين mtime (الـcheckout بيعيد ضبطه كل تشغيل).
+    # صف ed أحدث من الوقت ده وفيه نص حقيقي بيرجّع المقال ويكتب فوق التحويلة.
+    # صف أقدم، أو صف من غير نص، بيسيب التحويلة زي ما هي: الحذف محتاج نتيجة موجبة.
+    # والحارس ده ما يوقفش البناء: لو ما قدرش يحكم بيكتب step note ويكمّل.
+    try:
+        _modB = (json.load(open(os.path.join(ROOT, 'content', 'modified.json'), encoding='utf-8')) or {}).get('slugs') or {}
+    except Exception as _excM:
+        _modB = {}
+        print('step note: stub revive cannot read modified.json (%r) - stubs left alone' % (_excM,), file=sys.stderr)
     for _sB, (_gB, _rowB, _genB) in (ED_BODY_LATEST or {}).items():
         _curB = next((_eB for _eB in base.values() if str(_eB.get('slug') or '').strip() == _sB), None)
         _hasB = os.path.exists(os.path.join(DIST, 'news', _sB, 'index.html'))
+        _stubB = False
         if _hasB:
             # (main 28/12 22:30) صفحة ريدايركت مش صفحة خبر: ممنوع نرجّعها بالصف ده.
             try:
                 with open(os.path.join(DIST, 'news', _sB, 'index.html'), encoding='utf-8') as _fhB:
                     if 'http-equiv="refresh"' in _fhB.read(800):
                         _hasB = False
+                        _stubB = True
             except OSError:
                 pass
+        if _stubB:
+            try:
+                _txtB = _rowB.get('body') or ''
+                if isinstance(_txtB, list):
+                    _txtB = ' '.join(str(_x) for _x in _txtB)
+                _txtB = str(_txtB).strip()
+                _atB = str((_modB.get(_sB) or {}).get('at') or '')
+                _newerB = bool(_atB) and len(_txtB) >= 200 and _iso_later(_gB, _atB)
+                if _newerB:
+                    _hasB = True
+                    _n_stub_revived += 1
+                print('step note: redirect stub %s: %s (row %s, stub written %s, %d chars)'
+                      % (_sB, 'REVIVED by newer ed row' if _newerB else 'left alone',
+                         _gB, _atB or 'no record', len(_txtB)), file=sys.stderr)
+            except Exception as _excB:
+                print('step note: redirect stub %s check failed (%r) - left alone' % (_sB, _excB), file=sys.stderr)
         if _curB is None:
             if not _hasB:
                 continue
@@ -2498,6 +2527,7 @@ def _merge_edition_parts(raw):
     # الحارس بيطبع سطره في كل بناء ولو الرقم صفر (main 26/12 20:05): حارس بيختفي
     # لما كل حاجة تمام مش ممكن تفرّق بينه وبين حارس اتكسر. صفر معلومة، والغياب مش معلومة.
     print('edition body from newest row (any age): %d slug(s)' % _n_body_fixed, file=sys.stderr)
+    print('stub revive: %d redirect stub(s) revived by a newer ed row' % _n_stub_revived, file=sys.stderr)
     print('edition rows without authored_at: %d (ordered by file stamp, old behaviour)'
           % int(ED_NO_AUTHORED[0]), file=sys.stderr)
     raw['entries'] = list(base.values())
