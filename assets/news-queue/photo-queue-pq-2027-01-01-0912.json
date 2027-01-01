@@ -1,0 +1,59 @@
+{
+ "batch_id": "pq-2027-01-01-0912",
+ "created_at": "2027-01-01T09:26:05+00:00",
+ "filter": "floor 600 + stamp/logo/watermark (unchanged)",
+ "items": [
+  {
+   "n": 1,
+   "slug": "fydanat-mfajea-fy-andwnysya-4-qtla-w14-mfqwda-e0ee",
+   "image_path": "pq-2027-01-01-0912/001.jpg",
+   "w": 1200,
+   "h": 675,
+   "source_page": "https://www.cairo24.com/2557569",
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/2/1200x675o/481.webp",
+   "source_host": "www.cairo24.com",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "bfa5bc6c27f722ca9382a83894b15f448351bcd0",
+   "from": "img",
+   "alt": "سياسة  \r\nإندونيسيا",
+   "match": "alt/title",
+   "dup_of": null
+  },
+  {
+   "n": 2,
+   "slug": "aatmad-28-mnshaa-shya-jdyda-fy-15-mhafza-a837",
+   "image_path": "pq-2027-01-01-0912/002.jpg",
+   "w": 600,
+   "h": 338,
+   "source_page": "https://www.elbalad.news/7239482",
+   "candidate_url": "https://media.elbalad.news/2027/1/large/569132140136620270101100815815.jpg",
+   "source_host": "www.elbalad.news",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "37b6144b142916bf39d8ac6f7fce7729f63ee3f0",
+   "from": "img",
+   "alt": "مجلس إدارة هيئة الاعتماد والرقابة الصحية يكرم الدكتور أحمد السبكي",
+   "match": "caption",
+   "dup_of": null
+  },
+  {
+   "n": 3,
+   "slug": "sta-mslslat-ttmsk-b30-hlqa-fy-rmdan-2027-35de",
+   "image_path": "pq-2027-01-01-0912/003.jpg",
+   "w": 600,
+   "h": 338,
+   "source_page": "https://www.elbalad.news/7239428",
+   "candidate_url": "https://media.elbalad.news/2027/1/large/87044768504620270101054706476.jpg",
+   "source_host": "www.elbalad.news",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "9a736962bbc20cd23409a9b621041ff1d3be142e",
+   "from": "img",
+   "alt": "روبي تستقبل 2027 بإطلالة ساحرة في دبي",
+   "match": "alt/title",
+   "dup_of": null
+  }
+ ],
+ "sheets": []
+}
