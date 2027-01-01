@@ -579,6 +579,14 @@ jobs:
           # الشجرة النهائية اللي الـartifact بيتبني منها، مش على نسخة قبلها.
           python3 tools/card_fix_pass.py docs
           python3 tools/card_guard.py docs 2>&1 | tee -a /tmp/build.out
+      # (main 1/1 14:18) فريم المكتبة على خبر موت = صورة هادية فوق عدد قتلى. التمريرة
+      # دي بتشيله، ومتكررة: التشغيل التاني بيشيل صفر. وcontinue-on-error عشان قاعدة
+      # 31/12 14:53: مفيش فحص بيقفل الكوميت — الفشل بيطبع سطره وبيعدّي.
+      - name: Death frame pass (library frames off death pages)
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python3 tools/death_frame_pass.py docs 2>&1 | tee -a /tmp/build.out
       - name: Keep the built site in the repo
         shell: bash
         run: |
