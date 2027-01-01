@@ -48,6 +48,9 @@ def _is_yt(row):
     return bool(YT.search(u))
 
 
+VIDEO_SLUG = {}
+
+
 def repair_archive():
     changed = 0
     for path in sorted(glob.glob(os.path.join(ROOT, 'content', 'archive', '*.json'))):
@@ -64,6 +67,7 @@ def repair_archive():
             if isinstance(v, dict) and v.get('slug'):
                 by_slug.setdefault(str(v['slug']), []).append(k)
         touched = False
+        _used = {str(v['slug']) for v in stories.values() if isinstance(v, dict) and v.get('slug')}
         for slug, keys in by_slug.items():
             if len(keys) < 2:
                 continue
@@ -77,8 +81,16 @@ def repair_archive():
                 new = _fresh(row)
                 if not new or new == slug:
                     continue
+                # سلَغ جديد لازم يكون فريد: عنوانين متشابهين (نفس الخبر من فيديوهين)
+                # بيدّوا نفس السلَغ، وده بيرجّعنا لنفس التصادم. لاحقة رقم لو مأخوذ.
+                _base, _n = new, 2
+                while new in _used:
+                    new = '%s-%d' % (_base, _n)
+                    _n += 1
+                _used.add(new)
                 print('slug repair: %s %s -> %s' % (os.path.basename(path), slug, new), file=sys.stderr)
                 row['slug'] = new
+                VIDEO_SLUG[str(k)] = new
                 seen = row.get('slugs_seen')
                 if isinstance(seen, list) and slug not in seen:
                     seen.append(slug)
@@ -117,7 +129,9 @@ def repair_store():
             continue                          # مفيش صاحب واضح: سيبها وبلّغ
         for k in yt_keys:
             ent = st[k]
-            new = _fresh(ent)
+            # نفس السلَغ اللي الأرشيف وصله للفيديو ده: مصدر واحد للحقيقة
+            _vid = str(k).rsplit('v=', 1)[-1] if 'v=' in str(k) else ''
+            new = VIDEO_SLUG.get(_vid) or _fresh(ent)
             if not new or new == slug:
                 continue
             print('slug repair: slugs.json %s %s -> %s' % (k[:40], slug, new), file=sys.stderr)
