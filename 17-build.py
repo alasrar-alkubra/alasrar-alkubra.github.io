@@ -6287,8 +6287,24 @@ def redirect_page(target):
 # تُصدَّر في docs/_redirects حتى يردّ السيرفر 301 بدل صفحة تحويل HTML (main 17/12 09:31).
 REDIRECT_MAP = {}
 
+# (main 1/1 16:07) التحويلات متوقفة بقرار: صفحة تحويل بتودّي القارئ لخبر تاني بتقول له حاجة غلط، والـ 404 بتقول له الحقيقة.
+# البوابة هنا عند نقطة الكتابة الواحدة، فبتغطي كل كاتب تحويل في الملف.
+# ترجع لما يتصلح الكاتب اللي بيحط سلَغ واحد على دفعة أخبار.
+REDIRECTS_OFF = True
+REDIRECTS_SKIPPED = []
+try:
+    import atexit as _atexit
+    _atexit.register(lambda: print('redirects: OFF - %d stub(s) not written (main 1/1 16:07)'
+                                  % len(REDIRECTS_SKIPPED), file=sys.stderr))
+except Exception:
+    pass
+
 
 def write(path, text):
+    if REDIRECTS_OFF and 'http-equiv="refresh"' in text \
+            and str(path or '').lstrip('/').startswith('news/'):
+        REDIRECTS_SKIPPED.append(str(path or '').strip('/'))
+        return
     full = os.path.join(DIST, path.lstrip('/'))
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, 'w', encoding='utf-8').write(text)
