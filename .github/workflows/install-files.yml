@@ -13,9 +13,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   install:
-    # نفس مجموعة الكتابة على main: يستنى البناء بدل ما يصطدم به
+    # (main 1/1 09:37) مجموعة لوحده: الحِمل ما يستناش البناء وما يقدرش يأخّر بناء ولا يلغيه
     concurrency:
-      group: publish-${{ github.ref }}
+      group: install-files-writer
       cancel-in-progress: false
     runs-on: ubuntu-latest
     steps:
