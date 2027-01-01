@@ -447,7 +447,7 @@ def page_image_candidates(html, base, scope=None):
             continue
         add(_full, 'img')
 
-    seen, clean = set(), []
+    ranked.sort(key=lambda p: {'og':0,'jsonld':1,'srcset':2,'twitter':3,'img':4}.get(p[1],9)); seen, clean = set(), []
     for u, source in ranked:
         if u in seen:
             continue
