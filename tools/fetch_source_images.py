@@ -1683,6 +1683,30 @@ def prune_batch(batch_id, rejected=0):
     return 0
 
 
+try:
+    _HOST_CAP = int(os.environ.get('PHOTO_HOST_CAP') or 20)
+except Exception:
+    _HOST_CAP = 0
+_HOST_FETCH = {}
+_HOST_503 = {}
+_CAP_STAT = {'skipped': 0}
+
+
+def _host_cap_block(host, cap, counts):
+    """هل نمنع طلب تاني للنطاق ده في التشغيل؟ أي غلط = نسمح (السقف ما يوقفش الجلب)."""
+    try:
+        cap = int(cap or 0)
+        if cap <= 0:
+            return False
+        n = int(counts.get(host, 0))
+        if n >= cap:
+            return True
+        counts[host] = n + 1
+        return False
+    except Exception:
+        return False
+
+
 def main():
     limit = 20
     budget = 150
@@ -1953,6 +1977,11 @@ def main():
         if _HOST403.get(host0, 0) >= 2:
             log_lines.append('%s | %s | - | - | - | - | skipped: host refused twice (%s)' % (slug, url, host0))
             continue
+        if _host_cap_block(host0, _HOST_CAP, _HOST_FETCH):
+            _CAP_STAT['skipped'] += 1
+            log_lines.append('%s | %s | - | - | - | - | skipped: host cap %d reached (%s)'
+                             % (slug, url, _HOST_CAP, host0))
+            continue
         tried += 1
         reason = ''
         picked = None
@@ -2101,6 +2130,8 @@ def main():
                 reason = ('blocked: %s' % exc.code) if exc.code in (403, 429, 503) else ('http %s' % exc.code)
                 if exc.code == 403:
                     _HOST403[host0] = _HOST403.get(host0, 0) + 1
+                if exc.code == 503:
+                    _HOST_503[host0] = _HOST_503.get(host0, 0) + 1
             except Exception as exc:
                 reason = reason or str(exc)[:80]
             if picked:
@@ -2292,6 +2323,20 @@ def main():
             _bfh.write('- | - | - | - | - | - | %s\n' % _bstat)
     except Exception as _be:
         print('body scope log failed %r' % (_be,))
+    _cap_line = 'host cap: %d per domain, %d row(s) skipped, %d domain(s) used' % (
+        _HOST_CAP, _CAP_STAT['skipped'], len(_HOST_FETCH))
+    print(_cap_line)
+    if _HOST_FETCH:
+        print('per-domain fetches: ' + ', '.join('%s=%d' % (k, v) for k, v in
+              sorted(_HOST_FETCH.items(), key=lambda kv: -kv[1])[:12]))
+    _s503 = sum(_HOST_503.values())
+    print('503s this run: %d%s' % (_s503, ('' if not _s503 else ' (' + ', '.join(
+        '%s=%d' % (k, v) for k, v in sorted(_HOST_503.items(), key=lambda kv: -kv[1])) + ')')))
+    try:
+        with open(LOG, 'a', encoding='utf-8') as _cfh:
+            _cfh.write('- | - | - | - | - | - | %s; 503s: %d\n' % (_cap_line, _s503))
+    except Exception:
+        pass
     print('source photos: %d fetched, %d tried' % (done, tried))
     print('pillow: %s' % ('yes' if Image is not None else 'MISSING'))
     return 0
