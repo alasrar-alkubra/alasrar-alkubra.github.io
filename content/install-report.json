@@ -1,22 +1,5 @@
 {
- "applied": [
-  {
-   "payload": "card-cuba-file-null-2027-01-01.json",
-   "files": [],
-   "already": [],
-   "frames": 0,
-   "cards": 1
-  },
-  {
-   "payload": "install-pending-null-file-2027-01-01.json",
-   "files": [
-    "tools/install_pending.py"
-   ],
-   "already": [],
-   "frames": 0,
-   "cards": 0
-  }
- ],
+ "applied": [],
  "failed": [],
  "pruned": [],
  "pending_after": [],
