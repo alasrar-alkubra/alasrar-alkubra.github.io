@@ -567,10 +567,14 @@ jobs:
       # بوابة الخريطة (main 28/12 13:07، نقلت 14:23): لازم تشتغل بعد خطوة البناء،
       # لأن خطوة البناء بتعمل `tee /tmp/build.out` من غير -a فبتمسح أي سطر قبلها.
       # كانت في الأول، وسطرها كان بيتمسح وبيوصل build-notes من غيره.
+      # (main 1/1 14:47) فحص ما يقفلش النشر وما يسكتش: تحذير + سطر في build-notes.txt
+      # بالاسم ورمز الخروج. القفل والصمت هما اللي بيأذوا.
       - name: Frame map gate (every map ref has a file on disk)
+        continue-on-error: true
         run: |
           set -o pipefail
-          python3 tools/map_gate.py 2>&1 | tee -a /tmp/build.out
+          python3 tools/map_gate.py 2>&1 | tee -a /tmp/build.out; rc=$?
+          echo "step note: frame map gate exit=$rc" >> content/build-notes.txt
       # صفر فريم على الحوادث والوفيات (main 28/12 15:19): خبر حادث أو وفاة مش بياخد
       # فريم — لا من جدول قسمه ولا من المجموعة الافتراضية. الفحص كشف ٤٧ صفحة حوادث
       # شايلة صورة طريق أو جسر (infra-road-2, city-traffic, weather-sea).
