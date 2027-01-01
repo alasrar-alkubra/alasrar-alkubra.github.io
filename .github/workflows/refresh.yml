@@ -583,6 +583,13 @@ jobs:
         run: |
           set -o pipefail
           python3 tools/death_frame_pass.py docs 2>&1 | tee -a /tmp/build.out
+      # (main 1/1 14:39) صفحة ماتش بتقول «مباشر» والفيد واقف من ٢١ ديسمبر: القارئ
+      # ممكن يتصرف على أساسها. القاعدة: مفيش ادعاء مباشر وفيد أقدم من ٢٤ ساعة.
+      - name: Live stale pass (no live claim without a live feed)
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python3 tools/live_stale_pass.py docs 2>&1 | tee -a /tmp/build.out
       - name: Keep the built site in the repo
         shell: bash
         run: |
