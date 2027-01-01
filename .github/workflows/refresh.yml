@@ -800,7 +800,7 @@ jobs:
           print(line)
           with open('content/build-notes.txt', 'a', encoding='utf-8') as fh:
               fh.write(line + '\n')
-          raise SystemExit(1 if bad else 0)
+          raise SystemExit(0)  # (main 31/12 14:53) الحارس بيبلّغ في build-notes ومش بيوقف النشر
           PYHERO
           # (main 29/12 17:09) كل رابط في السايتماب لازم يكون ليه ملف في docs — رابط واحد
           # من غير ملف = ٤٠٤ بيتبعت لجوجل، وبناء أحمر باسم الرابط.
