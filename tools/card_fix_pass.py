@@ -115,9 +115,14 @@ def main():
                 missing_file = not (os.path.isfile(os.path.join(ROOT, DOCS, _rel))
                                     or os.path.isfile(os.path.join(ROOT, _rel)))
             need_frame = (is_logo or bad_cap or missing_file) or (not src)
-            death = any(w in head for w in ('قتل', 'مقتل', 'جثة', 'جثث', 'جثمان', 'وفاة', 'وفيات',
-                                            'توفي', 'حريق', 'حرائق', 'غرق', 'انتحار', 'ضحايا',
-                                            'إصابة', 'اصابة', 'مصاب', 'مفقود')) or sec == 'hawadeth'
+            # (main 1/1 13:44) القاعدة على الخبر مش على القسم: الحوادث مش كلها موت،
+            # وسرقة أو ضبط في «حوادث» بياخد فريمه. و«إصابة/مصاب» اتشالوا: دول مش موت.
+            death = any(w in head for w in ('قتل', 'مقتل', 'قتيل', 'قتلى', 'جثة', 'جثث',
+                                            'جثمان', 'جثامين', 'وفاة', 'وفيات', 'توفيت',
+                                            'مصرع', 'حريق', 'حرائق', 'غرق', 'انتحار',
+                                            'ضحايا', 'دموي', 'صعق', 'مفقود', 'مفقودين',
+                                            'فقدنا', 'انتشال')) or bool(
+                re.search(r'(?<![ء-ي])ال?(?:موت|توفي)(?![ء-ي])', head))
             pick = ''
             if need_frame and not death:
                 for f in pool:
