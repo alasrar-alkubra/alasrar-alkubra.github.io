@@ -81,12 +81,13 @@ def repair_archive():
                 new = _fresh(row)
                 if not new or new == slug:
                     continue
-                # سلَغ جديد لازم يكون فريد: عنوانين متشابهين (نفس الخبر من فيديوهين)
-                # بيدّوا نفس السلَغ، وده بيرجّعنا لنفس التصادم. لاحقة رقم لو مأخوذ.
-                _base, _n = new, 2
-                while new in _used:
-                    new = '%s-%d' % (_base, _n)
-                    _n += 1
+                # (main 1/1 17:42) مفيش سلَغ جديد باللاحقة الرقمية: -2 و-3 بيفتحوا
+                # عنوان جديد كل بناء، والخبر بيتكرر على أكتر من عنوان.
+                # السلَغ اللي متاخد بيتساب زي ما هو وبيتطبع.
+                if new in _used:
+                    print('slug repair: left alone, slug taken: %s -> %s' % (slug, new[:50]),
+                          file=sys.stderr)
+                    continue
                 _used.add(new)
                 print('slug repair: %s %s -> %s' % (os.path.basename(path), slug, new), file=sys.stderr)
                 row['slug'] = new
@@ -131,7 +132,8 @@ def repair_store():
             ent = st[k]
             # نفس السلَغ اللي الأرشيف وصله للفيديو ده: مصدر واحد للحقيقة
             _vid = str(k).rsplit('v=', 1)[-1] if 'v=' in str(k) else ''
-            new = VIDEO_SLUG.get(_vid) or _fresh(ent)
+            # (main 1/1 17:42) من غير مصدر من الأرشيف مانبنيش سلَغ جديد: نسيبه زي ما هو.
+            new = VIDEO_SLUG.get(_vid) or ''
             if not new or new == slug:
                 continue
             print('slug repair: slugs.json %s %s -> %s' % (k[:40], slug, new), file=sys.stderr)
@@ -146,6 +148,8 @@ def repair_store():
 
 
 def main():
+    # (main 1/1 17:42) مفيش لاحقة رقمية تاني: المولّد اللي كان بيعمل -2 و-3 متوقف.
+    print('slug repair: suffix scheme OFF (main 1/1 17:42)', file=sys.stderr)
     a = repair_archive()
     b = repair_store()
     print('slug repair: archive=%d store=%d' % (a, b), file=sys.stderr)
