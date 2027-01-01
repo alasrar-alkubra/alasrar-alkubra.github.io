@@ -30,11 +30,8 @@ except Exception as _exc:  # pragma: no cover
     sys.stderr.write('frames pass: no section table (%r)\n' % (_exc,))
 
 SEAL = '/assets/lib/neutral.jpg'
-DEATH = ('قتل', 'مقتل', 'قتيل', 'قتلى', 'جثة', 'جثث', 'جثمان', 'جثامين', 'وفاة', 'وفيات',
-         'توفيت', 'مصرع', 'حريق', 'حرائق', 'غرق', 'انتحار', 'ضحايا', 'دموي', 'صعق',
-         'مفقود', 'مفقودين', 'فقدنا', 'انتشال')
-# موت/توفي كلمة كاملة: «موتوسيكل» و«توفير» مش موت (main 1/1 13:46)
-DEATH_RE = re.compile(r'(?<![ء-ي])ال?(?:موت|توفي)(?![ء-ي])')
+# قاعدة الموت من المشترك (main 1/1 14:18): نسخة واحدة، والاسم المقتبس مش ادعاء.
+import death_rule as DR
 FIG = re.compile(r'<figure class="pfig"[\s\S]*?</figure>')
 IMG = re.compile(r'<img\b[^>]*src="([^"]+)"')
 CAP = re.compile(r'<figcaption[^>]*>([\s\S]*?)</figcaption>')
@@ -68,18 +65,9 @@ def _frame_for(slug, sec):
 
 
 def _is_death(html):
-    """الموت من العنوان والمقدمة بس (main 1/1 13:44): المتن بيذكر أي حاجة،
-    والاتنين هما اللي بيقولوا الخبر عن إيه. وبيرجع الكلمة نفسها مش True."""
-    m = H1.search(html)
-    head = _text(m.group(1)) if m else ''
-    m2 = DEK.search(html)
-    dek = _text(m2.group(1)) if m2 else ''
-    txt = (head + ' ' + dek)[:400]
-    for _w in DEATH:
-        if _w in txt:
-            return _w
-    _mm = DEATH_RE.search(txt)
-    return _mm.group(0) if _mm else ''
+    """قاعدة الموت من `tools/death_rule.py`: ٢٣ كلمة، العنوان والستاندفرست،
+    وسياق الاسم مستثنى. بترجع الكلمة نفسها مش True."""
+    return DR.death_word_html(html)
 
 
 def _figure(src):
