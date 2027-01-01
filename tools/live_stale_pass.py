@@ -50,6 +50,29 @@ def feed_age_hours(root):
     return (now - dt).total_seconds() / 3600.0
 
 
+def match_facts(root):
+    """حالة كل ماتش ونتيجته من الفيد: «انتهت» للّي ليه نتيجة، و«لم تُلعب» لغيره.
+
+    (main 1/1 14:43) التمريرة ما تحوّلش مجهول لمعلوم: «مباشر الآن» على ماتش ليه
+    نتيجة = «انتهت»، وعلى ماتش بلا نتيجة = «لم تُلعب». الاتنين مش زي بعض."""
+    try:
+        d = json.load(open(os.path.join(root, 'content', 'live.json'), encoding='utf-8'))
+    except (OSError, ValueError):
+        return {}
+    out = {}
+    for m in (d.get('matches') or []):
+        if not isinstance(m, dict):
+            continue
+        mid = str(m.get('id') or '')
+        if not mid:
+            continue
+        sc = m.get('score')
+        has = isinstance(sc, dict) and sc.get('home') is not None and sc.get('away') is not None
+        out[mid] = ('انتهت' if (str(m.get('status') or '').lower() in ('ft', 'aet', 'pen') or has)
+                    else 'لم تُلعب')
+    return out
+
+
 def main():
     docs = 'docs'
     for a in sys.argv[1:]:
@@ -78,6 +101,7 @@ def main():
             print('live stale: /live/index.html removed (section not published)', file=sys.stderr)
         except OSError as exc:
             print('live stale: /live/index.html remove failed (%r)' % (exc,), file=sys.stderr)
+    facts = match_facts(root)
     n_pages = n_claim = n_fixed = 0
     for name in sorted(os.listdir(live_dir)):
         pg = os.path.join(live_dir, name, 'index.html')
@@ -99,7 +123,7 @@ def main():
         else:
             print('live stale: %s no charset tag - robots not added' % name, file=sys.stderr)
         out = out.replace(' — بث مباشر |', ' |')
-        out = out.replace('مباشر الآن', 'انتهت')
+        out = out.replace('مباشر الآن', facts.get(name, 'لم تُلعب'))
         if out == html:
             continue
         try:
