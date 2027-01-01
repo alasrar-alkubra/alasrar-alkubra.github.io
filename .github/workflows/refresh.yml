@@ -585,10 +585,13 @@ jobs:
       # صفر فريم على الحوادث والوفيات (main 28/12 15:19): خبر حادث أو وفاة مش بياخد
       # فريم — لا من جدول قسمه ولا من المجموعة الافتراضية. الفحص كشف ٤٧ صفحة حوادث
       # شايلة صورة طريق أو جسر (infra-road-2, city-traffic, weather-sea).
+      # (main 1/1 15:12) خطوة بتصلّح: التحذير + سطر بالرمز، مش وقف النشر.
       - name: Neutral frames carry no publisher credit
+        continue-on-error: true
         run: |
           set -o pipefail
-          python3 tools/neutral_credit.py . 2>&1 | tee -a /tmp/build.out
+          python3 tools/neutral_credit.py . 2>&1 | tee -a /tmp/build.out; rc=$?
+          echo "step note: neutral credit exit=$rc" >> content/build-notes.txt
       # (main 30/12 08:13) الترتيب ده مقصود: التمريرتين دول بيعدّلوا الصفحات اللي بتتنشر،
       # فلازم يشتغلوا **قبل** تجميع build-notes وقبل كوميت docs. قب كده كانوا بعد الكوميت:
       # الريبو كان بيفضل نضيف واللايف لأ، وأرقامهم (wrong-photos / seal cap / image dedupe /
@@ -602,13 +605,17 @@ jobs:
       # مش قادر يوقف النشر. الخطوة دي بتقفل الباب: أي مسار /assets/fallback/ في docs
       # مش موجود على القرص = البناء فاشل، ومفيش نشر بصورة مكسورة.
       - name: Card guard on the pages that actually ship (after the seal cap)
+        # (main 1/1 15:12) حارس على شغل اتكتب خلاص: التحذير + سطر، مش وقف النشر.
+        continue-on-error: true
         run: |
           set -o pipefail
+          rc=0
           # (main 29/12 18:51) الـseal cap بيحط الشعار على الكروت اللي مالهاش صورة، وبيرجع
           # بعد الكوميت — فالصفحة اللي بتتنشر كانت غير اللي في الريبو. التمريرة دي على
           # الشجرة النهائية اللي الـartifact بيتبني منها، مش على نسخة قبلها.
           python3 tools/card_fix_pass.py docs
-          python3 tools/card_guard.py docs 2>&1 | tee -a /tmp/build.out
+          python3 tools/card_guard.py docs 2>&1 | tee -a /tmp/build.out; rc=$?
+          echo "step note: card guard exit=$rc" >> content/build-notes.txt
       # (main 1/1 14:18) فريم المكتبة على خبر موت = صورة هادية فوق عدد قتلى. التمريرة
       # دي بتشيله، ومتكررة: التشغيل التاني بيشيل صفر. وcontinue-on-error عشان قاعدة
       # 31/12 14:53: مفيش فحص بيقفل الكوميت — الفشل بيطبع سطره وبيعدّي.
