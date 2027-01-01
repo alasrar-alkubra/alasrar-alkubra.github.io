@@ -9243,9 +9243,13 @@ def main():
         _f = os.path.join(DIST, _rel, 'index.html') if _rel else os.path.join(DIST, 'index.html')
         return os.path.exists(_f)
     _before_n = len(urls)
+    # (main 1/1 14:37) الرقم لوحده مش دليل: «اتشال ٢٣» مش بيقول أي ٢٣، واللي اتشال
+    # غلط مش بيبان. السطر بيسمّي اللي اتشال، والأول ٤٠ بس عشان اللوج يفضل مقروء.
+    _dropped = [_p for (_p, _d, _c, _pr) in urls if not _has_file(_p)]
     urls = [(_p, _d, _c, _pr) for (_p, _d, _c, _pr) in urls if _has_file(_p)]
     if len(urls) != _before_n:
-        print('sitemap: dropped %d url(s) with no file' % (_before_n - len(urls)), file=sys.stderr)
+        print('sitemap: dropped %d url(s) with no file: %s'
+              % (_before_n - len(urls), ', '.join(_dropped[:40])), file=sys.stderr)
     # كل صفحة أخبار موجودة على القرص لازم تكون في السايت ماب (main 22/12 2:39): صفحة
     # منشورة ومش معلنة = محتوى مستني جوجل يلاقيه لوحده. الاستثناءات بس: المسحوبة،
     # وصفحات التحويل (noindex)، وأي مسار مش صفحة خبر.
