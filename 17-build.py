@@ -2012,6 +2012,8 @@ ED_INST = {}
 ED_BODY_LATEST = {}
 # (main 31/12 15:15) تبديلات الخانة في البناء ده، للسطر الموحّد في آخر البناء.
 SEC_OVR = []
+# (main 1/1 12:35) الصفوف اللي القسم فيها قرار تحريري صريح وفضل زي ما هو فوق الواير.
+SEC_KEPT = []
 SEC_MAP_N = 0
 SEC_WIRE = {}
 SEC_DROP = []
@@ -2123,8 +2125,9 @@ def _merge_edition_parts(raw):
     # بيفضل بقسمه زي ما هو (main 31/12 15:15 شرط ٣).
     # البادئة `edition:` مقصودة: هي البادئة الوحيدة اللي _want في refresh.yml
     # بيجمعها، فالسطر بيوصل build-notes من غير ما نلمس الوركفلو.
-    global SEC_OVR, SEC_MAP_N, SEC_WIRE, SEC_MIS, SEC_SCAN
+    global SEC_OVR, SEC_MAP_N, SEC_WIRE, SEC_MIS, SEC_SCAN, SEC_KEPT
     SEC_OVR = []
+    SEC_KEPT = []
     SEC_MIS = {}
     SEC_SCAN = [0, 0]
     SEC_MAP_N = 0
@@ -2164,6 +2167,15 @@ def _merge_edition_parts(raw):
                 SEC_SCAN[1] += 1
                 SEC_MIS[_s3] = (_o3, _c3)
                 if not SEC_OVERRIDE_ON:
+                    continue
+                # (main 1/1 12:35) قاعدة «قسم الديسك يغلب قسم الواير»: الصف التحريري
+                # اللي بيسمّي القسم صراحةً في خانته (`section:X`) بيكسب، والـoverride
+                # ما بيلمسوش. صف في `front` أو أي خانة مش قسم **مالهوش رأي** في القسم،
+                # فقسم الواير بيتطبّق عليه زي الأول — وده اللي بيمنع تجميد القسم.
+                if str(_e3.get('slot') or '').strip().startswith('section:'):
+                    SEC_KEPT.append((_s3, _o3, _c3))
+                    print('section override kept: %s stays %s (editorial section slot) over wire %s'
+                          % (_s3, _o3, _c3), file=sys.stderr)
                     continue
                 _e3['section'] = _c3
                 _e3['slot'] = 'section:' + _c3
@@ -10277,6 +10289,9 @@ if __name__ == '__main__':
         print('edition: section override scanned %d part row(s) of %d row(s) \u00b7 %d slug(s) disagree with the wire \u00b7 override %s \u00b7 dropped %d stale row(s)'
               % (SEC_SCAN[1], SEC_SCAN[0], len(SEC_MIS),
                  'ON' if SEC_OVERRIDE_ON else 'OFF', len(SEC_DROP)), file=sys.stderr)
+        print('edition: override kept %d editorial section(s) over the wire%s'
+              % (len(SEC_KEPT), (': ' + ' \u00b7 '.join('%s %s' % (k, v[1]) for k, v in SEC_KEPT[:8]))
+                 if SEC_KEPT else ''), file=sys.stderr)
         if SEC_MIS:
             print('edition: section override slugs %s'
                   % ' \u00b7 '.join('%s %s\u2192%s' % (k, v[0], v[1])
