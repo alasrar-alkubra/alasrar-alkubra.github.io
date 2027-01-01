@@ -10,89 +10,6 @@ neutral credit removed: ./docs/news/sabalynka-twajh-andryyfa-fy-nhaey-btwla-dha-
 neutral credit removed: ./docs/news/sndrland-yhzm-ayfrtwn-bhdfyn-fy-aldwry-alanjlyzy-wywasl-mfaj-da6b/index.html (1 figure(s))
 neutral credit: 16 page(s), 16 caption(s)
 own-section frames: 37 frame(s) swapped on 18 page(s), 0 made typographic, 11 legacy frame(s) examined
-seal cap: 351 page(s) scanned, 0 trimmed, 0 still over the cap
-seal naming: 0 alt(s) named, 1 caption(s) renamed, 0 home card(s) made text-only
-image dedupe: 350 page(s) scanned, 217 fixed, 401 repeated image(s) replaced
-frame files: 0 missing src(s) on 0 page(s)
-wrong-photos: 21 image(s) known from content/wrong-photos.json
-wrong-photos: 25 image(s) dropped on 33 page(s) · card frames: 26 from the section, 1 the seal
-empty pfig repaired: 0 page(s)
-image credits: 7 credit line(s) added
-alt digits: 4508 alt(s) fixed
-frame final pass: 4272 page(s) scanned, 18220 card(s) fixed
-frame type/credit: 15918 card(s) scanned, 772 credit fixed, 0 re-typed, 0 still wrong
-frame alt pass: 358 page(s) fixed
-dead frame paths repaired: 1 ref(s) on 1 page(s), 1 distinct name(s)
-dead frame path: neutral-eg-cairo-street.jpg -> /assets/lib/neutral.jpg
-frame path guard: 4515 page(s) scanned, 0 missing frame file(s)
-frame path guard: ok
-seal as fallback: 1 of 3987 (0.0%)
-library frame: 1282 of 3987 (32.2%)
-library frame diversity: 231 distinct, top frame used 128 times (10.0% of library pages)
-mounir swap: 0 page(s) had the two images, 0 card(s) swapped to Hammamet, 0 credit line(s) fixed, 0 page(s) written
-card guard: scanned 4272 page(s) · 11973 card(s) · logo 0 · banned-credit 0 · missing-file 0 · typographic 12 · empty 0 (0.00% of 11973) · OK
---- end of build log ---
-2027-01-01T08:16:24Z | run 53111076201 | event workflow_dispatch | sha 3638511d2d9d1810aa99caceb2ce58b222ceff9b | log captured below
---- last 80 lines of the build log ---
-home images: card=page — 12 card(s) aligned to their page image, 70 already equal, 1 left different (page image already used)
-home images: card=page left different: alryad-andhar-jwy-waatrad-sarwkh-balysty-wzwal-alkhtr-082e(need neutral-arab-gov-facade.jpg)
-front dup dedupe: 0 library photo(s) swapped for another from the same section
-front photos: 25 source, 6 section, 11 typographic
-fallback guard: 199 page(s) cleaned
-fallback guard: 0 element(s) failed and were left as-is
-credit guard: 4276 page(s) with outlet credit (count only, nothing changed)
-fallback guard: 88 frames replaced from outside the section table / 188 cards set to the seal
-fallback guard: 4268 pages section-matched / 9 on default set / 0 mismatched
-fallback guard: 0 page(s) with an Egyptian frame on a non-Egyptian story (0 swapped to the seal: the section table had no non-EG frame)
-front dup dedupe: 1 library photo(s) swapped for another from the same section
-egyptian frames: 60 frame(s) marked Egypt in frames-index, 29 the name pattern alone would miss · 1 Egyptian-country frame(s) on a non-Egyptian story (news pages + home) · 0 left on the front page after the dup pass · unjudged: 0 archive page(s) · names: index.html[neutral-egypt-alexandria-street-cars.jpg]
-home images: card=page — 5 card(s) aligned to their page image, 78 already equal, 0 left different (page image already used)
-frames pass: 101 page(s) written (75 story photo, 20 section frame, 6 seal swapped to a section frame), 142 left alone, 3868 already had one, 3 no anchor, 0 write failed, 17 no_image figure(s) removed e.g. 166-rhla-tyran-alghrdqa-tsjl-aala-madlat-alwswl-khlal-alasbw-6405, 2-8-mlywn-talb-ydrswn-albrmja-wzyr-altalym-ybhth-ma-wzyra-ya-7ac2, 395-rhla-khlal-72-saaa-shahd-kyf-astadt-alghrdqa-lastqbal-mw-f4e9
-frame retire pass: pages=4494 refs=74288 bad_refs=7688 bad_names=4713 replaced=4713 removed=0 seal=0 captions=0
-frame card credits: publisher_credit_removed=16 caption_normalised=205
-frame onerror guard: 46646 handler(s) set the caption too
-frame hero: 19 page(s) given a section frame (hawadeth=3, skipped=351)
-frame hero verify: real articles without a figure = 1
-frame hero verify: redirect stubs (no article) = 144
-frame fire guard: 0 page(s) had a fire frame with no fire in the story (swapped)
-frame logo guard: 1 figure(s) + 962 card image(s) showing the site logo removed + 212 broken-image fallback(s) moved off the logo
-frame card typographic: 276 card(s) with no frame made typographic + 270 orphan caption(s) removed · 0 logo card(s) had no free frame
-frame police spread: 0 page(s) moved to another police-pool frame
-fixtures mirror: differs
-frame repeat guard: max repeats of one frame in a section = 34 (neutral-sport-pitch-empty.jpg in riyada)
-frame hero hawadeth match: ambulance=2 court=1 (من كلام الخبر)
-frame outside reference: belgrade-city.jpg on 2675 page(s) (retired)
-frame outside reference: united-states-state-department.jpg on 1962 page(s) (retired)
-frame outside reference: sport-stadium-2.jpg on 32 page(s) (retired)
-frame outside reference: aleppo-city.jpg on 26 page(s) (retired)
-frame outside reference: school-classroom.jpg on 11 page(s) (retired)
-frame outside reference: giza-street.jpg on 5 page(s) (retired)
-frame outside reference: infra-road-2.jpg on 2 page(s) (retired)
-frame retire verify: remaining_refs=1 remaining_names=1
-frame still on page: neutral-eg-court-high-court.jpg on 1 page(s)
-frame still on page: neutral-eg-court-high-court.jpg at news/almobd-llmthm-bqtl-shab-walqa-jthth-fy-alnyl-bmnshaa-alqnatr-5b91
-frame still on page: 1 name(s) on 1 ref(s) left after the pass
-live: OFF · feed 273.6h old (limit 48h) · 0 page dir(s) removed · 4276 page(s) had the nav link · 2 sitemap url(s) dropped · /live/ 301 → /section/riyada/ · match: OFF · fixtures 48.9h old
-map refs: 253/253 on disk
-hawadeth frames: 272 page(s), 272 figure(s) removed
-neutral credit removed: ./docs/news/alsha-thdhr-mn-aarad-alskry-alawl-lda-alatfal-wtqdm-arshadat-f46c/index.html (1 figure(s))
-neutral credit removed: ./docs/news/fyrws-jdry-amrh-4-alaf-aam-fy-azm-bshry-balmjr-cc5c/index.html (1 figure(s))
-neutral credit removed: ./docs/news/fylm-flstyny-qsyr-ydkhl-alqaema-alqsyra-llawskar-761c/index.html (1 figure(s))
-neutral credit removed: ./docs/news/wzyr-althqafa-ybhth-ttwyr-qsry-thqafa-alkharja-waltfl-fy-alw-5442/index.html (1 figure(s))
-neutral credit removed: ./docs/news/mbadra-sha-almraa-akthr-mn-70-mn-halat-srtan-althdy-tktshf-m-ca87/index.html (1 figure(s))
-neutral credit removed: ./docs/news/altmwyn-la-qrar-bilgha-dam-alkhbz-walrghyf-20-qrsha-2b1d/index.html (1 figure(s))
-neutral credit removed: ./docs/news/qba-alghwry-thtfy-baltrath-alghnaey-wnjyb-mhfwz-hdha-alasbwa-80f9/index.html (1 figure(s))
-neutral credit removed: ./docs/news/albtrol-hrka-tnqlat-wastdad-ltrh-9-mnatq-astkshaf-26-dysmb-2026-k6v3/index.html (1 figure(s))
-neutral credit removed: ./docs/news/rwsya-tshgyl-mdat-jdyda-fy-msafy-alnft-lzyada-alamdadat-25-dysmb-2026-q7d2/index.html (1 figure(s))
-neutral credit removed: ./docs/news/mshrwa-qanwn-yhdd-alastqtaat-b35-wymn-5-snwat-lthwyl-aldyon-25-dysmb-2026-p8r4/index.html (1 figure(s))
-neutral credit removed: ./docs/news/alsha-thwyl-mahd-nasr-ala-mdyna-alnyl-altbya-bmdaafa-taqth-a-0486/index.html (1 figure(s))
-neutral credit removed: ./docs/news/antlaq-maskr-mntkhb-msr-mwalyd-astadada-lamm-afryqya-fy-ghan-7062/index.html (1 figure(s))
-neutral credit removed: ./docs/news/alsha-thdhr-mn-mkhatr-alanymya-athna-alhml-ala-alam-waljnyn-cbfb/index.html (1 figure(s))
-neutral credit removed: ./docs/news/tahlil-asear-aldhhb-fy-ynayr-almyl-waltwarykh-walntaqat-9c4e/index.html (1 figure(s))
-neutral credit removed: ./docs/news/sabalynka-twajh-andryyfa-fy-nhaey-btwla-dha-syks-lltns-bkwry-3b50/index.html (1 figure(s))
-neutral credit removed: ./docs/news/sndrland-yhzm-ayfrtwn-bhdfyn-fy-aldwry-alanjlyzy-wywasl-mfaj-da6b/index.html (1 figure(s))
-neutral credit: 16 page(s), 16 caption(s)
-own-section frames: 37 frame(s) swapped on 18 page(s), 0 made typographic, 11 legacy frame(s) examined
 seal cap: 352 page(s) scanned, 0 trimmed, 0 still over the cap
 seal naming: 0 alt(s) named, 1 caption(s) renamed, 0 home card(s) made text-only
 image dedupe: 351 page(s) scanned, 217 fixed, 401 repeated image(s) replaced
@@ -197,4 +114,87 @@ frame still on page: 1 name(s) on 1 ref(s) left after the pass
 live: OFF · feed 278.0h old (limit 48h) · 0 page dir(s) removed · 4305 page(s) had the nav link · 3 sitemap url(s) dropped · /live/ 301 → /section/riyada/ · match: OFF · fixtures 53.3h old
 map refs: 254/254 on disk
 python3: can't open file '/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/tools/hawadeth_frames.py': [Errno 2] No such file or directory
+--- end of build log ---
+2027-01-01T14:29:44Z | run 53151261355 | event workflow_dispatch | sha ddd0335059588809bd6566e9b5e07c2007f303bf | log captured below
+--- last 80 lines of the build log ---
+death frame removed: ghla-wtwl-antzar-antqadat-almlk-tfth-mlf-alsha-balmghrb-da04 (وفيات)
+death frame removed: msra-shkhs-wasaba-11-akhryn-fy-hadth-mykrwbas-bdmnhwr-488a (وفاة)
+death frame removed: mqtl-shab-ala-yd-sdyqh-fy-alaskndrya-anha-hyath-b-tanat-a3fe (مقتل)
+death frame removed: msra-shabyn-fy-hadth-tsadm-baltryq-aldaery-alawsty-ecae (مصرع)
+death frame removed: msra-tflyn-wasaba-3-akhryn-mn-asra-wahda-bkfr-alshykh-1691 (مصرع)
+death frame removed: bad-mnashdat-bajlaehma-wfaa-altwam-almltsq-asr-wayhm-bqtaa-g-d434 (وفاة)
+death frame removed: drasa-almya-sw-alttghdhya-wra-734-mlywn-wfa-fy-2023 (وفاة)
+death frame removed: ghza-ghrq-206-mwaqa-bmyah-alamtar-wtfh-alsrf-alshy-74ee (غرق)
+death frame removed: alsjn-almshdd-15-aama-lmthm-bqtl-shkhs-fy-dar-alslam-bswhaj-f118 (قتل)
+death frame removed: kshmyr-anhyar-jlydy-dfn-qrya-kamla-qtyla-w-anqdhwa-1535 (قتيل)
+death frame removed: hyea-bhrya-tard-naqla-ldrba-bmqdhwf-qbala-swahl-alsawdya-1af0 (حريق)
+death frame removed: tshkyl-aaely-dbt-ab-wabnaeh-althlatha-w2-mn-akhwalhm-bthma-q-44d9 (قتل)
+death frame removed: rwsya-taln-wqf-atlaq-nar-48-saaa-ma-awkranya-bmnasba-ras-alsna-3e77 (قتلى)
+death frame removed: alnyaba-thqq-fy-alathwr-ala-jtha-talba-jamaya-dakhl-skn-talb-a2d9 (جثة)
+death frame removed: alsytra-ala-hryq-ashtal-bjraj-fy-abw-alnmrs-dwn-asabat-90a7 (حريق)
+death frame removed: alhwthywn-yalnwn-sqwt-qtyla-wjryha-bgharat-sawdya-ala-snaa-f038 (قتيل)
+death frame removed: ntnyahw-ythm-ayznkwt-btshyl-ahtmal-aghtyalh-b318 (قتل)
+death frame removed: wzyr-altalym-alaaly-ynaa-aldktwr-ahmd-amyn-hmza-reys-jamaa-a-cd01 (وفاة)
+death frame removed: msr-tazy-alkamyrwn-fy-dhaya-tdafa-mlab-yawndy-wtokd-tdamnha-203c (ضحايا)
+death frame removed: alnyaba-tstma-laqwal-shhwd-alayan-fy-hadth-msra-asra-btryq-a-5113 (مصرع)
+death frame removed: alsjn-almshdd-10-snwat-lmthm-bqtl-shkhs-bsbb-khlafat-fy-swha-27e1 (قتل)
+death frame removed: msyra-lljysh-alswdany-tqtl-mdnya-fy-mlab-kra-qdm-93a3 (قتلى)
+death frame removed: artfaa-hsyla-hadth-atwbys-alamal-balaskndrya-ala-st-wfyat-5d57 (وفيات)
+death frame removed: masaa-fy-nyjyrya-qtyla-w-msaba-bhadth-syr-7155 (قتيل)
+death frame removed: tayd-aladam-laml-fy-shbra-alkhyma (قتل)
+death frame removed: alqtha-msyrath-shrq-hyy-altfah-walshjaaya-jysh-alahtlal-yfjr-7692 (قتيل)
+death frame removed: iHalat-awraq-aaml-llmfty-bthmt-qtl-shkhs-bswhag (قتل)
+death frame removed: alqbd-ala-almthm-bqtl-waldh-fa-almtrya-04c2 (قتل)
+death frame removed: lyfrkwzn-alhsyla-trtfa-ala-qtla-walthqyq-ytjh-ala-anfjar-mta-bbc0 (قتلى)
+death frame removed: khrj-ala-alhyaa-bad-astshhad-waldyh-atba-ystkhrjwn-jnyna-mn-4c03 (مقتل)
+death frame removed: ksr-kht-trd-llsrf-alshy-balaskndrya-wtkthyf-albhth-an-amal-m-f94a (مصرع)
+death frame removed: aldqhlya-ahala-awraq-mthm-bqtl-arys-wwaldh-ala-almfty-9532 (قتل)
+death frame removed: aljysh-alasrayyly-113-qtyla-fy-2026-w26-halat-anthar-byn-aljnwd-75b0 (انتحار)
+death frame removed: msra-ftaa-wasaba-4-akhryn-asfl-anqad-aqar-alsyda-zynb-tfasyl-cad0 (مصرع)
+death frame removed: asaba-9-ashkhas-fy-tsadm-syartyn-mlaky-btryq-alqsyr-mrsa-alm-57b9 (مصرع)
+death frame removed: aldakhlya-alsawdya-taln-aadam-swry-qtl-mwatna-fy-alryad-18b1 (قتل)
+death frame removed: alaadam-lthlatha-mthmyn-bqtl-rdya-fy-alaskndrya-4c45 (قتل)
+death frame removed: aajl-atlaq-nar-bmrkz-kwlyj-mwl-fy-blwmynghtwn-bandyana-alamr-fae5 (مقتل)
+death frame removed: asaba-3-ashkhas-athr-anfjar-astwana-bwtajaz-dakhl-shqa-fa-al-5859 (حريق)
+death frame removed: almshdd-15-aama-lmthm-bqtl-shkhs-walshrwa-fy-qtl-akhryn-bsla-5a9f (قتل)
+death frame removed: anhyar-thljy-ydfn-qrya-fy-kshmyr-wmqtl-31-wfqdan-25-wthdhydh-bblwgh-60-5b1d (مفقود)
+death frame removed: asraeyl-taln-qtl-mslhyn-hawla-anthak-alhsar-albhry-fy-ghza-657d (قتل)
+death frame removed: aljysh-alymny-yaln-mqtl-142-hwthya-bgharat-jwya-fy-taz-b2e7 (مقتل)
+death frame removed: msra-samh-zayd-talb-balmahd-alaaly-llsynma-athr-hadth-alym-d7b1 (مصرع)
+death frame removed: alhmap-almdnya-tbhth-an-mfqwddyn-baad-sqwt-syara-fy-trht-almrywtya (مصرع)
+death frame removed: alSyn-tsjl-3-iSabat-bmrs-fy-awrwmytshy-wwfa-wahda (وفاة)
+death frame removed: msra-arbayny-sdmh-qtar-khlal-abwrh-shryt-alska-alhdyd-fy-swh-5dfe (مصرع)
+death frame removed: asrayyl-tdmr-mwaqa-aslHh-wtqtl-3-mn-anASrha-bghzh (مقتل)
+death frame removed: bad-mqtl-jnwdha-bqdhyfa-asraeylya-nybal-ttalb-bthqyq-dwly-5149 (مقتل)
+death frame removed: alsjn-almobd-lnqash-bthma-qtl-shkhs-tana-bslah-abyd-fy-tma-b-8591 (قتل)
+death frame removed: msra-mwatn-sdmh-qtar-bmhta-shtwra-fy-swhaj-90e2 (مصرع)
+death frame removed: naqla-nft-asybt-bmqdhwf-qrb-hrmz-w-mn-taqmha-mfqwdwn-bynhm-b-2bd0 (مفقود)
+death frame removed: wzara-alsha-fy-ghza-alhsyla-altrakmya-trtfa-ala-qtyl-w-msaba-e4f8 (قتيل)
+death frame removed: alywnan-msra-rjl-wwswl-akthr-mn-mhajra-ala-jzyra-kryt-8c94 (مصرع)
+death frame removed: daawa-qDayya-Dd-xAI-wmask-bsbb-jrwk-bad-wfat-mstkhdm (وفاة)
+death frame removed: khd-kl-haja-wsybny-hdad-yqtl-jarth-almsna-lsrqtha-wywajh-hkm-9dbd (قتل)
+death frame removed: 8-dwl-astmrar-gharat-asraeyl-bghza-yfaqm-alkartha-alansanya-180c (قتلى)
+death frame removed: msra-zwjan-wasaba-njlhma-athr-tsmm-ghdhaey-dakhl-mnzlhm-balm-c34d (مصرع)
+death frame removed: tjdyd-hbs-almthm-bqtl-aaml-fa-alzwaya-alhmra-bsbb-khlafat-al-f917 (قتل)
+death frame removed: almwbd-lmthm-alkhams-fy-qDya-mqtl-shabyn-waSaba-akhr-bala-bwr (مقتل)
+death frame removed: hbs-sna-ma-alshghl-lsaeq-tbb-fy-wfaa-ftaa-bmdyna-bdr (وفاة)
+death frame removed: mqtl-fy-qtaa-ghza-bynhm-mn-shrta-hmas-bghara-asraeylya-d377 (قتلى)
+death frame removed: ayran-tthm-asraeyl-baghtyal-aalm-tqwl-tqaryr-anh-qad-brnamj-e421 (قتيل)
+death frame removed: aatrad-sarwkhyn-batjah-alryad-walhwthywn-yalnwn-mqtl-akthr-m-0699 (قتلى)
+death frame removed: dbt-shqyqyn-bthma-qtl-aaml-balshryqa-bsb-khlafat-ala-nfqa (قتل)
+death frame removed: ayran-tdyn-alghara-alaty-qtlt-qyady-hzb-allh-blal-abw-aysa-9833 (مقتل)
+death frame removed: wzyr-aldakhlya-altrky-23-qtyla-fy-anqlab-hafila-syahya-shrqy-trkya-86ec (قتيل)
+death frame removed: alakwadwr-fydanat-mrtbta-bzahra-al-nynyw-tjrf-mnazl-wmqbra-w-aeff (قتيل)
+death frame removed: kartha-thz-srbya-13-qtyla-w-akthr-mn-1700-msab-fy-anfjarat-q-f62c (قتيل)
+death frame removed: aljysh-albakstany-45-mslha-w-23-jndya-fy-ashtbakyn-4342 (قتل)
+death frame removed: anhyar-mnzl-bghrb-albld-basywt-wjar-albhth-an-mfqdyn-tht-al-dbb5 (انتشال)
+death frame removed: alhbs-6-ashhr-lmthm-tsbb-fy-wfaa-shab-bhadth-mrwry-fy-alabwr-e41d (وفاة)
+death frame removed: wfaa-amyrky-qda-aama-balsjn-rghm-alm-af-by-ay-bbrath-5911 (وفاة)
+death frame removed: almobd-l3-ashqa-shrawa-fy-qtl-akhr-bsbb-khlafat-ala-qtaa-ard-aa5f (قتل)
+death frame removed: msra-syda-dhsa-asfl-ajlat-qtar-fy-mhta-dshna-bqna-ab92 (مصرع)
+death frame pass: pages=4219 death=377 with_library_frame=148 removed=148 in 0.4s
+death rule selftest: 7/7
+live stale: feed age 279.8h (limit 24h)
+live stale: /live/index.html removed (section not published)
+live stale: pages=0 claiming=0 fixed=0
 --- end of build log ---
