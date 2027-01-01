@@ -199,6 +199,22 @@ jobs:
       # assets/fallback/index.json + index-extra*.json + content/fallback-map.json +
       # content/frames-by-section.json + content/neutral-images.json كلهم مخرجات،
       # والمصدر الوحيد content/frames-index.json. أي تحرير بإيد على المخرج بيتمسح هنا.
+      # (main 1/1 14:46) كل سكربت بينده الووركفلو ده لازم يكون موجود قبل أي خطوة تشتغل.
+      # القايمة بتتقرا من الملف نفسه مش مكتوبة بإيد، عشان ما تنسى حد. وملف ناقص كان
+      # بيوقف البناء عند الخطوة اللي بتناديه بعد عشر دقايق — هنا بيوقف في ثانية وبيقول اسمه.
+      - name: "Manifest: every script this workflow calls exists"
+        run: |
+          set -o pipefail
+          n=0; miss=0
+          for f in $(grep -oE 'python3[[:space:]]+[A-Za-z0-9_./-]+\.py' .github/workflows/refresh.yml | awk '{print $2}' | sort -u); do
+            n=$((n+1))
+            if [ ! -f "$f" ]; then echo "manifest: MISSING $f"; miss=$((miss+1)); fi
+          done
+          echo "manifest: $n scripts referenced, $((n-miss)) present, $miss missing" | tee -a /tmp/build.out
+          if [ "$miss" -ne 0 ]; then
+            echo "manifest: a step calls a file that is not in the repo - stopping before anything runs"
+            exit 1
+          fi
       - name: Frames library from the one reference
         run: |
           set -o pipefail
