@@ -30,14 +30,18 @@ except Exception as _exc:  # pragma: no cover
     sys.stderr.write('frames pass: no section table (%r)\n' % (_exc,))
 
 SEAL = '/assets/lib/neutral.jpg'
-DEATH = ('قتل', 'مقتل', 'جثة', 'جثث', 'جثمان', 'وفاة', 'وفيات', 'توفي',
-         'حريق', 'حرائق', 'غرق', 'انتحار', 'ضحايا')
+DEATH = ('قتل', 'مقتل', 'قتيل', 'قتلى', 'جثة', 'جثث', 'جثمان', 'جثامين', 'وفاة', 'وفيات',
+         'توفيت', 'مصرع', 'حريق', 'حرائق', 'غرق', 'انتحار', 'ضحايا', 'دموي', 'صعق',
+         'مفقود', 'مفقودين', 'فقدنا', 'انتشال')
+# موت/توفي كلمة كاملة: «موتوسيكل» و«توفير» مش موت (main 1/1 13:46)
+DEATH_RE = re.compile(r'(?<![ء-ي])ال?(?:موت|توفي)(?![ء-ي])')
 FIG = re.compile(r'<figure class="pfig"[\s\S]*?</figure>')
 IMG = re.compile(r'<img\b[^>]*src="([^"]+)"')
 CAP = re.compile(r'<figcaption[^>]*>([\s\S]*?)</figcaption>')
 SEC_OWN = re.compile(r'class="pmore pmore--sec" href="/section/([a-z]+)/"')
 SEC_ANY = re.compile(r'/section/([a-z]+)/')
 H1 = re.compile(r'<h1[^>]*>([\s\S]{0,300}?)</h1>')
+DEK = re.compile(r'<p class="pdek"[^>]*>([\s\S]*?)</p>')
 BODY = re.compile(r'<div class="pbody">([\s\S]{0,400})')
 
 
@@ -64,12 +68,18 @@ def _frame_for(slug, sec):
 
 
 def _is_death(html):
+    """الموت من العنوان والمقدمة بس (main 1/1 13:44): المتن بيذكر أي حاجة،
+    والاتنين هما اللي بيقولوا الخبر عن إيه. وبيرجع الكلمة نفسها مش True."""
     m = H1.search(html)
     head = _text(m.group(1)) if m else ''
-    m2 = BODY.search(html)
-    body = _text(m2.group(1)) if m2 else ''
-    txt = (head + ' ' + body)[:400]
-    return any(w in txt for w in DEATH)
+    m2 = DEK.search(html)
+    dek = _text(m2.group(1)) if m2 else ''
+    txt = (head + ' ' + dek)[:400]
+    for _w in DEATH:
+        if _w in txt:
+            return _w
+    _mm = DEATH_RE.search(txt)
+    return _mm.group(0) if _mm else ''
 
 
 def _figure(src):
@@ -122,7 +132,7 @@ def main():
             m = IMG.search(fig.group(0))
             src = m.group(1) if m else ''
         # (٣) الختم يتبدل بفريم القسم — بس لو مفيش صورة خبر حقيقية على الصفحة
-        if fig and src == SEAL and sec and sec != 'hawadeth' and not _is_death(html):
+        if fig and src == SEAL and sec and not _is_death(html):
             new_src = _frame_for(slug, sec)
             if new_src:
                 html = html[:fig.start()] + fig.group(0).replace(SEAL, new_src, 1) + html[fig.end():]
@@ -145,7 +155,7 @@ def main():
             kind = 'lib'
         else:
             # (٢) فريم القسم
-            if not sec or sec == 'hawadeth' or _is_death(html):
+            if not sec or _is_death(html):
                 n_skip += 1
                 continue
             new_src = _frame_for(slug, sec)
