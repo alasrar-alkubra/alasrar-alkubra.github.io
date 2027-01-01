@@ -1,11 +1,11 @@
 {
  "applied": [],
  "failed": [],
- "pruned": [],
- "pending_after": [
-  "today4-1-2026-12-21.json",
-  "today4r-5-2026-12-21.json"
+ "pruned": [
+  "content/payloads/today4-1-2026-12-21.json",
+  "content/payloads/today4r-5-2026-12-21.json"
  ],
+ "pending_after": [],
  "stale": [
   "fix8-credits-1.json",
   "fix8-credits-2.json",
