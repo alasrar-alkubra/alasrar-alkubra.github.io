@@ -1380,6 +1380,12 @@ def lock_slug(it, slug, store):
             key = key + '|' + _slug_suffix(_this_head)
             ent = st.get(key)
             SLUG_LOCK['keysplit'] += 1
+            # (main 2/1 07:30) المدخل الجديد ياخد سلَغ من عنوانه هو، مش سلَغ الصف الداخل:
+            # اللي داخل ده سلَغ الخبر التاني، ولو خدّناه بنعيد نفس التصادم.
+            if _this_head:
+                _split_slug = D.slug(_this_head, _slug_suffix(_this_head))
+                if _split_slug:
+                    slug = _split_slug
             print('slug key carries two stories: %s (was %s) -> key split'
                   % (_this_head[:60], _prev_head[:40]), file=sys.stderr)
     if isinstance(ent, dict) and ent.get('slug'):
@@ -1474,9 +1480,17 @@ def heal_slug_owners():
                     _owner = _k
                     break
             if _owner is None:
-                print('step note: slug owner unknown for %s (%d rows) - left alone'
-                      % (_s, len(_keys)), file=sys.stderr)
-                continue
+                # (main 2/1 07:30) المولّد مش دليل دايمًا: المالك = أقدم first_seen
+                # عندنا، ولو مفيش تواريخ يبقى ما نعرفش ونكتب سطر.
+                _cand = [_k for _k in _keys if str(st[_k].get('first_headline') or '')]
+                if _cand:
+                    _owner = min(_cand, key=lambda _k: str(st[_k].get('first_seen') or '9999'))
+                    print('step note: slug owner by first_seen for %s (%d rows)'
+                          % (_s, len(_keys)), file=sys.stderr)
+                else:
+                    print('step note: slug owner unknown for %s (%d rows) - left alone'
+                          % (_s, len(_keys)), file=sys.stderr)
+                    continue
             _oh = str(st[_owner].get('first_headline') or '')
             for _k in _keys:
                 if _k == _owner:
