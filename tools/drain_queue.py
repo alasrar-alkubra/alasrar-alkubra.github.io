@@ -97,6 +97,29 @@ def main():
     q = F.queue_seen_load()
     heads = headlines()
     cards = load_cards()
+    # (main 2/1 13:35) كروت اتكتبت من مسار النشر التلقائي بلا كابشن، وده بيطبع فيج كابشن
+    # فاضي على الصفحة. بنصلّحها من سجل الصور (photo-sources.json) قبل أي حاجة.
+    _fixed = 0
+    try:
+        _prov = json.load(open(os.path.join(ROOT, 'content', 'photo-sources.json'), encoding='utf-8'))
+        _prov = (_prov or {}).get('photos') or {}
+        for _sl, _c in cards['cards'].items():
+            if not str(_c.get('caption') or '').strip():
+                _alt = str((_prov.get(_sl) or {}).get('alt') or '').strip()
+                # «تعبيرية» و«أرشيفية» مش كابشن: الكابشن لازم يقول اللي الصورة بتقوله.
+                if _alt in ('تعبيرية', 'صورة تعبيرية', 'أرشيفية', 'صورة أرشيفية', 'ارشيفية', 'صورة ارشيفية'):
+                    _alt = ''
+                if len(_alt) < 12:
+                    _alt = ''
+                if _alt:
+                    _c['caption'] = _alt
+                    if not _c.get('source_page'):
+                        _c['source_page'] = str((_prov.get(_sl) or {}).get('page') or '')
+                    _fixed += 1
+    except Exception as _exc:
+        print('drain: caption repair skipped (%r)' % (_exc,), file=sys.stderr)
+    if _fixed:
+        print('drain: caption repaired on %d existing card(s)' % _fixed)
     waiting = [(k, v) for k, v in q.items() if str(v.get('verdict')) == 'waiting']
     waiting.sort(key=lambda kv: str(kv[1].get('at') or ''))
     print('drain: %d صف منتظر، %d عنوان في الأرشيف، %d كارت%s'
