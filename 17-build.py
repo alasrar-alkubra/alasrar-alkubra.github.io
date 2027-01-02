@@ -3390,6 +3390,26 @@ try:
 except Exception as _re:
     print('retired frames list unreadable: %r' % (_re,), file=sys.stderr)
 
+# (main 2/1 14:21) frames-blocked.json: فريمات في الخريطة ومش retired، وممنوعة بالاسم
+# بقواعد قائمة (أبيض وأسود، كود إنجليزي مقروء، لوجو، اسم فيه 1200x675). نفس التطبيع
+# ونفس المصير: ما تتحطش من الأصل، مش تتنضف بعدين.
+try:
+    with open(os.path.join(ROOT, 'content', 'frames-blocked.json'), encoding='utf-8') as _bfh:
+        for _bx in (json.load(_bfh).get('blocked') or []):
+            _bn = str((_bx or {}).get('frame') or '').strip().lower()
+            if _bn.startswith('neutral-'):
+                _bn = _bn[len('neutral-'):]
+            for _bx_ext in ('.jpg', '.jpeg', '.png', '.webp'):
+                if _bn.endswith(_bx_ext):
+                    _bn = _bn[:-len(_bx_ext)]
+                    break
+            if _bn.endswith('-thumb'):
+                _bn = _bn[:-len('-thumb')]
+            if _bn:
+                RETIRED_FRAMES.add(_bn)
+except Exception as _be:
+    print('blocked frames list unreadable: %r' % (_be,), file=sys.stderr)
+
 
 _DBG_IMG_N = [0]
 
