@@ -2217,6 +2217,10 @@ def main():
                 (' ' + _egwhy) if _egwhy else ''))
             done += 1
             continue
+        if not str(alt or '').strip():
+            log_lines.append('%s | %s | - | - | - | - | rejected: card refused (no caption)' % (slug, url))
+            _rejected += 1
+            continue
         with open(os.path.join(NEWS_DIR, slug + '.jpg'), 'wb') as fh:
             fh.write(out)
         rel = '/assets/news/' + slug + '.jpg'
@@ -2225,8 +2229,14 @@ def main():
         url_index_add(_URLIDX, cand, slug)
         ph_record(out, slug)
         _OK[host0] = _OK.get(host0, 0) + 1
+        # (main 2/1 13:40) الكاتب يرفض يكتب كارت بلا كابشن. كارت ناقص بيتكتب بصمت
+        # بيطبع فيج كابشن فاضي على صفحة حقيقية («حوادثالصورة: اليوم السابع»)، فالصف
+        # يترفض بصوت عالي بدل ما يتكتب ناقص.
+        if not str(alt or '').strip():
+            raise ValueError('card refused: %s has no caption (alt empty)' % slug)
         cards['cards'][slug] = {'image': rel, 'thumb': rel, 'file': slug + '.jpg',
-                                'credit': credit, 'note': 'source photo'}
+                                'credit': credit, 'note': 'source photo',
+                                'caption': alt, 'source_page': url}
         prov['photos'][slug] = {'page': url, 'image': cand, 'alt': alt,
                                 'fetched': __import__('datetime').date.today().isoformat(),
                                 'resolution': '%dx%d' % (w, h), 'credit': credit}
