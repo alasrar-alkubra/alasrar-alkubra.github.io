@@ -7609,8 +7609,13 @@ def main():
     _newssrc = os.path.join(ROOT, 'assets/news')
     if os.path.isdir(_newssrc):
         os.makedirs(os.path.join(DIST, 'assets/news'), exist_ok=True)
-        for f in glob.glob(os.path.join(_newssrc, '*.jpg')):
-            shutil.copy(f, os.path.join(DIST, 'assets/news', os.path.basename(f)))
+        # (main 2/1 15:43) كان `*.jpg` بس: ملف `.jpeg` و١٦ `.webp` في assets/news
+        # عمرهم ما اتنسخوا، والصفحة اللي بتشاور عليهم بتطلع صورة مكسورة على اللايف
+        # (عيّنة: nbyla-abyd…jpeg على الرئيسية). النسخ بياخد أي امتداد صورة.
+        for _fn in sorted(os.listdir(_newssrc)):
+            if not _fn.lower().endswith(('.jpg', '.jpeg', '.png', '.webp')):
+                continue
+            shutil.copy(os.path.join(_newssrc, _fn), os.path.join(DIST, 'assets/news', _fn))
     # فريمات الأقسام (svg): تُنسخ كما هي. كانت لا تُنسخ أبدًا، فكل كارت بلا صورة
     # كان يشير إلى /assets/frames/sec-*.svg غير الموجود = 404 وكارت فارغ (18 Dec 10:21).
     _frmsrc = os.path.join(ROOT, 'assets/frames')
