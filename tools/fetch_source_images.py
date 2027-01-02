@@ -1684,7 +1684,7 @@ def prune_batch(batch_id, rejected=0):
 
 
 try:
-    _HOST_CAP = int(os.environ.get('PHOTO_HOST_CAP') or 20)
+    _HOST_CAP = int(os.environ.get('PHOTO_HOST_CAP') or 40)
 except Exception:
     _HOST_CAP = 0
 _HOST_FETCH = {}
@@ -2207,7 +2207,10 @@ def main():
             _egwhy = eg_image_suspicion(row, cand, alt, url)
             if _egwhy:
                 _EGSTOP[0] += 1
-        if QUEUE_MODE and (cand_src not in AUTO_OK or _egwhy):
+        # (main 2/1 12:00) الفلتر آلي والقرار آلي: صورة عدّت كل القواعد ومطابقة كابشنها
+        # للعنوان بتتنشر بكريدتها. العين للغامض بس: اشتباه صورة مصرية على خبر أجنبي،
+        # أو كابشن مش مطابق للعنوان. الطابور كان بيوقف ٥٢٣ صف على عين واحدة واحدة.
+        if QUEUE_MODE and (_egwhy or (cand_src not in AUTO_OK and not cap_hit)):
             _n = queue_add(slug, out, w, h, url, cand, alt, cand_src, cap_hit)
             log_lines.append('%s | %s | %s | - | %s | %dx%d | queued #%d [%s]%s' % (
                 slug, url, cand, __import__('datetime').date.today().isoformat(), w, h, _n, cand_src,
