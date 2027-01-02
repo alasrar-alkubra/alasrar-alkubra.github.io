@@ -3372,6 +3372,19 @@ try:
     with open(os.path.join(ROOT, 'content/frames-retired.json'), encoding='utf-8') as _rfh:
         for _rx in (json.load(_rfh).get('retired') or []):
             _rn = str((_rx or {}).get('frame') or '').strip().lower()
+            # (main 2/1 14:08) التطبيع هنا لازم يطابق تطبيع frame_retired حرف بحرف:
+            # القايمة كانت بتتحمّل زي ما هي («neutral-cars-showroom») والبحث بينضّف
+            # الاسم («cars-showroom»)، فكل متقاعد اسمه بيبدأ بـneutral- ماكانش بيتطابق
+            # أبدًا. القياس على الخريطة الحقيقية: ٢٢٧ فريم، المتقاعد فيها ٣٢،
+            # والكود كان بيشيل ٢ بس. ده سبب إن المكتبة شافت فريمات متقاعدة لسه بتتوزع.
+            if _rn.startswith('neutral-'):
+                _rn = _rn[len('neutral-'):]
+            for _rx_ext in ('.jpg', '.jpeg', '.png', '.webp'):
+                if _rn.endswith(_rx_ext):
+                    _rn = _rn[:-len(_rx_ext)]
+                    break
+            if _rn.endswith('-thumb'):
+                _rn = _rn[:-len('-thumb')]
             if _rn:
                 RETIRED_FRAMES.add(_rn)
 except Exception as _re:
@@ -4004,8 +4017,21 @@ def fb_map():
         try:
             with open(FB_MAP_PATH, encoding='utf-8') as _fh:
                 _d = json.load(_fh)
-            _FB_MAP = {str(_k): [str(_x) for _x in ((_v or {}).get('frames') or [])]
-                       for _k, _v in ((_d.get('sections') or {}).items())}
+            _raw_map = {str(_k): [str(_x) for _x in ((_v or {}).get('frames') or [])]
+                        for _k, _v in ((_d.get('sections') or {}).items())}
+            # (main 2/1 14:08) الفريم المتاح = في الخريطة ∧ مش في frames-retired.json.
+            # الفلترة عند التحميل مش عند كل استخدام: كل مسار بياخد من الخريطة
+            # (fb_map_pick، فريم المكان، فريم الخبر الأول) كان بياخد الجدول الخام،
+            # وواحد منهم بس كان بيتحقق. الفريم المتقاعد مايتحطش من الأصل.
+            _FB_MAP = {}
+            _n_all = _n_keep = 0
+            for _k, _v in _raw_map.items():
+                _keep = [x for x in _v if not frame_retired(x)]
+                _n_all += len(_v)
+                _n_keep += len(_keep)
+                _FB_MAP[_k] = _keep
+            print('fallback map: %d frame(s) available of %d (%d retired dropped), %d section(s)'
+                  % (_n_keep, _n_all, _n_all - _n_keep, len(_FB_MAP)), file=sys.stderr)
         except Exception as _exc:
             print('fallback map missing: %r' % (_exc,), file=sys.stderr)
             _FB_MAP = {}
