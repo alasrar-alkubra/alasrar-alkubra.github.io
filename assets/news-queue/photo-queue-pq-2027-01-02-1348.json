@@ -1,0 +1,42 @@
+{
+ "batch_id": "pq-2027-01-02-1348",
+ "created_at": "2027-01-02T14:07:44+00:00",
+ "filter": "floor 600 + stamp/logo/watermark (unchanged)",
+ "items": [
+  {
+   "n": 1,
+   "slug": "tlyjram-yntqd-watsab-bsbb-tklfa-alnskh-alahtyatya-llmhadthat-b4ec",
+   "image_path": "pq-2027-01-02-1348/001.jpg",
+   "w": 1200,
+   "h": 675,
+   "source_page": "https://www.cairo24.com/2558062",
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/195/9/1200x675o/528.webp",
+   "source_host": "www.cairo24.com",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "cc3320a6e7d9df7d261c4790a184ef0c05cdd68b",
+   "from": "img",
+   "alt": "اقتصاد  \r\nتليجرام",
+   "match": "alt/title",
+   "dup_of": null
+  },
+  {
+   "n": 2,
+   "slug": "fwbya-alhlqa-12-tkshf-lghz-alanthar-wtda-anjy-amam-nhaytha-1b7b",
+   "image_path": "pq-2027-01-02-1348/002.jpg",
+   "w": 1600,
+   "h": 668,
+   "source_page": "https://www.elbalad.news/7240760",
+   "candidate_url": "https://media.elbalad.news/ArticleUpload/2027/1/2/450167_658_013845.jpg",
+   "source_host": "www.elbalad.news",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "e0973486b5a3ba532db1886ce2413c483420df4b",
+   "from": "img",
+   "alt": "مسلسل فوبيا",
+   "match": "alt/title",
+   "dup_of": null
+  }
+ ],
+ "sheets": []
+}
