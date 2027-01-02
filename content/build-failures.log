@@ -12,89 +12,6 @@ TEXT MISMATCH ttwrat-fy-khryta-altaqa-alaalmya-antaj-alsyn-mn-alnft-alskhr-48ba 
 death rule: قتل kwwlwmya-alsrys-yqwl-mqtl-29-fy-qsf-astahdf-jmaa-llmkhdrat-fy-la-ghwakhra-8bb0
 frame: none (death rule) kwwlwmya-alsrys-yqwl-mqtl-29-fy-qsf-astahdf-jmaa-llmkhdrat-fy-la-ghwakhra-8bb0
 image gate: replaced 351 missing image paths
-photo guard: 22 page(s) got a generic photo, 98 caption(s) unified
-neutral credit: 0 page(s), 0 caption(s)
-card alt: 734 page(s) fixed
-duplicate pass: 32 row(s), 2 merged, 0 near
-Traceback (most recent call last):
-  File "/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/build.py", line 1119, in <module>
-    exec(compile(_src, '17-build.py', 'exec'))
-  File "17-build.py", line 11170, in <module>
-  File "17-build.py", line 9081, in main
-    write('news/%s/index.html' % _s, R.page(_it3['headline'] + ' | ' + R.SITE['agency'],
-         ^^^^^^^^^^^^^^^^^^
-  File "17-build.py", line 6622, in article_jsonld
-    os.makedirs(os.path.dirname(full), exist_ok=True)
-                 ^^^^^^^^^^^^
-  File "17-build.py", line 6556, in _pub_mod
-    if _good:
-       ^^^^^^^
-TypeError: can't compare offset-naive and offset-aware datetimes
-redirects: OFF - 0 stub(s) not written (main 1/1 16:07)
---- end of build log ---
-2027-01-02T10:16:28Z | run 53282829279 | event workflow_dispatch | sha 0e2d85b77c3f65da5d87d0d872f71dafedc14744 | log captured below
---- last 80 lines of the build log ---
-frame: none (death rule) hzr-ayrany-lrsw-naqlat-alnft-fy-alkhlyj-wbhr-aman-mn-msa-als-fef5
-LEAK hzr-ayrany-lrsw-naqlat-alnft-fy-alkhlyj-wbhr-aman-mn-msa-als-fef5 source url
-death rule: مفقود naqla-nft-asybt-bmqdhwf-qrb-hrmz-mn-taqmha-mfqwdwn-bebb
-frame: none (death rule) naqla-nft-asybt-bmqdhwf-qrb-hrmz-mn-taqmha-mfqwdwn-bebb
-death rule: قتيل kshmyr-anhyar-jlydy-dfn-qrya-kamla-qtyla-w-anqdhwa-1535
-frame: none (death rule) kshmyr-anhyar-jlydy-dfn-qrya-kamla-qtyla-w-anqdhwa-1535
-LEAK tshylsy-ykhtm-brbaaya-nzyfa-ala-aybswytsh-tawn-ebe7 source url
-LEAK alhkwma-tda-allmsat-alnhaeya-lmshrwa-tsdyr-alkhrba-ala-awrwb-d8cf source url
-LEAK ras-rkhamy-wrasan-mn-aljbs-fy-kshf-athry-jdyd-baljbana-alghr-b956 source url
-TEXT MISMATCH awrkstra-alkwnsrftwar-alsymfwny-fy-lyla-klasykya-bawbra-alas-ac7b body
-TEXT MISMATCH alajanb-walarb-ysjlwn-safy-shra-b5-45-mlyar-jnyh-fy-adhwn-al-384f body
-TEXT MISMATCH albnk-alafryqy-lltnmya-yqdm-100-mlywn-dwlar-lmshrwa-ltkhzyn-db42 body
-TEXT MISMATCH reys-mkhabrat-msr-wsdam-hftr-yshddan-ala-twhyd-mossat-lybya-27c2 body
-TEXT MISMATCH alhkwma-tkhss-4-qta-arad-balmjan-fy-4-mhafzat-ma-alsbb-cf8f body
-TEXT MISMATCH lansha-kwbry-ghlq-altryq-alzraay-alqahra-aswan-bbny-mzar-fy-ffcb body
-TEXT MISMATCH mfajaa-sara-llmwatnyn-alhkwma-tsaa-lzyada-alrqaa-alzraaya-al-db67 body
-TEXT MISMATCH mwad-zyada-almaashat-aarf-alfeat-almsthqa-a174 body
-TEXT MISMATCH wzyr-alry-ytfqd-mnzwma-alhmaya-mn-alsywl-bjnwb-syna-wywjh-bt-13e3 body
-source photo guard: 1 page(s) put the package photo on the card and the story page
-TEXT MISMATCH llantqal-mn-aldam-ala-altmkyn-alaqtsady-tdamn-alaskndrya-tsl-8595 body
-death rule: حريق amn-almmlka-mn-amn-msr-alqahra-tdyn-asthdaf-mhta-khrba-fy-ja-a6e2
-frame: none (death rule) amn-almmlka-mn-amn-msr-alqahra-tdyn-asthdaf-mhta-khrba-fy-ja-a6e2
-TEXT MISMATCH rfa-altaqa-alantajya-ala-30-mlywn-whda-snwya-mdbwly-yftth-kh-2b04 body
-TEXT MISMATCH ltrshyd-alasthlak-alreys-alsysy-ywjh-baltwsa-fy-trkyb-mwfrat-0f0c body
-card map MISS: 'aalan-jdawl-amthanat-nsf-alaam-lkafa-almrahl-altalymya-balas-62d0' | map=2722 | nearest='' | cards_file=/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/content/source-photos.json (1183609 bytes) | card_slugs=2768 | card slug(s) seen=32 | page_image=None | image=None | library=False
-TEXT MISMATCH afdl-astthmar-bnk-alqahra-ytrh-shhadty-brymw-baaed-ysl-ala-c5df body
-card map MISS: 'mlyar-jnyh-hwafz-ala-snwat-alhkwma-ttlq-brnamja-lttwyr-alama-d70f' | map=2722 | nearest='' | cards_file=/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/content/source-photos.json (1183609 bytes) | card_slugs=2768 | card slug(s) seen=64 | page_image=None | image=None | library=False
-death rule: قتيل msr-tazy-alkamyrwn-fy-dhaya-tdafa-mlab-yawndy-wtokd-tdamnha-203c
-frame: none (death rule) msr-tazy-alkamyrwn-fy-dhaya-tdafa-mlab-yawndy-wtokd-tdamnha-203c
-TEXT MISMATCH sfyr-alamarat-bmsr-mrkz-mjdy-yaqwb-llqlb-fy-alqahra-thmra-ll-fc14 body
-TEXT MISMATCH 9-brwtwkwlat-lansha-68-mdrsa-tknwlwjya-ttbyqya-dwlya-mdbwly-82c8 body
-TEXT MISMATCH wzaef-wzara-alaml-2026-9355-frsa-aml-jdyda-fy-65-shrka-4-trq-d61c body
-TEXT MISMATCH mthdth-alkharjya-alamrykya-alreysan-almsry-walamryky-akda-al-4065 body
-TEXT MISMATCH wfaa-aldktwr-mhmwd-abw-zyd-wzyr-almward-almaeya-walry-alasbq-b0d5 body
-TEXT MISMATCH msrf-abwzby-alaslamy-ywafq-ala-zyada-rasmal-shrkty-arzaq-wtk-2d54 body
-TEXT MISMATCH bad-tkhfyd-ras-almal-bnsba-47-6-albwrsa-tqr-astmrar-altaaml-601c body
-unknown section in SEC_NAME: 'front'
-unknown section in SEC_NAME: 'front'
-TEXT MISMATCH qanwn-althrwa-almadnya-hbs-sna-wghrama-mlywn-jnyh-lqama-mhajr-ala-ard-zraaya-25-dysmb-2026-c5d8 body
-TEXT MISMATCH btrwjt-wanby-twqaan-atfaqyty-taawn-ma-bktl-alaalmya-ltazyz-a-2bda body
-TEXT MISMATCH qbl-ayam-mn-ghlq-bab-altqdym-tfasyl-altrh-alsads-ashr-llarad-9155 body
-TEXT MISMATCH tksas-tstqtb-astthmara-jdyda-mn-tsmc-alyk-tfasyl-almsna-almr-4dbd body
-card map MISS: 'wzara-alkhzana-alamyrkya-trfa-alaqwbat-an-6-shrkat-w9-naqlat-8d30' | map=2722 | nearest='' | cards_file=/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/content/source-photos.json (1183609 bytes) | card_slugs=2768 | card slug(s) seen=126 | page_image=None | image=None | library=False
-TEXT MISMATCH bad-lyla-marathwnya-ljna-almyzanya-alaytalya-tqr-qanwn-almal-b708 body
-TEXT MISMATCH washntn-twafq-ala-twsya-ntaq-rd-alrswm-aljmrkya-lsalh-sghar-ecb9 body
-TEXT MISMATCH aaed-20-5-shhrya-lmda-3-snwat-tfasyl-shhada-albnk-alahly-alm-580c body
-TEXT MISMATCH alfakha-fy-swq-alabwr-albrtqal-albldy-8-15-jnyh-25-dysmb-2026-b2c3 body
-TEXT MISMATCH adw-almjls-alqwmy-llajwr-8500-jnyh-hd-adna-llajwr-alqta-alkhas-mn-ynayr-25-dysmb-2026-d9e2 body
-TEXT MISMATCH hdyd-az-41662-jnyha-walasmt-4170-jnyha-lltn-25-dysmb-2026-d4f5 body
-TEXT MISMATCH aljnyh-aldhhb-44960-jnyha-llbya-25-dysmb-2026-e1f4 body
-TEXT MISMATCH altdkhm-albrytany-ystqr-and-3-6-fy-nwfmbr-khlafa-lltwqaat-aee8 body
-TEXT MISMATCH brytanya-tlzm-alasr-bdfa-150-jnyha-astrlynya-snwya-ltmwyl-by-e4de body
-TEXT MISMATCH knda-walbrazyl-talnan-bd-mfawdat-labram-atfaqya-tjara-thnaey-d1a1 body
-TEXT MISMATCH mqdhwf-mjhwl-ysthdf-naqla-nft-athna-mghadrtha-mdyq-hrmz-hyea-55a5 body
-TEXT MISMATCH almalya-artfaa-msrwfat-aldam-ala-174-1-mlyar-jnyh-fy-3-shhwr-ad71 body
-TEXT MISMATCH hsam-almndwh-ykshf-mfajat-malya-fy-alzmalk-672-mlywn-jnyh-aj-ce35 body
-TEXT MISMATCH alkhbz-almdam-thabt-walsla-altmwynya-dwn-tghyyr-rsael-tmana-30d4 body
-TEXT MISMATCH ttwrat-fy-khryta-altaqa-alaalmya-antaj-alsyn-mn-alnft-alskhr-48ba body
-death rule: قتل kwwlwmya-alsrys-yqwl-mqtl-29-fy-qsf-astahdf-jmaa-llmkhdrat-fy-la-ghwakhra-8bb0
-frame: none (death rule) kwwlwmya-alsrys-yqwl-mqtl-29-fy-qsf-astahdf-jmaa-llmkhdrat-fy-la-ghwakhra-8bb0
-image gate: replaced 351 missing image paths
 photo guard: 21 page(s) got a generic photo, 100 caption(s) unified
 neutral credit: 0 page(s), 0 caption(s)
 card alt: 736 page(s) fixed
@@ -182,6 +99,89 @@ photo guard: 21 page(s) got a generic photo, 100 caption(s) unified
 neutral credit: 0 page(s), 0 caption(s)
 card alt: 736 page(s) fixed
 duplicate pass: 34 row(s), 2 merged, 0 near
+Traceback (most recent call last):
+  File "/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/build.py", line 1119, in <module>
+    exec(compile(_src, '17-build.py', 'exec'))
+  File "17-build.py", line 11170, in <module>
+  File "17-build.py", line 9081, in main
+    write('news/%s/index.html' % _s, R.page(_it3['headline'] + ' | ' + R.SITE['agency'],
+         ^^^^^^^^^^^^^^^^^^
+  File "17-build.py", line 6622, in article_jsonld
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+                 ^^^^^^^^^^^^
+  File "17-build.py", line 6556, in _pub_mod
+    if _good:
+       ^^^^^^^
+TypeError: can't compare offset-naive and offset-aware datetimes
+redirects: OFF - 0 stub(s) not written (main 1/1 16:07)
+--- end of build log ---
+2027-01-02T10:28:19Z | run 53284076382 | event workflow_dispatch | sha 4691b93055839dcb7d23dfb6c82297075723ffaa | log captured below
+--- last 80 lines of the build log ---
+death rule: قتل alywm-mhakma-almthmyn-banha-hyaa-syda-fy-bwlaq-aldkrwr-fy-jr-94b4
+frame: none (death rule) alywm-mhakma-almthmyn-banha-hyaa-syda-fy-bwlaq-aldkrwr-fy-jr-94b4
+death rule: وفيات msra-shkhsyn-wasaba-14-akhryn-fy-tsadm-mrwa-byn-rba-nql-wmyk-c080
+frame: none (death rule) msra-shkhsyn-wasaba-14-akhryn-fy-tsadm-mrwa-byn-rba-nql-wmyk-c080
+death rule: قتل dbt-almthm-bqtl-hmath-washaal-alnyran-fy-jththa-lsrqa-6-alaf-79ae
+frame: none (death rule) dbt-almthm-bqtl-hmath-washaal-alnyran-fy-jththa-lsrqa-6-alaf-79ae
+death rule: قتل kshf-lghz-alathwr-ala-jthman-flah-khlf-hzyra-mwash-balmnwfya-308c
+frame: none (death rule) kshf-lghz-alathwr-ala-jthman-flah-khlf-hzyra-mwash-balmnwfya-308c
+death rule: ضحايا amana-rjal-alasaaf-balhmrawyn-aaada-152-alf-jnyh-whwatf-mhmw-bd0b
+frame: none (death rule) amana-rjal-alasaaf-balhmrawyn-aaada-152-alf-jnyh-whwatf-mhmw-bd0b
+death rule: مصرع msra-ftaa-wasaba-4-akhryn-asfl-anqad-aqar-alsyda-zynb-tfasyl-cad0
+frame: none (death rule) msra-ftaa-wasaba-4-akhryn-asfl-anqad-aqar-alsyda-zynb-tfasyl-cad0
+death rule: قتل almobd-l3-ashqa-shrawa-fy-qtl-akhr-bsbb-khlafat-ala-qtaa-ard-aa5f
+frame: none (death rule) almobd-l3-ashqa-shrawa-fy-qtl-akhr-bsbb-khlafat-ala-qtaa-ard-aa5f
+death rule: مصرع msra-zwjan-wasaba-njlhma-athr-tsmm-ghdhaey-dakhl-mnzlhm-balm-c34d
+frame: none (death rule) msra-zwjan-wasaba-njlhma-athr-tsmm-ghdhaey-dakhl-mnzlhm-balm-c34d
+death rule: جثمان msra-arbayny-sdmh-qtar-khlal-abwrh-shryt-alska-alhdyd-fy-swh-5dfe
+frame: none (death rule) msra-arbayny-sdmh-qtar-khlal-abwrh-shryt-alska-alhdyd-fy-swh-5dfe
+death rule: جثث astmrar-amlyat-albhth-an-3-ashkhas-tardwa-llghrq-fy-nhr-alny-2ec5
+frame: none (death rule) astmrar-amlyat-albhth-an-3-ashkhas-tardwa-llghrq-fy-nhr-alny-2ec5
+death rule: مصرع msra-samh-zayd-talb-balmahd-alaaly-llsynma-athr-hadth-alym-d7b1
+frame: none (death rule) msra-samh-zayd-talb-balmahd-alaaly-llsynma-athr-hadth-alym-d7b1
+death rule: جثة alnyaba-ttalb-bsraa-althryat-lkshf-ghmwd-alathwr-ala-jtha-da-11de
+frame: none (death rule) alnyaba-ttalb-bsraa-althryat-lkshf-ghmwd-alathwr-ala-jtha-da-11de
+death rule: قتيل kartha-thz-srbya-13-qtyla-w-akthr-mn-1700-msab-fy-anfjarat-q-f62c
+frame: none (death rule) kartha-thz-srbya-13-qtyla-w-akthr-mn-1700-msab-fy-anfjarat-q-f62c
+death rule: حريق alsytra-ala-hryq-mhdwd-bslyb-mnara-knysa-marmrqs-fy-alblyna-b64d
+frame: none (death rule) alsytra-ala-hryq-mhdwd-bslyb-mnara-knysa-marmrqs-fy-alblyna-b64d
+death rule: وفاة khlal-mmarsa-mham-amlh-msra-aaml-bahda-alshrkat-fy-alayn-als-c45a
+frame: none (death rule) khlal-mmarsa-mham-amlh-msra-aaml-bahda-alshrkat-fy-alayn-als-c45a
+death rule: مصرع msra-tflyn-wasaba-3-akhryn-mn-asra-wahda-bkfr-alshykh-1691
+frame: none (death rule) msra-tflyn-wasaba-3-akhryn-mn-asra-wahda-bkfr-alshykh-1691
+death rule: جثمان msra-syda-dhsa-asfl-ajlat-syara-fy-hlwan-91ef
+frame: none (death rule) msra-syda-dhsa-asfl-ajlat-syara-fy-hlwan-91ef
+death rule: حريق alsytra-ala-hryq-dakhl-wrsha-fa-altalbya-a889
+frame: none (death rule) alsytra-ala-hryq-dakhl-wrsha-fa-altalbya-a889
+death rule: قتل bad-150-ywma-mn-alzwaj-tayyd-alsjn-almshdd-larws-almrj-bthma-bb29
+frame: none (death rule) bad-150-ywma-mn-alzwaj-tayyd-alsjn-almshdd-larws-almrj-bthma-bb29
+death rule: جثمان qrar-jdyd-mn-alnyaba-bshan-tbyb-tnta-alrahl-hsam-th-bad-tshr-5637
+frame: none (death rule) qrar-jdyd-mn-alnyaba-bshan-tbyb-tnta-alrahl-hsam-th-bad-tshr-5637
+death rule: قتل tjdyd-hbs-almthm-bqtl-aaml-fa-alzwaya-alhmra-bsbb-khlafat-al-f917
+frame: none (death rule) tjdyd-hbs-almthm-bqtl-aaml-fa-alzwaya-alhmra-bsbb-khlafat-al-f917
+death rule: جثة alnyaba-thqq-fy-alathwr-ala-jtha-talba-jamaya-dakhl-skn-talb-a2d9
+frame: none (death rule) alnyaba-thqq-fy-alathwr-ala-jtha-talba-jamaya-dakhl-skn-talb-a2d9
+death rule: جثة msra-shkhs-wasaba-11-akhryn-fy-hadth-mykrwbas-bdmnhwr-488a
+frame: none (death rule) msra-shkhs-wasaba-11-akhryn-fy-hadth-mykrwbas-bdmnhwr-488a
+death rule: قتل dbt-mthm-bqtl-shkhs-bad-altada-alyh-fa-mdyna-alslam-c8b8
+frame: none (death rule) dbt-mthm-bqtl-shkhs-bad-altada-alyh-fa-mdyna-alslam-c8b8
+death rule: قتل anthl-wakhrwn-sfa-dbat-shrta-wdhswh-hta-almwt-ghda-aaada-mha-89e3
+frame: none (death rule) anthl-wakhrwn-sfa-dbat-shrta-wdhswh-hta-almwt-ghda-aaada-mha-89e3
+death rule: قتل khd-kl-haja-wsybny-hdad-yqtl-jarth-almsna-lsrqtha-wywajh-hkm-9dbd
+frame: none (death rule) khd-kl-haja-wsybny-hdad-yqtl-jarth-almsna-lsrqtha-wywajh-hkm-9dbd
+death rule: مصرع shhwd-ayan-sbaq-tkatk-wra-msra-syda-bshara-trsa-fy-altalbya-adb3
+frame: none (death rule) shhwd-ayan-sbaq-tkatk-wra-msra-syda-bshara-trsa-fy-altalbya-adb3
+death rule: مصرع alnyaba-tstma-laqwal-shhwd-alayan-fy-hadth-msra-asra-btryq-a-5113
+frame: none (death rule) alnyaba-tstma-laqwal-shhwd-alayan-fy-hadth-msra-asra-btryq-a-5113
+death rule: حريق asaba-3-ashkhas-athr-anfjar-astwana-bwtajaz-dakhl-shqa-fa-al-5859
+frame: none (death rule) asaba-3-ashkhas-athr-anfjar-astwana-bwtajaz-dakhl-shqa-fa-al-5859
+death rule: قتل kwwlwmya-alsrys-yqwl-mqtl-29-fy-qsf-astahdf-jmaa-llmkhdrat-fy-la-ghwakhra-8bb0
+frame: none (death rule) kwwlwmya-alsrys-yqwl-mqtl-29-fy-qsf-astahdf-jmaa-llmkhdrat-fy-la-ghwakhra-8bb0
+image gate: replaced 355 missing image paths
+photo guard: 117 page(s) got a generic photo, 449 caption(s) unified
+neutral credit: 1 page(s), 1 caption(s)
+card alt: 2253 page(s) fixed
+duplicate pass: 173 row(s), 2 merged, 16 near
 Traceback (most recent call last):
   File "/home/runner/work/alasrar-alkubra.github.io/alasrar-alkubra.github.io/build.py", line 1119, in <module>
     exec(compile(_src, '17-build.py', 'exec'))
