@@ -328,6 +328,33 @@ jobs:
             exit 1
           fi
           echo 'build raised nothing: publishing allowed'
+      # (main 2/1 14:19) الأرضية: بناء بينجح وناقص أخطر من بناء بيرمي استثناء — الأول محدش
+      # بيلاحظه. ٢/١ ١٣:٣٦: ٥ خلاصات ردّت 503/429، البناء نجح، ونشر ١٢٣ خبر أقل وصفحة
+      # 5dbb بقت 404. القاعدة: items الجديد أقل من ٩٨٪ من اللي على الموقع = وقف النشر،
+      # والموقع يفضل على اللي قبله، والرقمين والسبب بيتبعتوا فورًا.
+      # (main 2/1 14:19) «٢٪ مش سحر» — لو التقلب الطبيعي أعلى، تتوسّع بقرار مكتوب مش بصمت.
+      - name: The wire must not lose 2% of its stories
+        run: |
+          set -o pipefail
+          prev=$(git show HEAD:docs/wire-version.json 2>/dev/null | python3 -c 'import json,sys;print(json.load(sys.stdin).get("items") or 0)' || echo 0)
+          now=$(python3 -c 'import json;print(json.load(open("docs/wire-version.json")).get("items") or 0)' 2>/dev/null || echo 0)
+          echo "items: previous $prev -> this build $now"
+          if [ "$prev" -gt 0 ] && [ "$now" -le 0 ]; then
+            echo "REFUSING TO PUBLISH: this build wrote no wire-version.json items (previous had $prev)." >&2
+            exit 1
+          fi
+          if [ "$prev" -gt 0 ]; then
+            floor=$(( prev * 98 / 100 ))
+            if [ "$now" -lt "$floor" ]; then
+              echo "REFUSING TO PUBLISH: the wire lost stories ($prev -> $now, floor $floor = 98% of previous)." >&2
+              echo "feeds this build:" >&2
+              grep -E 'feeds (skipped|failed|read)' /tmp/build.out 2>/dev/null | tail -5 >&2 || true
+              exit 1
+            fi
+            echo "wire size ok: $now >= $floor (98% of $prev)"
+          else
+            echo "wire size not comparable (previous=$prev): no floor decision this build"
+          fi
       # (main 28/12 10:15) أي خطوة بتنادي سكربت: هل السكربت موجود في الريبو؟ سكربت ناقص
       # بيفشل بنفس شكل شرط سليم - صفر أثر - فالحارس بيبقى مش موجود ومحدش عارف. الخطوة دي
       # بتعدّ الملفات اللي الـworkflow بيناديها وبتوقف البناء لو واحد ناقص.
