@@ -70,10 +70,64 @@ def _is_death(html):
     return DR.death_word_html(html)
 
 
-def _figure(src):
-    return ('<figure class="pfig"><img src="%s" alt="صورة تعبيرية" width="728" height="410" '
+def _figure(src, credit='', caption='', cat=''):
+    """(main 2/1 11:42) الكابشن بيقول اللي الصورة بتقوله + «الصورة: <المصدر>».
+    كابشن ثابت «صورة تعبيرية» على صورة حقيقية كابشن غلط، والكابشن الغلط أسوأ من مفيش صورة."""
+    cap = re.sub(r'\s+', ' ', str(caption or '')).strip()
+    cr = re.sub(r'\s+', ' ', str(credit or '')).strip()
+    if cr.startswith('الصورة:'):
+        cr = cr.split(':', 1)[1].strip()
+    if cr and cap:
+        txt = '%s — الصورة: %s' % (cap, cr)
+    elif cr:
+        txt = 'الصورة: %s' % cr
+    elif cap:
+        txt = cap
+    else:
+        txt = 'صورة تعبيرية'
+    alt = cap or txt
+    return ('<figure class="pfig"><img src="%s" alt="%s" width="728" height="410" '
             'loading="eager" referrerpolicy="no-referrer">'
-            '<figcaption class="pfig-cap">صورة تعبيرية</figcaption></figure>' % src)
+            '<figcaption class="pfig-cap">%s%s</figcaption></figure>'
+            % (src, alt.replace('"', '&quot;'),
+               ('<span class="pfig-cat">%s</span>' % cat) if cat else '', txt))
+
+
+_CREDITS = None
+
+
+def _credit_for(slug):
+    """(main 2/1 11:42) الكريدت من ملفات الصور نفسها: photo-credits.json أولًا،
+    وبعده credit كارت source-photos.json. مفيش = ''."""
+    global _CREDITS
+    if _CREDITS is None:
+        _CREDITS = {}
+        try:
+            import json
+            d = json.load(open(os.path.join('content', 'photo-credits.json'), encoding='utf-8'))
+            for k, v in (d or {}).items():
+                if isinstance(v, dict):
+                    _CREDITS[str(k)] = (str(v.get('caption') or ''), str(v.get('credit') or ''))
+        except (OSError, ValueError):
+            pass
+        try:
+            import json
+            d = json.load(open(os.path.join('content', 'source-photos.json'), encoding='utf-8'))
+            for k, v in ((d or {}).get('cards') or {}).items():
+                if isinstance(v, dict) and str(k) not in _CREDITS:
+                    _CREDITS[str(k)] = (str(v.get('caption') or ''), str(v.get('credit') or ''))
+        except (OSError, ValueError):
+            pass
+    return _CREDITS.get(slug, ('', ''))
+
+
+def _own_photo(slug):
+    """(main 2/1 11:42) صورة الخبر بأي امتداد، مش .jpg بس — صورة .webp كانت بتضيع
+    ويروح مكانها فريم قسم. و`yt-<id>.jpg` كادر يوتيوب مش صورة خبر."""
+    for ext in ('jpg', 'jpeg', 'webp', 'png'):
+        if os.path.exists(os.path.join('assets', 'news', slug + '.' + ext)):
+            return '/assets/news/%s.%s' % (slug, ext)
+    return ''
 
 
 def _no_image_slugs():
@@ -117,6 +171,15 @@ def main():
         fig = FIG.search(html)
         src = ''
         if fig:
+            if '/assets/news/yt-' in src and sec and not _is_death(html):
+                new_src = _frame_for(slug, sec)
+                if new_src:
+                    html = html[:fig.start()] + _figure(new_src, '', '', sec) + html[fig.end():]
+                    if _write(pg, html):
+                        n_seal += 1
+                    else:
+                        n_fail += 1
+                    continue
             m = IMG.search(fig.group(0))
             src = m.group(1) if m else ''
         # (٣) الختم يتبدل بفريم القسم — بس لو مفيش صورة خبر حقيقية على الصفحة
@@ -137,9 +200,9 @@ def main():
             n_had += 1
             continue
         # (١) صورة الخبر نفسها
-        own = os.path.join('assets', 'news', slug + '.jpg')
-        if os.path.exists(own):
-            new_src = '/assets/news/' + slug + '.jpg'
+        own = _own_photo(slug)
+        if own:
+            new_src = own
             kind = 'lib'
         else:
             # (٢) فريم القسم
@@ -158,7 +221,8 @@ def main():
         if anchor < 0:
             n_anchor += 1
             continue
-        new_html = html[:anchor] + _figure(new_src) + html[anchor:]
+        cap, cr = _credit_for(slug)
+        new_html = html[:anchor] + _figure(new_src, cr, cap, sec) + html[anchor:]
         if not _write(pg, new_html):
             n_fail += 1
             continue
