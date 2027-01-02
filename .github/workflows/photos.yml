@@ -25,6 +25,12 @@ on:
         description: 'عدد الصور اللي الديسك رفضها في الدفعة دي (لازم مع prune_batch)'
         type: string
         default: '0'
+      drain_limit:
+        # (main 2/1 12:52) سقف المصفّاة في التشغيلة. الافتراضي ١٠ عشان أول دفعة
+        # تتشاف بالعين قبل ما الباقي يمشي.
+        description: 'كام صف من طابور الصور تتنشر في التشغيلة دي (0 = الكل)'
+        type: string
+        default: '10'
 permissions:
   contents: write
   actions: write
@@ -132,6 +138,18 @@ jobs:
           if [ "$FULL" = "true" ]; then LIMIT=120; BUDGET=2400; fi
           echo "limit=$LIMIT budget=$BUDGET"
           PYTHONIOENCODING=utf-8 timeout $((BUDGET + 60)) python3 tools/fetch_source_images.py --limit $LIMIT --budget $BUDGET
+      # (main 2/1 12:52) مصفّاة الطابور: الصف اللي كابشن مصدره بيوصف الخبر بيتنشر
+      # بكريدت ظاهر، واللي كابشنه عام بيفضل في الطابور بسببه، واللي بلا كابشن بيروح
+      # قايمة لوحدها (content/photo-no-caption.json) عشان مصدر تاني أو فريم بالبلد.
+      - name: Drain the photo queue
+        if: ${{ !inputs.prune_batch }}
+        timeout-minutes: 20
+        continue-on-error: true
+        env:
+          DRAIN_LIMIT: ${{ inputs.drain_limit }}
+        run: |
+          timeout 120 python3 -m pip install --quiet --disable-pip-version-check pillow || echo "no pillow"
+          PYTHONIOENCODING=utf-8 timeout 900 python3 tools/drain_queue.py --limit "${DRAIN_LIMIT:-10}"
       # تنظيف دفعة منتهية (main 23/12 11:32): كوميت واحد بدل حذف ملف ملف.
       # شرط الأمان في السكربت: ميمسحش دفعة فيها صورة لسه ما اتنقلتش لـassets/news،
       # ولو مش متأكد يسيبه ويكتب سطر SKIPPED في photo-source.log.
@@ -161,7 +179,7 @@ jobs:
           # تاني كل تشغيلة، لأن وضع الطابور مش بيكتب source-photos.json لوحده.
           # ملفات الطابور ممكن ما تكونش موجودة في جولة مالهاش صور — git add بيفشل عليها
           # (تشغيلة 118 فشلت كده). بنضيفها بـ-A وبنسمح بالغياب.
-          git add -A -- assets/news assets/news-queue content/photo-queue-seen.json content/source-photos.json content/photo-sources.json content/photo-source.log content/priority-slugs.json content/pulse.log || true
+          git add -A -- assets/news assets/news-queue content/photo-queue-seen.json content/source-photos.json content/photo-sources.json content/photo-source.log content/priority-slugs.json content/photo-no-caption.json content/pulse.log || true
           for f in content/photo-hashes.json content/photo-eye-queue.json; do [ -f "$f" ] && git add -- "$f"; done
           if git diff --cached --quiet; then echo 'no new photos'; exit 0; fi
           git commit -m 'photos: source photos for new stories'
