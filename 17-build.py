@@ -9201,6 +9201,16 @@ def main():
         _pub_items = [it for it in items
                       if os.path.exists(os.path.join(DIST, 'news', str(it.get('slug') or ''), 'index.html'))]
         _ed_auto = []
+        # (main 2/1 08:05) الدمج ما يحصلش على صفحة ليها متن ومتنها مختلف: خبرين بيتكلموا
+        # عن نفس الحدث بعنوانين متشابهين لسه خبرين لو لكل واحد متن معتبر مختلف.
+        _arch_body = {}
+        try:
+            for _r0 in (load_archive() or {}).values():
+                if isinstance(_r0, dict) and _r0.get('slug'):
+                    _arch_body[str(_r0['slug'])] = _r0.get('body') or []
+        except Exception:
+            _arch_body = {}
+        _no_merge = 0
         for _e in (ED_MERGED.get('entries') or []):
             _old = str((_e or {}).get('slug') or '').strip()
             if not _old or os.path.exists(os.path.join(DIST, 'news', _old, 'index.html')):
@@ -9225,9 +9235,22 @@ def main():
                 _new = str(_it.get('slug') or '').strip()
                 if not _new or _new == _old:
                     continue
+                # متن قديم معتبر ومتن تاني معتبر ومختلفين: مش خبر واحد — مفيش تحويل.
+                _ob = _arch_body.get(_old) or []
+                _tb = _it.get('body') or []
+                if len(_ob) >= 5 and len(_tb) >= 5:
+                    _o0 = str(_ob[0])[:120]
+                    _t0 = str(_tb[0])[:120]
+                    if _o0 and _t0 and _o0 != _t0:
+                        _no_merge += 1
+                        print('step note: no merge %s -> %s (both pages carry their own body: %d / %d paragraphs)'
+                              % (_old[-24:], _new[-24:], len(_ob), len(_tb)), file=sys.stderr)
+                        continue
                 write('news/%s/index.html' % _old, redirect_page(BASE + '/news/%s/' % _new))
                 _ed_auto.append('%s | %s | %s | %s' % (iso(NOW), _old, _new, _why))
                 break
+        print('edition merge guard: %d row(s) kept their own page (both bodies substantial and different)'
+              % _no_merge, file=sys.stderr)
         if _ed_auto:
             with open(os.path.join(DIST, 'auto-redirects.log'), 'a', encoding='utf-8') as _af:
                 for _l in _ed_auto:
