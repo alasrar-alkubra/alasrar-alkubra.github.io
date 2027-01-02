@@ -53,6 +53,90 @@ HAW_NEUTRAL = ('neutral-news-court-empty-hall.jpg', 'police-car-egypt-2.jpg')
 POLICE_POOL = ('police-car-egypt.jpg', 'police-car-egypt-2.jpg',
                'neutral-cars-highway-junction.jpg', 'neutral-cars-storage-yard.jpg')
 SEC_ALIAS = {'sihha': 'seha', 'seha': 'seha', 'mohafazat': 'misr'}
+_FRAME_CAPS = None
+
+
+def _norm_frame_name(n):
+    """نفس تطبيع frame_retired: بلا مجلد، بلا neutral-، بلا امتداد، بلا -thumb."""
+    n = os.path.basename(str(n or '')).strip().lower()
+    if n.startswith('neutral-'):
+        n = n[len('neutral-'):]
+    for _ext in ('.jpg', '.jpeg', '.png', '.webp'):
+        if n.endswith(_ext):
+            n = n[:-len(_ext)]
+            break
+    if n.endswith('-thumb'):
+        n = n[:-len('-thumb')]
+    return n
+
+
+def _frame_caps():
+    """(main 2/1 14:36) الكابشن من content/frame-captions.json بس — مكتب الصور، ٢٢٦ فريم."""
+    global _FRAME_CAPS
+    if _FRAME_CAPS is None:
+        _FRAME_CAPS = {}
+        try:
+            with open(os.path.join('content', 'frame-captions.json'), encoding='utf-8') as _fh:
+                for _k, _v in (json.load(_fh) or {}).items():
+                    _n = _norm_frame_name(_k)
+                    _c = re.sub(r'\s+', ' ', str(_v or '')).strip()
+                    if _n and _c:
+                        _FRAME_CAPS[_n] = _c
+        except (OSError, ValueError) as _exc:
+            sys.stderr.write('frame captions unreadable: %r\n' % (_exc,))
+    return _FRAME_CAPS
+
+
+def frame_caption(src):
+    return _frame_caps().get(_norm_frame_name(src), '')
+
+
+def _fig_caption_inner(fig, cap):
+    """نص الكابشن الجديد لفيجور: كابشن الفريم + كريدت لو موجود، ووسم القسم زي ما هو."""
+    mc = CAP.search(fig)
+    if not mc:
+        return ''
+    inner = mc.group(2)
+    cat = ''
+    rest = inner
+    mcat = re.match(r'^\s*(<span class="pfig-cat">[\s\S]*?</span>)', rest)
+    if mcat:
+        cat = mcat.group(1)
+        rest = rest[mcat.end():]
+    credit = ''
+    mcr = re.search(r'(—\s*الصورة:\s*[^<]*)\s*$', rest)
+    if mcr:
+        credit = ' ' + mcr.group(1).strip()
+    text = cap + credit
+    return ('%s %s' % (cat, text)) if cat else text
+
+
+def swap_frame_caption(text, old_src, new_src):
+    """(main 2/1 14:36) الصورة والكابشن بيتغيّروا مع بعض أو مايتغيّرش ولا واحد فيهم.
+    كانت التمريرة بتستبدل مسار الصورة بس، فالقارئ يشوف فريم محايد وتحته كابشن قديم."""
+    cap = frame_caption(new_src)
+    if not cap:
+        return text, False
+    changed = False
+    for m in list(FIG.finditer(text)):
+        fig = m.group(0)
+        if ('/assets/fallback/' + old_src) not in fig:
+            continue
+        mc = CAP.search(fig)
+        if not mc:
+            continue
+        new_fig = fig.replace('/assets/fallback/' + old_src, '/assets/fallback/' + new_src)
+        inner = _fig_caption_inner(fig, cap)
+        mc2 = CAP.search(new_fig)
+        if not inner or not mc2:
+            continue
+        new_fig = new_fig[:mc2.start()] + mc2.group(1) + inner + mc2.group(3) + new_fig[mc2.end():]
+        text = text.replace(fig, new_fig, 1)
+        changed = True
+        break
+    return text, changed
+
+
 FIG_TPL = ('<figure class="pfig"><img src="/assets/fallback/%s" alt="صورة تعبيرية" width="728" '
            'height="410" loading="eager" referrerpolicy="no-referrer">'
            '<figcaption class="pfig-cap"><span class="pfig-cat">%s</span>صورة تعبيرية</figcaption></figure>')
@@ -228,7 +312,11 @@ def main():
                     used.add(c)
                     break
             if pick:
-                new = new.replace('/assets/fallback/' + name, '/assets/fallback/' + pick)
+                # (main 2/1 14:36) الصورة والكابشن مع بعض: الكابشن من الفريم الجديد
+                new2, _capped = swap_frame_caption(new, name, pick)
+                new = new2
+                if not _capped:
+                    new = new.replace('/assets/fallback/' + name, '/assets/fallback/' + pick)
                 replaced += 1
             else:
                 # مفيش فريم في القسم: الفيجور كله بيتشال
@@ -360,18 +448,28 @@ def main():
             return m5.group(0)
         new = CARD.sub(_card, new)
 
-        def _cap(m3):
-            nonlocal captions
-            body = m3.group(2)
-            if 'صورة تعبيرية' in body and 'الصورة:' not in body:
-                return m3.group(0)
-            captions += 1
-            return m3.group(1) + 'صورة تعبيرية' + m3.group(3)
         def _fig(m4):
+            """(main 2/1 14:36) الكابشن بيتحدد من الفريم اللي على الصفحة دلوقتي.
+            الفهرس مالوش كابشن للفريم ده = النص مايتلمسش، ومفيش كابشن عام بديل."""
+            nonlocal captions
             fig = m4.group(0)
             if '/assets/fallback/' not in fig:
                 return fig
-            return CAP.sub(_cap, fig, count=1)
+            mi = re.search(r'<img[^>]*\bsrc="([^"]+)"', fig)
+            cap = frame_caption(mi.group(1)) if mi else ''
+            if not cap:
+                return fig
+            mc = CAP.search(fig)
+            if not mc:
+                return fig
+            want = _fig_caption_inner(fig, cap)
+            if not want:
+                return fig
+            if re.sub(r'\s+', ' ', mc.group(2)).strip() == re.sub(r'\s+', ' ', want).strip():
+                return fig
+            captions += 1
+            return fig[:mc.start()] + mc.group(1) + want + mc.group(3) + fig[mc.end():]
+
         new = FIG.sub(_fig, new)
         # صفحة خبر مالهاش فيجور خالص: بتاخد فريم قسمها، والحوادث فريم محايد للحادث
         # الحصر في البلوك نفسه: مفيش فيجور في المقال خالص. البحث المفتوح في الصفحة
@@ -408,8 +506,11 @@ def main():
             if fm and fm.group(1) in FIRE_FRAMES and not fire_ok:
                 pick2, _kind2 = _pick_frame(sec, slug, stext, False, by_sec)
                 if pick2 and pick2 not in FIRE_FRAMES:
-                    new = new.replace('/assets/fallback/' + fm.group(1),
-                                      '/assets/fallback/' + pick2, 1)
+                    new2, _capped2 = swap_frame_caption(new, fm.group(1), pick2)
+                    new = new2
+                    if not _capped2:
+                        new = new.replace('/assets/fallback/' + fm.group(1),
+                                          '/assets/fallback/' + pick2, 1)
                     fire_swapped += 1
 
         fm2 = FIG_FB.search(new)
