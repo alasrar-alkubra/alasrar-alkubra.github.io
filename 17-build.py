@@ -1993,6 +1993,25 @@ PUB_TIME_NEW = {}
 PUB_TIME_LATE = []
 
 
+def cairo_aware(v):
+    """(main 2/1 12:24) أي وقت داخل من غير منطقة زمنية = توقيت القاهرة، ويتوحّد قبل أي
+    مقارنة أو حساب. ملف كاش عمره ما يوقف البناء: مدخل واحد من غير `+02:00` كان بيرمي
+    TypeError في مقارنة وقت ويوقف النشر كله."""
+    if isinstance(v, datetime.datetime):
+        d = v
+    else:
+        d = None
+        try:
+            d = datetime.datetime.fromisoformat(str(v or '').strip().replace('Z', '+00:00'))
+        except (ValueError, TypeError):
+            return None
+        if d is None:
+            return None
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=D.TZ)
+    return d
+
+
 def load_pub_time():
     """وقت النشر المعروض لكل سلَغ — يُكتب مرة واحدة ولا يتغيّر بعدها (main 31/12 08:48)."""
     global _PUB_TIME_CACHE
@@ -2010,16 +2029,21 @@ def load_pub_time():
 
 def pub_time_frozen(slug):
     v = load_pub_time().get(str(slug or '').strip())
-    if isinstance(v, dict):
-        return str(v.get('t') or '') or None
-    return str(v) if v else None
+    raw = (v.get('t') if isinstance(v, dict) else v) or ''
+    if not raw:
+        return None
+    _d = cairo_aware(raw)
+    return _d.isoformat() if _d else str(raw)
 
 
 def note_pub_time(slug, shown, source):
     slug = str(slug or '').strip()
     if not slug or not shown or slug in PUB_TIME_NEW:
         return
-    PUB_TIME_NEW[slug] = {'t': str(shown), 'source': str(source or 'build')}
+    _d = cairo_aware(shown)
+    PUB_TIME_NEW[slug] = {'t': (_d.isoformat() if _d else str(shown)),
+                          'source': str(source or 'build')}
+
 
 
 def save_pub_time(written, now):
@@ -6419,10 +6443,11 @@ def _pub_mod(it):
     if _mod and not _pub:
         return _pub, _mod
     if _mod:
-        try:
-            _md = datetime.datetime.fromisoformat(str(_mod).replace('Z', '+00:00'))
-            _pd = datetime.datetime.fromisoformat(str(_pub).replace('Z', '+00:00'))
-        except ValueError:
+        # (main 2/1 12:24) الاتنين يتوحّدوا على توقيت القاهرة قبل المقارنة — naive > aware
+        # كانت بترمي TypeError وتوقف البناء كله عشان صف واحد.
+        _md = cairo_aware(_mod)
+        _pd = cairo_aware(_pub)
+        if not _md or not _pd:
             return _pub, None
         if _md > _pd:
             return _pub, _mod
