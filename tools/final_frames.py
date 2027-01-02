@@ -171,15 +171,6 @@ def main():
         fig = FIG.search(html)
         src = ''
         if fig:
-            if '/assets/news/yt-' in src and sec and not _is_death(html):
-                new_src = _frame_for(slug, sec)
-                if new_src:
-                    html = html[:fig.start()] + _figure(new_src, '', '', sec) + html[fig.end():]
-                    if _write(pg, html):
-                        n_seal += 1
-                    else:
-                        n_fail += 1
-                    continue
             m = IMG.search(fig.group(0))
             src = m.group(1) if m else ''
         # (٣) الختم يتبدل بفريم القسم — بس لو مفيش صورة خبر حقيقية على الصفحة
@@ -197,6 +188,17 @@ def main():
                 n_skip += 1
             continue
         if fig:
+            # (main 2/1 11:42) كادر يوتيوب (assets/news/yt-<id>.jpg) مش صورة خبر:
+            # بيتبدل بفريم القسم بدل ما يعدّي كأنه صورة الخبر.
+            if '/assets/news/yt-' in src and sec and not _is_death(html):
+                new_src = _frame_for(slug, sec)
+                if new_src:
+                    html = html[:fig.start()] + _figure(new_src, '', '', sec) + html[fig.end():]
+                    if _write(pg, html):
+                        n_seal += 1
+                    else:
+                        n_fail += 1
+                    continue
             n_had += 1
             continue
         # (١) صورة الخبر نفسها
