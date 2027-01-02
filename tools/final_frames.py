@@ -89,12 +89,60 @@ def _retired_frames():
     return _RETIRED
 
 
+_BLOCKED = None
+
+
+def _blocked_frames():
+    """(main 2/1 14:21) فريمات ممنوعة بالاسم من مكتب الصور: في الخريطة، مش retired،
+    ومرفوضة بقواعد قائمة (أبيض وأسود، كود إنجليزي، لوجو، اسم الملف 1200x675)."""
+    global _BLOCKED
+    if _BLOCKED is None:
+        _BLOCKED = set()
+        try:
+            import json
+            with open(os.path.join('content', 'frames-blocked.json'), encoding='utf-8') as _fh:
+                for _b in (json.load(_fh).get('blocked') or []):
+                    _n = _norm_frame((_b or {}).get('frame'))
+                    if _n:
+                        _BLOCKED.add(_n)
+        except (OSError, ValueError) as _e:
+            sys.stderr.write('frames pass: blocked list unreadable (%r)\n' % (_e,))
+    return _BLOCKED
+
+
+_CAPS = None
+
+
+def _frame_captions():
+    """{اسم مطبَّع: كابشن عربي} من content/frame-captions.json (مكتب الصور، ٢/١).
+    الفريم المحايد بكابشن «صورة تعبيرية» كابشن غلط: الصورة بتقول حاجة، والكابشن لازم يقولها."""
+    global _CAPS
+    if _CAPS is None:
+        _CAPS = {}
+        try:
+            import json
+            with open(os.path.join('content', 'frame-captions.json'), encoding='utf-8') as _fh:
+                for _k, _v in (json.load(_fh) or {}).items():
+                    _n = _norm_frame(_k)
+                    _c = re.sub(r'\s+', ' ', str(_v or '')).strip()
+                    if _n and _c:
+                        _CAPS[_n] = _c
+        except (OSError, ValueError) as _e:
+            sys.stderr.write('frames pass: frame captions unreadable (%r)\n' % (_e,))
+    return _CAPS
+
+
+def _cap_for(src):
+    return _frame_captions().get(_norm_frame(src), '')
+
+
 def _frame_for(slug, sec):
     _all = list(SECTION_PHOTO.get(sec) or ())
-    names = [n for n in _all if _norm_frame(n) not in _retired_frames()]
+    _gone = _retired_frames() | _blocked_frames()
+    names = [n for n in _all if _norm_frame(n) not in _gone]
     if not names:
         if _all:
-            sys.stderr.write('frames pass: section %r has %d frame(s), all retired\n'
+            sys.stderr.write('frames pass: section %r has %d frame(s), all retired or blocked\n'
                              % (sec, len(_all)))
         return ''
     h = 0
@@ -116,6 +164,10 @@ def _figure(src, credit='', caption='', cat=''):
     cr = re.sub(r'\s+', ' ', str(credit or '')).strip()
     if cr.startswith('الصورة:'):
         cr = cr.split(':', 1)[1].strip()
+    if not cap:
+        # (main 2/1 14:08) فريم من المكتبة ليه كابشن بيوصف اللي في الصورة.
+        # «صورة تعبيرية» تفضل للحالة الوحيدة اللي مفيش فيها كابشن أصلًا.
+        cap = _cap_for(src)
     if cr and cap:
         txt = '%s — الصورة: %s' % (cap, cr)
     elif cr:
@@ -182,7 +234,7 @@ def _no_image_slugs():
 
 
 def main():
-    n_lib = n_sec = n_seal = n_skip = n_had = n_anchor = n_fail = n_noimg = 0
+    n_lib = n_sec = n_seal = n_skip = n_had = n_anchor = n_fail = n_noimg = n_cap = 0
     NO_IMAGE = _no_image_slugs()
     first = []
     for pg in sorted(glob.glob(os.path.join(ROOT, 'news', '*', 'index.html'))):
@@ -216,7 +268,9 @@ def main():
         if fig and src == SEAL and sec and not _is_death(html):
             new_src = _frame_for(slug, sec)
             if new_src:
-                html = html[:fig.start()] + fig.group(0).replace(SEAL, new_src, 1) + html[fig.end():]
+                html = (html[:fig.start()]
+                        + _figure(new_src, '', _cap_for(new_src), sec)
+                        + html[fig.end():])
                 if _write(pg, html):
                     n_seal += 1
                     if len(first) < 3:
@@ -237,6 +291,20 @@ def main():
                         n_seal += 1
                     else:
                         n_fail += 1
+                    continue
+            # (main 2/1 14:29) فريم مكتبة بكابشن عام («صورة تعبيرية») أو كابشن مش بتاعه:
+            # الكابشن بيتحدد من الصورة اللي على الصفحة دلوقتي، مش من سجل قديم.
+            # الكابشن اللي فيه كريدت أو وصف حقيقي مايتلمسش.
+            if '/assets/fallback/' in src:
+                _cap = _cap_for(src)
+                _m = CAP.search(fig.group(0))
+                _cur = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', _m.group(1))).strip() if _m else ''
+                if _cap and (_cur in ('', 'صورة تعبيرية') or _cur.endswith('صورة تعبيرية')):
+                    html = html[:fig.start()] + _figure(src, '', _cap, sec) + html[fig.end():]
+                    if _write(pg, html):
+                        n_cap += 1
+                        continue
+                    n_fail += 1
                     continue
             n_had += 1
             continue
@@ -273,17 +341,18 @@ def main():
             n_sec += 1
         if len(first) < 3:
             first.append(slug)
+    _gone = _retired_frames() | _blocked_frames()
     _avail = sum(1 for _n in (x for v in SECTION_PHOTO.values() for x in (v or ()))
-                 if _norm_frame(_n) not in _retired_frames())
+                 if _norm_frame(_n) not in _gone)
     _allf = sum(len(v or ()) for v in SECTION_PHOTO.values())
-    sys.stderr.write('frames available: %d of %d section frame(s) (%d retired dropped)\n'
-                     % (_avail, _allf, _allf - _avail))
+    sys.stderr.write('frames available: %d of %d section frame(s) (%d retired, %d blocked)\n'
+                     % (_avail, _allf, len(_retired_frames()), len(_blocked_frames())))
     total = n_lib + n_sec + n_seal
     sys.stderr.write(
         'frames pass: %d page(s) written (%d story photo, %d section frame, %d seal swapped '
         'to a section frame), %d left alone, %d already had one, %d no anchor, %d write failed, '
-        '%d no_image figure(s) removed%s\n'
-        % (total, n_lib, n_sec, n_seal, n_skip, n_had, n_anchor, n_fail, n_noimg,
+        '%d no_image figure(s) removed, %d caption(s) taken from the frame%s\n'
+        % (total, n_lib, n_sec, n_seal, n_skip, n_had, n_anchor, n_fail, n_noimg, n_cap,
            (' e.g. ' + ', '.join(first)) if first else ''))
 
 
