@@ -1442,6 +1442,7 @@ def print_slug_lock():
                  % (len(stories), SLUG_LOCK['reused'], SLUG_LOCK['new'],
                     SLUG_LOCK['changed'], len(red))]
         parts.append('alias refused %d' % SLUG_ALIAS_REFUSED[0])
+        parts.append('refused pages retired %d' % len(REDIRECT_REFUSED))
         if SLUG_LOCK['new_names']:
             parts.append('new: ' + ', '.join(SLUG_LOCK['new_names']))
         if SLUG_LOCK['changed_names']:
@@ -1541,6 +1542,68 @@ def realign_archive_slugs(stories):
         return 0
 
 
+REDIRECT_REFUSED = []
+_ARCH_SLUGS = None
+
+
+def _right_target_for(old):
+    """السلَغ الصح لصاحب السلَغ القديم ده، من المتجر. '' يعني مش معروف — مفيش تخمين."""
+    try:
+        _st = slug_store().get('stories') or {}
+        _head = ''
+        for _k, _v in _st.items():
+            if isinstance(_v, dict) and str(_v.get('slug') or '') == str(old):
+                _head = str(_v.get('first_headline') or '')
+                break
+        if not _head:
+            return ''
+        _want = D.slug(_head, _slug_suffix(_head))
+        if _want and _want != str(old):
+            return _want
+    except Exception:
+        return ''
+    return ''
+
+
+def _retire_refused(old):
+    """(main 2/1 07:50) «مرفوض» مش معناها «سيبها زي ما هي»: صفحة خبر على عنوان خبر
+    تاني ما تفضلش منشورة. لو الهدف الصح معروف بنودّيها له، وإلا noindex وخروج من
+    الـsitemap — من غير أي تخمين لعنوان."""
+    # سلَغ ليه صفحة حيّة في البناء ده، أو ليه خبر في الأرشيف، مش صفحة قديمة:
+    # التحويلة اللي بتشاور عليه هي الغلط، مش الصفحة. ما نلمسهاش.
+    if str(old) in WRITTEN:
+        return 0
+    global _ARCH_SLUGS
+    try:
+        if _ARCH_SLUGS is None:
+            _ARCH_SLUGS = {str((_v or {}).get('slug') or '') for _v in (load_archive() or {}).values()
+                           if isinstance(_v, dict)}
+        if str(old) in _ARCH_SLUGS:
+            return 0
+    except Exception:
+        pass
+    fp = os.path.join(DIST, 'news', str(old), 'index.html')
+    if not os.path.exists(fp):
+        return 0
+    try:
+        head = open(fp, encoding='utf-8', errors='replace').read(1600)
+    except Exception:
+        head = ''
+    if 'http-equiv="refresh"' in head:
+        return 0
+    _right = _right_target_for(old)
+    if _right:
+        try:
+            write('news/%s/index.html' % old, redirect_page(BASE + '/news/%s/' % _right))
+            print('redirect repaired: %s -> %s (owner story)' % (old, _right), file=sys.stderr)
+            return 1
+        except Exception as _exc:
+            print('step note: redirect repair failed for %s (%r)' % (old, _exc), file=sys.stderr)
+    REDIRECT_REFUSED.append(str(old))
+    print('redirect refused page retired: %s (noindex, out of sitemap)' % (old,), file=sys.stderr)
+    return 0
+
+
 def emit_store_redirects():
     """كل سلَغ قديم في content/slugs.json بيبقى له ملف تحويل حقيقي في docs/،
     وقاعدة 301 في _redirects. الصفحة الحقيقية ما بتتكتبش فوقها أبدًا."""
@@ -1571,11 +1634,13 @@ def emit_store_redirects():
             print('redirect refused: %s -> %s (target already the successor of %d other slug(s))'
                   % (old, cur, len(_others)), file=sys.stderr)
             refused += 1
+            _retire_refused(old)
             continue
         _to, _tc = _toks(old), _toks(cur)
         if len(_to) >= 4 and len(_tc) >= 4 and not (_to & _tc):
             print('redirect refused: %s -> %s (no shared words)' % (old, cur), file=sys.stderr)
             refused += 1
+            _retire_refused(old)
             continue
         fp = os.path.join(DIST, 'news', old, 'index.html')
         if os.path.exists(fp):
@@ -9694,6 +9759,10 @@ def main():
                         _RET[_rs] = str((_r or {}).get('reason') or '') if isinstance(_r, dict) else ''
         except (OSError, ValueError):
             _RET = {}
+        # (main 2/1 07:50) الصفحات اللي اترفضت تحويلتها بتتقفل هنا كمان: noindex وخروج
+        # من الـsitemap، وإلا تفضل نص خبر على عنوان خبر تاني للأبد.
+        for _rs2 in REDIRECT_REFUSED:
+            _RET.setdefault(_rs2, 'redirect refused')
         _st = {'pages': 0, 'fixed': 0, 'ok': 0, 'skipped': 0, 'stubs': 0, 'retired': 0}
         _smpath = os.path.join(DIST, 'sitemap.xml')
         try:
