@@ -1026,6 +1026,50 @@ def all_slug_aliases():
 
 _SLUG_HEAD_CACHE = None
 SLUG_ALIAS_REFUSED = [0]
+SLUG_PIN_KEPT = [0]
+_PIN_ED_CACHE = None
+
+
+def _pinned_ed_slugs():
+    """سلَغ عليه صف محرر مكتوب `authored` وبمتن معتبر: ده صفحته هو، مش سلَغ قديم
+    يتحوّل لغيره. (main 2/1 08:22) التحويلة اللي البناء بيكتبها على القرص بترجع
+    مدخل في نفس الدورة، والـalias بينقل صف المحرر على صفحة تانية: ملف البناء بيكتبه
+    هو مدخل مش نتيجة."""
+    global _PIN_ED_CACHE
+    if _PIN_ED_CACHE is not None:
+        return _PIN_ED_CACHE
+    out = set()
+    n = 0
+    files = [os.path.join(ROOT, 'content', 'editorial.json')]
+    try:
+        _ed = os.path.join(ROOT, 'content', 'ed')
+        files += sorted(os.path.join(_ed, _nm) for _nm in os.listdir(_ed) if _nm.endswith('.json'))
+    except OSError:
+        pass
+    for _fp in files:
+        try:
+            _d = json.load(open(_fp, encoding='utf-8'))
+        except Exception:
+            continue
+        n += 1
+        for _r in ((_d.get('entries') or _d.get('rows') or []) if isinstance(_d, dict) else []):
+            if not isinstance(_r, dict):
+                continue
+            _sl = str(_r.get('slug') or '').strip()
+            if not _sl:
+                continue
+            _au = str(_r.get('authored')).strip().lower() if _r.get('authored') is not None else ''
+            if _au in ('', 'false', '0', 'no', 'none'):
+                continue
+            _b = _r.get('body') or []
+            if isinstance(_b, str):
+                _b = _b.split('\n')
+            if len([_x for _x in _b if str(_x).strip()]) >= 5:
+                out.add(_sl)
+    _PIN_ED_CACHE = out
+    print('ed pins: %d authored slug(s) keep their own page · scanned %d part file(s)'
+          % (len(out), n), file=sys.stderr)
+    return out
 
 
 def _slug_owner_headline(slug):
@@ -1056,6 +1100,11 @@ def _live_slug(slug, aliases=None):
     _guard = 0
     while _s and _m and _s in _m and _m[_s] and str(_m[_s]) != _s and _guard < 6:
         _nx = str(_m[_s]).strip()
+        if _s in _pinned_ed_slugs():
+            print('step note: pin kept %s (authored ed row with its own body) instead of -> %s'
+                  % (_s[-26:], _nx[-26:]), file=sys.stderr)
+            SLUG_PIN_KEPT[0] += 1
+            break
         _ho = _slug_owner_headline(_s)
         _hn = _slug_owner_headline(_nx)
         if _ho and _hn and not _same_story(_ho, _hn):
@@ -1442,6 +1491,7 @@ def print_slug_lock():
                  % (len(stories), SLUG_LOCK['reused'], SLUG_LOCK['new'],
                     SLUG_LOCK['changed'], len(red))]
         parts.append('alias refused %d' % SLUG_ALIAS_REFUSED[0])
+        parts.append('pins kept %d' % SLUG_PIN_KEPT[0])
         parts.append('refused pages retired %d' % len(REDIRECT_REFUSED))
         if SLUG_LOCK['new_names']:
             parts.append('new: ' + ', '.join(SLUG_LOCK['new_names']))
