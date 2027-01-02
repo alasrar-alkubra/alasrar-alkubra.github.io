@@ -90,7 +90,7 @@ def _figure(src, credit='', caption='', cat=''):
             'loading="eager" referrerpolicy="no-referrer">'
             '<figcaption class="pfig-cap">%s%s</figcaption></figure>'
             % (src, alt.replace('"', '&quot;'),
-               ('<span class="pfig-cat">%s</span>' % cat) if cat else '', txt))
+               ('<span class="pfig-cat">%s</span> ' % cat) if cat else '', txt))
 
 
 _CREDITS = None
