@@ -254,11 +254,22 @@ def main():
             if _fn:
                 allowed |= _stems(_fn)
                 _ci_n += 1
-    print('frame retire reference: library=%d frame(s) + content/frames-index=%d = %d name(s), retired=%d'
-          % (_lib_n, _ci_n, len(allowed), len(retired)))
+    # (main 2/1 14:43) الخريطة نفسها مرجع. `fallback-map.json` هو اللي البناء بيختار منه،
+    # وفيه ٩ فريمات سليمة مش في frames-index، فكان البناء يحطها والتمريرة تستبدلها في نفس
+    # البناء: شغل ضايع، والفريم ما بيظهرش أبدًا. المرجع بقى اتحاد التلاتة.
+    _map_n = 0
+    for _msec, _mv in ((_load('content/fallback-map.json').get('sections') or {})).items():
+        for _mf in ((_mv or {}).get('frames') or []):
+            if str(_mf or '').strip():
+                allowed |= _stems(_mf)
+                _map_n += 1
+    print('frame retire reference: library=%d frame(s) + content/frames-index=%d + fallback-map=%d '
+          '= %d name(s), retired=%d'
+          % (_lib_n, _ci_n, _map_n, len(allowed), len(retired)))
 
     pool_all = [f for v in by_sec.values() for f in (v or [])]
     pages = refs = bad = replaced = removed = unresolved = captions = 0
+    changed_pages = 0
     bad_names = 0
     cards_before = cards_after = 0
     onerr_guarded = 0
@@ -518,6 +529,7 @@ def main():
             rep[(sec, fm2.group(1))] = rep.get((sec, fm2.group(1)), 0) + 1
         if new != html:
             open(path, 'w', encoding='utf-8').write(new)
+            changed_pages += 1
 
     # تحقق بعد الكتابة: الصفحات اللي لسه فيها اسم متشال
     left = {}
@@ -540,8 +552,12 @@ def main():
                 if len(left_pages[name]) < 5:
                     left_pages[name].append(os.path.relpath(root, DOCS))
 
-    print('frame retire pass: pages=%d refs=%d bad_refs=%d bad_names=%d replaced=%d removed=%d seal=%d captions=%d'
-          % (pages, refs, bad, bad_names, replaced, removed, unresolved, captions))
+    # (main 2/1 14:43) العددان مختلفان بالمعنى: `swaps` عدد مرات تبديل اسم فريم،
+    # و`changed` عدد الصفحات اللي الـHTML بتاعها اتغيّر فعلًا. الأول كان اسمه replaced
+    # والناس فهمته «صفحات» — ٤٣٥٤ مقابل ٤٦٧٨ صفحة كان بيوحي إن التمريرة بتمسح الموقع.
+    print('frame retire pass: pages=%d changed=%d refs=%d bad_refs=%d bad_names=%d swaps=%d '
+          'removed=%d seal=%d captions=%d'
+          % (pages, changed_pages, refs, bad, bad_names, replaced, removed, unresolved, captions))
     print('frame card credits: publisher_credit_removed=%d caption_normalised=%d' % (cards_before, cards_after))
     print('frame onerror guard: %d handler(s) set the caption too' % onerr_guarded)
     print('frame hero: %d page(s) given a section frame (hawadeth=%d, skipped=%d)'
