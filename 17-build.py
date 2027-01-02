@@ -1024,13 +1024,46 @@ def all_slug_aliases():
     return _m
 
 
+_SLUG_HEAD_CACHE = None
+SLUG_ALIAS_REFUSED = [0]
+
+
+def _slug_owner_headline(slug):
+    """عنوان الخبر اللي بيملك السلَغ ده، من المتجر. '' يعني مش معروف."""
+    _s = str(slug or '').strip()
+    if not _s:
+        return ''
+    global _SLUG_HEAD_CACHE
+    try:
+        if _SLUG_HEAD_CACHE is None:
+            _SLUG_HEAD_CACHE = {}
+            for _k, _v in (slug_store().get('stories') or {}).items():
+                if isinstance(_v, dict) and _v.get('slug'):
+                    _sl = str(_v['slug'])
+                    if _sl and _sl not in _SLUG_HEAD_CACHE:
+                        _SLUG_HEAD_CACHE[_sl] = str(_v.get('first_headline') or '')
+        return _SLUG_HEAD_CACHE.get(_s, '')
+    except Exception:
+        return ''
+
+
 def _live_slug(slug, aliases=None):
-    """السلَغ الحيّ لسلَغ قديم، بفك السلاسل (قديم → قديم → حيّ)."""
+    """السلَغ الحيّ لسلَغ قديم، بفك السلاسل (قديم → قديم → حيّ).
+    (main 2/1 07:10) تحويلة بتغيّر الخبر كذبة: كل خطوة لازم تكون لنفس الخبر،
+    وإلا بنقف عند السلَغ الحالي. اللي ما نقدرش نحكم عليه بيكتب step note ويكمّل."""
     _s = str(slug or '').strip()
     _m = aliases if aliases is not None else all_slug_aliases()
     _guard = 0
     while _s and _m and _s in _m and _m[_s] and str(_m[_s]) != _s and _guard < 6:
-        _s = str(_m[_s]).strip()
+        _nx = str(_m[_s]).strip()
+        _ho = _slug_owner_headline(_s)
+        _hn = _slug_owner_headline(_nx)
+        if _ho and _hn and not _same_story(_ho, _hn):
+            print('step note: redirect refused %s -> %s (different story)'
+                  % (_s[-26:], _nx[-26:]), file=sys.stderr)
+            SLUG_ALIAS_REFUSED[0] += 1
+            break
+        _s = _nx
         _guard += 1
     return _s
 
@@ -1402,6 +1435,7 @@ def print_slug_lock():
         parts = ['slugs: locked %d · reused %d · new %d · changed %d · redirects %d'
                  % (len(stories), SLUG_LOCK['reused'], SLUG_LOCK['new'],
                     SLUG_LOCK['changed'], len(red))]
+        parts.append('alias refused %d' % SLUG_ALIAS_REFUSED[0])
         if SLUG_LOCK['new_names']:
             parts.append('new: ' + ', '.join(SLUG_LOCK['new_names']))
         if SLUG_LOCK['changed_names']:
