@@ -54,9 +54,48 @@ def _section(html):
     return m.group(1) if m else ''
 
 
+_RETIRED = None
+
+
+def _norm_frame(n):
+    """نفس تطبيع frame_retired في 17-build.py: بلا مجلد، بلا neutral-، بلا امتداد، بلا -thumb."""
+    n = os.path.basename(str(n or '')).strip().lower()
+    if n.startswith('neutral-'):
+        n = n[len('neutral-'):]
+    for ext in ('.jpg', '.jpeg', '.png', '.webp'):
+        if n.endswith(ext):
+            n = n[:-len(ext)]
+            break
+    if n.endswith('-thumb'):
+        n = n[:-len('-thumb')]
+    return n
+
+
+def _retired_frames():
+    """(main 2/1 14:08) الفريم المتاح = في الخريطة ∧ مش في frames-retired.json.
+    التمريرة كانت بتقرا جدول الأقسام خام، فبتحط فريمات إحنا قررنا نشيلها."""
+    global _RETIRED
+    if _RETIRED is None:
+        _RETIRED = set()
+        try:
+            import json
+            with open(os.path.join('content', 'frames-retired.json'), encoding='utf-8') as _fh:
+                for _r in (json.load(_fh).get('retired') or []):
+                    _n = _norm_frame((_r or {}).get('frame'))
+                    if _n:
+                        _RETIRED.add(_n)
+        except (OSError, ValueError) as _e:
+            sys.stderr.write('frames pass: retired list unreadable (%r)\n' % (_e,))
+    return _RETIRED
+
+
 def _frame_for(slug, sec):
-    names = list(SECTION_PHOTO.get(sec) or ())
+    _all = list(SECTION_PHOTO.get(sec) or ())
+    names = [n for n in _all if _norm_frame(n) not in _retired_frames()]
     if not names:
+        if _all:
+            sys.stderr.write('frames pass: section %r has %d frame(s), all retired\n'
+                             % (sec, len(_all)))
         return ''
     h = 0
     for ch in slug:
@@ -234,6 +273,11 @@ def main():
             n_sec += 1
         if len(first) < 3:
             first.append(slug)
+    _avail = sum(1 for _n in (x for v in SECTION_PHOTO.values() for x in (v or ()))
+                 if _norm_frame(_n) not in _retired_frames())
+    _allf = sum(len(v or ()) for v in SECTION_PHOTO.values())
+    sys.stderr.write('frames available: %d of %d section frame(s) (%d retired dropped)\n'
+                     % (_avail, _allf, _allf - _avail))
     total = n_lib + n_sec + n_seal
     sys.stderr.write(
         'frames pass: %d page(s) written (%d story photo, %d section frame, %d seal swapped '
