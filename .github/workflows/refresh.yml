@@ -316,6 +316,18 @@ jobs:
             echo "archive-status: no status file yet"
           fi
           python3 build.py 2>&1 | tee /tmp/build.out
+      # (main 2/1 14:00) الحاجز: بناء رمى استثناء ما ينشرش خالص. البناء الناقص بيمسح
+      # صفحات، والوقفة بتخلّي الموقع قديم — والقديم أهون من الناقص. الخطوة دي بتوقف
+      # الـjob قبل الكوميت والنشر، فـdocs/ تفضل من آخر بناء سليم.
+      - name: The build must not raise
+        run: |
+          set -o pipefail
+          if grep -q 'Traceback (most recent call last)' /tmp/build.out 2>/dev/null; then
+            echo 'REFUSING TO PUBLISH: the build raised an exception.' >&2
+            grep -n -A6 'Traceback (most recent call last)' /tmp/build.out | tail -40 >&2
+            exit 1
+          fi
+          echo 'build raised nothing: publishing allowed'
       # (main 28/12 10:15) أي خطوة بتنادي سكربت: هل السكربت موجود في الريبو؟ سكربت ناقص
       # بيفشل بنفس شكل شرط سليم - صفر أثر - فالحارس بيبقى مش موجود ومحدش عارف. الخطوة دي
       # بتعدّ الملفات اللي الـworkflow بيناديها وبتوقف البناء لو واحد ناقص.
