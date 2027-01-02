@@ -1162,6 +1162,37 @@ def clean_headline(h, source_name=''):
     return h
 
 
+def headline_fixes():
+    """(main 2/1 13:10) تصحيحات عنوان الواير لما عنوان المصدر يخالف متنه.
+    كل مدخل لازم معاه نص الجملة من البيان وسبب التصحيح. الملف مش مفتوح على مصراعيه:
+    لو عدّى ٢٠ مدخل، المشكلة في المصدر مش في العنوان، والقرار إسقاطه أو تنزيله."""
+    try:
+        d = json.load(open(os.path.join(ROOT, 'content', 'headline-fixes.json'), encoding='utf-8'))
+    except (OSError, ValueError):
+        return {}
+    out = {}
+    for k, v in ((d or {}).get('fixes') or {}).items():
+        if isinstance(v, dict) and str(v.get('headline') or '').strip() and str(v.get('evidence') or '').strip():
+            out[str(k).strip()] = v
+    if len(out) > 20:
+        print('headline fixes: %d entries (>20) - the source is the problem, not the headline'
+              % len(out), file=sys.stderr)
+    return out
+
+
+HEADLINE_FIXES = headline_fixes()
+
+
+def wire_headline(rec):
+    """عنوان الصف للعرض: clean_headline، وبعده تصحيح مسجّل بدليله لو رابط المصدر عنده تصحيح."""
+    rec = rec or {}
+    h = clean_headline(rec.get('headline') or '', rec.get('source_name') or '')
+    fx = HEADLINE_FIXES.get(str(rec.get('source_url') or '').strip())
+    if fx:
+        return str(fx.get('headline') or h).strip() or h
+    return h
+
+
 ARCHIVE_GZ = ARCHIVE + '.gz'
 ARCHIVE_LIMIT_MB = 80
 
@@ -1843,7 +1874,7 @@ def merge_archive(items):
         _keep_s = '' if it.get('edited') else (rec.get('standfirst') or '')
         live[sid] = {
             'id': sid, 'slug': slug, 'slugs_seen': seen,
-            'section': it['section'], 'headline': _keep_h or clean_headline(it['headline'], it['source_name']),
+            'section': it['section'], 'headline': _keep_h or wire_headline(it),
             'standfirst': _keep_s or (it.get('standfirst') or ''),
             'dt': iso(it['dt']), 'published_at': _publication_iso(it),
             'source_name': it['source_name'], 'source_url': it['source_url'],
@@ -1868,7 +1899,7 @@ def merge_archive(items):
                      'standfirst': rec.get('standfirst') or '', 'body_chars': rec.get('body_chars') or 0,
                      'image': rec.get('image') or '', 'kind': rec.get('kind') or 'text',
                      'section': rec.get('section') or 'akhbar',
-                     'headline': clean_headline(rec.get('headline') or '', rec.get('source_name') or ''),
+                     'headline': wire_headline(rec),
                      'source_name': rec.get('source_name') or '', 'source_url': rec.get('source_url') or ''})
         older.append(item)
     stories.update(live)
@@ -2194,7 +2225,7 @@ def rescue_published(index_slugs, items, older, archive):
             continue
         older.append({'id': sid, 'slug': s, 'dt': dt, 'kind': rec.get('kind') or 'text',
                       'section': rec.get('section') or 'akhbar',
-                      'headline': clean_headline(rec.get('headline') or '', rec.get('source_name') or ''),
+                      'headline': wire_headline(rec),
                       'standfirst': rec.get('standfirst') or '',
                       'source_name': rec.get('source_name') or '', 'source_url': rec.get('source_url') or '',
                       'body': rec.get('body') or [],
