@@ -120,6 +120,14 @@ jobs:
       # مقبول). الصور بتيجي من المكتبة المنتقاة في pkg/، والبناء مش بيجيب حاجة
       # من كومنز (main 19/12 10:23). tools/install_lib.py باقي في الريبو لكن
       # مبيتشغّلش. الـsed القديم كان بيكتب سطرًا موجود أصلًا في 17-build.py.
+      # (main 2/1 14:36) فريمات جديدة من مكتب الصور بتتنزّل هنا من مصدرها، مش من المتصفح.
+      # كل صورة معاها sha256 في المانيفست، واللي هاشه مش مطابق مايتكتبش. بعدها
+      # `git add -- assets/fallback` في الخطوة اللي بعدها بيكومّتها مع باقي الصور.
+      - name: Install frame payloads
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python3 tools/install_frame_payload.py 2>&1 | tee -a /tmp/build.out
       - name: Wire the verified photo library
         timeout-minutes: 3
         run: |
@@ -366,7 +374,8 @@ jobs:
                    tools/install_lib.py tools/install_pending.py tools/ban_old_fallbacks.py \
                    tools/noindex_fix.py tools/index_gate.py tools/internal_links_pass.py \
                    tools/front_photos.py tools/arabic_digits.py tools/final_frames.py \
-                   tools/live_gate.py tools/seal_cap.py tools/og_image_fix.py; do
+                   tools/live_gate.py tools/seal_cap.py tools/og_image_fix.py \
+                   tools/install_frame_payload.py; do
             total=$((total+1))
             if [ -f "$f" ]; then
               :
