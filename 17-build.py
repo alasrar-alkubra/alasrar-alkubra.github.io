@@ -1249,7 +1249,7 @@ def refresh_archive_bodies(items):
 # يغيّره، مهما اتغيّر العنوان أو أعاد الواير إصدار الخبر بمفتاح تاني. وكل سلَغ قديم
 # بيتسجّل في redirects → السلَغ الحالي، فاللينك اللي اتعرض للجمهور مرة مايموتش.
 SLUGS_JSON = os.path.join(ROOT, 'content/slugs.json')
-SLUG_LOCK = {'reused': 0, 'new': 0, 'changed': 0,
+SLUG_LOCK = {'reused': 0, 'new': 0, 'changed': 0, 'keysplit': 0, 'nohead': 0, 'healed': 0, 'realigned': 0,
               'new_names': [], 'reused_names': [], 'changed_names': []}
 _SLUG_STORE = None
 
@@ -1307,13 +1307,48 @@ def _slug_key(it):
     return 'h:' + h
 
 
+STORY_SAME_JACCARD = 0.3
+
+
+def _same_story(a, b):
+    """نفس الخبر ولا لأ (main 2/1 06:40): بالكلمات المشتركة في العنوان بحد ٠٫٣.
+    الحكم على العنوان وحده، مش على نص الخبر. ولو ما قدرش يحكم بيرجّع False
+    وما بيوقفش البناء — الشرط بيكمّل والصف ياخد سلَغه."""
+    na = _norm_headline(a)
+    nb = _norm_headline(b)
+    if not na or not nb:
+        return False
+    if na == nb:
+        return True
+    ta = {t for t in na.split() if len(t) >= 3}
+    tb = {t for t in nb.split() if len(t) >= 3}
+    if not ta or not tb:
+        return False
+    _inter = ta & tb
+    if not _inter:
+        return False
+    return (len(_inter) / float(len(ta | tb))) >= STORY_SAME_JACCARD
+
+
 def lock_slug(it, slug, store):
     """يرجّع السلَغ المقفول. أول مرة نقفل اللي اتولد؛ بعد كده بنستخدمه ونحوّل القديم."""
     key = _slug_key(it)
     if not key or key in ('h:', 'u:'):
         return slug
     st = store.setdefault('stories', {})
+    _this_head = str(it.get('headline') or '')
     ent = st.get(key)
+    if isinstance(ent, dict) and ent.get('slug'):
+        # (main 2/1 06:40) المفتاح مش هوية: مفتاح مصدر واحد ممكن يتحمله خبرين.
+        # لو عنوان الصف وعنوان صاحب المفتاح خبرين مختلفين، الصف ياخد مفتاحه هو،
+        # وما يورثش سلَغ حد. الحكم من العنوان، والشرط ما بيوقفش البناء.
+        _prev_head = str(ent.get('first_headline') or '')
+        if not _same_story(_prev_head, _this_head):
+            key = key + '|' + _slug_suffix(_this_head)
+            ent = st.get(key)
+            SLUG_LOCK['keysplit'] += 1
+            print('slug key carries two stories: %s (was %s) -> key split'
+                  % (_this_head[:60], _prev_head[:40]), file=sys.stderr)
     if isinstance(ent, dict) and ent.get('slug'):
         cur = str(ent['slug']).strip()
         if not cur:
@@ -1338,10 +1373,12 @@ def lock_slug(it, slug, store):
             _owner.setdefault(str(_v['slug']), str(_v.get('first_headline') or ''))
     _this_head = str(it.get('headline') or '')
     _own = _owner.get(str(slug))
+    if not _this_head:
+        # (main 2/1 06:40) صف بلا عنوان ما ياخدش سلَغ حد: بنكتب سطر ونكمّل.
+        print('step note: slug owner unjudged for %s (row without headline)' % slug, file=sys.stderr)
+        SLUG_LOCK['nohead'] += 1
     if _own and _this_head:
-        _tw = {t for t in re.split(r'[\s،؛:؟«»\"' + "'" + r'()\[\]\-]+', _own) if len(t) >= 3}
-        _mw = {t for t in re.split(r'[\s،؛:؟«»\"' + "'" + r'()\[\]\-]+', _this_head) if len(t) >= 3}
-        if _tw and _mw and not (_tw & _mw):
+        if not _same_story(_own, _this_head):
             _fresh = D.slug(_this_head, _slug_suffix(_this_head))
             print('slug taken by a different story: %s (%s) -> %s'
                   % (slug, _this_head[:60], _fresh), file=sys.stderr)
@@ -1374,6 +1411,86 @@ def print_slug_lock():
         print(' · '.join(parts), file=sys.stderr)
     except Exception as _exc:
         print('slugs: unmeasured (%r)' % (_exc,), file=sys.stderr)
+
+
+
+def heal_slug_owners():
+    """(main 2/1 06:40) سلَغ واحد لخبر واحد، حتى في المتجر القديم.
+    صف في المتجر لبس سلَغ خبر تاني بيتصحّح لسلَغ مولَّد من عنوانه هو، والسلَغ
+    العائلي يفضل لمالكه (اللي عنوانه بيولّده). ما بيوقفش البناء: اللي ما يقدرش
+    يحكم عليه بيكتب step note ويكمّل."""
+    try:
+        st = slug_store().get('stories') or {}
+    except Exception as _exc:
+        print('step note: slug owner heal unmeasured (%r)' % (_exc,), file=sys.stderr)
+        return 0
+    try:
+        _byslug = {}
+        for _k, _v in st.items():
+            if isinstance(_v, dict) and _v.get('slug'):
+                _byslug.setdefault(str(_v['slug']), []).append(_k)
+        _healed = 0
+        for _s, _keys in sorted(_byslug.items()):
+            if len(_keys) < 2:
+                continue
+            _owner = None
+            for _k in _keys:
+                _h = str(st[_k].get('first_headline') or '')
+                if _h and D.slug(_h, _slug_suffix(_h)) == _s:
+                    _owner = _k
+                    break
+            if _owner is None:
+                print('step note: slug owner unknown for %s (%d rows) - left alone'
+                      % (_s, len(_keys)), file=sys.stderr)
+                continue
+            _oh = str(st[_owner].get('first_headline') or '')
+            for _k in _keys:
+                if _k == _owner:
+                    continue
+                _h = str(st[_k].get('first_headline') or '')
+                if not _h:
+                    print('step note: slug owner heal skipped %s (row without headline)'
+                          % _s, file=sys.stderr)
+                    continue
+                if _same_story(_oh, _h):
+                    continue
+                _fresh = D.slug(_h, _slug_suffix(_h))
+                if _fresh and _fresh != _s:
+                    st[_k]['slug'] = _fresh
+                    _healed += 1
+                    print('slug owner heal: %s -> %s (%s)'
+                          % (_s, _fresh, _h[:50]), file=sys.stderr)
+        SLUG_LOCK['healed'] = _healed
+        print('slug owner heal: %d row(s) moved to their own slug' % _healed, file=sys.stderr)
+        return _healed
+    except Exception as _exc:
+        print('step note: slug owner heal stopped (%r) - build continues' % (_exc,), file=sys.stderr)
+        return 0
+
+
+def realign_archive_slugs(stories):
+    """صفوف الأرشيف بتاخد السلَغ اللي المتجر بيقوله — وإلا الصفحة تفضل على سلَغ غيرها."""
+    try:
+        st = slug_store().get('stories') or {}
+        _n = 0
+        for _sid, _rec in stories.items():
+            if not isinstance(_rec, dict) or not _rec.get('slug'):
+                continue
+            _k = _slug_key({'source_url': _rec.get('source_url') or '',
+                            'headline': _rec.get('headline') or ''})
+            _ent = st.get(_k)
+            if isinstance(_ent, dict) and _ent.get('slug') and str(_ent['slug']) != str(_rec['slug']):
+                print('slug realign: %s -> %s (%s)'
+                      % (str(_rec['slug'])[-18:], str(_ent['slug'])[-18:],
+                         str(_rec.get('headline') or '')[:40]), file=sys.stderr)
+                _rec['slug'] = str(_ent['slug'])
+                _n += 1
+        SLUG_LOCK['realigned'] = _n
+        print('slug realign: %d archive row(s) follow the store' % _n, file=sys.stderr)
+        return _n
+    except Exception as _exc:
+        print('step note: slug realign skipped (%r) - build continues' % (_exc,), file=sys.stderr)
+        return 0
 
 
 def emit_store_redirects():
@@ -1463,7 +1580,10 @@ def check_store_redirects(sample=5):
 
 def merge_archive(items):
     """رابط ثابت لكل خبر، وصفحات الأخبار التي خرجت من الموجة تبقى قائمة."""
+    # (main 2/1 06:40) قبل أي دمج: المتجر يتصلّح من جوّه، والأرشيف يتبع المتجر.
+    heal_slug_owners()
     stories = load_archive()
+    realign_archive_slugs(stories)
     for _sid in [k for k, v in stories.items()
                  if any(x in (v.get('headline') or '') for x in EXCLUDE_HEADLINES)]:
         stories.pop(_sid, None)
