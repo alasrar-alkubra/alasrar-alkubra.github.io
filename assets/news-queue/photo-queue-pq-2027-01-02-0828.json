@@ -1,0 +1,42 @@
+{
+ "batch_id": "pq-2027-01-02-0828",
+ "created_at": "2027-01-02T08:41:39+00:00",
+ "filter": "floor 600 + stamp/logo/watermark (unchanged)",
+ "items": [
+  {
+   "n": 1,
+   "slug": "almrkz-alqwmy-lltrjma-ysdr-jryma-alkwnghw-wbwj-jarjal-dmn-kt-0db9",
+   "image_path": "pq-2027-01-02-0828/001.jpg",
+   "w": 758,
+   "h": 1080,
+   "source_page": "https://www.cairo24.com/2551270",
+   "candidate_url": "https://cdn.cairo24.com/UploadCache/libfiles/199/2/0x0o/647.webp",
+   "source_host": "www.cairo24.com",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "13d869db2a29bb76d267bbf24e1b903c98a0776c",
+   "from": "img",
+   "alt": "كتاب جريمة الكونغو",
+   "match": "caption",
+   "dup_of": null
+  },
+  {
+   "n": 2,
+   "slug": "alawbra-thtfy-bam-klthwm-fy-awla-amsyat-arwah-fy-almdyna-fy-65d4",
+   "image_path": "pq-2027-01-02-0828/002.jpg",
+   "w": 1200,
+   "h": 675,
+   "source_page": "https://www.masrawy.com/news/news_egypt/details/2027/1/2/3102605/%D8%A3%D9%85-%D9%83%D9%84%D8%AB%D9%88%D9%85-%D9%88%D8%B2%D9%85%D8%A7%D9%86%D9%87%D8%A7-%D8%A3%D9%85%D8%B3%D9%8A%D8%A9-%D8%AB%D9%82%D8%A7%D9%81%D9%8A%D8%A9-%D8%AA%D8%B3%D8%AA%D8%AD%D8%B6%D8%B1-%D8%B9%D8%A8%D9%82%D8%B1%D9%8A%D8%A9-%D9%83%D9%88%D9%83%D8%A8-%D8%A7%D9%84%D8%B4%D8%B1%D9%82-%D8%A8%D8%A7%D9%84%D8%A3%D9%88%D8%A8%D8%B1%D8%A7",
+   "candidate_url": "https://media.gemini.media/img/large/2027/1/2/2027_1_2_3_19_25_548.webp",
+   "source_host": "www.masrawy.com",
+   "credit_html": "",
+   "auto_verdict": "pass",
+   "sha1": "e26aefc6f1cd477b9cafc9a5a80851c038d5dfb4",
+   "from": "srcset",
+   "alt": "3 أيام توقف بسبب أعياد الميلاد.. تعرف على موعد امتحانات نصف العام 2027",
+   "match": "alt/title",
+   "dup_of": null
+  }
+ ],
+ "sheets": []
+}
